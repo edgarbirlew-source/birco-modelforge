@@ -1,0 +1,128 @@
+{
+ "id": "job-20261130T202053Z-8a2d21",
+ "title": "Electric Hospital Bed",
+ "at": "2026-11-30T21:01:12.271Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Reads clearly as an electric hospital bed on a castered lift base with grey head/foot boards and brown inset panels, but it misses several requested features and has noisy, blobby surfaces on the rails and undercarriage.",
+   "problems": [
+    {
+     "part": "Side rails",
+     "problem": "Each side has one long continuous rail instead of the requested split rails (separate head and foot sections).",
+     "severity": "major"
+    },
+    {
+     "part": "Mattress / bedding",
+     "problem": "The mattress cover is the same mid-grey as the frame, with no white sheets. Only the pillow is white.",
+     "severity": "major"
+    },
+    {
+     "part": "Bed control pendant",
+     "problem": "No recognisable hand control pendant hangs from the rail or anywhere else. The only candidates are the small red-tipped knobs on the rail ends.",
+     "severity": "major"
+    },
+    {
+     "part": "Side rail posts and end brackets",
+     "problem": "The rail uprights and S-shaped end brackets are warped and lumpy, with black speckle and dirt-like texture noise, especially on the near-side rail in the three-quarter and side views.",
+     "severity": "major"
+    },
+    {
+     "part": "Undercarriage lift mechanism and caster lock pedals",
+     "problem": "The central actuator and linkage under the frame, and the caster brake pedals, are melted, blobby shapes with no clean mechanical form (front, side and rear views).",
+     "severity": "major"
+    },
+    {
+     "part": "Head and foot boards",
+     "problem": "Scattered white and black speckle artifacts appear across the grey surfaces and the brown panels.",
+     "severity": "minor"
+    },
+    {
+     "part": "Wood-look panels",
+     "problem": "The panels are a flat tan colour with no visible wood grain, so they do not read as photorealistic wood.",
+     "severity": "minor"
+    },
+    {
+     "part": "Casters",
+     "problem": "The wheels and forks have soft, noisy edges with black spotting on the tyres and hubs.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall bed silhouette and layout are convincing. However, it lacks split side rails, white sheets and a control pendant, and the rails and lift mechanism are lumpy and covered in speckle noise. Fix the missing features and clean up the rail and undercarriage geometry and textures before adding it to the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "hospital bed",
+   "problems": [
+    {
+     "part": "side rails",
+     "problem": "severely warped, melted vertical bars and distorted geometry",
+     "severity": "major"
+    },
+    {
+     "part": "casters",
+     "problem": "deformed, melted wheel structures and noisy surfaces",
+     "severity": "major"
+    },
+    {
+     "part": "undercarriage mechanism",
+     "problem": "blobby, undefined mechanical parts below the frame",
+     "severity": "minor"
+    },
+    {
+     "part": "overall asset",
+     "problem": "missing specified bed control pendant and split rail design",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Asset resembles a raw, noisy scan with significant melting on the rails and wheels. Geometry requires extensive cleanup and sharp modeling."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "This is an electric hospital bed with split side rails, head and foot boards, a mattress with white sheets, and locking casters, but the model has major visible issues.",
+   "problems": [
+    {
+     "part": "side rails",
+     "problem": "The side rails are severely warped and uneven, with unnatural bends and distortions that break the realistic appearance.",
+     "severity": "major"
+    },
+    {
+     "part": "materials/textures",
+     "problem": "The materials lack photorealism; the surfaces appear flat and plastic-like, and the wood-look panel is not convincing.",
+     "severity": "major"
+    },
+    {
+     "part": "bed control pendant",
+     "problem": "No clear bed control pendant is visible in any view, which is a required feature.",
+     "severity": "major"
+    },
+    {
+     "part": "overall surface",
+     "problem": "There are visible speckles and artifacts on the surfaces, especially on the head/foot boards and rails, reducing realism.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model's overall shape and proportions are correct, but the warped side rails and lack of photorealistic materials are major issues. The absence of a visible bed control pendant is also a significant omission. Fix the rail geometry, improve materials, and add the missing pendant before resubmitting."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "333f66f078d3801e097f08fe1a92cce74a35234c3fcdeeb45bc7cc0d354d6d95",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

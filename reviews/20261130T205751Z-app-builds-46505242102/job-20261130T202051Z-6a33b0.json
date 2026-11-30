@@ -1,0 +1,113 @@
+{
+ "id": "job-20261130T202051Z-6a33b0",
+ "title": "Victorian Park Bench",
+ "at": "2026-11-30T21:00:39.582Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "It reads clearly as a Victorian park bench with dark-green cast-iron ends and brown slats, but the ironwork looks melted and the wood has no real grain, so it misses the brief's main quality points.",
+   "problems": [
+    {
+     "part": "Cast-iron end frames (both sides, pictures 2 and 4)",
+     "problem": "The scrollwork is soft, blobby and melted rather than crisp cast detail. The armrest scroll, the front arm knuckle and the lower decorative boss under the seat are lumpy, uneven masses with irregular little holes instead of defined ornamental openings.",
+     "severity": "major"
+    },
+    {
+     "part": "Side views (pictures 2 and 4)",
+     "problem": "No wood slats are visible from either side. The iron end silhouette completely hides the seat and back slats, which fails the brief's requirement that the slats stay visible in side views.",
+     "severity": "major"
+    },
+    {
+     "part": "Seat and back slats (pictures 1 and 3)",
+     "problem": "There is no natural wood grain. The slats show smooth brown gradient bands with grey edge halos, so they look like plastic tubes rather than timber boards.",
+     "severity": "major"
+    },
+    {
+     "part": "Iron ends and lower front seat edge",
+     "problem": "Brown and orange speckles from texture bleed are scattered over the dark iron. Black blotches appear along the front seat rail and slat edges (pictures 1 and 3), which reads as baked texture noise rather than intentional wear.",
+     "severity": "major"
+    },
+    {
+     "part": "Back slats, centre line (pictures 1 and 3)",
+     "problem": "A vertical row of black dots runs down the middle of the back slats. They may be meant as fixings but read as stray dark texture spots.",
+     "severity": "minor"
+    },
+    {
+     "part": "Back slats profile",
+     "problem": "The back slats look like rounded, puffy cylinders rather than flat-sawn boards, which adds to the soft, melted look.",
+     "severity": "minor"
+    },
+    {
+     "part": "View labels",
+     "problem": "The picture labels do not match the content: the picture labelled front (2) is a side view and the one labelled side left (3) is a front-facing view.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall bench shape and colour scheme are right, and the slats appear to sit aligned between the ends. However, the cast-iron ends are lumpy and melted, the wood shows no real grain, texture speckles bleed across the iron and the seat edge, and the slats cannot be seen at all from the side views. The ironwork and wood texturing need to be redone before this goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "park bench",
+   "problems": [
+    {
+     "part": "cast-iron ends",
+     "problem": "Lumpy and melted geometry with distorted silhouettes",
+     "severity": "major"
+    },
+    {
+     "part": "wood slats",
+     "problem": "Invisible from side views and texture lacks defined wood grain",
+     "severity": "major"
+    }
+   ],
+   "summary": "The model has melted cast-iron frames and missing slat visibility from side angles, requiring geometry and texture cleanup."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This model reads as a Victorian-style park bench with wood slats and cast-iron ends, but the execution is rough and unrefined.",
+   "problems": [
+    {
+     "part": "wood slats (all views)",
+     "problem": "Wood grain texture is blurry, repetitive, and lacks natural variation; visible seams and artifacts break realism.",
+     "severity": "major"
+    },
+    {
+     "part": "wood slats (side views)",
+     "problem": "Slats appear to blend together with little depth or separation; some slats look misaligned or merged, especially at the ends.",
+     "severity": "major"
+    },
+    {
+     "part": "cast-iron ends (side views)",
+     "problem": "Cast-iron is lumpy and lacks crispness; surface is uneven and melted-looking, not sharp as required.",
+     "severity": "major"
+    },
+    {
+     "part": "overall (all views)",
+     "problem": "Surface materials and shading are flat and do not convey realistic metal or wood properties.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The model captures the general shape of a Victorian park bench, but the textures and forms are not up to standard. The wood slats are blurry and repetitive, and the cast-iron ends are lumpy instead of crisp. Please improve the textures, add depth and separation to the slats, and refine the cast-iron shapes for a more realistic and historically accurate result."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "2f5c85fe420d8470000b226b7a2ef6b8cbc29b3a6899b4c6ffd577f249ac8a90",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

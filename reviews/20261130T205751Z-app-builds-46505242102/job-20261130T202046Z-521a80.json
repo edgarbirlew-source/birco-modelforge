@@ -1,0 +1,103 @@
+{
+ "id": "job-20261130T202046Z-521a80",
+ "title": "Frosted Glass  A Full-Frame Even Frosted-Glass",
+ "at": "2026-11-30T20:59:59.736Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "A material preview sphere and ground plane covered in a blue-and-yellow cracked Voronoi mosaic, which is the opposite of the requested even, milky frosted-glass surface.",
+   "problems": [
+    {
+     "part": "Whole material (sphere and plane)",
+     "problem": "The surface is a cracked mosaic of Voronoi cells outlined by dark, speckled crack lines. The brief explicitly excludes cracked mosaic, Voronoi cells and tiles. It also lacks the fine, uniform milky grain the brief asks for.",
+     "severity": "major"
+    },
+    {
+     "part": "Color across sphere and plane",
+     "problem": "Blotchy yellow and blue patches mottle the surface where an even, neutral frosted white or clear tone is expected. The yellow tinting is exactly what the brief says to avoid.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere, front view (centre) and three-quarter view (top pole)",
+     "problem": "Visible texture seams and stretching show up as a vertical yellow band and cross-shaped seam lines down the front, with pinching that converges at the top pole.",
+     "severity": "major"
+    },
+    {
+     "part": "Overall shading",
+     "problem": "The sphere looks opaque and matte. There is no visible translucency, light diffusion or glass-like transmission, so it does not read as glass at all.",
+     "severity": "major"
+    },
+    {
+     "part": "Crack lines",
+     "problem": "The crack edges are noisy and dotted with black and cyan speckle pixels, which gives a dirty, aliased look.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This material does not match the brief. It renders as a blotchy blue-yellow cracked Voronoi mosaic with visible seams, not a smooth, evenly grained, translucent frosted glass. It needs to be rebuilt with a fine uniform noise grain, neutral tint, and roughness-based transmission, and with the cell and crack pattern removed."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "cracked mosaic stone or voronoi cells",
+   "problems": [
+    {
+     "part": "surface material",
+     "problem": "Displays heavy voronoi cracked pattern instead of uniform frosted diffusion",
+     "severity": "major"
+    },
+    {
+     "part": "sphere pole",
+     "problem": "Visible texture pinching at the top axis",
+     "severity": "minor"
+    },
+    {
+     "part": "color and transmission",
+     "problem": "Discolored yellow and blue blotches with lack of milky translucency",
+     "severity": "major"
+    }
+   ],
+   "summary": "The material fails the prompt criteria by generating a cracked voronoi cell texture rather than smooth, translucent frosted glass."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "This model reads as a sphere and plane covered in a voronoi or cracked mosaic pattern, not as even frosted glass.",
+   "problems": [
+    {
+     "part": "all surfaces",
+     "problem": "The surface texture is dominated by a visible voronoi/cracked mosaic pattern, which is not appropriate for frosted glass. The pattern is highly regular and segmented, not a fine, milky, even grain.",
+     "severity": "major"
+    },
+    {
+     "part": "all surfaces",
+     "problem": "There are yellowish seam artifacts visible along the pattern edges, which are visually distracting and not characteristic of frosted glass.",
+     "severity": "major"
+    },
+    {
+     "part": "all surfaces",
+     "problem": "There is no clear evidence of soft light diffusion or realistic translucency; the material appears flat and patterned rather than softly diffusive.",
+     "severity": "major"
+    }
+   ],
+   "summary": "This asset does not currently resemble frosted glass. The visible pattern is too strong and geometric, resembling a mosaic or voronoi diagram, and yellow seam artifacts are present. Please rework the texture to achieve a fine, even, milky grain with soft light diffusion and realistic translucency, avoiding any visible tiling or cell structure."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "dac16d7215c262aabe12c224a9b96db985b58c3dc125b39faf3a5ae6905de50e",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

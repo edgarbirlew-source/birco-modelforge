@@ -1,0 +1,123 @@
+{
+ "id": "job-20261130T201526Z-cdc9e4",
+ "title": "Colonial Market Stall",
+ "at": "2026-11-30T20:58:30.736Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Reads clearly as an open timber-frame market stall with a canvas awning, plank counter, a tilted upper shelf and baskets of produce, which matches the colonial stall brief in layout, but the surfaces and small props look like a noisy, melted scan rather than clean weathered oak, canvas and wicker.",
+   "problems": [
+    {
+     "part": "Posts, braces and awning rails (all views, most visible in the side and rear vie",
+     "problem": "Heavy salt-and-pepper speckle of white and dark pixels is baked into the wood texture across every frame member, so the timber looks noisy instead of like weathered oak grain.",
+     "severity": "major"
+    },
+    {
+     "part": "Counter side panels (side and rear views)",
+     "problem": "The side planking has no plank or grain definition, only a grainy blotchy texture. There is a stray pale triangular patch on one side and a reddish smear on the other.",
+     "severity": "major"
+    },
+    {
+     "part": "Produce in the baskets (front and three-quarter views)",
+     "problem": "The fruit and vegetables are fused, lumpy blobs with smeared red, green and white colour. Individual apples, greens and other items can't be told apart.",
+     "severity": "major"
+    },
+    {
+     "part": "Hanging goods under the awning (side, rear and front views)",
+     "problem": "The hanging fowl, sausage strings and dried bundles are melted, shapeless masses with noisy colour. The bundles on the outer rear posts appear to clip into the posts.",
+     "severity": "major"
+    },
+    {
+     "part": "Front lip of the awning frame (side and rear views)",
+     "problem": "The rail end droops down into a thin drip-like spike instead of finishing as a clean timber or canvas edge.",
+     "severity": "minor"
+    },
+    {
+     "part": "Canvas awning (three-quarter and front views)",
+     "problem": "The canvas has dark and white speckles and a fuzzy, noisy lower edge. It shows little woven canvas texture.",
+     "severity": "minor"
+    },
+    {
+     "part": "Wicker baskets and handles",
+     "problem": "The baskets read as smooth brown tubs with only faint weave. Handles have white and red smears, and the contents merge into the rims.",
+     "severity": "minor"
+    },
+    {
+     "part": "Back wall boards (front and three-quarter views)",
+     "problem": "The vertical back boards have streaky white vertical lines that look like texture stretching rather than plank gaps.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall stall shape, proportions and arrangement are good and fit a 1770s market square. However, the textures are covered in baked-in speckle noise, and the produce and hanging goods are melted blobs, so the asset does not meet the realistic oak, canvas and wicker brief. Clean up the textures and rebuild or replace the small props before adding it to the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Colonial market produce stall",
+   "problems": [
+    {
+     "part": "upper shelf",
+     "problem": "Floating without structural connection to side or rear posts",
+     "severity": "major"
+    },
+    {
+     "part": "canvas awning",
+     "problem": "Disappears or lacks geometry in side views",
+     "severity": "major"
+    },
+    {
+     "part": "framing and hanging produce",
+     "problem": "Heavy speckled texture noise and photogrammetry-like artifacts",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Asset captures the intended colonial aesthetic but suffers from floating structural elements, missing awning visibility from profile views, and noisy surface texturing."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A colonial market stall with a canvas awning, timber frame, and baskets of produce, but with significant texture and surface quality issues.",
+   "problems": [
+    {
+     "part": "all wood and canvas surfaces",
+     "problem": "Heavy speckling and noise in the textures, giving an unrealistic, dirty, and pixelated appearance. This is especially visible on the canvas awning and the wooden frame and counter.",
+     "severity": "major"
+    },
+    {
+     "part": "produce in baskets",
+     "problem": "Produce shapes and colors are indistinct and muddy, making it hard to identify individual items as fruits or vegetables. Surfaces lack definition and realism.",
+     "severity": "major"
+    },
+    {
+     "part": "baskets and crates",
+     "problem": "Wicker and wood crate textures are blurry and lack the detail needed for close-up or medium-range viewing.",
+     "severity": "major"
+    },
+    {
+     "part": "general shading",
+     "problem": "Flat and inconsistent shading across the model, with little sense of depth or material variation, reducing realism.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model has a good overall structure and matches the intended colonial market stall design, but the textures are a major issue. The heavy speckling and low clarity on all surfaces make it look dirty and artificial, and the produce is not visually distinct. Improve the texture quality, especially for the canvas, wood, and produce, to meet the standards for historical and cultural scenes."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "127f8d22ec9bd474ec5b1b3885d24a2310b476429039317f1f5c6ffc9b6fdf30",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

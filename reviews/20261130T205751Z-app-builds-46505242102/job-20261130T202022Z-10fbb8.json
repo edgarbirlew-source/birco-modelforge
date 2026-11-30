@@ -1,0 +1,98 @@
+{
+ "id": "job-20261130T202022Z-10fbb8",
+ "title": "Brown Leather  A Full-Frame Finished Leather",
+ "at": "2026-11-30T20:59:32.317Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A material preview sphere and ground plane in an even brown with fine uniform speckle noise; it reads more like fine sandpaper or flat matte noise than finished full-frame leather.",
+   "problems": [
+    {
+     "part": "Material surface (sphere and plane)",
+     "problem": "There are no clear pores or leather grain pattern. The surface is a uniform fine speckle that reads as sandpaper or matte noise, which the brief rules out.",
+     "severity": "major"
+    },
+    {
+     "part": "Material surface (sphere and plane)",
+     "problem": "There are no visible creases or wrinkle structure anywhere. Full-frame leather should show natural crease lines and pebbling.",
+     "severity": "major"
+    },
+    {
+     "part": "Material shading (sphere, upper lit area in all views)",
+     "problem": "There is no soft satin sheen or specular highlight, only diffuse falloff, so the finish looks flat matte rather than finished leather.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere silhouette and terminator (front, side and rear views)",
+     "problem": "No bump depth is visible: the silhouette edge and shadow terminator are perfectly smooth, with no relief from a normal or bump map.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere/plane contact (bottom centre, front, side and rear views)",
+     "problem": "The sphere's base shows a small flattened dark lump where it meets the plane, suggesting slight intersection or a contact-shadow artefact.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The colour is a plausible leather brown, but the material lacks every defining leather trait: no pores, no creases, no satin sheen and no visible bump depth. It currently reads as flat matte noise or sandpaper, which the brief explicitly excludes. Add a proper grain and crease normal map and a satin roughness response before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "fine sandpaper or brown cork",
+   "problems": [
+    {
+     "part": "surface material",
+     "problem": "texture resembles uniform noise rather than leather grain, lacking visible pores and creases",
+     "severity": "major"
+    },
+    {
+     "part": "surface material",
+     "problem": "lacks the required satin sheen and specular response",
+     "severity": "major"
+    }
+   ],
+   "summary": "The material presents as flat, noisy sandpaper without recognizable leather grain, creases, or satin reflectivity."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "This model reads as a uniformly colored brown sphere and plane with a subtle noise texture, but does not convincingly resemble finished leather.",
+   "problems": [
+    {
+     "part": "all surfaces",
+     "problem": "No visible pores, creases, or characteristic leather grain; texture appears as generic noise rather than leather.",
+     "severity": "major"
+    },
+    {
+     "part": "all surfaces",
+     "problem": "No soft satin sheen; surface is completely matte and lacks the subtle reflectivity of finished leather.",
+     "severity": "major"
+    },
+    {
+     "part": "all surfaces",
+     "problem": "No visible bump depth or tactile detail; surface appears flat and lacks the dimensionality expected from leather.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The material does not look like finished leather. It lacks the essential pores, creases, sheen, and bump depth that define leather, instead appearing as a flat, noisy brown surface. Please revise the texture and material properties to better capture the look and feel of real leather."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "1aa11985c9b4b52c418035cc453effa137f102d6e34277810f928448d537c811",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

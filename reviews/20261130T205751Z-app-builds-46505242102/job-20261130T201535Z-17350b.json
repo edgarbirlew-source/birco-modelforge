@@ -1,0 +1,98 @@
+{
+ "id": "job-20261130T201535Z-17350b",
+ "title": "Windsor Chair",
+ "at": "2026-11-30T20:59:06.968Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A green-painted bow-back Windsor armchair with turned legs, an H-stretcher, a saddled seat and thin spindles; the form matches the 1770s brief well, but the back and the lower leg area show grey sheet-like artifacts that spoil it.",
+   "problems": [
+    {
+     "part": "Bow back, between the outer spindles and the bow (left and right sides)",
+     "problem": "Pale grey or white flat surfaces fill the gaps between spindles. They read as webbing or membrane geometry, or as baked background, rather than open air. They are clearly visible in the three-quarter view and in the frontal back view, where there is a smeared shadow shape on the right.",
+     "severity": "major"
+    },
+    {
+     "part": "Lower back spindles and arm-rail junctions (rear area behind the seat)",
+     "problem": "Grey fill and white slivers appear between the spindles and the arm posts on both sides, again reading as filled gaps rather than open spacing.",
+     "severity": "major"
+    },
+    {
+     "part": "Legs and stretchers, lower front view",
+     "problem": "Whitish slivers and fill appear between the front and rear legs and along the stretcher ends. These look like baked lighting or background bleeding, or leftover geometry.",
+     "severity": "major"
+    },
+    {
+     "part": "Paint wear texture (arm rail, stretchers, spindles)",
+     "problem": "The worn areas show as cold grey-white or silvery patches instead of warm bare wood. Real wear is limited to the tan leg tips, so the milk-paint-over-wood effect is unconvincing.",
+     "severity": "minor"
+    },
+    {
+     "part": "Seat front edge and arm-rail ends",
+     "problem": "The surfaces are slightly lumpy and soft, with blurry, mottled texture detail. This is acceptable at a distance but looks scan-like up close.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The chair's silhouette, turnings, saddle seat and bow back are a good match for a colonial Windsor chair. However, grey sheet-like artifacts fill the gaps between the back spindles and appear around the legs, which is clearly visible from the front and three-quarter angles. Remove these fill surfaces and rework the wear so it shows bare wood rather than grey patches before adding it to the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Windsor armchair",
+   "problems": [
+    {
+     "part": "backrest spindles",
+     "problem": "Solid geometry fills the gaps between upper spindles",
+     "severity": "major"
+    },
+    {
+     "part": "materials",
+     "problem": "Harsh white texture streaks and blurred wear gradients on lower legs",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Geometry webbed between back spindles and texture baking artifacts need correction."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This model reads as a Windsor chair with a curved bow back, turned legs, and a saddle seat, matching the intended 1770s colonial style, but with some major texture and material issues.",
+   "problems": [
+    {
+     "part": "back spindles (especially rear view)",
+     "problem": "Several spindles have an unnatural, highly reflective, almost metallic or glass-like appearance that is inconsistent with wood, breaking realism.",
+     "severity": "major"
+    },
+    {
+     "part": "paint wear areas (legs, arms, seat)",
+     "problem": "Worn paint and exposed wood transitions are abrupt and appear patchy or stretched, lacking the subtlety and blending of real wear patterns.",
+     "severity": "major"
+    },
+    {
+     "part": "seat edge and stretcher joints",
+     "problem": "Some seams and intersections are visibly rough or have shading artifacts, especially where the legs meet the seat and stretchers.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall shape and proportions of the Windsor chair are correct and the model is recognizable for its intended historical context. However, the spindles' material is incorrect and breaks the illusion of painted wood. The paint wear is too harsh and artificial, and some joints need smoothing. Address these issues for a more convincing and usable asset."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "bfa26c7278d725b035884b38ad1682a9cf8fb1da97b1cd7bd273ce900aae148b",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
