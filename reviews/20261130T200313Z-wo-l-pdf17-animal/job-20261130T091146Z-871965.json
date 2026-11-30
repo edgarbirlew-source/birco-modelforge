@@ -1,0 +1,99 @@
+{
+ "id": "job-20261130T091146Z-871965",
+ "title": "Overlapping Brown Hawk Feathers",
+ "at": "2026-11-30T20:03:59.885Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A brown, noisy procedural material on a preview sphere and ground plane that reads more like twisted rope, braided wicker or tree bark than distinct overlapping hawk feathers.",
+   "problems": [
+    {
+     "part": "Feather pattern (sphere, all views)",
+     "problem": "The scales run in diagonal, rope-like twisted rows. There are no readable individual feather shapes, central shafts (rachis), rounded tips or layered overlap, so the subject is not recognisable as feathers.",
+     "severity": "major"
+    },
+    {
+     "part": "Colour and markings (sphere and plane)",
+     "problem": "The surface is a uniform speckled tan-brown noise. It lacks the dark barring, pale edging and rufous tones that identify hawk plumage.",
+     "severity": "major"
+    },
+    {
+     "part": "Ground plane tiling",
+     "problem": "On the plane the texture repeats at a very small scale and reads as gravel, carpet or pebble noise. It shows no feather structure and does not match the scale seen on the sphere.",
+     "severity": "major"
+    },
+    {
+     "part": "Surface detail (sphere, plane)",
+     "problem": "Very high-frequency speckle produces aliasing and shimmer, especially near the sphere's silhouette and across the plane.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sphere top pole and silhouette edges",
+     "problem": "The pattern converges and pinches toward the top pole and compresses along the edges. This reveals the projection and breaks the overlap illusion.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The material has a reasonable brown palette, but it reads as rope, wicker or bark rather than overlapping hawk feathers. It needs clear feather shapes with shafts, tips and visible layering, plus hawk-style barring and edge markings. Reduce the noisy speckle and fix the tiling scale on flat surfaces before it goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "braided rope or coarse knit fabric",
+   "problems": [
+    {
+     "part": "surface texture",
+     "problem": "Appears as twisted cord or woven yarn rather than distinct overlapping hawk feathers with clear shafts and vanes.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere top",
+     "problem": "Visible texture pinching and swirling at the pole.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The material lacks feather anatomy, reading primarily as braided textile or rope."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "The model reads as a generic seamless texture with a wavy, organic pattern, but does not convincingly resemble overlapping brown hawk feathers.",
+   "problems": [
+    {
+     "part": "sphere and plane (all views)",
+     "problem": "Texture does not clearly depict individual feathers or the characteristic overlapping feather structure; instead, it appears as a repetitive, abstract pattern.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere and plane (all views)",
+     "problem": "No visible feather edges, shafts, or variation in feather size or orientation, which are essential for a feathered look.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere (all views)",
+     "problem": "Texture stretching and distortion is visible, especially at the poles of the sphere, further reducing realism.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The current texture does not convincingly represent overlapping brown hawk feathers. It lacks the definition, structure, and detail expected for feathers, and instead looks like a generic organic pattern. Consider revising the texture to include clear feather shapes, edges, and layering for a more realistic result."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "fd27eb3bd375754597fbf94531fa476b608f6a576705ccdd0c3e9e5489b3d9a0",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

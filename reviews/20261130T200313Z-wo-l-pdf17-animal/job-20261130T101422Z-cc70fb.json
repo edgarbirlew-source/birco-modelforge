@@ -1,0 +1,99 @@
+{
+ "id": "job-20261130T101422Z-cc70fb",
+ "title": "Human Skin Close-Up",
+ "at": "2026-11-30T20:04:44.029Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A material preview sphere and ground plane covered in a fine, streaky tan-brown noise pattern that reads more like sandstone, cork or fibrous paper than a close-up of human skin.",
+   "problems": [
+    {
+     "part": "Surface texture (sphere and plane)",
+     "problem": "The pattern is a fine, directional, fibrous grain like wood or brushed sand. It has no skin features such as pores, fine wrinkles, creases or vellus hair, so it does not read as human skin at close range.",
+     "severity": "major"
+    },
+    {
+     "part": "Shading across the sphere",
+     "problem": "The surface looks dry, matte and flat-lit, with no subsurface scattering or warm translucency at the terminator and edges. There is also no subtle oily specular sheen, so it looks like stone or cardboard rather than flesh.",
+     "severity": "major"
+    },
+    {
+     "part": "Colour (whole material)",
+     "problem": "The colour is a uniform muted grey-brown with no natural skin tone variation, such as redder areas, blotches or slight blue and yellow undertones. This makes it look lifeless.",
+     "severity": "major"
+    },
+    {
+     "part": "Texture scale (sphere and plane)",
+     "problem": "The noise is so fine and even that it becomes visual grain and looks almost the same from every view. There is no larger-scale structure to suggest a close-up skin surface.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ground plane",
+     "problem": "The plane uses the same texture as the sphere, so the preview has no neutral contrast. It also makes the material harder to judge at the grazing angle of the side views.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The geometry and preview setup are clean, but the material itself does not look like human skin. It reads as a fine sandy or fibrous surface, with no pores, no wrinkles, no subsurface scattering and no natural colour variation. Rework the texture maps and shader for skin before this goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "textured sphere on a flat plane",
+   "problems": [
+    {
+     "part": "entire model",
+     "problem": "Primitive sphere rather than a realistic human skin close-up structure or macro patch",
+     "severity": "major"
+    },
+    {
+     "part": "material",
+     "problem": "Appears as uniform noise texture lacking skin features like pores, wrinkles, and subsurface scattering",
+     "severity": "major"
+    }
+   ],
+   "summary": "The model is a basic textured sphere rather than an actual close-up representation of human skin."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "The model reads as a simple sphere on a plane with a uniform, slightly noisy texture, but does not convincingly resemble human skin in close-up.",
+   "problems": [
+    {
+     "part": "sphere surface",
+     "problem": "Texture is too uniform and lacks the fine detail, pores, and color variation characteristic of human skin.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere surface",
+     "problem": "No visible features such as pores, hair follicles, or subtle color shifts that are typical in a human skin close-up.",
+     "severity": "major"
+    },
+    {
+     "part": "material/texture",
+     "problem": "Material appears matte and flat, without the subsurface scattering or slight sheen expected of skin.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The model does not convincingly represent human skin in close-up. The texture is too uniform and lacks the detail and complexity of real skin. Consider adding high-resolution textures with pores, subtle color variations, and appropriate material properties to better mimic human skin."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "09679160e176b75a705203bd2cbf98d7e0592995ae234ea0ab1a18f405b39d8d",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

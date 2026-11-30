@@ -1,0 +1,94 @@
+{
+ "id": "job-20261130T095140Z-a7d261",
+ "title": "Green Reptile Skin Scales",
+ "at": "2026-11-30T20:04:23.283Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A material preview (sphere on a plane) covered in fine green-and-white random speckle noise, reading as static or lichen rather than green reptile scales.",
+   "problems": [
+    {
+     "part": "Overall surface pattern (sphere and plane, all views)",
+     "problem": "There is no scale structure. No overlapping, hexagonal or rounded scale cells are visible, only random pixel-level speckle noise, so the material does not read as reptile skin.",
+     "severity": "major"
+    },
+    {
+     "part": "Colour (sphere and plane)",
+     "problem": "About half the surface is pale grey/white speckles mixed with saturated green. The result looks washed out and salt-and-pepper rather than a coherent green reptile hide with darker crevices between scales.",
+     "severity": "major"
+    },
+    {
+     "part": "Surface relief (sphere silhouette and shading, front/side/rear views)",
+     "problem": "No visible bump or normal depth. The sphere silhouette is perfectly smooth and the shading shows no raised scales or grooves, so the material looks flat.",
+     "severity": "major"
+    },
+    {
+     "part": "Texture scale (plane in three-quarter view, sphere edges)",
+     "problem": "The pattern is very high-frequency and shimmers or aliases into noise at grazing angles near the sphere rim and across the plane. The tiling scale is far too small for scales to be readable.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The material shows only random green-and-white noise with no scale shapes, darker gaps or surface relief, so it does not look like green reptile skin. Rebuild it with a clear scale pattern (e.g. Voronoi or hex cells), a darker green crevice colour, and bump or normal detail at a larger, readable scale."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "textured sphere and plane with green procedural noise",
+   "problems": [
+    {
+     "part": "surface texture",
+     "problem": "Appears as noisy green-and-white static without distinct reptile scale definition, variation, or depth",
+     "severity": "major"
+    },
+    {
+     "part": "geometry",
+     "problem": "Presented purely on a primitive sphere and plane with noticeable UV pinching at the poles",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The material lacks anatomical reptile scale features and presents as high-frequency procedural noise on primitive shapes."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "The model reads as a sphere on a plane with a green and white noise-like texture, but does not convincingly resemble reptile skin scales.",
+   "problems": [
+    {
+     "part": "sphere and plane (all surfaces)",
+     "problem": "Texture appears as random green and white noise, not as scales; lacks the characteristic pattern, shape, and relief of reptile skin.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere and plane (all surfaces)",
+     "problem": "No visible bump, normal, or displacement mapping to give the illusion of scale depth or surface variation.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere and plane (all surfaces)",
+     "problem": "Uniformity of the pattern makes it look artificial and not organic or natural like reptile skin.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The current texture does not resemble reptile skin scales and instead looks like random noise. Consider using a more organic, scale-like pattern and adding surface detail with bump or normal maps. The model needs significant improvement to match its intended purpose."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "a685fd904ed9bf8804f27391e563e3ba4d55f4faca4847ca62de7df6edb01fcf",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
