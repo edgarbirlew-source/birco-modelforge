@@ -1,0 +1,146 @@
+{
+ "name": "Loose Gravel",
+ "class": "concrete",
+ "tile_m": 1.0,
+ "resolution": "2k",
+ "source_px": 1024,
+ "normal_convention": "OpenGL (+Y)",
+ "color_space": {
+  "basecolor": "sRGB",
+  "other": "linear"
+ },
+ "flags": {
+  "opacity": false,
+  "transmission": false,
+  "emissive": false,
+  "subsurface": false
+ },
+ "maps": {
+  "mat_basecolor_1k.png": {
+   "map": "basecolor",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "ba63a06cca979bf7cea54b8984bdc188e33b0ba493dfacabbec07dc9e133c84e",
+   "bytes": 2283314
+  },
+  "mat_normal_1k.png": {
+   "map": "normal",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "a6e85d1efd6e723c3dc05af1d0d6a673a21c06eaa6038f73bf6167d91dd8c38f",
+   "bytes": 1212798
+  },
+  "mat_roughness_1k.png": {
+   "map": "roughness",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "ea112a1170675f10f7808c40b3398d461d5e9f9e5929d0cc0dea4b57e61af818",
+   "bytes": 555442
+  },
+  "mat_metallic_1k.png": {
+   "map": "metallic",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "c8b6bb3e837f846489438b47ae42f3960b820a17095ea66df3c5fa00fcd60665",
+   "bytes": 1097
+  },
+  "mat_ao_1k.png": {
+   "map": "ao",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "3c65d7f5ff96267a50d36e2fc1431fce0ef1428fe29a5092990f732fccd50911",
+   "bytes": 291048
+  },
+  "mat_height_1k.png": {
+   "map": "height",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "0ae8825f7c0efea07819110461ee8751dd65a61d55892049b0d24da9c6bbd34e",
+   "bytes": 1683686
+  },
+  "mat_basecolor_2k.png": {
+   "map": "basecolor",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "0a7b350552864a8a5247e7bede29c35d8adb020b9694002ab98cd4ff79594bf4",
+   "bytes": 6612340
+  },
+  "mat_normal_2k.png": {
+   "map": "normal",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "c27b6324a97b7b22c9371352b914d52debfbbe940e7fcf538bf4062a45faefa1",
+   "bytes": 3496659
+  },
+  "mat_roughness_2k.png": {
+   "map": "roughness",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "31a5c5007fd6e5b68d93a179c819ca8a484ac110ea58b68085c807db22c1df12",
+   "bytes": 1615141
+  },
+  "mat_metallic_2k.png": {
+   "map": "metallic",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "e7e746011b4aa5eb384e36b062d5d0689172afe30d3a2e0a40cd35696ea12d0b",
+   "bytes": 4145
+  },
+  "mat_ao_2k.png": {
+   "map": "ao",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "f2dd172b0bbebdadbe6069e0eeb8e8eff1bf1ee6c8adac904c4583d9edd82eaf",
+   "bytes": 937213
+  },
+  "mat_height_2k.png": {
+   "map": "height",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "33b53b10f3696dcb21f56830c84b8d7eb4723fc148dae63816703e18838bbdfc",
+   "bytes": 6250541
+  }
+ },
+ "height_range_m": 0.01429,
+ "preview": "preview.glb (2 m plane + 1 m sphere, 1k maps, UV 1 = 1.000 m)",
+ "derived_by": "engine/materials/derive_pbr.py (deterministic)",
+ "checks": [
+  {
+   "name": "Base colour tiles without a seam",
+   "pass": true,
+   "detail": "seam step 1.05x a normal pixel step (was 1.05x before)"
+  },
+  {
+   "name": "Normal map tiles without a seam",
+   "pass": true,
+   "detail": "1.45x"
+  },
+  {
+   "name": "Maps for every tier up to 2k",
+   "pass": true,
+   "detail": "1k, 2k"
+  },
+  {
+   "name": "Native resolution",
+   "pass": null,
+   "detail": "base colour generated at 1024 px; larger tiers are upsampled, not new detail"
+  },
+  {
+   "name": "Physical values",
+   "pass": null,
+   "detail": "roughness and metallic are concrete class defaults shaped by the image, not measured"
+  }
+ ]
+}
