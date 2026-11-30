@@ -1,0 +1,16 @@
+[    0.0] STATUS running unpacking job
+[    0.0] STATUS running waiting for job upload
+[   14.0] STATUS running unpacking job
+[   14.0] STATUS running checking the GPU
+[   16.0] CUDA ok: NVIDIA GeForce RTX 3090, torch 2.4.1+cu124
+[   16.0] STATUS running installing diffusers
+[   16.0] $ pip install -q "diffusers==0.31.0" "transformers==4.48.3" "accelerate==1.2.1" "huggingface-hub==0.27.1" safetensors
+[   26.6] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 24.2 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+
+[   28.4] STATUS running loading SDXL base 1.0
+[   46.9] circular padding on 115 conv layers
+[   46.9] STATUS running drawing the base colour
+[   57.8] STATUS done finished

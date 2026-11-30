@@ -1,0 +1,36 @@
+{
+ "id": "app_20261130T131924Z-a3d213_a1",
+ "model": "material_sdxl",
+ "images": [],
+ "device": "gpu",
+ "gpu_attempt": 1,
+ "max_pod_s": 1800,
+ "seed": 1234,
+ "prompt": "make fresh snow",
+ "name": "Fresh Snow",
+ "material": {
+  "res": "2k",
+  "tile_m": 2,
+  "class": "generic"
+ },
+ "source": "ModelForge material build 20261130T131924Z-a3d213: owner's words \"make fresh snow\"; 2k, one tile = 2 m, class generic.",
+ "app_build": {
+  "id": "20261130T131924Z-a3d213",
+  "name": "Fresh Snow",
+  "kind": "material",
+  "purpose": null,
+  "instruction": "make fresh snow",
+  "faces": null,
+  "views": null,
+  "attempt": 1,
+  "type": "material",
+  "material": {
+   "res": "2k",
+   "tile_m": 2,
+   "class": "generic"
+  },
+  "rig": null,
+  "folder": "PDF 17 Universal Materials and Textures/Ground",
+  "photos": []
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "job": {
+  "id": "app_20261130T131924Z-a3d213_a1",
+  "model": "material_sdxl",
+  "images": [],
+  "device": "gpu",
+  "gpu_attempt": 1,
+  "max_pod_s": 1800,
+  "seed": 1234,
+  "prompt": "make fresh snow",
+  "name": "Fresh Snow",
+  "material": {
+   "res": "2k",
+   "tile_m": 2,
+   "class": "generic"
+  },
+  "source": "ModelForge material build 20261130T131924Z-a3d213: owner's words \"make fresh snow\"; 2k, one tile = 2 m, class generic.",
+  "app_build": {
+   "id": "20261130T131924Z-a3d213",
+   "name": "Fresh Snow",
+   "kind": "material",
+   "purpose": null,
+   "instruction": "make fresh snow",
+   "faces": null,
+   "views": null,
+   "attempt": 1,
+   "type": "material",
+   "material": {
+    "res": "2k",
+    "tile_m": 2,
+    "class": "generic"
+   },
+   "rig": null,
+   "folder": "PDF 17 Universal Materials and Textures/Ground",
+   "photos": []
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":19.7577156345}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":19.7577156345}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":19.7577156345,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [
+  "COMMUNITY: graphql create: no instances available (NVIDIA GeForce RTX 3090: graphql: There are no longer any instances available with the requested specifications. Please "
+ ],
+ "cloud": "SECURE",
+ "pod_id": "vh6pe9wkyzvfsn",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "usd_per_hour": 0.5,
+ "job_uploaded_s": 49.1,
+ "device": "NVIDIA GeForce RTX 3090",
+ "model": "stabilityai/stable-diffusion-xl-base-1.0",
+ "licence": "CreativeML Open RAIL++-M",
+ "prompt": "seamless tileable texture of make fresh snow, generic, flat orthographic top-down photograph, evenly lit diffuse light, no shadows, physically based albedo, real-world scale about 2 m across, highly detailed, sharp",
+ "negative": "perspective, vanishing point, shadow, cast shadow, vignette, lighting gradient, highlight, glare, reflection of a room, object, furniture, person, text, watermark, logo, border, frame, seam, blurry, lowres",
+ "seamless": "circular padding (UNet + VAE)",
+ "px": 1024,
+ "gen_s": 43.7,
+ "pod_total_s": 57.8,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 124.8,
+ "cost_usd_estimate": 0.0173,
+ "finished_utc": "2026-11-30T13:47:06Z"
+}
