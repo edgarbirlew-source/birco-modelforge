@@ -48,7 +48,8 @@ jobs:
         working-directory: host
       - run: node test.mjs
         working-directory: host
-      - run: node test-builds.mjs   # Uploads screen builds: instruction reading (word reader + Claude against a fake API), queue, builder inbox, result, retry, real-size scaling
+      - run: python3 -m pip install -q numpy pillow   # test-builds derives a material's maps (engine/materials/derive_pbr.py)
+      - run: node test-builds.mjs   # Uploads screen builds: instruction reading (word reader + Claude against a fake API), queue, builder inbox, result, retry, real-size scaling; category folders, material maps, auto-rig copy, Approve / Deny
         working-directory: host
       - run: node test-connect.mjs   # BIRCO-APPLINK-HUB v1 + BIRCO-ASK v1 (Connect, ask API, company A vs B)
         working-directory: host

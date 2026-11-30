@@ -126,6 +126,8 @@ def pack(d):
             job['images'] = [ren.get(f, f) for f in job['images']]
         if 'views' in job:
             job['views'] = {k: ren.get(f, f) for k, f in job['views'].items()}
+        if job.get('model') == 'material_sdxl':   # PDF 17 material masters (seamless base colour)
+            add('pod_material.py', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pod_material.py'), 'rb').read())
         if job.get('model') == 'trellis2':
             add('pod_trellis2.py', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pod_trellis2.py'), 'rb').read())
         add('job.json', json.dumps(job).encode())
@@ -140,7 +142,7 @@ def run(jid, d):
     pod = None; t0 = time.time(); meta = {'job': job, 'key_check': KEY_CHECK}
     try:
         mvs = job.get('model') in ('colmap_mvs', 'gs2d')   # big jobs: raw photos in chunks, long pod life
-        max_s = min(int(job.get('max_pod_s', MAX_POD_S)), 10800) if mvs else MAX_POD_S
+        max_s = min(int(job.get('max_pod_s', MAX_POD_S)), 10800) if mvs else min(int(job.get('max_pod_s', MAX_POD_S)), MAX_POD_S)   # a material job asks for a shorter life (30 min)
         guard = min(float(job.get('spend_guard_usd', SPEND_GUARD_USD)), 3.0) if mvs else SPEND_GUARD_USD
         code = base64.b64encode(open(os.path.join(os.path.dirname(__file__), {'colmap_mvs': 'pod_colmap.py', 'gs2d': 'pod_2dgs.py'}.get(job.get('model'), 'pod_job.py')), 'rb').read()).decode()
         # RunPod's create call fails on large env values, so the job is uploaded to the pod once it is up
@@ -210,7 +212,7 @@ def run(jid, d):
             print(jid, round(time.time() - t0), st.get('state'), st.get('step'), flush=True)
             if st.get('state') in ('done', 'failed'):
                 break
-        for f in ['status.json', 'log.txt', 'meta.json', 'mesh.glb', 'mesh_raw.glb', 'mesh_reduced.glb', 'textured.glb', 'input_seen.png',
+        for f in ['status.json', 'log.txt', 'meta.json', 'albedo.png', 'mesh.glb', 'mesh_raw.glb', 'mesh_reduced.glb', 'textured.glb', 'input_seen.png',
                   'input_seen_front.png', 'input_seen_left.png', 'input_seen_back.png', 'input_seen_right.png', 't2_results.json'] + \
                  ['gs_build.ply', 'gs_all.ply'] + ['gs_maps_%s_%d.npz' % (t, i) for t in ('build', 'all') for i in range(8)] + [ 'sparse.tgz', 'dense_sparse.tgz', 'raw_matches.json', 'fused_build.npz', 'fused_all.npz'] + ['depth_part%d.npz' % i for i in range(12)] + \
                  ['t2_%d%s' % (i, s) for i in range(len(job.get('images', []))) for s in ('.glb', '_input_seen.png')]:
