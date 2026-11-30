@@ -10,10 +10,10 @@ POLICE lettering, SCHOOL BUS lettering, racing numbers and blank plates stay. Th
 |---|---|---|
 | Police Interceptor (v5 and v6) | Door star and its ring | Renamed `badge__emblem__kit_livery_star` and `badge__emblem__kit_livery_star_ring`. POLICE lettering stays. |
 | Comet (v3.3 and v3.4) | Hood and deck "Comet" script, side letters, deck emblem | Renamed onto `badge__script__` and `badge__emblem__`. |
-| Boss 429 v7 | "BOSS 429" fender script | Renamed `badge__script__decal_boss429`. |
-| F-350 C15 (draft) | Fender "F-350", door discs, SUPER DUTY letters, Ford oval | Renamed onto `badge__script__` and `badge__emblem__`, including `grille_4`–`grille_7`. |
+| Boss 429 v7 | "BOSS 429" fender script (`decal_boss429`) | Left in the live file. A rename would make Perceptifx re-check it, and it already fails the mesh and paint rules (450k triangles, unpainted front). Game export still strips that node. |
+| F-350 C15 (draft) | Fender "F-350", door discs, SUPER DUTY letters, Ford oval | Left in the live file for the same reason (529k triangles, unpainted rear). Game export still strips `badges_c15_*`, `badges_*` and `grille_4`–`grille_7`. |
 | Edgar's Dually | A mesh still named `badges` | Renamed `badge__badge__badges`. |
-| GT40 G6 | Two Gulf logos and four number roundels baked in the paint atlas | Painted out of the body image and copied onto six `badge__decal` cards. Tail lamps were left. Body vertex positions are unchanged. |
+| GT40 G6 | Two Gulf logos and four number roundels baked in the paint atlas | Detected. Not written into the live file: the decal cards sit on the body and do not take paint, so Perceptifx PFX-M04 fails (front 45% unpainted), and the gauge texture already fails PFX-M06. The paint-out trial is in the photos below. Tail lamps were not marks. |
 | Every other library vehicle (hot rod, monster, bus, muscle cars, vans, bikes, boats, aircraft, exotics, …) | None | Blank plates and racing numbers were not treated as maker badges. The approved hot rod file was not rewritten. |
 
 ## Shipped Cross Country Chaos files

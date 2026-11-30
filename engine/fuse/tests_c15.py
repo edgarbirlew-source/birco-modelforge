@@ -151,8 +151,8 @@ SYM = dict(hood=('hood_0', 'hood_0'), fender_tops=('fender_top_L', 'fender_top_R
            grille_frame_bars_insert=(('grille_0', 'grille_1', 'grille_2', 'grille_3'),) * 2,
            bumper=(('bumper_F_0', 'bumper_F_hoop', 'bumper_F_mount'),) * 2, front_wheels=('wheel_FL_', 'wheel_FR_'), rear_wheels=('wheel_RL_', 'wheel_RR_'),
            front_flares=('flare_FL', 'flare_FR'), rear_flares=('flare_RL', 'flare_RR'), arch_liners=('arch_liner_FL', 'arch_liner_FR'),
-           steps=('step_L', 'step_R'), door_badges=('badge__emblem__badges_c15_door_L', 'badge__emblem__badges_c15_door_R'),
-           grille_oval=(('badge__emblem__grille_5', 'badge__emblem__grille_6'),) * 2)
+           steps=('step_L', 'step_R'), door_badges=('badges_c15_door_L', 'badges_c15_door_R'),
+           grille_oval=(('grille_5', 'grille_6'),) * 2)
 SYM_REPORTED = dict(lettering='grille_4 (SUPER DUTY), grille_7 (Ford script) and the F-350 fender badges read the right way on '
                               'both sides, so they are not mirror images', lamp_mount_pins='built against each side\'s own C13 body, '
                               'which is not exactly symmetric (C14 report)')

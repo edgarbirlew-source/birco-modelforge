@@ -896,8 +896,9 @@ function setMode(m){mode=m;document.getElementById('clay').classList.toggle('on'
 function applyMode(){for(const p of parts){p.material=mode==='clay'?CLAY:p.userData.mat;}   /* the picked part glows (looks overlay), so its own look stays visible */scene.traverse(o=>{if(o.material&&'wireframe' in o.material)o.material.wireframe=wire;});}
 /* badge layer: badge__ nodes (emblems, logos, brand script, grille badges, plate text). On by default; a game export removes them. */
 let showBadges=true;
-function isBadgeObj(o){let p=o;while(p&&p!==root){if(/^badge__/i.test(p.name||''))return true;p=p.parent;}return false;}
-function applyBadges(){const btn=document.getElementById('badges');if(!btn)return;let n=0;if(root)root.traverse(o=>{if(o.isMesh&&isBadgeObj(o)){n++;o.visible=showBadges;}});
+function isBadgeName(name){const n=(name||'').toLowerCase();if(n.startsWith('badge__'))return true;if(/decal_boss|livery_star|plate_(text|char|letter|digit|glyph)|licen[cs]e_text/.test(n))return true;const t=n.split(/[^a-z0-9]+/);return t.includes('script')||t.includes('emblem')||t.includes('logo')||t.includes('crest')||t.includes('marque')||t.includes('badge')||t.includes('badges');}
+function isBadgeObj(o){let p=o;while(p&&p!==root){if(isBadgeName(p.name))return true;p=p.parent;}return false;}
+function applyBadges(){const btn=document.getElementById('badges');if(!btn)return;let n=0,f350=false;if(root)root.traverse(o=>{if(/badges_c15/i.test(o.name||''))f350=true;});if(root)root.traverse(o=>{const grille=f350&&/^grille_[4-7]$/i.test(o.name||'');if(o.isMesh&&(isBadgeObj(o)||grille)){n++;o.visible=showBadges;}});
   btn.disabled=!n;btn.classList.toggle('on',!!n&&showBadges);btn.setAttribute('aria-pressed',String(!!n&&showBadges));
   btn.title=n?(showBadges?'Badges on. Click to hide emblems, logos, brand script and plate text.':'Badges hidden. Click to show them. A game export leaves this layer off.'):'This model has no badge layer';}
 document.getElementById('badges').onclick=()=>{if(document.getElementById('badges').disabled)return;showBadges=!showBadges;applyBadges();};

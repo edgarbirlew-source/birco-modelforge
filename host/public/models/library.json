@@ -2758,7 +2758,7 @@
    "kind": "vehicle",
    "use": "preview",
    "glb": "../workbench/data/gt40_g6_lod0.glb",
-   "sha256": "ddd11524c5ab3f13730bbf52efef7fc7ecc99f3c7fdceeb147badfb9b86c30c2",
+   "sha256": "1b84c95f79c494f39c96ea6ada449ef4b96b2b161cd42235820d79aabf714509",
    "thumb": "img/gt40_g6.jpg",
    "photos": [
     "img/gt40_g6.jpg"
@@ -2794,7 +2794,7 @@
    "kind": "vehicle",
    "use": "preview",
    "glb": "../workbench/data/candidate_c15.glb",
-   "sha256": "fab61831659b24f5c7e826159e691a68425426c23670eef9cef27d0503ed93d6",
+   "sha256": "0cd615915dba40e0f3426aed85fc21dbb180d46faee95de14e06c7fbfe3cd575",
    "thumb": "img/f350_c15.jpg",
    "photos": [
     "img/f350_c15.jpg"
@@ -3107,7 +3107,7 @@
    "title": "Boss 429 Mustang v7 ('69 identity pass)",
    "date": "2026-11-28",
    "glb": "data/boss429_v7.glb",
-   "sha256": "7d11b6d51664e31aa4d315f6e9cae518305cfd914a4eb9efd84e4803f3e4f89a",
+   "sha256": "acd9e4765dc044387a19d183cfb2354b83dec77b2c68ec2a74ccc2a94ed23470",
    "thumb": "img/boss429_v7_thumb.jpg",
    "photos": [
     "img/boss429_v7_photos_v6_v7.jpg",

@@ -235,8 +235,9 @@ document.getElementById('porig').onclick=()=>{paintUI();applyPaint();};
 // Colour / Clay / Wireframe
 let vmode='col';const CLAY=new THREE.MeshStandardMaterial({color:0xbdb6ab,roughness:0.62,metalness:0}),WIRE=new THREE.MeshBasicMaterial({color:0x22324a,wireframe:true});
 let showBadges=true;
-function isBadgeObj(o){let p=o;while(p){if(/^badge__/i.test(p.name||''))return true;p=p.parent;}return false;}
-function applyBadges(){const btn=document.getElementById('badges');if(!btn)return;let n=0;for(const m of meshes){if(isBadgeObj(m)){n++;m.visible=showBadges;}}
+function isBadgeName(name){const n=(name||'').toLowerCase();if(n.startsWith('badge__'))return true;if(/decal_boss|livery_star|plate_(text|char|letter|digit|glyph)|licen[cs]e_text/.test(n))return true;const t=n.split(/[^a-z0-9]+/);return t.includes('script')||t.includes('emblem')||t.includes('logo')||t.includes('crest')||t.includes('marque')||t.includes('badge')||t.includes('badges');}
+function isBadgeObj(o){let p=o;while(p){if(isBadgeName(p.name))return true;p=p.parent;}return false;}
+function applyBadges(){const btn=document.getElementById('badges');if(!btn)return;let n=0,f350=false;for(const m of meshes)if(/badges_c15/i.test(m.name||''))f350=true;for(const m of meshes){const grille=f350&&/^grille_[4-7]$/i.test(m.name||'');if(isBadgeObj(m)||grille){n++;m.visible=showBadges;}}
   btn.disabled=!n;btn.classList.toggle('on',!!n&&showBadges);btn.title=n?(showBadges?'Badges on. Click to hide emblems, logos, brand script and plate text.':'Badges hidden. Click to show them. A game export leaves this layer off.'):'This model has no badge layer';}
 document.getElementById('badges').onclick=()=>{if(document.getElementById('badges').disabled)return;showBadges=!showBadges;applyBadges();};
 function applyMode(){for(const m of meshes){if(!('mat0' in m.userData))m.userData.mat0=m.material;m.material=vmode==='clay'?CLAY:vmode==='wire'?WIRE:m.userData.mat0;}
