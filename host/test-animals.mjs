@@ -57,3 +57,11 @@ test('page wiring: data-feature keys, problem-report endpoint, reached from Mode
   assert.ok(readFileSync('public/models/index.html', 'utf8').includes('id="animal-lib" href="/animals/"'), 'Models links the Animal library');
   assert.ok(html.includes('/mf-switcher.js') && js.includes('window.mfSwitcher('), 'Previous / Next and search over the viewer');
 });
+test('options float on the 3D view (Edgar 2026-11-30): Workbench menu and Animal library tabs open over the viewer', () => {
+  const dock = readFileSync('public/mf-dock.js', 'utf8'), wb = readFileSync('public/workbench/index.html', 'utf8'), an = readFileSync('public/animals/index.html', 'utf8');
+  assert.ok(dock.includes('window.mfDock') && dock.includes('mfd-fly') && dock.includes('position:sticky'), 'dock: buttons on the view, tray over it, view pinned');
+  for (const k of ['paint', 'closet', 'moves', 'face', 'look', 'view', 'model', 'fix', 'parts']) assert.ok(wb.includes(`key:'${k}'`), 'Workbench dock item ' + k);
+  assert.ok(wb.includes('/mf-dock.js') && wb.includes('pin:true'), 'Workbench loads the dock and pins the view');
+  for (const k of ['moves', 'faces', 'look', 'tex', 'stats', 'export', 'vers', 'fix']) assert.ok(an.includes(`it('${k}'`), 'Animal library dock item ' + k);
+  assert.ok(an.includes('/mf-dock.js') && an.includes('tabs.hidden=true'), 'Animal library tabs move onto the view');
+});

@@ -443,6 +443,34 @@ figcaption{font-size:.84rem;color:var(--muted)}
 <style>.truck-reports{display:grid;gap:22px}select{max-width:100%}</style>
 <link rel="stylesheet" href="/mf-mobile.css?v=20261123"><script src="/mf-mobile.js?v=20261129g" defer></script><script src="/mf-shell.js?v=20261128" defer></script>
 <link rel="stylesheet" href="/mf-corrections.css?v=20261129v"><script src="/mf-corrections.js?v=20261129t"></script><script src="/mf-voice.js?v=20261130a" defer></script><script src="/mf-remove.js?v=20261128"></script>
+<script src="/mf-dock.js?v=20261130a"></script>
+<script>/* Options float on the 3D view (Edgar 2026-11-30): the menu rows open in a tray over the view, the big panels open
+   under the view, which stays pinned on screen, so every change shows on the model while you pick it. */
+window.mfWhen(()=>{const v=document.getElementById('view');return v&&v.parentElement.classList.contains('mf-stage')&&v.parentElement;},stage=>{
+  const $=id=>document.getElementById(id),row=id=>$(id)?.closest('.wb-mrow')||null,vis=id=>{const e=$(id);return !!e&&!e.hidden&&!!e.childElementCount;};
+  const look=row('clay'),view=document.querySelector('[data-v]')?.closest('.wb-mrow'),moves=row('moremoves'),model=row('rigit');
+  let dock;
+  dock=window.__mfDock=window.mfDock({stage,pin:true,watch:document.querySelector('.wrap')||document.body,
+    left:[
+      {key:'paint',icon:'🎨',label:'Paint',title:'Paint and colour: the whole model or one part',onTap:()=>{const b=$('wbpaint-open');const was=!$('wbpaint').hidden;b.click();if(!was)setTimeout(()=>dock.reveal($('wbpaint')),120);},
+        state:()=>({disabled:$('wbpaint-open').disabled,on:!$('wbpaint').hidden})},
+      {key:'closet',icon:'👕',label:'Closet',onTap:()=>dock.reveal($('outfit')),
+        state:()=>({disabled:$('wbcloset').disabled||$('outfit').hidden,title:$('wbcloset').title})},
+      {key:'moves',icon:'🏃',label:'Moves',content:moves,title:'Play the moves this model has'},
+      {key:'face',icon:'🙂',label:'Face',onTap:()=>dock.reveal($('face-rig')),title:'Face: talk, smile, blink',
+        state:()=>({disabled:!vis('face-rig'),title:vis('face-rig')?'Face: talk, smile, blink':'This model has no face controls'})}],
+    right:[
+      {key:'look',icon:'◐',label:'Look',content:look,title:'Clay, materials, wireframe'},
+      {key:'view',icon:'🎥',label:'View',content:view,title:'Camera: 3/4, side, front, rear, top'},
+      {key:'model',icon:'⚙',label:'Model',content:model,title:'Rig it, vehicle viewer, delete, open a file'},
+      {key:'fix',icon:'✏️',label:'Fix it',content:$('mfc-slot'),title:'Edit with instructions or report a problem',state:()=>({disabled:$('mfc-slot').hidden})},
+      {key:'parts',icon:'🧩',label:'Parts',onTap:()=>dock.reveal($('part-controls')),title:'Parts: pick, move, scale and change the look of one part'}]});
+  const m=$('wb-menu');if(m&&!m.querySelector('button'))m.hidden=true;
+  stage.parentElement.style.alignContent='start';   /* the column is as tall as the Parts column: keep the view its own height */
+  /* Hair & clothes: show the closet just under the pinned view (not behind it) */
+  const cb=$('wbcloset');if(cb)cb.onclick=()=>dock.reveal($('outfit'));
+});
+</script>
 <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
 <script type="module">
 import * as THREE from 'three';
