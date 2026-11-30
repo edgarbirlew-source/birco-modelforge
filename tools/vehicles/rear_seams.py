@@ -18,7 +18,9 @@ Spec (JSON, metres, car frame: u = across, v = toward the REAR, z = up, origin =
    "lid":   {"v0": 1.55, "w": 0.62, "z_rear": 0.80, "r": 0.06},    # v0 = lid front edge, w = half width
    "bumper":{"z": 0.55, "wrap": 0.55},          # horizontal break at height z, wraps `wrap` m forward along the sides
    "gap": 0.0045, "depth": 0.009}
-Several bumper lines may be given as "bumpers": [...]. Omit "lid" for a car without a trunk (pickup, van, hatch).
+Several bumper lines may be given as "bumpers": [...]. "lid": {..., "rear_edge": false} leaves the lid open at the
+bottom: its sides run down the tail face to z_rear and end on the bumper break there (cars whose lid comes down between
+the tail lamps to the bumper cover, e.g. the S650 Mustang and Mustang GTD). Omit "lid" for a car without a trunk (pickup, van, hatch).
 
 Run (needs `pip install bpy`):  python3 tools/vehicles/rear_seams.py in.glb spec.json out.glb [--report r.json]
 """
@@ -193,6 +195,10 @@ def lid_path(car, L):
     if front is None or rear is None: raise SystemExit('lid front/rear section empty')
     # loop: front (u: -w -> +w), right side (+w) front -> rear, rear (u: +w -> -w), left side rear -> front
     R, Lf = sides[0], sides[1][::-1]
+    if L.get('rear_edge', True) is False:      # lid bottom edge is the bumper break: open U, ends meet that groove
+        P = np.vstack([sides[1][::-1], front, R])
+        P = resample(P, 0.004); P = smooth(P, min(max(2, int((rad / 0.004) ** 2 / 2)), 400))
+        return np.array([car.nearest(p)[0] for p in P]), False
     loop = np.vstack([front, R, rear, Lf])
     loop = resample(loop, 0.004)
     # fillet the corners: smooth in car-frame then snap back to the surface
