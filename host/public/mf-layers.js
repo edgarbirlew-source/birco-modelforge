@@ -131,7 +131,7 @@ export class OutfitPanel {
       const sk = []; o.traverse(m => { if (m.isSkinnedMesh) sk.push(m); });
       if (!sk.length || !host) continue;
       if (this.fitter && fit) {   /* dress room: refit the piece to this body (mf-dress.js) */
-        if (!sk.every(m => this.fitter.fit(m))) { this.status('An outfit piece could not be fitted to this body, so it was left out.'); continue; }
+        if (!sk.every(m => this.fitter.fit(m, o.userData.mf_layer))) { this.status('An outfit piece could not be fitted to this body, so it was left out.'); continue; }
         o.removeFromParent(); o.position.set(0, 0, 0); o.quaternion.identity(); o.scale.set(1, 1, 1);
         this.fitter.host.parent.add(o); o.visible = false; out.push(o); continue;
       }

@@ -177,10 +177,11 @@ export class Fitter {
     return out.copy(T.h).addScaledVector(T.e1, x * R).addScaledVector(T.d, y * R).addScaledVector(T.e2, z * R);
   }
   /* refit one skinned mesh of a closet piece onto the wearer; returns false if it cannot be */
-  fit(m) {
+  fit(m, layer = '') {
     const g = m.geometry.clone(), P = g.attributes.position, N = g.attributes.normal, I = g.attributes.skinIndex, W = g.attributes.skinWeight;
     if (!P || !I || !W) return false;
-    const have = this.rb.head, srcNames = m.skeleton.bones.map(b => canonUp(b));
+    /* only hair and hats follow the head and neck: a collar following a short neck would be laid over a big face (a stood-up bear's) */
+    const have = this.rb.head, srcNames = m.skeleton.bones.map(b => { const c = canonUp(b); return (c === 'head' || c === 'neck') && layer && layer !== 'hair' ? 'chest' : c; });
     const tgtNames = srcNames.map(a => a && resolve(have, a)), list = [], slot = {};
     for (const t of tgtNames) if (t && !(t in slot)) { slot[t] = list.length; list.push(t); }
     if (!list.length) return false;
