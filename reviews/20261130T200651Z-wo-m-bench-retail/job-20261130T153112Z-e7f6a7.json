@@ -1,0 +1,123 @@
+{
+ "id": "job-20261130T153112Z-e7f6a7",
+ "title": "Gondola Shelving Unit",
+ "at": "2026-11-30T20:08:24.732Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A grey multi-tier retail shelf with a rounded end cap. The surfaces are noisy and the proportions are long and low, so it only loosely matches a 1.8 m tall double-sided gondola with pegboard backs and white shelves.",
+   "problems": [
+    {
+     "part": "Front and rear faces (views 2 and 4)",
+     "problem": "The whole face is covered in heavy black-and-white salt-and-pepper speckle noise. It reads as a corrupted texture, not as pegboard or painted steel.",
+     "severity": "major"
+    },
+    {
+     "part": "Back panel",
+     "problem": "There is no pegboard. The central panel is plain grey slabs with dark seams, and no pegboard holes are visible anywhere.",
+     "severity": "major"
+    },
+    {
+     "part": "Overall proportions (views 1 and 3)",
+     "problem": "The unit is much longer than it is tall, roughly 2:1 in the side view. It should be about 1.8 m tall and 1.2 m long, so it reads as a low counter rack, not a tall gondola.",
+     "severity": "major"
+    },
+    {
+     "part": "Shelves",
+     "problem": "The shelves read as thin grey rounded rails and slabs with mirror-like streaky reflections. They do not look like flat white painted metal shelves, and the 'five shelves each side' layout is not clearly readable.",
+     "severity": "major"
+    },
+    {
+     "part": "End cap shelves (right side in views 1 and 3)",
+     "problem": "The shelf tips are lumpy and droop into tapered, melted-looking lips instead of having crisp shelf edges.",
+     "severity": "major"
+    },
+    {
+     "part": "Base deck (bottom in views 1 and 3)",
+     "problem": "The edges are ragged and noisy, with stray dark fragments and small coloured specks along the bottom kick plate.",
+     "severity": "minor"
+    },
+    {
+     "part": "End upright (view 1)",
+     "problem": "The vertical post where the end cap meets the shelves has blobby, uneven joins and a speckled surface.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model reads vaguely as store shelving, but it is not usable as a photorealistic gondola. The front and rear faces are covered in noise-like texture, there is no pegboard, the shelves are not white, and the end-cap shelves look melted. The proportions are also too long and low for a 1.8 m tall unit, so it needs regeneration or substantial cleanup before going into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A retail gondola shelving unit with end cap shelves.",
+   "problems": [
+    {
+     "part": "entire mesh",
+     "problem": "Severe surface noise, melted edges, and lack of crisp hard-surface geometry.",
+     "severity": "major"
+    },
+    {
+     "part": "shelves and back panels",
+     "problem": "Heavy speckled texture artifacts and missing pegboard detail.",
+     "severity": "major"
+    },
+    {
+     "part": "end cap shelves",
+     "problem": "Distorted, bloated contours and irregular alignment.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Asset displays scan-like noise, warped geometry, and corrupted textures unsuitable for a photorealistic hard-surface prop."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This reads as a double-sided shelving unit, but the materials and details do not convincingly match a photorealistic retail gondola.",
+   "problems": [
+    {
+     "part": "shelves and frame",
+     "problem": "The surfaces are overly rough and lumpy, lacking the smooth, powder-coated finish of real steel shelving. Edges are rounded and imprecise, giving a melted or stylized look rather than crisp manufactured metal.",
+     "severity": "major"
+    },
+    {
+     "part": "pegboard back panel",
+     "problem": "No visible pegboard holes or perforations; the back panel appears solid and does not match the typical retail pegboard look.",
+     "severity": "major"
+    },
+    {
+     "part": "materials and texturing",
+     "problem": "The material is uniformly gray and lacks the reflective, enamel-like quality of powder-coated steel. There is no sign of realistic wear, gloss, or color variation.",
+     "severity": "major"
+    },
+    {
+     "part": "shelf alignment",
+     "problem": "Some shelves appear slightly warped or uneven, especially visible from the side and rear views.",
+     "severity": "minor"
+    },
+    {
+     "part": "end cap",
+     "problem": "The end cap is not clearly defined or differentiated from the rest of the unit.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model has the basic shape of a gondola shelving unit but falls short of photorealism and retail accuracy. The surfaces are too rough and lack the crispness and detail of real steel shelving, and the pegboard panel is missing its characteristic holes. Improve the materials, add pegboard detail, and refine the shelf shapes for a more convincing result."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "1511039c78e76d7e217b5f6ced9b1a3060e3137a3b45659b6918ef025970cf25",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

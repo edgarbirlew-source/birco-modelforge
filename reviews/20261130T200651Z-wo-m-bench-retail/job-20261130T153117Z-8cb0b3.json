@@ -1,0 +1,118 @@
+{
+ "id": "job-20261130T153117Z-8cb0b3",
+ "title": "Checkout Counter",
+ "at": "2026-11-30T20:07:51.625Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Reads clearly as a retail checkout counter with oak top, POS monitor, card reader, open cubby and side impulse rack, but the surface quality is poor and the raised customer ledge is missing.",
+   "problems": [
+    {
+     "part": "Side and rear panels (views 2 and 4)",
+     "problem": "Heavy speckle noise of black, white and coloured dots across the white laminate, the oak top and the POS monitor. It looks like baked texture or point-cloud artifacts rather than a clean laminate finish.",
+     "severity": "major"
+    },
+    {
+     "part": "Impulse display rack products (right side)",
+     "problem": "The merchandise on the shelves is a blobby, melted mesh with smeared, noisy colours. No individual products can be read, and the shelf edges are lumpy.",
+     "severity": "major"
+    },
+    {
+     "part": "Raised customer transaction ledge",
+     "problem": "There is no raised ledge above the counter top. The top is a single flat oak slab. The only addition is a thin oak rail on the front panel, which reads as a handle or bumper rather than a ledge.",
+     "severity": "major"
+    },
+    {
+     "part": "POS monitor and card reader",
+     "problem": "The monitor stand and card reader are lumpy and fused when seen in side profile. The silhouettes are irregular, with noisy white flecks.",
+     "severity": "minor"
+    },
+    {
+     "part": "Open cubby / bagging shelf (front right of counter)",
+     "problem": "The cubby interior shows a blurry, streaked texture that looks like a baked reflection rather than a defined shelf surface. The shelf divider edges are uneven.",
+     "severity": "minor"
+    },
+    {
+     "part": "Side panel (view 4)",
+     "problem": "A blurred, blotchy patch in the panel's middle band with faint horizontal seam lines suggests texture projection errors.",
+     "severity": "minor"
+    },
+    {
+     "part": "Base / feet",
+     "problem": "Small dark lumps under the base read as indistinct feet or casters, and are partly fused with the floor line.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall layout is recognisable as a checkout counter and the proportions are reasonable. However, the surfaces are covered in speckle noise, the impulse rack contents are melted blobs, and the requested raised transaction ledge is missing. Clean up the textures, rebuild the merchandise and add a proper raised ledge before this goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "retail checkout counter",
+   "problems": [
+    {
+     "part": "POS terminal and card reader",
+     "problem": "Distorted, melted geometry and noisy silhouette",
+     "severity": "major"
+    },
+    {
+     "part": "impulse display rack",
+     "problem": "Melted items and unresolved shelf details with heavy noise",
+     "severity": "major"
+    },
+    {
+     "part": "counter body and surfaces",
+     "problem": "Extensive point-cloud noise and bake artifacts across panels",
+     "severity": "major"
+    }
+   ],
+   "summary": "Asset resembles a scan or noisy reconstruction with severely degraded surface definition, noisy textures, and blobby peripheral props."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This model reads as a retail checkout counter with a POS terminal, card reader, impulse rack, and bagging shelf, but the photorealism and material quality are lacking.",
+   "problems": [
+    {
+     "part": "POS terminal and card reader",
+     "problem": "Surfaces are lumpy and lack detail, with visible texture artifacts and poor definition, making them look unrealistic.",
+     "severity": "major"
+    },
+    {
+     "part": "Impulse display rack (shelves)",
+     "problem": "Products on the shelves are extremely low detail and blurry, with indistinct shapes and textures, breaking photorealism.",
+     "severity": "major"
+    },
+    {
+     "part": "Countertop and laminate surfaces",
+     "problem": "Surface finish is inconsistent, with visible noise and speckling, especially on the side and rear views.",
+     "severity": "major"
+    },
+    {
+     "part": "General materials",
+     "problem": "Materials do not convincingly represent laminate or oak; colors are flat and lack realistic reflectivity or grain.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The overall shape and layout of the checkout counter are correct, but the model falls short of photorealism due to poor surface quality, noisy textures, and indistinct details on key elements like the POS and impulse rack. Improve the material fidelity, clean up the surfaces, and add realistic detail to the accessories and products before release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "597f5a98451df0c691cfcb580afa015cd099a662365655c8c10c4aa738168862",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
