@@ -1,0 +1,99 @@
+{
+ "job": {
+  "id": "app_20261130T194530Z-7d98e3_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_0.png",
+   "back": "photo_2.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261130T194530Z-7d98e3: owner's instruction \"make a single flat square 1880s pressed tin ceiling tile, a thin flat sheet 60 cm by 60 cm and only 1 cm thick like a floor tile lying flat, embossed geometric floral relief pattern on the face, raised border edge, realistic aged silver-painted tin texture, not a cube, not a box for PDF 15 Historical and Cultural > Frontier Town 1880s\". Owner-uploaded photos; built from the front, back views together.",
+  "app_build": {
+   "id": "20261130T194530Z-7d98e3",
+   "name": "Pressed Tin Tile",
+   "kind": "object",
+   "purpose": "PDF 15 Historical and Cultural > Frontier Town 1880s",
+   "instruction": "make a single flat square 1880s pressed tin ceiling tile, a thin flat sheet 60 cm by 60 cm and only 1 cm thick like a floor tile lying flat, embossed geometric floral relief pattern on the face, raised border edge, realistic aged silver-painted tin texture, not a cube, not a box for PDF 15 Historical and Cultural > Frontier Town 1880s",
+   "size": {
+    "length_m": 0.6,
+    "basis": "owner said 60 cm by 60 cm, 1 cm thick, not measured"
+   },
+   "faces": 300000,
+   "views": {
+    "front": 0,
+    "back": 2
+   },
+   "attempt": 1,
+   "type": "model",
+   "material": null,
+   "rig": null,
+   "folder": "PDF 15 Historical and Cultural/Frontier Town 1880s",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T194530Z-7d98e3&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T194530Z-7d98e3&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T194530Z-7d98e3&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T194530Z-7d98e3&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":17.9811910844}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":17.9811910844}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":17.9811910844,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [
+  "COMMUNITY: graphql create: no instances available (NVIDIA GeForce RTX 3090: graphql: There are no longer any instances available with the requested specifications. Please "
+ ],
+ "cloud": "SECURE",
+ "pod_id": "82wv17120a9q3a",
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "usd_per_hour": 0.89,
+ "job_uploaded_s": 36.7,
+ "device": "NVIDIA GeForce RTX 4090",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 77.3,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 71.8,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 1542416,
+  "faces": 3084828,
+  "watertight": true,
+  "components": 1
+ },
+ "reduced_faces": 300000,
+ "texture_s": 353.8,
+ "texture_from": "front view",
+ "pod_total_s": 874.7,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 916.8,
+ "cost_usd_estimate": 0.2266,
+ "finished_utc": "2026-11-30T20:07:20Z"
+}

@@ -1,0 +1,101 @@
+{
+ "job": {
+  "id": "app_20261130T194600Z-fa5940_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_1.png",
+   "left": "photo_0.png",
+   "back": "photo_2.png",
+   "right": "photo_3.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261130T194600Z-fa5940: owner's instruction \"make a medical clinic exam room treatment table, padded exam table with adjustable backrest, pull-out step, storage drawers in the base and a paper roll holder at the head, light grey vinyl upholstery and white cabinet base, real-world size about 1.9 m long, 0.7 m wide and 0.8 m tall, photorealistic clinic materials\". Owner-uploaded photos; built from the front, left, back, right views together.",
+  "app_build": {
+   "id": "20261130T194600Z-fa5940",
+   "name": "Medical Exam Table",
+   "kind": "object",
+   "purpose": "Medical clinic exam room treatment table",
+   "instruction": "make a medical clinic exam room treatment table, padded exam table with adjustable backrest, pull-out step, storage drawers in the base and a paper roll holder at the head, light grey vinyl upholstery and white cabinet base, real-world size about 1.9 m long, 0.7 m wide and 0.8 m tall, photorealistic clinic materials",
+   "size": {
+    "length_m": 1.9,
+    "basis": "Owner said about 1.9 m long, 0.7 m wide and 0.8 m tall, not measured"
+   },
+   "faces": 300000,
+   "views": {
+    "front": 1,
+    "left": 0,
+    "back": 2,
+    "right": 3
+   },
+   "attempt": 1,
+   "type": "model",
+   "material": null,
+   "rig": null,
+   "folder": "PDF 19 Architectural Specialty Interiors/Medical Clinic",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T194600Z-fa5940&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T194600Z-fa5940&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T194600Z-fa5940&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T194600Z-fa5940&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":17.9811910844}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":17.9811910844}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":17.9811910844,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "qqibzkuvtmq50a",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "usd_per_hour": 0.22,
+ "job_uploaded_s": 31.4,
+ "device": "NVIDIA GeForce RTX 3090",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 62.7,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 132.5,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 939711,
+  "faces": 1879438,
+  "watertight": true,
+  "components": 2
+ },
+ "reduced_faces": 300000,
+ "texture_s": 247.9,
+ "texture_from": "front view",
+ "pod_total_s": 768.2,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 804.0,
+ "cost_usd_estimate": 0.0491,
+ "finished_utc": "2026-11-30T20:05:27Z"
+}

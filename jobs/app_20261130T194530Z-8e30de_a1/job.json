@@ -1,0 +1,68 @@
+{
+ "id": "app_20261130T194530Z-8e30de_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "left": "photo_0.png",
+  "back": "photo_2.png",
+  "right": "photo_3.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261130T194530Z-8e30de: owner's instruction \"make an 1880s Victorian horse-drawn hansom cab carriage, two-wheeled black lacquered enclosed cab with folding front doors, raised driver's seat at the back, large spoked wheels, shafts at the front, no horse, realistic painted wood, brass and leather textures for PDF 15 Historical and Cultural > Victorian Street 1880s\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261130T194530Z-8e30de",
+  "name": "Hansom Cab",
+  "kind": "vehicle",
+  "purpose": "PDF 15 Historical and Cultural > Victorian Street 1880s",
+  "instruction": "make an 1880s Victorian horse-drawn hansom cab carriage, two-wheeled black lacquered enclosed cab with folding front doors, raised driver's seat at the back, large spoked wheels, shafts at the front, no horse, realistic painted wood, brass and leather textures for PDF 15 Historical and Cultural > Victorian Street 1880s",
+  "size": {
+   "length_m": 4,
+   "basis": "typical 1880s Victorian hansom cab including shafts, without horse, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 1,
+   "left": 0,
+   "back": 2,
+   "right": 3
+  },
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 15 Historical and Cultural/Victorian Street 1880s",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T194530Z-8e30de&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T194530Z-8e30de&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T194530Z-8e30de&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T194530Z-8e30de&n=3"
+   }
+  ]
+ }
+}
