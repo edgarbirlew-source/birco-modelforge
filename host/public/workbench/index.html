@@ -82,6 +82,12 @@ figcaption{font-size:.84rem;color:var(--muted)}
            An item that does not apply to this model is greyed out (disabled), never hidden or moved. -->
       <div class="wb-menu" id="wb-menu" role="toolbar" aria-label="Workbench menu">
         <div class="wb-mrow"><span class="wb-ml">Look</span>
+          <button type="button" data-light="studio" class="on" title="Studio: the plain grey room">Studio</button>
+          <button type="button" data-light="forest" title="Outdoor photo: forest slope (Poly Haven, CC0)">Forest</button>
+          <button type="button" data-light="bridge" title="Outdoor photo: bridge, sunny (Poly Haven, CC0)">Bridge</button>
+          <button type="button" data-light="sky" title="Physical day sky">Day sky</button>
+          <button type="button" data-light="sunset" title="The same sky at sunset">Sunset</button>
+          <button type="button" data-light="overcast" title="The same sky, overcast">Overcast</button>
           <button id="wbpaint-open" type="button" class="wb-paint" title="Paint and colour: change the colour and finish of the whole model or of one part. The original colours are kept and come back with Reset.">🎨 Paint &amp; colour</button>
           <button id="wbcloset" type="button" disabled title="People built in layers: change hair, top, bottoms, shoes and accessories">👕 Hair &amp; clothes</button>
           <button id="clay" class="on">Clay</button><button id="mats">Materials</button><button id="wire">Wireframe</button>
@@ -462,7 +468,7 @@ window.mfWhen(()=>{const v=document.getElementById('view');return v&&v.parentEle
         state:()=>({disabled:!vis('face-rig'),title:vis('face-rig')?'Face: talk, smile, blink':'This model has no face controls'})},
       {key:'touch',icon:'🩹',label:'Touch up',onTap:()=>dock.reveal($('touchup')),title:'Touch up: fix skin colour, smooth lumps, fill small holes (saved as a new version)',state:()=>({disabled:$('touchup').hidden})}],
     right:[
-      {key:'look',icon:'◐',label:'Look',content:look,title:'Clay, materials, wireframe'},
+      {key:'look',icon:'◐',label:'Look',content:look,title:'Clay, materials, wireframe, and natural light'},
       {key:'view',icon:'🎥',label:'View',content:view,title:'Camera: 3/4, side, front, rear, top'},
       {key:'model',icon:'⚙',label:'Model',content:model,title:'Rig it, vehicle viewer, delete, open a file'},
       {key:'fix',icon:'✏️',label:'Fix it',content:$('mfc-slot'),title:'Edit with instructions or report a problem',state:()=>({disabled:$('mfc-slot').hidden})},
@@ -483,7 +489,10 @@ import { attachSay } from '/mf-say.js?v=20261130a';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { PartLooks, stampKeys } from '/mf-parts.js?v=20261129s';
+import { Sky } from 'three/addons/objects/Sky.js';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
+import { PRESETS, OUTDOOR, presetById, HDR_CAP, HDR_MAX_WIDTH } from '/mf-lights.mjs';
+import { PartLooks, stampKeys } from '/mf-parts.js?v=20261130a';
 import { kindOf } from '/mf-look.mjs';
 import { OutfitPanel } from '/mf-layers.js?v=20261130c';
 import { CreaturePaint } from '/mf-paint-ui.js?v=20261129b';
@@ -501,9 +510,56 @@ const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:
 R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;
 const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(35,16/9,0.05,200);const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;
 const css=getComputedStyle(document.documentElement);const setBg=()=>{scene.background=new THREE.Color(css.getPropertyValue('--view').trim()||'#f4f6f9')};setBg();
-scene.add(new THREE.HemisphereLight(0xffffff,0x444444,1.1));const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(5,8,-6);scene.add(sun);const fill=new THREE.DirectionalLight(0xffffff,0.7);fill.position.set(-6,3,5);scene.add(fill);
-const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
-const ground=new THREE.Mesh(new THREE.CircleGeometry(9,64),new THREE.MeshStandardMaterial({color:0x888888,roughness:1,transparent:true,opacity:.18}));ground.rotation.x=-Math.PI/2;scene.add(ground);
+const hemi=new THREE.HemisphereLight(0xffffff,0x444444,1.1);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(5,8,-6);scene.add(sun);
+const fill=new THREE.DirectionalLight(0xffffff,0.7);fill.position.set(-6,3,5);scene.add(fill);
+const pm=new THREE.PMREMGenerator(R);pm.compileEquirectangularShader();
+const envStudio=pm.fromScene(new RoomEnvironment(),0.04).texture;
+scene.environment=envStudio;
+const ground=new THREE.Mesh(new THREE.CircleGeometry(1,64),new THREE.MeshStandardMaterial({color:0x888888,roughness:1,transparent:true,opacity:.18}));ground.rotation.x=-Math.PI/2;scene.add(ground);
+/* Natural light (the vehicle viewer's outdoor photos and physical sky). Studio above is unchanged. */
+const sky=new Sky();sky.scale.setScalar(1000);sky.frustumCulled=false;
+const skyScene=new THREE.Scene();skyScene.add(sky);
+const skyGround=new THREE.Mesh(new THREE.CircleGeometry(400,64),new THREE.MeshStandardMaterial({color:0x8d8a84,roughness:0.95}));skyGround.rotation.x=-Math.PI/2;skyGround.position.y=-0.01;skyScene.add(skyGround);
+const skyHemi=new THREE.HemisphereLight(0xffffff,0x555555,1);skyScene.add(skyHemi);
+const HDRI=Object.create(null),SKYENV=Object.create(null);
+const rgbe=new RGBELoader().setDataType(THREE.FloatType);
+function hdriSun(t){const {data,width:w,height:h}=t.image;let best=-1,bi=0;for(let y=0;y<h/2;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4,l=data[i]*0.2126+data[i+1]*0.7152+data[i+2]*0.0722;if(l>best){best=l;bi=y*w+x;}}
+  const px=bi%w,py=Math.floor(bi/w),el=(0.5-(py+0.5)/h)*Math.PI,ph=((px+0.5)/w-0.5)*2*Math.PI;return new THREE.Vector3(Math.cos(el)*Math.cos(ph),Math.max(0.25,Math.sin(el)),Math.cos(el)*Math.sin(ph)).normalize();}
+/* A 2048-wide float photo used as the background goes black on some phone GPUs. The 2k file is kept;
+   the viewer samples it down to 1024 wide, which is the size the forest photo already is. */
+function fitHdri(t){const {data,width,height}=t.image,maxW=HDR_MAX_WIDTH,cap=HDR_CAP;for(let i=0;i<data.length;i+=4){if(data[i]>cap)data[i]=cap;if(data[i+1]>cap)data[i+1]=cap;if(data[i+2]>cap)data[i+2]=cap;}t.needsUpdate=true;t.mapping=THREE.EquirectangularReflectionMapping;if(width<=maxW)return t;
+  const s=width/maxW,w=maxW,h=height/s|0,out=new Float32Array(w*h*4);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const si=((y*s|0)*width+(x*s|0))*4,di=(y*w+x)*4;out[di]=data[si];out[di+1]=data[si+1];out[di+2]=data[si+2];out[di+3]=1;}
+  t.image={data:out,width:w,height:h};t.needsUpdate=true;return t;}
+let viewFar=200;
+function useFar(forSky){cam.far=forSky?Math.max(viewFar,3000):viewFar;cam.updateProjectionMatrix();}
+function poseSky(p){const u=sky.material.uniforms,k=p.sky;u.turbidity.value=k.turbidity;u.rayleigh.value=k.rayleigh;u.mieCoefficient.value=k.mieCoefficient;u.mieDirectionalG.value=k.mieDirectionalG;
+  const dir=new THREE.Vector3().setFromSphericalCoords(1,THREE.MathUtils.degToRad(k.phiDeg),THREE.MathUtils.degToRad(k.thetaDeg));u.sunPosition.value.copy(dir);
+  skyGround.material.color.set(k.envGround);skyHemi.color.set(k.envHemiSky);skyHemi.groundColor.set(k.envHemiGround);skyHemi.intensity=k.envHemiIntensity;return dir;}
+function markLight(id){document.querySelectorAll('[data-light]').forEach(b=>b.classList.toggle('on',b.dataset.light===id));}
+function studioGround(){const g=PRESETS[0].ground;ground.scale.setScalar(g.radius);ground.material.color.set(g.color);ground.material.roughness=g.roughness;ground.material.opacity=g.opacity;ground.material.transparent=g.opacity<1;ground.material.needsUpdate=true;}
+function outdoorGround(){const g=OUTDOOR.ground;ground.scale.setScalar(g.radius);ground.material.color.set(g.color);ground.material.roughness=g.roughness;ground.material.opacity=g.opacity;ground.material.transparent=false;ground.material.needsUpdate=true;}
+function applyStudio(){const s=PRESETS[0];hemi.color.set(s.hemi.sky);hemi.groundColor.set(s.hemi.ground);hemi.intensity=s.hemi.intensity;sun.color.set(s.sun.color);sun.intensity=s.sun.intensity;sun.position.set(...s.sun.position);fill.color.set(s.fill.color);fill.intensity=s.fill.intensity;fill.position.set(...s.fill.position);
+  scene.environment=envStudio;setBg();scene.backgroundBlurriness=0;R.toneMappingExposure=s.exposure;studioGround();markLight('studio');}
+function applyOutdoorLights(p,sunDir){hemi.intensity=OUTDOOR.hemiIntensity;fill.intensity=OUTDOOR.fillIntensity;sun.color.set(p.sunColor);sun.intensity=p.sunIntensity;if(sunDir)sun.position.copy(sunDir).multiplyScalar(12);R.toneMappingExposure=p.exposure;scene.backgroundBlurriness=OUTDOOR.backgroundBlurriness;outdoorGround();}
+function skyEnv(p){const dir=poseSky(p);if(SKYENV[p.id])return SKYENV[p.id];skyScene.add(sky);
+  const tex=pm.fromScene(skyScene,0,0.1,4000).texture;return SKYENV[p.id]={tex,sun:dir};}
+let lightPick=null,lightId='studio',lightSeq=0;
+function noteLight(p){const base=st.dataset.info||'';st.textContent=(base?base+' · ':'')+p.label;}
+async function applyLight(id){const seq=++lightSeq;const p=presetById(id);lightId=p.id;markLight(p.id);
+  if(p.kind==='studio'){skyScene.add(sky);useFar(false);applyStudio();noteLight(p);return p.id;}
+  if(p.kind==='hdri'){const prev=st.textContent;st.textContent='Loading '+p.label+' light…';
+    try{if(!HDRI[p.file]){const t=fitHdri(await rgbe.loadAsync('data/hdri/'+p.file+'.hdr'));HDRI[p.file]={tex:t,env:pm.fromEquirectangular(t).texture,sun:hdriSun(t)};}
+      if(seq!==lightSeq)return lightId;const h=HDRI[p.file];skyScene.add(sky);useFar(false);applyOutdoorLights(p,h.sun);scene.environment=h.env;scene.background=h.tex;noteLight(p);}
+    catch(e){if(seq!==lightSeq)return lightId;st.textContent=prev;st.textContent='Could not load '+p.label+' ('+e.message+'). Using the day sky.';return applyLight('sky');}
+    return p.id;}
+  const e=skyEnv(p);applyOutdoorLights(p,e.sun);scene.environment=e.tex;scene.add(sky);useFar(true);scene.background=null;noteLight(p);return p.id;}
+function lightFor(id){return lightPick||(String(id).startsWith('lib:')&&LIBM[id]?.category==='vehicles'?'forest':'studio');}
+document.querySelectorAll('[data-light]').forEach(b=>b.onclick=()=>{lightPick=b.dataset.light;applyLight(lightPick).catch(e=>{st.textContent='The light did not change: '+e.message;});});
+window.__mfLight={apply:id=>{lightPick=id;return applyLight(id);},id:()=>lightId,pick:()=>lightPick};
+window.__mfR=R;window.__mfScene=scene;window.__mfRoot=()=>root;
+applyStudio();
 const CLAY=new THREE.MeshStandardMaterial({color:0x9c968c,roughness:.62,metalness:0});const SEL=new THREE.MeshStandardMaterial({color:0xd07a3a,roughness:.5});
 function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
 new ResizeObserver(size).observe(cv);
@@ -544,7 +600,7 @@ window.__mfPaint=paint;
    Whole model: colour, finish, reset. One part: tap it (Parts and looks). Animals with a skeleton use the animal painter
    (colour only, the skeleton and moves are never touched). Looks only: geometry is never changed; saves go to the look store. */
 const WBP_COLOURS=[['#c8102e','Red'],['#f4f4f2','White'],['#111316','Black'],['#a9adb3','Silver'],['#5a5f66','Grey'],['#1b3f8f','Blue'],['#1f6b3a','Green'],['#f2c200','Yellow'],['#e8590c','Orange'],['#ff6fb5','Pink'],['#7b3fa0','Purple'],['#6b4226','Brown']];
-const WBP_FINISH=[['','Original'],['gloss','Gloss'],['satin','Satin'],['matte','Matte'],['metallic','Metallic'],['chrome','Chrome']];
+const WBP_FINISH=[['','Original'],['gloss','Gloss'],['satin','Satin'],['matte','Matte'],['metallic','Metallic'],['wrap','Chrome wrap'],['chrome','Chrome']];
 const WBP_SKIP=/eye|iris|pupil|cornea|teeth|tooth|tongue|mouth|throat|gum|claw|nail|lens|glass|window|windscreen|windshield|tyre|tire|lamp|light|led\b|plate|grille|grill/i;
 const wbp={el:document.getElementById('wbpaint'),btn:document.getElementById('wbpaint-open'),open:false,keep:true,colour:null,finish:''};
 const wbpCreature=()=>paint.meshes.length>0;
@@ -748,7 +804,7 @@ async function load(id,preview=null){
   let tris=0;for(const p of parts)tris+=(p.geometry.index?p.geometry.index.count:p.geometry.attributes.position.count)/3;
   st.textContent=`${title}${preview?' (edited copy)':''} · ${Object.keys(groups).length} parts · ${Math.round(tris).toLocaleString()} triangles`;
   /* small objects (e.g. a mug): scale the truck-sized camera presets to the model */
-  {const sz=box.getSize(new THREE.Vector3());const md=Math.max(sz.x,sz.y,sz.z),k=md>12?md/9:Math.min(1,md/6.5*2.5); /* scenery kits (rows of trees, rocks, signs) are wider than a truck: step the cameras back */if(Math.abs(k-FITK)>1e-3||!loadedOnce){FITK=k;cam.near=Math.max(0.0005,0.05*k);cam.far=Math.max(200,k*60);cam.updateProjectionMatrix();ctl.minDistance=0.02*k;view('front34');loadedOnce=true;}}
+  {const sz=box.getSize(new THREE.Vector3());const md=Math.max(sz.x,sz.y,sz.z),k=md>12?md/9:Math.min(1,md/6.5*2.5); /* scenery kits (rows of trees, rocks, signs) are wider than a truck: step the cameras back */if(Math.abs(k-FITK)>1e-3||!loadedOnce){FITK=k;cam.near=Math.max(0.0005,0.05*k);viewFar=cam.far=Math.max(200,k*60);cam.updateProjectionMatrix();ctl.minDistance=0.02*k;view('front34');loadedOnce=true;}}
   if(faceRig)faceCloseup(); /* after the camera presets above, which would otherwise reset the view */
   const _sv=document.getElementById('seamv');if(truckOnly(id)&&_sv&&_sv.value&&!preview)seamView(_sv.value);
   if((/^(mug_|teacup_|dress_|pink_)/.test(id)||id.startsWith('lib:'))&&mode==='clay')document.getElementById('mats').click(); /* objects open in their real materials */
@@ -768,6 +824,7 @@ async function load(id,preview=null){
         closetButton();const dressing=!document.getElementById('outfit').hidden;document.body.classList.toggle('dressing',dressing);if(dressing){const hd=document.querySelector('.mf-shell-head');const hs=hd&&getComputedStyle(hd).position;document.body.style.setProperty('--mf-pin-top',(hs==='sticky'||hs==='fixed')?hd.getBoundingClientRect().height+'px':'0px');size();fitPerson(root);}}}
     if(seq===loadSeq)await touchup.attach(root,preview?null:activeAsset);   /* Touch up: saved Fix skin / Smooth / Fill hole versions go back on */
     if(seq===loadSeq)twinBanner(preview?null:id,entry);
+    if(seq===loadSeq){st.dataset.info=st.textContent;await applyLight(lightFor(id));}
     return true;
   }catch(e){
     if(seq===loadSeq){
