@@ -1,0 +1,61 @@
+{
+ "rules_version": "model-rules 2026-11-30.3",
+ "results": [
+  {
+   "id": "job-20261130T230033Z-c1f349",
+   "blocking": true,
+   "glb": "model.glb",
+   "qc": {
+    "qc_version": "model-qc 1.0",
+    "rules_version": "model-rules 2026-11-30.3",
+    "model_id": "job-20261130T230033Z-c1f349",
+    "kind": "prop",
+    "source": "build.glb",
+    "verdict": "PASS",
+    "rows": [
+     {
+      "rule": "PFX-M01",
+      "check": "mesh_integrity",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "Clean mesh",
+      "expected": "clean mesh: finite, textured parts have UVs, no zero-area or stretched triangles, triangle budget kept",
+      "actual": "16,130 triangles, 0.00% zero-area, 0.000% stretched, size 2.00, 1.00, 2.00 m"
+     },
+     {
+      "rule": "PFX-M06",
+      "check": "texture_blotch",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "No smeared or blotchy textures",
+      "expected": "texture blotchiness <= 0.08",
+      "actual": "White Painted Wood Lap Siding: 0.078"
+     },
+     {
+      "rule": "PFX-M07",
+      "check": "ai_look_review",
+      "verdict": "UNVERIFIED",
+      "severity": "warn",
+      "title": "Overall look is game quality (AI look review)",
+      "expected": "AI look review",
+      "actual": "done by the Claude and OpenAI reviewers on these renders"
+     }
+    ],
+    "metrics": {},
+    "renders": [
+     "job-20261130T230033Z-c1f349_look_side_left.png",
+     "job-20261130T230033Z-c1f349_look_side_left_fold.png",
+     "job-20261130T230033Z-c1f349_look_side_right.png",
+     "job-20261130T230033Z-c1f349_look_front.png",
+     "job-20261130T230033Z-c1f349_look_rear.png",
+     "job-20261130T230033Z-c1f349_look_top.png",
+     "job-20261130T230033Z-c1f349_look_three_quarter.png",
+     "job-20261130T230033Z-c1f349_look_three_quarter_fold.png"
+    ],
+    "evidence": [],
+    "seconds": 26.7,
+    "glb_sha256": "fdfa678c4941220382139a6d3325070a7b84d6556b7143e4e61c69b2981a3b46"
+   }
+  }
+ ]
+}

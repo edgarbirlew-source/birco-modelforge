@@ -1,0 +1,87 @@
+{
+ "id": "job-20261130T230033Z-c1f349",
+ "title": "White Painted Wood Lap Siding",
+ "at": "2026-11-30T23:38:29.072Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "A material preview sphere and ground plane covered in a dark grey, fine, noisy wood-grain or brushed-metal stripe pattern, which does not read as white painted wood lap siding.",
+   "problems": [
+    {
+     "part": "Overall material colour (sphere and ground plane)",
+     "problem": "The surface is mid-to-dark grey with dark streaks, not white paint. The base colour is wrong for the stated subject.",
+     "severity": "major"
+    },
+    {
+     "part": "Siding structure (sphere and ground plane)",
+     "problem": "There are no horizontal overlapping lap boards, shadow lines at board edges, or repeated plank courses. The pattern is only dense, thin wood-grain striations, so the defining feature of lap siding is missing.",
+     "severity": "major"
+    },
+    {
+     "part": "Texture scale (sphere, all views)",
+     "problem": "The grain lines are extremely fine and high-frequency, which produces shimmering, moiré-like noise, especially near the silhouette edges in the front, side and rear views.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere top and bottom poles (three-quarter and side-left views)",
+     "problem": "The texture pinches and turns into speckled noise at the poles, giving visible mapping artifacts.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ground plane (three-quarter view)",
+     "problem": "The plane shows the same noisy grey streaking. It reads as raw grain or brushed metal rather than painted boards, and it has strong aliasing.",
+     "severity": "minor"
+    },
+    {
+     "part": "Paint finish",
+     "problem": "There is no sign of a painted coating, such as an opaque even colour, softened grain, or slight sheen. The surface reads as bare, weathered, greyed wood.",
+     "severity": "major"
+    }
+   ],
+   "summary": "This material does not match the brief. It shows a grey, noisy vertical wood grain rather than white painted horizontal lap boards. The colour, plank structure and texture scale all need to be redone, and the preview shows aliasing and pinching at the sphere poles."
+  },
+  {
+   "by": "Gemini",
+   "error": "HTTP 402 402: Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. "
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "This model reads as a sphere and a flat plane with a vertically striped texture, but it does not resemble white painted wood lap siding.",
+   "problems": [
+    {
+     "part": "sphere and plane",
+     "problem": "The texture appears as uniform vertical lines, lacking the characteristic overlapping horizontal boards of lap siding.",
+     "severity": "major"
+    },
+    {
+     "part": "material/texture",
+     "problem": "The color is grayish rather than white, and the surface does not have the painted wood look; it appears metallic or plastic.",
+     "severity": "major"
+    },
+    {
+     "part": "geometry",
+     "problem": "The use of a sphere as a demonstration object is not appropriate for siding, which is typically flat and rectangular.",
+     "severity": "major"
+    }
+   ],
+   "summary": "This asset does not visually represent white painted wood lap siding. The texture and color are incorrect, and the geometry used for preview is misleading. Please revise the texture to show horizontal overlapping boards, ensure the color is white, and use a flat wall-like surface for preview renders."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "fdfa678c4941220382139a6d3325070a7b84d6556b7143e4e61c69b2981a3b46",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

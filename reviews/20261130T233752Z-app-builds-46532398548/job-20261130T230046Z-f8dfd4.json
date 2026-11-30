@@ -1,0 +1,87 @@
+{
+ "id": "job-20261130T230046Z-f8dfd4",
+ "title": "White Ceramic Floor Tile",
+ "at": "2026-11-30T23:39:08.092Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A material preview on a sphere and plane showing a grey surface with randomly sized rectangular grooves, which reads more as an irregular stone-paver or sci-fi panel pattern than white ceramic floor tile.",
+   "problems": [
+    {
+     "part": "Overall tile layout (sphere and ground plane)",
+     "problem": "The joints form random, overlapping rectangles and stray L-shaped fragments instead of a regular grid of uniform tiles. It does not read as a ceramic floor tile layout.",
+     "severity": "major"
+    },
+    {
+     "part": "Base colour / material",
+     "problem": "The surface renders mid-grey with soft, broad highlights rather than bright white glazed ceramic. There is no crisp glaze reflection, so it looks more like matte concrete or clay.",
+     "severity": "major"
+    },
+    {
+     "part": "Texture seam, sphere centre (side left view)",
+     "problem": "A visible vertical seam runs top to bottom through the middle of the sphere. Groove lines break and misalign across it, so the texture does not tile seamlessly.",
+     "severity": "major"
+    },
+    {
+     "part": "Texture poles, top of sphere (three quarter and rear views)",
+     "problem": "The pattern pinches and converges toward the pole into compressed, distorted slivers. This shows the mapping does not hold up on curved surfaces.",
+     "severity": "minor"
+    },
+    {
+     "part": "Grout/joint lines (all views)",
+     "problem": "The joint edges are noisy and jagged with dark speckled fringes rather than clean, even grout lines. Some grooves end abruptly mid-tile.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ground plane, foreground edge (three quarter view)",
+     "problem": "The plane texture shows mismatched partial tiles and broken joint segments, which confirms the pattern is not a consistent repeat.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This material does not yet read as white ceramic floor tile: it is grey, the joints are random rectangles instead of a regular grid, and there is a visible texture seam down the sphere. Rework it as a clean, evenly spaced tile grid with white glossy glaze and sharp grout lines, and make the texture tile seamlessly before adding it to the library."
+  },
+  {
+   "by": "Gemini",
+   "error": "HTTP 402 402: Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. "
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "The model reads as a stylized tile pattern, but the surface and material do not convincingly represent white ceramic floor tile.",
+   "problems": [
+    {
+     "part": "tiles (all views)",
+     "problem": "Surface is matte and lacks the characteristic gloss and reflectivity of ceramic; appears dull and untextured.",
+     "severity": "major"
+    },
+    {
+     "part": "tile edges (all views)",
+     "problem": "Tile gaps are overly deep and dark, making the pattern look more like carved stone or stylized concrete than ceramic tile.",
+     "severity": "major"
+    },
+    {
+     "part": "tile pattern (all views)",
+     "problem": "Tile layout is irregular and non-uniform, which is unusual for typical floor tiles that are usually laid in a regular grid or offset pattern.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model does not convincingly represent white ceramic floor tile due to the lack of gloss and the deep, dark grout lines. The tile pattern is also irregular, which is atypical for this material. Improve the material to add gloss and adjust the pattern and grout for a more realistic ceramic look."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "93a17232fe7259106e9605857c18957bfc537c070c8efa2b8b9daef471818832",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
