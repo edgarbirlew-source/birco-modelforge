@@ -1,0 +1,57 @@
+{
+ "id": "app_20261130T134523Z-f45ec1_a1",
+ "model": "hunyuan3d_2",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261130T134523Z-f45ec1: owner's instruction \"make an 1880s frontier town clock tower, square timber and brick tower with four-faced clock, louvered belfry and pyramid shingle roof, realistic weathered brick, wood and painted clock face textures for PDF 15 Historical and Cultural > Frontier Town 1880s\". Owner-uploaded photos; the first is the input.",
+ "app_build": {
+  "id": "20261130T134523Z-f45ec1",
+  "name": "Frontier Clock Tower",
+  "kind": "building",
+  "purpose": "PDF 15 Historical and Cultural > Frontier Town 1880s",
+  "instruction": "make an 1880s frontier town clock tower, square timber and brick tower with four-faced clock, louvered belfry and pyramid shingle roof, realistic weathered brick, wood and painted clock face textures for PDF 15 Historical and Cultural > Frontier Town 1880s",
+  "size": {
+   "length_m": 3.5,
+   "basis": "typical small 1880s frontier town clock tower, about 3.5 m square base and roughly 12 m tall, not measured"
+  },
+  "faces": 300000,
+  "views": null,
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 15 Historical and Cultural/Frontier Town 1880s",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T134523Z-f45ec1&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T134523Z-f45ec1&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T134523Z-f45ec1&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T134523Z-f45ec1&n=3"
+   }
+  ]
+ }
+}

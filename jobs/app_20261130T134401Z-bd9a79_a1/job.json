@@ -1,0 +1,36 @@
+{
+ "id": "app_20261130T134401Z-bd9a79_a1",
+ "model": "material_sdxl",
+ "images": [],
+ "device": "gpu",
+ "gpu_attempt": 1,
+ "max_pod_s": 1800,
+ "seed": 1234,
+ "prompt": "make frozen lake ice",
+ "name": "Frozen Lake Ice",
+ "material": {
+  "res": "2k",
+  "tile_m": 2,
+  "class": "generic"
+ },
+ "source": "ModelForge material build 20261130T134401Z-bd9a79: owner's words \"make frozen lake ice\"; 2k, one tile = 2 m, class generic.",
+ "app_build": {
+  "id": "20261130T134401Z-bd9a79",
+  "name": "Frozen Lake Ice",
+  "kind": "material",
+  "purpose": null,
+  "instruction": "make frozen lake ice",
+  "faces": null,
+  "views": null,
+  "attempt": 1,
+  "type": "material",
+  "material": {
+   "res": "2k",
+   "tile_m": 2,
+   "class": "generic"
+  },
+  "rig": null,
+  "folder": "PDF 17 Universal Materials and Textures/Ground",
+  "photos": []
+ }
+}
