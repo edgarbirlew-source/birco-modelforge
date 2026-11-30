@@ -626,7 +626,7 @@
    "title": "Cohen full body, v7 face with ears12 (for review, not approved)",
    "date": "2026-11-30",
    "glb": "data/cohen_full_ears12_r2.glb",
-   "sha256": "f104b74442ce72c7f8d534b9f812c7ac7462ec7b6cb07f5a0bad107345efc443",
+   "sha256": "dccc3f9b19deba4ca1c48c5c50fc4d276cee991492e198414fe5de8e4e6f9bdd",
    "thumb": "img/cohen_full_ears12_r2.jpg",
    "photos": [
     "img/cohen_full_ears12_r2.jpg"
@@ -635,7 +635,7 @@
    "source": "Head: Cohen v7 face (multi-view fit to owner photos) with ears12 (recon/characters/cohen_ears9 and successors). Body and outfit: cohen_layers_v1. Assembled in ModelForge (CPU, $0). Owner photos, private.",
    "checks": [
     [
-     "20.6 MB, about 467k triangles, 1.5 m tall, static A-pose",
+     "20.6 MB, about 467k triangles, 1.5 m tall, static A-pose; photo paint shown as painted (matches the review sheets)",
      true
     ],
     [
