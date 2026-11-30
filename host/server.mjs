@@ -16,6 +16,7 @@ import { handleSounds } from './sounds.mjs'; // car engine sounds made from the 
 import { handleSoundListen } from './sound-listen.mjs'; // Gemini listens to an engine clip and marks loops, blips and crackle
 import { handleAudiocom } from './audiocom.mjs'; // the owner's audio.com library, for the Sounds page
 import { handleModelCandidates } from './model-candidates.mjs';
+import { handleCategories } from './categories.mjs'; // Move to…: put a model in another category or folder (per-model choice, kept on the volume)
 import { handleRemoved } from './removed.mjs'; // Delete button: hide a model from the lists, restore from the Archive (files kept)
 import { handleFaceReview } from './face-review.mjs'; // Claude, Gemini and OpenAI review a person avatar's expressions (owner only)
 import { handleReleaseReview } from './release-review.mjs'; // Claude, Gemini and OpenAI review a model before it goes into the game
@@ -270,6 +271,11 @@ http.createServer(async (req, res) => {
     if (!authed(req)) return json(res, 401, { error: 'Sign in to delete or restore models.' });
     if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
     try { return await handleRemoved(req, res, url, { json }); } catch (e) { console.error('removed route:', e.message); if (!res.headersSent) return json(res, 500, { error: 'Something went wrong. Nothing was changed.' }); return; }
+  }
+  if (path === '/api/categories' || path.startsWith('/api/categories/')) { // Move to… on the Models page
+    if (!authed(req)) return json(res, 401, { error: 'Sign in to move models.' });
+    if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
+    try { return await handleCategories(req, res, url, { json }); } catch (e) { console.error('categories route:', e.message); if (!res.headersSent) return json(res, 500, { error: 'Something went wrong. Nothing was moved.' }); return; }
   }
   if (path.startsWith('/api/gen/')) { // image to 3D: sign-in required; POST also needs the app header (blocks cross-site posts)
     if (!authed(req)) return json(res, 401, { error: 'signed out' });
