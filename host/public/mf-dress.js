@@ -282,12 +282,15 @@ export function splitLayers(root) {
   /* head: hair is the non-skin part above the eyes or behind the head */
   const hp = []; for (const q of per) for (let i = 0; i < q.reg.length; i++) if (q.reg[i] === 'head') { const v = V().fromBufferAttribute(q.P, i).applyMatrix4(q.m.bindMatrix); hp.push(v); }
   const hc = V(); for (const v of hp) hc.add(v); hc.multiplyScalar(1 / Math.max(1, hp.length)); let hr = 0; for (const v of hp) hr += v.distanceTo(hc); hr /= Math.max(1, hp.length);
+  let bare = true;   /* false: the body is one colour with the hands (a bodysuit or a grey mannequin), so split it by bones */
   const cls = (q, i) => {
     const r = q.reg[i]; if (r === 'hands' || r === 'body') return 'body';
-    if (skin(q, i)) return 'body';
+    if ((bare || r === 'head') && skin(q, i)) return 'body';
     if (r === 'head') { const v = V().fromBufferAttribute(q.P, i).applyMatrix4(q.m.bindMatrix); return (v.y > hc.y + 0.28 * hr || v.z < hc.z - 0.25 * hr) ? 'hair' : 'body'; }
     return r;
   };
+  { let worn = 0, all = 0; for (const q of per) for (let i = 0; i < q.reg.length; i += 7) { const r = q.reg[i]; if (r === 'top' || r === 'bottoms') { all++; if (!skin(q, i)) worn++; } }
+    if (all > 50 && worn < all * 0.08) bare = false; }
   const groups = {}, out = [];
   for (const q of per) {
     const g = q.m.geometry, n = q.P.count, c = new Array(n); for (let i = 0; i < n; i++) c[i] = cls(q, i);

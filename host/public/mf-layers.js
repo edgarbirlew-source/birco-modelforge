@@ -7,7 +7,7 @@
    meshes are bound to the avatar's own skeleton by bone name. (Older avatars keep one wardrobe GLB with all extras.)
    Choices are saved as part of the model's look (appearance store, field "outfit"); geometry is never changed. */
 import * as THREE from 'three';
-import { Fitter, isHumanoid, splitLayers } from '/mf-dress.js?v=20261130';
+import { Fitter, isHumanoid, splitLayers } from '/mf-dress.js?v=20261130b';
 
 export const LAYERS = [
   ['hair', 'Hair'], ['top', 'Top'], ['bottoms', 'Bottoms'], ['shoes', 'Shoes'], ['acc', 'Accessories'],
@@ -177,8 +177,24 @@ export class OutfitPanel {
     }
     for (const opt of this.options[L] || []) { if (!opt.node) continue; const on = opt.id === id || !!opt.keep; opt.node.visible = on; for (const m of opt.meshes) m.visible = on; }   /* split-off parts of a one-piece model stay on: pieces are worn over them */
     if (this.choice[L] !== id) this.changed(L);   /* a piece picked for restyling may just have been taken off */
-    this.choice[L] = id; if (this.colors[L] || (L === 'hair' && this.scalp?.length)) this.paint(L, this.colors[L] || null);
-    if (L === 'hair') this.baldCap(want?.cap ? want.skin : null);
+    this.choice[L] = id; if (L === 'hair') this.baldCap(want?.cap ? want.skin : null);
+    if (this.colors[L] || (L === 'hair' && (this.scalp?.length || this.colors.hair))) this.paint(L, this.colors[L] || null);
+  }
+  /* his own hair (part of the head mesh, marked by _BALD): keep its light and shade, change its colour */
+  ownHair(hex) {
+    this.root?.traverse(m => {
+      const g = m.isMesh && m.geometry, B = g?.attributes?._bald, C = g?.attributes?.color; if (!B || !C) return;
+      const u = m.userData; if (!u.mfCap) u.mfCap = { p: g.attributes.position.array.slice(), c: C.array.slice() };
+      if (u.mfCap.on) return;   /* bald or a hairstyle on: the cap shows skin */
+      const o = u.mfCap.c, n = C.itemSize, lin = hex ? hexLin(hex) : null; let L0 = u.mfCap.L0;
+      if (lin && !L0) { let t = 0, k = 0; for (let i = 0; i < B.count; i++) if (B.getW(i)) { t += 0.2126 * o[i * n] + 0.7152 * o[i * n + 1] + 0.0722 * o[i * n + 2]; k++; } L0 = u.mfCap.L0 = Math.max(1e-4, t / Math.max(1, k)); }
+      for (let i = 0; i < B.count; i++) {
+        const w = B.getW(i); if (!w) continue;
+        const l = lin ? (0.2126 * o[i * n] + 0.7152 * o[i * n + 1] + 0.0722 * o[i * n + 2]) / L0 * 0.55 : 0;
+        for (let k = 0; k < 3; k++) C.array[i * n + k] = lin ? o[i * n + k] + (Math.min(1, lin[k] * l) - o[i * n + k]) * w : o[i * n + k];
+      }
+      C.needsUpdate = true;
+    });
   }
   /* hair that is part of the head (cohen_talk_v1): the _BALD attribute pushes it onto the skull (xyz) and paints it skin (w) */
   baldCap(skin) {
@@ -210,6 +226,7 @@ export class OutfitPanel {
   paint(L, hex) {
     const opt = (this.options[L] || []).find(o => o.id === this.choice[L]); if (!opt) return;
     this.colors[L] = hex;
+    if (L === 'hair' && !opt.file && !opt.make && !opt.cap) this.ownHair(hex);   /* hair that is part of the head (talking Cohen): tint it in place */
     if (L === 'hair') for (const m of this.scalp || []) {
       const hex2 = this.choice.hair === 'bald' ? null : hex;   /* bald: the scalp shows its own skin colour */   /* the scalp under the hair follows the hair colour (no brown under grey hair) */
       if (!m.userData.mfLayerOwn) { const c = (this.orig(m) || m.material).clone(); m.userData.mfLayerOwn = c; this.assign(m, c); }
