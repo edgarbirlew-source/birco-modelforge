@@ -190,8 +190,9 @@ J['scenes'][0]['nodes'] = [rig_new] + roots
 J['scenes'][0]['extras'] = {**J['scenes'][0].get('extras', {}), 'rig': {'made': 'tools/build_cohen_talk.py', 'type': 'humanoid', 'from': 'cohen_layers_v1 rig + cohen_full13_talking body'}}
 # The talking file stays where it is (owner-review, PR #535): its meshes, face shapes and texture are read from it as a
 # second buffer, so this GLB only holds the rig, the weights, the moves and the bald cap (a few MB instead of 40).
-SRC_URI = '/owner-review/cohen-ears9/cohen_full13_talking.glb'
-_raw = open(os.path.join(ROOT, SRC_URI.lstrip('/')), 'rb').read(); _bin0 = 20 + struct.unpack('<I', _raw[12:16])[0] + 8
+# relative to models/data/: node tools read it beside the file; pages one folder deep (/workbench/, /models/) reach /owner-review/...
+SRC_URI = '../../owner-review/cohen-ears9/cohen_full13_talking.glb'
+_raw = open(os.path.join(ROOT, 'models', 'data', SRC_URI), 'rb').read(); _bin0 = 20 + struct.unpack('<I', _raw[12:16])[0] + 8
 nF = len(F['bufferViews']); assert len(Fb) % 4 == 0
 for k, v in enumerate(J['bufferViews']):
     if k < nF: v['buffer'] = 1; v['byteOffset'] = v.get('byteOffset', 0) + _bin0
