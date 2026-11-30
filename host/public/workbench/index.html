@@ -481,7 +481,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { PartLooks, stampKeys } from '/mf-parts.js?v=20261129s';
 import { kindOf } from '/mf-look.mjs';
-import { OutfitPanel } from '/mf-layers.js?v=20261130b';
+import { OutfitPanel } from '/mf-layers.js?v=20261130c';
 import { CreaturePaint } from '/mf-paint-ui.js?v=20261129b';
 // Hosted app: AI meshes ship without surface normals; without them most phone GPUs light every pixel black.
 function mfFixNormals(root){root.traverse(o=>{if(o.isMesh&&o.geometry&&!o.geometry.attributes.normal)o.geometry.computeVertexNormals();if(o.isMesh)for(const m of [].concat(o.material||[]))if(m.userData&&m.userData.mf_as_painted){m.toneMapped=false;m.needsUpdate=true;}});return root;}   /* mf_as_painted: photo paint already holds its light, show it as painted (Cohen, 2026-11-30) */
@@ -549,6 +549,7 @@ function wbpSay(t){const m=wbp.el.querySelector('.wbp-msg');if(m)m.textContent=t
 function wbpWhole(fn){looks.mutate(()=>{for(const m of wbpBody()){const k=m.userData.mfKey;const l=looks.look.parts[k]=looks.look.parts[k]||{};fn(l,m);}looks.prune();});}
 function wbpColour(hex){
   wbp.colour=hex;
+  if(wbp.layer&&wbpLayers().some(([L])=>L===wbp.layer)){outfit.paint(wbp.layer,hex);outfit.changed?.(wbp.layer);wbpRender();wbpSay(hex?'Only the '+wbp.layer+' changed. Pick another piece, or Whole model.':'Back to its own colour.');return;}
   if(wbpCreature()){if(!paint.open){paint.toggle(true);document.body.classList.add('mfpaint-on');}paint.part='all';paint.setColor(hex);}
   else wbpWhole(l=>{if(hex){l.color=hex;if(wbp.keep)l.keepTexture=true;else delete l.keepTexture;}else{delete l.color;delete l.keepTexture;}});
   wbpRender();wbpSay(hex?'Whole model painted. Tap a part on the model to give that part its own colour.':'Whole model back to its original colour.');
@@ -570,6 +571,8 @@ function wbpToggle(on=!wbp.open){
   document.body.classList.toggle('mfpaint-on',on);   /* phones: the 3D view stays on screen above the paint controls */
   if(on){if(mode==='clay')setMode('mats');wbpRender();wbpSay(wbpCreature()?'Tap a colour to paint the whole animal, or use the animal painter below for each body part, fades, spots and stripes.':'Tap a colour to paint the whole model, or tap one part of the model to paint just that part.');}
 }
+/* layered people (Cohen talking, in layers): paint the hair, top, bottoms or shoes on their own, the same as the closet colours */
+function wbpLayers(){const N={hair:'Hair',top:'Top',bottoms:'Bottoms',shoes:'Shoes'};return Object.keys(N).filter(L=>outfit.options?.[L]?.length&&!document.getElementById('outfit').hidden).map(L=>[L,N[L]]);}
 function wbpRender(){
   if(!wbp.open)return;const el=wbp.el,cr=wbpCreature(),ro=!looks.asset||!!looks.readOnly;
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
@@ -579,6 +582,8 @@ function wbpRender(){
 <p class="wbp-step">Finish</p>
 <div class="wbp-row">${WBP_FINISH.map(([f,n])=>`<button type="button" data-f="${f}" class="${wbp.finish===f?'on':''}"${cr?' disabled title="Animals keep their real skin finish: colour only"':''}>${n}</button>`).join('')}</div>
 <label><input type="checkbox" class="wbp-keep"${wbp.keep?' checked':''}${cr?' disabled':''}> Keep the surface detail under the new colour</label>
+${wbpLayers().length?`<p class="wbp-step">Paint one piece (pick it, then a colour above)</p>
+<div class="wbp-row">${wbpLayers().map(([L,n])=>`<button type="button" class="wbp-layer${wbp.layer===L?' on':''}" data-layer="${L}" aria-pressed="${wbp.layer===L}">${n}</button>`).join('')}<button type="button" class="wbp-layer${wbp.layer?'':' on'}" data-layer="">Whole model</button></div>`:''}
 <p class="wbp-step">One part</p>
 <div class="wbp-row"><button type="button" class="wbp-part">${cr?'Paint body parts, fades, spots':'Pick a part to paint'}</button><span class="note">${cr?'The animal painter is open below the 3D view.':'Or tap any part on the model.'}</span></div>
 <div class="wbp-row"><button type="button" class="wbp-undo">Undo</button><button type="button" class="wbp-reset">Reset to original colours</button><button type="button" class="wbp-save primary"${(cr?!paint.asset:ro)?' disabled title="This model is not a saved library model, so its colours can be tried here but not saved"':''}>Save colours</button></div>
@@ -587,6 +592,7 @@ function wbpRender(){
   el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>wbpColour(b.dataset.c));
   const cu=q('.wbp-custom');cu.onchange=()=>wbpColour(cu.value);
   el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>wbpFinish(b.dataset.f));
+  el.querySelectorAll('.wbp-layer').forEach(b=>b.onclick=()=>{wbp.layer=b.dataset.layer||null;wbpRender();wbpSay(wbp.layer?'Now tap a colour: only the '+b.textContent.toLowerCase()+' changes.':'Colours paint the whole model again.');});
   q('.wbp-keep').onchange=e=>{wbp.keep=e.target.checked;if(wbp.colour)wbpColour(wbp.colour);};
   q('.wbp-close').onclick=()=>wbpToggle(false);
   q('.wbp-part').onclick=()=>{if(cr){paint.toggle(true);document.body.classList.add('mfpaint-on');document.getElementById('mfpaint').scrollIntoView({behavior:'smooth',block:'nearest'});return;}
@@ -601,7 +607,7 @@ wbp.btn.onclick=()=>wbpToggle();
 const closetBtn=document.getElementById('wbcloset');
 function closetButton(){const on=!document.getElementById('outfit').hidden;closetBtn.disabled=!on;
   closetBtn.title=on?'Dress room: change or add hair, top, bottoms, shoes and glasses, and recolour them':'Dress room: this model has no person-shaped skeleton (hips, head, arms and legs). Rig it first (Model row), then the dress room opens';}
-closetBtn.onclick=()=>document.getElementById('outfit').scrollIntoView({behavior:'smooth',block:'start'});
+const closetOpen=()=>document.getElementById('outfit').scrollIntoView({behavior:'smooth',block:'start'});closetBtn.onclick=closetOpen;
 window.__mfWbPaint={toggle:wbpToggle,colour:wbpColour,finish:wbpFinish,reset:wbpReset,state:wbp};
 /* Workbench lists every model in the library (/models/library.json) by the Models page's categories, plus the two
    workbench drafts. Archived models stay out. Library models load from /models/; drafts from this folder's data/. */
@@ -627,11 +633,14 @@ async function addLibrary(){
           GENERATED[requested]={id:j.id,title,category:cat};
           URLS[requested]='/api/gen/file?id='+encodeURIComponent(j.id)+'&f=model.glb';
           LABELS[requested]=title;
+          /* Edgar 2026-11-30 (Athletic Woman: no layers, Closet grey): a rigged build opens its rigged copy, so it has its moves, and the
+             dress room splits it into body, hair, top, bottoms and shoes (Paint one piece, Closet). The parts copy is unrigged: one tap away. */
+          if(j.rigged?.model&&/^\/api\/gen\/file\?/.test(j.rigged.model)){URLS[requested]=j.rigged.model;GENERATED[requested].title=LABELS[requested]=title+' (rigged)';}
           if(j.parts&&j.parts.model){ // split into named parts by the builder: open that, keep the one-piece build one tap away
             const pv=requested+'~parts';
             GENERATED[pv]={id:j.id+'~parts',title:title+' (in parts)',category:cat};URLS[pv]=j.parts.model;LABELS[pv]=GENERATED[pv].title;
-            GENERATED[requested].title=LABELS[requested]=title+' (one piece, as built)';
-            if(new URLSearchParams(location.search).get('piece')!=='1')PREFER_PARTS=pv;
+            if(!j.rigged?.model)GENERATED[requested].title=LABELS[requested]=title+' (one piece, as built)';
+            if(new URLSearchParams(location.search).get('piece')!=='1'&&!j.rigged?.model)PREFER_PARTS=pv;
           }
         }
       }
@@ -694,7 +703,7 @@ async function load(id,preview=null){
   window.mfSetAssetNavigation?.(LIB_IDS[id]||(gen?.id?id:''));
   activeId=null;activeAsset=null;window.mfCorrections?.set(null);looks.detach();outfit.detach();paint.detach();document.body.classList.remove('dressing');
   const partControls=document.getElementById('part-controls');partControls.inert=true;
-  backOriginal.hidden=true;rigButtons(null,null);closetButton();
+  backOriginal.hidden=true;rigButtons(null,null);closetButton();document.getElementById('mf-twin')?.remove();
   st.textContent='Loading '+title+'…';
   if(root){scene.remove(root);root=null;}
   if(mixer){mixer.stopAllAction();mixer=null;}
@@ -708,10 +717,11 @@ async function load(id,preview=null){
       const bytes=await r.arrayBuffer();
       if(seq!==loadSeq)return false;
       const sha256=!preview&&modelId?await window.mfCorrections?.sourceSHA(bytes):null;
+      const fileSha=!preview&&!modelId&&/^upload:/.test(id)?await window.mfCorrections?.sourceSHA(bytes).catch(()=>null):null;   /* uploads: is this a file a library model is built from? */
       if(seq!==loadSeq)return false;
       const model=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(bytes,'');
       mfFixNormals(model.scene);stampKeys(model);   /* part keys before the clone below, so looks find the same parts again */
-      entry={model,sha256,origin:model.scene.position.clone()};if(!preview)cache[key]=entry;
+      entry={model,sha256,fileSha,origin:model.scene.position.clone()};if(!preview)cache[key]=entry;
     }
     if(seq!==loadSeq)return false;
     const parsed=entry.model;
@@ -748,9 +758,10 @@ async function load(id,preview=null){
     looks.attach(root,null,preview?null:activeAsset,{readOnly:preview?'This is an edited copy that is not accepted yet, so looks cannot be saved on it. Accept it as a version first, or Show before.':activeAsset?'':'This draft is not a saved library model, so looks can be tried here but not saved.'});
     if(!preview){let saved=null,savedPaint=null;const a=activeAsset;
       if(a){try{const r=await fetch('/api/appearance?source='+encodeURIComponent(a.source)+'&modelId='+encodeURIComponent(a.id),{credentials:'same-origin'});if(r.ok){const L=(await r.json()).look;saved=L?.outfit||null;savedPaint=L?.paint||null;}}catch(e){}}
-      if(seq===loadSeq){paint.attach(root,{entry:LIBM[id]||null,asset:a,saved:savedPaint,title});wbp.colour=null;wbp.finish='';if(wbp.open)wbpToggle(true);}
+      if(seq===loadSeq){paint.attach(root,{entry:LIBM[id]||null,asset:a,saved:savedPaint,title});wbp.colour=null;wbp.finish='';wbp.layer=null;if(wbp.open)wbpToggle(true);}
       if(seq===loadSeq){await outfit.attach(root,{wardrobeUrl:WARDROBE[id]||null,closetUrl:CLOSET[id]||null,sharedUrl:'/models/closet/shared.closet.json',loader:new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),asset:a,saved});
         closetButton();const dressing=!document.getElementById('outfit').hidden;document.body.classList.toggle('dressing',dressing);if(dressing){const hd=document.querySelector('.mf-shell-head');const hs=hd&&getComputedStyle(hd).position;document.body.style.setProperty('--mf-pin-top',(hs==='sticky'||hs==='fixed')?hd.getBoundingClientRect().height+'px':'0px');size();fitPerson(root);}}}
+    if(seq===loadSeq)twinBanner(preview?null:id,entry);
     return true;
   }catch(e){
     if(seq===loadSeq){
@@ -763,6 +774,27 @@ async function load(id,preview=null){
 /* Rig it (2026-11-28): one tap sends the model to the ModelForge server, which adds a skeleton and moves and keeps the
    result as a new version (the original stays as version 0, see Edit with instructions > Versions). Free: no GPU. */
 const rigBtn=document.getElementById('rigit'),rigFlip=document.getElementById('rigflip');
+/* Edgar 2026-11-30: an upload of a file that a layered library model is built from (his cohen_full13_talk.glb) has no body
+   rig and no layers. Say so on the view and open the layered model (moves, closet, paint per piece) from the same buttons. */
+function twinFor(id,entry){
+  if(!id||LIB_IDS[id]||!/^upload:/.test(id))return null;const name=LABELS[id]||id;
+  for(const [v,m] of Object.entries(LIBM)){const s=m.same_as;if(!s)continue;
+    if((entry?.fileSha&&(s.sha256||[]).includes(entry.fileSha))||(s.names||[]).some(r=>new RegExp(r,'i').test(name)))return {v,m};}
+  return null;
+}
+function twinBanner(id,entry){
+  document.getElementById('mf-twin')?.remove();closetBtn.onclick=closetOpen;const t=twinFor(id,entry);if(!t)return;
+  const go=()=>{const u=new URL(location.href);u.searchParams.delete('upload');window.history.replaceState(null,'',u);picker.value=t.v;picker.dispatchEvent(new Event('change'));};
+  const cv=document.getElementById('view'),box=cv.parentElement;if(getComputedStyle(box).position==='static')box.style.position='relative';
+  const b=document.createElement('div');b.id='mf-twin';b.setAttribute('role','status');
+  b.style.cssText='position:absolute;left:50%;bottom:64px;transform:translateX(-50%);z-index:30;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 130px);background:#fff;border:2px solid #e8590c;border-radius:6px;padding:6px 10px;box-shadow:0 2px 10px #0003;font:600 13px system-ui';
+  const tx=document.createElement('span');tx.textContent='This upload is one piece with a face rig only (no walk, run, sit or closet).';
+  const bt=document.createElement('button');bt.type='button';bt.id='mf-twin-open';bt.textContent='Open layered '+(t.m.short||t.m.title);bt.style.cssText='background:#e8590c;color:#fff;border:0;border-radius:6px;padding:8px 12px;font:700 14px system-ui;min-height:38px';bt.onclick=go;
+  b.append(tx,bt);box.appendChild(b);
+  /* Rig it and Closet open the layered model instead of staying grey */
+  for(const btn of [rigBtn,closetBtn]){btn.disabled=false;btn.title='Open '+t.m.title+': the same Cohen with body moves, layers and the closet';btn.onclick=go;}
+  st.textContent+=' · Body moves, layers and the closet are on the library model '+t.m.title+' (Open layered '+(t.m.short||'')+' on the view).';
+}
 function rigButtons(asset,parsed){
   const made=parsed?.scene?.userData?.rig?.made==='Rig it'||(parsed?.scenes||[]).some(s=>s.userData?.rig?.made==='Rig it'), moves=(parsed?.animations||[]).length;
   rigBtn.disabled=!asset||!!moves; rigBtn.title=!asset?'Rig it works on saved library models and ModelForge builds. A private upload or a file opened from this device has to be added to the library first.':moves?'This model already has moves (see the Moves row). Rig it again from Edit with instructions > Versions if they are wrong.':'Add a skeleton and moves (people, four-legged animals, vehicle wheels and propellers). Runs on ModelForge for free and saves a new version; the original is kept.'; rigFlip.disabled=!asset||!made||!['humanoid','quadruped'].includes(parsed?.scene?.userData?.rig?.type);   /* greyed, never hidden: the menu stays the same on every model */

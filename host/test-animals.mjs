@@ -91,3 +91,14 @@ test('dress room (Edgar 2026-11-30): any person-shaped rig can wear the shared c
   const dock = readFileSync('public/mf-dock.js', 'utf8');
   assert.ok(dock.includes('.mfd-fly{left:62px;right:62px'), 'phone tray sits between the button columns');
 });
+test('layers everywhere (Edgar 2026-11-30): Cohen upload opens layered Cohen, rigged builds open rigged, paint one piece, bodysuits split by bones', () => {
+  const wb = readFileSync('public/workbench/index.html', 'utf8'), l = readFileSync('public/mf-layers.js', 'utf8'), d = readFileSync('public/mf-dress.js', 'utf8');
+  const lib = JSON.parse(readFileSync('public/models/library.json', 'utf8')), ct = lib.models.find(m => m.id === 'cohen_talk_v1');
+  assert.ok(ct && ct.same_as?.names?.includes('cohen_full13') && ct.same_as.sha256?.length, 'talking Cohen names the upload it replaces');
+  assert.ok(ct.rig.clips.includes('flip') && ct.rig.clips.includes('jump'), 'talking Cohen flips and jumps');
+  assert.ok(wb.includes('function twinBanner') && wb.includes("'Open layered '"), 'Open layered Cohen on the upload');
+  assert.ok(wb.includes('j.rigged?.model') && wb.includes('&&!j.rigged?.model)PREFER_PARTS'), 'rigged builds open their rigged copy');
+  assert.ok(wb.includes('function wbpLayers') && wb.includes('wbp-layer'), 'Paint one piece');
+  assert.ok(l.includes('ownHair(hex)') && l.includes('baldCap(skin)'), 'his own hair takes a colour, bald cap');
+  assert.ok(d.includes('let bare = true'), 'bodysuits and mannequins split by bones');
+});
