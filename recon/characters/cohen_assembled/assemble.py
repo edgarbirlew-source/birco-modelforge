@@ -121,9 +121,11 @@ for n, g in clothes.items():                                      # clothes stay
     sc.add_geometry(g, geom_name=n)
 lin = lambda C: (np.clip(np.clip(C, 0, 1) ** 2.2, 0, 1) * 255).astype(np.uint8)
 head.visual = trimesh.visual.ColorVisuals(head, vertex_colors=lin(hcol))
-sc.add_geometry(head, geom_name='head__v7_candidate')
+np.savez(sys.argv[2] + '.head.npz', keepv=keepv, V=head.vertices, F=head.faces, col=hcol)   # for talk_build.py (face rig)
+import os
+if not os.environ.get('NO_HEAD'): sc.add_geometry(head, geom_name='head__v7_candidate')
 ec = col0[nB:nB + len(G['eyeV'])] if len(col0) > nB else np.full((len(G['eyeV']), 3), 0.9)
 ev = trimesh.Trimesh(G['eyeV'], G['eyeF'], process=False); ev.visual = trimesh.visual.ColorVisuals(ev, vertex_colors=lin(ec))
-sc.add_geometry(ev, geom_name='eyes__v7')
+if not os.environ.get('NO_HEAD'): sc.add_geometry(ev, geom_name='eyes__v7')
 sc.export(sys.argv[2])
 print('wrote', sys.argv[2], round(len(open(sys.argv[2], 'rb').read()) / 1e6, 2), 'MB', sum(len(g.faces) for g in sc.geometry.values()), 'tris')
