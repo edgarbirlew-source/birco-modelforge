@@ -1,0 +1,105 @@
+{
+ "source": "/home/runner/work/birco-modelforge/birco-modelforge/gj/jobs/app_20261130T050625Z-4f5100_a1/out_gpu/app_model.glb",
+ "out": "/home/runner/work/birco-modelforge/birco-modelforge/work/parts_20261130T050625Z-4f5100.glb",
+ "parts": {
+  "main_body": {
+   "triangles": 120523,
+   "surface_pct": 42.29
+  },
+  "part_01_middle": {
+   "triangles": 74115,
+   "surface_pct": 26.69
+  },
+  "part_02_bottom": {
+   "triangles": 37714,
+   "surface_pct": 12.85
+  },
+  "part_03_bottom": {
+   "triangles": 8587,
+   "surface_pct": 3.45
+  },
+  "part_04_bottom": {
+   "triangles": 5238,
+   "surface_pct": 2.07
+  },
+  "part_05_top": {
+   "triangles": 2022,
+   "surface_pct": 1.43
+  },
+  "part_06_bottom": {
+   "triangles": 4263,
+   "surface_pct": 1.38
+  },
+  "part_07_bottom": {
+   "triangles": 11306,
+   "surface_pct": 1.22
+  },
+  "part_08_bottom": {
+   "triangles": 3378,
+   "surface_pct": 1.24
+  },
+  "part_09_bottom": {
+   "triangles": 9129,
+   "surface_pct": 0.94
+  },
+  "part_10_bottom": {
+   "triangles": 2093,
+   "surface_pct": 0.91
+  },
+  "part_11_top": {
+   "triangles": 4858,
+   "surface_pct": 0.99
+  },
+  "part_12_bottom": {
+   "triangles": 1739,
+   "surface_pct": 0.57
+  },
+  "part_13_bottom": {
+   "triangles": 2807,
+   "surface_pct": 0.92
+  },
+  "part_14_bottom": {
+   "triangles": 3443,
+   "surface_pct": 0.43
+  },
+  "part_15_bottom": {
+   "triangles": 1769,
+   "surface_pct": 0.42
+  },
+  "part_16_bottom": {
+   "triangles": 1260,
+   "surface_pct": 0.4
+  },
+  "part_17_bottom": {
+   "triangles": 2930,
+   "surface_pct": 0.36
+  },
+  "part_18_bottom": {
+   "triangles": 620,
+   "surface_pct": 0.37
+  },
+  "part_19_top": {
+   "triangles": 595,
+   "surface_pct": 0.36
+  },
+  "part_20_bottom": {
+   "triangles": 760,
+   "surface_pct": 0.33
+  },
+  "part_21_bottom": {
+   "triangles": 477,
+   "surface_pct": 0.23
+  },
+  "part_22_bottom": {
+   "triangles": 374,
+   "surface_pct": 0.17
+  }
+ },
+ "count": 23,
+ "triangles": 300000,
+ "seen_pct": 76.7,
+ "info": {
+  "parts_found": 22
+ },
+ "seconds": 694
+}
