@@ -1,0 +1,32 @@
+{
+ "id": "20261129T223132Z-e71033",
+ "created": "2026-11-29T22:31:32.307Z",
+ "state": "open",
+ "model": {
+  "source": "library",
+  "id": "exo_gt90",
+  "title": "Ford GT90 concept (1995) v3",
+  "sha256": "fe1a3fdaf93958eaf2aa4ed7da441d501327f19419a5b463057df973fde843d6",
+  "version": 0
+ },
+ "page": "Edit with instructions",
+ "view": "",
+ "part": "",
+ "note": "Headlights are crossing over the hood line",
+ "from": "edit",
+ "correctionId": "7e3e56ff-2c7d-4416-abf8-647b825b0d86",
+ "images": [],
+ "github": null,
+ "history": [],
+ "builder": {
+  "correctionId": "7e3e56ff-2c7d-4416-abf8-647b825b0d86",
+  "at": "2026-11-29T22:31:32.305Z",
+  "clauses": [
+   {
+    "text": "Headlights are crossing over the hood line",
+    "parts": [],
+    "reason": "Rework the headlight units (lamp_head, lamp_head_bezel, lamp_head_reflector, lamp_head_bulb) so they no longer cross the hood shut line, either by reshaping the lamp outlines or by rerouting the hood line in shut_lines around them. They should sit cleanly inside their own panel, as on the real GT90."
+   }
+  ]
+ }
+}
