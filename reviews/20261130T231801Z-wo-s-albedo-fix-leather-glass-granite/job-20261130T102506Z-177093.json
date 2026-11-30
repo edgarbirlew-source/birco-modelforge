@@ -1,0 +1,78 @@
+{
+ "id": "job-20261130T102506Z-177093",
+ "title": "Brown Leather",
+ "at": "2026-11-30T23:18:33.544Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A standard material preview of a sphere on a plane with a dark brown, high-frequency noisy texture that reads more like coarse fabric, cork, or short fur than leather.",
+   "problems": [
+    {
+     "part": "Surface texture (sphere and plane)",
+     "problem": "The grain is a fine, streaky, random noise with no pebbled or creased leather pattern. Up close it resembles burlap, carpet, or short hair rather than leather hide.",
+     "severity": "major"
+    },
+    {
+     "part": "Material shading (sphere)",
+     "problem": "The surface is almost entirely matte, with no visible specular sheen or soft highlight. Finished leather normally shows some gloss, so the material looks flat and dusty.",
+     "severity": "major"
+    },
+    {
+     "part": "Texture scale (sphere and plane)",
+     "problem": "The grain is very small and noisy relative to the object. At distance it turns into visual static, with no readable larger-scale variation such as wrinkles, pores, or colour mottling.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sphere base where it meets the plane (front, side and rear views)",
+     "problem": "The sphere sinks slightly into the ground plane. A small bulge shows below the plane line at the bottom centre.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The brown colour is in the right range, but the texture looks like coarse fabric or fur rather than leather. It lacks a leather grain pattern and any surface sheen. Rework the grain to a pebbled or creased leather pattern with mild glossiness before adding it to the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "cork or coarse sandpaper sphere",
+   "problems": [
+    {
+     "part": "surface material",
+     "problem": "Texture displays uniform noise resembling cork or sandpaper rather than natural leather grain, with flat specular response.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The material lacks convincing leather grain and surface sheen, appearing overly diffuse and noisy."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "This model reads as a simple brown sphere on a plane, but does not convincingly resemble leather.",
+   "problems": [
+    {
+     "part": "material/texture",
+     "problem": "The surface lacks the characteristic sheen, grain, and subtle color variation of real leather. It appears uniformly rough and matte, more like sandpaper or unpolished clay than leather.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The material does not convincingly represent brown leather. Consider adding a more realistic leather texture with visible grain, subtle gloss, and some color variation. The current look is too flat and rough for a leather asset."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "dcd1e639ec7a8b3aa528692c9e5f3f21e37bf2b5c4f6741d99f5708710285d32",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "id": "job-20261130T183324Z-ed7e9a",
+ "title": "Frosted Glass",
+ "at": "2026-11-30T23:19:04.429Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A material preview sphere on a plane, but it reads as opaque, crackled grey ceramic or cracked plaster rather than frosted glass, so it misses the intended material.",
+   "problems": [
+    {
+     "part": "Sphere material (all views)",
+     "problem": "Fully opaque, with no translucency, light transmission or soft blurred see-through. Frosted glass should scatter light through the surface, but this behaves like a matte painted solid.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere surface pattern (all views)",
+     "problem": "A dense network of raised crack lines (craquelure) covers the whole surface. It reads as crazed ceramic glaze, cracked paint or plaster, not the fine uniform frosted grain glass would have.",
+     "severity": "major"
+    },
+    {
+     "part": "Ground plane (three-quarter view)",
+     "problem": "The plane uses the same cracked grey material as the sphere, which blurs the preview. A neutral floor would show the material more clearly.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sphere centre (front view)",
+     "problem": "Unnaturally straight vertical and horizontal lines cross near the middle of the sphere, suggesting a texture seam or tiling artifact.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sphere colour (all views)",
+     "problem": "Faint uneven beige and blue blotches make the surface look stained rather than like clean frosted glass.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This does not read as frosted glass. The sphere is fully opaque and covered in a cracked-glaze pattern, so it looks like crazed ceramic or cracked plaster. Rework the material with real translucency or transmission and a fine, uniform frosted roughness, and remove the crack pattern and the seam lines on the front."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "Cracked plaster or stone sphere",
+   "problems": [
+    {
+     "part": "Material shader",
+     "problem": "Entirely opaque with no transmission or glass refraction",
+     "severity": "major"
+    },
+    {
+     "part": "Surface texture",
+     "problem": "Voronoi crack pattern used instead of frosted surface roughness",
+     "severity": "major"
+    }
+   ],
+   "summary": "The material lacks transmission and realistic roughness, failing to resemble frosted glass."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "The model reads as a sphere with a subtle cracked or frosted surface, but it does not convincingly resemble frosted glass.",
+   "problems": [
+    {
+     "part": "material/texture",
+     "problem": "Surface appears matte and cracked, more like dried clay or cracked paint than frosted glass. Lacks the characteristic translucency and light diffusion of real frosted glass.",
+     "severity": "major"
+    },
+    {
+     "part": "material/texture",
+     "problem": "No visible subsurface scattering or internal light diffusion, which is essential for frosted glass appearance.",
+     "severity": "major"
+    },
+    {
+     "part": "material/texture",
+     "problem": "Color is flat and lacks the slight color tint or depth often seen in frosted glass.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The material does not convincingly represent frosted glass; it looks more like a cracked, matte surface. For a frosted glass effect, increase translucency, add subsurface scattering, and soften the surface details. Consider adjusting the color and glossiness to better mimic real frosted glass."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "083f08b1e3f5750e84bd43b4624892b7cbf65124758271e5b92e294825772ecf",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
