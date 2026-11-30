@@ -167,13 +167,14 @@ export function scaleGlb(buf, size) {
 }
 
 async function finish() {
+  const succeeded = [];
   for (const b of await builds()) {
     const name = jobName(b), src = join(RUN, name);
     if (!existsSync(join(src, 'job.json'))) continue; // not started (cap) and already reported
     for (const f of ['out_gpu', 'gpu_attempts.jsonl']) if (existsSync(join(src, f))) await cp(join(src, f), join(GJ, 'jobs', name, f), { recursive: true });
     let meta = {}; try { meta = JSON.parse(await readFile(join(src, 'out_gpu', 'meta.json'), 'utf8')); } catch {}
     const cost = meta.cost_usd_estimate ?? null;
-    if (b.type === 'material') { await finishMaterial(b, name, src, meta, cost); continue; }
+    if (b.type === 'material') { if (await finishMaterial(b, name, src, meta, cost)) succeeded.push(b.id); continue; }
     const file = ['textured.glb', 'mesh.glb'].map(f => join(src, 'out_gpu', f)).find(f => existsSync(f));
     if (meta.status !== 'done' || !file) {
       await status(b.id, { status: 'failed', cost, error: 'The GPU builder did not finish: ' + String(meta.error || 'no model came back').slice(0, 250) + (cost ? ` (cost about $${cost.toFixed(2)})` : '') });
@@ -184,8 +185,10 @@ async function finish() {
     await writeFile(join(GJ, 'jobs', name, 'out_gpu', 'app_model.glb'), glb);
     await app(`/api/inbox/builds/result?id=${encodeURIComponent(b.id)}&scaled=${scaled}${cost != null ? '&cost=' + cost : ''}`, { method: 'POST', headers: { 'Content-Type': 'model/gltf-binary' }, body: glb });
     console.log(b.id, 'model sent to the app', glb.length, 'bytes', textured(file) ? '(textured)' : '(shape only)');
+    succeeded.push(b.id);
     if (b.rig) await rigBuild(b, name, glb).catch(e => console.log(b.id, 'auto-rig failed:', e.message));
   }
+  await writeFile(join(WORK, 'succeeded-ids.json'), JSON.stringify(succeeded, null, 1));
 }
 
 // Auto-rig (workflow input `rig`): Rig it from the app (host/rig.mjs) with the extended clip set, on this runner's CPU, so
@@ -215,13 +218,13 @@ async function finishMaterial(b, name, src, meta, cost) {
   const albedo = join(src, 'out_gpu', 'albedo.png');
   if (meta.status !== 'done' || !existsSync(albedo)) {
     await status(b.id, { status: 'failed', cost, error: 'The GPU builder did not finish the base colour: ' + String(meta.error || 'no image came back').slice(0, 250) + (cost ? ` (cost about $${cost.toFixed(2)})` : '') });
-    return;
+    return false;
   }
   const m = b.material || {}, out = join(src, 'out_gpu', 'material');
   try {
     execFileSync('python', [resolve(new URL('../engine/materials/derive_pbr.py', import.meta.url).pathname), albedo, out, '--res', m.res || '2k', '--tile-m', String(m.tile_m || 1),
       '--class', m.class || 'generic', '--name', b.name || 'Material', '--words', b.instruction || ''], { stdio: 'inherit', timeout: 20 * 60e3 });
-  } catch (e) { await status(b.id, { status: 'failed', cost, error: 'The base colour was made but the maps could not be derived: ' + String(e.message).slice(0, 200) }); return; }
+  } catch (e) { await status(b.id, { status: 'failed', cost, error: 'The base colour was made but the maps could not be derived: ' + String(e.message).slice(0, 200) }); return false; }
   await cp(out, join(GJ, 'jobs', name, 'out_gpu', 'material'), { recursive: true });
   const glb = await readFile(join(out, 'preview.glb'));
   await app(`/api/inbox/builds/result?id=${encodeURIComponent(b.id)}&scaled=0${cost != null ? '&cost=' + cost : ''}`, { method: 'POST', headers: { 'Content-Type': 'model/gltf-binary' }, body: glb });
@@ -232,6 +235,7 @@ async function finishMaterial(b, name, src, meta, cost) {
   }
   await app(`/api/inbox/builds/meta?id=${encodeURIComponent(b.id)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ material: { checks: mj.checks } }) });
   console.log(b.id, 'material sent to the app:', Object.keys(mj.maps).length, 'maps, preview', glb.length, 'bytes, sha256', createHash('sha256').update(glb).digest('hex').slice(0, 12));
+  return true;
 }
 const textured = f => f.endsWith('textured.glb');
 
@@ -310,8 +314,39 @@ async function kitMade() {
   console.log('kit made', j.kit.id, j.kit.title, '->', j.kit.folder, '(' + j.kit.members.length + ' builds)', APP + '/models/?m=kit-' + j.kit.id);
 }
 
+
+export function reviewDispatchPlan(ids, { runId, ref = 'main' } = {}) {
+  const list = [...new Set((Array.isArray(ids) ? ids : []).map(id => String(id).trim().replace(/^job-/, '')).filter(Boolean))]
+    .map(id => 'job-' + id);
+  if (!list.length) return null;
+  const tag = ('app-builds' + (runId ? '-' + String(runId) : '')).slice(0, 40);
+  return { ref, inputs: { ids: list.join(','), tag } };
+}
+
+// After a successful finish, start release-review.yml once with every succeeded id from this run
+// (one dispatch, so the one-pending-run concurrency group does not drop a sibling).
+async function reviewDispatch() {
+  let ids = [];
+  try { ids = JSON.parse(await readFile(join(WORK, 'succeeded-ids.json'), 'utf8')); } catch { ids = []; }
+  const plan = reviewDispatchPlan(ids, { runId: process.env.GITHUB_RUN_ID || process.argv[5], ref: process.env.GITHUB_REF_NAME || 'main' });
+  if (!plan) { console.log('no succeeded builds to review'); return; }
+  const token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
+  const repo = process.env.GH_REPO || process.env.GITHUB_REPOSITORY;
+  if (!token || !repo) throw new Error('GH_TOKEN and GH_REPO (or GITHUB_REPOSITORY) are required to start the review');
+  const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/release-review.yml/dispatches`, {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
+    body: JSON.stringify(plan),
+  });
+  if (r.status !== 204 && r.status !== 200) {
+    const text = await r.text();
+    throw new Error('could not start release-review: HTTP ' + r.status + ' ' + String(text).slice(0, 200));
+  }
+  console.log('started release-review for', plan.inputs.ids, 'tag', plan.inputs.tag);
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const run = { poll, prepare, finish, split, rig: rigMade, kit: kitMade }[cmd];
-  if (!run || !WORK) { console.error('usage: app_builds.mjs poll|prepare|finish|split|rig|kit WORK [GJ RUN]'); process.exit(2); }
+  const run = { poll, prepare, finish, split, rig: rigMade, kit: kitMade, 'review-dispatch': reviewDispatch }[cmd];
+  if (!run || !WORK) { console.error('usage: app_builds.mjs poll|prepare|finish|split|rig|kit|review-dispatch WORK [GJ RUN [RUN_ID]]'); process.exit(2); }
   await run();
 }

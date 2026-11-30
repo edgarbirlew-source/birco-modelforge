@@ -57,6 +57,7 @@ on:
 permissions:
   contents: write
   id-token: write
+  actions: write
 
 jobs:
   # Queue a builder's dispatch at once, outside the one-at-a-time GPU queue. GitHub keeps only one pending run per
@@ -175,6 +176,14 @@ jobs:
       - name: Send results to the app
         if: always() && steps.poll.outputs.count != '0' && steps.prep.outputs.count != '0'
         run: node main/tools/app_builds.mjs finish work gj run
+      # One dispatch per run (all succeeded ids together) so the release-review concurrency group
+      # does not drop a pending sibling. The vote is API credits, not GPU.
+      - name: Start the three-API review for builds that finished
+        if: always() && steps.poll.outputs.count != '0' && steps.prep.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: node main/tools/app_builds.mjs review-dispatch work
       # Keep the copy (and this run's GPU spend, which the next run's cap check reads) before the part split, so the
       # one-at-a-time GPU queue is released as soon as the models are back.
       - name: Keep a copy on mf-gen-jobs
