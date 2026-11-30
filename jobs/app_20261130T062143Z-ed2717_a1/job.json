@@ -1,0 +1,69 @@
+{
+ "id": "app_20261130T062143Z-ed2717_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_0.png",
+  "left": "photo_1.png",
+  "back": "photo_2.png",
+  "right": "photo_3.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261130T062143Z-ed2717: owner's instruction \"make a realistic adult man in A-pose with arms held out away from the body and feet apart, fitted plain grey athletic shirt and trousers, short brown hair, bare feet, photorealistic skin and fabric, 1.8 m tall\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261130T062143Z-ed2717",
+  "name": "Athletic Man",
+  "kind": "character",
+  "purpose": null,
+  "instruction": "make a realistic adult man in A-pose with arms held out away from the body and feet apart, fitted plain grey athletic shirt and trousers, short brown hair, bare feet, photorealistic skin and fabric, 1.8 m tall",
+  "size": {
+   "height_m": 1.8,
+   "length_m": null,
+   "basis": "adult man, owner said 1.8 m tall, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 0,
+   "left": 1,
+   "back": 2,
+   "right": 3
+  },
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": "humanoid",
+  "folder": "PDF 18 Character Animation and Motion/Humanoid Rig Family",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T062143Z-ed2717&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T062143Z-ed2717&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T062143Z-ed2717&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T062143Z-ed2717&n=3"
+   }
+  ]
+ }
+}

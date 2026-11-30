@@ -1,0 +1,146 @@
+{
+ "name": "White Oak Plank Flooring",
+ "class": "wood",
+ "tile_m": 0.6,
+ "resolution": "2k",
+ "source_px": 1024,
+ "normal_convention": "OpenGL (+Y)",
+ "color_space": {
+  "basecolor": "sRGB",
+  "other": "linear"
+ },
+ "flags": {
+  "opacity": false,
+  "transmission": false,
+  "emissive": false,
+  "subsurface": false
+ },
+ "maps": {
+  "mat_basecolor_1k.png": {
+   "map": "basecolor",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "7859ccfb1bc62aecaf9be213191eda1eb9f3118fd8f903c19616c6c9ee78f9e5",
+   "bytes": 1300824
+  },
+  "mat_normal_1k.png": {
+   "map": "normal",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "c971506815abd6fb5b3bf570f3e95958be287b34767bee0ba6fcaa53eb4ba9bf",
+   "bytes": 819358
+  },
+  "mat_roughness_1k.png": {
+   "map": "roughness",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "b7a83d1aa4c09b54f680b085ed7f6c45e94fe3b0f39e954a667a70d3bb964b67",
+   "bytes": 457113
+  },
+  "mat_metallic_1k.png": {
+   "map": "metallic",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "c8b6bb3e837f846489438b47ae42f3960b820a17095ea66df3c5fa00fcd60665",
+   "bytes": 1097
+  },
+  "mat_ao_1k.png": {
+   "map": "ao",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "a7398cf02f1cc49c937be0230f9ea2167b16345d43f8ef5a3551e42bf77e6757",
+   "bytes": 375528
+  },
+  "mat_height_1k.png": {
+   "map": "height",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "c58fb1c13c0978e60fac9b1b266bff2e08d5f2100135fa43d45e95fa4d52d133",
+   "bytes": 1544702
+  },
+  "mat_basecolor_2k.png": {
+   "map": "basecolor",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "fada57ea392f5877992649ac426bd39a5384af37ea27f69d4a8e96e8695d7afe",
+   "bytes": 4030649
+  },
+  "mat_normal_2k.png": {
+   "map": "normal",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "3dba7ba3cc940f50d2bafb4767347c226e6e86dfc03f3a57b0d2fb4b1a6cb0c4",
+   "bytes": 2359985
+  },
+  "mat_roughness_2k.png": {
+   "map": "roughness",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "669f86d17cee9ec8327ac07d267b7fb20ded4eb6b7e37dc7f051ad2a87df2962",
+   "bytes": 1381993
+  },
+  "mat_metallic_2k.png": {
+   "map": "metallic",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "e7e746011b4aa5eb384e36b062d5d0689172afe30d3a2e0a40cd35696ea12d0b",
+   "bytes": 4145
+  },
+  "mat_ao_2k.png": {
+   "map": "ao",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "67961c7d549269d50a4227ae6ce5ff28460a4ce5a47487835cf1f02488ddbc85",
+   "bytes": 1052283
+  },
+  "mat_height_2k.png": {
+   "map": "height",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "702b402df4f867971bccbfb3e2168764d6bb42c7a39b98f4906da0703710faa3",
+   "bytes": 5751155
+  }
+ },
+ "height_range_m": 0.006,
+ "preview": "preview.glb (2 m plane + 1 m sphere, 1k maps, UV 1 = 0.600 m)",
+ "derived_by": "engine/materials/derive_pbr.py (deterministic)",
+ "checks": [
+  {
+   "name": "Base colour tiles without a seam",
+   "pass": true,
+   "detail": "seam step 0.77x a normal pixel step (was 0.77x before)"
+  },
+  {
+   "name": "Normal map tiles without a seam",
+   "pass": true,
+   "detail": "1.04x"
+  },
+  {
+   "name": "Maps for every tier up to 2k",
+   "pass": true,
+   "detail": "1k, 2k"
+  },
+  {
+   "name": "Native resolution",
+   "pass": null,
+   "detail": "base colour generated at 1024 px; larger tiers are upsampled, not new detail"
+  },
+  {
+   "name": "Physical values",
+   "pass": null,
+   "detail": "roughness and metallic are wood class defaults shaped by the image, not measured"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "job": {
+  "id": "app_20261130T062900Z-1cf6cd_a1",
+  "model": "material_sdxl",
+  "images": [],
+  "device": "gpu",
+  "gpu_attempt": 1,
+  "max_pod_s": 1800,
+  "seed": 1234,
+  "prompt": "make fallen autumn leaves on the ground",
+  "name": "Fallen Autumn Leaves On The Ground",
+  "material": {
+   "res": "2k",
+   "tile_m": 1,
+   "class": "organic"
+  },
+  "source": "ModelForge material build 20261130T062900Z-1cf6cd: owner's words \"make fallen autumn leaves on the ground\"; 2k, one tile = 1 m, class organic.",
+  "app_build": {
+   "id": "20261130T062900Z-1cf6cd",
+   "name": "Fallen Autumn Leaves On The Ground",
+   "kind": "material",
+   "purpose": null,
+   "instruction": "make fallen autumn leaves on the ground",
+   "faces": null,
+   "views": null,
+   "attempt": 1,
+   "type": "material",
+   "material": {
+    "res": "2k",
+    "tile_m": 1,
+    "class": "organic"
+   },
+   "rig": null,
+   "folder": "PDF 17 Universal Materials and Textures/Plants",
+   "photos": []
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":21.4154446928}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":21.4154446928}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":21.4154446928,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "lcmkgquqa5egym",
+ "gpu": "NVIDIA RTX A4500",
+ "usd_per_hour": 0.19,
+ "job_uploaded_s": 17.7,
+ "device": "NVIDIA RTX A4500",
+ "model": "stabilityai/stable-diffusion-xl-base-1.0",
+ "licence": "CreativeML Open RAIL++-M",
+ "prompt": "seamless tileable texture of make fallen autumn leaves on the ground, organic, flat orthographic top-down photograph, evenly lit diffuse light, no shadows, physically based albedo, real-world scale about 1 m across, highly detailed, sharp",
+ "negative": "perspective, vanishing point, shadow, cast shadow, vignette, lighting gradient, highlight, glare, reflection of a room, object, furniture, person, text, watermark, logo, border, frame, seam, blurry, lowres",
+ "seamless": "circular padding (UNet + VAE)",
+ "px": 1024,
+ "gen_s": 110.4,
+ "pod_total_s": 124.4,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 165.6,
+ "cost_usd_estimate": 0.0087,
+ "finished_utc": "2026-11-30T07:09:58Z"
+}

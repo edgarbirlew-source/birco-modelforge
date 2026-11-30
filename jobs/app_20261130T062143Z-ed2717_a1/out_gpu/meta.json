@@ -1,0 +1,104 @@
+{
+ "job": {
+  "id": "app_20261130T062143Z-ed2717_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_0.png",
+   "left": "photo_1.png",
+   "back": "photo_2.png",
+   "right": "photo_3.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261130T062143Z-ed2717: owner's instruction \"make a realistic adult man in A-pose with arms held out away from the body and feet apart, fitted plain grey athletic shirt and trousers, short brown hair, bare feet, photorealistic skin and fabric, 1.8 m tall\". Owner-uploaded photos; built from the front, left, back, right views together.",
+  "app_build": {
+   "id": "20261130T062143Z-ed2717",
+   "name": "Athletic Man",
+   "kind": "character",
+   "purpose": null,
+   "instruction": "make a realistic adult man in A-pose with arms held out away from the body and feet apart, fitted plain grey athletic shirt and trousers, short brown hair, bare feet, photorealistic skin and fabric, 1.8 m tall",
+   "size": {
+    "height_m": 1.8,
+    "length_m": null,
+    "basis": "adult man, owner said 1.8 m tall, not measured"
+   },
+   "faces": 300000,
+   "views": {
+    "front": 0,
+    "left": 1,
+    "back": 2,
+    "right": 3
+   },
+   "attempt": 1,
+   "type": "model",
+   "material": null,
+   "rig": "humanoid",
+   "folder": "PDF 18 Character Animation and Motion/Humanoid Rig Family",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T062143Z-ed2717&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T062143Z-ed2717&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T062143Z-ed2717&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T062143Z-ed2717&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":21.4154446928}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":21.4154446928}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":21.4154446928,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [
+  "COMMUNITY: graphql create: no instances available (NVIDIA GeForce RTX 3090: graphql: This machine does not have the resources to deploy your pod. Please try a different ma"
+ ],
+ "cloud": "SECURE",
+ "pod_id": "lb8v0dsb7jh5fr",
+ "gpu": "NVIDIA RTX 4000 Ada Generation",
+ "usd_per_hour": 0.28,
+ "job_uploaded_s": 36.9,
+ "device": "NVIDIA RTX 4000 Ada Generation",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 62.7,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 145.7,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 246437,
+  "faces": 492870,
+  "watertight": true,
+  "components": 1
+ },
+ "reduced_faces": 300000,
+ "texture_s": 365.9,
+ "texture_from": "front view",
+ "pod_total_s": 843.8,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 898.5,
+ "cost_usd_estimate": 0.0699,
+ "finished_utc": "2026-11-30T07:22:11Z"
+}
