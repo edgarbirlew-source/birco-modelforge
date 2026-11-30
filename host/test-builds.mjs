@@ -182,7 +182,7 @@ try {
   res = await fetch(base + `/api/inbox/builds/result${K}&id=${id}&cost=0.07&scaled=1`, { method: 'POST', body: glb }); assert.equal(res.status, 200);
   d = await (await fetch(base + '/api/builds', { headers: { cookie } })).json();
   const done = d.builds.find(x => x.id === id);
-  assert.equal(done.status, 'succeeded'); assert.equal(done.cost, 0.07); assert.ok(done.size.applied); assert.equal(d.gpu.cap, 40);
+  assert.equal(done.status, 'succeeded'); assert.equal(done.cost, 0.07); assert.ok(done.size.applied); assert.equal(d.gpu.cap, 100);
   const m = Buffer.from(await (await fetch(base + done.model, { headers: { cookie } })).arrayBuffer()); assert.ok(m.equals(glb), 'model served for the Workbench');
   res = await fetch(base + '/api/builds/retry?id=' + id, { method: 'POST', headers: H }); assert.equal(res.status, 409, 'a finished build is not rerun');
   console.log('ok builder inbox: list, photos, status, result; model ready');
@@ -246,8 +246,8 @@ try {
   d = await (await fetch(base + '/api/inbox/builds' + K)).json(); const mb = d.builds.find(x => x.id === mid);
   assert.equal(mb.type, 'material'); assert.deepEqual(mb.material, { res: '2k', tile_m: 0.6, class: 'wood' }); assert.equal(mb.photos.length, 0);
   const mj = gpuJob(mb, 'app_m'); assert.equal(mj.model, 'material_sdxl'); assert.equal(mj.max_pod_s, 1800); assert.equal(mj.device, 'gpu');
-  // the same monthly cap gates a material run: $39.80 spent of $40 -> not started; nothing spent -> one GPU job written
-  for (const [spent, want] of [[39.8, '0'], [0, '1']]) {
+  // the same monthly cap gates a material run: $99.80 spent of $100 -> not started; nothing spent -> one GPU job written
+  for (const [spent, want] of [[99.8, '0'], [0, '1']]) {
     const W = join(tmp, 'w' + spent), GJ = join(tmp, 'gj' + spent), RUN = join(tmp, 'run' + spent), outF = join(tmp, 'out' + spent);
     mkdirSync(join(W, mid), { recursive: true }); mkdirSync(join(GJ, 'jobs', 'old'), { recursive: true });
     writeFileSync(join(W, 'builds.json'), JSON.stringify([mb])); writeFileSync(outF, '');
@@ -257,7 +257,7 @@ try {
     if (want === '1') assert.equal(JSON.parse(readFileSync(join(RUN, 'app_' + mid + '_a1', 'job.json'), 'utf8')).model, 'material_sdxl');
     else assert.ok(!existsSync(join(RUN, 'app_' + mid + '_a1', 'job.json')), 'no GPU job written over the cap');
   }
-  console.log('ok material build queued in its folder; GPU job; the $40 cap gates it');
+  console.log('ok material build queued in its folder; GPU job; the $100 cap gates it');
   // the maps from a base colour (CPU), then the preview, maps and material.json reach the app
   const alb = join(tmp, 'albedo.png'), mo = join(tmp, 'mat');
   { const w = 256, px = Buffer.alloc(w * w * 4); for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) { const q = (y * w + x) * 4, g = 128 + 60 * Math.sin(x / 5 + Math.sin(y / 13)); px[q] = g + 40; px[q + 1] = g; px[q + 2] = g - 50; px[q + 3] = 255; }
