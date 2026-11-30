@@ -8,6 +8,8 @@
 //   node tools/app_builds.mjs finish  WORK GJ RUN       copy results to GJ, scale, send the model (or the reason) to the app
 //   node tools/app_builds.mjs split   WORK GJ RUN       split each finished one-piece model into named parts (engine/parts),
 //                                                       send the split copy back; MF_SPLIT=id,id also splits builds made before
+//   node tools/app_builds.mjs resend  WORK GJ           MF_RESEND=id,id re-sends finished GPU results kept on mf-gen-jobs that
+//                                                       never reached the app (app down at send time). No GPU, no cost
 //   node tools/app_builds.mjs rig     WORK GJ RUN       MF_RIG_IDS=id:quadruped,id:flyer rigs builds made before (CPU, no cost)
 //   node tools/app_builds.mjs repreview WORK GJ         re-run derive_pbr.py on existing albedos (CPU, no GPU) and send the
 //                                                       cleaned preview sphere to the app. MF_IDS=id,id limits the set.
@@ -36,10 +38,21 @@ async function auth() { // GitHub identity tokens are short-lived: a fresh one e
   }
   return { Authorization: 'Bearer ' + tok };
 }
-async function app(path, opts = {}) {
-  const r = await fetch(APP + path, { ...opts, headers: { ...(await auth()), ...(opts.headers || {}) } });
-  if (!r.ok) throw new Error(path.split('?')[0] + ' -> ' + r.status + ' ' + (await r.text()).slice(0, 200));
-  return r;
+// The app is sometimes briefly down (a redeploy answers 502 "Application failed to respond"): retry those and network
+// errors a few times, so one blip does not lose a finished (paid) GPU result.
+const BUSY = new Set([502, 503, 504]);
+async function app(path, opts = {}, tries = +(process.env.MF_APP_TRIES || 5)) {
+  for (let i = 1; ; i++) {
+    let r = null, err = null;
+    const h = { ...(await auth()), ...(opts.headers || {}) }; // a missing identity token is not a blip: no retry
+    try { r = await fetch(APP + path, { ...opts, headers: h }); } catch (e) { err = e; }
+    if (r && r.ok) return r;
+    const why = r ? path.split('?')[0] + ' -> ' + r.status + ' ' + (await r.text()).slice(0, 200) : path.split('?')[0] + ' -> ' + (err?.message || err);
+    if (i >= tries || (r && !BUSY.has(r.status))) throw new Error(why);
+    const wait = +(process.env.MF_APP_RETRY_MS || 15e3) * i;
+    console.log('app busy, retrying in', Math.round(wait / 1e3), 's:', why.slice(0, 120));
+    await new Promise(ok => setTimeout(ok, wait));
+  }
 }
 const status = (id, body) => app('/api/inbox/builds/status', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, run: RUN_URL, ...body }) })
   .catch(e => console.log('status not sent for', id, e.message));
@@ -168,29 +181,61 @@ export function scaleGlb(buf, size) {
     size: [(hi[0] - lo[0]) * s, (hi[1] - lo[1]) * s, (hi[2] - lo[2]) * s] };
 }
 
+// One build's GPU result to the app. src = this run's job folder (finish) or the copy kept on mf-gen-jobs (resend).
+async function finishOne(b, name, src) {
+  const keep = join(GJ, 'jobs', name);
+  if (resolve(src) !== resolve(keep)) for (const f of ['out_gpu', 'gpu_attempts.jsonl']) if (existsSync(join(src, f))) await cp(join(src, f), join(keep, f), { recursive: true });
+  let meta = {}; try { meta = JSON.parse(await readFile(join(src, 'out_gpu', 'meta.json'), 'utf8')); } catch {}
+  const cost = meta.cost_usd_estimate ?? null;
+  if (b.type === 'material') return finishMaterial(b, name, src, meta, cost);
+  const file = ['textured.glb', 'mesh.glb'].map(f => join(src, 'out_gpu', f)).find(f => existsSync(f));
+  if (meta.status !== 'done' || !file) {
+    await status(b.id, { status: 'failed', cost, error: 'The GPU builder did not finish: ' + String(meta.error || 'no model came back').slice(0, 250) + (cost ? ` (cost about $${cost.toFixed(2)})` : '') });
+    return false;
+  }
+  let glb = await readFile(file), scaled = 0;
+  if (b.size?.length_m || b.size?.height_m) { const r = scaleGlb(glb, b.size); if (r) { glb = r.glb; scaled = 1; console.log(b.id, 'scaled by ' + r.by + ' x' + r.scale.toFixed(3), 'size m', r.size.map(v => v.toFixed(2)).join(' x '), r.lying ? 'WARNING: wider than tall' : ''); } }
+  await mkdir(join(keep, 'out_gpu'), { recursive: true });
+  await writeFile(join(keep, 'out_gpu', 'app_model.glb'), glb);
+  await app(`/api/inbox/builds/result?id=${encodeURIComponent(b.id)}&scaled=${scaled}${cost != null ? '&cost=' + cost : ''}`, { method: 'POST', headers: { 'Content-Type': 'model/gltf-binary' }, body: glb });
+  console.log(b.id, 'model sent to the app', glb.length, 'bytes', textured(file) ? '(textured)' : '(shape only)');
+  if (b.rig) await rigBuild(b, name, glb).catch(e => console.log(b.id, 'auto-rig failed:', e.message));
+  return true;
+}
 async function finish() {
   const succeeded = [];
+  let lost = 0;
   for (const b of await builds()) {
     const name = jobName(b), src = join(RUN, name);
     if (!existsSync(join(src, 'job.json'))) continue; // not started (cap) and already reported
-    for (const f of ['out_gpu', 'gpu_attempts.jsonl']) if (existsSync(join(src, f))) await cp(join(src, f), join(GJ, 'jobs', name, f), { recursive: true });
-    let meta = {}; try { meta = JSON.parse(await readFile(join(src, 'out_gpu', 'meta.json'), 'utf8')); } catch {}
-    const cost = meta.cost_usd_estimate ?? null;
-    if (b.type === 'material') { if (await finishMaterial(b, name, src, meta, cost)) succeeded.push(b.id); continue; }
-    const file = ['textured.glb', 'mesh.glb'].map(f => join(src, 'out_gpu', f)).find(f => existsSync(f));
-    if (meta.status !== 'done' || !file) {
-      await status(b.id, { status: 'failed', cost, error: 'The GPU builder did not finish: ' + String(meta.error || 'no model came back').slice(0, 250) + (cost ? ` (cost about $${cost.toFixed(2)})` : '') });
-      continue;
-    }
-    let glb = await readFile(file), scaled = 0;
-    if (b.size?.length_m || b.size?.height_m) { const r = scaleGlb(glb, b.size); if (r) { glb = r.glb; scaled = 1; console.log(b.id, 'scaled by ' + r.by + ' x' + r.scale.toFixed(3), 'size m', r.size.map(v => v.toFixed(2)).join(' x '), r.lying ? 'WARNING: wider than tall' : ''); } }
-    await writeFile(join(GJ, 'jobs', name, 'out_gpu', 'app_model.glb'), glb);
-    await app(`/api/inbox/builds/result?id=${encodeURIComponent(b.id)}&scaled=${scaled}${cost != null ? '&cost=' + cost : ''}`, { method: 'POST', headers: { 'Content-Type': 'model/gltf-binary' }, body: glb });
-    console.log(b.id, 'model sent to the app', glb.length, 'bytes', textured(file) ? '(textured)' : '(shape only)');
-    succeeded.push(b.id);
-    if (b.rig) await rigBuild(b, name, glb).catch(e => console.log(b.id, 'auto-rig failed:', e.message));
+    // One build that cannot reach the app must not stop the others; its result stays on mf-gen-jobs for `resend`.
+    try { if (await finishOne(b, name, src)) succeeded.push(b.id); }
+    catch (e) { lost++; console.log(b.id, 'NOT SENT (kept on mf-gen-jobs; re-send free with the workflow input resend=' + b.id + '):', e.message); }
   }
   await writeFile(join(WORK, 'succeeded-ids.json'), JSON.stringify(succeeded, null, 1));
+  if (lost) process.exitCode = 1;
+}
+// Re-send finished GPU results that never reached the app (workflow input resend=id,id). No GPU, no cost: the model
+// (or material base colour) is read from the copy the build run kept on mf-gen-jobs. GJ = mf-gen-jobs checkout.
+export function resendIds(v) { return [...new Set(String(v || '').split(/[,\s]+/).map(x => x.trim().replace(/^job-/, '')).filter(x => /^[\w-]+$/.test(x)))]; }
+async function resend() {
+  if (!GJ) throw new Error('resend needs the mf-gen-jobs checkout as the third argument');
+  const ids = resendIds(process.env.MF_RESEND), root = join(GJ, 'jobs'), succeeded = [];
+  if (!ids.length) throw new Error('resend input must list build ids');
+  const dirs = (await readdir(root).catch(() => [])).filter(d => d.startsWith('app_'));
+  let bad = 0;
+  for (const id of ids) {
+    const mine = dirs.filter(d => d.startsWith(`app_${id.replace(/[^\w-]/g, '_')}_a`)).sort((a, b) => +b.split('_a').pop() - +a.split('_a').pop());
+    const name = mine[0], src = name && join(root, name);
+    if (!name || !existsSync(join(src, 'job.json'))) { console.log(id, 'no kept GPU result on mf-gen-jobs; nothing to re-send'); bad++; continue; }
+    const raw = JSON.parse(await readFile(join(src, 'job.json'), 'utf8')), b = typeof raw.app_build === 'object' && raw.app_build ? raw.app_build : null;
+    if (!b || b.id !== id) { console.log(id, 'kept job.json has no app build record; not re-sent'); bad++; continue; }
+    try { if (await finishOne(b, name, src)) { succeeded.push(id); console.log(id, 're-sent from', name); } else bad++; }
+    catch (e) { bad++; console.log(id, 'NOT SENT:', e.message); }
+  }
+  await mkdir(WORK, { recursive: true });
+  await writeFile(join(WORK, 'succeeded-ids.json'), JSON.stringify(succeeded, null, 1));
+  if (bad) process.exitCode = 1;
 }
 
 // Auto-rig (workflow input `rig`): Rig it from the app (host/rig.mjs) with the extended clip set, on this runner's CPU, so
@@ -227,7 +272,7 @@ async function finishMaterial(b, name, src, meta, cost) {
     execFileSync('python', [resolve(new URL('../engine/materials/derive_pbr.py', import.meta.url).pathname), albedo, out, '--res', m.res || '2k', '--tile-m', String(m.tile_m || 1),
       '--class', m.class || 'generic', '--name', b.name || 'Material', '--words', b.instruction || ''], { stdio: 'inherit', timeout: 20 * 60e3 });
   } catch (e) { await status(b.id, { status: 'failed', cost, error: 'The base colour was made but the maps could not be derived: ' + String(e.message).slice(0, 200) }); return false; }
-  await cp(out, join(GJ, 'jobs', name, 'out_gpu', 'material'), { recursive: true });
+  if (resolve(out) !== resolve(join(GJ, 'jobs', name, 'out_gpu', 'material'))) await cp(out, join(GJ, 'jobs', name, 'out_gpu', 'material'), { recursive: true });
   const glb = await readFile(join(out, 'preview.glb'));
   await app(`/api/inbox/builds/result?id=${encodeURIComponent(b.id)}&scaled=0${cost != null ? '&cost=' + cost : ''}`, { method: 'POST', headers: { 'Content-Type': 'model/gltf-binary' }, body: glb });
   const mj = JSON.parse(await readFile(join(out, 'material.json'), 'utf8'));
@@ -398,7 +443,7 @@ async function reviewDispatch() {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const run = { poll, prepare, finish, split, rig: rigMade, kit: kitMade, 'review-dispatch': reviewDispatch, repreview }[cmd];
-  if (!run || !WORK) { console.error('usage: app_builds.mjs poll|prepare|finish|split|rig|kit|review-dispatch|repreview WORK [GJ RUN [RUN_ID]]'); process.exit(2); }
+  const run = { poll, prepare, finish, split, rig: rigMade, kit: kitMade, resend, 'review-dispatch': reviewDispatch, repreview }[cmd];
+  if (!run || !WORK) { console.error('usage: app_builds.mjs poll|prepare|finish|split|rig|kit|resend|review-dispatch|repreview WORK [GJ RUN [RUN_ID]]'); process.exit(2); }
   await run();
 }
