@@ -1,0 +1,88 @@
+{
+ "id": "job-20261130T101422Z-cc70fb",
+ "title": "Human Skin Close-Up",
+ "at": "2026-11-30T21:13:46.153Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A tan sphere on a flat plane, both covered in a fine streaky brown noise texture that reads as sandstone, cork or burlap rather than a close-up of human skin.",
+   "problems": [
+    {
+     "part": "Surface texture on the sphere and ground plane",
+     "problem": "The pattern is fibrous, directional grain noise, like wood, sand or fabric. It has none of the features of a skin close-up: no pores, fine wrinkle lines, creases or vellus hair.",
+     "severity": "major"
+    },
+    {
+     "part": "Material shading across the sphere",
+     "problem": "The surface is flat and matte, with dark grainy speckle throughout. There is no soft translucent or subsurface look and no subtle sheen, so it does not read as living skin.",
+     "severity": "major"
+    },
+    {
+     "part": "Overall colour",
+     "problem": "The colour is a uniform desaturated brown-tan with no redness variation, blotching or tonal shifts that would help sell a skin material.",
+     "severity": "minor"
+    },
+    {
+     "part": "Bottom of the sphere where it meets the ground plane (front, side and rear views",
+     "problem": "The sphere sits slightly into the plane, leaving a flattened, clipped contact patch instead of a clean tangent contact.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The asset is a material-preview sphere and plane, but the texture reads as sandstone or burlap rather than human skin. It lacks pores, fine lines, colour variation and a translucent skin response. Rework the skin texture and shading, and fix the sphere sinking into the ground plane, before adding it to the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "textured sphere on a flat plane",
+   "problems": [
+    {
+     "part": "entire asset",
+     "problem": "Generic sphere with uniform noise texture lacks realistic human skin features such as pores, fine wrinkles, and subsurface scattering",
+     "severity": "major"
+    }
+   ],
+   "summary": "Asset does not represent a convincing close-up of human skin, resembling only a basic sphere with simple surface noise."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "This model reads as a simple sphere on a plane with a uniform, grainy brown texture, but it does not convincingly resemble human skin in close-up.",
+   "problems": [
+    {
+     "part": "sphere surface",
+     "problem": "Texture is uniform, lacks the complex detail, pores, and color variation of real human skin; appears flat and artificial.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere surface",
+     "problem": "No visible features typical of skin such as pores, fine lines, blemishes, or translucency.",
+     "severity": "major"
+    },
+    {
+     "part": "material",
+     "problem": "Material appears matte and grainy, lacking the subtle gloss and subsurface scattering of real skin.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The model does not convincingly represent human skin up close. The texture is too uniform and lacks the fine detail and color variation expected from a skin close-up. Please improve the texture and material to better capture the complexity of real skin."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "b262f604cb493293cd57692856bfc706ecb2aaa00acf85f12de36cc95b3bb42a",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

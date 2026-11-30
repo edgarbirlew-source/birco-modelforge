@@ -1,0 +1,99 @@
+{
+ "id": "job-20261130T095140Z-a7d261",
+ "title": "Green Reptile Skin Scales",
+ "at": "2026-11-30T21:13:25.447Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A material preview on a sphere and ground plane covered in fine green-and-grey speckled noise; it reads as TV static, turf or lichen rather than green reptile scales.",
+   "problems": [
+    {
+     "part": "Surface pattern (sphere and plane, all views)",
+     "problem": "There is no scale structure. No overlapping, tiled or cell-shaped scales are visible, only random high-frequency pixel noise with no defined shapes or edges.",
+     "severity": "major"
+    },
+    {
+     "part": "Colour (sphere and plane, all views)",
+     "problem": "Bright white and grey speckles are mixed evenly with saturated green. The result looks like static rather than natural reptile colouring, with no darker crevices between scales and no lighter scale centres.",
+     "severity": "major"
+    },
+    {
+     "part": "Surface relief (sphere silhouette and shading, front, side and rear views)",
+     "problem": "There is no visible bump or normal relief. The sphere edge is perfectly smooth and the shading is flat apart from the speckle, so the skin has no raised scale depth.",
+     "severity": "major"
+    },
+    {
+     "part": "Texture scale (sphere, front, side and rear views)",
+     "problem": "The noise is so fine that it aliases and shimmers into a moiré-like grain at this viewing distance. At normal viewing distance it would blur to a flat grey-green.",
+     "severity": "minor"
+    },
+    {
+     "part": "Shine and highlights (sphere, all views)",
+     "problem": "There is no specular variation that would suggest the slightly glossy, keratinous surface of scales.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The material renders cleanly on the preview shapes, but it is green-and-white pixel noise rather than reptile scales. It needs a proper scale pattern with defined, overlapping or cellular shapes, darker grooves between the scales, consistent green colouring and some bump or normal depth before it is usable as a reptile skin."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "textured sphere and plane with high-frequency green noise",
+   "problems": [
+    {
+     "part": "material",
+     "problem": "Pattern appears as flat, pixelated static noise rather than articulated reptile scales",
+     "severity": "major"
+    },
+    {
+     "part": "surface",
+     "problem": "Lacks normal, height, or displacement definition for scale structure",
+     "severity": "major"
+    },
+    {
+     "part": "mesh",
+     "problem": "Model consists solely of primitive presentation shapes without an actual reptile asset",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The texture lacks depth and realistic reptilian scale patterns, displaying noisy procedural speckling over basic primitives."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "This model reads as a sphere on a plane with a green and white noise-like texture, but does not convincingly resemble reptile skin scales.",
+   "problems": [
+    {
+     "part": "sphere and plane (all views)",
+     "problem": "Texture appears as random green and white speckles, not as scales. No visible scale pattern, structure, or reptilian detail.",
+     "severity": "major"
+    },
+    {
+     "part": "material (all views)",
+     "problem": "Surface is completely matte and lacks any specular or subsurface qualities typical of reptile skin.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The model does not visually communicate reptile skin scales. The texture is random and noisy, lacking the distinct, organized pattern of scales. Please revise the texture to show clear, scale-like shapes and consider improving the material properties to better mimic reptilian skin."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "20fe52655251deefadee4494b84cfa7e30ac6332c2688f1beb1a000b21f7dd84",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

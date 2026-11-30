@@ -1,0 +1,78 @@
+{
+ "id": "job-20261130T110101Z-ac9d73",
+ "title": "Poured Concrete Wall",
+ "at": "2026-11-30T21:14:48.325Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "A concrete-textured sphere sitting on a flat concrete-textured ground plane, not a poured concrete wall at all.",
+   "problems": [
+    {
+     "part": "Overall geometry",
+     "problem": "The model is a sphere, not a wall; there is no slab, flat faces, thickness, edges or anything resembling a poured concrete wall in any view.",
+     "severity": "major"
+    },
+    {
+     "part": "Base plane",
+     "problem": "A large flat textured plane sits under the sphere. It reads as a material-preview floor rather than part of a wall asset.",
+     "severity": "major"
+    },
+    {
+     "part": "Concrete material",
+     "problem": "The texture shows bugholes and mottling, but it lacks visible formwork features such as form-tie holes, panel seams or board marks that would read as poured wall concrete.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This is a material-preview sphere on a ground plane with a concrete texture, not a poured concrete wall. The concrete material itself looks reasonable, but the wall geometry is missing entirely. Rebuild it as a wall slab with proper thickness and edges, then apply the material."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "concrete material preview sphere",
+   "problems": [
+    {
+     "part": "entire mesh",
+     "problem": "Geometry is a sphere on a plane rather than a wall structure",
+     "severity": "major"
+    }
+   ],
+   "summary": "The asset provides a material test sphere rather than the requested poured concrete wall model."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This looks like a simple concrete material applied to a sphere and a flat plane, but does not resemble a poured concrete wall.",
+   "problems": [
+    {
+     "part": "overall model",
+     "problem": "The model is a sphere and a flat plane, not a wall. Poured concrete walls are typically vertical, rectangular slabs, not spherical or circular in shape.",
+     "severity": "major"
+    },
+    {
+     "part": "material application",
+     "problem": "The concrete texture is generic and does not show characteristic features of poured concrete walls, such as seams, form lines, or panel joints.",
+     "severity": "major"
+    }
+   ],
+   "summary": "This submission does not match the intended subject. A poured concrete wall should be a vertical, rectangular slab with visible formwork lines or seams, not a sphere. Please remodel the geometry and improve the material to better represent a poured concrete wall."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "edac83b12f1e8000776eff12880297c6edce290beb71b244e1d46f8e88eee315",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

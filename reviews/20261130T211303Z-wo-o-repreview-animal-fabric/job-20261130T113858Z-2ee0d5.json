@@ -1,0 +1,94 @@
+{
+ "id": "job-20261130T113858Z-2ee0d5",
+ "title": "Red Brick Wall",
+ "at": "2026-11-30T21:15:09.566Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A red brick and grey mortar material shown on a preview sphere and ground plane; it reads clearly as weathered red brick, but the texture does not tile cleanly.",
+   "problems": [
+    {
+     "part": "Sphere, front view, vertical line down the centre",
+     "problem": "There is a hard seam where the texture wraps around. Bricks are cut off mid-length and the mortar courses do not line up across the join, so the texture is not seamless horizontally.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere, top pole (three-quarter and front views)",
+     "problem": "The texture pinches and the bricks shrink into a swirl at the pole. This is expected spherical-mapping distortion, but it hides how the material really looks at the top.",
+     "severity": "minor"
+    },
+    {
+     "part": "Brick texture overall",
+     "problem": "The mortar joints are very dark, almost black outlines, with grey mortar only in patches. Some bricks are washed-out grey-white. It looks more like painted-on outlines than recessed mortar, with no visible depth or relief.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ground plane, side views",
+     "problem": "The plane is paper-thin and shows only as a line in the side views. That is fine for a preview, but it gives no read of surface relief.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The material clearly reads as red brick with mortar, and the colours suit the request. However, the front view shows an obvious tiling seam where brick courses and mortar lines break and misalign, which will show up as repeating lines on any wall it is applied to. Make the texture tile seamlessly, and consider a stronger normal or height map so the mortar reads as recessed, before adding it to the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "brick wall PBR material preview",
+   "problems": [
+    {
+     "part": "sphere material mapping",
+     "problem": "prominent vertical UV seam down the center",
+     "severity": "major"
+    },
+    {
+     "part": "sphere poles",
+     "problem": "noticeable texture pinching and distortion at the top and bottom",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Material details are generally decent, but UV seam misalignments and polar distortion on the preview sphere need correction."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This reads as a stylized red brick wall texture with mortar, but the mapping and seams are highly visible.",
+   "problems": [
+    {
+     "part": "sphere (front view)",
+     "problem": "There is a very visible seam running vertically down the center, breaking the illusion of a continuous brick pattern.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere (top)",
+     "problem": "Brick pattern is distorted and pinched at the top of the sphere, causing unnatural brick shapes.",
+     "severity": "major"
+    },
+    {
+     "part": "material (general)",
+     "problem": "Texture tiling is obvious and repetitive, especially on the flat plane, reducing realism.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The brick and mortar material is recognizable, but the texture mapping has major issues: a prominent seam and severe distortion at the poles. The tiling is also repetitive. Please fix the UV mapping to eliminate the seam and reduce distortion for a more convincing result."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "9e47e4d2636be59cf9a5b2295f11836d36da5fc2e89676ff5f5ed0fdcea0f5b8",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
