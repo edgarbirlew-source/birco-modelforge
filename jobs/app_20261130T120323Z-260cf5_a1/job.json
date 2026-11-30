@@ -1,0 +1,36 @@
+{
+ "id": "app_20261130T120323Z-260cf5_a1",
+ "model": "material_sdxl",
+ "images": [],
+ "device": "gpu",
+ "gpu_attempt": 1,
+ "max_pod_s": 1800,
+ "seed": 1234,
+ "prompt": "make polished granite",
+ "name": "Polished Granite",
+ "material": {
+  "res": "2k",
+  "tile_m": 1,
+  "class": "stone"
+ },
+ "source": "ModelForge material build 20261130T120323Z-260cf5: owner's words \"make polished granite\"; 2k, one tile = 1 m, class stone.",
+ "app_build": {
+  "id": "20261130T120323Z-260cf5",
+  "name": "Polished Granite",
+  "kind": "material",
+  "purpose": null,
+  "instruction": "make polished granite",
+  "faces": null,
+  "views": null,
+  "attempt": 1,
+  "type": "material",
+  "material": {
+   "res": "2k",
+   "tile_m": 1,
+   "class": "stone"
+  },
+  "rig": null,
+  "folder": "PDF 17 Universal Materials and Textures/Masonry and Stone",
+  "photos": []
+ }
+}
