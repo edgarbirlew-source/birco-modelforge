@@ -248,7 +248,7 @@ http.createServer(async (req, res) => {
     if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
     return handleCorrections(req, res, url, { json, send, root: ROOT });
   }
-  if (path === '/api/say' || path === '/api/say/status') { // Workbench Say box: ElevenLabs voice (key stays on the server)
+  if (path === '/api/say' || path === '/api/say/status' || path.startsWith('/api/voice/')) { // Workbench Say box + voices: our engine or ElevenLabs, all keys stay on the server
     if (!authed(req)) return json(res, 401, { error: 'Sign in to use the voice.' });
     if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
     return handleSay(req, res, url, { json, send });

@@ -72,7 +72,7 @@ test('touch-up tools on a test mesh: pick and fix skin, smooth, fill a hole, sav
 
 test('say: ElevenLabs behind the server, short lines, cached, key never in the reply', async () => {
   const S = (b, f) => call(handleSay, b ? 'POST' : 'GET', b ? '/api/say' : '/api/say/status', b, f ? { fetchImpl: f } : {});
-  delete process.env.ELEVENLABS_API_KEY;
+  delete process.env.ELEVENLABS_API_KEY; delete process.env.MF_VOICE_ENGINE_URL;
   let r = await S(null); assert.equal(r.out.ready, false);
   r = await S({ text: 'Hi' }); assert.equal(r.code, 503); assert.match(r.out.error, /ELEVENLABS_API_KEY/);
   process.env.ELEVENLABS_API_KEY = 'test-key-not-real';
