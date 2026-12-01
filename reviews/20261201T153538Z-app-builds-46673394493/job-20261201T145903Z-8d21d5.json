@@ -1,0 +1,128 @@
+{
+ "id": "job-20261201T145903Z-8d21d5",
+ "title": "Daycare Cubby Bench",
+ "at": "2026-12-01T15:36:14.781Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Reads clearly as a daycare cubby bench with five upper and five lower open cubbies, a row of coat hooks and a bench seat, but the surface textures and several details fall well short of photorealistic birch plywood.",
+   "problems": [
+    {
+     "part": "Back panel behind bench (front and three-quarter views)",
+     "problem": "Two long horizontal slots pass straight through the back panel just above the bench seat. The background shows through, so they read as holes or unintended gaps.",
+     "severity": "major"
+    },
+    {
+     "part": "Cubby interiors (upper and lower rows)",
+     "problem": "Faceted, triangulated shading with blotchy grey and white patches on the cubby floors and walls. It looks like broken baked lighting or stretched texture rather than plywood.",
+     "severity": "major"
+    },
+    {
+     "part": "Side panels (both side views)",
+     "problem": "Heavy white and dark speckle noise covers both side panels, especially the edges and the lower front area. It reads as a dirty or corrupted texture, not birch plywood, and the faint rectangular imprints show interior geometry ghosting through.",
+     "severity": "major"
+    },
+    {
+     "part": "Coat hooks (front view)",
+     "problem": "Hooks are small, lumpy, dark blobs with irregular shapes. The rightmost hook looks doubled or malformed, and the hooks do not read as clean manufactured hardware.",
+     "severity": "major"
+    },
+    {
+     "part": "Upper cubby dividers (three-quarter view, 4th cubby)",
+     "problem": "One divider has a mismatched pale grey patch with dark specks that differs from the other dividers.",
+     "severity": "minor"
+    },
+    {
+     "part": "Bottom front rail / base",
+     "problem": "Mottled dark staining and rough, uneven texture along the bottom edge.",
+     "severity": "minor"
+    },
+    {
+     "part": "Overall proportions",
+     "problem": "The front view is roughly 1.66:1 width to height, against the requested 1.5 m × 1.2 m (1.25:1). The unit looks wider and lower than specified, and the base looks deeper relative to its height than the 0.4 m spec.",
+     "severity": "minor"
+    },
+    {
+     "part": "Plywood edges",
+     "problem": "No visible birch ply edge layering. The rounded edges have a uniform grey-beige plastic look.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The layout is right, with ten cubbies, coat hooks, a bench seat and rounded edges, so the basic form works. However, the see-through slots in the back panel, the faceted and blotchy textures inside the cubbies, the speckled side panels and the lumpy hooks keep it from passing as photorealistic birch plywood. Fix the back panel gaps, rebake or retexture the surfaces with a clean birch material, and remodel the hooks before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "daycare cubby bench",
+   "problems": [
+    {
+     "part": "coat hooks",
+     "problem": "melted appearance and poorly defined geometry",
+     "severity": "major"
+    },
+    {
+     "part": "overall materials",
+     "problem": "noisy, blotchy texture baking and unrealistic wood appearance",
+     "severity": "major"
+    },
+    {
+     "part": "outer edges",
+     "problem": "heavy white fringing and edge noise artifacts",
+     "severity": "minor"
+    },
+    {
+     "part": "back panel",
+     "problem": "irregular cutouts and low-definition divider geometry",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model matches the intended cubby design but suffers from photogrammetry-like distortion, melted hardware details, and noisy, low-quality texturing."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This reads as a daycare cubby bench with ten cubbies, a bench seat, and coat hooks, but the materials and surface quality are not convincingly photorealistic.",
+   "problems": [
+    {
+     "part": "all visible surfaces",
+     "problem": "Texture appears flat, noisy, and patchy, lacking the natural wood grain and finish expected of birch plywood. The wear/dirt pattern is repetitive and unrealistic, especially on the sides and edges.",
+     "severity": "major"
+    },
+    {
+     "part": "coat hooks",
+     "problem": "Hooks are not well defined; they look melted or blobby and lack metallic material or clear shape, reducing realism.",
+     "severity": "major"
+    },
+    {
+     "part": "edges and corners",
+     "problem": "Edge wear is excessive and uniformly distributed, which is not realistic for a daycare setting and detracts from the photorealism.",
+     "severity": "major"
+    },
+    {
+     "part": "bench seat and cubby dividers",
+     "problem": "Surface shading is inconsistent, with some areas appearing unnaturally dark or washed out, breaking the illusion of depth and material.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model's overall shape and proportions are correct for a daycare cubby bench, but the textures and materials fall short of photorealism. The wood does not convincingly resemble birch plywood, and the coat hooks need clearer definition and proper material. Improve the texture work, especially the wood grain and edge wear, and refine the hooks for a more realistic result."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "e7022cf7ca9e11d927b12c2c5a4da3a8a8081114b62594021d6cda99df304d9a",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
