@@ -1,0 +1,129 @@
+{
+ "id": "job-20261201T015510Z-32be8e",
+ "title": "Hover Racer",
+ "at": "2026-12-01T02:37:26.015Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Reads clearly as a white-and-cyan hovercraft racer with a black skirt and twin rear ducted fans, but the canopy is opaque and the cockpit, lights and fan detail fall short of the brief.",
+   "problems": [
+    {
+     "part": "canopy glass (front and side windows)",
+     "problem": "The glass renders as a near-opaque dark grey surface. Only faint smudges of interior show in the front view, so it does not read as see-through tinted glass.",
+     "severity": "major"
+    },
+    {
+     "part": "cockpit interior",
+     "problem": "No two-seat cockpit is visible through the canopy in any view. There are no seats or controls.",
+     "severity": "major"
+    },
+    {
+     "part": "canopy frame",
+     "problem": "The windows are dark patches cut into the white body shell with no distinct frame. There are two small dot artifacts on the sill below the windscreen.",
+     "severity": "minor"
+    },
+    {
+     "part": "rear ducted fans (blades and hubs)",
+     "problem": "The fan blades are ragged and noisy, with jagged dark and cyan flecks at the edges. Stray cyan speckles spill outside the duct beside the left fan pod in the three-quarter view, and the hubs are lumpy.",
+     "severity": "major"
+    },
+    {
+     "part": "underglow lights under skirt",
+     "problem": "Only faint, smeared cyan streaks show along the bottom of the skirt in the front and side views. Nothing reads as distinct light fixtures or emissive glow.",
+     "severity": "major"
+    },
+    {
+     "part": "hull paint surface",
+     "problem": "The white paint looks blotchy and matte with brushy texture noise rather than gloss. The cyan stripes have soft, smeared edges, especially along the side and nose.",
+     "severity": "minor"
+    },
+    {
+     "part": "skirt underside",
+     "problem": "The lower skirt is a lumpy, wavy dark mass with no clear form, visible in the front and rear views.",
+     "severity": "minor"
+    },
+    {
+     "part": "rear fan pod intakes on hull sides",
+     "problem": "The pod scoops by the fans have warped, uneven openings with a small grey blob artifact on the left pod.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall silhouette, colour scheme and layout of skirt plus twin rear fans match the hover racer brief well. However, the canopy is not see-through, there is no visible two-seat cockpit, the underglow is barely present, and the fan blades are noisy and ragged. Fix the glass, add the interior and lights, and clean up the fans and paint before adding this to the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "hovercraft racer",
+   "problems": [
+    {
+     "part": "canopy",
+     "problem": "Opaque black material with no interior visibility",
+     "severity": "major"
+    },
+    {
+     "part": "ducted fans",
+     "problem": "Mesh distortion and noisy artifacts along inner housings",
+     "severity": "major"
+    },
+    {
+     "part": "underside skirt",
+     "problem": "Lumpy and irregular geometry along the base",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Asset captures the basic concept and color scheme, but has opaque glass missing the interior cockpit and noticeable mesh artifacts around the thrusters."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This model reads as a futuristic hover racer with a sporty hull, twin rear ducted fans, and a rubber skirt, matching the intended design for Cross Country Chaos.",
+   "problems": [
+    {
+     "part": "Rear left fan housing",
+     "problem": "Visible geometry seam or shading artifact where the fan housing meets the hull, especially on the left side. This breaks the smoothness and realism of the design.",
+     "severity": "major"
+    },
+    {
+     "part": "Paint/glass boundary",
+     "problem": "The transition between the canopy glass and the painted hull is uneven and lacks a clear, crisp frame, making the separation look imprecise.",
+     "severity": "minor"
+    },
+    {
+     "part": "Underglow lights",
+     "problem": "Underglow lights are barely visible or not clearly defined under the skirt, which is a key design requirement.",
+     "severity": "major"
+    },
+    {
+     "part": "Rubber skirt (front and sides)",
+     "problem": "Surface appears lumpy and inconsistent, especially at the front and lower sides, detracting from the intended smooth, inflated look of a hover skirt.",
+     "severity": "minor"
+    },
+    {
+     "part": "Material separation",
+     "problem": "Some materials (paint, rubber, glass) blend into each other without clear separation, especially at the skirt and canopy edges.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model has a strong overall shape and matches the hover racer brief, but there are visible issues with the fan housing seams, unclear underglow lighting, and some material transitions. Fix the fan housing geometry, clarify the underglow lights, and improve the separation between paint, glass, and rubber for a more polished result."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "f75269bbabbb2b2bbebdc9fb3815d927e49d7533eb7ed7e0087297135ff00afb",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

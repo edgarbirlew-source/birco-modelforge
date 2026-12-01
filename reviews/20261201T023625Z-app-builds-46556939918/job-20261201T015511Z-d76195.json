@@ -1,0 +1,129 @@
+{
+ "id": "job-20261201T015511Z-d76195",
+ "title": "Bubble Hover Car",
+ "at": "2026-12-01T02:37:54.956Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A cartoon-style aqua flying-saucer car with a grey dome and two tall rear fins; it fits the retro-future theme but misses several key brief items: see-through glass, chrome, glowing pads and nose canards.",
+   "problems": [
+    {
+     "part": "Bubble canopy",
+     "problem": "The glass reads as cloudy grey and mostly opaque. The interior is barely visible in the front view and hidden in the side and rear views, so it is not the large clear bubble the brief asks for.",
+     "severity": "major"
+    },
+    {
+     "part": "Bubble canopy surface",
+     "problem": "Scattered white and teal speckle noise is baked across the dome in the front, rear and three-quarter views.",
+     "severity": "minor"
+    },
+    {
+     "part": "Hover pads underneath",
+     "problem": "The pads are plain aqua paint with no emissive glow, so there is no visible lights material.",
+     "severity": "major"
+    },
+    {
+     "part": "Nose fins",
+     "problem": "There are no canard fins at the nose, only small slit-like vents. The two prominent fins sit at the rear sides instead.",
+     "severity": "major"
+    },
+    {
+     "part": "Waist belt",
+     "problem": "The belt is a smeared black-and-white stripe with blotchy, noisy edges rather than reflective chrome, most visibly in the front and rear views.",
+     "severity": "major"
+    },
+    {
+     "part": "Area behind canopy (rear deck)",
+     "problem": "A dark maroon-black lumpy mass sticks out behind the dome in the three-quarter and side views. It reads as an unshaped smudge rather than a defined part such as a headrest or engine.",
+     "severity": "minor"
+    },
+    {
+     "part": "Hull shape",
+     "problem": "From the front and rear the hull looks like a round saucer. The teardrop taper is weak, visible only slightly in the side view.",
+     "severity": "minor"
+    },
+    {
+     "part": "Canopy-to-hull seam",
+     "problem": "The dark band where the dome meets the hull has rough, smudgy texture edges.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall retro hover-car silhouette and aqua and white paint are appealing, but the canopy isn't see-through, the waist belt isn't chrome and the hover pads don't glow. The nose canards are missing; fins appear only at the rear. Fix the materials, add the nose canards, and clean up the texture noise and the dark blob behind the canopy before this goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Retro-futuristic bubble hover vehicle",
+   "problems": [
+    {
+     "part": "bubble canopy",
+     "problem": "Canopy is milky and opaque rather than clearly transparent, displaying surface noise.",
+     "severity": "major"
+    },
+    {
+     "part": "hover pads",
+     "problem": "Underside pads have visible bridging artifacts and lack clear emissive glow.",
+     "severity": "minor"
+    },
+    {
+     "part": "cockpit interior",
+     "problem": "Interior features an unresolved black silhouette mass visible through the dome.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model captures the general retro-futuristic silhouette, but the canopy material lacks proper transparency and the underside geometry requires cleanup."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This reads as a retro-futuristic bubble hover car with a clear dome, aqua paint, chrome belt, and hover pads, matching the intended 1960s-future style.",
+   "problems": [
+    {
+     "part": "bubble canopy",
+     "problem": "Surface is visibly blotchy and uneven, with dark speckles and inconsistent transparency, which breaks the clean glass look.",
+     "severity": "major"
+    },
+    {
+     "part": "chrome belt",
+     "problem": "Chrome material appears flat and lacks reflective quality, reading more as a black stripe than chrome.",
+     "severity": "major"
+    },
+    {
+     "part": "paint material",
+     "problem": "Paint is somewhat dull and lacks the glossy, smooth finish expected for a car body.",
+     "severity": "minor"
+    },
+    {
+     "part": "hover pads",
+     "problem": "Glow effect is weak or absent, making the pads look solid rather than illuminated or hovering.",
+     "severity": "major"
+    },
+    {
+     "part": "general surfaces",
+     "problem": "Some surfaces, especially around the fins and tail, appear lumpy or uneven rather than smooth and streamlined.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model captures the intended shape and style, but several material and surface issues need attention. The glass canopy is blotchy and not convincingly transparent, the chrome lacks reflectivity, and the hover pads do not appear to glow. Smoothing out the paint and hull surfaces and improving material definition will greatly improve the asset for game use."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "8f3acaab99fdf7db7bcee6b2192f58181b2ed55feb88a2139e2611ce7daec912",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

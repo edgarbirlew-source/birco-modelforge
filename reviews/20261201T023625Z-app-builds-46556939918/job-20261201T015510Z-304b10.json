@@ -1,0 +1,139 @@
+{
+ "id": "job-20261201T015510Z-304b10",
+ "title": "Amphibious Racer",
+ "at": "2026-12-01T02:36:58.817Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Reads clearly as a yellow-and-white amphibious boat-car with a pointed hull, rubbing strake, short cab, four chunky wheels and a guarded stern prop, matching the brief in layout but not in finish quality.",
+   "problems": [
+    {
+     "part": "Windshield and side glass",
+     "problem": "Glass renders as flat opaque grey panels with soft, smeared black frames rather than see-through tinted glass; the interior is barely visible.",
+     "severity": "major"
+    },
+    {
+     "part": "Bow deck paint",
+     "problem": "The yellow on the bow deck is blotchy and camouflage-like with uneven patches bleeding into the white, not a clean gloss two-tone scheme.",
+     "severity": "major"
+    },
+    {
+     "part": "Stern propeller guard and undercarriage suspension arms",
+     "problem": "The prop, guard ring and suspension arms are lumpy, noisy and melted-looking, with no crisp chrome trim, and the parts blur together.",
+     "severity": "major"
+    },
+    {
+     "part": "Windshield base and wiper area",
+     "problem": "Yellow and grey smeared blobs sit where wipers or trim should be, reading as texture bleed rather than defined parts.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tires",
+     "problem": "Tread is soft and indistinct, with speckled white noise on the sidewalls in the three-quarter view, so they don't read as crisp rubber.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear cab hump below back window",
+     "problem": "A dark, ill-defined lump sits under the rear window with no clear form or purpose.",
+     "severity": "minor"
+    },
+    {
+     "part": "Roof and deck fittings",
+     "problem": "Roof bumps, vents and lights are soft, rounded blobs without crisp edges or a clear separation between materials.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall silhouette and component list match the amphibious racer brief well. However, the surfaces look like a soft scan or generated mesh: the glass is opaque, the paint on the bow is blotchy, and the prop guard and suspension are lumpy with no real chrome. Clean up the materials and sharpen the mechanical parts before this goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Stylized cartoon amphibious car with baked, low-fidelity textures",
+   "problems": [
+    {
+     "part": "windows",
+     "problem": "Opaque painted grey textures instead of transparent or tinted glass",
+     "severity": "major"
+    },
+    {
+     "part": "textures / paint",
+     "problem": "Asymmetrical, blurry paint patterns on hood and baked lighting artifacts",
+     "severity": "major"
+    },
+    {
+     "part": "wheels and suspension",
+     "problem": "Blobby, distorted geometry on rims and undercarriage struts",
+     "severity": "major"
+    },
+    {
+     "part": "propeller / rear guard",
+     "problem": "Wobbly, low-definition cage and melted propeller blades",
+     "severity": "minor"
+    },
+    {
+     "part": "materials",
+     "problem": "Lack of distinct PBR materials for chrome, rubber, and glass",
+     "severity": "major"
+    }
+   ],
+   "summary": "The model has the intended silhouette but suffers from photogrammetry-like mesh warping, opaque windows, and smeared textures rather than clean production-ready surfaces."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This reads as a whimsical amphibious vehicle with a boat hull, cab, wheels, and propeller, but the execution is rough and unfinished in several areas.",
+   "problems": [
+    {
+     "part": "paint on hull and cab",
+     "problem": "Paint is blotchy and uneven, especially on the bow and sides, with visible brush-like artifacts and color bleeding. Lacks the crisp, glossy finish expected for a racing vehicle.",
+     "severity": "major"
+    },
+    {
+     "part": "glass (windows and windshield)",
+     "problem": "Glass is opaque and lacks any real transparency or reflectivity, making it look more like dark plastic than glass.",
+     "severity": "major"
+    },
+    {
+     "part": "chrome trim and propeller guard",
+     "problem": "Chrome parts appear dull and gray, lacking the reflective quality of real chrome.",
+     "severity": "minor"
+    },
+    {
+     "part": "tires",
+     "problem": "Tires look flat-shaded and lack convincing rubber texture or specularity.",
+     "severity": "minor"
+    },
+    {
+     "part": "material separation",
+     "problem": "Material boundaries are not crisp; paint, glass, chrome, and rubber blend into each other in places, especially around the windows and trim.",
+     "severity": "major"
+    },
+    {
+     "part": "overall surface quality",
+     "problem": "Surfaces are lumpy and faceted in some areas, particularly on the hull and cab roof, detracting from the intended sleek look.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The concept is clear and fun, but the model needs significant improvements in paint finish, glass realism, and material separation to meet the quality bar for a racing game asset. Focus on achieving a glossy, clean paint job, real glass, and distinct chrome and rubber materials. Address the surface smoothness for a more professional look."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "55feb7c099c95d66373ac966931dbbe0b8e68a486a4978ada4bc49107113b095",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

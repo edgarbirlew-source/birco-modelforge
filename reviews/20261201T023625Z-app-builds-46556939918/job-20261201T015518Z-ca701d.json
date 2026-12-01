@@ -1,0 +1,144 @@
+{
+ "id": "job-20261201T015518Z-ca701d",
+ "title": "Raiding Buggy",
+ "at": "2026-12-01T02:38:56.021Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A khaki and orange open-cage dune buggy with two side fan pods and a rear ducted prop that reads as a raiding buggy. It is missing several required features and has noisy, mushy surfacing on the fans and wheels.",
+   "problems": [
+    {
+     "part": "Tires (all four)",
+     "problem": "Tires are smooth, rounded rubber with no visible lug or tread pattern, so they do not match the requested large lugged off-road tires.",
+     "severity": "major"
+    },
+    {
+     "part": "Cockpit / roll cage",
+     "problem": "There is no see-through glass anywhere. The cockpit is fully open between the cage tubes, so the requested glass and its separate material are absent.",
+     "severity": "major"
+    },
+    {
+     "part": "Side lift fans (both pods)",
+     "problem": "The fan faces are a speckled, smeared black-and-white texture with no clean blade geometry. The cross-shaped blades look painted on and noisy rather than modelled.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear ducted prop",
+     "problem": "The rear duct face is a blotchy white and teal speckle pattern with an uneven yellow rim. The duct housing is a lumpy brown sphere rather than a clean ring shroud, and it does not match the khaki/orange paint scheme.",
+     "severity": "major"
+    },
+    {
+     "part": "Wheel hubs",
+     "problem": "The hubs are dark teal discs with noisy, text-like speckle artifacts instead of clean rim detail.",
+     "severity": "minor"
+    },
+    {
+     "part": "Underside / rear suspension (rear view)",
+     "problem": "The undercarriage tubes are lumpy, melted-looking shapes scattered with white and orange speckle noise.",
+     "severity": "minor"
+    },
+    {
+     "part": "Body paint / orange stripes",
+     "problem": "The hull surface is slightly lumpy, and the orange accent stripes have soft, smeared edges with stray orange flecks on the hood and sides.",
+     "severity": "minor"
+    },
+    {
+     "part": "Lights",
+     "problem": "No clearly defined headlights or tail lights are visible, only faint pale smudges on the front nose, so the requested separate light material is not evident.",
+     "severity": "major"
+    },
+    {
+     "part": "Sealed hull",
+     "problem": "The hull is open-topped with a deep, exposed cockpit, which weakens the 'sealed hull for floating' read.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall buggy silhouette, roll cage and fan layout are on brief, and the khaki/orange scheme works. However, the tires have no lugs, there is no cockpit glass or visible lighting, and the fans and rear prop are covered in noisy, scan-like texture artifacts. These need fixing before it goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "a low-fidelity concept model of an amphibious buggy",
+   "problems": [
+    {
+     "part": "side fans and rear ducted prop",
+     "problem": "noisy, distorted textures and degraded geometry inside duct openings",
+     "severity": "major"
+    },
+    {
+     "part": "cockpit",
+     "problem": "lacks transparent glass material as specified",
+     "severity": "minor"
+    },
+    {
+     "part": "tires",
+     "problem": "smooth, lumpy surfaces lacking distinct off-road tread lugs",
+     "severity": "minor"
+    },
+    {
+     "part": "chassis and bodywork",
+     "problem": "soft, uneven surface modeling with photogrammetry-like deformation",
+     "severity": "major"
+    }
+   ],
+   "summary": "The asset captures the overall vehicle concept and color scheme but suffers from noisy fan details, missing glass, and poorly defined hard-surface geometry."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This model reads as a rugged off-road buggy with flight and amphibious capabilities, but has several visible issues.",
+   "problems": [
+    {
+     "part": "side lift fans (all)",
+     "problem": "Fan blades are extremely low detail, with visible texture stretching and artifacting, and do not read as functional fans. The fan housings also appear lumpy and uneven.",
+     "severity": "major"
+    },
+    {
+     "part": "rear propeller",
+     "problem": "Rear ducted prop is very basic and lacks detail, with a blocky, toy-like appearance. The orange end caps look untextured and flat.",
+     "severity": "major"
+    },
+    {
+     "part": "glass",
+     "problem": "No visible glass material; windows are completely open, not matching the requirement for see-through glass.",
+     "severity": "major"
+    },
+    {
+     "part": "paint surfaces",
+     "problem": "Painted surfaces are blotchy and uneven, with visible texture artifacts and inconsistent color application.",
+     "severity": "minor"
+    },
+    {
+     "part": "tires",
+     "problem": "Tire treads are not visible; sidewalls are smooth and lack the specified 'large lugged' off-road detail.",
+     "severity": "major"
+    },
+    {
+     "part": "lights",
+     "problem": "No visible lights or light materials present on the model.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The overall shape and concept are recognizable, but there are several major issues: the fans and propeller lack detail and realism, the glass is missing, the tires do not have the required off-road tread, and there are no visible lights. The paint and material separation need improvement. Address these issues before resubmitting."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "463a52da0dc50f65c07531da0ccde953b8f8a9f402ce1a49967998cd455ea74b",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

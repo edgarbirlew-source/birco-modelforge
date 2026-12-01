@@ -1,0 +1,124 @@
+{
+ "id": "job-20261201T015620Z-b0a42d",
+ "title": "Triangle Antigravity Craft",
+ "at": "2026-12-01T02:39:51.679Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A thick, rounded black triangular hull with a large boxy canopy, sitting on a wide grey cylindrical base that looks like a display stand rather than an antigravity craft underside, so it only partly matches the brief.",
+   "problems": [
+    {
+     "part": "underside centre",
+     "problem": "Instead of a glowing ring there is a large solid grey cylinder with a stepped disc and white stripes. It reads as a turntable or pedestal, shows no visible emissive glow, and makes the craft look grounded rather than hovering.",
+     "severity": "major"
+    },
+    {
+     "part": "cockpit glass",
+     "problem": "The canopy panels render as flat opaque grey tiles with nothing visible through them. They do not read as tinted see-through glass.",
+     "severity": "major"
+    },
+    {
+     "part": "corner lamps",
+     "problem": "The corners have plain grey recessed discs (both ends in the front view, right end in the side view) with no glow or distinct light material. Lamps are not visible as lights, and the third corner lamp is not clearly shown.",
+     "severity": "major"
+    },
+    {
+     "part": "hull edges",
+     "problem": "The hull edges are fat cylindrical tubes, not a bevelled triangular hull. Proportions are bulbous and the triangle reads more like a boomerang or rounded wedge.",
+     "severity": "major"
+    },
+    {
+     "part": "hull edge tubes (side and rear views, three-quarter left edge)",
+     "problem": "Visible banding and segment rings run along the rounded edge tubes. These read as faceting or shading seams on a surface that should be smooth matte.",
+     "severity": "minor"
+    },
+    {
+     "part": "cockpit",
+     "problem": "The canopy is a tall, bulky raised block with thick black frames, not a slightly raised cockpit strip.",
+     "severity": "minor"
+    },
+    {
+     "part": "cockpit base / hull top (front and rear views)",
+     "problem": "There is a rough, jagged edge where the canopy base meets the hull, and some speckled shading on the canopy sides.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The matte black triangular body is there and has no markings, but the key features don't read correctly. The underside is a big grey pedestal instead of a glowing ring, the glass is opaque, and the corner lamps don't glow. The hull edges are thick tubes with visible banding rather than clean bevels. Rework the underside ring, glass transparency, emissive lamps and hull bevel before adding this to the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "stylized triangular sci-fi vehicle on a base stand",
+   "problems": [
+    {
+     "part": "hull sides",
+     "problem": "visible stepping artifacts across the rounded bevel geometry",
+     "severity": "major"
+    },
+    {
+     "part": "cockpit windows",
+     "problem": "opaque flat grey shader instead of tinted see-through glass",
+     "severity": "minor"
+    },
+    {
+     "part": "corner lights",
+     "problem": "ragged geometric borders around circular recesses",
+     "severity": "minor"
+    },
+    {
+     "part": "underside ring",
+     "problem": "protrudes heavily like a display pedestal rather than an integrated thruster",
+     "severity": "major"
+    }
+   ],
+   "summary": "The asset exhibits stepped surface artifacts along the hull, non-transparent canopy glass, and an excessively bulky underside drive unit."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This reads as a stylized black triangular craft with a raised cockpit, but key features are missing or unclear for the intended use.",
+   "problems": [
+    {
+     "part": "Hull corners (lamps)",
+     "problem": "No visible lamps or light elements at the three corners; ends are just flat or capped, not reading as lamps.",
+     "severity": "major"
+    },
+    {
+     "part": "Underside (glowing ring)",
+     "problem": "No glowing ring is visible in the center of the underside; the base is just a flat or beveled disc with no illumination or emissive effect.",
+     "severity": "major"
+    },
+    {
+     "part": "Cockpit glass",
+     "problem": "Glass is not clearly see-through or tinted; it appears opaque and lacks any transparency or interior detail.",
+     "severity": "minor"
+    },
+    {
+     "part": "Materials",
+     "problem": "No clear separation of materials for hull, glass, and lights; all surfaces look similarly matte and undifferentiated except for slight shading.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall shape and cockpit placement are correct, but the model is missing the glowing ring and lamps, which are essential for the brief. The cockpit glass also needs to be more visibly transparent or tinted. Please add the missing light elements and improve material separation for a more convincing result."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "7372e8836862361ebc4a54d7aeacbb713a1c92f69c64418fd03883e6f696ff1f",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

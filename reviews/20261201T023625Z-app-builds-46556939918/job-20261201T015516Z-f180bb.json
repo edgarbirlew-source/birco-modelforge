@@ -1,0 +1,78 @@
+{
+ "id": "job-20261201T015516Z-f180bb",
+ "title": "Amphibious Terrain Rover",
+ "at": "2026-12-01T02:38:26.810Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A chunky, toy-like olive-drab off-road rover with huge lugged tires, a snorkel, a roof rack carrying two jerry cans and a heavy bumper, matching the brief closely except that the glass is not see-through.",
+   "problems": [
+    {
+     "part": "All windows (windshield, side windows, rear door window)",
+     "problem": "The glass renders as flat opaque grey panels. No interior or background shows through, so the brief's see-through glass requirement is not met.",
+     "severity": "major"
+    },
+    {
+     "part": "Olive paint, mainly the rear panel and bumper",
+     "problem": "Black speckle and dot noise is scattered across the paint and bumper. It reads as a texture artifact rather than deliberate dirt.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear lights",
+     "problem": "The rear lamps are white-grey round lights with a small grey block. There is no red tail-light colour, so the lights material reads the same as the front headlights.",
+     "severity": "minor"
+    },
+    {
+     "part": "Body edges and dark outlines",
+     "problem": "Slightly lumpy, painted-on dark edge lines around the windows and panels make the surfaces look soft and uneven in close views.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The rover reads well as an original boxy all-terrain vehicle with all the requested parts and no branding. However, every window is opaque grey instead of see-through glass, which the brief requires. Fix the glass material, then clean up the speckle noise on the paint and give the rear lights a distinct tail-light colour."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Stylized amphibious off-road truck",
+   "problems": [
+    {
+     "part": "windows",
+     "problem": "Opaque gray material used instead of specified see-through glass.",
+     "severity": "major"
+    },
+    {
+     "part": "side mirrors",
+     "problem": "Mirror is present only on the left side, missing on the right.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model fits the boxy cartoon brief, but lacks transparent window materials and has asymmetrical mirror placement."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "This model clearly reads as a stylized, boxy amphibious all-terrain vehicle with all the required features for a game asset.",
+   "problems": [],
+   "summary": "The model matches the brief well: it has a rectangular hull, oversized tires, a snorkel, roof rack with jerry cans, and a heavy bumper. Materials are visually distinct for paint, glass, rubber, metal, and lights. Proportions and alignment are consistent and stylized in a way that fits a game like Cross Country Chaos. No visible defects, floating parts, or missing elements. Good job!"
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "release": false,
+ "glb_sha256": "62df3e58fd37ab2a59b8059257a84c13b73efe67704b8afe1ddacc5fa12f6dc9",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

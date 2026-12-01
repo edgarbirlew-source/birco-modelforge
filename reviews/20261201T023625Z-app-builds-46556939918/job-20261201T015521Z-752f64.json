@@ -1,0 +1,154 @@
+{
+ "id": "job-20261201T015521Z-752f64",
+ "title": "Endurance Racing Coupe",
+ "at": "2026-12-01T02:39:25.526Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A recognisable 1960s long-nose mid-engine racing coupe in flat grey, but the surfaces are noisy and soft, and several briefed features are missing or wrong.",
+   "problems": [
+    {
+     "part": "side windows",
+     "problem": "In the left side view the side window shows the background straight through the car. Glass or interior appears to be missing, leaving a see-through hole.",
+     "severity": "major"
+    },
+    {
+     "part": "tail lamps / tail panel",
+     "problem": "The tail has two separate pink rectangular lamps instead of a slim full-width tail-lamp bar. The panel between them is plain grey, not black mesh.",
+     "severity": "major"
+    },
+    {
+     "part": "engine bay behind doors",
+     "problem": "There are no visible engine slats. The rear deck shows only a flat dark grey rectangle.",
+     "severity": "major"
+    },
+    {
+     "part": "surface textures (windshield, rear panel, side window, wheel arches)",
+     "problem": "Black and white speckle noise is scattered across the glass and body panels. Jagged dark fringes run along the wheel arch edges and lower sides.",
+     "severity": "major"
+    },
+    {
+     "part": "exhausts",
+     "problem": "The rear exhausts are lumpy dark blobs rather than clean round pipes.",
+     "severity": "minor"
+    },
+    {
+     "part": "windshield base / wipers",
+     "problem": "The wiper and cowl geometry at the base of the windshield is crumpled and messy.",
+     "severity": "minor"
+    },
+    {
+     "part": "headlights and mirrors",
+     "problem": "The headlight covers and A-pillar mirrors are soft, blobby shapes with smeared edges.",
+     "severity": "minor"
+    },
+    {
+     "part": "shut lines / overall finish",
+     "problem": "The door and panel shut lines are blurry, not crisp. The whole body is one flat grey with baked smudging.",
+     "severity": "minor"
+    },
+    {
+     "part": "front intake",
+     "problem": "There are two extra oval openings beside the single shallow oval intake, so the front reads as busier than briefed.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The silhouette suits a 60s endurance coupe, and the five-spoke wheels read well. However, the see-through side window, noisy speckled textures, and missing engine slats need fixing first. The tail also lacks the full-width lamp bar and black mesh panel from the brief, so the asset is not ready for the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "1960s sports coupe scan",
+   "problems": [
+    {
+     "part": "headlights",
+     "problem": "Blobby geometry lacking clear covers and distinct lamp assemblies",
+     "severity": "major"
+    },
+    {
+     "part": "windshield",
+     "problem": "Distorted surface with wipers fused into the glass",
+     "severity": "major"
+    },
+    {
+     "part": "body panels",
+     "problem": "Lumpy topology with soft, melted shut lines throughout",
+     "severity": "major"
+    },
+    {
+     "part": "rear fascia",
+     "problem": "Smudged taillight textures and poorly defined exhaust cutouts",
+     "severity": "major"
+    }
+   ],
+   "summary": "Asset exhibits prominent scan-like surface noise, fused details, and irregular panel definition requiring extensive cleanup."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This model reads as a 1960s-inspired endurance racing coupe, but lacks some of the crispness and detail expected for a game-ready asset.",
+   "problems": [
+    {
+     "part": "Headlights (front view)",
+     "problem": "Headlights appear as rough, unfinished depressions with no visible clear lens or internal detail, not matching the covered headlight description.",
+     "severity": "major"
+    },
+    {
+     "part": "Shut lines and panel gaps",
+     "problem": "Shut lines are inconsistent and lack sharpness, especially around the doors and front trunk area, making the model look less realistic.",
+     "severity": "major"
+    },
+    {
+     "part": "Windows and glass",
+     "problem": "Window textures are noisy and unclear, especially on the side windows, which show visible speckling and lack transparency or reflectivity.",
+     "severity": "major"
+    },
+    {
+     "part": "Tail-lamp bar (rear view)",
+     "problem": "The tail-lamp bar is not a continuous slim bar as described, but two separated rectangles with indistinct coloring and no clear lighting detail.",
+     "severity": "major"
+    },
+    {
+     "part": "Surface quality",
+     "problem": "Body surfaces are lumpy and uneven in several areas, particularly around the headlights, rear fenders, and tail, detracting from the intended smooth, aerodynamic look.",
+     "severity": "major"
+    },
+    {
+     "part": "Wheels",
+     "problem": "Wheels are generally correct in style but lack detail and material definition to convincingly read as magnesium-look five-spokes.",
+     "severity": "minor"
+    },
+    {
+     "part": "Exhausts (rear view)",
+     "problem": "Exhausts are present but lack definition and appear as dark, indistinct holes rather than modeled pipes.",
+     "severity": "minor"
+    },
+    {
+     "part": "Mesh tail panel (rear view)",
+     "problem": "Black mesh tail panel is not clearly visible or defined; it reads as a flat, dark area.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model captures the general proportions and silhouette of a 1960s endurance coupe, but several key features are missing or underdeveloped. The headlights, tail-lamp bar, and shut lines need significant improvement for game use. Surfaces should be smoothed and details like windows, wheels, and exhausts refined for a more polished, believable asset."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "9b1ab289d0c95fd1eb1e7df4957669b93e2d74a4cee8f2566562829cb4038f92",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
