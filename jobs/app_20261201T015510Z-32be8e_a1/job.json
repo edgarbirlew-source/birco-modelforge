@@ -1,0 +1,66 @@
+{
+ "id": "app_20261201T015510Z-32be8e_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "left": "photo_2.png",
+  "right": "photo_0.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261201T015510Z-32be8e: owner's instruction \"Make an original hover racer for Cross Country Chaos. A low sporty hull that hovers on a rubber skirt, with twin rear ducted lift fans, a framed canopy with see-through tinted glass, underglow lights under the skirt, and a tight two-seat cockpit. Gloss white and cyan paint, no logos or brand marks. Separate materials for paint, glass, rubber skirt, metal fans, and lights.\". Owner-uploaded photos; built from the front, left, right views together.",
+ "app_build": {
+  "id": "20261201T015510Z-32be8e",
+  "name": "Hover Racer",
+  "kind": "vehicle",
+  "purpose": "Hover racer for Cross Country Chaos",
+  "instruction": "Make an original hover racer for Cross Country Chaos. A low sporty hull that hovers on a rubber skirt, with twin rear ducted lift fans, a framed canopy with see-through tinted glass, underglow lights under the skirt, and a tight two-seat cockpit. Gloss white and cyan paint, no logos or brand marks. Separate materials for paint, glass, rubber skirt, metal fans, and lights.",
+  "size": {
+   "length_m": 4.5,
+   "basis": "typical small two-seat sport hovercraft, about 4.5 m long, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 1,
+   "left": 2,
+   "right": 0
+  },
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "Cross Country Chaos/Vehicles",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T015510Z-32be8e&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T015510Z-32be8e&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T015510Z-32be8e&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T015510Z-32be8e&n=3"
+   }
+  ]
+ }
+}

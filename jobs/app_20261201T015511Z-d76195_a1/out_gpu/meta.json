@@ -1,0 +1,101 @@
+{
+ "job": {
+  "id": "app_20261201T015511Z-d76195_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_1.png",
+   "left": "photo_0.png",
+   "back": "photo_2.png",
+   "right": "photo_3.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261201T015511Z-d76195: owner's instruction \"Make an original 1960s-future bubble hover car for Cross Country Chaos, not a copy of any cartoon or film car. A flattened teardrop hull, a large clear bubble canopy you can see through, a chrome belt around the waist, three glowing hover pads underneath, a short rounded tail, and two small canard fins at the nose. Aqua and white paint, no logos. Separate materials for paint, glass, chrome, and lights.\". Owner-uploaded photos; built from the front, left, back, right views together.",
+  "app_build": {
+   "id": "20261201T015511Z-d76195",
+   "name": "Bubble Hover Car",
+   "kind": "vehicle",
+   "purpose": "Cross Country Chaos racing game vehicle",
+   "instruction": "Make an original 1960s-future bubble hover car for Cross Country Chaos, not a copy of any cartoon or film car. A flattened teardrop hull, a large clear bubble canopy you can see through, a chrome belt around the waist, three glowing hover pads underneath, a short rounded tail, and two small canard fins at the nose. Aqua and white paint, no logos. Separate materials for paint, glass, chrome, and lights.",
+   "size": {
+    "length_m": 4.5,
+    "basis": "typical compact two-seat car length, about 4.5 m, for an original retro-future hover car, not measured"
+   },
+   "faces": 300000,
+   "views": {
+    "front": 1,
+    "left": 0,
+    "back": 2,
+    "right": 3
+   },
+   "attempt": 1,
+   "type": "model",
+   "material": null,
+   "rig": null,
+   "folder": "Cross Country Chaos/Vehicles",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T015511Z-d76195&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T015511Z-d76195&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T015511Z-d76195&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T015511Z-d76195&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":15.5896957429}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":15.5896957429}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":15.5896957429,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "adayqk27or2f51",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "usd_per_hour": 0.22,
+ "job_uploaded_s": 38.4,
+ "device": "NVIDIA GeForce RTX 3090",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 57.1,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 130.0,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 1163232,
+  "faces": 2326548,
+  "watertight": true,
+  "components": 3
+ },
+ "reduced_faces": 300000,
+ "texture_s": 156.4,
+ "texture_from": "front view",
+ "pod_total_s": 501.0,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 555.4,
+ "cost_usd_estimate": 0.0339,
+ "finished_utc": "2026-12-01T02:17:40Z"
+}

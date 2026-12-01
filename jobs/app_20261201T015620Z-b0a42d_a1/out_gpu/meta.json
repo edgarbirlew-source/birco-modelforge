@@ -1,0 +1,97 @@
+{
+ "job": {
+  "id": "app_20261201T015620Z-b0a42d_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_1.png",
+   "left": "photo_2.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261201T015620Z-b0a42d: owner's instruction \"Make an original black triangular antigravity craft for Cross Country Chaos. A bevelled equilateral triangular hull, a slightly raised cockpit strip with tinted see-through glass, a glowing ring in the center of the underside, and a lamp at each of the three corners. Matte black body, no markings, no national insignia, no logos. Separate materials for the hull, glass, and glowing lights.\". Owner-uploaded photos; built from the front, left views together.",
+  "app_build": {
+   "id": "20261201T015620Z-b0a42d",
+   "name": "Triangle Antigravity Craft",
+   "kind": "vehicle",
+   "purpose": "Original antigravity craft for Cross Country Chaos",
+   "instruction": "Make an original black triangular antigravity craft for Cross Country Chaos. A bevelled equilateral triangular hull, a slightly raised cockpit strip with tinted see-through glass, a glowing ring in the center of the underside, and a lamp at each of the three corners. Matte black body, no markings, no national insignia, no logos. Separate materials for the hull, glass, and glowing lights.",
+   "size": {
+    "length_m": 12,
+    "basis": "No size given; assumed a small piloted triangular hover craft about 12 m per side, scaled from the single-seat cockpit strip, not measured"
+   },
+   "faces": 300000,
+   "views": {
+    "front": 1,
+    "left": 2
+   },
+   "attempt": 1,
+   "type": "model",
+   "material": null,
+   "rig": null,
+   "folder": "Cross Country Chaos/Vehicles",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T015620Z-b0a42d&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T015620Z-b0a42d&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T015620Z-b0a42d&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T015620Z-b0a42d&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":15.5896957429}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":15.5896957429}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":15.5896957429,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "7fgn7h0t0n4hmt",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "usd_per_hour": 0.22,
+ "job_uploaded_s": 32.2,
+ "device": "NVIDIA GeForce RTX 3090",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 131.5,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 113.1,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 591749,
+  "faces": 1183494,
+  "watertight": true,
+  "components": 1
+ },
+ "reduced_faces": 300000,
+ "texture_s": 468.6,
+ "texture_from": "front view",
+ "pod_total_s": 993.0,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 1035.3,
+ "cost_usd_estimate": 0.0633,
+ "finished_utc": "2026-12-01T02:34:56Z"
+}

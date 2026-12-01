@@ -1,0 +1,68 @@
+{
+ "id": "app_20261201T015516Z-f180bb_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "left": "photo_0.png",
+  "back": "photo_2.png",
+  "right": "photo_3.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261201T015516Z-f180bb: owner's instruction \"Make an original boxy amphibious all-terrain vehicle for Cross Country Chaos, not a copy of any brand. A rectangular sealed hull, four huge soft lugged tires, a snorkel, a roof rack with jerry cans, a short cab with see-through glass, and a heavy bumper. Olive drab paint, no logos or brand names. Separate materials for paint, glass, rubber tires, metal rack, and lights.\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261201T015516Z-f180bb",
+  "name": "Amphibious Terrain Rover",
+  "kind": "vehicle",
+  "purpose": "Vehicle for Cross Country Chaos racing game",
+  "instruction": "Make an original boxy amphibious all-terrain vehicle for Cross Country Chaos, not a copy of any brand. A rectangular sealed hull, four huge soft lugged tires, a snorkel, a roof rack with jerry cans, a short cab with see-through glass, and a heavy bumper. Olive drab paint, no logos or brand names. Separate materials for paint, glass, rubber tires, metal rack, and lights.",
+  "size": {
+   "length_m": 4.2,
+   "basis": "typical compact amphibious all-terrain vehicle with large flotation tires, about 4 m long, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 1,
+   "left": 0,
+   "back": 2,
+   "right": 3
+  },
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "Cross Country Chaos/Vehicles",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T015516Z-f180bb&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T015516Z-f180bb&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T015516Z-f180bb&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T015516Z-f180bb&n=3"
+   }
+  ]
+ }
+}

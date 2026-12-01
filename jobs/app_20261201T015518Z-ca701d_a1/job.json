@@ -1,0 +1,66 @@
+{
+ "id": "app_20261201T015518Z-ca701d_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "left": "photo_0.png",
+  "right": "photo_3.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261201T015518Z-ca701d: owner's instruction \"Make an original three-mode raiding buggy for Cross Country Chaos that can drive, float, and fly. A sealed short buggy hull, four large lugged off-road tires, a roll-cage cockpit with see-through glass, twin lift fans on the sides, and a rear ducted prop for water and flight. Tough utility look, matte khaki and orange accent paint, no logos or brand marks. Separate materials for paint, glass, rubber tires, fans, and lights.\". Owner-uploaded photos; built from the front, left, right views together.",
+ "app_build": {
+  "id": "20261201T015518Z-ca701d",
+  "name": "Raiding Buggy",
+  "kind": "vehicle",
+  "purpose": "Three-mode raiding buggy for Cross Country Chaos",
+  "instruction": "Make an original three-mode raiding buggy for Cross Country Chaos that can drive, float, and fly. A sealed short buggy hull, four large lugged off-road tires, a roll-cage cockpit with see-through glass, twin lift fans on the sides, and a rear ducted prop for water and flight. Tough utility look, matte khaki and orange accent paint, no logos or brand marks. Separate materials for paint, glass, rubber tires, fans, and lights.",
+  "size": {
+   "length_m": 3.8,
+   "basis": "typical two-seat off-road buggy with rear ducted prop, about 3.8 m long, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 1,
+   "left": 0,
+   "right": 3
+  },
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "Cross Country Chaos/Vehicles",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T015518Z-ca701d&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T015518Z-ca701d&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T015518Z-ca701d&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T015518Z-ca701d&n=3"
+   }
+  ]
+ }
+}

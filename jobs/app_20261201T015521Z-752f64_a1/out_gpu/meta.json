@@ -1,0 +1,103 @@
+{
+ "job": {
+  "id": "app_20261201T015521Z-752f64_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_1.png",
+   "left": "photo_2.png",
+   "back": "photo_3.png",
+   "right": "photo_0.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261201T015521Z-752f64: owner's instruction \"Make an original 1960s mid-engine endurance racing coupe for the Cross Country Chaos game, not based on any production car or famous race car and not a Ford GT40. About 4.4 m long and 1.9 m wide. Long rounded nose with a shallow oval intake, covered headlights behind clear lenses, a steep wraparound windshield, a short cabin with slim side windows, a flat fastback roof, and a chopped Kamm tail with a slim full-width tail-lamp bar, a black mesh tail panel, and two round exhausts. Mid-engine bay slats behind the doors, A-pillar mirrors, magnesium-look five-spoke wheels, crisp shut lines, and cle\". Owner-uploaded photos; built from the front, left, back, right views together.",
+  "app_build": {
+   "id": "20261201T015521Z-752f64",
+   "name": "Endurance Racing Coupe",
+   "kind": "vehicle",
+   "purpose": "Cross Country Chaos racing game",
+   "instruction": "Make an original 1960s mid-engine endurance racing coupe for the Cross Country Chaos game, not based on any production car or famous race car and not a Ford GT40. About 4.4 m long and 1.9 m wide. Long rounded nose with a shallow oval intake, covered headlights behind clear lenses, a steep wraparound windshield, a short cabin with slim side windows, a flat fastback roof, and a chopped Kamm tail with a slim full-width tail-lamp bar, a black mesh tail panel, and two round exhausts. Mid-engine bay slats behind the doors, A-pillar mirrors, magnesium-look five-spoke wheels, crisp shut lines, and cle",
+   "size": {
+    "length_m": 4.4,
+    "basis": "owner said about 4.4 m long and 1.9 m wide, not measured"
+   },
+   "faces": 300000,
+   "views": {
+    "front": 1,
+    "left": 2,
+    "back": 3,
+    "right": 0
+   },
+   "attempt": 1,
+   "type": "model",
+   "material": null,
+   "rig": null,
+   "folder": "Cross Country Chaos/Vehicles",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T015521Z-752f64&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T015521Z-752f64&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T015521Z-752f64&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T015521Z-752f64&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":15.5896957429}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":15.5896957429}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":15.5896957429,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [
+  "COMMUNITY: graphql create: no instances available (NVIDIA GeForce RTX 3090: graphql: There are no longer any instances available with the requested specifications. Please "
+ ],
+ "cloud": "SECURE",
+ "pod_id": "mjzv994lpv98ha",
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "usd_per_hour": 0.89,
+ "job_uploaded_s": 38.4,
+ "device": "NVIDIA GeForce RTX 4090",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 45.3,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 70.7,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 697419,
+  "faces": 1394882,
+  "watertight": true,
+  "components": 2
+ },
+ "reduced_faces": 300000,
+ "texture_s": 192.6,
+ "texture_from": "front view",
+ "pod_total_s": 540.2,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 585.3,
+ "cost_usd_estimate": 0.1447,
+ "finished_utc": "2026-12-01T02:18:10Z"
+}

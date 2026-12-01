@@ -1,0 +1,64 @@
+{
+ "id": "app_20261201T015620Z-b0a42d_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "left": "photo_2.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261201T015620Z-b0a42d: owner's instruction \"Make an original black triangular antigravity craft for Cross Country Chaos. A bevelled equilateral triangular hull, a slightly raised cockpit strip with tinted see-through glass, a glowing ring in the center of the underside, and a lamp at each of the three corners. Matte black body, no markings, no national insignia, no logos. Separate materials for the hull, glass, and glowing lights.\". Owner-uploaded photos; built from the front, left views together.",
+ "app_build": {
+  "id": "20261201T015620Z-b0a42d",
+  "name": "Triangle Antigravity Craft",
+  "kind": "vehicle",
+  "purpose": "Original antigravity craft for Cross Country Chaos",
+  "instruction": "Make an original black triangular antigravity craft for Cross Country Chaos. A bevelled equilateral triangular hull, a slightly raised cockpit strip with tinted see-through glass, a glowing ring in the center of the underside, and a lamp at each of the three corners. Matte black body, no markings, no national insignia, no logos. Separate materials for the hull, glass, and glowing lights.",
+  "size": {
+   "length_m": 12,
+   "basis": "No size given; assumed a small piloted triangular hover craft about 12 m per side, scaled from the single-seat cockpit strip, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 1,
+   "left": 2
+  },
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "Cross Country Chaos/Vehicles",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T015620Z-b0a42d&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T015620Z-b0a42d&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T015620Z-b0a42d&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T015620Z-b0a42d&n=3"
+   }
+  ]
+ }
+}

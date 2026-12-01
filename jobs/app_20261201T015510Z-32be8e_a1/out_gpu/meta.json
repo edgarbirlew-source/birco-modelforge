@@ -1,0 +1,99 @@
+{
+ "job": {
+  "id": "app_20261201T015510Z-32be8e_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_1.png",
+   "left": "photo_2.png",
+   "right": "photo_0.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261201T015510Z-32be8e: owner's instruction \"Make an original hover racer for Cross Country Chaos. A low sporty hull that hovers on a rubber skirt, with twin rear ducted lift fans, a framed canopy with see-through tinted glass, underglow lights under the skirt, and a tight two-seat cockpit. Gloss white and cyan paint, no logos or brand marks. Separate materials for paint, glass, rubber skirt, metal fans, and lights.\". Owner-uploaded photos; built from the front, left, right views together.",
+  "app_build": {
+   "id": "20261201T015510Z-32be8e",
+   "name": "Hover Racer",
+   "kind": "vehicle",
+   "purpose": "Hover racer for Cross Country Chaos",
+   "instruction": "Make an original hover racer for Cross Country Chaos. A low sporty hull that hovers on a rubber skirt, with twin rear ducted lift fans, a framed canopy with see-through tinted glass, underglow lights under the skirt, and a tight two-seat cockpit. Gloss white and cyan paint, no logos or brand marks. Separate materials for paint, glass, rubber skirt, metal fans, and lights.",
+   "size": {
+    "length_m": 4.5,
+    "basis": "typical small two-seat sport hovercraft, about 4.5 m long, not measured"
+   },
+   "faces": 300000,
+   "views": {
+    "front": 1,
+    "left": 2,
+    "right": 0
+   },
+   "attempt": 1,
+   "type": "model",
+   "material": null,
+   "rig": null,
+   "folder": "Cross Country Chaos/Vehicles",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T015510Z-32be8e&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T015510Z-32be8e&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T015510Z-32be8e&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T015510Z-32be8e&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":15.5896957429}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":15.5896957429}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":15.5896957429,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "rk4h6rgr240e89",
+ "gpu": "NVIDIA L40S",
+ "usd_per_hour": 0.79,
+ "job_uploaded_s": 35.8,
+ "device": "NVIDIA L40S",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 74.3,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 57.8,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 760298,
+  "faces": 1521056,
+  "watertight": true,
+  "components": 1
+ },
+ "reduced_faces": 300000,
+ "texture_s": 269.6,
+ "texture_from": "front view",
+ "pod_total_s": 625.3,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 675.2,
+ "cost_usd_estimate": 0.1482,
+ "finished_utc": "2026-12-01T02:19:40Z"
+}

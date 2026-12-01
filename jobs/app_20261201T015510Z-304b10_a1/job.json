@@ -1,0 +1,68 @@
+{
+ "id": "app_20261201T015510Z-304b10_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "left": "photo_0.png",
+  "back": "photo_2.png",
+  "right": "photo_3.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261201T015510Z-304b10: owner's instruction \"Make an original amphibious racing vehicle for Cross Country Chaos that can drive on land and float. A sealed boat-like hull with a pointed bow, a rubbing strake along each side, a short cab with see-through tinted windshield and side glass, four all-terrain wheels, navigation lights, and a stern propeller in a guard. Gloss yellow-and-white paint, no logos or brand marks. Crisp parts, clear glass, chrome trim, and rubber tires. Separate materials for paint, glass, chrome, lights, and rubber.\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261201T015510Z-304b10",
+  "name": "Amphibious Racer",
+  "kind": "vehicle",
+  "purpose": "Racing vehicle for Cross Country Chaos that drives on land and floats",
+  "instruction": "Make an original amphibious racing vehicle for Cross Country Chaos that can drive on land and float. A sealed boat-like hull with a pointed bow, a rubbing strake along each side, a short cab with see-through tinted windshield and side glass, four all-terrain wheels, navigation lights, and a stern propeller in a guard. Gloss yellow-and-white paint, no logos or brand marks. Crisp parts, clear glass, chrome trim, and rubber tires. Separate materials for paint, glass, chrome, lights, and rubber.",
+  "size": {
+   "length_m": 4.5,
+   "basis": "typical small amphibious car / runabout boat on wheels, about 4.5 m long, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 1,
+   "left": 0,
+   "back": 2,
+   "right": 3
+  },
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "Cross Country Chaos/Vehicles",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T015510Z-304b10&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T015510Z-304b10&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T015510Z-304b10&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T015510Z-304b10&n=3"
+   }
+  ]
+ }
+}
