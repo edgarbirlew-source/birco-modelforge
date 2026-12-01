@@ -1,0 +1,111 @@
+{
+ "id": "cohen_talk_v1",
+ "title": "Cohen (fixed: hands, eyes, chin) · layers, all moves, voice",
+ "at": "2026-12-01T07:09:03.374Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A realistic slim boy in a grey hoodie, black shorts and black footwear, with believable overall proportions, but the shorts, socks and shoes are visibly unfinished and do not match his photos.",
+   "problems": [
+    {
+     "part": "Shorts waistband (Cheer front, side and from below)",
+     "problem": "When he raises his arms, the waistband shows as a flat, solid black rectangular slab that sticks out past the shorts like a separate box. From below, the shorts top looks hollow and ragged, with a dark gap and a light sliver showing between the hoodie and the shorts.",
+     "severity": "major"
+    },
+    {
+     "part": "Shorts hem",
+     "problem": "The hem is jagged and torn-looking on all sides, especially the side and back in the knee shots, and is not a clean level edge. The shorts end mid-thigh, well above the knee, instead of knee-length as in his photos.",
+     "severity": "major"
+    },
+    {
+     "part": "Socks",
+     "problem": "The socks read as thick, lumpy, fur-like boot cuffs rather than slim black crew socks. The texture is blotchy and the top edge is uneven.",
+     "severity": "major"
+    },
+    {
+     "part": "Shoes",
+     "problem": "The shoes are chunky, rounded, boot or clog shapes with a thick stepped sole, not low black sneakers. The thumbnail render still shows pale grey shoes, which does not match the round-8 black shoes.",
+     "severity": "major"
+    },
+    {
+     "part": "Knees",
+     "problem": "A visible dent or crease line remains across the front and side of the knee, giving a slightly faceted joint on otherwise smooth legs.",
+     "severity": "minor"
+    },
+    {
+     "part": "Hair (side and back)",
+     "problem": "In profile the hair reads as a heavy, flat helmet shape with a hard back edge, rather than soft hair.",
+     "severity": "minor"
+    },
+    {
+     "part": "Lower legs and arms",
+     "problem": "The shins and forearms look a little thin and stick-like compared with the bulky hoodie and footwear. This is acceptable for a slim kid, but it stands out next to the chunky boots.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Cohen's head, neck, shoulders and hoodie now read well, and his overall proportions suit a slim 12-year-old with no stretched neck or torn shoulders. The lower half is not ready: the shorts have a boxy waistband that pops out in Cheer, a ragged, too-short hem, bulky boot-cuff socks, and chunky boot-like shoes instead of crew socks and sneakers. Fix the shorts, socks and shoes, and refresh the thumbnail, before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A raw photogrammetry scan of a teenage boy in a hoodie and shorts with rough cleanup.",
+   "problems": [
+    {
+     "part": "Knee joints",
+     "problem": "Visible horizontal seams and gaps/tears cut across both knees in the standing bind pose, and the side profile shows severely faceted, angular geometry around the patella and shin.",
+     "severity": "major"
+    },
+    {
+     "part": "Shoes and socks",
+     "problem": "The footwear geometry is lumpy, bloated, and asymmetrical, resembling melted blobs rather than clean athletic sneakers and socks.",
+     "severity": "major"
+    },
+    {
+     "part": "Waist and shorts (Cheer pose)",
+     "problem": "When the torso extends during the cheer animation, severe stretching, clipping, and dark open voids occur along the waistband and under the hem.",
+     "severity": "major"
+    },
+    {
+     "part": "Hair mesh",
+     "problem": "The hair is a solid, lumpy photogrammetry helmet with baked lighting artifacts and jagged perimeter edges.",
+     "severity": "minor"
+    },
+    {
+     "part": "Hands",
+     "problem": "Fingers appear flat, fused, and blobby with muddy texture baking rather than clearly defined digits.",
+     "severity": "minor"
+    },
+    {
+     "part": "Neck and jawline",
+     "problem": "The neck forms a stiff, rigid cylinder with harsh polygonal contouring under the chin in side profile.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model still exhibits heavy uncleaned photogrammetry scan defects, including torn knee joints, lumpy blobby footwear, and severe mesh tearing/clipping at the waist during movement animations."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A realistic, slim 12-year-old boy in a loose hoodie, shorts, socks, and sneakers, matching the intended Cohen reference closely.",
+   "problems": [],
+   "summary": "The model is well-proportioned for a slim 12-year-old and matches the clothing and pose described. The neck, shoulders, and limbs are smooth and natural, with no visible holes, tears, or blocky geometry. The clothing fits correctly, with no floating or intersecting parts, and the shoes and socks look clean and properly placed. This is ready for release as the base body for Cohen."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "release": false,
+ "pictures": [
+  "cohen_talk_v1.jpg",
+  "extra 1_body_front_34_side_back.jpg",
+  "extra 2_neck_shoulders.jpg",
+  "extra 3_cheer_legs_shoes.jpg"
+ ]
+}
