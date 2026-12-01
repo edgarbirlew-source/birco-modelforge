@@ -194,5 +194,30 @@ test('closet: emoji on every piece and ready-made emoji outfits', async () => {
   assert.ok(outfits.length >= 8, 'at least 8 ready-made outfits');
   assert.ok(l.includes("b.textContent = emojiFor(L, o) + ' ' + o.label") && l.includes('export function emojiFor'), 'every piece button has an emoji');
   assert.ok(l.includes('outfitsFor()') && l.includes('wear(p)') && l.includes('outfit-presets'), 'outfit row only offers outfits this model has the pieces for');
-  assert.ok(wb.includes('.outfit-emoji{') && wb.includes("/mf-layers.js?v=20261130q"), 'Workbench styles and loads the new closet');
+  assert.ok(wb.includes('.outfit-emoji{') && wb.includes("/mf-layers.js?v=20261130r"), 'Workbench styles and loads the new closet');
+});
+
+test('wardrobe on command: a photo or words pick this model\'s pieces through the AI readers', async () => {
+  const { cleanRequest, cleanAnswer, dressFrom, SCHEMA } = await import('./wardrobe.mjs');
+  const options = { top: [{ id: 'photo', label: 'Grey hoodie' }, { id: 'tshirt', label: 'T-shirt' }], bottoms: [{ id: 'trousers', label: 'Long trousers' }], hair: [{ id: 'cap', label: 'Baseball cap' }] };
+  assert.match(cleanRequest({ options }).error, /photo/);
+  assert.match(cleanRequest({ options: {}, text: 'x' }).error, /no closet/);
+  assert.match(cleanRequest({ options, picture: { mime: 'image/gif', data: 'AAAA' } }).error, /JPEG/);
+  const r = cleanRequest({ options, picture: { mime: 'image/jpeg', data: 'AAAA' }, ai: 'auto' });
+  assert.ok(!r.error && r.picture && r.ai === 'auto');
+  const a = cleanAnswer({ understood: 'a red tee and jeans', layers: { top: 'tshirt', bottoms: 'trousers', hair: 'beanie', shoes: '' }, colors: { top: '#C03030', bottoms: 'blue', hair: '' } }, options, 'Claude');
+  assert.deepEqual(a.layers, { top: 'tshirt', bottoms: 'trousers' }, 'only offered ids');
+  assert.deepEqual(a.colors, { top: '#c03030' }, 'only real colours');
+  const seen = [];
+  const ask = { claude: async () => { seen.push('claude'); throw Object.assign(new Error('x'), { status: 529 }); }, gemini: async () => { seen.push('gemini'); throw Object.assign(new Error('x'), { status: 402 }); },
+    openai: async q => { seen.push('openai'); assert.ok(q.picture); return { understood: 'tee', layers: { top: 'tshirt' }, colors: { top: '#112233' } }; } };
+  const d = await dressFrom(r, ask);
+  assert.deepEqual(seen, ['claude', 'gemini', 'openai']); assert.equal(d.by, 'OpenAI'); assert.equal(d.layers.top, 'tshirt');
+  const one = await dressFrom({ ...r, ai: 'gemini' }, ask); assert.match(one.error, /Gemini: 402/, 'a picked reader that fails says why');
+  assert.deepEqual(SCHEMA.required, ['understood', 'layers', 'colors']);
+  const { readFileSync } = await import('node:fs');
+  const l = readFileSync('public/mf-layers.js', 'utf8'), srv = readFileSync('server.mjs', 'utf8');
+  assert.ok(l.includes("fetch('/api/wardrobe/dress'") && l.includes("'X-MF': '1'") && l.includes('photoForAI(f)') && l.includes("setAttribute('capture', 'environment')"), 'closet sends a phone photo');
+  assert.ok(l.includes('saveToWardrobe') && l.includes('My wardrobe'), 'My wardrobe keeps outfits');
+  assert.ok(srv.includes("handleWardrobe(req, res, url, { json })") && srv.includes("Sign in to use the wardrobe."), 'signed-in only');
 });
