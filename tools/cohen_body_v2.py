@@ -213,7 +213,7 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
     for _ in range(12):
         rs = 0.5 * rs + 0.25 * (np.roll(rs, 1) + np.roll(rs, -1)); rcs = 0.5 * rcs + 0.25 * (np.roll(rcs, 1, 0) + np.roll(rcs, -1, 0))
     ang_ = np.degrees((bins[:-1] + bins[1:]) / 2)   # under the jaw the neck meets the scanned throat (no gap); at the nape no flare
-    rs = np.clip(rs, 0.048, np.where(np.abs(ang_) < 70, 0.070, np.where(np.abs(ang_) > 110, float(os.environ.get('V2_NAPE', '0.056')), 0.062))); rrad = rs; rcol = rcs
+    rs = np.clip(rs, 0.048, np.where(np.abs(ang_) < 70, 0.070, np.where(np.abs(ang_) > 110, float(os.environ.get('V2_NAPE', '0.060')), 0.062))); rrad = rs; rcol = rcs
     def at(X, arr):
         u = (th(X) + np.pi) / (2 * np.pi) * nb - 0.5; i0 = np.floor(u).astype(int) % nb; f = u - np.floor(u)
         return arr[i0] * (1 - f[:, None] if arr.ndim > 1 else 1 - f) + arr[(i0 + 1) % nb] * (f[:, None] if arr.ndim > 1 else f)
@@ -269,6 +269,13 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
             for _ in range(3): cutb = np.maximum(cutb, 0.5 * cutb + 0.25 * (np.roll(cutb, 1) + np.roll(cutb, -1)))
             if os.environ.get('V2_NAPEDUMP'): print('NAPEDUMP', [(int(round(np.degrees(angb[k]) * (1 if k >= nb // 2 else -1))), round(float(ryc[k]), 3), round(float(_hb[k]), 3), round(float(_old[k]), 3), round(float(cutb[k]), 3)) for k in range(0, nb, 3)])
             print('v2 nape: head cut raised to just under the hairline at the back (up to %.3f, %d directions)' % ((cutb - _old).max(), int((cutb > _old + 0.003).sum())))
+    _cutpre = cutb.copy(); _ec = float(os.environ.get('V2_EARCUT', '0.055'))
+    if _ec > 0:   # under each ear the scan's torn flap (two layers, 4.5 to 7.5 cm out) is cut away up to just under the lobe;
+        # the ear itself is kept (9d leaves anything standing out past the neck), and the clean neck reaches up there
+        _we = sstep(np.radians(48), np.radians(62), angb) * (1 - sstep(np.radians(100), np.radians(115), angb))
+        cutb = np.maximum(cutb, (ryc + _ec) * _we + cutb * (1 - _we))
+        for _ in range(3): cutb = np.maximum(cutb, 0.5 * cutb + 0.25 * (np.roll(cutb, 1) + np.roll(cutb, -1)))
+        print('v2 ears: head cut raised under both ears by up to %.3f (%d directions)' % ((cutb - _cutpre).max(), int((cutb > _cutpre + 0.003).sum())))
     zone = (P[:, 1] > 1.12) & (rr(P) < np.where(P[:, 1] > 1.2, 0.16, 0.11))   # (the base head's jaw reaches 11+ cm forward)
     Z = P[zone]; yr = at(Z, ry); r0 = rr(Z); rt_ = at(Z, rrad) + 0.0005
     w = sstep(yr - 0.05, yr - 0.004, Z[:, 1])
@@ -369,6 +376,8 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
         _ratio = np.median(at(P[_nk], rcol), 0) / np.maximum(np.median(C[_nk], 0), 1e-4); _ratio = np.clip(_ratio, 0.8, 1.35) ** float(os.environ.get('V2_MATCHPOW', '0.6'))
         print('v2 skin: body scaled %s to match the scan at the neck' % np.round(_ratio, 3).tolist()); C = C * _ratio[None, :]
     wn = (sstep(at(P, ry) - float(os.environ.get('V2_NECKBLEND', '0.14')), at(P, ry) - 0.005, P[:, 1]) * (rr(P) < 0.11))[:, None]
+    _sat = float(os.environ.get('V2_BODYSAT', '1.10')); _lit = float(os.environ.get('V2_BODYLIGHT', '1.04'))
+    _Lm = C.mean(1, keepdims=True); C = (_Lm + (C - _Lm) * _sat) * _lit   # reviewers: body greyer and darker than his face
     C = C * (1 - wn) + at(P, rcol) * wn
     _st = float(os.environ.get('V2_SCANTEX', '0.6'))
     if _st > 0:   # his scanned skin's own mottling (freckles, pores, blotches) tiled over the body, so it is not flat next to the head
@@ -554,7 +563,7 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
     HCa[:, :3] = HCa[:, :3] * (1 - hw[:, None]) + at(HP, rcol) * hw[:, None]
     _ds = float(os.environ.get('V2_DESPECK', '0.045'))
     if _ds > 0:   # the dark hair-painted specks and streaks on his scanned skin under and behind the ears (they read as a torn seam)
-        _m = (HP[:, 1] < cutl + _ds) & (np.abs(th(HP)) > 0.6) & (rr(HP) < 0.11)
+        _m = (HP[:, 1] < at(HP, _cutpre) + _ds) & (np.abs(th(HP)) > 0.6) & (rr(HP) < 0.11)
         _ix = np.flatnonzero(_m); _L = HCa[_ix, :3].mean(1); _kd = cKDTree(HP[_ix]); _nn = _kd.query_ball_point(HP[_ix], float(os.environ.get('V2_DESPECK_R', '0.012')))
         _med = np.array([np.median(HCa[_ix[n_], :3], 0) for n_ in _nn]); _ml = _med.mean(1)
         _wd = np.clip((0.88 * _ml - _L) / np.maximum(0.25 * _ml, 1e-4), 0, 1)   # how much darker than the skin round it
@@ -580,12 +589,23 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
         for _ in range(4): bot = 0.5 * bot + 0.25 * (np.roll(bot, 1) + np.roll(bot, -1))
         by = np.interp((a2 + np.pi) / (2 * np.pi) * nb2 - 0.5, np.arange(nb2), bot, period=nb2); FE = float(os.environ.get('V2_NAPEFEATHER', '0.015'))
         wf = (1 - sstep(by, by + FE, RP2[:, 1])) * back2
-        RC2[:, :3] = RC2[:, :3] * (1 - 0.75 * wf[:, None]) + at(RP2, rcol) * 0.75 * wf[:, None]
+        if os.environ.get('V2_NAPEFADE', 'hair') == 'hair':   # its bottom edge evened to his own hair colour (no pale band)
+            _hm = (RP2[:, 1] > by + 0.02) & (RP2[:, 1] < by + 0.06) & back2; _hc = np.median(RC2[_hm, :3], 0) if _hm.sum() > 50 else at(RP2, rcol).mean(0)
+            RC2[:, :3] = RC2[:, :3] * (1 - 0.6 * wf[:, None]) + _hc[None, :] * 0.6 * wf[:, None]
+        else: RC2[:, :3] = RC2[:, :3] * (1 - 0.75 * wf[:, None]) + at(RP2, rcol) * 0.75 * wf[:, None]
         hp2['attributes']['COLOR_0'] = add(RC2, J['accessors'][hp2['attributes']['COLOR_0']]['type'], 5126)
         # a smooth hairline: the hair is cut along the (interpolated, not binned) bottom line, ends re-made, loose wisps dropped
         bys = np.interp((a2 + np.pi) / (2 * np.pi) * nb2 - 0.5, np.arange(nb2), bot, period=nb2)
         gh2 = np.where(np.abs(a2) > np.radians(70), RP2[:, 1] - bys - float(os.environ.get('V2_NAPECUT', '0.010')) * sstep(np.radians(70), np.radians(95), np.abs(a2)), 1.0)
         gh2 = np.where(np.abs(a2) > np.radians(70), gh2, 1.0)
+        _hl = float(os.environ.get('V2_HAIRLINE', '0.008'))
+        if _hl > 0:   # a natural hairline (reviewers: 'hard, straight cut'): it dips a little at the middle of the nape and
+            # waves gently, instead of one level line
+            _da = np.pi - np.abs(a2)
+            gh2 = np.where(np.abs(a2) > np.radians(70), gh2 + _hl * np.exp(-(_da / 0.38) ** 2) + 0.0015 * np.sin(11 * a2) * sstep(np.radians(85), np.radians(110), np.abs(a2)), gh2)
+        if _ec > 0:   # under the ears a flap of the hair scan (skin-painted) hung down onto the neck: cut it at the ear line too
+            _mr = (at(RP2, cutb) > at(RP2, _cutpre) + 0.003) & (rr(RP2) < 0.12)
+            gh2 = np.where(_mr, np.minimum(gh2, RP2[:, 1] - at(RP2, cutb) - float(os.environ.get('V2_HAIRSIDECUT', '0.008'))), gh2)
         hseam = seam_cut(hp2, RP2, gh2, islands=int(os.environ.get('V2_HAIRISLAND', '60')), label='nape hair', low=RP2[:, 1] < bys + 0.03)
         J['meshes'][hn2['mesh']]['primitives'].append(hseam)
         print('v2 nape: hair bottom %.3f..%.3f' % (bot.min(), bot.max()))
@@ -614,6 +634,14 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
         print('v2 neck: head\'s lowest %.0f mm laid onto the neck at %d points (moved up to %.1f mm)' % (_lay * 1000, int((_w > 0.01).sum()), float(np.abs(_rn - _r0).max()) * 1000))
     if os.environ.get('V2_HEADCLIP', '1') == '1':
         gh = np.where(rr(HP) < 0.12, HP[:, 1] - cutl, 1.0)
+        if _ec > 0:   # (keep the ears: points well outside the neck where the cut was raised under them)
+            _rai = cutl > at(HP, _cutpre) + 0.002; _ear = rr(HP) > at(HP, rrad) + float(os.environ.get('V2_EARKEEP', '0.025'))
+            gh = np.where(_rai & _ear & (HP[:, 1] > at(HP, _cutpre)), 1.0, gh)
+            if os.environ.get('V2_EARDUMP2'):
+                for sg_ in (1, -1):
+                    for y0_ in np.arange(1.28, 1.34, 0.005):
+                        m_ = _rai & (np.sign(th(HP)) == sg_) & (np.abs(HP[:, 1] - y0_ - 0.0025) < 0.0025)
+                        if m_.sum() > 5: print('v2 EAR2', sg_, round(y0_, 3), int(m_.sum()), np.round(np.percentile(rr(HP[m_]), [5, 25, 50, 75, 95]) * 1000).tolist(), 'rrad+12', round(float(np.median(at(HP[m_], rrad))) * 1000 + 12))
         J['meshes'][hn['mesh']]['primitives'].append(seam_cut(hp[0], HP, gh, islands=int(os.environ.get('V2_HEADISLAND', '400')), label='neck: head', low=HP[:, 1] < cutl + 0.05))
     if os.environ.get('V2_DBG2'):   # debug: which piece is which (head red, head seam piece blue, hair green)
         def _paint(pr, rgb):
