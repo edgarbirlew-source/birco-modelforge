@@ -16,7 +16,7 @@
    POST /api/voice/remove   {voice}                                  remove a voice made here
    GET  /api/voice/usage                                            lines, characters, clones and cost, today and 30 days */
 import { createHash, randomUUID } from 'node:crypto';
-import { appendFile, mkdir, readFile, rename, unlink, writeFile } from 'node:fs/promises';
+import { appendFile, mkdir, readFile, readdir, rename, rm, stat, unlink, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { PROVIDERS, ProviderError, EL_MODEL, extFor } from './voice-providers.mjs';
 
@@ -42,6 +42,7 @@ const EXTRACT_RE = /^x_[0-9a-f]{12}$/, xdir = () => join(VDIR, 'extract');
 const MODEL_RE = /^[\w:.\-\/]{1,160}$/, VOICE_RE = /^(liam|will|chris|ours|v_[0-9a-f]{10})$/;
 
 async function body(req, max = 16384) { let n = 0; const c = []; for await (const x of req) { n += x.length; if (n > max) throw new RangeError('too large'); c.push(x); } return JSON.parse(Buffer.concat(c).toString('utf8')); }
+async function rawBody(req, max) { let n = 0; const c = []; for await (const x of req) { n += x.length; if (n > max) throw new RangeError('too large'); c.push(Buffer.from(x)); } return Buffer.concat(c); }
 async function readJSON(f, d) { try { return JSON.parse(await readFile(f, 'utf8')); } catch (e) { if (e.code !== 'ENOENT') console.error('voice store read:', e.code || e.name); return d; } }
 async function writeJSON(f, v) { await mkdir(VDIR, { recursive: true, mode: 0o700 }); const t = join(VDIR, '.' + randomUUID() + '.tmp'); await writeFile(t, JSON.stringify(v)); await rename(t, f); }
 let chain = Promise.resolve(); const locked = fn => (chain = chain.then(fn, fn));   // one store write at a time
@@ -64,8 +65,10 @@ export async function usageSummary() {
 }
 
 async function cleanExtracts() {   // uploaded sound tracks are kept for a day, only so the stretch can be picked
-  const { readdir } = await import('node:fs/promises'); const cut = Date.now() - 86400e3;
-  for (const f of await readdir(xdir()).catch(() => [])) { if (!f.endsWith('.json')) continue;
+  const cut = Date.now() - 86400e3;
+  for (const f of await readdir(xdir()).catch(() => [])) {
+    if (/^u_[0-9a-f]{16}$/.test(f)) { const t = await stat(join(xdir(), f)).catch(() => null); if (t && t.mtimeMs < cut) await rm(join(xdir(), f), { recursive: true, force: true }).catch(() => { }); continue; }
+    if (!f.endsWith('.json')) continue;
     const m = await readJSON(join(xdir(), f), {}); if ((m.at || 0) < cut) { const id = f.slice(0, -5); await unlink(join(xdir(), id + '.json')).catch(() => { }); await unlink(join(xdir(), id + '.mp3')).catch(() => { }); } }
 }
 async function allVoices() { return [...Object.values(BUILTIN), ...(await loadVoices()).map(v => ({ ...v, custom: true }))]; }
@@ -74,6 +77,16 @@ const defaultVoice = () => PROVIDERS.el.ready() || !PROVIDERS.mf.ready() ? DEFAU
 const range = (engine) => PROVIDERS[engine]?.speed || [0.7, 1.2];
 const clamp = (x, lo, hi, d) => { const n = Number(x); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d; };
 const sid = s => createHash('sha256').update(s).digest('hex').slice(0, 40);
+
+const UP_RE = /^u_[0-9a-f]{16}$/, UP_CHUNK = 4 * 1024 * 1024 + 1024;
+async function saveExtract(x, length, type) {
+  const id = 'x_' + randomUUID().replace(/-/g, '').slice(0, 12);
+  await mkdir(xdir(), { recursive: true, mode: 0o700 }); await writeFile(join(xdir(), id + '.mp3'), Buffer.from(x.audio_b64 || '', 'base64'));
+  await writeFile(join(xdir(), id + '.json'), JSON.stringify({ seconds: x.seconds, span: x.span, at: Date.now(), bytes: length, type }));
+  await logUse({ kind: 'extract', engine: 'mf', bytes: length, seconds: x.seconds });
+  cleanExtracts().catch(() => { });
+  return { extractId: id, seconds: x.seconds, span: x.span, audio: '/api/voice/extract/audio?id=' + id, limits: [LIMITS.sampleMinSeconds, LIMITS.sampleMaxSeconds] };
+}
 
 export async function handleSay(req, res, url, { json, send, fetchImpl = fetch }) {
   const p = url.pathname, opts = { fetchImpl };
@@ -98,6 +111,33 @@ export async function handleSay(req, res, url, { json, send, fetchImpl = fetch }
       try { const a = await readFile(join(xdir(), id + '.mp3')); return send(res, 200, a, { 'Content-Type': 'audio/mpeg', 'Content-Length': a.length, 'Cache-Control': 'private, max-age=3600' }); }
       catch (e) { return json(res, 404, { error: 'That file has expired. Upload it again.' }); }
     }
+    if (p === '/api/voice/wake') {   // the phone opens the voice sheet: start the engine now so the upload does not wait for it
+      if (PROVIDERS.mf.ready() && PROVIDERS.mf.wake) PROVIDERS.mf.wake(opts).catch(() => { });
+      return json(res, 200, { ok: true });
+    }
+    if (p === '/api/voice/extract' && url.searchParams.has('up')) {   // the same upload in small parts, each one retried by the phone
+      if (req.method !== 'POST') return json(res, 405, { error: 'Method not allowed.' });
+      if (!PROVIDERS.mf.ready()) return json(res, 503, { error: 'Taking a voice out of a file needs our voice engine, which is not switched on yet.' });
+      const up = url.searchParams.get('up') || '', part = +url.searchParams.get('part'), parts = +url.searchParams.get('parts');
+      const type = String(url.searchParams.get('type') || 'application/octet-stream').toLowerCase();
+      if (!UP_RE.test(up) || !Number.isInteger(part) || !Number.isInteger(parts) || parts < 1 || parts > 256 || part < 0 || part >= parts) return json(res, 400, { error: 'That upload part is damaged. Try again.' });
+      if (!/^(video|audio)\/[\w.+-]+$/.test(type) && !/^application\/(octet-stream|ogg|mp4)$/.test(type)) return json(res, 415, { error: 'That is not a video or audio file.' });
+      const udir = join(xdir(), up), done = join(xdir(), up + '.done.json');
+      const prev = await readFile(done, 'utf8').catch(() => null); if (prev) return json(res, 200, JSON.parse(prev));
+      let chunk; try { chunk = await rawBody(req, UP_CHUNK); } catch (e) { return json(res, 413, { error: 'That upload part is too big.' }); }
+      await mkdir(udir, { recursive: true, mode: 0o700 }); await writeFile(join(udir, String(part)), chunk);
+      const have = (await readdir(udir)).filter(n => /^\d+$/.test(n));
+      if (have.length < parts) return json(res, 200, { ok: true, part, have: have.length, parts });
+      const sizes = []; for (let i = 0; i < parts; i++) sizes.push((await stat(join(udir, String(i)))).size);
+      const length = sizes.reduce((a, b) => a + b, 0);
+      if (length > MAX_MEDIA) { await rm(udir, { recursive: true, force: true }); return json(res, 413, { error: 'That file is too big (200 MB at most). Trim the video first.' }); }
+      if ((await since(86400e3, r => r.kind === 'extract')).length >= LIMITS.extractsPerDay) return json(res, 429, { error: `That is ${LIMITS.extractsPerDay} uploads today. Try again tomorrow.` });
+      const stream = (async function* () { for (let i = 0; i < parts; i++) yield await readFile(join(udir, String(i))); })();
+      let x; try { x = await PROVIDERS.mf.extract({ body: stream, length, type }, opts); } finally { await rm(udir, { recursive: true, force: true }).catch(() => { }); }
+      const out = await saveExtract(x, length, type);
+      await writeFile(done, JSON.stringify(out)).catch(() => { });
+      return json(res, 200, out);
+    }
     if (p === '/api/voice/extract') {
       if (req.method !== 'POST') return json(res, 405, { error: 'Method not allowed.' });
       if (!PROVIDERS.mf.ready()) return json(res, 503, { error: 'Taking a voice out of a video needs our voice engine, which is not switched on yet.' });
@@ -108,12 +148,7 @@ export async function handleSay(req, res, url, { json, send, fetchImpl = fetch }
       if ((await since(86400e3, r => r.kind === 'extract')).length >= LIMITS.extractsPerDay) return json(res, 429, { error: `That is ${LIMITS.extractsPerDay} uploads today. Try again tomorrow.` });
       let seen = 0; const body = (async function* () { for await (const c of req) { seen += c.length; if (seen > MAX_MEDIA) throw new RangeError('too large'); yield c; } })();
       const x = await PROVIDERS.mf.extract({ body, length, type }, opts);
-      const id = 'x_' + randomUUID().replace(/-/g, '').slice(0, 12);
-      await mkdir(xdir(), { recursive: true, mode: 0o700 }); await writeFile(join(xdir(), id + '.mp3'), Buffer.from(x.audio_b64 || '', 'base64'));
-      await writeFile(join(xdir(), id + '.json'), JSON.stringify({ seconds: x.seconds, span: x.span, at: Date.now(), bytes: length, type }));
-      await logUse({ kind: 'extract', engine: 'mf', bytes: length, seconds: x.seconds });
-      cleanExtracts().catch(() => { });
-      return json(res, 200, { extractId: id, seconds: x.seconds, span: x.span, audio: '/api/voice/extract/audio?id=' + id, limits: [LIMITS.sampleMinSeconds, LIMITS.sampleMaxSeconds] });
+      return json(res, 200, await saveExtract(x, length, type));
     }
     if (req.method !== 'POST') return json(res, 405, { error: 'Method not allowed.' });
     if (!/^application\/json/i.test(String(req.headers['content-type'] || ''))) return json(res, 415, { error: 'Use JSON.' });

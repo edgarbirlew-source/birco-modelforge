@@ -74,9 +74,9 @@ export function attachSay(el, root, { THREE, clips = [], getMixer, stopAnims, mo
   $('#say-rm').onclick = async () => { const v = vOf(cur.voice); if (!v?.custom || !confirm(`Remove the voice “${v.label}”? Characters using it go back to the standard voice.`)) return; try { await post('/api/voice/remove', { voice: v.key }); cur = { voice: null }; await refresh(); msg('Voice removed.'); } catch (e) { msg(e.message); } };
   /* phone: an open New voice becomes a full-screen sheet so the 3D view is out of the way (Edgar 2026-11-30) */
   const back = document.createElement('button'); back.type = 'button'; back.className = 'say-back'; back.textContent = '← Back to the model';
-  let stay = false; /* after a voice is made the sheet stays so the 'ready' note and Say are in view */
+  let stay = false, woke = false; /* after a voice is made the sheet stays so the 'ready' note and Say are in view */
   back.onclick = () => { stay = false; $('#say-new').open = false; sheet(); }; box.prepend(back);
-  const sheet = () => { const on = ($('#say-new').open || stay) && !$('#say-new').hidden && window.matchMedia('(max-width: 820px)').matches; box.classList.toggle('say-sheet', on); document.body.classList.toggle('mf-voice-full', on); if (on) box.scrollTop = 0; };
+  const sheet = () => { const on = ($('#say-new').open || stay) && !$('#say-new').hidden && window.matchMedia('(max-width: 820px)').matches; box.classList.toggle('say-sheet', on); document.body.classList.toggle('mf-voice-full', on); if (on) box.scrollTop = 0; if ($('#say-new').open && st?.engines?.mf?.ready && !woke) { woke = true; fetch('/api/voice/wake', { credentials: 'same-origin' }).catch(() => { }); } };
   $('#say-new').addEventListener('toggle', sheet); window.addEventListener('resize', sheet);
   $('#say-new').ontoggle = () => { if ($('#say-new').open && st?.engines.el.ready && !st.elPlan) refresh(true).catch(() => { }); };
   box.querySelectorAll('.say-tabs .say-b').forEach(b => b.onclick = () => { box.querySelectorAll('.say-tabs .say-b').forEach(x => x.classList.toggle('on', x === b)); box.querySelectorAll('.say-pane').forEach(p => p.hidden = p.dataset.pane !== b.dataset.tab); });
@@ -110,29 +110,44 @@ export function attachSay(el, root, { THREE, clips = [], getMixer, stopAnims, mo
     selStop = () => { if (a.currentTime >= e0) { a.pause(); a.removeEventListener('timeupdate', selStop); selStop = null; } };
     a.addEventListener('timeupdate', selStop); a.currentTime = s0; a.play().catch(() => { });
   };
-  function upload(f) {
+  /* The file is read into memory first (on Android the picked file can stop being readable once the picker is reset,
+     which made the upload fail at once), then sent in 1 MB parts; each part is tried again up to 5 times. */
+  async function upload(f) {
     sample = null; xt = null; $('#say-sample').hidden = true; $('#say-trim').hidden = true;
     const max = st?.limits.mediaMaxBytes || 209715200;
     if (f.size > max) return msg('That file is too big (200 MB at most). Trim the video first.');
-    $('#say-len').textContent = 'Uploading 0%'; msg('Uploading and taking out the sound… (a long video takes a while)');
-    const x = new XMLHttpRequest(); x.open('POST', '/api/voice/extract'); x.withCredentials = true;
-    x.setRequestHeader('Content-Type', f.type || 'application/octet-stream'); x.setRequestHeader('X-MF', '1');
-    x.timeout = 20 * 60e3;
-    x.upload.onprogress = e => { if (e.lengthComputable) { $('#say-len').textContent = e.loaded < e.total ? 'Uploading ' + Math.round(e.loaded / e.total * 100) + '%' : 'Taking out the sound…'; if (e.loaded >= e.total) msg('Uploaded. Finding the clearest talking… (if the voice engine was asleep this can take up to a minute)'); } };
-    x.onerror = () => { $('#say-len').textContent = ''; msg('The upload stopped before it finished. Check the connection and try again.'); };
-    x.ontimeout = () => { $('#say-len').textContent = ''; msg('That took too long. Try a shorter clip or a better connection.'); };
-    x.onload = () => {
-      let j = {}; try { j = JSON.parse(x.responseText); } catch (e) { }
-      if (x.status !== 200) { $('#say-len').textContent = ''; return msg(j.error || 'Could not take the sound out of that file.'); }
-      xt = j; box.dataset.extract = j.extractId; $('#say-full').src = j.audio; $('#say-trim').hidden = false; $('#say-len').textContent = fmt(j.seconds) + ' of sound';
-      if (j.seconds < 6) { $('#say-trim').hidden = true; xt = null; return msg(`That file has only ${j.seconds.toFixed(1)} seconds of sound. It needs at least 6 seconds of talking.`); }
-      trimSet(j.span[0], j.span[1]);
-      $('#say-trim-t').textContent = 'The part with the clearest talking is picked. Play it, move it if you like, then name the voice, tick the box and tap Make this voice.';
-      msg('Sound taken out. Check the picked part, then make the voice.');
-    };
-    x.send(f);
+    let data; try { data = await f.arrayBuffer(); } catch (e) { return msg('The phone could not read that file. If it is in the cloud or still downloading, save it to the phone first, then pick it again.'); }
+    if (!data.byteLength) return msg('That file is empty or the phone could not read it. Try saving it to the phone first.');
+    const type = f.type || 'application/octet-stream', CH = 1024 * 1024, parts = Math.max(1, Math.ceil(data.byteLength / CH));
+    const up = 'u_' + [...crypto.getRandomValues(new Uint8Array(8))].map(v => v.toString(16).padStart(2, '0')).join('');
+    const send = (i, onp) => new Promise(ok => {
+      const x = new XMLHttpRequest(); x.open('POST', `/api/voice/extract?up=${up}&part=${i}&parts=${parts}&type=${encodeURIComponent(type)}`); x.withCredentials = true;
+      x.setRequestHeader('Content-Type', 'application/octet-stream'); x.setRequestHeader('X-MF', '1');
+      x.timeout = i === parts - 1 ? 15 * 60e3 : 120e3;
+      x.upload.onprogress = e => onp(e.loaded);
+      x.onerror = () => ok({ net: true }); x.ontimeout = () => ok({ net: true, slow: true });
+      x.onload = () => { let j = {}; try { j = JSON.parse(x.responseText); } catch (e) { } ok({ code: x.status, j }); };
+      x.send(data.slice(i * CH, Math.min(data.byteLength, (i + 1) * CH)));
+    });
+    $('#say-len').textContent = 'Uploading 0%'; msg('Uploading…');
+    let r;
+    for (let i = 0; i < parts; i++) {
+      for (let tries = 1; ; tries++) {
+        r = await send(i, n => { $('#say-len').textContent = 'Uploading ' + Math.min(100, Math.round((i * CH + n) / data.byteLength * 100)) + '%'; if (i === parts - 1 && i * CH + n >= data.byteLength) { $('#say-len').textContent = 'Finding the clearest talking…'; msg('Uploaded. Finding the clearest talking… (if the voice engine was asleep this can take up to a minute)'); } });
+        if (!r.net && r.code !== 502 && r.code !== 503 && r.code !== 504) break;
+        if (tries >= 5) { $('#say-len').textContent = ''; return msg(r.slow ? 'The upload is too slow right now. Try again on Wi-Fi or with a shorter clip.' : 'The upload keeps stopping. Check the connection (or turn Wi-Fi off and on), then try again.'); }
+        msg(`The connection dropped. Trying again (${tries} of 4)…`); await new Promise(z => setTimeout(z, 1500 * tries));
+      }
+      if (r.code !== 200) { $('#say-len').textContent = ''; return msg(r.j.error || 'Could not take the sound out of that file.'); }
+    }
+    const j = r.j;
+    xt = j; box.dataset.extract = j.extractId; $('#say-full').src = j.audio; $('#say-trim').hidden = false; $('#say-len').textContent = fmt(j.seconds) + ' of sound';
+    if (j.seconds < 6) { $('#say-trim').hidden = true; xt = null; return msg(`That file has only ${j.seconds.toFixed(1)} seconds of sound. It needs at least 6 seconds of talking.`); }
+    trimSet(j.span[0], j.span[1]);
+    $('#say-trim-t').textContent = 'The part with the clearest talking is picked. Play it, move it if you like, then name the voice, tick the box and tap Make this voice.';
+    msg('Sound taken out. Check the picked part, then make the voice.');
   }
-  const pickFile = e => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return msg('No file was picked. Tap the button again and choose a file.'); if (!f.size) return msg('That file is empty or the phone could not read it. Try saving it to the phone first.'); msg(`Got “${f.name}” (${(f.size / 1048576).toFixed(1)} MB). Uploading…`); upload(f); };
+  const pickFile = e => { const f = e.target.files?.[0]; if (!f) return msg('No file was picked. Tap the button again and choose a file.'); if (!f.size) return msg('That file is empty or the phone could not read it. Try saving it to the phone first.'); msg(`Got “${f.name}” (${(f.size / 1048576).toFixed(1)} MB). Uploading…`); upload(f).catch(err => msg('Something went wrong with that file: ' + (err?.message || err))).finally(() => { e.target.value = ''; }); };
   $('#say-file').onchange = pickFile; $('#say-afile').onchange = pickFile;
   $('#say-rec').onclick = async () => {
     if (rec) { rec.stop(); return; }
