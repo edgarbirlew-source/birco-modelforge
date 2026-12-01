@@ -195,8 +195,14 @@ export function attachSay(el, root, { THREE, clips = [], getMixer, stopAnims, mo
   async function sayFetch(body) {
     const t0 = Date.now(), secs = () => Math.round((Date.now() - t0) / 1000); let fails = 0, wakeFrom = 0;
     for (;;) {
+      if (Date.now() - t0 > 360e3) throw new Error('This is taking too long. Tap Say again in a minute (the line is kept once it is made).');
       let r = null, hid = document.visibilityState !== 'visible';
-      try { r = await fetch('/api/say', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-MF': '1' }, body }); } catch (e) { r = null; }
+      /* a phone can freeze a request while the app is in the background and never end it; so each ask gives up after
+         30 s, and coming back to the page asks again at once (the same line joins the job already running) */
+      const ctl = new AbortController(), cut = setTimeout(() => ctl.abort(), 30e3), back = () => { if (document.visibilityState === 'visible') ctl.abort(); };
+      document.addEventListener('visibilitychange', back);
+      try { r = await fetch('/api/say', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-MF': '1' }, body, signal: ctl.signal }); } catch (e) { r = null; hid = hid || ctl.signal.aborted; } finally { clearTimeout(cut); document.removeEventListener('visibilitychange', back); }
+      if (!r && ctl.signal.aborted && document.visibilityState === 'visible') { msg(`Still working on it… ${secs()} s`); continue; }
       if (r && r.status === 200) return r;
       if (r && r.status === 202) { fails = 0; wakeFrom = 0; msg(`Still working on it… ${secs()} s (it keeps going if you leave the page)`); await new Promise(z => setTimeout(z, 1500)); continue; }
       const j = r ? await r.json().catch(() => ({})) : {};
