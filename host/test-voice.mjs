@@ -106,3 +106,22 @@ test('voice from a video: upload goes to our engine, the clearest part is picked
   r = await P('/api/voice/clone', { name: 'Gone', consent: true, extractId: 'x_000000000000', start: 0, end: 10 }, fake); assert.equal(r.code, 404);
   r = await G('/api/voice/usage'); assert.ok(r.out.today.extracts >= 1);
 });
+
+test('upload in parts: each part is kept, a retried part is harmless, the last one runs the extract once (Edgar 2026-11-30 Android)', async () => {
+  process.env.MF_VOICE_ENGINE_URL = 'http://engine.internal:8080'; process.env.MF_VOICE_ENGINE_KEY = 'eng-test-key';
+  let got = null, calls = 0;
+  const fake = async (u, o = {}) => { if (u.endsWith('/healthz')) return new Response('{"ok":true}');
+    if (u.endsWith('/extract')) { calls++; const bufs = []; for await (const c of o.body) bufs.push(Buffer.from(c)); got = Buffer.concat(bufs); return new Response(JSON.stringify({ seconds: 99.3, span: [78.2, 98.2], audio_b64: 'AAAA' })); }
+    return new Response('{}'); };
+  const part = (q, bytes) => { const url = new URL('http://x/api/voice/extract?' + q); let code = 0, out = null;
+    const req = (async function* () { yield bytes; })(); req.method = 'POST'; req.headers = { 'content-type': 'application/octet-stream', 'content-length': String(bytes.length) };
+    return handleSay(req, {}, url, { json: (r, c, o) => { code = c; out = o; }, send: () => { }, fetchImpl: fake }).then(() => ({ code, out })); };
+  const up = 'u_0123456789abcdef', q = i => `up=${up}&part=${i}&parts=3&type=audio%2Fmpeg`;
+  let r = await part(q(0), Buffer.from('AAA')); assert.equal(r.code, 200); assert.equal(r.out.have, 1);
+  r = await part(q(0), Buffer.from('AAA')); assert.equal(r.out.have, 1, 'a retried part is not counted twice');
+  r = await part(q(1), Buffer.from('BBB')); assert.equal(r.out.have, 2);
+  r = await part(q(2), Buffer.from('CC')); assert.equal(r.code, 200); assert.match(r.out.extractId, /^x_/); assert.equal(got.toString(), 'AAABBBCC');
+  const again = await part(q(2), Buffer.from('CC')); assert.equal(again.out.extractId, r.out.extractId); assert.equal(calls, 1, 'retrying the last part does not extract twice');
+  r = await part('up=bad&part=0&parts=1', Buffer.from('x')); assert.equal(r.code, 400);
+  r = await part('up=u_0123456789abcdee&part=0&parts=1&type=text%2Fhtml', Buffer.from('x')); assert.equal(r.code, 415);
+});
