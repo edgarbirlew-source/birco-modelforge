@@ -1,0 +1,108 @@
+{
+ "id": "cohen_talk_v1",
+ "title": "Cohen (fixed: hands, eyes, chin) · layers, all moves, voice",
+ "at": "2026-12-01T00:22:43.795Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A photo-scanned teenage boy with swappable hair, hats, glasses and a recolourable hoodie; the head layers mostly work, but the clothing still shows torn edges, blotches and scan mess that the brief says were fixed.",
+   "problems": [
+    {
+     "part": "Hoodie hood / back of collar",
+     "problem": "In every back view the area behind the neck is a smeared, lumpy patch of photo texture with orange-brown flecks and dark streaks. It does not read as a closed, clean collar.",
+     "severity": "major"
+    },
+    {
+     "part": "Hoodie, red recolour",
+     "problem": "The red hoodie shows darker baked-in blotches on the chest, at the hood and down the right back. The brief says it should have none.",
+     "severity": "major"
+    },
+    {
+     "part": "Hoodie sleeve cuffs and hem",
+     "problem": "In the red front and side views the sleeve ends and lower edges are ragged and torn-looking rather than finished hems.",
+     "severity": "major"
+    },
+    {
+     "part": "Hoodie hem band / lining in Cheer",
+     "problem": "Seen from below in Cheer, the band and inside at the bottom of the red hoodie are black instead of taking the hoodie colour, so the lining does not follow the paint.",
+     "severity": "major"
+    },
+    {
+     "part": "Shorts hem",
+     "problem": "The shorts hem is still jagged with frayed strips and uneven edges, especially at the left leg in the legs view and from below in Cheer. It is not cleaned as claimed.",
+     "severity": "major"
+    },
+    {
+     "part": "Bald and buzz-cut scalp",
+     "problem": "The bald head is a flat, untextured brown dome with darker patches at the brows and temples. The buzz cut has blotchy dark patches along the front hairline that look painted rather than like short hair.",
+     "severity": "minor"
+    },
+    {
+     "part": "Own hair silhouette",
+     "problem": "His own hair has a lumpy, blocky outline, with a flat angular cut at the back of the crown in the side views.",
+     "severity": "minor"
+    },
+    {
+     "part": "Neck",
+     "problem": "In the close front views the neck is a smooth, featureless column with a hard straight edge on one side, which looks unfinished next to the photo face.",
+     "severity": "minor"
+    },
+    {
+     "part": "Socks and shoes",
+     "problem": "The socks are chunky, lumpy black tubes. The shoes are plain grey with no laces or sole detail, so they read more like clogs than sneakers.",
+     "severity": "minor"
+    },
+    {
+     "part": "Beanie",
+     "problem": "A thick black rim line runs under the beanie's cuff where it meets the forehead and reads like a gap or edge artifact.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The hats and glasses fit his head well, and the cap and beanie look convincing. The hoodie and shorts still have the same kinds of defects this round claims to fix: a messy collar back, red blotches, ragged cuffs and hems, and an unpainted black band in Cheer. Clean up the clothing textures and edges before release."
+  },
+  {
+   "by": "Gemini",
+   "error": "HTTP 402 402: Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. "
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 7,
+   "looks_like": "A realistic 3D teenage boy avatar with multiple hair, hat, glasses, and clothing options, closely matching the intended design and function.",
+   "problems": [
+    {
+     "part": "hoodie (neck area, especially back)",
+     "problem": "Visible rough, torn, or jagged patches remain at the back of the neck and inside the collar, especially when viewed from behind; these look unfinished and break realism.",
+     "severity": "major"
+    },
+    {
+     "part": "shorts hem",
+     "problem": "The hem of the shorts appears uneven and slightly jagged in some angles, which draws attention and looks less polished.",
+     "severity": "minor"
+    },
+    {
+     "part": "shoes",
+     "problem": "Shoe surfaces are somewhat lumpy and lack definition, appearing less realistic than the rest of the model.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The avatar is highly realistic and the hair, hats, and glasses fit well and look natural. However, the back of the hoodie still shows rough, torn, or jagged patches at the neck and collar, which is a major realism issue. The shorts hem and shoes could use some smoothing and refinement. Please address the hoodie neck/collar area before release; the other issues are minor but worth improving."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "pictures": [
+  "cohen_talk_v1.jpg",
+  "extra 1_hair_front.jpg",
+  "extra 2_hair_back.jpg",
+  "extra 3_glasses.jpg",
+  "extra 4_hoodie.jpg",
+  "extra 5_cheer_legs_shoes.jpg"
+ ]
+}
