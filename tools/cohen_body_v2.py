@@ -95,7 +95,7 @@ def vnormals(P, T):
     for k in range(3): np.add.at(N, T[:, k], fn)
     return N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-12)
 
-def clip(P, T, g, attrs):
+def clip(P, T, g, attrs, keep=False):
     """keep the part of a triangle mesh where g >= 0, cutting triangles along g = 0 (attrs are interpolated on the cut)"""
     pos = g >= 0; n = pos[T].sum(1); keepT = [T[n == 3]]; newP = [P]; newA = [a for a in attrs]; cache = {}; base = len(P)
     def cut(a, b):
@@ -121,6 +121,7 @@ def clip(P, T, g, attrs):
     P2 = np.vstack([P] + ([newPts] if len(newPts) else []))
     A2 = [np.vstack([A] + ([np.array(e)] if len(e) else [])) for A, e in zip(attrs, extra)]
     T2 = np.vstack([T[n == 3]] + ([np.array(out, np.int64)] if out else []))
+    if keep: return P2, T2, A2   # every old point keeps its index (new cut points are added at the end)
     ids = np.unique(T2); rm = -np.ones(len(P2), np.int64); rm[ids] = np.arange(len(ids))
     return P2[ids], rm[T2], [A[ids] for A in A2]
 
@@ -272,6 +273,9 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
     fr_ = rng_.uniform(35, 110, 9); ph_ = rng_.uniform(0, 6.3, 9)
     nz_ = (np.sin((P @ dirs_.T) * fr_ + ph_)).mean(1)
     amp_ = float(os.environ.get('V2_SKINVAR', '0.05'))
+    # finer grain too (about 2-3 cm across, plus a little per point) so it reads as skin, not plastic
+    d2_ = rng_.normal(size=(12, 3)); d2_ /= np.linalg.norm(d2_, axis=1, keepdims=True); f2_ = rng_.uniform(200, 420, 12); p2_ = rng_.uniform(0, 6.3, 12)
+    nz_ = nz_ + float(os.environ.get('V2_SKINFINE', '0.6')) * (np.sin((P @ d2_.T) * f2_ + p2_)).mean(1) + float(os.environ.get('V2_SKINGRAIN', '0.25')) * rng_.uniform(-1, 1, len(P))
     C = C * (1 + amp_ * nz_)[:, None] * (1 + np.array([0.6, -0.1, -0.3]) * amp_ * 0.5 * nz_[:, None])
     # the neck takes his head's own colour at its edge, fading down over 4 cm
     wn = (sstep(at(P, ry) - 0.07, at(P, ry) - 0.005, P[:, 1]) * (rr(P) < 0.11))[:, None]
@@ -309,13 +313,13 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
         print('v2 %s: %d triangles' % (name, len(Tq)))
         return len(nodes) - 1
     WHITE = np.array([0.60, 0.60, 0.58]); BLACK = np.array([0.014, 0.014, 0.016])
-    t_node = garment(g_tank, lambda X: 0.0045 + 0.007 * sstep(0.98, 0.70, X[:, 1]), 'top__tank', lambda X: np.tile(WHITE, (len(X), 1)), 0.9)
+    t_node = garment(g_tank, lambda X: 0.006 + 0.0055 * sstep(0.98, 0.70, X[:, 1]), 'top__tank', lambda X: np.tile(WHITE, (len(X), 1)), 0.9)
     def sh_col(X):
         c = np.tile(BLACK, (len(X), 1)); band = sstep(0.725, 0.735, X[:, 1]); return c * (1 + 0.8 * band[:, None])
     s_node = garment(g_short, lambda X: 0.006 + 0.016 * sstep(0.66, 0.47, X[:, 1]), 'bottoms__shorts', sh_col, 0.9)
     kw.setdefault('extra_nodes', []).extend([t_node, s_node])
     # his skin under them never shows: left out (away from their edges), so it cannot poke through when he bends
-    hid = (g_tank > 0.012) | (g_short > 0.012)
+    hid = (g_tank > float(os.environ.get('V2_TANKHIDE', '0.004'))) | (g_short > 0.012)
     # low sneakers, not boots: the black crew socks end 1 cm above the shoe collar (were 5 cm), so his ankles show
     SOCK = float(os.environ.get('V2_SOCKTOP', '0.092'))
     for i_, nd_ in enumerate(nodes):
@@ -424,6 +428,32 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
         HC3[:, :3] = HC3[:, :3] * (1 - wnap[:, None]) + at(HP, rcol) * wnap[:, None]
         hp[0]['attributes']['COLOR_0'] = add(HC3, J['accessors'][hp[0]['attributes']['COLOR_0']]['type'], 5126)
         print('v2 nape: %d scanned nape points take the neck colour' % int((wnap > 0.05).sum()))
+    # --- 9d. his head's lower edge is cut along one smooth line (not triangle by triangle), face shapes, colours and
+    # weights carried onto the cut, so the scan's saw-tooth edge never shows where it meets the neck ---
+    if os.environ.get('V2_HEADCLIP', '1') == '1':
+        ryc = ry.copy()
+        for _ in range(int(os.environ.get('V2_HEADCLIP_SMOOTH', '10'))): ryc = 0.5 * ryc + 0.25 * (np.roll(ryc, 1) + np.roll(ryc, -1))
+        fr_h = np.abs(th(HP)) < 1.0
+        cutl = at(HP, ryc) + np.where(fr_h, float(os.environ.get('V2_HEADCUT_FRONT', '0.010')), float(os.environ.get('V2_HEADCUT_SIDE', '0.024')))
+        gh = np.where(rr(HP) < 0.12, HP[:, 1] - cutl, 1.0)
+        pr0 = hp[0]; IH = acc(J, B, pr0['indices']).reshape(-1, 3).astype(np.int64)
+        CH = acc(J, B, pr0['attributes']['COLOR_0']).astype(np.float64); WH = acc(J, B, pr0['attributes']['WEIGHTS_0']).astype(np.float64)
+        JH = acc(J, B, pr0['attributes']['JOINTS_0']); TG = [kw['accs'](J, B, t_['POSITION']).astype(np.float64) for t_ in pr0['targets']]
+        # only the triangles the line crosses are re-made (a small extra piece of the same mesh), so the big head data
+        # stays in the approved talking file instead of a second copy in this one
+        posh = gh >= 0; nh = posh[IH].sum(1); SX = IH[(nh == 1) | (nh == 2)]; uv_ = np.unique(SX); lm = -np.ones(len(HP), np.int64); lm[uv_] = np.arange(len(uv_))
+        P2h, T2h, A2h = clip(HP[uv_], lm[SX], gh[uv_], [CH[uv_], WH[uv_]] + [t_[uv_] for t_ in TG])
+        src_ = cKDTree(HP[uv_]).query(P2h)[1]; JH2 = JH[uv_][src_]; nn_ = len(P2h)
+        W2h = A2h[1] / np.maximum(A2h[1].sum(1, keepdims=True), 1e-9)
+        wq_ = np.round(W2h * 255).astype(np.int64); wq_[:, 0] += 255 - wq_.sum(1); wq_ = np.clip(wq_, 0, 255).astype(np.uint8)
+        pr0['indices'] = add(IH[nh == 3].reshape(-1, 1).astype(np.uint32), 'SCALAR', 5125, target=34963)
+        seam = {'attributes': {'POSITION': add(P2h.astype(np.float32), 'VEC3', 5126, minmax=True, target=34962),
+                               'COLOR_0': add(A2h[0].astype(np.float32), J['accessors'][pr0['attributes']['COLOR_0']]['type'], 5126, target=34962),
+                               'JOINTS_0': add(JH2.astype(np.uint8), 'VEC4', 5121, target=34962), 'WEIGHTS_0': add(wq_, 'VEC4', 5121, normalized=True, target=34962)},
+                'indices': add(T2h.reshape(-1, 1).astype(np.uint32), 'SCALAR', 5125, target=34963), 'material': pr0['material'],
+                'targets': [{'POSITION': add(A_.astype(np.float32), 'VEC3', 5126, minmax=True)} for A_ in A2h[2:]]}
+        J['meshes'][hn['mesh']]['primitives'].append(seam); T2h = np.vstack([IH[nh == 3], T2h])
+        print('v2 neck: head cut along a smooth line, %d new edge points, %d triangles' % (nn_, len(T2h)))
     # --- 10. the new body node; the scanned body, hoodie, shorts and neck patches leave the scene ---
     J['materials'].append({'name': 'kid_skin', 'doubleSided': False, 'pbrMetallicRoughness': {'baseColorFactor': [1, 1, 1, 1], 'metallicFactor': 0.0, 'roughnessFactor': 1.0},
                            'extensions': {'KHR_materials_unlit': {}}, 'extras': {'mf_as_painted': True, 'mf_touchup': 'Cohen v2: MakeHuman (CC0) kid base body, his skin tone (Edgar 2026-12-01)'}})
