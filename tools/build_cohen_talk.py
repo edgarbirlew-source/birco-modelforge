@@ -1160,8 +1160,19 @@ def join(dst, src):
 join('talk', 'talk_spoken_line'); join('idle', 'blink')
 for _an in J['animations']:   # the hair follows every face shape the head makes (brows, talking)
     _an['channels'] += [{'sampler': c['sampler'], 'target': {'node': HAIR_NODE, 'path': 'weights'}} for c in list(_an['channels']) if c['target']['node'] == HEAD_NODE and c['target']['path'] == 'weights']
+# --- Cohen v2 (Edgar 2026-12-01 6:52 AM "Yes, rebuild Cohen's body below the head"): COHEN_V2=1 swaps everything below his
+# scanned head for a clean kid base body with a fitted tank top and shorts (tools/cohen_body_v2.py) and writes cohen_talk_v2.glb;
+# cohen_talk_v1 is built exactly as before without it
+OUT_ID = 'cohen_talk_v1'
+if os.environ.get('V2_STATE'):
+    import pickle; pickle.dump({'J': J, 'B': bytes(B), 'nF': len(F['nodes']), 'NECK': NECK, 'HAIR_NODE': HAIR_NODE, 'HEAD_NODE': HEAD_NODE, 'ji': ji, 'rig_new': rig_new, 'nFbv': len(F['bufferViews']), 'lenFb': len(Fb)}, open(os.environ['V2_STATE'], 'wb'))
+if os.environ.get('COHEN_V2'):
+    import sys; sys.path.insert(0, os.path.dirname(__file__)); import cohen_body_v2 as _V2
+    _r = _V2.run(J=J, B=B, acc=acc, add=add, nF=len(F['nodes']), NECK=NECK, HAIR_NODE=HAIR_NODE, HEAD_NODE=HEAD_NODE, ji=ji)
+    NECK = _r['NECK']; OUT_ID = 'cohen_talk_v2'
 # --- layers for the Workbench closet ---
 LAY = {'hair': ('hair', 'own', 'His own hair'), 'top': ('top', 'photo', 'Grey hoodie'), 'bottoms': ('bottoms', 'photo', 'Black shorts'), 'shoes': ('shoes', 'photo', 'Black sneakers'), 'hands': ('hands', 'base', 'Hands'), 'body': ('body', 'base', 'Body')}
+if OUT_ID == 'cohen_talk_v2': LAY.update({'top': ('top', 'tank', 'Tank top'), 'bottoms': ('bottoms', 'shorts', 'Shorts'), 'shoes': ('shoes', 'sneakers', 'Black sneakers')})
 groups = {}; roots = []
 for i in [x for x in J['scenes'][0]['nodes'] if J['nodes'][x].get('name') != 'body__base'] + [NECK, HAIR_NODE]:
     nmn = J['nodes'][i].get('name', ''); k = nmn.split('__')[0]
@@ -1188,7 +1199,7 @@ while len(B) % 4: B.append(0)
 import hashlib
 J['buffers'] = [{'byteLength': len(B)}, {'uri': SRC_URI, 'byteLength': len(_raw), 'extras': {'sha256': hashlib.sha256(_raw).hexdigest(), 'note': 'the approved talking Cohen file (owner-review); do not change it without rebuilding cohen_talk_v1'}}]
 js = json.dumps(J, separators=(',', ':')).encode(); js += b' ' * ((4 - len(js) % 4) % 4)
-out = os.path.join(ROOT, 'models/data/cohen_talk_v1.glb')
+out = os.path.join(ROOT, 'models/data/' + OUT_ID + '.glb')
 with open(out, 'wb') as f:
     f.write(struct.pack('<III', 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(B))); f.write(struct.pack('<I4s', len(js), b'JSON')); f.write(js); f.write(struct.pack('<I4s', len(B), b'BIN\x00')); f.write(B)
 print('wrote', out, os.path.getsize(out) // 1024, 'KB')
