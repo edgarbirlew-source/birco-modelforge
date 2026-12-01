@@ -1,0 +1,5 @@
+A realistic 3D avatar of a slim 12-year-old boy (Cohen), used in a phone 3D viewer (not a game). This is a NEW version (cohen_talk_v2): his photo-scanned head and face, eyes, mouth, own hair and hands are kept; everything below the head is a new clean kid base body (MakeHuman CC0 base mesh aged 12 and slimmed, fitted to his 47-bone rig), one even skin tone on arms, legs and torso, with a fitted white tank top, black knee-length shorts and low black sneakers. Judge the WHOLE avatar as a believable slim kid about 1.50 m tall: body proportions, the neck join into his scanned head (no torn flaps, holes or mismatched patches), the tank top and shorts fit and edges, the wrists, the eyes and the nape hairline, and the Cheer move.
+The pictures were taken live in the app's Workbench at phone size (412x915) on 2026-12-01 in his default standing (Idle) pose:
+1) front, 3/4, side and back of the whole body;
+2) torso, neck front and back, head profiles right and left, and the nape;
+3) the Cheer move (front, side and from below), legs and shorts, the shoes, and the eyes close up.
