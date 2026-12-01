@@ -900,8 +900,28 @@ let GROUPS={},loadedOnce=false,FITK=1;
 function groupName(o){let n=o.name||'';let p=o;while(p&&p!==root){if(/^wheel_[FR][LR]$/.test(p.name))return p.name;p=p.parent;}
   n=n.replace(/_[0-9a-f]{6}$/,'').replace(/_\d+$/,'');return n||'part';}
 function buildList(){const el=document.getElementById('parts');el.innerHTML='';for(const k of Object.keys(GROUPS).sort()){const d=document.createElement('div');d.dataset.k=k;d.innerHTML=`<span>${k}</span><span class="mono">${GROUPS[k].length}</span>`;d.onclick=()=>pick(k);el.appendChild(d);}}
-function grainMap(){const w=64,d=new Uint8Array(w*w*4);for(let i=0;i<w*w;i++){const n=228+((i*17+i*i*3)&15);d[i*4]=d[i*4+1]=d[i*4+2]=n;d[i*4+3]=255;}const t=new THREE.DataTexture(d,w,w,THREE.RGBAFormat);t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;}
-function ensurePaintableBase(meshes){for(const p of meshes){const list=Array.isArray(p.material)?p.material:[p.material];const out=list.map(m=>{if(!m)return m;const std=(m.isMeshStandardMaterial||m.isMeshPhysicalMaterial)?m:new THREE.MeshStandardMaterial({color:m.color?m.color.clone():new THREE.Color(0xc4b6a6),roughness:0.7,metalness:0,map:m.map||null,normalMap:m.normalMap||null,roughnessMap:m.roughnessMap||null,transparent:!!m.transparent,opacity:m.opacity??1,side:m.side,name:m.name||'paintable'});if(!std.map){std.map=grainMap();if(!m.color)std.color.set(0xc4b6a6);}return std;});p.material=Array.isArray(p.material)?out:out[0];p.userData.mat=p.material;}}
+/* Only truly bare meshes (no map, no vertex colours, no unlit/basic shader, no tint) get a paintable standard material.
+   Textured or coloured models keep their own materials. Converting Cohen's unlit + vertex-colour clothes to MeshStandard
+   and stamping a grain map washed him out to clay grey (#596 regression, Edgar 2026-11-30 8:56 PM). */
+function materialAlreadyPainted(m, mesh){
+  if(!m||m===CLAY)return true;
+  if(m.map||m.normalMap||m.roughnessMap||m.emissiveMap||m.aoMap||m.metalnessMap)return true;
+  if(m.vertexColors||mesh.geometry?.attributes?.color)return true;
+  if(m.isMeshBasicMaterial||m.userData?.gltfExtensions?.KHR_materials_unlit)return true;
+  if(m.color&&!(m.color.r>0.99&&m.color.g>0.99&&m.color.b>0.99))return true;
+  return false;
+}
+function ensurePaintableBase(meshes){
+  for(const p of meshes){
+    const src0=p.userData.mat&&p.userData.mat!==CLAY?p.userData.mat:p.material;
+    if(!src0||src0===CLAY)continue;
+    const list=Array.isArray(src0)?src0:[src0];
+    if(list.some(m=>materialAlreadyPainted(m,p))){if(!p.userData.mat||p.userData.mat===CLAY)p.userData.mat=src0;continue;}
+    const base=new THREE.MeshStandardMaterial({color:0xc4b6a6,roughness:0.7,metalness:0,name:'paintable'});
+    p.material=Array.isArray(src0)?list.map(m=>m?base.clone():m):base;
+    p.userData.mat=p.material;
+  }
+}
 function setMode(m){mode=m;document.getElementById('clay').classList.toggle('on',m==='clay');document.getElementById('mats').classList.toggle('on',m==='mats');applyMode();}
 function applyMode(){for(const p of parts){p.material=mode==='clay'?CLAY:p.userData.mat;}   /* the picked part glows (looks overlay), so its own look stays visible */scene.traverse(o=>{if(o.material&&'wireframe' in o.material)o.material.wireframe=wire;});}
 /* badge layer: badge__ nodes (emblems, logos, brand script, grille badges, plate text). On by default; a game export removes them. */

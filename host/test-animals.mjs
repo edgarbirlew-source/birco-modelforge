@@ -65,6 +65,8 @@ test('options float on the 3D view (Edgar 2026-11-30): Workbench menu and Animal
   assert.ok(wb.includes("['fur','Fur']") && wb.includes("['skin','Skin']"), 'Paint includes fur and skin finishes');
   assert.ok(!wb.includes('Animals keep their real skin finish'), 'animal finishes are not greyed out');
   assert.ok(wb.includes('postRig') && wb.includes('currentSha256') && wb.includes('ensurePaintableBase'), 'Rig it retries a stale version; untextured models get a paintable base');
+  assert.ok(wb.includes('materialAlreadyPainted') && wb.includes('isMeshBasicMaterial') && wb.includes('vertexColors') && wb.includes('attributes?.color'), 'paintable base skips unlit, textured and vertex-coloured meshes');
+  assert.ok(!wb.includes('function grainMap'), 'does not stamp a grain map over existing materials');
   assert.ok(wb.includes('/mf-dock.js') && wb.includes('pin:true'), 'Workbench loads the dock and pins the view');
   for (const k of ['moves', 'faces', 'look', 'tex', 'stats', 'export', 'vers', 'fix']) assert.ok(an.includes(`it('${k}'`), 'Animal library dock item ' + k);
   assert.ok(an.includes('/mf-dock.js') && an.includes('tabs.hidden=true'), 'Animal library tabs move onto the view');
