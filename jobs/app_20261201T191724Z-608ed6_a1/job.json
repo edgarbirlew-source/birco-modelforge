@@ -1,0 +1,57 @@
+{
+ "id": "app_20261201T191724Z-608ed6_a1",
+ "model": "hunyuan3d_2",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261201T191724Z-608ed6: owner's instruction \"make a bank teller line counter with three teller stations and glass security partition, real-world size about 5 m long 0.8 m deep 1.1 m counter with 0.8 m glass above, photorealistic bank materials wood veneer, granite, glass\". Owner-uploaded photos; the first is the input.",
+ "app_build": {
+  "id": "20261201T191724Z-608ed6",
+  "name": "Bank Teller Counter",
+  "kind": "object",
+  "purpose": null,
+  "instruction": "make a bank teller line counter with three teller stations and glass security partition, real-world size about 5 m long 0.8 m deep 1.1 m counter with 0.8 m glass above, photorealistic bank materials wood veneer, granite, glass",
+  "size": {
+   "length_m": 5,
+   "basis": "owner said about 5 m long, 0.8 m deep, 1.1 m counter with 0.8 m glass above, not measured"
+  },
+  "faces": 300000,
+  "views": null,
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 19 Architectural Specialty Interiors/Bank",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T191724Z-608ed6&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T191724Z-608ed6&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T191724Z-608ed6&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T191724Z-608ed6&n=3"
+   }
+  ]
+ }
+}
