@@ -487,6 +487,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { attachFaceRig, faceRigInfo, findEyes } from './face-rig.js?v=20261130p';
 import { createTouchup } from '/mf-touchup.js?v=20261130f';
 import { attachSay } from '/mf-say.js?v=20261130w';
+import { smoothClips, createBodyLife } from '/mf-motion.js?v=20261130a';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -731,9 +732,10 @@ const STD_MOVES=['Idle','Walk','Run','Sit','Lay'];
 const moreSel=document.getElementById('moremoves');
 function setAnims(clips){
   const bar=document.getElementById('anims');bar.textContent='';while(moreSel.options.length>1)moreSel.remove(1);moreSel.value='';window.__mfStopAnims=null;
+  window.__mfClips={raw:clips,T:THREE};clips=smoothClips(THREE,clips);window.__mfClips.smooth=clips;window.__mfLife=_life=clips.length?createBodyLife(THREE,root):null;   // smoother moves and a living body (mf-motion.js)
   mixer=clips.length?new THREE.AnimationMixer(root):null;let cur=null;const btns=[];
   const play=(clip,btn)=>{const a=clip?mixer.clipAction(clip):null;if(cur&&cur!==a)cur.fadeOut(.25);
-    if(a){a.reset().fadeIn(.25).play();}else if(cur){cur.stop();mixer.stopAllAction();}
+    if(a){a.reset().fadeIn(.4).play();}else if(cur){cur.stop();mixer.stopAllAction();}
     cur=a;for(const b of btns)b.classList.toggle('on',b===btn);moreSel.value=clip&&!btn?clip.name:'';};
   const used=new Set();
   for(const name of STD_MOVES){const c=clips.find(x=>x.name.toLowerCase()===name.toLowerCase());const b=document.createElement('button');b.type='button';b.textContent=name;b.dataset.clip=c?c.name:'';
@@ -1014,7 +1016,8 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{setTim
    so the animal stays in view and can still be turned and zoomed (Edgar 2026-11-29). */
 const _fol=window.__mfFol={bone:null,last:new THREE.Vector3(),rest:new THREE.Vector3(),now:new THREE.Vector3(),d:new THREE.Vector3()};
 window.__mfFollowReset=()=>{_fol.bone=null;if(!root)return;root.traverse(o=>{if(!_fol.bone&&o.isBone&&/^(hips|body|pelvis|root)$/i.test(o.name))_fol.bone=o;});if(_fol.bone){root.updateMatrixWorld(true);_fol.bone.getWorldPosition(_fol.rest);_fol.last.copy(_fol.rest);}};
-(function loop(){requestAnimationFrame(loop);const dt=clock.getDelta();if(mixer)mixer.update(dt);
+let _life=null;
+(function loop(){requestAnimationFrame(loop);const dt=clock.getDelta();if(mixer){if(_life)_life.pre();mixer.update(dt);if(_life)_life.post(clock.elapsedTime);}
   if(_fol.bone&&mixer){root.updateMatrixWorld(true);_fol.bone.getWorldPosition(_fol.now);_fol.d.subVectors(_fol.now,_fol.last).multiplyScalar(Math.min(1,dt*4));if(_fol.d.lengthSq()>1e-10){ctl.target.add(_fol.d);cam.position.add(_fol.d);_fol.last.add(_fol.d);}}
   ctl.update();R.render(scene,cam);})();
 const touchup=window.__mfTouchup=createTouchup({THREE,el:document.getElementById('touchup'),camera:cam,canvas:cv,controls:ctl,reload:()=>load(picker.value)});
