@@ -1,0 +1,118 @@
+{
+ "id": "job-20261201T125307Z-73b73c",
+ "title": "Office Workstation Pod",
+ "at": "2026-12-01T13:18:37.870Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A four-desk cross-shaped workstation pod with grey privacy panels, white L-shaped desktops and looped aluminium-style legs; the layout matches the brief, but the surfaces are noisy, the base is lopsided and the materials fall well short of photorealistic.",
+   "problems": [
+    {
+     "part": "Floor slab under the front quadrant",
+     "problem": "A dark slab sits under only one of the four desks. It is covered in random white speckle noise rather than a clean texture, and it does not read as a cable spine or as anything intentional.",
+     "severity": "major"
+    },
+    {
+     "part": "Desktops, desk edges and legs (all views)",
+     "problem": "Scattered black speckle and pitting artifacts on the white and aluminium surfaces, especially along the desk edges and leg tubes. The surfaces look scanned or noisy rather than clean laminate and metal.",
+     "severity": "major"
+    },
+    {
+     "part": "Central legs and supports (front, side and rear views)",
+     "problem": "The central support legs are asymmetric and inconsistent. In the front view a single trapezoid loop leg sits off-centre, the rear view shows a differently placed loop, and the side view shows a T-foot. The leg tubes are lumpy and uneven.",
+     "severity": "major"
+    },
+    {
+     "part": "Desk-to-panel junction at the centre (front and rear views)",
+     "problem": "The desktops and frame merge into a blobby, melted mass where they meet the central panel post, with no clean joints.",
+     "severity": "minor"
+    },
+    {
+     "part": "Cable spine",
+     "problem": "No distinct cable spine or cable tray is visible along the panel bases.",
+     "severity": "major"
+    },
+    {
+     "part": "Materials overall",
+     "problem": "The materials are flat grey and white shading. There is no visible fabric weave on the panels, no laminate finish and no brushed aluminium, so they are not photorealistic as requested.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The pod layout of four L-shaped desks with cross privacy panels is right, but the model is not library-ready. Noisy speckled surfaces, inconsistent and lumpy legs, an odd textured slab under one desk and a missing cable spine all need fixing. Proper fabric, laminate and aluminium materials are also needed to meet the photorealistic brief."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "a four-person office workstation pod",
+   "problems": [
+    {
+     "part": "frame and legs",
+     "problem": "warped, asymmetrical, and melted geometry",
+     "severity": "major"
+    },
+    {
+     "part": "desktops",
+     "problem": "uneven surfaces and lumpy edges",
+     "severity": "major"
+    },
+    {
+     "part": "base",
+     "problem": "undefined noisy textured slab beneath center structure",
+     "severity": "minor"
+    },
+    {
+     "part": "materials",
+     "problem": "lacks clean hard-surface shading and realistic material separation",
+     "severity": "major"
+    }
+   ],
+   "summary": "The asset resembles a photogrammetry scan with significant geometric warping, rounded structural joints, and messy surface textures unsuitable for clean architectural visualization."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This reads as a four-person office workstation pod with privacy panels and a cable spine, but the materials and surface quality are not photorealistic.",
+   "problems": [
+    {
+     "part": "all desk surfaces and frame",
+     "problem": "Surface appears rough, noisy, and uneven, with visible speckling and artifacts instead of smooth laminate and metal. This breaks the photorealistic intent.",
+     "severity": "major"
+    },
+    {
+     "part": "panel edges and corners",
+     "problem": "Edges are lumpy and not crisp, giving an unfinished look.",
+     "severity": "major"
+    },
+    {
+     "part": "material transitions",
+     "problem": "Junctions between panels and desk surfaces are not clean; there is visible blending or artifacting.",
+     "severity": "major"
+    },
+    {
+     "part": "desk legs and supports",
+     "problem": "Legs and supports look blobby and lack the sharp, defined edges expected of aluminum extrusions.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The model's overall form and layout are correct for a four-person office pod, but the surfaces and materials are not photorealistic. The rough, noisy textures and imprecise edges make it unsuitable for high-quality office scenery. Please refine the materials for smoothness and realism, and sharpen all edges and transitions."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "82163a8c7ae693c3f770bad1628a0f6d6fa6b1c31f470b2cb41d5cf6953ed0da",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
