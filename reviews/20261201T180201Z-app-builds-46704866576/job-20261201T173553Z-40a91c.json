@@ -1,0 +1,128 @@
+{
+ "id": "job-20261201T173553Z-40a91c",
+ "title": "Hotel Reception Desk",
+ "at": "2026-12-01T18:02:41.274Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A walnut-and-marble tub-like box with a tall back panel and a round porthole-style mirror; it does not read convincingly as a long hotel reception counter with a stone worktop and a logo area.",
+   "problems": [
+    {
+     "part": "Overall proportions / footprint",
+     "problem": "The footprint is nearly square in both profile views. The brief calls for a long, shallow counter (about 4 m × 0.9 m), so the desk reads as a box or planter rather than a reception desk.",
+     "severity": "major"
+    },
+    {
+     "part": "Counter top",
+     "problem": "There is no solid stone work surface. The top is an open, recessed basin with a rounded marble rim, which looks like a bathtub or planter edge.",
+     "severity": "major"
+    },
+    {
+     "part": "Interior floor and inner walls (three-quarter view, along the base of the back p",
+     "problem": "Heavy speckled grey and white flickering artifacts, likely z-fighting from overlapping or coincident surfaces.",
+     "severity": "major"
+    },
+    {
+     "part": "Logo area on back panel",
+     "problem": "The centre feature is a round, porthole-like disc with a cyan-veined marble texture. It reads as a mirror or window, not a logo or signage area.",
+     "severity": "major"
+    },
+    {
+     "part": "Marble rim (three-quarter and front views)",
+     "problem": "The marble texture is blotchy, low-contrast and smeared, with stretched grey patches instead of believable veining.",
+     "severity": "minor"
+    },
+    {
+     "part": "Brushed brass accents",
+     "problem": "Brass shows only as a flat tan plinth strip at the base. It has no metallic read, and there are no other brass details.",
+     "severity": "minor"
+    },
+    {
+     "part": "Marble rim (side views)",
+     "problem": "Scattered dark specks across the rim surface.",
+     "severity": "minor"
+    },
+    {
+     "part": "Interior floor centre",
+     "problem": "Two small stray line marks sit in the middle of the recessed floor.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This model does not match the brief: it is a near-square box with an open marble-rimmed basin instead of a long reception counter with a stone top. The interior has obvious z-fighting speckles, and the round porthole feature does not read as a logo area. Rebuild it at the correct elongated proportions with a solid marble worktop, then fix the overlapping surfaces before it goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "hotel reception counter mock-up",
+   "problems": [
+    {
+     "part": "inner corner junction",
+     "problem": "Severe texture baking artifacts and noisy pixelation along the base of the back panel",
+     "severity": "major"
+    },
+    {
+     "part": "countertop and desk geometry",
+     "problem": "Lacks functional reception desk ergonomics and realistic detailing, appearing overly blocky",
+     "severity": "major"
+    },
+    {
+     "part": "materials",
+     "problem": "Wood and stone surfaces lack photorealistic definition and proper texture resolution",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The asset suffers from noticeable texture noise at structural seams, low-detail materials, and simplified, non-functional proportions."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "It reads as a hotel reception desk with a marble top, walnut wood paneling, and a logo area, but the realism and material quality are lacking.",
+   "problems": [
+    {
+     "part": "marble countertop",
+     "problem": "Texture appears flat and lacks realistic marble veining and reflectivity; edges look unnaturally uniform and plastic-like.",
+     "severity": "major"
+    },
+    {
+     "part": "wood paneling (front and back wall)",
+     "problem": "Wood texture is repetitive and lacks depth; surface appears too smooth and artificial for photorealistic walnut.",
+     "severity": "major"
+    },
+    {
+     "part": "logo area (circular inset)",
+     "problem": "Logo area glass/marble is too flat and lacks realistic depth or reflection; looks like a simple colored circle rather than a logo feature.",
+     "severity": "major"
+    },
+    {
+     "part": "lower base",
+     "problem": "Brushed brass effect is not visible; base looks like plain brown with no metallic or reflective qualities.",
+     "severity": "major"
+    },
+    {
+     "part": "general surfaces",
+     "problem": "Visible texture tiling and stretching, especially on the inner wall and countertop edge; some areas show noise or artifacting.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The model has the correct overall shape and layout for a hotel reception desk, but the materials do not achieve the required photorealism. The marble, walnut, and brass all look flat and artificial, and the logo area lacks detail. Improve the material maps, add realistic reflections and depth, and address texture tiling and stretching before resubmitting."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "ea7b40501ce528ab434bd9f215613f919b7ac3d46a0d66d1ad0115ba4022334a",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
