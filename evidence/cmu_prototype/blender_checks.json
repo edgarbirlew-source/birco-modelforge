@@ -1,0 +1,83 @@
+{
+  "blender": "4.3.2",
+  "models": {
+    "world-cmu-8x8x16-two-core": {
+      "lod0": {
+        "sha256": "15e7e64dc69891794b928d44755c055117dffc90cd6eb2ad222a0ea6e546528c",
+        "bytes": 338072,
+        "dimensions_m_lwh": [
+          0.39687499,
+          0.193675,
+          0.193675
+        ],
+        "triangles": 1908,
+        "closed_connected": true,
+        "signed_volume_m3": 0.0071203,
+        "through_cores": 2,
+        "uv_and_embedded_pbr_maps": true,
+        "blender_import": true,
+        "origin": "bottom centre"
+      },
+      "lod1": {
+        "sha256": "9d5cd8a8c64771d5e62c69940f5a497a6fc85aae54419c7c50c4e318a54227a9",
+        "bytes": 272196,
+        "dimensions_m_lwh": [
+          0.39687499,
+          0.193675,
+          0.193675
+        ],
+        "triangles": 100,
+        "closed_connected": true,
+        "signed_volume_m3": 0.00712223,
+        "through_cores": 2,
+        "uv_and_embedded_pbr_maps": true,
+        "blender_import": true,
+        "origin": "bottom centre"
+      },
+      "master": {
+        "sha256": "870292dd89acfa7620c22d3a75f2a2f2d90175e64e64422e4b02fa5cb80dc44d",
+        "bytes": 408006,
+        "blender_open": true
+      }
+    },
+    "world-cmu-4x8x16-solid": {
+      "lod0": {
+        "sha256": "c05f570ac7bf279af4ded6d3508368568bcceaa7117de263238f5ec6f9d5b127",
+        "bytes": 318424,
+        "dimensions_m_lwh": [
+          0.39687499,
+          0.092075,
+          0.193675
+        ],
+        "triangles": 1420,
+        "closed_connected": true,
+        "signed_volume_m3": 0.00707599,
+        "through_cores": 0,
+        "uv_and_embedded_pbr_maps": true,
+        "blender_import": true,
+        "origin": "bottom centre"
+      },
+      "lod1": {
+        "sha256": "51ba08d9c0ccfcc4b048a4bff83b8191f363c974e19d0c69ddfd3f6c4c03bfd7",
+        "bytes": 267044,
+        "dimensions_m_lwh": [
+          0.39687499,
+          0.092075,
+          0.193675
+        ],
+        "triangles": 12,
+        "closed_connected": true,
+        "signed_volume_m3": 0.00707732,
+        "through_cores": 0,
+        "uv_and_embedded_pbr_maps": true,
+        "blender_import": true,
+        "origin": "bottom centre"
+      },
+      "master": {
+        "sha256": "09bbdd8dec0f39529675d8f914d872b25fce6e0241719788e1cef58f6b174f56",
+        "bytes": 393602,
+        "blender_open": true
+      }
+    }
+  }
+}

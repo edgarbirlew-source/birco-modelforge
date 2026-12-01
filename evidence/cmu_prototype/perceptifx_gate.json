@@ -1,0 +1,229 @@
+{
+ "rules_version": "model-rules 2026-11-23.3",
+ "results": [
+  {
+   "id": "world-cmu-4x8x16-solid-lod0",
+   "blocking": true,
+   "glb": "world-cmu-4x8x16-solid/v1/lod0.glb",
+   "qc": {
+    "qc_version": "model-qc 1.0",
+    "rules_version": "model-rules 2026-11-23.3",
+    "model_id": "world-cmu-4x8x16-solid-lod0",
+    "kind": "prop",
+    "source": "lod0.glb",
+    "verdict": "PASS",
+    "rows": [
+     {
+      "rule": "PFX-M01",
+      "check": "mesh_integrity",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "Clean mesh",
+      "expected": "clean mesh: finite, textured parts have UVs, no zero-area or stretched triangles, triangle budget kept",
+      "actual": "1,420 triangles, 0.00% zero-area, 0.000% stretched, size 0.40, 0.19, 0.09 m"
+     },
+     {
+      "rule": "PFX-M06",
+      "check": "texture_blotch",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "No smeared or blotchy textures",
+      "expected": "texture blotchiness <= 0.08",
+      "actual": "Gray cast concrete: 0.028"
+     },
+     {
+      "rule": "PFX-M07",
+      "check": "ai_look_review",
+      "verdict": "UNVERIFIED",
+      "severity": "warn",
+      "title": "Overall look is game quality (AI look review)",
+      "expected": "AI look review",
+      "actual": "done by the Claude and OpenAI reviewers on these renders"
+     }
+    ],
+    "metrics": {},
+    "renders": [
+     "world-cmu-4x8x16-solid-lod0_look_side_left.png",
+     "world-cmu-4x8x16-solid-lod0_look_side_left_fold.png",
+     "world-cmu-4x8x16-solid-lod0_look_side_right.png",
+     "world-cmu-4x8x16-solid-lod0_look_front.png",
+     "world-cmu-4x8x16-solid-lod0_look_rear.png",
+     "world-cmu-4x8x16-solid-lod0_look_top.png",
+     "world-cmu-4x8x16-solid-lod0_look_three_quarter.png",
+     "world-cmu-4x8x16-solid-lod0_look_three_quarter_fold.png"
+    ],
+    "evidence": [],
+    "seconds": 16.4,
+    "glb_sha256": "c05f570ac7bf279af4ded6d3508368568bcceaa7117de263238f5ec6f9d5b127"
+   }
+  },
+  {
+   "id": "world-cmu-4x8x16-solid-lod1",
+   "blocking": true,
+   "glb": "world-cmu-4x8x16-solid/v1/lod1.glb",
+   "qc": {
+    "qc_version": "model-qc 1.0",
+    "rules_version": "model-rules 2026-11-23.3",
+    "model_id": "world-cmu-4x8x16-solid-lod1",
+    "kind": "prop",
+    "source": "lod1.glb",
+    "verdict": "PASS",
+    "rows": [
+     {
+      "rule": "PFX-M01",
+      "check": "mesh_integrity",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "Clean mesh",
+      "expected": "clean mesh: finite, textured parts have UVs, no zero-area or stretched triangles, triangle budget kept",
+      "actual": "12 triangles, 0.00% zero-area, 0.000% stretched, size 0.40, 0.19, 0.09 m"
+     },
+     {
+      "rule": "PFX-M06",
+      "check": "texture_blotch",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "No smeared or blotchy textures",
+      "expected": "texture blotchiness <= 0.08",
+      "actual": "Gray cast concrete: 0.028"
+     },
+     {
+      "rule": "PFX-M07",
+      "check": "ai_look_review",
+      "verdict": "UNVERIFIED",
+      "severity": "warn",
+      "title": "Overall look is game quality (AI look review)",
+      "expected": "AI look review",
+      "actual": "done by the Claude and OpenAI reviewers on these renders"
+     }
+    ],
+    "metrics": {},
+    "renders": [
+     "world-cmu-4x8x16-solid-lod1_look_side_left.png",
+     "world-cmu-4x8x16-solid-lod1_look_side_left_fold.png",
+     "world-cmu-4x8x16-solid-lod1_look_side_right.png",
+     "world-cmu-4x8x16-solid-lod1_look_front.png",
+     "world-cmu-4x8x16-solid-lod1_look_rear.png",
+     "world-cmu-4x8x16-solid-lod1_look_top.png",
+     "world-cmu-4x8x16-solid-lod1_look_three_quarter.png",
+     "world-cmu-4x8x16-solid-lod1_look_three_quarter_fold.png"
+    ],
+    "evidence": [],
+    "seconds": 15.2,
+    "glb_sha256": "51ba08d9c0ccfcc4b048a4bff83b8191f363c974e19d0c69ddfd3f6c4c03bfd7"
+   }
+  },
+  {
+   "id": "world-cmu-8x8x16-two-core-lod0",
+   "blocking": true,
+   "glb": "world-cmu-8x8x16-two-core/v1/lod0.glb",
+   "qc": {
+    "qc_version": "model-qc 1.0",
+    "rules_version": "model-rules 2026-11-23.3",
+    "model_id": "world-cmu-8x8x16-two-core-lod0",
+    "kind": "prop",
+    "source": "lod0.glb",
+    "verdict": "PASS",
+    "rows": [
+     {
+      "rule": "PFX-M01",
+      "check": "mesh_integrity",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "Clean mesh",
+      "expected": "clean mesh: finite, textured parts have UVs, no zero-area or stretched triangles, triangle budget kept",
+      "actual": "1,908 triangles, 0.00% zero-area, 0.000% stretched, size 0.40, 0.19, 0.19 m"
+     },
+     {
+      "rule": "PFX-M06",
+      "check": "texture_blotch",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "No smeared or blotchy textures",
+      "expected": "texture blotchiness <= 0.08",
+      "actual": "Gray cast concrete: 0.028"
+     },
+     {
+      "rule": "PFX-M07",
+      "check": "ai_look_review",
+      "verdict": "UNVERIFIED",
+      "severity": "warn",
+      "title": "Overall look is game quality (AI look review)",
+      "expected": "AI look review",
+      "actual": "done by the Claude and OpenAI reviewers on these renders"
+     }
+    ],
+    "metrics": {},
+    "renders": [
+     "world-cmu-8x8x16-two-core-lod0_look_side_left.png",
+     "world-cmu-8x8x16-two-core-lod0_look_side_left_fold.png",
+     "world-cmu-8x8x16-two-core-lod0_look_side_right.png",
+     "world-cmu-8x8x16-two-core-lod0_look_front.png",
+     "world-cmu-8x8x16-two-core-lod0_look_rear.png",
+     "world-cmu-8x8x16-two-core-lod0_look_top.png",
+     "world-cmu-8x8x16-two-core-lod0_look_three_quarter.png",
+     "world-cmu-8x8x16-two-core-lod0_look_three_quarter_fold.png"
+    ],
+    "evidence": [],
+    "seconds": 11.2,
+    "glb_sha256": "15e7e64dc69891794b928d44755c055117dffc90cd6eb2ad222a0ea6e546528c"
+   }
+  },
+  {
+   "id": "world-cmu-8x8x16-two-core-lod1",
+   "blocking": true,
+   "glb": "world-cmu-8x8x16-two-core/v1/lod1.glb",
+   "qc": {
+    "qc_version": "model-qc 1.0",
+    "rules_version": "model-rules 2026-11-23.3",
+    "model_id": "world-cmu-8x8x16-two-core-lod1",
+    "kind": "prop",
+    "source": "lod1.glb",
+    "verdict": "PASS",
+    "rows": [
+     {
+      "rule": "PFX-M01",
+      "check": "mesh_integrity",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "Clean mesh",
+      "expected": "clean mesh: finite, textured parts have UVs, no zero-area or stretched triangles, triangle budget kept",
+      "actual": "100 triangles, 0.00% zero-area, 0.000% stretched, size 0.40, 0.19, 0.19 m"
+     },
+     {
+      "rule": "PFX-M06",
+      "check": "texture_blotch",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "No smeared or blotchy textures",
+      "expected": "texture blotchiness <= 0.08",
+      "actual": "Gray cast concrete: 0.028"
+     },
+     {
+      "rule": "PFX-M07",
+      "check": "ai_look_review",
+      "verdict": "UNVERIFIED",
+      "severity": "warn",
+      "title": "Overall look is game quality (AI look review)",
+      "expected": "AI look review",
+      "actual": "done by the Claude and OpenAI reviewers on these renders"
+     }
+    ],
+    "metrics": {},
+    "renders": [
+     "world-cmu-8x8x16-two-core-lod1_look_side_left.png",
+     "world-cmu-8x8x16-two-core-lod1_look_side_left_fold.png",
+     "world-cmu-8x8x16-two-core-lod1_look_side_right.png",
+     "world-cmu-8x8x16-two-core-lod1_look_front.png",
+     "world-cmu-8x8x16-two-core-lod1_look_rear.png",
+     "world-cmu-8x8x16-two-core-lod1_look_top.png",
+     "world-cmu-8x8x16-two-core-lod1_look_three_quarter.png",
+     "world-cmu-8x8x16-two-core-lod1_look_three_quarter_fold.png"
+    ],
+    "evidence": [],
+    "seconds": 11.1,
+    "glb_sha256": "9d5cd8a8c64771d5e62c69940f5a497a6fc85aae54419c7c50c4e318a54227a9"
+   }
+  }
+ ]
+}
