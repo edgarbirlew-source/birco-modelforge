@@ -1168,7 +1168,7 @@ if os.environ.get('V2_STATE'):
     import pickle; pickle.dump({'J': J, 'B': bytes(B), 'nF': len(F['nodes']), 'NECK': NECK, 'HAIR_NODE': HAIR_NODE, 'HEAD_NODE': HEAD_NODE, 'ji': ji, 'rig_new': rig_new, 'nFbv': len(F['bufferViews']), 'lenFb': len(Fb)}, open(os.environ['V2_STATE'], 'wb'))
 if os.environ.get('COHEN_V2'):
     import sys; sys.path.insert(0, os.path.dirname(__file__)); import cohen_body_v2 as _V2
-    _r = _V2.run(J=J, B=B, acc=acc, add=add, nF=len(F['nodes']), NECK=NECK, HAIR_NODE=HAIR_NODE, HEAD_NODE=HEAD_NODE, ji=ji)
+    _r = _V2.run(J=J, B=B, acc=acc, add=add, nF=len(F['nodes']), NECK=NECK, HAIR_NODE=HAIR_NODE, HEAD_NODE=HEAD_NODE, ji=ji, accs=accs, view=view)
     NECK = _r['NECK']; OUT_ID = 'cohen_talk_v2'
 # --- layers for the Workbench closet ---
 LAY = {'hair': ('hair', 'own', 'His own hair'), 'top': ('top', 'photo', 'Grey hoodie'), 'bottoms': ('bottoms', 'photo', 'Black shorts'), 'shoes': ('shoes', 'photo', 'Black sneakers'), 'hands': ('hands', 'base', 'Hands'), 'body': ('body', 'base', 'Body')}
