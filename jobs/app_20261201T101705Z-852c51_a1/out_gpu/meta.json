@@ -1,0 +1,103 @@
+{
+ "job": {
+  "id": "app_20261201T101705Z-852c51_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_0.png",
+   "left": "photo_1.png",
+   "back": "photo_2.png",
+   "right": "photo_3.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261201T101705Z-852c51: owner's instruction \"make a commercial kitchen stainless steel prep table with wall-mounted exhaust hood above, undershelf, backsplash, hood with baffle filters, real-world size about 1.8 m wide 0.76 m deep table, 0.9 m tall, hood bottom at 2 m, photorealistic commercial kitchen materials brushed stainless steel\". Owner-uploaded photos; built from the front, left, back, right views together.",
+  "app_build": {
+   "id": "20261201T101705Z-852c51",
+   "name": "Kitchen Prep Station",
+   "kind": "object",
+   "purpose": "Commercial kitchen prop: stainless prep table with exhaust hood above",
+   "instruction": "make a commercial kitchen stainless steel prep table with wall-mounted exhaust hood above, undershelf, backsplash, hood with baffle filters, real-world size about 1.8 m wide 0.76 m deep table, 0.9 m tall, hood bottom at 2 m, photorealistic commercial kitchen materials brushed stainless steel",
+   "size": {
+    "length_m": 1.8,
+    "basis": "Owner said table 1.8 m wide, 0.76 m deep, 0.9 m tall, hood bottom at 2 m, not measured"
+   },
+   "faces": 300000,
+   "views": {
+    "front": 0,
+    "left": 1,
+    "back": 2,
+    "right": 3
+   },
+   "attempt": 1,
+   "type": "model",
+   "material": null,
+   "rig": null,
+   "folder": "PDF 19 Architectural Specialty Interiors/Commercial Kitchen",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T101705Z-852c51&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T101705Z-852c51&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T101705Z-852c51&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T101705Z-852c51&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":14.7987914957}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":14.7987914957}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":14.7987914957,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [
+  "COMMUNITY: graphql create: no instances available (NVIDIA GeForce RTX 3090: graphql: There are no longer any instances available with the requested specifications. Please "
+ ],
+ "cloud": "SECURE",
+ "pod_id": "eu30z5o8d1zmgh",
+ "gpu": "NVIDIA L4",
+ "usd_per_hour": 0.69,
+ "job_uploaded_s": 34.2,
+ "device": "NVIDIA L4",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 57.9,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 188.8,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 448038,
+  "faces": 896080,
+  "watertight": true,
+  "components": 2
+ },
+ "reduced_faces": 300000,
+ "texture_s": 238.7,
+ "texture_from": "front view",
+ "pod_total_s": 727.6,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 774.3,
+ "cost_usd_estimate": 0.1484,
+ "finished_utc": "2026-12-01T10:44:09Z"
+}
