@@ -1,0 +1,147 @@
+{
+ "name": "Rusted Iron",
+ "class": "metal",
+ "tile_m": 1.0,
+ "resolution": "2k",
+ "source_px": 1024,
+ "normal_convention": "OpenGL (+Y)",
+ "color_space": {
+  "basecolor": "sRGB",
+  "other": "linear"
+ },
+ "flags": {
+  "opacity": false,
+  "transmission": false,
+  "emissive": false,
+  "subsurface": false,
+  "kind": "metal"
+ },
+ "maps": {
+  "mat_basecolor_1k.png": {
+   "map": "basecolor",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "d4412f9073363cf1472a5895dead8ce26af9a784fcade3c2e0488d1b5d447438",
+   "bytes": 1537222
+  },
+  "mat_normal_1k.png": {
+   "map": "normal",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "c0f833ea79792726b1198c6f3517c35b824b8847726371778b8511cf7588fbf9",
+   "bytes": 567751
+  },
+  "mat_roughness_1k.png": {
+   "map": "roughness",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "766145883faa4d75a7bc411046a99551e8055fd62a8ac794c02acb1b4911e994",
+   "bytes": 487913
+  },
+  "mat_metallic_1k.png": {
+   "map": "metallic",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "5ed11e3dfe2f8a33a3cdd51e872a3db1a2fbbdab553aeea946ef9273a9f3e3f3",
+   "bytes": 3157
+  },
+  "mat_ao_1k.png": {
+   "map": "ao",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "8d3e6c135d1add80a3f8a46f13a7946ae635b86266c1a5206d23877c65a0bdcb",
+   "bytes": 235733
+  },
+  "mat_height_1k.png": {
+   "map": "height",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "6194d6fd3b3ade1d898001b87df628f14561a357b6128b77bbbda10b69278b1a",
+   "bytes": 1491052
+  },
+  "mat_basecolor_2k.png": {
+   "map": "basecolor",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "38639064388f49163be9c1fbdbb458628d3c1e77ab83c0e979f29e4f65274129",
+   "bytes": 4543252
+  },
+  "mat_normal_2k.png": {
+   "map": "normal",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "ec861b6301ce9228e36140eb6cace6bab1ff604648b496b0061168e0cda2082c",
+   "bytes": 1570170
+  },
+  "mat_roughness_2k.png": {
+   "map": "roughness",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "af9e3a6ab339ac97d8b365560ad853a4e3f86500b9717c33953182c87e9590d9",
+   "bytes": 1392631
+  },
+  "mat_metallic_2k.png": {
+   "map": "metallic",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "169bca061bc03a0f28be7e8e32b8d15aff2daa5def3ce38bf5e27569eb0356b9",
+   "bytes": 8533
+  },
+  "mat_ao_2k.png": {
+   "map": "ao",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "70173d79e6cfce11ccf7c604b90fac8bb2ead8d5e12a5d15c95ea48e45532764",
+   "bytes": 660812
+  },
+  "mat_height_2k.png": {
+   "map": "height",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "da4207bc6503fbfe5af63156cd190726fc4bd93a91204d788565f3f949699e08",
+   "bytes": 5303084
+  }
+ },
+ "height_range_m": 0.00714,
+ "preview": "preview.glb (2 m plane + 1 m sphere, 1k maps, UV 1 = 1.000 m)",
+ "derived_by": "engine/materials/derive_pbr.py (deterministic)",
+ "checks": [
+  {
+   "name": "Base colour tiles without a seam",
+   "pass": true,
+   "detail": "seam step 0.99x a normal pixel step (was 1.00x before)"
+  },
+  {
+   "name": "Normal map tiles without a seam",
+   "pass": true,
+   "detail": "0.81x"
+  },
+  {
+   "name": "Maps for every tier up to 2k",
+   "pass": true,
+   "detail": "1k, 2k"
+  },
+  {
+   "name": "Native resolution",
+   "pass": null,
+   "detail": "base colour generated at 1024 px; larger tiers are upsampled, not new detail"
+  },
+  {
+   "name": "Physical values",
+   "pass": null,
+   "detail": "roughness and metallic are metal class defaults shaped by the image, not measured"
+  }
+ ]
+}

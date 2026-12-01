@@ -1,0 +1,36 @@
+{
+ "id": "app_20261130T233808Z-acb43b_a1",
+ "model": "material_sdxl",
+ "images": [],
+ "device": "gpu",
+ "gpu_attempt": 1,
+ "max_pod_s": 1800,
+ "seed": 1234,
+ "prompt": "make grey loop pile carpet",
+ "name": "Grey Loop Pile Carpet",
+ "material": {
+  "res": "2k",
+  "tile_m": 0.5,
+  "class": "fabric"
+ },
+ "source": "ModelForge material build 20261130T233808Z-acb43b: owner's words \"make grey loop pile carpet\"; 2k, one tile = 0.5 m, class fabric.",
+ "app_build": {
+  "id": "20261130T233808Z-acb43b",
+  "name": "Grey Loop Pile Carpet",
+  "kind": "material",
+  "purpose": null,
+  "instruction": "make grey loop pile carpet",
+  "faces": null,
+  "views": null,
+  "attempt": 1,
+  "type": "material",
+  "material": {
+   "res": "2k",
+   "tile_m": 0.5,
+   "class": "fabric"
+  },
+  "rig": null,
+  "folder": "PDF 17 Universal Materials and Textures/Building Finishes",
+  "photos": []
+ }
+}

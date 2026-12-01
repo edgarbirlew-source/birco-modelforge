@@ -1,0 +1,147 @@
+{
+ "name": "Grey Loop Pile Carpet",
+ "class": "fabric",
+ "tile_m": 0.5,
+ "resolution": "2k",
+ "source_px": 1024,
+ "normal_convention": "OpenGL (+Y)",
+ "color_space": {
+  "basecolor": "sRGB",
+  "other": "linear"
+ },
+ "flags": {
+  "opacity": false,
+  "transmission": false,
+  "emissive": false,
+  "subsurface": true,
+  "kind": "fabric"
+ },
+ "maps": {
+  "mat_basecolor_1k.png": {
+   "map": "basecolor",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "c80fdb3b684a19b14bb76f18cdb0aa4c0eb44221f428ae214aa5c5b99eacad0f",
+   "bytes": 2110370
+  },
+  "mat_normal_1k.png": {
+   "map": "normal",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "bf63dcbf398bd782de29a35305767790fc4fbb64aef42d684e54972283c70e35",
+   "bytes": 1927625
+  },
+  "mat_roughness_1k.png": {
+   "map": "roughness",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "a37c06b124544f2c0d131f238d328b0ff71218f354cb961d70299870bb4ab143",
+   "bytes": 683740
+  },
+  "mat_metallic_1k.png": {
+   "map": "metallic",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "c8b6bb3e837f846489438b47ae42f3960b820a17095ea66df3c5fa00fcd60665",
+   "bytes": 1097
+  },
+  "mat_ao_1k.png": {
+   "map": "ao",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "dffc9abb33477ece826e1686a3126e4e14fd50462aab59df794655f19b546438",
+   "bytes": 556377
+  },
+  "mat_height_1k.png": {
+   "map": "height",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "d428b0ce0ceaac29f72789f77301f5d4e9c533d64bfd1a97dbe7c340443fe092",
+   "bytes": 1812428
+  },
+  "mat_basecolor_2k.png": {
+   "map": "basecolor",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "d7dacbfe19bdd13db28ce66fe196eafa28cd0bac38e29c591e6e3b938eede653",
+   "bytes": 5814725
+  },
+  "mat_normal_2k.png": {
+   "map": "normal",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "e0fc7c236bff346b91eadd8747e9e3e1cf4a7a9292c878dbd6bf98e8c5db5c3d",
+   "bytes": 5830050
+  },
+  "mat_roughness_2k.png": {
+   "map": "roughness",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "ae9d1aea53e43650f73df13f0e4a5c282b7fae07c628f3021436379bfeb8442e",
+   "bytes": 2022418
+  },
+  "mat_metallic_2k.png": {
+   "map": "metallic",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "e7e746011b4aa5eb384e36b062d5d0689172afe30d3a2e0a40cd35696ea12d0b",
+   "bytes": 4145
+  },
+  "mat_ao_2k.png": {
+   "map": "ao",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "bbba7f3f8fb1ca3017d65bb59696e100a8c4f108be3c5282aa8a8f0a3568106b",
+   "bytes": 2025364
+  },
+  "mat_height_2k.png": {
+   "map": "height",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "b59df7dc25262461a336abe5c285b0e216ac02a0c410ccc12160c7867e5a9803",
+   "bytes": 6789429
+  }
+ },
+ "height_range_m": 0.00571,
+ "preview": "preview.glb (2 m plane + 1 m sphere, 1k maps, UV 1 = 0.500 m)",
+ "derived_by": "engine/materials/derive_pbr.py (deterministic)",
+ "checks": [
+  {
+   "name": "Base colour tiles without a seam",
+   "pass": true,
+   "detail": "seam step 0.99x a normal pixel step (was 0.99x before)"
+  },
+  {
+   "name": "Normal map tiles without a seam",
+   "pass": true,
+   "detail": "1.01x"
+  },
+  {
+   "name": "Maps for every tier up to 2k",
+   "pass": true,
+   "detail": "1k, 2k"
+  },
+  {
+   "name": "Native resolution",
+   "pass": null,
+   "detail": "base colour generated at 1024 px; larger tiers are upsampled, not new detail"
+  },
+  {
+   "name": "Physical values",
+   "pass": null,
+   "detail": "roughness and metallic are fabric class defaults shaped by the image, not measured"
+  }
+ ]
+}
