@@ -1,0 +1,68 @@
+{
+ "id": "app_20261201T172051Z-58eade_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_0.png",
+  "left": "photo_1.png",
+  "back": "photo_2.png",
+  "right": "photo_3.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261201T172051Z-58eade: owner's instruction \"make a hotel guest room king bed with upholstered headboard wall panel and two nightstands with lamps, real-world size about 3.6 m wide 2.2 m deep 1.4 m headboard, photorealistic hotel materials linen fabric, walnut wood, brass\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261201T172051Z-58eade",
+  "name": "Hotel King Bed",
+  "kind": "object",
+  "purpose": "hotel guest room furniture",
+  "instruction": "make a hotel guest room king bed with upholstered headboard wall panel and two nightstands with lamps, real-world size about 3.6 m wide 2.2 m deep 1.4 m headboard, photorealistic hotel materials linen fabric, walnut wood, brass",
+  "size": {
+   "length_m": 3.6,
+   "basis": "owner said about 3.6 m wide, 2.2 m deep, 1.4 m headboard, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 0,
+   "left": 1,
+   "back": 2,
+   "right": 3
+  },
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 19 Architectural Specialty Interiors/Hotel",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T172051Z-58eade&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T172051Z-58eade&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T172051Z-58eade&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T172051Z-58eade&n=3"
+   }
+  ]
+ }
+}
