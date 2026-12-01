@@ -988,13 +988,19 @@ _r9_feet()
 # review round 9 (Claude/Gemini/OpenAI: "the waistband reads as a flat black slab with voids in the Cheer"): the scan's band
 # (an unlit 8.7 cm strip with holes at its top) is replaced by a modelled elastic waistband, a closed ring traced 3 mm outside
 # the shorts' top and his waist, with a seam and rolled edges, lit and with its own normals, skinned to the shorts and his waist
-def _r9_band(y0=0.634, y1=0.728):
+def _r9_band(y0=0.634, y1=0.722):
     from scipy.spatial import cKDTree as _KD9
     sn = next(x for x in J['nodes'][:len(F['nodes'])] if x.get('name') == 'bottoms__photo'); sq = J['meshes'][sn['mesh']]['primitives'][0]
     SP = acc(J, B, sq['attributes']['POSITION']).astype(np.float64); SJ = acc(J, B, sq['attributes']['JOINTS_0']).astype(np.int64); SW = acc(J, B, sq['attributes']['WEIGHTS_0']).astype(np.float64)
     nd = prim_of('body__base_1')[0]; bp = J['meshes'][nd['mesh']]['primitives'][0]
     BPp = acc(J, B, bp['attributes']['POSITION']).astype(np.float64); BJ = acc(J, B, bp['attributes']['JOINTS_0']).astype(np.int64); BW = acc(J, B, bp['attributes']['WEIGHTS_0']).astype(np.float64)
-    s1 = SP[:, 1] > 0.60; b1 = (BPp[:, 1] > 0.62) & (BPp[:, 1] < 0.78) & (np.abs(BPp[:, 0]) < 0.17)
+    # weights only from the trunk and thighs (the hanging hands are near the waist in the standing pose: taking theirs made
+    # the band flare out with the arms in the Cheer)
+    jn = [J['nodes'][j].get('name', '') for j in J['skins'][0]['joints']]
+    ok = np.array([n.replace('.', '').lower().rstrip('lr') in ('hips', 'spine', 'chest', 'thigh', 'pelvis', 'root') for n in jn])
+    s1 = (SP[:, 1] > 0.60) & ok[SJ[np.arange(len(SP)), SW.argmax(1)]]
+    b1 = (BPp[:, 1] > 0.62) & (BPp[:, 1] < 0.78) & (np.abs(BPp[:, 0]) < 0.17) & ok[BJ[np.arange(len(BPp)), BW.argmax(1)]]
+    print('r9 waistband: weights from', int(s1.sum()), 'shorts and', int(b1.sum()), 'waist points; trunk joints', [n for n, o in zip(jn, ok) if o])
     UP = np.vstack([SP[s1], BPp[b1]]); UJ = np.vstack([SJ[s1], BJ[b1]]); UW = np.vstack([SW[s1], BW[b1]])
     top = SP[(SP[:, 1] > 0.62) & (SP[:, 1] < 0.655)]; c = np.array([0.5 * (top[:, 0].min() + top[:, 0].max()), 0.5 * (top[:, 2].min() + top[:, 2].max())])
     nu = 96; a = np.linspace(-np.pi, np.pi, nu, endpoint=False); ys = np.linspace(y0, y1, 24); R = []
@@ -1008,6 +1014,7 @@ def _r9_band(y0=0.634, y1=0.728):
     for _ in range(4): R[1:-1] = 0.5 * R[1:-1] + 0.25 * (R[:-2] + R[2:])
     t = (ys - y0) / (y1 - y0)
     prof = 0.003 + 0.0015 * np.sin(np.pi * np.clip(t / 0.08, 0, 1)) * (t < 0.08) + 0.0015 * np.sin(np.pi * np.clip((1 - t) / 0.08, 0, 1)) * (t > 0.92) - 0.0012 * np.exp(-((t - 0.52) / 0.03) ** 2)
+    prof = prof - 0.004 * np.clip((t - 0.78) / 0.22, 0, 1) ** 1.5
     rings = np.stack([np.stack([c[0] + (R[i] + prof[i]) * np.cos(a), np.full(nu, ys[i]), c[1] + (R[i] + prof[i]) * np.sin(a)], 1) for i in range(len(ys))])
     # rolled-in lips top and bottom, so no edge is seen end-on
     lip_b = np.stack([c[0] + (R[0] - 0.004) * np.cos(a), np.full(nu, y0 + 0.002), c[1] + (R[0] - 0.004) * np.sin(a)], 1)
@@ -1034,7 +1041,12 @@ def _r9_band(y0=0.634, y1=0.728):
         'NORMAL': add(Nn.astype(np.float32), 'VEC3', 5126, target=34962), 'TEXCOORD_0': add(np.zeros((len(P), 2), np.float32), 'VEC2', 5126, target=34962), 'COLOR_0': add(VC.astype(np.float32), 'VEC3', 5126, target=34962),
         'JOINTS_0': add(tp.astype(np.uint8), 'VEC4', 5121, target=34962), 'WEIGHTS_0': add(tw.astype(np.float32), 'VEC4', 5126, target=34962)},
         'indices': add(I.reshape(-1, 1).astype(np.uint32), 'SCALAR', 5125, target=34963), 'material': len(J['materials']) - 1}]
-    print('r9 waistband: modelled ring', len(I), 'triangles, radius %.3f..%.3f' % (R.min(), R.max()))
+    # his hips under the band never show (the ring is closed, the hoodie over it): left out, so they cannot poke through it in the Cheer
+    nd_ = 0
+    for q in J['meshes'][nd['mesh']]['primitives']:
+        Iq = acc(J, B, q['indices']).reshape(-1, 3); cy = BPp[Iq][:, :, 1]; drop = (cy.min(1) > y0 + 0.008) & (cy.max(1) < y1 - 0.010)
+        q['indices'] = add(Iq[~drop].reshape(-1, 1).astype(np.uint32), 'SCALAR', 5125, target=34963); nd_ += int(drop.sum())
+    print('r9 waistband: modelled ring', len(I), 'triangles, radius %.3f..%.3f;' % (R.min(), R.max()), 'hips under it left out:', nd_)
 _r9_band()
 # --- moves: A's eight clips, and a Flip ---
 for an in A['animations']:
