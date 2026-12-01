@@ -1,0 +1,128 @@
+{
+ "id": "job-20261201T142345Z-d24f49",
+ "title": "Classroom Teacher Wall",
+ "at": "2026-12-01T14:57:56.907Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "The model reads clearly as a classroom teacher wall, with a central whiteboard, two tan tackboard panels and a row of white base cabinets, but its surfaces are soft and lumpy and its texturing is noisy, so it falls short of a photorealistic melamine-and-cork asset.",
+   "problems": [
+    {
+     "part": "Left and right side faces (both side views)",
+     "problem": "Both end panels are covered in dense white speckle noise over the grey and tan colours, which looks like z-fighting or a broken texture rather than a material.",
+     "severity": "major"
+    },
+    {
+     "part": "Cabinet door handles",
+     "problem": "The handles are blobby, melted-looking lumps with uneven orange-brown smears instead of clean metal pulls, and each one is shaped slightly differently.",
+     "severity": "major"
+    },
+    {
+     "part": "Cabinet front profile (side views)",
+     "problem": "The upper front edge, drawer rail and door faces have a wavy, irregular silhouette with bumps, not crisp flat melamine panels.",
+     "severity": "major"
+    },
+    {
+     "part": "Base / toe kick",
+     "problem": "The bottom of the cabinets flares forward into a thin lip instead of a recessed toe kick, and the bottom edge is lumpy.",
+     "severity": "minor"
+    },
+    {
+     "part": "Whiteboard",
+     "problem": "The whiteboard is a soft grey slab with blurred edges and no visible frame or marker tray, and its surface is slightly uneven.",
+     "severity": "minor"
+    },
+    {
+     "part": "Countertop and whiteboard lower edge",
+     "problem": "Small orange specks are scattered across the white countertop and along the base of the whiteboard, like texture bleed.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tackboard panels",
+     "problem": "The panels are flat tan with no cork grain, so they do not read as photorealistic cork.",
+     "severity": "minor"
+    },
+    {
+     "part": "Drawer pulls / upper rail",
+     "problem": "The slot pulls on the upper rail are soft and rounded, and they are unevenly spaced against the door divisions.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall layout and proportions match the brief: a tall wall with a whiteboard and tackboards over a full-width cabinet run. However, the speckled noise on the side faces, the melted-looking handles and the wavy cabinet fronts make it look like a rough generated mesh rather than photorealistic furniture. Clean up the geometry and the side texturing, and add a whiteboard frame, a marker tray and cork texture, before adding it to the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "a melted bas-relief plaque resembling classroom cabinetry and boards rather than a functional 3D furniture piece",
+   "problems": [
+    {
+     "part": "overall geometry",
+     "problem": "The entire model is constructed as a continuous, blobby 2.5D extrusion with rounded, melted edges rather than assembled modular furniture with sharp, realistic joinery.",
+     "severity": "major"
+    },
+    {
+     "part": "cabinet doors and drawers",
+     "problem": "Cabinet seams, doors, and drawer pulls are deformed bas-relief impressions fused directly into the front surface rather than separate, functional parts.",
+     "severity": "major"
+    },
+    {
+     "part": "materials and textures",
+     "problem": "Materials lack realistic detail; the tackboard lacks cork texture, surfaces show heavy digital noise artifacts, and material boundaries are soft and bleeding across geometry.",
+     "severity": "major"
+    },
+    {
+     "part": "profile and depth",
+     "problem": "Side profiles reveal unnatural warping, irregular contours, and an extruded slab appearance lacking standard cabinet kickplates, flat worktops, or structural depth.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The model resembles an AI-generated bas-relief sculpture rather than an architectural 3D asset for classroom furnishing. It requires a complete remodel using proper modular components, crisp planar geometry, and realistic materials."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This looks like a classroom teacher wall with a whiteboard, tackboard panels, and storage cabinets, but the materials and details are not photorealistic.",
+   "problems": [
+    {
+     "part": "all surfaces",
+     "problem": "Surfaces appear overly smooth and plastic-like, lacking realistic material detail for melamine and cork; the cork panels do not have a believable texture.",
+     "severity": "major"
+    },
+    {
+     "part": "cabinet doors and handles",
+     "problem": "Handles and door seams are very soft and lack definition, making them look melted or stylized rather than real.",
+     "severity": "major"
+    },
+    {
+     "part": "edges and corners",
+     "problem": "All edges and corners are excessively rounded, which is not accurate for typical classroom cabinetry and wall panels.",
+     "severity": "major"
+    },
+    {
+     "part": "textures",
+     "problem": "There is a visible lack of fine detail and surface variation, especially on the whiteboard and tackboard areas.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The overall form and layout are correct for a classroom teacher wall, but the model lacks photorealistic materials and sharpness in details. The surfaces are too smooth and rounded, and the textures do not convincingly represent melamine or cork. Please improve material realism, add surface detail, and sharpen the geometry for a more accurate and usable asset."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "1d558659a4e960c73bac6db12d62e2309755c44935a8ccc75f821887f93452d9",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
