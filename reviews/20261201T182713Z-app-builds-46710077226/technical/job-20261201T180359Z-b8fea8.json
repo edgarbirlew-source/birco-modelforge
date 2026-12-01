@@ -1,0 +1,61 @@
+{
+ "rules_version": "model-rules 2026-11-30.3",
+ "results": [
+  {
+   "id": "job-20261201T180359Z-b8fea8",
+   "blocking": true,
+   "glb": "model.glb",
+   "qc": {
+    "qc_version": "model-qc 1.0",
+    "rules_version": "model-rules 2026-11-30.3",
+    "model_id": "job-20261201T180359Z-b8fea8",
+    "kind": "prop",
+    "source": "build.glb",
+    "verdict": "PASS",
+    "rows": [
+     {
+      "rule": "PFX-M01",
+      "check": "mesh_integrity",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "Clean mesh",
+      "expected": "clean mesh: finite, textured parts have UVs, no zero-area or stretched triangles, triangle budget kept",
+      "actual": "300,000 triangles, 0.00% zero-area, 0.000% stretched, size 1.80, 2.49, 0.81 m"
+     },
+     {
+      "rule": "PFX-M06",
+      "check": "texture_blotch",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "No smeared or blotchy textures",
+      "expected": "texture blotchiness <= 0.08",
+      "actual": "material_0: 0.030"
+     },
+     {
+      "rule": "PFX-M07",
+      "check": "ai_look_review",
+      "verdict": "UNVERIFIED",
+      "severity": "warn",
+      "title": "Overall look is game quality (AI look review)",
+      "expected": "AI look review",
+      "actual": "done by the Claude and OpenAI reviewers on these renders"
+     }
+    ],
+    "metrics": {},
+    "renders": [
+     "job-20261201T180359Z-b8fea8_look_side_left.png",
+     "job-20261201T180359Z-b8fea8_look_side_left_fold.png",
+     "job-20261201T180359Z-b8fea8_look_side_right.png",
+     "job-20261201T180359Z-b8fea8_look_front.png",
+     "job-20261201T180359Z-b8fea8_look_rear.png",
+     "job-20261201T180359Z-b8fea8_look_top.png",
+     "job-20261201T180359Z-b8fea8_look_three_quarter.png",
+     "job-20261201T180359Z-b8fea8_look_three_quarter_fold.png"
+    ],
+    "evidence": [],
+    "seconds": 23.4,
+    "glb_sha256": "446c68248bc7b47900a74e7d7fd18ba9b91f98c3e4553e3da0ee4cc463b787a2"
+   }
+  }
+ ]
+}

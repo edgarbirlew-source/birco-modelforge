@@ -1,0 +1,133 @@
+{
+ "id": "job-20261201T180359Z-b8fea8",
+ "title": "Laboratory Fume Hood",
+ "at": "2026-12-01T18:27:52.347Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Reads clearly as a lab fume hood with an upper hood box, open work chamber, black worktop and white base cabinets, but the glass sash and side glazing are missing and the surface textures are noisy and contaminated.",
+   "problems": [
+    {
+     "part": "Sash window (front opening)",
+     "problem": "No glass sash is visible. The front opening is fully open, with only a thin black rod/frame bar across it at mid-height and a black slab near the bottom. The requested glass sash is effectively missing.",
+     "severity": "major"
+    },
+    {
+     "part": "Side panels of the work chamber (both sides)",
+     "problem": "The side window openings are empty holes with no glass. The background shows straight through them.",
+     "severity": "major"
+    },
+    {
+     "part": "Hood top box, black end panels (both sides)",
+     "problem": "A blurry green bottle image is baked into the black side panels, which is a stray texture artifact.",
+     "severity": "major"
+    },
+    {
+     "part": "All surfaces, most visible on side and rear views",
+     "problem": "Dense white speckle noise covers the black and grey panels, and black speckle noise covers the white uprights. This looks like scan or bake noise rather than enameled steel.",
+     "severity": "major"
+    },
+    {
+     "part": "Work surface / worktop",
+     "problem": "The black epoxy top has large white splotch patterns that read as terrazzo rather than smooth black epoxy resin. The interior rear shelf is similarly speckled.",
+     "severity": "minor"
+    },
+    {
+     "part": "Base cabinet body and plinth",
+     "problem": "The cabinet sides and bottom are lumpy and bulging rather than crisp sheet-steel planes. The lower edge warps and rounds, especially at the front-right corner and rear plinth.",
+     "severity": "minor"
+    },
+    {
+     "part": "Hood box edges and uprights",
+     "problem": "Edges are soft and wobbly with uneven bevels, and there are dark smudges on the left upright and the inner frame.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall layout and proportions of a fume hood with base cabinets are right, and the drawers, doors and service knobs read well. However, the glass sash and side glazing are missing, a stray green bottle texture is baked onto the hood's side panels, and heavy speckle noise covers most surfaces. These issues need fixing before this can go in the library as a photorealistic asset."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "a laboratory fume hood",
+   "problems": [
+    {
+     "part": "overall geometry",
+     "problem": "Wavy, softened, and warped surfaces with distorted edges throughout, resembling an uncleaned 3D scan or generative mesh rather than precision laboratory equipment.",
+     "severity": "major"
+    },
+    {
+     "part": "upper enclosure (both sides)",
+     "problem": "A bizarre green bottle graphic/texture artifact is baked directly into the side panels of the top black housing.",
+     "severity": "major"
+    },
+    {
+     "part": "sash / glass window",
+     "problem": "Lacks transparent glass; sash frame and internal horizontal rail are melted, distorted, and lack proper mechanical tracks.",
+     "severity": "major"
+    },
+    {
+     "part": "countertop & materials",
+     "problem": "Worksurface has lumpy, warped edges and pervasive white speckle/noise artifacts across the dark epoxy resin material.",
+     "severity": "major"
+    },
+    {
+     "part": "base cabinet",
+     "problem": "Handles, door seams, hinges, and bottom kickplate are uneven, melted, and asymmetric.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model has significant geometric distortion, melted details, noisy textures, and an erroneous texture artifact on the upper sides. It falls far short of photorealistic hard-surface standards and requires comprehensive remodeling."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "This reads as a laboratory fume hood with base cabinets and a black work surface, but the materials and details are not photorealistic and there are visible texture and modeling issues.",
+   "problems": [
+    {
+     "part": "all surfaces",
+     "problem": "Heavy speckling/noise on all materials, especially visible on the black and white surfaces, making it look dirty or low-resolution rather than clean and photorealistic.",
+     "severity": "major"
+    },
+    {
+     "part": "side panel (top section)",
+     "problem": "There is a green blurry patch that looks like a misplaced or corrupted texture, not a real label or component.",
+     "severity": "major"
+    },
+    {
+     "part": "work surface and frame",
+     "problem": "Texture stretching and inconsistent coloration, especially on the black epoxy worktop and the vertical frame supports, breaking the illusion of real materials.",
+     "severity": "major"
+    },
+    {
+     "part": "cabinet handles and edges",
+     "problem": "Handles and panel details are very soft and lack sharpness, making the model look blobby and toy-like rather than crisp and industrial.",
+     "severity": "minor"
+    },
+    {
+     "part": "overall geometry",
+     "problem": "Some edges and corners are overly rounded, especially on the base, which is not typical for real fume hoods and reduces realism.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model has the correct overall shape and reads as a fume hood, but the textures are noisy, the materials are not photorealistic, and there is a major issue with a green patch on the side. The worktop and frame need cleaner, higher-resolution materials, and the details should be sharper. Please address the texture and material issues before resubmitting."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "446c68248bc7b47900a74e7d7fd18ba9b91f98c3e4553e3da0ee4cc463b787a2",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
