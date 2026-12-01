@@ -186,3 +186,13 @@ test('creature paint: body-part colours save as look.paint, survive a part-look 
   r = await call('GET', `/api/appearance?source=library&modelId=${id}`); assert.equal(r.out.look.paint.regions.back, '#ff6fb5', 'a part-look save keeps the paint');
   r = await call('GET', `/api/appearance/options?source=library&modelId=${id}`); assert.ok(r.out.options.some(o => o.paint?.regions?.back === '#ff6fb5'), 'game options carry the paint');
 });
+
+test('closet: emoji on every piece and ready-made emoji outfits', async () => {
+  const { readFileSync } = await import('node:fs');
+  const l = readFileSync('public/mf-layers.js', 'utf8'), wb = readFileSync('public/workbench/index.html', 'utf8');
+  const outfits = l.match(/\{ e: '[^']+', name: '[^']+'/g) || [];
+  assert.ok(outfits.length >= 8, 'at least 8 ready-made outfits');
+  assert.ok(l.includes("b.textContent = emojiFor(L, o) + ' ' + o.label") && l.includes('export function emojiFor'), 'every piece button has an emoji');
+  assert.ok(l.includes('outfitsFor()') && l.includes('wear(p)') && l.includes('outfit-presets'), 'outfit row only offers outfits this model has the pieces for');
+  assert.ok(wb.includes('.outfit-emoji{') && wb.includes("/mf-layers.js?v=20261130q"), 'Workbench styles and loads the new closet');
+});
