@@ -204,7 +204,7 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
     for _ in range(12):
         rs = 0.5 * rs + 0.25 * (np.roll(rs, 1) + np.roll(rs, -1)); rcs = 0.5 * rcs + 0.25 * (np.roll(rcs, 1, 0) + np.roll(rcs, -1, 0))
     ang_ = np.degrees((bins[:-1] + bins[1:]) / 2)   # under the jaw the neck meets the scanned throat (no gap); at the nape no flare
-    rs = np.clip(rs, 0.048, np.where(np.abs(ang_) < 70, 0.070, 0.066)); rrad = rs; rcol = rcs
+    rs = np.clip(rs, 0.048, np.where(np.abs(ang_) < 70, 0.070, np.where(np.abs(ang_) > 110, float(os.environ.get('V2_NAPE', '0.056')), 0.062))); rrad = rs; rcol = rcs
     def at(X, arr):
         u = (th(X) + np.pi) / (2 * np.pi) * nb - 0.5; i0 = np.floor(u).astype(int) % nb; f = u - np.floor(u)
         return arr[i0] * (1 - f[:, None] if arr.ndim > 1 else 1 - f) + arr[(i0 + 1) % nb] * (f[:, None] if arr.ndim > 1 else f)
@@ -225,6 +225,10 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
     hsel = (HP[:, 1] > 1.22) & (HP[:, 1] < 1.34) & (rr(HP) > 0.02) & (rr(HP) < 0.11)
     Hq = HP[hsel]; ha = ((th(Hq) + np.pi) / (2 * np.pi) * 48).astype(int) % 48; hy = np.clip(((Hq[:, 1] - 1.22) / 0.006).astype(int), 0, 19)
     hmin = np.full((48, 20), np.inf); np.minimum.at(hmin, (ha, hy), rr(Hq))
+    # holes in the scan (the torn band under the ear and at the nape): the limit there comes from the directions beside them
+    for j_ in range(20):
+        f_ = np.isfinite(hmin[:, j_])
+        if 2 <= f_.sum() < 48: hmin[~f_, j_] = np.interp(np.flatnonzero(~f_), np.flatnonzero(f_), hmin[f_, j_], period=48)
     za = ((th(Z) + np.pi) / (2 * np.pi) * 48).astype(int) % 48; zy = np.clip(((Z[:, 1] - 1.22) / 0.006).astype(int), 0, 19)
     lim = hmin[za, zy] - 0.002; above = Z[:, 1] > yr
     r1 = np.where(above & np.isfinite(lim), np.minimum(r1, lim), r1)
@@ -232,9 +236,9 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
     P[zone] = Z2
     # keep 1.2 cm inside his head, drop the rest
     # (everything of the old base head above that line goes too, however far out: the chin and jaw are his own)
-    yr_all = at(P, ry); inside = P[:, 1] > yr_all + float(os.environ.get('V2_TUCK', '0.03'))
+    yr_all = at(P, ry); inside = P[:, 1] > yr_all + float(os.environ.get('V2_TUCK', '0.06'))
     # cut along a smooth line (not triangle by triangle) so the top of the neck has no jags
-    P, T, (W,) = clip(P, T, yr_all + float(os.environ.get('V2_TUCK', '0.03')) - P[:, 1], [W])
+    P, T, (W,) = clip(P, T, yr_all + float(os.environ.get('V2_TUCK', '0.06')) - P[:, 1], [W])
     # --- 6b. wrists: the forearm runs a little inside his own hand's cuff and ends smoothly under it ---
     WT = float(os.environ.get('V2_WRIST', '0.032'))
     gw = np.full(len(P), 1.0)
