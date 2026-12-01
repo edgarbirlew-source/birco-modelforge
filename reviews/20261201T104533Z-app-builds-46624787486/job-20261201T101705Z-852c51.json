@@ -1,0 +1,128 @@
+{
+ "id": "job-20261201T101705Z-852c51",
+ "title": "Kitchen Prep Station",
+ "at": "2026-12-01T10:46:08.178Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A recognisable stainless prep table with backsplash and undershelf, plus a floating canopy exhaust hood above it, but the hood has odd spike-like uprights and lumpy filters, and the surfaces carry blotchy, speckled texturing instead of brushed stainless.",
+   "problems": [
+    {
+     "part": "Hood underside / baffle filters (front-facing view)",
+     "problem": "The filter area is a noisy, lumpy, crumpled surface rather than distinct, regular angled baffle panels.",
+     "severity": "major"
+    },
+    {
+     "part": "Hood top, left and right ends",
+     "problem": "Thin vertical fins rise from the corners and taper to sharp spikes. They read as stray geometry, not brackets or ducting.",
+     "severity": "major"
+    },
+    {
+     "part": "Hood, lower front right corner",
+     "problem": "A small rounded blob sticks out below the hood edge and serves no clear purpose. It looks like a stray lump.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tabletop surface",
+     "problem": "The top shows large stretched patches of baked-in reflection or light and dark bands instead of a consistent brushed stainless finish.",
+     "severity": "major"
+    },
+    {
+     "part": "Undershelf",
+     "problem": "The shelf has a blotchy camouflage-like texture with white flecks, which does not read as stainless steel.",
+     "severity": "major"
+    },
+    {
+     "part": "Whole model surfaces (side views)",
+     "problem": "White speckle noise is scattered across the hood sides, legs and frame.",
+     "severity": "minor"
+    },
+    {
+     "part": "Table legs",
+     "problem": "The legs taper to rounded, pointed tips with no bullet feet. They are slightly uneven and blobby along their length.",
+     "severity": "minor"
+    },
+    {
+     "part": "Overall materials",
+     "problem": "Everything is flat matte grey with no brushed-metal grain, so it falls short of the photorealistic brief.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The overall layout is right: a table with backsplash and undershelf, and a hood with a duct collar positioned above it. The hood's spiky end fins, lumpy fake baffle filters and stray blob need cleanup. The blotchy, speckled table textures also need replacing with a clean brushed stainless material before this goes in the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "a rough clay blockout of a commercial prep table and exhaust hood",
+   "problems": [
+    {
+     "part": "exhaust hood",
+     "problem": "blobby geometry with anomalous spikes on top and a bulbous artifact at the base",
+     "severity": "major"
+    },
+    {
+     "part": "prep table top",
+     "problem": "melted, uneven edges with visible surface faceting and distortion",
+     "severity": "major"
+    },
+    {
+     "part": "overall asset",
+     "problem": "lacks brushed stainless steel material and proper hard-surface mechanical definition",
+     "severity": "major"
+    }
+   ],
+   "summary": "The asset resembles an unrefined 3D scan or rough sculpt with melted edges, artifacts, and missing commercial materials."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "The model reads as a basic commercial prep table with an overhead hood, but lacks key details and realism for a photorealistic kitchen asset.",
+   "problems": [
+    {
+     "part": "hood (all views)",
+     "problem": "No visible baffle filters or vent details; the underside is a flat, featureless block, missing the essential filter geometry for a commercial hood.",
+     "severity": "major"
+    },
+    {
+     "part": "table (all views)",
+     "problem": "Surface material is not convincingly brushed stainless steel; it appears flat and patchy, with visible tiling and artifacting, especially on the undershelf.",
+     "severity": "major"
+    },
+    {
+     "part": "table (all views)",
+     "problem": "Legs and frame are overly rounded and lack the crisp, welded seams typical of commercial kitchen tables.",
+     "severity": "minor"
+    },
+    {
+     "part": "hood (all views)",
+     "problem": "Top and side details are blocky and lack the crisp, machined look of real stainless steel fabrication.",
+     "severity": "minor"
+    },
+    {
+     "part": "table (all views)",
+     "problem": "No visible fasteners, welds, or realistic construction details.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall shapes are recognizable, but the model is missing crucial details like hood baffle filters and realistic stainless steel materials. The surfaces are too smooth and lack the industrial realism needed for a photorealistic kitchen prop. Add filter geometry, improve materials, and refine construction details before resubmitting."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "b92b580e61ce497bb1d38c5aaabd2d89dcc64b33e512ca7fccc2d6b87e5023a8",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
