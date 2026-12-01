@@ -1,0 +1,92 @@
+{
+ "job": {
+  "id": "app_20261201T120004Z-adc86d_a1",
+  "model": "hunyuan3d_2",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261201T120004Z-adc86d: owner's instruction \"make a grocery store checkout counter lane with conveyor belt, bagging area, register stand and impulse rack, real-world size about 3 m long 0.9 m wide 0.9 m tall, photorealistic grocery store materials laminate and stainless steel\". Owner-uploaded photos; the first is the input.",
+  "app_build": {
+   "id": "20261201T120004Z-adc86d",
+   "name": "Checkout Counter Lane",
+   "kind": "object",
+   "purpose": "Grocery store scenery prop with photorealistic laminate and stainless steel materials",
+   "instruction": "make a grocery store checkout counter lane with conveyor belt, bagging area, register stand and impulse rack, real-world size about 3 m long 0.9 m wide 0.9 m tall, photorealistic grocery store materials laminate and stainless steel",
+   "size": {
+    "length_m": 3,
+    "basis": "owner said about 3 m long, 0.9 m wide, 0.9 m tall, not measured"
+   },
+   "faces": 300000,
+   "views": null,
+   "attempt": 1,
+   "type": "model",
+   "material": null,
+   "rig": null,
+   "folder": "PDF 19 Architectural Specialty Interiors/Grocery Store",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T120004Z-adc86d&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T120004Z-adc86d&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T120004Z-adc86d&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T120004Z-adc86d&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":14.5635285125}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":14.5635285125}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":14.5635285125,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [
+  "COMMUNITY: graphql create: no instances available (NVIDIA GeForce RTX 3090: graphql: There are no longer any instances available with the requested specifications. Please "
+ ],
+ "cloud": "SECURE",
+ "pod_id": "1mzik4768o678v",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "usd_per_hour": 0.5,
+ "job_uploaded_s": 49.2,
+ "device": "NVIDIA GeForce RTX 3090",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2/hunyuan3d-dit-v2-0",
+ "model_load_s": 58.8,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 109.9,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 581390,
+  "faces": 1163520,
+  "watertight": true,
+  "components": 1
+ },
+ "reduced_faces": 300000,
+ "texture_s": 223.2,
+ "texture_from": "the photo",
+ "pod_total_s": 654.5,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 710.7,
+ "cost_usd_estimate": 0.0987,
+ "finished_utc": "2026-12-01T12:26:47Z"
+}

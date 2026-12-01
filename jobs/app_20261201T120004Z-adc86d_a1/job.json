@@ -1,0 +1,57 @@
+{
+ "id": "app_20261201T120004Z-adc86d_a1",
+ "model": "hunyuan3d_2",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261201T120004Z-adc86d: owner's instruction \"make a grocery store checkout counter lane with conveyor belt, bagging area, register stand and impulse rack, real-world size about 3 m long 0.9 m wide 0.9 m tall, photorealistic grocery store materials laminate and stainless steel\". Owner-uploaded photos; the first is the input.",
+ "app_build": {
+  "id": "20261201T120004Z-adc86d",
+  "name": "Checkout Counter Lane",
+  "kind": "object",
+  "purpose": "Grocery store scenery prop with photorealistic laminate and stainless steel materials",
+  "instruction": "make a grocery store checkout counter lane with conveyor belt, bagging area, register stand and impulse rack, real-world size about 3 m long 0.9 m wide 0.9 m tall, photorealistic grocery store materials laminate and stainless steel",
+  "size": {
+   "length_m": 3,
+   "basis": "owner said about 3 m long, 0.9 m wide, 0.9 m tall, not measured"
+  },
+  "faces": 300000,
+  "views": null,
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 19 Architectural Specialty Interiors/Grocery Store",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T120004Z-adc86d&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T120004Z-adc86d&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T120004Z-adc86d&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T120004Z-adc86d&n=3"
+   }
+  ]
+ }
+}
