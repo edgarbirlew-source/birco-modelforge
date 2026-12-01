@@ -1,0 +1,117 @@
+{
+ "source": "/home/runner/work/birco-modelforge/birco-modelforge/gj/jobs/app_20261201T120004Z-adc86d_a1/out_gpu/app_model.glb",
+ "out": "/home/runner/work/birco-modelforge/birco-modelforge/work/parts_20261201T120004Z-adc86d.glb",
+ "parts": {
+  "main_body": {
+   "triangles": 211974,
+   "surface_pct": 47.0
+  },
+  "part_01_bottom": {
+   "triangles": 27122,
+   "surface_pct": 18.19
+  },
+  "part_02_bottom": {
+   "triangles": 5985,
+   "surface_pct": 5.33
+  },
+  "part_03_bottom": {
+   "triangles": 3039,
+   "surface_pct": 4.37
+  },
+  "part_04_bottom": {
+   "triangles": 2372,
+   "surface_pct": 4.05
+  },
+  "part_05_bottom": {
+   "triangles": 2070,
+   "surface_pct": 4.01
+  },
+  "part_06_bottom": {
+   "triangles": 4901,
+   "surface_pct": 3.5
+  },
+  "part_07_top": {
+   "triangles": 9329,
+   "surface_pct": 2.37
+  },
+  "part_08_bottom": {
+   "triangles": 1828,
+   "surface_pct": 1.92
+  },
+  "part_09_middle": {
+   "triangles": 1860,
+   "surface_pct": 1.8
+  },
+  "part_10_middle": {
+   "triangles": 1007,
+   "surface_pct": 1.13
+  },
+  "part_11_top": {
+   "triangles": 6151,
+   "surface_pct": 0.91
+  },
+  "part_12_bottom": {
+   "triangles": 2313,
+   "surface_pct": 0.9
+  },
+  "part_13_top": {
+   "triangles": 862,
+   "surface_pct": 0.41
+  },
+  "part_14_bottom": {
+   "triangles": 2080,
+   "surface_pct": 0.41
+  },
+  "part_15_bottom": {
+   "triangles": 1913,
+   "surface_pct": 0.39
+  },
+  "part_16_bottom": {
+   "triangles": 3338,
+   "surface_pct": 0.62
+  },
+  "part_17_bottom": {
+   "triangles": 1045,
+   "surface_pct": 0.35
+  },
+  "part_18_top": {
+   "triangles": 706,
+   "surface_pct": 0.32
+  },
+  "part_19_bottom": {
+   "triangles": 873,
+   "surface_pct": 0.31
+  },
+  "part_20_bottom": {
+   "triangles": 3958,
+   "surface_pct": 0.7
+  },
+  "part_21_middle": {
+   "triangles": 486,
+   "surface_pct": 0.23
+  },
+  "part_22_middle": {
+   "triangles": 1499,
+   "surface_pct": 0.24
+  },
+  "part_23_middle": {
+   "triangles": 2520,
+   "surface_pct": 0.31
+  },
+  "part_24_bottom": {
+   "triangles": 245,
+   "surface_pct": 0.12
+  },
+  "part_25_bottom": {
+   "triangles": 524,
+   "surface_pct": 0.1
+  }
+ },
+ "count": 26,
+ "triangles": 300000,
+ "seen_pct": 79.5,
+ "info": {
+  "parts_found": 25
+ },
+ "seconds": 759
+}
