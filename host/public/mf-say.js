@@ -72,6 +72,11 @@ export function attachSay(el, root, { THREE, clips = [], getMixer, stopAnims, mo
   $('#say-pitch').oninput = e => { cur.pitch = +e.target.value; $('#say-pitch-v').textContent = (cur.pitch > 0 ? '+' : '') + cur.pitch; };
   $('#say-save').onclick = async () => { if (!model) return msg('Open a saved character first.'); try { const j = await post('/api/voice/assign', { model, ...cur }); cur = { ...j.current }; msg(`Saved: ${j.voice} at ${(+cur.speed).toFixed(2)}× is this character’s voice.`); } catch (e) { msg(e.message); } };
   $('#say-rm').onclick = async () => { const v = vOf(cur.voice); if (!v?.custom || !confirm(`Remove the voice “${v.label}”? Characters using it go back to the standard voice.`)) return; try { await post('/api/voice/remove', { voice: v.key }); cur = { voice: null }; await refresh(); msg('Voice removed.'); } catch (e) { msg(e.message); } };
+  /* phone: an open New voice becomes a full-screen sheet so the 3D view is out of the way (Edgar 2026-11-30) */
+  const back = document.createElement('button'); back.type = 'button'; back.className = 'say-back'; back.textContent = '← Back to the model';
+  back.onclick = () => { $('#say-new').open = false; }; box.prepend(back);
+  const sheet = () => { const on = $('#say-new').open && !$('#say-new').hidden && window.matchMedia('(max-width: 820px)').matches; box.classList.toggle('say-sheet', on); document.body.classList.toggle('mf-voice-full', on); if (on) box.scrollTop = 0; };
+  $('#say-new').addEventListener('toggle', sheet); window.addEventListener('resize', sheet);
   $('#say-new').ontoggle = () => { if ($('#say-new').open && st?.engines.el.ready && !st.elPlan) refresh(true).catch(() => { }); };
   box.querySelectorAll('.say-tabs .say-b').forEach(b => b.onclick = () => { box.querySelectorAll('.say-tabs .say-b').forEach(x => x.classList.toggle('on', x === b)); box.querySelectorAll('.say-pane').forEach(p => p.hidden = p.dataset.pane !== b.dataset.tab); });
   /* the sample: recorded here (up to 30 s) or a file; its length is measured before it is sent */
