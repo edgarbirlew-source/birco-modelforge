@@ -1,0 +1,143 @@
+{
+ "id": "job-20261201T044741Z-d7ea73",
+ "title": "Cohen",
+ "at": "2026-12-01T05:43:09.923Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A scanned-looking, realistic slim boy in a grey hoodie and black shorts standing upright; the subject and outfit match the brief, but the texture is heavily corrupted by speckle noise and dark patches, and the hands, shoes and hair carry clear artifacts.",
+   "problems": [
+    {
+     "part": "Whole body texture (most visible in both side views)",
+     "problem": "Dense salt-and-pepper speckles of black and white texel noise cover the hair, face, hoodie, shorts, legs and shoes. They read as baked-in scan noise rather than fabric or skin detail.",
+     "severity": "major"
+    },
+    {
+     "part": "Hoodie front, wearer's right side near the pocket (front view) and chest/drawstr",
+     "problem": "Black untextured slits and patches cut through the grey fabric, likely holes or missing texture coverage.",
+     "severity": "major"
+    },
+    {
+     "part": "Back of head / crown",
+     "problem": "A brown, lumpy, horn-like protrusion sticks out of the back of the hair, visible in all views. It reads as a malformed scan blob rather than a hair tuft or accessory.",
+     "severity": "major"
+    },
+    {
+     "part": "Hands",
+     "problem": "Both hands are lumpy, mitten-like clumps with smeared, undefined fingers. Pale and dark blotches on the knuckles and fingertips make them look damaged.",
+     "severity": "major"
+    },
+    {
+     "part": "Shorts hem (both side views) and hoodie hem (three-quarter and front views)",
+     "problem": "The shorts hem is a ragged, noisy brown-speckled fringe instead of a clean edge. Black speckle bleeds onto the grey hoodie bottom where it meets the shorts.",
+     "severity": "minor"
+    },
+    {
+     "part": "Shoes and socks",
+     "problem": "The shoes are featureless black blobs with no sole or lacing definition. The socks are a muddy greenish smear with white flecks.",
+     "severity": "minor"
+    },
+    {
+     "part": "Hoodie left upper arm/shoulder (viewer's left in front view)",
+     "problem": "The sleeve bulges outward in an unnatural lump at the upper arm, widening the silhouette beyond the narrow shoulders the brief asks for.",
+     "severity": "minor"
+    },
+    {
+     "part": "Face",
+     "problem": "Facial features are soft and blurry with a pale band across the eyes. Skin tone is uneven and darkens toward a muddy brown on the legs.",
+     "severity": "minor"
+    },
+    {
+     "part": "Render set",
+     "problem": "The images do not match the stated labels. Picture 2 is a side view, picture 3 is the front, and picture 4 is the other side, so no true rear view was supplied to check the back.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Cohen's overall shape, slim kid proportions and outfit match the brief. However, the asset has heavy texture speckle noise across the whole body, black holes in the hoodie, a malformed lump on the back of the head, and blobby hands. Clean up the texture and fix the head protrusion and hands before adding this to the library, and supply a real rear render."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A raw 3D scan of a young boy in a hoodie and shorts",
+   "problems": [
+    {
+     "part": "hair",
+     "problem": "Unnatural geometric spike protruding from the back of the head",
+     "severity": "major"
+    },
+    {
+     "part": "surface / texture",
+     "problem": "Extensive point-cloud noise, holes, and speckled artifacts across clothing and skin",
+     "severity": "major"
+    },
+    {
+     "part": "hands and feet",
+     "problem": "Underdeveloped anatomy with blobby, poorly defined extremities",
+     "severity": "minor"
+    },
+    {
+     "part": "shorts",
+     "problem": "Mesh tearing and ragged texture artifacts along the lower hem",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Asset suffers from uncleaned raw scan artifacts, including noisy textures, surface tearing, and abnormal hair geometry."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "This model reads as a young person in casual clothing, but the proportions and surface quality do not convincingly match a realistic slim 12-year-old boy.",
+   "problems": [
+    {
+     "part": "Neck/Shoulders",
+     "problem": "Neck is too thick and short, and shoulders are too broad for a slim 12-year-old boy, resulting in an unnatural, adult-like upper body silhouette.",
+     "severity": "major"
+    },
+    {
+     "part": "Arms/Hands",
+     "problem": "Arms and hands are too large and thick relative to the intended age and body type; fingers appear blocky and lack detail.",
+     "severity": "major"
+    },
+    {
+     "part": "Legs",
+     "problem": "Legs are too thick and lack the slenderness expected for a slim child; surface is patchy and uneven in places.",
+     "severity": "major"
+    },
+    {
+     "part": "Face",
+     "problem": "Facial features are soft and lack definition, with a slightly distorted and aged appearance; does not convincingly read as a 12-year-old.",
+     "severity": "major"
+    },
+    {
+     "part": "Textures/Surfaces",
+     "problem": "There are numerous black speckles and patchy areas across the model, especially on the hoodie, shorts, and legs, indicating texture or scan artifacts.",
+     "severity": "major"
+    },
+    {
+     "part": "Feet/Shoes",
+     "problem": "Shoes are poorly defined, with indistinct shapes and heavy black artifacts, making them look unfinished.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The model does not convincingly represent a slim 12-year-old boy due to incorrect proportions (neck, shoulders, arms, legs) and an aged, undefined face. There are also significant texture and surface artifacts throughout. Major adjustments to anatomy and cleanup of surfaces are needed before this is ready for the library."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "28dee98da519d7d117ac012d89026208337a0b7a22e3130c2d03ccab5e545e65",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

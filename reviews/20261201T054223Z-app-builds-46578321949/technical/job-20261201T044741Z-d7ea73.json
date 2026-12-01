@@ -1,0 +1,79 @@
+{
+ "rules_version": "model-rules 2026-11-30.3",
+ "results": [
+  {
+   "id": "job-20261201T044741Z-d7ea73",
+   "blocking": true,
+   "glb": "model_rigged.glb",
+   "qc": {
+    "qc_version": "model-qc 1.0",
+    "rules_version": "model-rules 2026-11-30.3",
+    "model_id": "job-20261201T044741Z-d7ea73",
+    "kind": "character",
+    "source": "build.glb",
+    "verdict": "PASS",
+    "rows": [
+     {
+      "rule": "PFX-M01",
+      "check": "mesh_integrity",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "Clean mesh",
+      "expected": "clean mesh: finite, textured parts have UVs, no zero-area or stretched triangles, triangle budget kept",
+      "actual": "300,000 triangles, 0.00% zero-area, 0.000% stretched, size 0.56, 1.55, 0.32 m"
+     },
+     {
+      "rule": "PFX-M06",
+      "check": "texture_blotch",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "No smeared or blotchy textures",
+      "expected": "texture blotchiness <= 0.09",
+      "actual": "material_0: 0.021"
+     },
+     {
+      "rule": "PFX-M07",
+      "check": "ai_look_review",
+      "verdict": "UNVERIFIED",
+      "severity": "warn",
+      "title": "Overall look is game quality (AI look review)",
+      "expected": "AI look review",
+      "actual": "done by the Claude and OpenAI reviewers on these renders"
+     },
+     {
+      "rule": "PFX-M08",
+      "check": "ai_look_review",
+      "verdict": "UNVERIFIED",
+      "severity": "warn",
+      "title": "Character heads keep their shape",
+      "expected": "AI look review",
+      "actual": "done by the Claude and OpenAI reviewers on these renders"
+     },
+     {
+      "rule": "PFX-M10",
+      "check": "no_doubled_parts",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "No doubled body parts",
+      "expected": "every one-sided body part (tail, head, ...) exists once, not as a left and a right copy",
+      "actual": "each one-sided part is built once (5 checked: hips, spine, chest, neck, head)"
+     }
+    ],
+    "metrics": {},
+    "renders": [
+     "job-20261201T044741Z-d7ea73_look_side_left.png",
+     "job-20261201T044741Z-d7ea73_look_side_left_fold.png",
+     "job-20261201T044741Z-d7ea73_look_side_right.png",
+     "job-20261201T044741Z-d7ea73_look_front.png",
+     "job-20261201T044741Z-d7ea73_look_rear.png",
+     "job-20261201T044741Z-d7ea73_look_top.png",
+     "job-20261201T044741Z-d7ea73_look_three_quarter.png",
+     "job-20261201T044741Z-d7ea73_look_three_quarter_fold.png"
+    ],
+    "evidence": [],
+    "seconds": 25,
+    "glb_sha256": "28dee98da519d7d117ac012d89026208337a0b7a22e3130c2d03ccab5e545e65"
+   }
+  }
+ ]
+}
