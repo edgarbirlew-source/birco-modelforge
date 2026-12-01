@@ -126,3 +126,10 @@ test('moves play smoother and the body breathes (mf-motion.js, in the Workbench)
   assert.ok(wb.includes("from '/mf-motion.js") && wb.includes('clips=smoothClips(THREE,clips)') && wb.includes('_life.pre();mixer.update(dt);'), 'Workbench smooths every model\'s moves and adds breathing');
   assert.ok(wb.includes('fadeIn(.4)'), 'moves blend over 0.4 s');
 });
+
+test('photo-painted characters get a soft key light and a contact shadow (mf-real.js), photo colours kept', () => {
+  const r = readFileSync('public/mf-real.js', 'utf8'), wb = readFileSync('public/workbench/index.html', 'utf8');
+  assert.ok(r.includes('m.isMeshBasicMaterial') && r.includes("replace('#include <opaque_fragment>'"), 'unlit photo materials stay unlit, only shaded on top');
+  assert.ok(!r.includes('new THREE.MeshStandardMaterial'), 'no switch to lit materials (#596 washed Cohen out)');
+  assert.ok(wb.includes("from '/mf-real.js") && wb.includes('relight(THREE,root)') && wb.includes('contactShadow(THREE,root,scene)') && wb.includes('_real.shadow.update()'), 'Workbench uses it for rigged bodies');
+});
