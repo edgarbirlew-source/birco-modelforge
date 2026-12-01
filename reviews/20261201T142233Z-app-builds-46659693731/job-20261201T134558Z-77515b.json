@@ -1,0 +1,108 @@
+{
+ "id": "job-20261201T134558Z-77515b",
+ "title": "School Desk Chair",
+ "at": "2026-12-01T14:23:09.796Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A school desk with an attached chair in blue tubular steel and tan laminate, and a book rack under the seat; the subject matches the brief, but there is a stray floating shard and a lot of texture noise.",
+   "problems": [
+    {
+     "part": "Loose piece beside the unit (below and to the right in the three-quarter view, o",
+     "problem": "A thin white-grey vertical sliver floats separately from the model on the ground plane. It is a detached stray mesh fragment.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear legs under the seat (three-quarter view, centre)",
+     "problem": "Two of the leg tubes are rendered mostly white or grey instead of blue powder-coat, so they look unpainted or missing their texture.",
+     "severity": "major"
+    },
+    {
+     "part": "Book rack rods under the seat",
+     "problem": "Several rack rods show white and grey streaks with tan smears, and the rack rods look patchy and inconsistent.",
+     "severity": "major"
+    },
+    {
+     "part": "Desk and chair legs, side frames and lower stretchers",
+     "problem": "Tan and white speckles and blotches are scattered across the blue steel tubes. This reads as texture bleed or baking noise rather than intentional wear.",
+     "severity": "minor"
+    },
+    {
+     "part": "Desktop and seat surfaces",
+     "problem": "White circular dots, likely bolt heads or texture artifacts, sit on the desktop and seat. Blue flecks appear along the desktop edge. The laminate has no visible maple grain, so it reads as flat tan plastic.",
+     "severity": "minor"
+    },
+    {
+     "part": "Feet / glides",
+     "problem": "Several of the white glides have noisy blue speckling. In the front view, one inner leg pair shows stacked, doubled glide shapes.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall shape and proportions of the desk-chair combo are correct and recognizable. However, there is a stray floating sliver of geometry next to the model, and several legs and rack rods are coloured white or grey instead of blue. Remove the loose fragment and clean up the texture bleed on the steel frame and glides before this goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "School desk and chair combo unit",
+   "problems": [
+    {
+     "part": "floating geometry",
+     "problem": "Isolated stray mesh artifact floating beside the unit",
+     "severity": "major"
+    },
+    {
+     "part": "desk and chair frame",
+     "problem": "Insufficient vertical clearance between seat and desk box for functional use",
+     "severity": "major"
+    },
+    {
+     "part": "materials and textures",
+     "problem": "Noticeable noise, edge bleeding, and white speckle artifacts across the metal tubing",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Asset requires cleanup of floating stray geometry, adjusted clearance for ergonomics, and texture artifact fixes before approval."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This looks like a classic school desk and chair combo with a book rack, using appropriate colors and materials for a classroom prop.",
+   "problems": [
+    {
+     "part": "Below the desk/chair unit",
+     "problem": "There is a floating, disconnected object that does not belong to the model.",
+     "severity": "major"
+    },
+    {
+     "part": "Steel frame (legs, rails, and supports)",
+     "problem": "The blue paint texture is excessively chipped and worn in an inconsistent and unrealistic way, especially for a photorealistic classroom prop.",
+     "severity": "major"
+    },
+    {
+     "part": "Desk and seat surfaces",
+     "problem": "Some surface details (screw heads, edges) appear blurry or lack definition, reducing photorealism.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model captures the general form and materials of a school desk-chair combo, but there are major issues: a floating, unrelated object below the unit, and overly distressed paint that looks unrealistic for a classroom prop. Clean up the textures and remove the extra object before resubmitting."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "aae85fbd8f07d92a2b9d1e7c3480924216cbdbb09530c95181251cd0a66f68a5",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
