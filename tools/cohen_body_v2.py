@@ -242,6 +242,33 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
             cutb = np.maximum(cutb, want)
             for _ in range(4): cutb = np.maximum(cutb, 0.5 * cutb + 0.25 * (np.roll(cutb, 1) + np.roll(cutb, -1)))
             print('v2 neck: head cut line %.3f..%.3f (raised over the torn edge in %d of %d directions)' % (cutb.min(), cutb.max(), int((cutb > ryc + 0.035).sum()), nb))
+    if os.environ.get('V2_EARDUMP'):
+        _a = np.degrees(th(HP)); _r = rr(HP)
+        for lo_, hi_ in ((-120, -100), (-100, -80), (-80, -60), (-60, -45), (45, 60), (60, 80), (80, 100), (100, 120)):
+            m_ = (_a > lo_) & (_a < hi_) & (HP[:, 1] < 1.40) & (HP[:, 1] > 1.22)
+            ys_ = np.arange(1.24, 1.38, 0.01); out_ = []
+            for y_ in ys_:
+                mm_ = m_ & (np.abs(HP[:, 1] - y_) < 0.005)
+                out_.append('%.0f/%.0f' % (np.percentile(_r[mm_], 10) * 1000, np.percentile(_r[mm_], 90) * 1000) if mm_.sum() > 5 else '-')
+            print('v2 EAR', lo_, hi_, 'cut %.3f' % np.interp(np.radians((lo_ + hi_) / 2), (bins[:-1] + bins[1:]) / 2, cutb), ' '.join(out_))
+    if os.environ.get('V2_NAPEUP', '1') == '1':   # behind the ears and at the nape his head is cut just under his hairline, so
+        # the scan's blotchy hair-painted skin there goes and the clean neck reaches up under the hair
+        _hp2 = J['meshes'][nodes[HAIR_NODE]['mesh']]['primitives'][0]; _RH = acc(J, B, _hp2['attributes']['POSITION']).astype(np.float64)
+        _ah = th(_RH); _kh = ((_ah + np.pi) / (2 * np.pi) * nb).astype(int) % nb; _hb = np.full(nb, np.nan)
+        _sel = (rr(_RH) < 0.13) & (_RH[:, 1] < 1.45)
+        for k in range(nb):
+            m_ = (_kh == k) & _sel
+            if m_.sum() > 20: _hb[k] = np.percentile(_RH[m_, 1], float(os.environ.get('V2_HAIRPCT', '14')))
+        _okh = np.isfinite(_hb)
+        if _okh.sum() > 8:
+            _hb[~_okh] = np.interp(np.flatnonzero(~_okh), np.flatnonzero(_okh), _hb[_okh], period=nb)
+            for _ in range(6): _hb = 0.5 * _hb + 0.25 * (np.roll(_hb, 1) + np.roll(_hb, -1))
+            _wb = sstep(np.radians(float(os.environ.get('V2_NAPEUP_A0', '95'))), np.radians(float(os.environ.get('V2_NAPEUP_A1', '150'))), angb)
+            _want = np.minimum(_hb + float(os.environ.get('V2_NAPEUPOFF', '0.010')), ryc + float(os.environ.get('V2_NAPEUPMAX', '0.08')))
+            _old = cutb.copy(); cutb = np.maximum(cutb, _want * _wb + cutb * (1 - _wb))
+            for _ in range(3): cutb = np.maximum(cutb, 0.5 * cutb + 0.25 * (np.roll(cutb, 1) + np.roll(cutb, -1)))
+            if os.environ.get('V2_NAPEDUMP'): print('NAPEDUMP', [(int(round(np.degrees(angb[k]) * (1 if k >= nb // 2 else -1))), round(float(ryc[k]), 3), round(float(_hb[k]), 3), round(float(_old[k]), 3), round(float(cutb[k]), 3)) for k in range(0, nb, 3)])
+            print('v2 nape: head cut raised to just under the hairline at the back (up to %.3f, %d directions)' % ((cutb - _old).max(), int((cutb > _old + 0.003).sum())))
     zone = (P[:, 1] > 1.12) & (rr(P) < np.where(P[:, 1] > 1.2, 0.16, 0.11))   # (the base head's jaw reaches 11+ cm forward)
     Z = P[zone]; yr = at(Z, ry); r0 = rr(Z); rt_ = at(Z, rrad) + 0.0005
     w = sstep(yr - 0.05, yr - 0.004, Z[:, 1])
@@ -287,6 +314,7 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
         hcut_ = Z[:, 1] > at(Z, cutb) - 0.002
         r1 = np.where(above & np.isfinite(lim) & hcut_, np.minimum(r1, lim - float(os.environ.get('V2_INSIDE', '0.003'))), r1)
     a_ = th(Z); Z2 = Z.copy(); Z2[:, 0] = cxz[0] + r1 * np.sin(a_); Z2[:, 2] = cxz[1] + r1 * np.cos(a_)
+    _BZ = Z2.copy()   # (the finished neck, for laying his head's lowest band onto it in 9d)
     P[zone] = Z2
     # keep 1.2 cm inside his head, drop the rest
     # (everything of the old base head above that line goes too, however far out: the chin and jaw are his own)
@@ -342,7 +370,24 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
         print('v2 skin: body scaled %s to match the scan at the neck' % np.round(_ratio, 3).tolist()); C = C * _ratio[None, :]
     wn = (sstep(at(P, ry) - float(os.environ.get('V2_NECKBLEND', '0.14')), at(P, ry) - 0.005, P[:, 1]) * (rr(P) < 0.11))[:, None]
     C = C * (1 - wn) + at(P, rcol) * wn
+    _st = float(os.environ.get('V2_SCANTEX', '0.6'))
+    if _st > 0:   # his scanned skin's own mottling (freckles, pores, blotches) tiled over the body, so it is not flat next to the head
+        hy_ = HP[:, 1] - at(HP, ry); t_ = th(HP)
+        sl_ = (hy_ > 0.022) & (hy_ < float(os.environ.get('V2_SCANTEX_TOP', '0.05'))) & (rr(HP) < 0.09) & (np.abs(t_) < 1.2)
+        lum_ = HC[:, :3].mean(1); sl_ &= lum_ > 0.03
+        ia_ = ((t_[sl_] + np.pi) / (2 * np.pi) * 36).astype(int); iy_ = (hy_[sl_] / 0.008).astype(int); cell_ = ia_ * 100 + iy_
+        CH_ = HC[sl_, :3]; ratio_ = np.ones_like(CH_)
+        for c_ in np.unique(cell_):
+            m_ = cell_ == c_
+            if m_.sum() >= 8: ratio_[m_] = CH_[m_] / np.maximum(np.median(CH_[m_], 0), 1e-4)
+        ratio_ = np.clip(ratio_, 0.88, 1.12)
+        U_ = np.c_[t_[sl_] * 0.06, hy_[sl_]]; W_ = U_[:, 0].max() - U_[:, 0].min(); H_ = U_[:, 1].max() - U_[:, 1].min()
+        ub_ = np.c_[np.mod(P[:, 0] + 0.37 * P[:, 2], W_) + U_[:, 0].min(), np.mod(P[:, 1] + 0.53 * P[:, 2] + 0.61 * P[:, 0], H_) + U_[:, 1].min()]
+        _, j_ = cKDTree(U_).query(ub_)
+        C = C * ratio_[j_] ** _st
+        print('v2 skin: scan mottling from %d head points (%.0f x %.0f mm tile), spread %s' % (sl_.sum(), W_ * 1000, H_ * 1000, np.round(ratio_.std(0), 3).tolist()))
     if os.environ.get('V2_DBG'): C[P[:, 1] > 1.2] = [0, 0.6, 0]
+    if os.environ.get('V2_DBG2'): C[:] = [0.55, 0.55, 0.55]
     if os.environ.get('V2_DBG'): C[(np.abs(P[:, 0]) > 0.25) & (P[:, 1] < 0.98)] = [0, 0.6, 0]
     # --- 7b. shoulders: chest/upper-arm weights smoothed over the shoulder and armpit so raising the arms (Cheer) bends
     # the skin over a wider area instead of folding it at one line ---
@@ -507,6 +552,15 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
     fade_ = np.interp(np.abs(th(HP)), [0, 0.8, 1.3, np.pi], [float(os.environ.get('V2_HEADFADE', '0.045'))] * 2 + [float(os.environ.get('V2_HEADFADE_SIDE', '0.07'))] * 2)   # (no hard switch: it drew a stepped colour edge under the ear)   # sides and nape: further (never the face)
     hw = (1 - sstep(at(HP, ry) + 0.004, at(HP, ry) + fade_, HP[:, 1])) * (rr(HP) < 0.11) * (HP[:, 1] < 1.32)
     HCa[:, :3] = HCa[:, :3] * (1 - hw[:, None]) + at(HP, rcol) * hw[:, None]
+    _ds = float(os.environ.get('V2_DESPECK', '0.045'))
+    if _ds > 0:   # the dark hair-painted specks and streaks on his scanned skin under and behind the ears (they read as a torn seam)
+        _m = (HP[:, 1] < cutl + _ds) & (np.abs(th(HP)) > 0.6) & (rr(HP) < 0.11)
+        _ix = np.flatnonzero(_m); _L = HCa[_ix, :3].mean(1); _kd = cKDTree(HP[_ix]); _nn = _kd.query_ball_point(HP[_ix], float(os.environ.get('V2_DESPECK_R', '0.012')))
+        _med = np.array([np.median(HCa[_ix[n_], :3], 0) for n_ in _nn]); _ml = _med.mean(1)
+        _wd = np.clip((0.88 * _ml - _L) / np.maximum(0.25 * _ml, 1e-4), 0, 1)   # how much darker than the skin round it
+        _wd = np.maximum(_wd, np.clip((_L - 1.2 * _ml) / np.maximum(0.25 * _ml, 1e-4), 0, 1))   # (and the pale flecks)
+        HCa[_ix, :3] = HCa[_ix, :3] * (1 - _wd[:, None]) + _med * _wd[:, None]
+        print('v2 neck: %d dark/pale specks under and behind the ears evened out' % int((_wd > 0.3).sum()))
     if os.environ.get('V2_DBG'):
         dd = HP[:, 1] - at(HP, ry); HCa[(dd < 0.02), :3] = [0.7, 0, 0]; HCa[(dd >= 0.02) & (dd < 0.04), :3] = [0, 0, 0.8]
     hp[0]['attributes']['COLOR_0'] = add(HCa, ca['type'], 5126)
@@ -524,7 +578,7 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
     if okb.sum() >= 2:
         bot[~okb] = np.interp(np.flatnonzero(~okb), np.flatnonzero(okb), bot[okb], period=nb2)
         for _ in range(4): bot = 0.5 * bot + 0.25 * (np.roll(bot, 1) + np.roll(bot, -1))
-        by = np.interp((a2 + np.pi) / (2 * np.pi) * nb2 - 0.5, np.arange(nb2), bot, period=nb2); FE = float(os.environ.get('V2_NAPEFEATHER', '0.035'))
+        by = np.interp((a2 + np.pi) / (2 * np.pi) * nb2 - 0.5, np.arange(nb2), bot, period=nb2); FE = float(os.environ.get('V2_NAPEFEATHER', '0.015'))
         wf = (1 - sstep(by, by + FE, RP2[:, 1])) * back2
         RC2[:, :3] = RC2[:, :3] * (1 - 0.75 * wf[:, None]) + at(RP2, rcol) * 0.75 * wf[:, None]
         hp2['attributes']['COLOR_0'] = add(RC2, J['accessors'][hp2['attributes']['COLOR_0']]['type'], 5126)
@@ -544,9 +598,29 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
         print('v2 nape: %d scanned nape points take the neck colour' % int((wnap > 0.05).sum()))
     # --- 9d. his head's lower edge is cut along one smooth line (not triangle by triangle), face shapes, colours and
     # weights carried onto the cut, so the scan's saw-tooth edge never shows where it meets the neck ---
+    _lay = float(os.environ.get('V2_HEADLAY', '0'))
+    if _lay > 0 and os.environ.get('V2_HEADCLIP', '1') == '1':   # his head's lowest band laid onto the new neck (sides and nape):
+        # the scan's wavy edge no longer stands off the neck as a jagged lip, it thins onto the neck's own smooth surface
+        _bk = (_BZ[:, 1] > 1.22) & (_BZ[:, 1] < 1.40)
+        _kt = cKDTree(np.c_[th(_BZ[_bk]) * 0.06, _BZ[_bk, 1]]); _br = rr(_BZ[_bk])
+        _hb_ = (HP[:, 1] < cutl + _lay) & (HP[:, 1] > cutl - 0.01) & (rr(HP) < 0.12)
+        _hi = np.flatnonzero(_hb_); _d, _j = _kt.query(np.c_[th(HP[_hi]) * 0.06, HP[_hi, 1]], k=4)
+        _tr = _br[_j].mean(1) + float(os.environ.get('V2_HEADLAYGAP', '0.0012'))
+        _r0 = rr(HP[_hi]); _w = (1 - sstep(cutl[_hi], cutl[_hi] + _lay, HP[_hi, 1])) * sstep(0.6, 1.0, np.abs(th(HP[_hi]))) * (_d[:, 0] < 0.01)
+        _w = _w * (_r0 > _tr) * (_r0 < _tr + 0.03)
+        _rn = _r0 + (_tr - _r0) * _w; _an = th(HP[_hi])
+        HP[_hi, 0] = cxz[0] + _rn * np.sin(_an); HP[_hi, 2] = cxz[1] + _rn * np.cos(_an)
+        hp[0]['attributes']['POSITION'] = add(HP.astype(np.float32), 'VEC3', 5126, minmax=True, target=34962)
+        print('v2 neck: head\'s lowest %.0f mm laid onto the neck at %d points (moved up to %.1f mm)' % (_lay * 1000, int((_w > 0.01).sum()), float(np.abs(_rn - _r0).max()) * 1000))
     if os.environ.get('V2_HEADCLIP', '1') == '1':
         gh = np.where(rr(HP) < 0.12, HP[:, 1] - cutl, 1.0)
         J['meshes'][hn['mesh']]['primitives'].append(seam_cut(hp[0], HP, gh, islands=int(os.environ.get('V2_HEADISLAND', '400')), label='neck: head', low=HP[:, 1] < cutl + 0.05))
+    if os.environ.get('V2_DBG2'):   # debug: which piece is which (head red, head seam piece blue, hair green)
+        def _paint(pr, rgb):
+            n_ = J['accessors'][pr['attributes']['COLOR_0']]['count']; t_ = J['accessors'][pr['attributes']['COLOR_0']]['type']
+            arr = np.tile(np.array(rgb + ([1.0] if t_ == 'VEC4' else []), np.float32), (n_, 1)); pr['attributes']['COLOR_0'] = add(arr, t_, 5126)
+        hps_ = J['meshes'][hn['mesh']]['primitives']; _paint(hps_[0], [0.8, 0.1, 0.1]); _paint(hps_[-1], [0.1, 0.2, 0.9])
+        for pr_ in J['meshes'][hn2['mesh']]['primitives']: _paint(pr_, [0.1, 0.7, 0.1])
     # --- 9e. posture (reviewers: 'tech neck'): his head, hair, eyes and mouth and the top of the new neck sit a little further
     # back on his neck bone, in the rest pose and in every move, so the neck stands more upright over the shoulders ---
     hb_ = float(os.environ.get('V2_HEADBACK', '0.018'))
@@ -564,6 +638,32 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
         # leans back smoothly with it (no ledge where the neck would otherwise come out behind his head)
         wnh = W[:, names.index('neck')] + W[:, names.index('head')]
         P[:, 2] -= hb_ * np.clip(1 - wnh, 0, 1) * sstep(at(P, ry) - 0.10, at(P, ry) - 0.02, P[:, 1]) * (1 - sstep(0.07, 0.09, rr(P)))   # the neck only (not the tank's shoulders)
+    np_ = float(os.environ.get('V2_NECKPITCH', '3'))
+    if np_:   # 9f. his neck bone tipped back a few degrees (chest to head), his head turned forward by part of it, so the neck
+        # stands up over the shoulders and his face stays level (rest pose and every move alike)
+        def qm(a, b):
+            x1, y1, z1, w1 = a; x2, y2, z2, w2 = b
+            return np.array([w1 * x2 + x1 * w2 + y1 * z2 - z1 * y2, w1 * y2 - x1 * z2 + y1 * w2 + z1 * x2, w1 * z2 + x1 * y2 - y1 * x2 + z1 * w2, w1 * w2 - x1 * x2 - y1 * y2 - z1 * z2])
+        qc = lambda q: np.array([-q[0], -q[1], -q[2], q[3]])
+        par = {c_: i for i, n_ in enumerate(nodes) for c_ in n_.get('children', [])}
+        def wrot(i):
+            q = np.array([0, 0, 0, 1.0])
+            while i in par: i = par[i]; q = qm(np.array(nodes[i].get('rotation', [0, 0, 0, 1]), float), q)
+            return q
+        nk_ = next(i for i, n_ in enumerate(nodes) if n_.get('name') == 'neck' and i in sk['joints'])
+        hd_ = next(i for i, n_ in enumerate(nodes) if n_.get('name') == 'head' and i in sk['joints'])
+        def tip(i, ang):
+            G = wrot(i); h_ = np.radians(ang) / 2; qx = np.array([np.sin(h_), 0, 0, np.cos(h_)]); qp = qm(qm(qc(G), qx), G)
+            nodes[i]['rotation'] = [float(v) for v in qm(qp, np.array(nodes[i].get('rotation', [0, 0, 0, 1]), float))]; n_ = 0
+            for an_ in J.get('animations', []):
+                for ch_ in an_['channels']:
+                    if ch_['target'].get('node') == i and ch_['target']['path'] == 'rotation':
+                        sm_ = an_['samplers'][ch_['sampler']]; V_ = acc(J, B, sm_['output']).astype(np.float64)
+                        V_ = np.array([qm(qp, v) for v in V_]); V_ /= np.linalg.norm(V_, axis=1, keepdims=True)
+                        sm_['output'] = add(V_.astype(np.float32), 'VEC4', 5126, minmax=True); n_ += 1
+            return n_
+        n1 = tip(nk_, -np_); n2 = tip(hd_, np_ * float(os.environ.get('V2_HEADCOUNTER', '0.5')))
+        print('v2 posture: neck tipped back %.1f deg, head forward %.1f deg (rest + %d/%d moves)' % (np_, np_ * float(os.environ.get('V2_HEADCOUNTER', '0.5')), n1, n2))
     # --- 10. the new body node; the scanned body, hoodie, shorts and neck patches leave the scene ---
     J['materials'].append({'name': 'kid_skin', 'doubleSided': False, 'pbrMetallicRoughness': {'baseColorFactor': [1, 1, 1, 1], 'metallicFactor': 0.0, 'roughnessFactor': 1.0},
                            'extensions': {'KHR_materials_unlit': {}}, 'extras': {'mf_as_painted': True, 'mf_touchup': 'Cohen v2: MakeHuman (CC0) kid base body, his skin tone (Edgar 2026-12-01)'}})
