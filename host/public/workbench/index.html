@@ -497,7 +497,7 @@ import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { PRESETS, OUTDOOR, presetById, HDR_CAP, HDR_MAX_WIDTH } from '/mf-lights.mjs';
 import { PartLooks, stampKeys } from '/mf-parts.js?v=20261130a';
 import { kindOf } from '/mf-look.mjs';
-import { OutfitPanel } from '/mf-layers.js?v=20261130s';
+import { OutfitPanel } from '/mf-layers.js?v=20261201t';
 import { CreaturePaint } from '/mf-paint-ui.js?v=20261129b';
 // Hosted app: AI meshes ship without surface normals; without them most phone GPUs light every pixel black.
 function mfFixNormals(root){root.traverse(o=>{if(o.isMesh&&o.geometry&&!o.geometry.attributes.normal)o.geometry.computeVertexNormals();if(o.isMesh)for(const m of [].concat(o.material||[]))if(m.userData&&m.userData.mf_as_painted){m.toneMapped=false;m.needsUpdate=true;}});return root;}   /* mf_as_painted: photo paint already holds its light, show it as painted (Cohen, 2026-11-30) */

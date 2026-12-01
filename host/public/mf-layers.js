@@ -33,10 +33,14 @@ export async function photoForAI(file, max = 1024) {   /* a phone photo, made sm
    bottoms swapped in over the scanned hoodie and shorts is not offered until it truly replaces them. Their colours still
    change; hats, hair, glasses and shoes still swap. */
 export const SWAP_PAUSED = new Set(['top', 'bottoms']);
-export function swapPaused(L, o) { return SWAP_PAUSED.has(L) && !!o && !o.def && !!(o.file || o.make || o.fit); }
+/* Edgar 2026-12-01 6:26 AM ("Put him in a tank top with shorts. Then you can see the issue"): the plain tank top and shorts
+   are offered again, so his body, arms, legs and neck can be judged; the other swapped tops and bottoms stay paused */
+export const SWAP_ALLOWED = new Set(['top:tank', 'bottoms:shorts']);
+export function swapPaused(L, o) { return SWAP_PAUSED.has(L) && !!o && !o.def && !!(o.file || o.make || o.fit) && !SWAP_ALLOWED.has(L + ':' + o.id); }
 export function emojiFor(L, o) { return EMOJI_ID[o.id] || (EMOJI_WORD.find(([re]) => re.test(o.label || '')) || [])[1] || EMOJI_LAYER[L] || '👕'; }
 export const OUTFITS = [   /* his own hoodie and shorts, recoloured; hats, glasses and shoes swapped */
   { e: '🧥', name: 'His own clothes', layers: {}, colors: {} },
+  { e: '🎽', name: 'Tank and shorts', layers: { top: 'tank', bottoms: 'shorts', acc: 'none' }, colors: { top: '#f2f2ee', bottoms: '#141416' } },
   { e: '🏀', name: 'Sporty', layers: { shoes: 'hightops', acc: 'none' }, colors: { top: '#b3262e', bottoms: '#141416', shoes: '#f2f2f2' } },
   { e: '☀️', name: 'Summer', layers: { hair: 'cap', acc: 'sunglasses', shoes: 'hightops' }, colors: { top: '#f2f2ee', bottoms: '#2d3e62', hair: '#23407a', shoes: '#f2f2f2' } },
   { e: '❄️', name: 'Winter', layers: { hair: 'beanie', shoes: 'boots', acc: 'none' }, colors: { top: '#23407a', bottoms: '#5a5f66', hair: '#b3262e', shoes: '#5c3a22' } },
