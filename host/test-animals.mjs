@@ -108,3 +108,21 @@ test('layers everywhere (Edgar 2026-11-30): Cohen upload opens layered Cohen, ri
   assert.ok(l.includes('ownHair(hex)') && l.includes('baldCap(skin)'), 'his own hair takes a colour, bald cap');
   assert.ok(d.includes('let bare = true'), 'bodysuits and mannequins split by bones');
 });
+
+test('moves play smoother and the body breathes (mf-motion.js, in the Workbench)', async () => {
+  const { smoothClips } = await import('./public/mf-motion.js');
+  class Track { constructor(name, times, values) { Object.assign(this, { name, times, values }); } clone() { return new this.constructor(this.name, Float32Array.from(this.times), Float32Array.from(this.values)); } getInterpolation() { return 2301; } }
+  class Q extends Track { getValueSize() { return 4; } }
+  class V3 extends Track { getValueSize() { return 3; } }
+  const T = { QuaternionKeyframeTrack: Q, VectorKeyframeTrack: V3, InterpolateDiscrete: 2300, AnimationClip: class { constructor(name, duration, tracks) { Object.assign(this, { name, duration, tracks }); } } };
+  const h = Math.sin(0.4), c = Math.cos(0.4), q = new Q('arm.quaternion', [0, 1 / 24, 2 / 24, 3 / 24, 4 / 24], [0, 0, 0, 1, h, 0, 0, c, 0, 0, 0, 1, -h, 0, 0, c, 0, 0, 0, 1]);
+  const [out] = smoothClips(T, [new T.AnimationClip('walk', 4 / 24, [q, new V3('hips.position', [0, 1], [0, 1, 0, 0, 1, 0])])]);
+  const s = out.tracks[0];
+  assert.equal(s.times.length, 11, 're-sampled at 60 fps');
+  for (let i = 0; i < s.times.length; i++) assert.ok(Math.abs(Math.hypot(...s.values.slice(i * 4, i * 4 + 4)) - 1) < 1e-5, 'unit turns');
+  assert.ok(Math.abs(s.values[0]) < 1e-6 && out.userData.loop, 'loop seam kept');
+  assert.equal(out.tracks[1].times.length, 2, 'two-key tracks untouched');
+  const wb = readFileSync('public/workbench/index.html', 'utf8');
+  assert.ok(wb.includes("from '/mf-motion.js") && wb.includes('clips=smoothClips(THREE,clips)') && wb.includes('_life.pre();mixer.update(dt);'), 'Workbench smooths every model\'s moves and adds breathing');
+  assert.ok(wb.includes('fadeIn(.4)'), 'moves blend over 0.4 s');
+});
