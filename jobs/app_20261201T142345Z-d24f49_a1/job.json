@@ -1,0 +1,66 @@
+{
+ "id": "app_20261201T142345Z-d24f49_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_0.png",
+  "back": "photo_2.png",
+  "right": "photo_1.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261201T142345Z-d24f49: owner's instruction \"make a school classroom teacher wall with whiteboard, tackboard panels and storage cabinets below, real-world size about 4.8 m wide 2.4 m tall 0.6 m deep, photorealistic school classroom materials white melamine and cork\". Owner-uploaded photos; built from the front, back, right views together.",
+ "app_build": {
+  "id": "20261201T142345Z-d24f49",
+  "name": "Classroom Teacher Wall",
+  "kind": "object",
+  "purpose": "school classroom furnishing",
+  "instruction": "make a school classroom teacher wall with whiteboard, tackboard panels and storage cabinets below, real-world size about 4.8 m wide 2.4 m tall 0.6 m deep, photorealistic school classroom materials white melamine and cork",
+  "size": {
+   "length_m": 4.8,
+   "basis": "owner said about 4.8 m wide, 2.4 m tall, 0.6 m deep, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 0,
+   "back": 2,
+   "right": 1
+  },
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 19 Architectural Specialty Interiors/School",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T142345Z-d24f49&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T142345Z-d24f49&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T142345Z-d24f49&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T142345Z-d24f49&n=3"
+   }
+  ]
+ }
+}
