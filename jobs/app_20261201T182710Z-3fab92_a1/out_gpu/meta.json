@@ -1,0 +1,101 @@
+{
+ "job": {
+  "id": "app_20261201T182710Z-3fab92_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_0.png",
+   "left": "photo_1.png",
+   "back": "photo_2.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261201T182710Z-3fab92: owner's instruction \"make a laboratory island lab bench with reagent shelf, sink, gas taps and base cabinets, real-world size about 3.6 m long 1.5 m deep 0.9 m tall, photorealistic laboratory materials black epoxy resin top and grey steel cabinets\". Owner-uploaded photos; built from the front, left, back views together.",
+  "app_build": {
+   "id": "20261201T182710Z-3fab92",
+   "name": "Laboratory Island Bench",
+   "kind": "object",
+   "purpose": null,
+   "instruction": "make a laboratory island lab bench with reagent shelf, sink, gas taps and base cabinets, real-world size about 3.6 m long 1.5 m deep 0.9 m tall, photorealistic laboratory materials black epoxy resin top and grey steel cabinets",
+   "size": {
+    "length_m": 3.6,
+    "basis": "owner said about 3.6 m long, 1.5 m deep, 0.9 m tall, not measured"
+   },
+   "faces": 300000,
+   "views": {
+    "front": 0,
+    "left": 1,
+    "back": 2
+   },
+   "attempt": 1,
+   "type": "model",
+   "material": null,
+   "rig": null,
+   "folder": "PDF 19 Architectural Specialty Interiors/Laboratory",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T182710Z-3fab92&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T182710Z-3fab92&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T182710Z-3fab92&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T182710Z-3fab92&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":13.1085336429}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":13.1085336429}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":13.1085336429,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [
+  "COMMUNITY: graphql create: no instances available (NVIDIA GeForce RTX 3090: graphql: There are no longer any instances available with the requested specifications. Please "
+ ],
+ "cloud": "SECURE",
+ "pod_id": "3vd0i87j1h6k5b",
+ "gpu": "NVIDIA L4",
+ "usd_per_hour": 0.69,
+ "job_uploaded_s": 34.9,
+ "device": "NVIDIA L4",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 157.7,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 180.7,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 781039,
+  "faces": 1562134,
+  "watertight": true,
+  "components": 1
+ },
+ "reduced_faces": 300000,
+ "texture_s": 215.2,
+ "texture_from": "front view",
+ "pod_total_s": 759.6,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 814.2,
+ "cost_usd_estimate": 0.1561,
+ "finished_utc": "2026-12-01T18:46:42Z"
+}
