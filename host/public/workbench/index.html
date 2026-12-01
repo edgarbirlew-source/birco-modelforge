@@ -463,11 +463,11 @@ window.mfWhen(()=>{const v=document.getElementById('view');return v&&v.parentEle
       {key:'paint',icon:'🎨',label:'Paint',title:'Paint and colour: the whole model or one part',onTap:()=>{const b=$('wbpaint-open');const was=!$('wbpaint').hidden;b.click();if(!was)setTimeout(()=>dock.reveal($('wbpaint')),120);},
         state:()=>({disabled:$('wbpaint-open').disabled,on:!$('wbpaint').hidden})},
       {key:'closet',icon:'👕',label:'Closet',onTap:()=>dock.reveal($('outfit')),
-        state:()=>({disabled:$('wbcloset').disabled||$('outfit').hidden,title:$('wbcloset').title})},
+        state:()=>({disabled:false,title:$('wbcloset').title||'Closet: hair, clothes and glasses'})},
       {key:'moves',icon:'🏃',label:'Moves',content:moves,title:'Play the moves this model has'},
       {key:'face',icon:'🙂',label:'Face',onTap:()=>dock.reveal($('face-rig')),title:'Face: talk, smile, blink',
-        state:()=>({disabled:!vis('face-rig'),title:vis('face-rig')?'Face: talk, smile, blink':'This model has no face controls'})},
-      {key:'touch',icon:'🩹',label:'Touch up',onTap:()=>dock.reveal($('touchup')),title:'Touch up: fix skin colour, smooth lumps, fill small holes (saved as a new version)',state:()=>({disabled:$('touchup').hidden})}],
+        state:()=>({disabled:false,title:'Face: talk, smile, blink'})},
+      {key:'touch',icon:'🩹',label:'Touch up',onTap:()=>dock.reveal($('touchup')),title:'Touch up: fix skin colour, smooth lumps, fill small holes (saved as a new version)',state:()=>({disabled:false})}],
     right:[
       {key:'look',icon:'◐',label:'Look',content:look,title:'Clay, materials, wireframe, and natural light'},
       {key:'view',icon:'🎥',label:'View',content:view,title:'Camera: 3/4, side, front, rear, top'},
@@ -484,7 +484,7 @@ window.mfWhen(()=>{const v=document.getElementById('view');return v&&v.parentEle
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { attachFaceRig, faceRigInfo, findEyes } from './face-rig.js';
+import { attachFaceRig, faceRigInfo, findEyes } from './face-rig.js?v=20261130p';
 import { createTouchup } from '/mf-touchup.js?v=20261130f';
 import { attachSay } from '/mf-say.js?v=20261130k';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
@@ -495,7 +495,7 @@ import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { PRESETS, OUTDOOR, presetById, HDR_CAP, HDR_MAX_WIDTH } from '/mf-lights.mjs';
 import { PartLooks, stampKeys } from '/mf-parts.js?v=20261130a';
 import { kindOf } from '/mf-look.mjs';
-import { OutfitPanel } from '/mf-layers.js?v=20261130i';
+import { OutfitPanel } from '/mf-layers.js?v=20261130p';
 import { CreaturePaint } from '/mf-paint-ui.js?v=20261129b';
 // Hosted app: AI meshes ship without surface normals; without them most phone GPUs light every pixel black.
 function mfFixNormals(root){root.traverse(o=>{if(o.isMesh&&o.geometry&&!o.geometry.attributes.normal)o.geometry.computeVertexNormals();if(o.isMesh)for(const m of [].concat(o.material||[]))if(m.userData&&m.userData.mf_as_painted){m.toneMapped=false;m.needsUpdate=true;}});return root;}   /* mf_as_painted: photo paint already holds its light, show it as painted (Cohen, 2026-11-30) */
@@ -601,7 +601,7 @@ window.__mfPaint=paint;
    Whole model: colour, finish, reset. One part: tap it (Parts and looks). Animals with a skeleton use the animal painter
    (colour only, the skeleton and moves are never touched). Looks only: geometry is never changed; saves go to the look store. */
 const WBP_COLOURS=[['#c8102e','Red'],['#f4f4f2','White'],['#111316','Black'],['#a9adb3','Silver'],['#5a5f66','Grey'],['#1b3f8f','Blue'],['#1f6b3a','Green'],['#f2c200','Yellow'],['#e8590c','Orange'],['#ff6fb5','Pink'],['#7b3fa0','Purple'],['#6b4226','Brown']];
-const WBP_FINISH=[['','Original'],['gloss','Gloss'],['satin','Satin'],['matte','Matte'],['metallic','Metallic'],['wrap','Chrome wrap'],['chrome','Chrome']];
+const WBP_FINISH=[['','Original'],['gloss','Gloss'],['satin','Satin'],['matte','Matte'],['fur','Fur'],['skin','Skin'],['metallic','Metallic'],['wrap','Chrome wrap'],['chrome','Chrome']];
 const WBP_SKIP=/eye|iris|pupil|cornea|teeth|tooth|tongue|mouth|throat|gum|claw|nail|lens|glass|window|windscreen|windshield|tyre|tire|lamp|light|led\b|plate|grille|grill/i;
 const wbp={el:document.getElementById('wbpaint'),btn:document.getElementById('wbpaint-open'),open:false,keep:true,colour:null,finish:''};
 const wbpCreature=()=>paint.meshes.length>0;
@@ -641,8 +641,8 @@ function wbpRender(){
 <p class="wbp-step">Whole model colour</p>
 <div class="wbp-row">${WBP_COLOURS.map(([c,n])=>`<button type="button" class="wbp-sw${wbp.colour===c?' on':''}" data-c="${c}" style="background:${c}" title="${n}" aria-label="${n}"></button>`).join('')}<input type="color" class="wbp-custom" value="${wbp.colour||'#c8102e'}" title="Any colour" aria-label="Any colour"></div>
 <p class="wbp-step">Finish</p>
-<div class="wbp-row">${WBP_FINISH.map(([f,n])=>`<button type="button" data-f="${f}" class="${wbp.finish===f?'on':''}"${cr?' disabled title="Animals keep their real skin finish: colour only"':''}>${n}</button>`).join('')}</div>
-<label><input type="checkbox" class="wbp-keep"${wbp.keep?' checked':''}${cr?' disabled':''}> Keep the surface detail under the new colour</label>
+<div class="wbp-row">${WBP_FINISH.map(([f,n])=>`<button type="button" data-f="${f}" class="${wbp.finish===f?'on':''}" title="${n}">${n}</button>`).join('')}</div>
+<label><input type="checkbox" class="wbp-keep"${wbp.keep?' checked':''}> Keep the surface detail under the new colour</label>
 ${wbpLayers().length?`<p class="wbp-step">Paint one piece (pick it, then a colour above)</p>
 <div class="wbp-row">${wbpLayers().map(([L,n])=>`<button type="button" class="wbp-layer${wbp.layer===L?' on':''}" data-layer="${L}" aria-pressed="${wbp.layer===L}">${n}</button>`).join('')}<button type="button" class="wbp-layer${wbp.layer?'':' on'}" data-layer="">Whole model</button></div>`:''}
 <p class="wbp-step">One part</p>
@@ -666,8 +666,8 @@ ${wbpLayers().length?`<p class="wbp-step">Paint one piece (pick it, then a colou
 wbp.btn.onclick=()=>wbpToggle();
 /* Hair & clothes (closet, PR #347): always in the menu; greyed when this model is one piece with no swappable layers */
 const closetBtn=document.getElementById('wbcloset');
-function closetButton(){const on=!document.getElementById('outfit').hidden;closetBtn.disabled=!on;
-  closetBtn.title=on?'Dress room: change or add hair, top, bottoms, shoes and glasses, and recolour them':'Dress room: this model has no person-shaped skeleton (hips, head, arms and legs). Rig it first (Model row), then the dress room opens';}
+function closetButton(){closetBtn.disabled=false;
+  closetBtn.title=!document.getElementById('outfit').hidden?'Dress room: change or add hair, top, bottoms, shoes and glasses, and recolour them':'Dress room: hair, clothes and glasses. If this model is not a person yet, Make it a character (Model row) stands it up so the clothes fit.';}
 const closetOpen=()=>document.getElementById('outfit').scrollIntoView({behavior:'smooth',block:'start'});closetBtn.onclick=closetOpen;
 window.__mfWbPaint={toggle:wbpToggle,colour:wbpColour,finish:wbpFinish,reset:wbpReset,state:wbp};
 /* Workbench lists every model in the library (/models/library.json) by the Models page's categories, plus the two
@@ -794,15 +794,15 @@ async function load(id,preview=null){
   if(mixer){mixer.stopAllAction();mixer=null;}
   setAnims(parsed.animations||[]);
   const faceRig=attachFaceRig(document.getElementById('face-rig'),root,{stopAnims:()=>window.__mfStopAnims?.(),onFace:faceCloseup});
-  window.__mfSay?.stop();window.__mfSay=faceRig?attachSay(document.getElementById('face-rig'),root,{THREE,clips:parsed.animations||[],getMixer:()=>mixer,stopAnims:()=>window.__mfStopAnims?.(),model:modelId?String(modelId):String(id)}):null;   /* Say box: our voice engine or ElevenLabs (through our server), voice/speed saved per character, mouth follows the sound */
+  window.__mfSay?.stop();window.__mfSay=attachSay(document.getElementById('face-rig'),root,{THREE,clips:parsed.animations||[],getMixer:()=>mixer,stopAnims:()=>window.__mfStopAnims?.(),model:modelId?String(modelId):String(id)});   /* Say box always attached, even when the model has no face shapes */
   /* skinned models: pose the skeleton before measuring, otherwise the bounding box is taken from un-posed bone space and the camera frames only the legs */
   root.updateMatrixWorld(true);root.traverse(o=>{if(o.isSkinnedMesh){o.skeleton.update();o.computeBoundingBox?.();}});
   const box=new THREE.Box3().setFromObject(root);const c=box.getCenter(new THREE.Vector3());root.position.set(-c.x,-box.min.y,-c.z);scene.add(root);window.__mfFollowReset?.();   /* the hips' resting spot, before any clip moves them */
-  parts=[];root.traverse(o=>{if(o.isMesh){o.userData.mat=o.userData.mat||o.material;o.userData.home=o.position.clone();o.userData.homeS=o.scale.clone();parts.push(o);}});
+  parts=[];root.traverse(o=>{if(o.isMesh){o.userData.mat=o.userData.mat||o.material;o.userData.home=o.position.clone();o.userData.homeS=o.scale.clone();parts.push(o);}});ensurePaintableBase(parts);
   showBadges=true;applyBadges();
   const groups={};for(const p of parts){const k=groupName(p);(groups[k]=groups[k]||[]).push(p);}
   GROUPS=groups;buildList();applyMode();history=[];future=[];sel=null;showSel();
-  if(faceRig&&mode==='clay')setMode('mats');
+  if(mode==='clay')setMode('mats');   /* every model opens in its real materials, including untextured clay builds, so Paint and fur/skin finishes are available */
   let tris=0;for(const p of parts)tris+=(p.geometry.index?p.geometry.index.count:p.geometry.attributes.position.count)/3;
   st.textContent=`${title}${preview?' (edited copy)':''} · ${Object.keys(groups).length} parts · ${Math.round(tris).toLocaleString()} triangles`;
   /* small objects (e.g. a mug): scale the truck-sized camera presets to the model */
@@ -871,9 +871,17 @@ function rigButtons(asset,parsed){
 }
 async function rigRun(asset,words){
   if(!asset)return;rigBtn.disabled=rigFlip.disabled=true;const was=st.textContent;st.textContent=(/character/i.test(words)?'Standing '+asset.title+' up as a character… ':'Rigging '+asset.title+'… ')+'(runs on ModelForge, no cost; big models take up to a minute)';
-  const post=async(p,b)=>{const r=await fetch(p,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-MF':'1'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j;};
+  const post=async(p,b)=>{const r=await fetch(p,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-MF':'1'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));if(!r.ok){const err=new Error(j.error||('HTTP '+r.status));err.status=r.status;err.body=j;throw err;}return j;};
+  const adoptSha=sha=>{if(!sha)return asset.sha256;asset.sha256=sha;if(activeAsset&&activeAsset.source===asset.source&&activeAsset.id===asset.id)activeAsset.sha256=sha;return sha;};
+  const refreshSha=async()=>{const r=await fetch('/api/corrections?'+new URLSearchParams({source:asset.source,modelId:asset.id}),{credentials:'same-origin',cache:'no-store'});const j=await r.json().catch(()=>({}));return adoptSha(j.model?.sha256);};
+  const postRig=async()=>{let body={source:asset.source,modelId:asset.id,sourceSha256:asset.sha256,instructions:words,requestId:crypto.randomUUID()};
+    try{return await post('/api/corrections',body);}
+    catch(e){if(e.status!==409||!/version changed|source changed|changed since/i.test(e.message||''))throw e;
+      st.textContent='The model version updated. Trying Rig it again on the current file…';
+      if(e.body?.currentSha256)adoptSha(e.body.currentSha256);else await refreshSha();
+      return await post('/api/corrections',{...body,sourceSha256:asset.sha256,requestId:crypto.randomUUID()});}};
   try{
-    const j=await post('/api/corrections',{source:asset.source,modelId:asset.id,sourceSha256:asset.sha256,instructions:words,requestId:crypto.randomUUID()}),c=j.correction,rep=c?.report||{};
+    const j=await postRig(),c=j.correction,rep=c?.report||{};
     if(c?.state!=='preview_ready'){st.textContent='Not rigged: '+((rep.notDone||[]).map(d=>d.reason).join(' ')||'nothing was changed.');rigBtn.disabled=false;return;}
     if(rep.gatesPassed===false){const bad=(rep.checks||[]).filter(x=>x.pass===false).map(x=>x.name).join(', ');st.textContent='Rigged copy failed a check ('+bad+'), so it was not saved. Nothing changed.';rigBtn.disabled=rigFlip.disabled=false;return;}
     const a=await post('/api/corrections/accept',{id:c.id});
@@ -892,6 +900,8 @@ let GROUPS={},loadedOnce=false,FITK=1;
 function groupName(o){let n=o.name||'';let p=o;while(p&&p!==root){if(/^wheel_[FR][LR]$/.test(p.name))return p.name;p=p.parent;}
   n=n.replace(/_[0-9a-f]{6}$/,'').replace(/_\d+$/,'');return n||'part';}
 function buildList(){const el=document.getElementById('parts');el.innerHTML='';for(const k of Object.keys(GROUPS).sort()){const d=document.createElement('div');d.dataset.k=k;d.innerHTML=`<span>${k}</span><span class="mono">${GROUPS[k].length}</span>`;d.onclick=()=>pick(k);el.appendChild(d);}}
+function grainMap(){const w=64,d=new Uint8Array(w*w*4);for(let i=0;i<w*w;i++){const n=228+((i*17+i*i*3)&15);d[i*4]=d[i*4+1]=d[i*4+2]=n;d[i*4+3]=255;}const t=new THREE.DataTexture(d,w,w,THREE.RGBAFormat);t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;}
+function ensurePaintableBase(meshes){for(const p of meshes){const list=Array.isArray(p.material)?p.material:[p.material];const out=list.map(m=>{if(!m)return m;const std=(m.isMeshStandardMaterial||m.isMeshPhysicalMaterial)?m:new THREE.MeshStandardMaterial({color:m.color?m.color.clone():new THREE.Color(0xc4b6a6),roughness:0.7,metalness:0,map:m.map||null,normalMap:m.normalMap||null,roughnessMap:m.roughnessMap||null,transparent:!!m.transparent,opacity:m.opacity??1,side:m.side,name:m.name||'paintable'});if(!std.map){std.map=grainMap();if(!m.color)std.color.set(0xc4b6a6);}return std;});p.material=Array.isArray(p.material)?out:out[0];p.userData.mat=p.material;}}
 function setMode(m){mode=m;document.getElementById('clay').classList.toggle('on',m==='clay');document.getElementById('mats').classList.toggle('on',m==='mats');applyMode();}
 function applyMode(){for(const p of parts){p.material=mode==='clay'?CLAY:p.userData.mat;}   /* the picked part glows (looks overlay), so its own look stays visible */scene.traverse(o=>{if(o.material&&'wireframe' in o.material)o.material.wireframe=wire;});}
 /* badge layer: badge__ nodes (emblems, logos, brand script, grille badges, plate text). On by default; a game export removes them. */

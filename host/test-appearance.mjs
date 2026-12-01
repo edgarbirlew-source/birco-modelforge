@@ -42,6 +42,9 @@ test('look model: finishes, colours, names, packing', () => {
   const glass = resolveLook(base, { opacity: 0.3 }); assert.ok(glass.transparent); assert.equal(glass.keepMap, true);
   assert.ok(resolveLook(base, { tint: 1 }).color[0] < 0.05);
   assert.equal(finishOf('make the mirror chrome instead of painted'), 'chrome');
+  assert.equal(finishOf('fur'), 'fur'); assert.equal(finishOf('a skin finish'), 'skin');
+  const fur = resolveLook(base, { finish: 'fur' }); assert.equal(fur.metal, 0); assert.ok(fur.rough >= 0.75);
+  const skin = resolveLook(base, { finish: 'skin' }); assert.equal(skin.metal, 0); assert.ok(skin.rough > 0.3 && skin.rough < 0.6); assert.ok(skin.clearcoat > 0);
   assert.equal(alikeKey('wheel_front_l'), alikeKey('wheel_rear_r'));
   assert.equal(niceName('wheel_front_l'), 'Wheel front left');
   const t = [5, 1, 900, 70000, 2, 3]; assert.deepEqual(unpackTris(packTris(t)), [...new Set(t)].sort((a, b) => a - b));

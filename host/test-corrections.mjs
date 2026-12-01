@@ -55,7 +55,8 @@ test('signed-in ModelForge performs an isolated edit, preserves source and refus
  const post=(b,header, stringify=true)=>fetch(url+'/api/corrections',{method:'POST',headers:{Cookie,...(header?{'X-MF':'1'}:{}),'Content-Type':'application/json'},body:stringify?JSON.stringify(b):b});
  assert.deepEqual((await (await get()).json()).model,{source:'library',id:'test_v3',title:'Chip test fixture',sha256:sha,version:0});
  assert.equal((await post(row,false)).status,403);
- assert.equal((await post({...row,sourceSha256:'a'.repeat(64)},true)).status,409);
+ const stale=await post({...row,sourceSha256:'a'.repeat(64)},true); assert.equal(stale.status,409);
+ const staleJ=await stale.json(); assert.equal(staleJ.error,'The model version changed. Reload before running an edit.'); assert.equal(staleJ.currentSha256,sha);
  assert.equal((await post({...row,modelId:'../server'},true)).status,404);
  assert.equal((await post({...row,instructions:' '},true)).status,400);
  assert.equal((await post('x'.repeat(30500),true,false)).status,413);

@@ -64,12 +64,27 @@ function meanLum(mesh, tex) {
 export class OutfitPanel {
   constructor(el, { status, post, orig, assign, changed } = {}) { this.el = el; this.changed = changed || (() => {}); this.status = status || (() => {}); this.post = post; this.orig = orig || (m => m.material); this.assign = assign || ((m, mat) => { m.material = mat; }); this.root = null; this.choice = {}; this.colors = {}; this.options = {}; }
   detach() { this.root = null; this.scalp = null; this._skin = null; this.options = {}; this.choice = {}; this.colors = {}; if (this.el) { this.el.hidden = true; this.el.textContent = ''; } }
+  /* Always show the Closet panel, even on animals and props, so the Workbench tools stay the same (Edgar 2026-11-30). */
+  showClosed(msg) {
+    const el = this.el; if (!el) return;
+    el.textContent = ''; el.hidden = false;
+    const h = document.createElement('div'); h.className = 'outfit-head'; h.textContent = 'Dress room';
+    const p = document.createElement('p'); p.className = 'note'; p.textContent = msg;
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Make it a character';
+    b.title = 'Stand a four-legged animal up and rig it as a person so hair, clothes and glasses fit. Free, no GPU; saves a new version and keeps the original.';
+    b.onclick = () => document.getElementById('standup')?.click();
+    el.append(h, p, b);
+  }
   /* root: the loaded avatar scene; wardrobeUrl: optional GLB with more choices; asset: {source,id,sha256} for saving */
   /* sharedUrl: the shared closet (Cohen's pieces, fitted to any humanoid) - see mf-dress.js */
   async attach(root, { wardrobeUrl = null, closetUrl = null, sharedUrl = null, loader = null, asset = null, saved = null } = {}) {
     this.detach(); this.fitter = null; this.mode = 'layers';
     if (!isLayered(root)) {
-      if (!sharedUrl || !loader || !isHumanoid(root)) return false;
+      if (!sharedUrl || !loader || !isHumanoid(root)) {
+        this.root = root; this.asset = asset;
+        this.showClosed('This model is not a person-shaped character yet, so clothes are not fitted. Use Make it a character (Model row) to stand it up and open the dress room. The original is kept.');
+        return false;
+      }
       this.mode = 'dress'; try { splitLayers(root); } catch (e) { this.status('This model could not be split into layers: ' + e.message); }
     }
     this.root = root; this.asset = asset; this.loader = loader;
