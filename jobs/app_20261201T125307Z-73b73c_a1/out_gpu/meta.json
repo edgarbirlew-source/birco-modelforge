@@ -1,0 +1,92 @@
+{
+ "job": {
+  "id": "app_20261201T125307Z-73b73c_a1",
+  "model": "hunyuan3d_2",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261201T125307Z-73b73c: owner's instruction \"make an office open-plan workstation pod of four desks with low fabric privacy panels and cable spine, real-world size about 3 m by 3 m, 1.2 m panel height, photorealistic office materials white laminate, grey fabric, aluminum\". Owner-uploaded photos; the first is the input.",
+  "app_build": {
+   "id": "20261201T125307Z-73b73c",
+   "name": "Office Workstation Pod",
+   "kind": "object",
+   "purpose": "office open-plan scenery, photorealistic materials",
+   "instruction": "make an office open-plan workstation pod of four desks with low fabric privacy panels and cable spine, real-world size about 3 m by 3 m, 1.2 m panel height, photorealistic office materials white laminate, grey fabric, aluminum",
+   "size": {
+    "length_m": 3,
+    "basis": "owner said about 3 m by 3 m, 1.2 m panel height, not measured"
+   },
+   "faces": 300000,
+   "views": null,
+   "attempt": 1,
+   "type": "model",
+   "material": null,
+   "rig": null,
+   "folder": "PDF 19 Architectural Specialty Interiors/Office",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T125307Z-73b73c&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T125307Z-73b73c&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T125307Z-73b73c&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T125307Z-73b73c&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":14.4333263514}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":14.4333263514}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":14.4333263514,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [
+  "COMMUNITY: graphql create: no instances available (NVIDIA GeForce RTX 3090: graphql: There are no longer any instances available with the requested specifications. Please "
+ ],
+ "cloud": "SECURE",
+ "pod_id": "nn89ja8qioytt1",
+ "gpu": "NVIDIA RTX A5000",
+ "usd_per_hour": 0.27,
+ "job_uploaded_s": 34.6,
+ "device": "NVIDIA RTX A5000",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2/hunyuan3d-dit-v2-0",
+ "model_load_s": 69.4,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 101.3,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 684498,
+  "faces": 1369016,
+  "watertight": true,
+  "components": 1
+ },
+ "reduced_faces": 300000,
+ "texture_s": 190.7,
+ "texture_from": "the photo",
+ "pod_total_s": 585.6,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 630.1,
+ "cost_usd_estimate": 0.0473,
+ "finished_utc": "2026-12-01T13:16:30Z"
+}

@@ -1,0 +1,57 @@
+{
+ "id": "app_20261201T125307Z-73b73c_a1",
+ "model": "hunyuan3d_2",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261201T125307Z-73b73c: owner's instruction \"make an office open-plan workstation pod of four desks with low fabric privacy panels and cable spine, real-world size about 3 m by 3 m, 1.2 m panel height, photorealistic office materials white laminate, grey fabric, aluminum\". Owner-uploaded photos; the first is the input.",
+ "app_build": {
+  "id": "20261201T125307Z-73b73c",
+  "name": "Office Workstation Pod",
+  "kind": "object",
+  "purpose": "office open-plan scenery, photorealistic materials",
+  "instruction": "make an office open-plan workstation pod of four desks with low fabric privacy panels and cable spine, real-world size about 3 m by 3 m, 1.2 m panel height, photorealistic office materials white laminate, grey fabric, aluminum",
+  "size": {
+   "length_m": 3,
+   "basis": "owner said about 3 m by 3 m, 1.2 m panel height, not measured"
+  },
+  "faces": 300000,
+  "views": null,
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 19 Architectural Specialty Interiors/Office",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T125307Z-73b73c&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T125307Z-73b73c&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T125307Z-73b73c&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T125307Z-73b73c&n=3"
+   }
+  ]
+ }
+}
