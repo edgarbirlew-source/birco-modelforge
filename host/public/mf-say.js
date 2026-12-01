@@ -188,6 +188,29 @@ export function attachSay(el, root, { THREE, clips = [], getMixer, stopAnims, mo
     if (act) { act.fadeOut(0.3); const a = act; setTimeout(() => a.stop(), 350); act = null; }
     $('#say-go').textContent = '🔊 Say';
   }
+  /* A line can take a while (the engine may be waking). The server keeps making it even if this page goes to the
+     background; here we ask again (same line = same job) until it is ready, and wait for the page to be visible again
+     if the phone cut the request off. Waking/no-answer errors are retried for about 90 s. */
+  const visible = () => document.visibilityState === 'visible' ? null : new Promise(z => { const f = () => { if (document.visibilityState === 'visible') { document.removeEventListener('visibilitychange', f); z(); } }; document.addEventListener('visibilitychange', f); });
+  async function sayFetch(body) {
+    const t0 = Date.now(), secs = () => Math.round((Date.now() - t0) / 1000); let fails = 0, wakeFrom = 0;
+    for (;;) {
+      let r = null, hid = document.visibilityState !== 'visible';
+      try { r = await fetch('/api/say', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-MF': '1' }, body }); } catch (e) { r = null; }
+      if (r && r.status === 200) return r;
+      if (r && r.status === 202) { fails = 0; wakeFrom = 0; msg(`Still working on it… ${secs()} s (it keeps going if you leave the page)`); await new Promise(z => setTimeout(z, 1500)); continue; }
+      const j = r ? await r.json().catch(() => ({})) : {};
+      const waking = r && (r.status === 502 || r.status === 503 || r.status === 504) && !/not switched on|not set/i.test(j.error || '');
+      if (r && !waking) throw new Error(j.error || 'Could not make the voice.');
+      if (hid || document.visibilityState !== 'visible') { msg('Still working… (paused while the page was in the background)'); await visible(); continue; }
+      if (waking) { wakeFrom = wakeFrom || Date.now(); if (Date.now() - wakeFrom > 90e3) throw new Error('Our voice engine is not answering right now. Try again in a few minutes.'); msg(`Waking the voice engine… ${secs()} s`); await new Promise(z => setTimeout(z, 3000)); continue; }
+      if (++fails > 6) throw new Error('The connection keeps dropping. Check the signal, then tap Say again (the line is kept if it was made).');
+      msg(`Connection dropped. Trying again… (${fails})`); await new Promise(z => setTimeout(z, 1000 * fails));
+    }
+  }
+  /* keep our engine warm while this page is open and visible (a light ping every 4 minutes) */
+  const ping = () => { if (document.visibilityState === 'visible' && st?.engines?.mf?.ready) fetch('/api/voice/wake', { credentials: 'same-origin' }).catch(() => { }); };
+  setTimeout(ping, 3000); const warm = setInterval(ping, 4 * 60e3); document.addEventListener('visibilitychange', ping);
   async function go() {
     if (src) return stop();
     const text = $('#say-text').value.trim(); if (!text) return msg('Type what he should say first.');
@@ -195,8 +218,7 @@ export function attachSay(el, root, { THREE, clips = [], getMixer, stopAnims, mo
     $('#say-go').disabled = true; msg(vOf(cur.voice)?.engine === 'mf' ? 'Making his voice on our engine… (the first line after a quiet spell takes longer)' : 'Making his voice…');
     let buf;
     try {
-      const r = await fetch('/api/say', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-MF': '1' }, body: JSON.stringify({ text, model, voice: cur.voice || undefined, speed: cur.speed, pitch: cur.pitch }) });
-      if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'Could not make the voice.');
+      const r = await sayFetch(JSON.stringify({ text, model, voice: cur.voice || undefined, speed: cur.speed, pitch: cur.pitch, wait: 20 }));
       const cached = r.headers.get('X-MF-Cached') === '1';
       buf = await ctx.decodeAudioData(await r.arrayBuffer()); box.dataset.dur = buf.duration.toFixed(3); box.dataset.cached = cached ? '1' : '0'; msg(cached ? 'Saying it (he has said this before, so it cost nothing).' : 'Saying it.');
     } catch (e) { msg(e.message); return; } finally { $('#say-go').disabled = false; }
@@ -223,5 +245,5 @@ export function attachSay(el, root, { THREE, clips = [], getMixer, stopAnims, mo
     src.start(); $('#say-go').textContent = '■ Stop'; tick();
   }
   $('#say-go').onclick = go; $('#say-text').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } };
-  return { stop, el: box };
+  return { stop: () => { stop(); clearInterval(warm); document.removeEventListener('visibilitychange', ping); }, el: box };
 }

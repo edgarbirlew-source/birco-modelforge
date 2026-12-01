@@ -20,10 +20,19 @@ MAX_BODY = 8 * 1024 * 1024
 MAX_MEDIA = 210 * 1024 * 1024
 MAX_EXTRACT_S = 600
 MAX_CHARS = 400
-os.environ.setdefault("OMP_NUM_THREADS", str(os.cpu_count() or 4))
+def _cpus():   # the container's real CPU share (cgroup quota), not the host's core count: too many threads crawl
+    try:
+        q, per = open("/sys/fs/cgroup/cpu.max").read().split()[:2]
+        if q != "max": return max(1, int(-(-int(q) // int(per))))
+    except Exception: pass
+    return os.cpu_count() or 4
+
+
+THREADS = int(os.environ.get("MF_VOICE_THREADS") or min(_cpus(), 8))
+os.environ["OMP_NUM_THREADS"] = str(THREADS); os.environ["MKL_NUM_THREADS"] = str(THREADS)
 
 import torch, torchaudio  # noqa: E402
-torch.set_num_threads(int(os.environ.get("MF_VOICE_THREADS", os.cpu_count() or 4)))
+torch.set_num_threads(THREADS)
 from chatterbox.tts_turbo import ChatterboxTurboTTS  # noqa: E402
 
 MODEL_NAME = "chatterbox-nano"
@@ -43,7 +52,6 @@ def _load():
     print(f"voice engine: {MODEL_NAME} loaded in {time.time() - t0:.1f}s", flush=True)
 
 
-threading.Thread(target=_load, daemon=True).start()
 
 
 def need_model():
@@ -101,6 +109,7 @@ def tempo_chain(t):
 
 def synth(text, ref_b64, speed, pitch):
     need_model()
+    torch.set_num_threads(THREADS)
     with lock:
         model.conds = voice_for(ref_b64)
         t = time.time()
@@ -261,7 +270,10 @@ class H(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    print(f"voice engine listening on [::]:{PORT}", flush=True)
     import socket
     class S(ThreadingHTTPServer): address_family = socket.AF_INET6
-    S(("::", PORT), H).serve_forever()
+    srv = S(("::", PORT), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()   # answer /healthz and /extract at once
+    print(f"voice engine listening on [::]:{PORT}, {THREADS} threads", flush=True)
+    _load()   # the model loads on the main thread, as before 2026-11-30 8 PM (loading it on a side thread made lines crawl)
+    threading.Event().wait()

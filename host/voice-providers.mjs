@@ -97,7 +97,7 @@ export const engine = {
   id: 'mf', label: 'ModelForge', speed: [0.5, 2.0], pitch: true,
   ready: () => !!engineUrl() && !!engineKey(),
   async speak({ text, sample, speed = 1, pitch = 0 }, { fetchImpl = fetch } = {}) {
-    const r = await engFetch(fetchImpl, '/tts', { text, ref_b64: sample ? sample.toString('base64') : null, speed, pitch }, 180000);
+    const r = await engFetch(fetchImpl, '/tts', { text, ref_b64: sample ? sample.toString('base64') : null, speed, pitch }, 300000);
     const gen = +r.headers.get('X-MF-Gen-Seconds') || 0;
     return { audio: Buffer.from(await r.arrayBuffer()), mime: 'audio/mpeg', meta: { genSeconds: gen, audioSeconds: +r.headers.get('X-MF-Audio-Seconds') || 0, estUsd: engineCost(gen) } };
   },
