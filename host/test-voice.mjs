@@ -125,3 +125,15 @@ test('upload in parts: each part is kept, a retried part is harmless, the last o
   r = await part('up=bad&part=0&parts=1', Buffer.from('x')); assert.equal(r.code, 400);
   r = await part('up=u_0123456789abcdee&part=0&parts=1&type=text%2Fhtml', Buffer.from('x')); assert.equal(r.code, 415);
 });
+
+test('a slow line: the phone gets 202 and asks again; the line is made once and picked up (Edgar 2026-11-30 9:24 PM)', async () => {
+  process.env.MF_VOICE_ENGINE_URL = 'http://engine.internal:8080'; process.env.MF_VOICE_ENGINE_KEY = 'eng-test-key';
+  let tts = 0;
+  const slow = async (u, o = {}) => { if (u.endsWith('/healthz')) return new Response('{"ok":true}');
+    if (u.endsWith('/tts')) { tts++; await new Promise(z => setTimeout(z, 400)); return mp3(); } return new Response('{}'); };
+  const body = { text: 'A slow line ' + Date.now(), voice: 'ours', wait: 0.1 };
+  let r = await P('/api/say', body, slow); assert.equal(r.code, 202); assert.equal(r.out.pending, true);
+  r = await P('/api/say', body, slow); assert.equal(r.code, 202, 'still going, same job');
+  await new Promise(z => setTimeout(z, 500));
+  r = await P('/api/say', body, slow); assert.equal(r.code, 200); assert.equal(tts, 1, 'made once');
+});

@@ -78,6 +78,7 @@ const range = (engine) => PROVIDERS[engine]?.speed || [0.7, 1.2];
 const clamp = (x, lo, hi, d) => { const n = Number(x); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d; };
 const sid = s => createHash('sha256').update(s).digest('hex').slice(0, 40);
 
+const INFLIGHT = new Map(), PENDING = Symbol('pending');   // lines being made right now, by cache name
 const UP_RE = /^u_[0-9a-f]{16}$/, UP_CHUNK = 4 * 1024 * 1024 + 1024;
 async function saveExtract(x, length, type) {
   const id = 'x_' + randomUUID().replace(/-/g, '').slice(0, 12);
@@ -167,6 +168,14 @@ export async function handleSay(req, res, url, { json, send, fetchImpl = fetch }
       const id = legacy ? sid(v.providerId + '\n' + EL_MODEL + '\n' + text) : sid(JSON.stringify([v.engine, v.providerId || v.sampleSha || 'builtin', v.engine === 'el' ? EL_MODEL : 'nano', speed, pitch, text]));
       const file = join(DIR, id + '.mp3');
       try { const au = await readFile(file); return send(res, 200, au, { 'Content-Type': 'audio/mpeg', 'Content-Length': au.length, 'Cache-Control': 'private, max-age=86400', 'X-MF-Cached': '1', 'X-MF-Voice': v.key, 'X-MF-Speed': String(speed) }); } catch (e) { if (e.code !== 'ENOENT') console.error('say cache:', e.code); }
+      const sendAudio = (au, extra = {}) => send(res, 200, au, { 'Content-Type': 'audio/mpeg', 'Content-Length': au.length, 'Cache-Control': 'private, max-age=86400', 'X-MF-Voice': v.key, 'X-MF-Speed': String(speed), ...extra });
+      const waitFor = async job => {   // the line keeps being made even if the phone leaves; the phone asks again and picks it up
+        const w = Math.min(25, Math.max(0, +b.wait || 0));
+        const r = w ? await Promise.race([job.p, new Promise(z => setTimeout(() => z(PENDING), w * 1000))]) : await job.p;
+        if (r === PENDING) return json(res, 202, { pending: true, seconds: Math.round((Date.now() - job.at) / 1000) });
+        return sendAudio(r.audio, r.meta?.genSeconds ? { 'X-MF-Gen-Seconds': String(r.meta.genSeconds) } : {});
+      };
+      if (INFLIGHT.has(id)) return await waitFor(INFLIGHT.get(id));
       if (!P.ready()) return json(res, 503, { error: v.engine === 'el' ? 'The voice is not switched on yet: ELEVENLABS_API_KEY is not set on the ModelForge server (Railway).' : 'Our voice engine is not switched on yet (MF_VOICE_ENGINE_URL is not set on the server).' });
       if (v.engine === 'el') {
         if ((await since(3600e3, r => r.kind === 'line' && r.engine === 'el')).length >= LIMITS.elLinesPerHour) return json(res, 429, { error: 'That is a lot of new lines this hour. Wait a bit (lines he said before still play).' });
@@ -174,10 +183,16 @@ export async function handleSay(req, res, url, { json, send, fetchImpl = fetch }
         if (day + text.length > LIMITS.elCharsPerDay) return json(res, 429, { error: 'Today’s ElevenLabs allowance is used up. Lines he said before still play, or switch him to the ModelForge voice.' });
       } else if ((await since(3600e3, r => r.kind === 'line' && r.engine === 'mf')).length >= LIMITS.mfLinesPerHour) return json(res, 429, { error: 'That is a lot of new lines this hour. Wait a bit (lines he said before still play).' });
       let sample = null; if (v.engine === 'mf' && v.sample) { try { sample = await readFile(join(VDIR, v.sample)); } catch (e) { return json(res, 410, { error: 'This voice’s sample is missing. Make the voice again.' }); } }
-      const out = await P.speak({ text, voiceId: v.providerId, sample, speed, pitch }, opts);
-      await logUse({ kind: 'line', engine: v.engine, voice: v.key, model, chars: text.length, speed, pitch, ...out.meta });
-      try { await mkdir(DIR, { recursive: true, mode: 0o700 }); const t = join(DIR, '.' + randomUUID() + '.tmp'); await writeFile(t, out.audio); await rename(t, file); } catch (e) { console.error('say cache write:', e.code); }
-      return send(res, 200, out.audio, { 'Content-Type': 'audio/mpeg', 'Content-Length': out.audio.length, 'Cache-Control': 'private, max-age=86400', 'X-MF-Voice': v.key, 'X-MF-Speed': String(speed), ...(out.meta.genSeconds ? { 'X-MF-Gen-Seconds': String(out.meta.genSeconds) } : {}) });
+      const job = { at: Date.now() };
+      job.p = (async () => {
+        const out = await P.speak({ text, voiceId: v.providerId, sample, speed, pitch }, opts);
+        await logUse({ kind: 'line', engine: v.engine, voice: v.key, model, chars: text.length, speed, pitch, ...out.meta });
+        try { await mkdir(DIR, { recursive: true, mode: 0o700 }); const t = join(DIR, '.' + randomUUID() + '.tmp'); await writeFile(t, out.audio); await rename(t, file); } catch (e) { console.error('say cache write:', e.code); }
+        return out;
+      })();
+      job.p.catch(() => { }).finally(() => setTimeout(() => INFLIGHT.delete(id), 60e3).unref?.());
+      INFLIGHT.set(id, job);
+      return await waitFor(job);
     }
 
     if (p === '/api/voice/assign') {
