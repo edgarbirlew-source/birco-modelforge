@@ -1,0 +1,321 @@
+{
+ "source": "/home/runner/work/birco-modelforge/birco-modelforge/gj/jobs/app_20261130T232729Z-790f76_a1/out_gpu/app_model.glb",
+ "out": "/home/runner/work/birco-modelforge/birco-modelforge/work/parts_20261130T232729Z-790f76.glb",
+ "parts": {
+  "main_body": {
+   "triangles": 219062,
+   "surface_pct": 68.79
+  },
+  "part_01_middle": {
+   "triangles": 18305,
+   "surface_pct": 7.32
+  },
+  "part_02_bottom": {
+   "triangles": 8812,
+   "surface_pct": 4.36
+  },
+  "part_03_middle": {
+   "triangles": 4230,
+   "surface_pct": 3.3
+  },
+  "part_04_bottom": {
+   "triangles": 1540,
+   "surface_pct": 0.43
+  },
+  "part_05_middle": {
+   "triangles": 1807,
+   "surface_pct": 0.49
+  },
+  "part_06_bottom": {
+   "triangles": 1598,
+   "surface_pct": 0.43
+  },
+  "part_07_middle": {
+   "triangles": 1147,
+   "surface_pct": 0.36
+  },
+  "part_08_bottom": {
+   "triangles": 3480,
+   "surface_pct": 0.83
+  },
+  "part_09_bottom": {
+   "triangles": 1076,
+   "surface_pct": 0.35
+  },
+  "part_10_bottom": {
+   "triangles": 1144,
+   "surface_pct": 0.34
+  },
+  "part_11_bottom": {
+   "triangles": 2501,
+   "surface_pct": 0.49
+  },
+  "part_12_bottom": {
+   "triangles": 964,
+   "surface_pct": 0.3
+  },
+  "part_13_bottom": {
+   "triangles": 674,
+   "surface_pct": 0.29
+  },
+  "part_14_bottom": {
+   "triangles": 1024,
+   "surface_pct": 0.3
+  },
+  "part_15_middle": {
+   "triangles": 636,
+   "surface_pct": 0.28
+  },
+  "part_16_bottom": {
+   "triangles": 873,
+   "surface_pct": 0.28
+  },
+  "part_17_bottom": {
+   "triangles": 445,
+   "surface_pct": 0.23
+  },
+  "part_18_bottom": {
+   "triangles": 652,
+   "surface_pct": 0.27
+  },
+  "part_19_middle": {
+   "triangles": 592,
+   "surface_pct": 0.24
+  },
+  "part_20_bottom": {
+   "triangles": 1826,
+   "surface_pct": 0.42
+  },
+  "part_21_bottom": {
+   "triangles": 623,
+   "surface_pct": 0.24
+  },
+  "part_22_bottom": {
+   "triangles": 602,
+   "surface_pct": 0.25
+  },
+  "part_23_middle": {
+   "triangles": 1460,
+   "surface_pct": 0.47
+  },
+  "part_24_bottom": {
+   "triangles": 781,
+   "surface_pct": 0.23
+  },
+  "part_25_middle": {
+   "triangles": 726,
+   "surface_pct": 0.23
+  },
+  "part_26_bottom": {
+   "triangles": 916,
+   "surface_pct": 0.3
+  },
+  "part_27_middle": {
+   "triangles": 1273,
+   "surface_pct": 0.26
+  },
+  "part_28_middle": {
+   "triangles": 943,
+   "surface_pct": 0.22
+  },
+  "part_29_top": {
+   "triangles": 1249,
+   "surface_pct": 0.39
+  },
+  "part_30_middle": {
+   "triangles": 810,
+   "surface_pct": 0.17
+  },
+  "part_31_bottom": {
+   "triangles": 765,
+   "surface_pct": 0.17
+  },
+  "part_32_bottom": {
+   "triangles": 462,
+   "surface_pct": 0.16
+  },
+  "part_33_bottom": {
+   "triangles": 428,
+   "surface_pct": 0.15
+  },
+  "part_34_bottom": {
+   "triangles": 294,
+   "surface_pct": 0.15
+  },
+  "part_35_bottom": {
+   "triangles": 367,
+   "surface_pct": 0.15
+  },
+  "part_36_bottom": {
+   "triangles": 308,
+   "surface_pct": 0.14
+  },
+  "part_37_bottom": {
+   "triangles": 252,
+   "surface_pct": 0.14
+  },
+  "part_38_middle": {
+   "triangles": 374,
+   "surface_pct": 0.15
+  },
+  "part_39_middle": {
+   "triangles": 437,
+   "surface_pct": 0.14
+  },
+  "part_40_bottom": {
+   "triangles": 209,
+   "surface_pct": 0.13
+  },
+  "part_41_middle": {
+   "triangles": 204,
+   "surface_pct": 0.13
+  },
+  "part_42_middle": {
+   "triangles": 241,
+   "surface_pct": 0.13
+  },
+  "part_43_middle": {
+   "triangles": 568,
+   "surface_pct": 0.14
+  },
+  "part_44_middle": {
+   "triangles": 164,
+   "surface_pct": 0.12
+  },
+  "part_45_middle": {
+   "triangles": 302,
+   "surface_pct": 0.12
+  },
+  "part_46_middle": {
+   "triangles": 415,
+   "surface_pct": 0.12
+  },
+  "part_47_bottom": {
+   "triangles": 214,
+   "surface_pct": 0.12
+  },
+  "part_48_bottom": {
+   "triangles": 211,
+   "surface_pct": 0.12
+  },
+  "part_49_bottom": {
+   "triangles": 845,
+   "surface_pct": 0.29
+  },
+  "part_50_middle": {
+   "triangles": 336,
+   "surface_pct": 0.12
+  },
+  "part_51_bottom": {
+   "triangles": 354,
+   "surface_pct": 0.17
+  },
+  "part_52_bottom": {
+   "triangles": 221,
+   "surface_pct": 0.12
+  },
+  "part_53_middle": {
+   "triangles": 264,
+   "surface_pct": 0.12
+  },
+  "part_54_bottom": {
+   "triangles": 351,
+   "surface_pct": 0.12
+  },
+  "part_55_bottom": {
+   "triangles": 1837,
+   "surface_pct": 0.52
+  },
+  "part_56_middle": {
+   "triangles": 273,
+   "surface_pct": 0.12
+  },
+  "part_57_bottom": {
+   "triangles": 1325,
+   "surface_pct": 0.41
+  },
+  "part_58_bottom": {
+   "triangles": 201,
+   "surface_pct": 0.12
+  },
+  "part_59_bottom": {
+   "triangles": 129,
+   "surface_pct": 0.12
+  },
+  "part_60_bottom": {
+   "triangles": 377,
+   "surface_pct": 0.17
+  },
+  "part_61_middle": {
+   "triangles": 177,
+   "surface_pct": 0.11
+  },
+  "part_62_bottom": {
+   "triangles": 293,
+   "surface_pct": 0.12
+  },
+  "part_63_middle": {
+   "triangles": 194,
+   "surface_pct": 0.11
+  },
+  "part_64_bottom": {
+   "triangles": 128,
+   "surface_pct": 0.11
+  },
+  "part_65_middle": {
+   "triangles": 325,
+   "surface_pct": 0.1
+  },
+  "part_66_bottom": {
+   "triangles": 132,
+   "surface_pct": 0.12
+  },
+  "part_67_bottom": {
+   "triangles": 1831,
+   "surface_pct": 0.52
+  },
+  "part_68_bottom": {
+   "triangles": 158,
+   "surface_pct": 0.11
+  },
+  "part_69_bottom": {
+   "triangles": 716,
+   "surface_pct": 0.17
+  },
+  "part_70_bottom": {
+   "triangles": 218,
+   "surface_pct": 0.11
+  },
+  "part_71_bottom": {
+   "triangles": 489,
+   "surface_pct": 0.16
+  },
+  "part_72_middle": {
+   "triangles": 145,
+   "surface_pct": 0.11
+  },
+  "part_73_middle": {
+   "triangles": 109,
+   "surface_pct": 0.1
+  },
+  "part_74_bottom": {
+   "triangles": 300,
+   "surface_pct": 0.1
+  },
+  "part_75_bottom": {
+   "triangles": 124,
+   "surface_pct": 0.1
+  },
+  "part_76_middle": {
+   "triangles": 162,
+   "surface_pct": 0.1
+  }
+ },
+ "count": 77,
+ "triangles": 300000,
+ "seen_pct": 64.3,
+ "info": {
+  "parts_found": 76
+ },
+ "seconds": 733
+}
