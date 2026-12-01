@@ -1,0 +1,66 @@
+{
+ "id": "app_20261130T232729Z-790f76_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_0.png",
+  "back": "photo_1.png",
+  "right": "photo_3.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261130T232729Z-790f76: owner's instruction \"make an 1850s early industrial red-brick textile mill building, four stories with rows of tall arched multi-pane windows, a square stair tower with a small bell cupola, tall brick smokestack chimney at one end, slate roof, realistic sooty brick, granite sills and slate textures for PDF 15 Historical and Cultural > Early Industrial Mill Town 1850s\". Owner-uploaded photos; built from the front, back, right views together.",
+ "app_build": {
+  "id": "20261130T232729Z-790f76",
+  "name": "Textile Mill",
+  "kind": "building",
+  "purpose": "PDF 15 Historical and Cultural > Early Industrial Mill Town 1850s",
+  "instruction": "make an 1850s early industrial red-brick textile mill building, four stories with rows of tall arched multi-pane windows, a square stair tower with a small bell cupola, tall brick smokestack chimney at one end, slate roof, realistic sooty brick, granite sills and slate textures for PDF 15 Historical and Cultural > Early Industrial Mill Town 1850s",
+  "size": {
+   "length_m": 45,
+   "basis": "typical 1850s four-storey brick textile mill, about 8 bays long with end stair tower and chimney, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 0,
+   "back": 1,
+   "right": 3
+  },
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 15 Historical and Cultural/Early Industrial Mill Town 1850s",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T232729Z-790f76&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T232729Z-790f76&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T232729Z-790f76&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T232729Z-790f76&n=3"
+   }
+  ]
+ }
+}

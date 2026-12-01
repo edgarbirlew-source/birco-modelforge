@@ -1,0 +1,18 @@
+[    0.0] STATUS running unpacking job
+[    0.0] STATUS running waiting for job upload
+[   30.0] STATUS running unpacking job
+[   30.0] STATUS running installing Hunyuan3D-2
+[   30.0] $ git clone https://github.com/Tencent/Hunyuan3D-2 /hy && git -C /hy checkout f8db63096c8282cb27354314d896feba5ba6ff8a
+[   34.7] Cloning into '/hy'...
+fatal: unable to access 'https://github.com/Tencent/Hunyuan3D-2/': Could not resolve host: github.com
+
+[   34.7] Traceback (most recent call last):
+  File "/pod_job.py", line 202, in <module>
+    main()
+  File "/pod_job.py", line 109, in main
+    sh('git clone https://github.com/Tencent/Hunyuan3D-2 /hy && git -C /hy checkout %s' % commit)
+  File "/pod_job.py", line 57, in sh
+    raise RuntimeError('command failed (%d): %s' % (p.returncode, cmd))
+RuntimeError: command failed (128): git clone https://github.com/Tencent/Hunyuan3D-2 /hy && git -C /hy checkout f8db63096c8282cb27354314d896feba5ba6ff8a
+
+[   34.7] STATUS failed error

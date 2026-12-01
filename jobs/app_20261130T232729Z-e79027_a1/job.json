@@ -1,0 +1,68 @@
+{
+ "id": "app_20261130T232729Z-e79027_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_0.png",
+  "left": "photo_3.png",
+  "back": "photo_2.png",
+  "right": "photo_1.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261130T232729Z-e79027: owner's instruction \"make an 1850s early industrial cast-iron power loom, heavy cast-iron side frames, wooden warp beam and cloth roll, overhead belt pulley and flywheel, shuttle box and reed, partly woven cotton cloth, realistic dark painted cast iron, oiled steel and wood textures for PDF 15 Historical and Cultural > Early Industrial Mill Town 1850s\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261130T232729Z-e79027",
+  "name": "Cast-Iron Power Loom",
+  "kind": "object",
+  "purpose": "PDF 15 Historical and Cultural > Early Industrial Mill Town 1850s",
+  "instruction": "make an 1850s early industrial cast-iron power loom, heavy cast-iron side frames, wooden warp beam and cloth roll, overhead belt pulley and flywheel, shuttle box and reed, partly woven cotton cloth, realistic dark painted cast iron, oiled steel and wood textures for PDF 15 Historical and Cultural > Early Industrial Mill Town 1850s",
+  "size": {
+   "length_m": 2.2,
+   "basis": "typical 1850s cast-iron cotton power loom, about 2.2 m wide and 2 m tall, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 0,
+   "left": 3,
+   "back": 2,
+   "right": 1
+  },
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 15 Historical and Cultural/Early Industrial Mill Town 1850s",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T232729Z-e79027&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T232729Z-e79027&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T232729Z-e79027&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T232729Z-e79027&n=3"
+   }
+  ]
+ }
+}
