@@ -1,0 +1,111 @@
+{
+ "id": "cohen_talk_v1",
+ "title": "Cohen (fixed: hands, eyes, chin) · layers, all moves, voice",
+ "at": "2026-12-01T08:20:04.066Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A realistic scanned boy in a grey hoodie, black shorts and dark sneakers with believable head, neck and shoulder proportions, but the lower body (shorts, knees, socks and shoes) drifts from the reference and looks unfinished.",
+   "problems": [
+    {
+     "part": "Shorts length and shape",
+     "problem": "The shorts end at mid-thigh, not at the knee as in his photos. From the side and in Cheer they bulge out like a stiff box or flared skirt rather than hanging loose around the legs.",
+     "severity": "major"
+    },
+    {
+     "part": "Shorts hem",
+     "problem": "The hem is ragged and torn-looking, especially on the side and from below in Cheer. Uneven dark flaps hang off the bottom edge.",
+     "severity": "major"
+    },
+    {
+     "part": "Waistband",
+     "problem": "A thick dark band shows below the hoodie hem as a separate stacked layer above the shorts. It reads as a second garment rather than a closed elastic waistband sitting under the hoodie.",
+     "severity": "minor"
+    },
+    {
+     "part": "Socks",
+     "problem": "The socks rise well above the ankle and look like tall ankle boots. They should be low crew socks with a thin rolled cuff, and no cuff detail is visible.",
+     "severity": "major"
+    },
+    {
+     "part": "Sneakers",
+     "problem": "The shoes have an oversized, flared platform sole and read dark grey rather than low black sneakers. They look chunky and toy-like next to the slim realistic legs.",
+     "severity": "minor"
+    },
+    {
+     "part": "Knees (front and side)",
+     "problem": "Each knee has a hard ridge and crease line. From the side, the back of the knee and calf show an angular kink, so the legs look slightly tube-like and faceted instead of smoothly shaped.",
+     "severity": "minor"
+    },
+    {
+     "part": "Hoodie surface",
+     "problem": "The hoodie texture is blotchy and noisy, almost fur-like, with patchy light and dark areas on the front and back. This is especially visible in the close neck and shoulder shots.",
+     "severity": "minor"
+    },
+    {
+     "part": "Hands",
+     "problem": "The hands are small, with stiff, splayed fingers hanging at his sides, which looks unnatural for an idle pose.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Cohen's head, neck and shoulders now look right: the neck sits inside the hood with no stretching or tearing, and his overall slim build reads well. The lower body still needs work. The shorts are too short, boxy and ragged at the hem, and the socks look like tall boots instead of low crew socks. Fix the shorts length, hem and socks, ideally with the sneaker soles and knee creases too, before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A raw, uncleaned photogrammetry scan of a boy in a grey hoodie and black shorts.",
+   "problems": [
+    {
+     "part": "Neck",
+     "problem": "In profile view, the neck is unnaturally elongated, thin, and angled forward like a rigid column rather than seating naturally into the torso and hoodie collar.",
+     "severity": "major"
+    },
+    {
+     "part": "Knees and Legs",
+     "problem": "Leg geometry is visibly faceted, lumpy, and blocky, lacking natural anatomical contouring around the knee joints as seen in the side close-ups.",
+     "severity": "major"
+    },
+    {
+     "part": "Waist / Shorts / Interior",
+     "problem": "During the cheer animation, lifting the arms exposes hollow, gaping interior geometry and harsh black clipping between the hoodie hem and waistband.",
+     "severity": "major"
+    },
+    {
+     "part": "Hair",
+     "problem": "The hair is a dense, lumpy scan artifact with jagged, uneven edges around the scalp and ears rather than clean game-ready geo.",
+     "severity": "minor"
+    },
+    {
+     "part": "Clothing Mesh and Textures",
+     "problem": "The hoodie and shorts have muddy baked-in lighting, uneven scan lumps, and lack clean topology and material definition.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model still exhibits major scan-cleanup defects: an unnaturally stretched neck column in profile, severely faceted knee topology, and hollow interior gaps that break apart during movement."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A realistic, slim 12-year-old boy in a loose hoodie and shorts, matching the intended proportions and clothing style very well.",
+   "problems": [],
+   "summary": "The model looks clean and well-proportioned for a slim 12-year-old boy, with no visible holes, floating parts, or major anatomical errors. The neck, shoulders, and limbs are smooth and natural, and the clothing sits correctly on the body. All recent fixes (neck, hands, eye corners, leg skin, shoulder weights) appear to be implemented. This is ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "release": false,
+ "pictures": [
+  "cohen_talk_v1.jpg",
+  "extra 1_body_front_34_side_back.jpg",
+  "extra 2_neck_shoulders.jpg",
+  "extra 3_cheer_legs_shoes.jpg"
+ ]
+}
