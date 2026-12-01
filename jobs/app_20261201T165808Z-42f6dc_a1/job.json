@@ -1,0 +1,57 @@
+{
+ "id": "app_20261201T165808Z-42f6dc_a1",
+ "model": "hunyuan3d_2",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261201T165808Z-42f6dc: owner's instruction \"make a gym dumbbell rack two-tier with ten pairs of hex dumbbells, real-world size about 1.8 m long 0.6 m deep 0.8 m tall, photorealistic gym materials black steel, rubber-coated cast iron, chrome handles\". Owner-uploaded photos; the first is the input.",
+ "app_build": {
+  "id": "20261201T165808Z-42f6dc",
+  "name": "Dumbbell Rack",
+  "kind": "object",
+  "purpose": null,
+  "instruction": "make a gym dumbbell rack two-tier with ten pairs of hex dumbbells, real-world size about 1.8 m long 0.6 m deep 0.8 m tall, photorealistic gym materials black steel, rubber-coated cast iron, chrome handles",
+  "size": {
+   "length_m": 1.8,
+   "basis": "owner said about 1.8 m long, 0.6 m deep, 0.8 m tall, not measured"
+  },
+  "faces": 300000,
+  "views": null,
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 19 Architectural Specialty Interiors/Gym",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T165808Z-42f6dc&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T165808Z-42f6dc&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T165808Z-42f6dc&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T165808Z-42f6dc&n=3"
+   }
+  ]
+ }
+}

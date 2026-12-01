@@ -1,0 +1,90 @@
+{
+ "job": {
+  "id": "app_20261201T165808Z-42f6dc_a1",
+  "model": "hunyuan3d_2",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261201T165808Z-42f6dc: owner's instruction \"make a gym dumbbell rack two-tier with ten pairs of hex dumbbells, real-world size about 1.8 m long 0.6 m deep 0.8 m tall, photorealistic gym materials black steel, rubber-coated cast iron, chrome handles\". Owner-uploaded photos; the first is the input.",
+  "app_build": {
+   "id": "20261201T165808Z-42f6dc",
+   "name": "Dumbbell Rack",
+   "kind": "object",
+   "purpose": null,
+   "instruction": "make a gym dumbbell rack two-tier with ten pairs of hex dumbbells, real-world size about 1.8 m long 0.6 m deep 0.8 m tall, photorealistic gym materials black steel, rubber-coated cast iron, chrome handles",
+   "size": {
+    "length_m": 1.8,
+    "basis": "owner said about 1.8 m long, 0.6 m deep, 0.8 m tall, not measured"
+   },
+   "faces": 300000,
+   "views": null,
+   "attempt": 1,
+   "type": "model",
+   "material": null,
+   "rig": null,
+   "folder": "PDF 19 Architectural Specialty Interiors/Gym",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T165808Z-42f6dc&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T165808Z-42f6dc&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T165808Z-42f6dc&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T165808Z-42f6dc&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":13.4725027596}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":13.4725027596}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":13.4725027596,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "evcspuwdomx2is",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "usd_per_hour": 0.22,
+ "job_uploaded_s": 31.5,
+ "device": "NVIDIA GeForce RTX 3090",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2/hunyuan3d-dit-v2-0",
+ "model_load_s": 68.8,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 103.0,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 848403,
+  "faces": 1697210,
+  "watertight": true,
+  "components": 3
+ },
+ "reduced_faces": 300000,
+ "texture_s": 159.1,
+ "texture_from": "the photo",
+ "pod_total_s": 711.9,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 742.1,
+ "cost_usd_estimate": 0.0454,
+ "finished_utc": "2026-12-01T17:14:54Z"
+}
