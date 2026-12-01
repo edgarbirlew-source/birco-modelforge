@@ -1,0 +1,97 @@
+{
+ "job": {
+  "id": "app_20261201T153648Z-53aee3_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_0.png",
+   "back": "photo_2.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261201T153648Z-53aee3: owner's instruction \"make a daycare baby crib row of three compact wooden cribs with slatted sides, real-world size each about 1 m long 0.65 m wide 0.95 m tall, photorealistic daycare materials natural maple and white\". Owner-uploaded photos; built from the front, back views together.",
+  "app_build": {
+   "id": "20261201T153648Z-53aee3",
+   "name": "Daycare Crib Row",
+   "kind": "object",
+   "purpose": "daycare scene prop",
+   "instruction": "make a daycare baby crib row of three compact wooden cribs with slatted sides, real-world size each about 1 m long 0.65 m wide 0.95 m tall, photorealistic daycare materials natural maple and white",
+   "size": {
+    "length_m": 3.2,
+    "basis": "owner said each crib about 1 m long, 0.65 m wide, 0.95 m tall; three side by side with small gaps is about 3.2 m, not measured"
+   },
+   "faces": 300000,
+   "views": {
+    "front": 0,
+    "back": 2
+   },
+   "attempt": 1,
+   "type": "model",
+   "material": null,
+   "rig": null,
+   "folder": "PDF 19 Architectural Specialty Interiors/Daycare",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T153648Z-53aee3&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T153648Z-53aee3&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T153648Z-53aee3&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T153648Z-53aee3&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":13.5829761321}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":13.5829761321}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":13.5829761321,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "udqqeog8b3cul5",
+ "gpu": "NVIDIA RTX A4500",
+ "usd_per_hour": 0.19,
+ "job_uploaded_s": 33.7,
+ "device": "NVIDIA RTX A4500",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 114.0,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 118.8,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 796193,
+  "faces": 1593038,
+  "watertight": true,
+  "components": 1
+ },
+ "reduced_faces": 300000,
+ "texture_s": 485.4,
+ "texture_from": "front view",
+ "pod_total_s": 869.6,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 946.9,
+ "cost_usd_estimate": 0.05,
+ "finished_utc": "2026-12-01T16:11:24Z"
+}
