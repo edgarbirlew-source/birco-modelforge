@@ -1,0 +1,128 @@
+{
+ "id": "job-20261201T172051Z-58eade",
+ "title": "Hotel King Bed",
+ "at": "2026-12-01T17:36:10.724Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Reads clearly as a hotel king bed with a tall paneled upholstered headboard, walnut platform base and two walnut nightstands with lamps, but it has a detached floating fragment, a broken lamp shade, and no visible brass.",
+   "problems": [
+    {
+     "part": "Floating fragment left of the bed",
+     "problem": "A separate white tapered piece, apparently part of a lamp shade, floats in empty space well away from the model, far to the left of the left nightstand and beyond the foot of the bed. It is visible in the three-quarter and both side views.",
+     "severity": "major"
+    },
+    {
+     "part": "Left nightstand lamp shade",
+     "problem": "The shade is torn and incomplete, with a missing section, holes showing the dark interior, and brown speckle artifacts on the rim.",
+     "severity": "major"
+    },
+    {
+     "part": "Right nightstand lamp",
+     "problem": "There is a base or column but no shade, so the second lamp reads as a bottle-like object. This does not match the requested pair of lamps.",
+     "severity": "major"
+    },
+    {
+     "part": "Bed frame side rails",
+     "problem": "A thin white L-shaped strip runs down the side of the wooden base near the head end on both sides. It looks like a sheet edge or mesh piece clipping through the frame.",
+     "severity": "minor"
+    },
+    {
+     "part": "Headboard panel, pillows and nightstand edges",
+     "problem": "Scattered brown and dark speckles on the white upholstery and pillow edges, and white flecks on the walnut edges. These read as texture bleed or noise.",
+     "severity": "minor"
+    },
+    {
+     "part": "Materials overall",
+     "problem": "No brass is visible anywhere. The fabric is flat untextured grey rather than linen, so the result is not photorealistic as requested.",
+     "severity": "minor"
+    },
+    {
+     "part": "Lamp shade and body",
+     "problem": "The left lamp shade interpenetrates the headboard edge area. The pillows also pass into the headboard in the side views.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall layout and proportions of the bed, headboard and nightstands are good. However, a loose lamp-shade fragment floats away from the model, one lamp shade is broken, and the other lamp has no shade. Remove or reattach the stray piece, rebuild both lamps, clean up the texture speckling, and add the brass and linen materials before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "hotel king bed set",
+   "problems": [
+    {
+     "part": "floating geometry",
+     "problem": "detached floating mesh element in front of the bed",
+     "severity": "major"
+    },
+    {
+     "part": "bedside lamps",
+     "problem": "asymmetrical, corrupted shading, and missing lampshade on one side",
+     "severity": "major"
+    },
+    {
+     "part": "materials",
+     "problem": "flat textures with noisy edge artifacts",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Asset has floating stray geometry, broken lamp assets, and noisy texture artifacts that require fixing."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "This is a hotel king bed set with an upholstered headboard, two nightstands, and lamps, but with several visible issues.",
+   "problems": [
+    {
+     "part": "left lamp shade (floating)",
+     "problem": "Detached and floating in midair, not attached to lamp or nightstand.",
+     "severity": "major"
+    },
+    {
+     "part": "right lamp shade (floating)",
+     "problem": "Detached and floating in midair, not attached to lamp or nightstand.",
+     "severity": "major"
+    },
+    {
+     "part": "left lamp",
+     "problem": "Lamp shade is missing from lamp base; visible brown artifacts on lamp base and shade.",
+     "severity": "major"
+    },
+    {
+     "part": "right lamp",
+     "problem": "Lamp shade is missing from lamp base; visible brown artifacts on lamp base and shade.",
+     "severity": "major"
+    },
+    {
+     "part": "headboard and pillows",
+     "problem": "Brown speckling/artifacts visible on headboard and pillows, breaking photorealism.",
+     "severity": "minor"
+    },
+    {
+     "part": "nightstands",
+     "problem": "Brown speckling/artifacts visible on nightstands, breaking photorealism.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model has major issues with both lamp shades floating off the lamps and not attached to the nightstands, which must be fixed for a usable asset. There are also brown speckling artifacts on the lamps, headboard, pillows, and nightstands that detract from the photorealistic intent. Please reattach the lamp shades and clean up the surface artifacts before resubmitting."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "66b21a958803a9ad0e5056ba6f4fa2c5a5b00680d28c9fc001af0c745b7ff3e3",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
