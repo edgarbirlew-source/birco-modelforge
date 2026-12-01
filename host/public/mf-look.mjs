@@ -24,10 +24,12 @@ export const FINISHES = {
   film:   { label: 'Tinted film', metal: 0, rough: 0.05, clearcoat: 0, opacity: 0.78, tint: 0.7, solid: true },
   mirror: { label: 'Mirror lens', metal: 1, rough: 0.02, clearcoat: 0, opacity: 0.92, solid: true, color: '#9aa7b8' },
   rubber: { label: 'Rubber', metal: 0, rough: 0.95, clearcoat: 0, color: '#161616', solid: true },
+  fur:    { label: 'Fur',    metal: 0, rough: 0.84, clearcoat: 0.08, clearcoatRoughness: 0.6 },
+  skin:   { label: 'Skin',   metal: 0, rough: 0.46, clearcoat: 0.28, clearcoatRoughness: 0.35 },
 };
 /* Words that name a finish in a typed instruction ("make the mirror chrome", "rubber tyres", "brushed metal grille"). */
 export const FINISH_WORDS = { 'chrome wrap': 'wrap', 'chrome wrapped': 'wrap', chrome: 'chrome', chromed: 'chrome', 'chrome plated': 'chrome', 'brushed metal': 'metal', 'bare metal': 'metal', 'brushed aluminium': 'metal', 'brushed aluminum': 'metal', 'polished metal': 'chrome',
-  rubber: 'rubber', 'mirror tint': 'mirror', 'mirrored': 'mirror', 'tinted film': 'film', 'window film': 'film', 'clear glass': 'glass', satin: 'satin' };
+  rubber: 'rubber', 'mirror tint': 'mirror', 'mirrored': 'mirror', 'tinted film': 'film', 'window film': 'film', 'clear glass': 'glass', satin: 'satin', fur: 'fur', furred: 'fur', skin: 'skin', 'bare skin': 'skin' };
 export const FINISH_RE = new RegExp('\\b(' + Object.keys(FINISH_WORDS).sort((a, b) => b.length - a.length).map(w => w.replace(/ /g, '\\s+')).join('|') + ')\\b', 'i');
 export const finishOf = text => { const m = String(text || '').match(FINISH_RE); return m ? FINISH_WORDS[m[1].toLowerCase().replace(/\s+/g, ' ')] : null; };
 

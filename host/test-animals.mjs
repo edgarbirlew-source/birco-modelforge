@@ -61,6 +61,10 @@ test('options float on the 3D view (Edgar 2026-11-30): Workbench menu and Animal
   const dock = readFileSync('public/mf-dock.js', 'utf8'), wb = readFileSync('public/workbench/index.html', 'utf8'), an = readFileSync('public/animals/index.html', 'utf8');
   assert.ok(dock.includes('window.mfDock') && dock.includes('mfd-fly') && dock.includes('position:sticky'), 'dock: buttons on the view, tray over it, view pinned');
   for (const k of ['paint', 'closet', 'moves', 'face', 'look', 'view', 'model', 'fix', 'parts']) assert.ok(wb.includes(`key:'${k}'`), 'Workbench dock item ' + k);
+  assert.ok(wb.includes("disabled:false,title:$('wbcloset').title") && wb.includes("disabled:false,title:'Face: talk, smile, blink'"), 'Closet and Face stay enabled on every model');
+  assert.ok(wb.includes("['fur','Fur']") && wb.includes("['skin','Skin']"), 'Paint includes fur and skin finishes');
+  assert.ok(!wb.includes('Animals keep their real skin finish'), 'animal finishes are not greyed out');
+  assert.ok(wb.includes('postRig') && wb.includes('currentSha256') && wb.includes('ensurePaintableBase'), 'Rig it retries a stale version; untextured models get a paintable base');
   assert.ok(wb.includes('/mf-dock.js') && wb.includes('pin:true'), 'Workbench loads the dock and pins the view');
   for (const k of ['moves', 'faces', 'look', 'tex', 'stats', 'export', 'vers', 'fix']) assert.ok(an.includes(`it('${k}'`), 'Animal library dock item ' + k);
   assert.ok(an.includes('/mf-dock.js') && an.includes('tabs.hidden=true'), 'Animal library tabs move onto the view');
