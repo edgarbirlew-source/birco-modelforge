@@ -24,6 +24,11 @@ const SWATCHES = {
 const EMOJI_ID = { own: '💇', bald: '🧑‍🦲', beanie: '🧶', buzz: '💈', cap: '🧢', longsleeve: '👚', tank: '🎽', tshirt: '👕', shorts: '🩳', trousers: '👖', boots: '🥾', hightops: '👟', none: '🚫', glasses: '👓', sunglasses: '🕶️' };
 const EMOJI_WORD = [[/hoodie|jacket|coat|sweat/i, '🧥'], [/dress/i, '👗'], [/skirt/i, '👗'], [/short/i, '🩳'], [/trouser|jean|pant/i, '👖'], [/boot/i, '🥾'], [/sneaker|trainer|shoe/i, '👟'], [/sandal/i, '🩴'], [/hat|cap/i, '🧢'], [/beanie/i, '🧶'], [/sunglass/i, '🕶️'], [/glass/i, '👓'], [/tank|vest/i, '🎽'], [/shirt|top|tee/i, '👕'], [/hair/i, '💇'], [/bald/i, '🧑‍🦲']];
 const EMOJI_LAYER = { hair: '💇', top: '👕', bottoms: '👖', shoes: '👟', acc: '✨' };
+export async function photoForAI(file, max = 1024) {   /* a phone photo, made small enough to send: longest side 1024 px, JPEG */
+  const img = await createImageBitmap(file); const k = Math.min(1, max / Math.max(img.width, img.height));
+  const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return { mime: 'image/jpeg', data: c.toDataURL('image/jpeg', 0.85).split(',')[1] };
+}
 export function emojiFor(L, o) { return EMOJI_ID[o.id] || (EMOJI_WORD.find(([re]) => re.test(o.label || '')) || [])[1] || EMOJI_LAYER[L] || '👕'; }
 export const OUTFITS = [
   { e: '🧥', name: 'His own clothes', layers: {}, colors: {} },
@@ -305,8 +310,58 @@ export class OutfitPanel {
     }
     this.worn = p.name;
   }
+  /* My wardrobe: outfits kept on this device for this model, one emoji button each */
+  wardrobeKey() { return 'mfWardrobe:' + (this.asset || new URLSearchParams(location.search).get('model') || 'model'); }
+  wardrobe() { try { return JSON.parse(localStorage.getItem(this.wardrobeKey()) || '[]'); } catch { return []; } }
+  keepWardrobe(list) { try { localStorage.setItem(this.wardrobeKey(), JSON.stringify(list.slice(0, 40))); } catch {} }
+  saveToWardrobe(name) {
+    const layers = {}; for (const [L] of LAYERS) if (this.choice[L]) layers[L] = this.choice[L];
+    const top = (this.options.top || []).find(o => o.id === layers.top), list = this.wardrobe();
+    list.push({ e: top ? emojiFor('top', top) : '👕', name: name || 'Outfit ' + (list.length + 1), layers, colors: Object.fromEntries(Object.entries(this.colors).filter(([, v]) => v)) });
+    this.keepWardrobe(list); return list.at(-1);
+  }
+  /* Wardrobe on command: a photo or a few words go to ModelForge's AI readers, which pick this model's matching pieces */
+  async dressFrom({ picture, text, ai }) {
+    const options = {}; for (const [L] of LAYERS) if (this.options[L]?.length) options[L] = this.options[L].map(o => ({ id: o.id, label: o.label }));
+    const r = await fetch('/api/wardrobe/dress', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-MF': '1' }, body: JSON.stringify({ options, picture, text, ai }) });
+    const j = await r.json().catch(() => ({ error: 'The wardrobe did not answer (' + r.status + ').' }));
+    if (!r.ok || j.error) throw new Error(j.error || 'The wardrobe did not answer (' + r.status + ').');
+    const p = { e: picture ? '📸' : '💬', name: picture ? 'From your photo' : 'As asked', layers: j.layers || {}, colors: j.colors || {} };
+    this.wear(p); this.lastDressed = { ...p, name: j.understood || p.name, by: j.by }; return this.lastDressed;
+  }
   outfit() { const d = {}; for (const [L, opts] of Object.entries(this.options)) { const def = (opts.find(o => o.def) || opts[0]).id; if (this.choice[L] && this.choice[L] !== def) d[L] = this.choice[L]; }
     return { layers: d, colors: Object.fromEntries(Object.entries(this.colors).filter(([, v]) => v)) }; }
+  renderWardrobe(el) {
+    const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+    const box = mk('div', 'outfit-row wardrobe'); box.appendChild(mk('div', 'outfit-label', 'Wardrobe on command'));
+    const row = mk('div', 'outfit-opts');
+    const file = document.createElement('input'); file.type = 'file'; file.accept = 'image/*'; file.setAttribute('capture', 'environment'); file.hidden = true; file.className = 'wardrobe-file';
+    const snap = mk('button', 'outfit-emoji wardrobe-photo'); snap.type = 'button'; snap.innerHTML = '<span class="oe">📸</span><span class="on2">Wear from photo</span>'; snap.title = 'Take or pick a photo; the avatar wears what is in it';
+    const pickAi = document.createElement('select'); pickAi.className = 'wardrobe-ai'; pickAi.title = 'Which AI reads the photo';
+    for (const [v, t] of [['auto', 'Auto AI'], ['claude', 'Claude'], ['gemini', 'Gemini'], ['openai', 'OpenAI']]) { const o = document.createElement('option'); o.value = v; o.textContent = t; pickAi.appendChild(o); }
+    pickAi.value = this.wardrobeAi || 'auto'; pickAi.onchange = () => { this.wardrobeAi = pickAi.value; };
+    const say = document.createElement('input'); say.type = 'text'; say.className = 'wardrobe-text'; say.placeholder = 'or type: red hoodie, jeans and a cap'; say.maxLength = 400;
+    const go = mk('button', 'wardrobe-go', '👗 Dress me'); go.type = 'button';
+    const note = mk('div', 'wardrobe-note', this.lastDressed ? `${this.lastDressed.e} ${this.lastDressed.name}${this.lastDressed.by ? ' (read by ' + this.lastDressed.by + ')' : ''}` : '');
+    const run = async (args, btn) => { btn.disabled = true; note.textContent = args.picture ? 'Reading your photo…' : 'Reading…';
+      try { await this.dressFrom({ ...args, ai: this.wardrobeAi || 'auto' }); this.render(); this.status('Dressed: ' + this.lastDressed.name); }
+      catch (e) { note.textContent = e.message; this.status(e.message); } btn.disabled = false; };
+    snap.onclick = () => file.click();
+    file.onchange = async () => { const f = file.files?.[0]; if (!f) return; let pic; try { pic = await photoForAI(f); } catch { note.textContent = 'Could not read that photo.'; return; } run({ picture: pic, text: say.value.trim() }, snap); };
+    go.onclick = () => { if (!say.value.trim()) { say.focus(); note.textContent = 'Type what to wear, or use a photo.'; return; } run({ text: say.value.trim() }, go); };
+    say.onkeydown = e => { if (e.key === 'Enter') go.click(); };
+    row.append(snap, file, say, go, pickAi); box.append(row, note); el.appendChild(box);
+    /* My wardrobe */
+    const mine = this.wardrobe(), wr = mk('div', 'outfit-row my-wardrobe'); wr.appendChild(mk('div', 'outfit-label', `My wardrobe (${mine.length})`));
+    const ws = mk('div', 'outfit-opts');
+    mine.forEach((p, i) => { const b = mk('button', 'outfit-emoji'); b.type = 'button'; b.dataset.wardrobe = String(i); b.title = p.name; b.innerHTML = `<span class="oe"></span><span class="on2"></span>`; b.firstChild.textContent = p.e; b.lastChild.textContent = p.name;
+      b.classList.toggle('on', this.worn === 'w:' + i); b.onclick = () => { this.wear(p); this.worn = 'w:' + i; this.render(); this.status('Wearing: ' + p.name); };
+      const x = mk('button', 'wardrobe-del', '×'); x.type = 'button'; x.title = 'Remove ' + p.name; x.onclick = () => { const l = this.wardrobe(); l.splice(i, 1); this.keepWardrobe(l); this.worn = null; this.render(); };
+      const g = mk('span', 'wardrobe-item'); g.append(b, x); ws.appendChild(g); });
+    const keep = mk('button', 'wardrobe-keep', '⭐ Keep this outfit'); keep.type = 'button'; keep.title = 'Adds what he is wearing now to My wardrobe';
+    keep.onclick = () => { const p = this.saveToWardrobe(); this.worn = 'w:' + (this.wardrobe().length - 1); this.render(); this.status('Kept in My wardrobe: ' + p.name); };
+    ws.appendChild(keep); wr.appendChild(ws); el.appendChild(wr);
+  }
   render() {
     const el = this.el; if (!el) return; el.textContent = ''; el.hidden = false;
     const h = document.createElement('div'); h.className = 'outfit-head'; h.textContent = this.mode === 'dress' ? 'Dress room: add hair, clothes and glasses fitted to this body, or recolour its own clothes' : 'Outfit: swap or recolour each layer';
@@ -321,6 +376,7 @@ export class OutfitPanel {
         b.onclick = () => { this.wear(p); this.render(); this.status('Wearing: ' + p.name); }; bs.appendChild(b); }
       row.appendChild(bs); el.appendChild(row);
     }
+    if (Object.keys(this.options).some(L => L !== 'body' && L !== 'hands')) this.renderWardrobe(el);
     for (const [L, label] of LAYERS) {
       const opts = this.options[L]; if (!opts?.length) continue;
       const row = document.createElement('div'); row.className = 'outfit-row';

@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { handleConnect } from './connect.mjs'; // BIRCO-APPLINK-HUB v1 + BIRCO-ASK v1
 import { handleGen } from './gen.mjs'; // on-screen image to 3D (AI 3D pipeline step 1)
 import { handleCorrections, versionFileFor, libraryIdForPath } from './corrections.mjs';
+import { handleWardrobe } from './wardrobe.mjs'; // closet: dress from a photo or words with ModelForge's AI readers
 import { handleAppearance } from './appearance.mjs';
 import { handleTouchup } from './touchup.mjs';
 import { handleSay } from './say.mjs';
@@ -252,6 +253,12 @@ const HTTP_SERVER = http.createServer(async (req, res) => {
     if (!authed(req)) return json(res, 401, { error: 'Sign in to use the voice.' });
     if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
     return handleSay(req, res, url, { json, send });
+  }
+  if (path === '/api/wardrobe' || path.startsWith('/api/wardrobe/')) { // Workbench closet: wear what is in a photo (or typed), picked by Claude/Gemini/OpenAI
+    if (!authed(req)) return json(res, 401, { error: 'Sign in to use the wardrobe.' });
+    if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
+    try { return await handleWardrobe(req, res, url, { json }); }
+    catch (e) { console.error('wardrobe route:', e.message); if (!res.headersSent) return json(res, 500, { error: 'Something went wrong.' }); return; }
   }
   if (path === '/api/touchup' || path.startsWith('/api/touchup/')) { // Workbench Touch up: Fix skin, Smooth, Fill hole, saved as new versions (originals kept)
     if (!authed(req)) return json(res, 401, { error: 'Sign in to save touch-ups.' });
