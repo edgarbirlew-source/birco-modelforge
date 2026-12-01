@@ -19,8 +19,8 @@ export function attachSay(el, root, { THREE, clips = [], getMixer, stopAnims, mo
     <details class="say-new" id="say-new" hidden><summary>New voice</summary>
       <div class="say-tabs"><button type="button" class="say-b on" data-tab="rec">Record or upload</button><button type="button" class="say-b" data-tab="desc" id="say-tab-desc" hidden>Describe it</button></div>
       <div data-pane="rec" class="say-pane">
-        <div class="say-sub">Read anything out loud for 10 to 30 seconds in a quiet room, or pick a video or sound file with the person talking (up to 200 MB). Only you or someone who said yes.</div>
-        <div class="say-row2"><button type="button" class="say-b" id="say-rec">● Record</button><label class="say-b say-file">Video or sound file<input type="file" id="say-file" accept="video/*,audio/*,.mp4,.mov,.m4v,.webm,.m4a,.mp3,.wav" hidden></label><span id="say-len" class="say-sub"></span></div>
+        <div class="say-sub">Read anything out loud for 10 to 30 seconds in a quiet room, or pick a video or sound file of the person talking (any length, up to 200 MB; the clearest 10 to 30 seconds are picked for you). Only you or someone who said yes.</div>
+        <div class="say-row2"><button type="button" class="say-b" id="say-rec">● Record</button><label class="say-b say-file">Video<input type="file" id="say-file" accept="video/*,.mp4,.mov,.m4v,.webm" hidden></label><label class="say-b say-file">Sound file (MP3…)<input type="file" id="say-afile" accept="audio/*,audio/mpeg,audio/mp3,audio/mp4,audio/x-m4a,audio/wav,audio/aac,audio/ogg,.mp3,.m4a,.wav,.aac,.ogg,.opus,.flac" hidden></label><span id="say-len" class="say-sub"></span></div>
         <audio id="say-sample" controls hidden></audio>
         <div id="say-trim" class="say-pane" hidden>
           <div class="say-sub" id="say-trim-t"></div>
@@ -116,8 +116,10 @@ export function attachSay(el, root, { THREE, clips = [], getMixer, stopAnims, mo
     $('#say-len').textContent = 'Uploading 0%'; msg('Uploading and taking out the sound… (a long video takes a while)');
     const x = new XMLHttpRequest(); x.open('POST', '/api/voice/extract'); x.withCredentials = true;
     x.setRequestHeader('Content-Type', f.type || 'application/octet-stream'); x.setRequestHeader('X-MF', '1');
-    x.upload.onprogress = e => { if (e.lengthComputable) $('#say-len').textContent = e.loaded < e.total ? 'Uploading ' + Math.round(e.loaded / e.total * 100) + '%' : 'Taking out the sound…'; };
-    x.onerror = () => { $('#say-len').textContent = ''; msg('The upload stopped. Check the connection and try again.'); };
+    x.timeout = 20 * 60e3;
+    x.upload.onprogress = e => { if (e.lengthComputable) { $('#say-len').textContent = e.loaded < e.total ? 'Uploading ' + Math.round(e.loaded / e.total * 100) + '%' : 'Taking out the sound…'; if (e.loaded >= e.total) msg('Uploaded. Finding the clearest talking… (if the voice engine was asleep this can take up to a minute)'); } };
+    x.onerror = () => { $('#say-len').textContent = ''; msg('The upload stopped before it finished. Check the connection and try again.'); };
+    x.ontimeout = () => { $('#say-len').textContent = ''; msg('That took too long. Try a shorter clip or a better connection.'); };
     x.onload = () => {
       let j = {}; try { j = JSON.parse(x.responseText); } catch (e) { }
       if (x.status !== 200) { $('#say-len').textContent = ''; return msg(j.error || 'Could not take the sound out of that file.'); }
@@ -129,7 +131,8 @@ export function attachSay(el, root, { THREE, clips = [], getMixer, stopAnims, mo
     };
     x.send(f);
   }
-  $('#say-file').onchange = e => { const f = e.target.files?.[0]; if (f) upload(f); e.target.value = ''; };
+  const pickFile = e => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return msg('No file was picked. Tap the button again and choose a file.'); if (!f.size) return msg('That file is empty or the phone could not read it. Try saving it to the phone first.'); msg(`Got “${f.name}” (${(f.size / 1048576).toFixed(1)} MB). Uploading…`); upload(f); };
+  $('#say-file').onchange = pickFile; $('#say-afile').onchange = pickFile;
   $('#say-rec').onclick = async () => {
     if (rec) { rec.stop(); return; }
     if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return msg('This browser cannot record here. Upload a file instead.');

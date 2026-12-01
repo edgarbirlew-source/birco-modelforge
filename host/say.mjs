@@ -102,7 +102,7 @@ export async function handleSay(req, res, url, { json, send, fetchImpl = fetch }
       if (req.method !== 'POST') return json(res, 405, { error: 'Method not allowed.' });
       if (!PROVIDERS.mf.ready()) return json(res, 503, { error: 'Taking a voice out of a video needs our voice engine, which is not switched on yet.' });
       const type = String(req.headers['content-type'] || '').toLowerCase().split(';')[0], length = +req.headers['content-length'] || 0;
-      if (!/^(video|audio)\/[\w.+-]+$/.test(type) && type !== 'application/octet-stream') return json(res, 415, { error: 'That is not a video or audio file.' });
+      if (!/^(video|audio)\/[\w.+-]+$/.test(type) && !/^application\/(octet-stream|ogg|mp4)$/.test(type)) return json(res, 415, { error: 'That is not a video or audio file.' });
       if (!length) return json(res, 411, { error: 'The upload needs its size. Try again.' });
       if (length > MAX_MEDIA) return json(res, 413, { error: 'That file is too big (200 MB at most). Trim the video first.' });
       if ((await since(86400e3, r => r.kind === 'extract')).length >= LIMITS.extractsPerDay) return json(res, 429, { error: `That is ${LIMITS.extractsPerDay} uploads today. Try again tomorrow.` });

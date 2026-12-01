@@ -27,10 +27,28 @@ torch.set_num_threads(int(os.environ.get("MF_VOICE_THREADS", os.cpu_count() or 4
 from chatterbox.tts_turbo import ChatterboxTurboTTS  # noqa: E402
 
 MODEL_NAME = "chatterbox-nano"
-t0 = time.time()
-model = ChatterboxTurboTTS.from_pretrained(device="cpu", nano=True)
-DEFAULT_CONDS = model.conds
-print(f"voice engine: {MODEL_NAME} loaded in {time.time() - t0:.1f}s", flush=True)
+# the model loads in the background so the engine answers at once after a wake;
+# taking the sound out of a video or file (ffmpeg only) never waits for it
+model = None
+DEFAULT_CONDS = None
+model_ready = threading.Event()
+
+
+def _load():
+    global model, DEFAULT_CONDS
+    t0 = time.time()
+    model = ChatterboxTurboTTS.from_pretrained(device="cpu", nano=True)
+    DEFAULT_CONDS = model.conds
+    model_ready.set()
+    print(f"voice engine: {MODEL_NAME} loaded in {time.time() - t0:.1f}s", flush=True)
+
+
+threading.Thread(target=_load, daemon=True).start()
+
+
+def need_model():
+    if not model_ready.wait(600):
+        raise RuntimeError("The voice engine is still starting. Try again in a minute.")
 lock = threading.Lock()
 conds_cache = OrderedDict()  # sha256 of the sample -> Conditionals (the voice, ready to use)
 
@@ -53,6 +71,7 @@ def sample_to_wav(raw, path):
 
 
 def voice_for(ref_b64):
+    need_model()
     if not ref_b64:
         return DEFAULT_CONDS
     raw = base64.b64decode(ref_b64)
@@ -81,6 +100,7 @@ def tempo_chain(t):
 
 
 def synth(text, ref_b64, speed, pitch):
+    need_model()
     with lock:
         model.conds = voice_for(ref_b64)
         t = time.time()
@@ -191,7 +211,7 @@ class H(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/healthz":
-            return self.reply(200, {"ok": True, "model": MODEL_NAME, "voicesCached": len(conds_cache)})
+            return self.reply(200, {"ok": True, "model": MODEL_NAME, "loaded": model_ready.is_set(), "voicesCached": len(conds_cache)})
         self.reply(404, {"error": "not found"})
 
     def do_POST(self):
