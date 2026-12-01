@@ -1,0 +1,118 @@
+{
+ "id": "job-20261201T161941Z-ef4d59",
+ "title": "Squat Power Rack",
+ "at": "2026-12-01T16:57:17.803Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A black power rack with pull-up bar, J-hooks, a loaded barbell, plate storage horns and an adjustable incline bench; the overall layout matches the brief, but the surfaces look melted and noisy rather than photorealistic steel and rubber.",
+   "problems": [
+    {
+     "part": "Barbell shaft",
+     "problem": "The shaft between the collars has a streaky white/grey texture with jagged, aliased edges. It reads as a texture artifact, not polished or knurled steel, and is most obvious in the three-quarter and front views.",
+     "severity": "major"
+    },
+    {
+     "part": "Bench adjustment mechanism and frame lower uprights",
+     "problem": "White speckle and noise artifacts appear under the seat and around the backrest ladder and support. There are also scattered white flecks on the uprights and the left rear foot (side and rear views).",
+     "severity": "major"
+    },
+    {
+     "part": "Weight plates (barbell and storage horns)",
+     "problem": "Plate faces are lumpy and blotchy, with smeared, melted-looking relief instead of crisp rims, hubs and lettering. Edges are soft and uneven.",
+     "severity": "major"
+    },
+    {
+     "part": "Bolt heads and pin ends across the rack",
+     "problem": "Fastener heads and storage-pin and sleeve ends render as glaring flat white blobs. They do not read as metal hardware.",
+     "severity": "minor"
+    },
+    {
+     "part": "Overall materials",
+     "problem": "Powder-coated steel, rubber plates and bench upholstery all share almost the same flat black. There is little material separation, so the brief's photorealistic gym materials are not achieved.",
+     "severity": "minor"
+    },
+    {
+     "part": "Upright hole pattern",
+     "problem": "The punched hole rows on the uprights are irregular and smudged, with uneven spacing and blurry dots instead of clean, evenly spaced holes.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The rack, barbell, plates and bench are all present and correctly arranged, so the silhouette works. However, the surfaces show clear generation artifacts: a streaky white barbell shaft, white speckle noise on the bench mechanism and frame, and lumpy melted plates. Clean up the textures and geometry noise and give steel, rubber and upholstery distinct materials before releasing this."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "gym power rack with weight bench and barbell",
+   "problems": [
+    {
+     "part": "frame and uprights",
+     "problem": "soft, lumpy scan geometry and noisy white texture artifacts along adjustment holes",
+     "severity": "major"
+    },
+    {
+     "part": "barbell and mounts",
+     "problem": "barbell clips directly through uprights without distinct J-hooks or mounting brackets",
+     "severity": "major"
+    },
+    {
+     "part": "weight plates",
+     "problem": "uneven, melted surface geometry lacking crisp cylindrical form",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The asset exhibits heavy scanning artifacts, including noisy textures on hardware perforations, distorted plate geometry, and a barbell fused directly into the uprights without proper mounting."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This is a squat power rack with a bench, barbell, and weight plates, but the photorealism and material quality are lacking.",
+   "problems": [
+    {
+     "part": "weight plates",
+     "problem": "Surfaces are lumpy and lack the crisp, clean edges typical of real gym weights; details are muddy and not photorealistic.",
+     "severity": "major"
+    },
+    {
+     "part": "rack frame",
+     "problem": "Powder-coated steel material is too matte and lacks the subtle gloss and texture variation of real gym equipment; surface appears uneven in places.",
+     "severity": "minor"
+    },
+    {
+     "part": "bench padding",
+     "problem": "Bench surface is overly flat and lacks the subtle seams or texture of real gym upholstery.",
+     "severity": "minor"
+    },
+    {
+     "part": "bolts and fasteners",
+     "problem": "Bolts are oversized and visually inconsistent, detracting from realism.",
+     "severity": "minor"
+    },
+    {
+     "part": "overall model",
+     "problem": "General lack of sharpness and detail in all components, especially in the weights and frame, which reduces photorealism.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The model is structurally correct and reads clearly as a squat rack setup, but the materials and surface details fall short of photorealism. The weight plates in particular need sharper edges and more realistic surface detail. Improving the steel and rubber materials, as well as adding finer details to the bench and hardware, will help meet the intended quality."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "fba24ed9007d34bbbf1bc53fbcd104e98c5b524951e4d5afab907da4455885bd",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
