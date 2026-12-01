@@ -1,0 +1,103 @@
+{
+ "job": {
+  "id": "app_20261201T134558Z-77515b_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_1.png",
+   "left": "photo_3.png",
+   "back": "photo_2.png",
+   "right": "photo_0.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261201T134558Z-77515b: owner's instruction \"make a school classroom student desk and chair combo unit with book rack under seat, real-world size about 0.6 m wide 0.75 m deep 0.76 m tall, photorealistic school classroom materials maple laminate and blue powder-coated steel\". Owner-uploaded photos; built from the front, left, back, right views together.",
+  "app_build": {
+   "id": "20261201T134558Z-77515b",
+   "name": "School Desk Chair",
+   "kind": "object",
+   "purpose": "school classroom prop",
+   "instruction": "make a school classroom student desk and chair combo unit with book rack under seat, real-world size about 0.6 m wide 0.75 m deep 0.76 m tall, photorealistic school classroom materials maple laminate and blue powder-coated steel",
+   "size": {
+    "length_m": 0.75,
+    "basis": "owner said about 0.6 m wide, 0.75 m deep, 0.76 m tall, not measured"
+   },
+   "faces": 300000,
+   "views": {
+    "front": 1,
+    "left": 3,
+    "back": 2,
+    "right": 0
+   },
+   "attempt": 1,
+   "type": "model",
+   "material": null,
+   "rig": null,
+   "folder": "PDF 19 Architectural Specialty Interiors/School",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T134558Z-77515b&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T134558Z-77515b&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T134558Z-77515b&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T134558Z-77515b&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":14.2610257681}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":14.2610257681}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":14.2610257681,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [
+  "COMMUNITY: graphql create: no instances available (NVIDIA GeForce RTX 3090: graphql: There are no longer any instances available with the requested specifications. Please "
+ ],
+ "cloud": "SECURE",
+ "pod_id": "8fhyctxnucrrq6",
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "usd_per_hour": 0.89,
+ "job_uploaded_s": 34.5,
+ "device": "NVIDIA GeForce RTX 4090",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 183.6,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 72.1,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 697721,
+  "faces": 1395486,
+  "watertight": true,
+  "components": 2
+ },
+ "reduced_faces": 300000,
+ "texture_s": 579.5,
+ "texture_from": "front view",
+ "pod_total_s": 1258.5,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 1306.4,
+ "cost_usd_estimate": 0.323,
+ "finished_utc": "2026-12-01T14:21:11Z"
+}
