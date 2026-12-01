@@ -1,0 +1,133 @@
+{
+ "id": "job-20261201T110025Z-1bcb09",
+ "title": "Multideck Dairy Case",
+ "at": "2026-12-01T11:39:24.562Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A recognisable open multideck refrigerated case with white body, black base and five shelves, but it is spoiled by heavy surface-noise artifacts and looks too short for a 3.7 m dairy case.",
+   "problems": [
+    {
+     "part": "Both end/side panels (tall narrow views)",
+     "problem": "The entire side surfaces are covered in dense black and white speckle noise. This looks like z-fighting between overlapping panels or a broken glass/end-panel material. The interior shows through in a muddy, semi-transparent way.",
+     "severity": "major"
+    },
+    {
+     "part": "Shelf tops (three-quarter view, upper two shelves especially)",
+     "problem": "Black blotchy patches across the shelf surfaces suggest z-fighting or coincident faces between the shelf and a duplicate plane.",
+     "severity": "major"
+    },
+    {
+     "part": "Shelf front edges and right-hand shelf ends (front view)",
+     "problem": "The edges are noisy and speckled, and the right ends look jagged and uneven where they meet the side wall.",
+     "severity": "minor"
+    },
+    {
+     "part": "Back wall and well interior (three-quarter view)",
+     "problem": "Large dark smeared reflection blobs on the back panel and deck read as broken environment reflections rather than painted steel.",
+     "severity": "minor"
+    },
+    {
+     "part": "Overall proportions (front view)",
+     "problem": "Length is only about 1.1 times the height, where it should be roughly 1.75 times (3.7 m vs 2.1 m). The case reads as a short single unit rather than a long multideck run.",
+     "severity": "major"
+    },
+    {
+     "part": "Upper left interior (front view)",
+     "problem": "Unexplained round circular shapes near the top-left corner look like stray or misplaced geometry.",
+     "severity": "minor"
+    },
+    {
+     "part": "Canopy and shelf undersides",
+     "problem": "The requested LED light strips are not clearly visible. No emissive strips can be seen under the canopy or shelves.",
+     "severity": "minor"
+    },
+    {
+     "part": "Side panel outer face (three-quarter view)",
+     "problem": "The right end panel shows scattered black pixel noise and faint recessed rectangles, which is inconsistent with clean painted steel.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The basic form is right: a white open-front case on a black base with five shelves and a base deck. However, the end panels and shelves are covered in severe speckle or z-fighting noise, and the case looks far shorter than the specified 3.7 m length. Fix the overlapping surfaces and materials, correct the length, and add visible LED strips before it goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "commercial multideck open display refrigerator",
+   "problems": [
+    {
+     "part": "render / textures",
+     "problem": "Catastrophic noise and firefly artifacts covering the side panels in side views, indicating unconverged rendering or a corrupted texture map.",
+     "severity": "major"
+    },
+    {
+     "part": "shelves / interior",
+     "problem": "Severe black speckling, z-fighting artifacts, and distorted chrome-like mirror reflections instead of standard white painted/powder-coated metal.",
+     "severity": "major"
+    },
+    {
+     "part": "overall dimensions",
+     "problem": "The overall aspect ratio is nearly 1:1 in front elevation, falling well short of the requested 3.7 m length by 2.1 m height (which should be visibly wide, roughly 1.76:1).",
+     "severity": "minor"
+    },
+    {
+     "part": "side panel base",
+     "problem": "Unintended irregular geometry protrusion visible at the lower corner seam above the kick plate.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The asset suffers from severe rendering noise/texture corruption on the sides and harsh artifacting and unrealistic mirror materials on the interior shelves. Proportions also do not match the specified length-to-height ratio."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This model reads as a refrigerated multideck dairy case, but the materials and shelf details are not photorealistic and there are visible rendering artifacts.",
+   "problems": [
+    {
+     "part": "shelves (all)",
+     "problem": "Texture and material are noisy and speckled, lacking the clean, smooth, reflective look of real glass or painted steel. The shelves also appear to have inconsistent transparency and roughness, which breaks realism.",
+     "severity": "major"
+    },
+    {
+     "part": "side panels",
+     "problem": "Heavy noise and speckling on the glass and painted surfaces, which looks like a rendering or texture issue rather than intentional material detail.",
+     "severity": "major"
+    },
+    {
+     "part": "front and rear glass",
+     "problem": "The glass is overly opaque and noisy, not reading as clear glass. This reduces realism and makes it hard to see the interior.",
+     "severity": "major"
+    },
+    {
+     "part": "lighting",
+     "problem": "No visible LED light strips on the shelves, which are a key feature for photorealism and the intended use.",
+     "severity": "major"
+    },
+    {
+     "part": "overall materials",
+     "problem": "Painted white steel and black base lack realistic surface detail, with the white steel especially looking flat and noisy rather than smooth and reflective.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The overall shape and proportions are correct for a grocery store dairy case, but the materials and textures are not photorealistic and are marred by heavy noise and speckling. The glass should be much clearer, and the shelves need realistic materials and visible LED strips. Address these issues for a professional, photorealistic asset."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "d4c4257186018a2adeab1682da0f64e6152d2d47e9111f773ecc51809b035e31",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
