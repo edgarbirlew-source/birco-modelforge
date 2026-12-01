@@ -1,0 +1,100 @@
+{
+ "source": "/home/runner/work/birco-modelforge/birco-modelforge/gj/jobs/app_20261201T015511Z-d76195_a1/out_gpu/app_model.glb",
+ "out": "/home/runner/work/birco-modelforge/birco-modelforge/work/parts_20261201T015511Z-d76195.glb",
+ "parts": {
+  "bumper_front": {
+   "triangles": 4818,
+   "surface_pct": 1.47
+  },
+  "bumper_rear": {
+   "triangles": 4490,
+   "surface_pct": 1.7
+  },
+  "deck_lid": {
+   "triangles": 47173,
+   "surface_pct": 14.09
+  },
+  "door_left": {
+   "triangles": 18029,
+   "surface_pct": 5.4
+  },
+  "door_right": {
+   "triangles": 23215,
+   "surface_pct": 5.9
+  },
+  "front_fender_left": {
+   "triangles": 11423,
+   "surface_pct": 3.53
+  },
+  "front_fender_right": {
+   "triangles": 9517,
+   "surface_pct": 3.22
+  },
+  "hood": {
+   "triangles": 13717,
+   "surface_pct": 5.39
+  },
+  "hood_scoop": {
+   "triangles": 6606,
+   "surface_pct": 1.71
+  },
+  "interior": {
+   "triangles": 35324,
+   "surface_pct": 10.71
+  },
+  "nose_panel": {
+   "triangles": 4187,
+   "surface_pct": 1.36
+  },
+  "rear_quarter_left": {
+   "triangles": 8390,
+   "surface_pct": 2.25
+  },
+  "rear_quarter_right": {
+   "triangles": 7445,
+   "surface_pct": 2.0
+  },
+  "rear_window": {
+   "triangles": 1441,
+   "surface_pct": 0.25
+  },
+  "roof": {
+   "triangles": 14059,
+   "surface_pct": 4.01
+  },
+  "side_glass_left": {
+   "triangles": 342,
+   "surface_pct": 0.11
+  },
+  "side_glass_right": {
+   "triangles": 401,
+   "surface_pct": 0.05
+  },
+  "tail_panel": {
+   "triangles": 2870,
+   "surface_pct": 0.79
+  },
+  "trim_front_centre": {
+   "triangles": 184,
+   "surface_pct": 0.03
+  },
+  "trim_rear_left": {
+   "triangles": 183,
+   "surface_pct": 0.1
+  },
+  "underbody": {
+   "triangles": 86186,
+   "surface_pct": 35.96
+  }
+ },
+ "count": 21,
+ "triangles": 300000,
+ "seen_pct": 52.8,
+ "info": {
+  "front_low": true,
+  "axles": [],
+  "belt": 0.62,
+  "mirrors": 0
+ },
+ "seconds": 1149
+}
