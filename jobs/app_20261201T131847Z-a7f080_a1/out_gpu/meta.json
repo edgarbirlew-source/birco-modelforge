@@ -1,0 +1,90 @@
+{
+ "job": {
+  "id": "app_20261201T131847Z-a7f080_a1",
+  "model": "hunyuan3d_2",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261201T131847Z-a7f080: owner's instruction \"make an office conference room table with ten mesh task chairs and central power data box, real-world size table about 4 m long 1.2 m wide 0.74 m tall, photorealistic office materials walnut veneer and black mesh\". Owner-uploaded photos; the first is the input.",
+  "app_build": {
+   "id": "20261201T131847Z-a7f080",
+   "name": "Conference Table Set",
+   "kind": "object",
+   "purpose": "office conference room set piece",
+   "instruction": "make an office conference room table with ten mesh task chairs and central power data box, real-world size table about 4 m long 1.2 m wide 0.74 m tall, photorealistic office materials walnut veneer and black mesh",
+   "size": {
+    "length_m": 4,
+    "basis": "owner said table about 4 m long, 1.2 m wide, 0.74 m tall, not measured"
+   },
+   "faces": 300000,
+   "views": null,
+   "attempt": 1,
+   "type": "model",
+   "material": null,
+   "rig": null,
+   "folder": "PDF 19 Architectural Specialty Interiors/Office",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T131847Z-a7f080&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T131847Z-a7f080&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T131847Z-a7f080&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T131847Z-a7f080&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":14.3849375126}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":14.3849375126}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":14.3849375126,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "w0ktkpg4uac6ft",
+ "gpu": "NVIDIA L40S",
+ "usd_per_hour": 0.79,
+ "job_uploaded_s": 33.9,
+ "device": "NVIDIA L40S",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2/hunyuan3d-dit-v2-0",
+ "model_load_s": 76.8,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 50.9,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 793202,
+  "faces": 1586500,
+  "watertight": true,
+  "components": 5
+ },
+ "reduced_faces": 300000,
+ "texture_s": 161.9,
+ "texture_from": "the photo",
+ "pod_total_s": 510.4,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 561.0,
+ "cost_usd_estimate": 0.1231,
+ "finished_utc": "2026-12-01T13:42:01Z"
+}
