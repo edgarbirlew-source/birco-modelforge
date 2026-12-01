@@ -29,18 +29,23 @@ export async function photoForAI(file, max = 1024) {   /* a phone photo, made sm
   const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
   return { mime: 'image/jpeg', data: c.toDataURL('image/jpeg', 0.85).split(',')[1] };
 }
+/* Hotfix 2026-11-30 11:35 PM (Edgar: the swapped tops look torn, skin and hoodie poke through, the neck stretches): a top or
+   bottoms swapped in over the scanned hoodie and shorts is not offered until it truly replaces them. Their colours still
+   change; hats, hair, glasses and shoes still swap. */
+export const SWAP_PAUSED = new Set(['top', 'bottoms']);
+export function swapPaused(L, o) { return SWAP_PAUSED.has(L) && !!o && !o.def && !!(o.file || o.make || o.fit); }
 export function emojiFor(L, o) { return EMOJI_ID[o.id] || (EMOJI_WORD.find(([re]) => re.test(o.label || '')) || [])[1] || EMOJI_LAYER[L] || '👕'; }
-export const OUTFITS = [
+export const OUTFITS = [   /* his own hoodie and shorts, recoloured; hats, glasses and shoes swapped */
   { e: '🧥', name: 'His own clothes', layers: {}, colors: {} },
-  { e: '🏀', name: 'Sporty', layers: { top: 'tank', bottoms: 'shorts', shoes: 'hightops', acc: 'none' }, colors: { top: '#b3262e', bottoms: '#141416', shoes: '#f2f2f2' } },
-  { e: '☀️', name: 'Summer', layers: { top: 'tshirt', bottoms: 'shorts', shoes: 'hightops', hair: 'cap', acc: 'sunglasses' }, colors: { top: '#f2f2ee', bottoms: '#2d3e62', hair: '#23407a', shoes: '#f2f2f2' } },
-  { e: '❄️', name: 'Winter', layers: { top: 'longsleeve', bottoms: 'trousers', shoes: 'boots', hair: 'beanie', acc: 'none' }, colors: { top: '#23407a', bottoms: '#5a5f66', hair: '#b3262e', shoes: '#5c3a22' } },
-  { e: '🤓', name: 'Smart', layers: { top: 'longsleeve', bottoms: 'trousers', shoes: 'boots', acc: 'glasses' }, colors: { top: '#f2f2ee', bottoms: '#20304f', shoes: '#101012' } },
-  { e: '🌃', name: 'Night out', layers: { top: 'tshirt', bottoms: 'trousers', shoes: 'hightops', acc: 'none' }, colors: { top: '#1d1d1f', bottoms: '#141416', shoes: '#101012' } },
-  { e: '🏖️', name: 'Beach', layers: { top: 'tank', bottoms: 'shorts', acc: 'sunglasses' }, colors: { top: '#e0b030', bottoms: '#2f6b3a' } },
-  { e: '🎒', name: 'School', layers: { bottoms: 'trousers', shoes: 'hightops', acc: 'none' }, colors: { top: '#23407a', bottoms: '#2d3e62', shoes: '#f2f2f2' } },
-  { e: '🥾', name: 'Hiking', layers: { top: 'longsleeve', bottoms: 'shorts', shoes: 'boots', hair: 'cap', acc: 'sunglasses' }, colors: { top: '#2f6b3a', bottoms: '#6b5a43', hair: '#6b5a43', shoes: '#5c3a22' } },
-  { e: '💈', name: 'Fresh cut', layers: { top: 'tshirt', bottoms: 'shorts', shoes: 'hightops', hair: 'buzz', acc: 'none' }, colors: { top: '#6a3f8c', bottoms: '#141416' } },
+  { e: '🏀', name: 'Sporty', layers: { shoes: 'hightops', acc: 'none' }, colors: { top: '#b3262e', bottoms: '#141416', shoes: '#f2f2f2' } },
+  { e: '☀️', name: 'Summer', layers: { hair: 'cap', acc: 'sunglasses', shoes: 'hightops' }, colors: { top: '#f2f2ee', bottoms: '#2d3e62', hair: '#23407a', shoes: '#f2f2f2' } },
+  { e: '❄️', name: 'Winter', layers: { hair: 'beanie', shoes: 'boots', acc: 'none' }, colors: { top: '#23407a', bottoms: '#5a5f66', hair: '#b3262e', shoes: '#5c3a22' } },
+  { e: '🤓', name: 'Smart', layers: { acc: 'glasses', shoes: 'boots' }, colors: { top: '#1d1d1f', bottoms: '#20304f', shoes: '#101012' } },
+  { e: '🌃', name: 'Night out', layers: { acc: 'none' }, colors: { top: '#1d1d1f', bottoms: '#141416', shoes: '#101012' } },
+  { e: '🏖️', name: 'Beach', layers: { acc: 'sunglasses' }, colors: { top: '#e0b030', bottoms: '#2f6b3a' } },
+  { e: '🎒', name: 'School', layers: { shoes: 'hightops', acc: 'none' }, colors: { top: '#23407a', bottoms: '#2d3e62', shoes: '#f2f2f2' } },
+  { e: '🥾', name: 'Hiking', layers: { hair: 'cap', shoes: 'boots', acc: 'sunglasses' }, colors: { top: '#2f6b3a', bottoms: '#6b5a43', hair: '#6b5a43', shoes: '#5c3a22' } },
+  { e: '💈', name: 'Fresh cut', layers: { hair: 'buzz', acc: 'none' }, colors: { top: '#6a3f8c', bottoms: '#141416' } },
 ];
 const toLin = c => c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
 const hexLin = h => { const n = parseInt(h.slice(1), 16); return [toLin((n >> 16 & 255) / 255), toLin((n >> 8 & 255) / 255), toLin((n & 255) / 255)]; };
@@ -209,7 +214,8 @@ export class OutfitPanel {
     }).catch(e => { opt.loading = null; this.status('Could not load ' + opt.label + ': ' + e.message); return opt; });
   }
   show(L, id) {
-    const want = (this.options[L] || []).find(o => o.id === id);
+    let want = (this.options[L] || []).find(o => o.id === id);
+    if (swapPaused(L, want)) { want = (this.options[L] || []).find(o => o.def) || null; id = want ? want.id : id; }   /* paused swap (saved outfits too): his own piece */
     if (want && !want.node && (want.file || want.make)) {
       this.choice[L] = id;
       this.load(want).then(() => { if (this.choice[L] === id && want.node) { this.choice[L] = null; this.show(L, id); } });
@@ -301,7 +307,7 @@ export class OutfitPanel {
       M.needsUpdate = true;
     }
   }
-  outfitsFor() { return OUTFITS.filter(p => Object.entries(p.layers).every(([L, id]) => (this.options[L] || []).some(o => o.id === id)) && Object.keys(p.colors).every(L => this.options[L])); }
+  outfitsFor() { return OUTFITS.filter(p => Object.entries(p.layers).every(([L, id]) => (this.options[L] || []).some(o => o.id === id && !swapPaused(L, o))) && Object.keys(p.colors).every(L => this.options[L])); }
   wear(p) {   /* a whole outfit at once: every layer not named goes back to the model's own piece */
     for (const [L, opts] of Object.entries(this.options)) {
       if (!LAYERS.some(([k]) => k === L)) continue;
@@ -322,7 +328,7 @@ export class OutfitPanel {
   }
   /* Wardrobe on command: a photo or a few words go to ModelForge's AI readers, which pick this model's matching pieces */
   async dressFrom({ picture, text, ai }) {
-    const options = {}; for (const [L] of LAYERS) if (this.options[L]?.length) options[L] = this.options[L].map(o => ({ id: o.id, label: o.label }));
+    const options = {}; for (const [L] of LAYERS) if (this.options[L]?.length) options[L] = this.options[L].filter(o => !swapPaused(L, o)).map(o => ({ id: o.id, label: o.label }));
     const r = await fetch('/api/wardrobe/dress', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-MF': '1' }, body: JSON.stringify({ options, picture, text, ai }) });
     const j = await r.json().catch(() => ({ error: 'The wardrobe did not answer (' + r.status + ').' }));
     if (!r.ok || j.error) throw new Error(j.error || 'The wardrobe did not answer (' + r.status + ').');
@@ -382,7 +388,7 @@ export class OutfitPanel {
       const row = document.createElement('div'); row.className = 'outfit-row';
       const t = document.createElement('div'); t.className = 'outfit-label'; t.textContent = label; row.appendChild(t);
       const bs = document.createElement('div'); bs.className = 'outfit-opts';
-      for (const o of opts) { const b = document.createElement('button'); b.type = 'button'; b.textContent = emojiFor(L, o) + ' ' + o.label; b.dataset.layer = L; b.dataset.option = o.id; b.classList.toggle('on', this.choice[L] === o.id);
+      for (const o of opts.filter(o => !swapPaused(L, o))) { const b = document.createElement('button'); b.type = 'button'; b.textContent = emojiFor(L, o) + ' ' + o.label; b.dataset.layer = L; b.dataset.option = o.id; b.classList.toggle('on', this.choice[L] === o.id);
         b.onclick = () => { this.worn = null; this.show(L, o.id); this.render(); }; bs.appendChild(b); }
       row.appendChild(bs);
       const sw = document.createElement('div'); sw.className = 'outfit-sw';

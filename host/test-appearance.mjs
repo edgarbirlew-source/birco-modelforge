@@ -194,7 +194,7 @@ test('closet: emoji on every piece and ready-made emoji outfits', async () => {
   assert.ok(outfits.length >= 8, 'at least 8 ready-made outfits');
   assert.ok(l.includes("b.textContent = emojiFor(L, o) + ' ' + o.label") && l.includes('export function emojiFor'), 'every piece button has an emoji');
   assert.ok(l.includes('outfitsFor()') && l.includes('wear(p)') && l.includes('outfit-presets'), 'outfit row only offers outfits this model has the pieces for');
-  assert.ok(wb.includes('.outfit-emoji{') && wb.includes("/mf-layers.js?v=20261130r"), 'Workbench styles and loads the new closet');
+  assert.ok(wb.includes('.outfit-emoji{') && wb.includes("/mf-layers.js?v=20261130s"), 'Workbench styles and loads the new closet');
 });
 
 test('wardrobe on command: a photo or words pick this model\'s pieces through the AI readers', async () => {
@@ -220,4 +220,12 @@ test('wardrobe on command: a photo or words pick this model\'s pieces through th
   assert.ok(l.includes("fetch('/api/wardrobe/dress'") && l.includes("'X-MF': '1'") && l.includes('photoForAI(f)') && l.includes("setAttribute('capture', 'environment')"), 'closet sends a phone photo');
   assert.ok(l.includes('saveToWardrobe') && l.includes('My wardrobe'), 'My wardrobe keeps outfits');
   assert.ok(srv.includes("handleWardrobe(req, res, url, { json })") && srv.includes("Sign in to use the wardrobe."), 'signed-in only');
+});
+
+test('hotfix: swapped tops and bottoms are paused until they truly replace the scanned clothes', async () => {
+  const { readFileSync } = await import('node:fs');
+  const l = readFileSync('public/mf-layers.js', 'utf8');
+  assert.ok(l.includes("export const SWAP_PAUSED = new Set(['top', 'bottoms'])") && l.includes('opts.filter(o => !swapPaused(L, o))') && l.includes('if (swapPaused(L, want))'), 'not offered, and saved outfits fall back to his own piece');
+  const presets = l.slice(l.indexOf('export const OUTFITS'), l.indexOf('];', l.indexOf('export const OUTFITS')));
+  assert.ok(!/top: '(tank|tshirt|longsleeve)'|bottoms: '(shorts|trousers)'/.test(presets), 'no outfit swaps a top or bottoms');
 });
