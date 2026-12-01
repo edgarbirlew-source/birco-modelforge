@@ -74,8 +74,9 @@ export function attachSay(el, root, { THREE, clips = [], getMixer, stopAnims, mo
   $('#say-rm').onclick = async () => { const v = vOf(cur.voice); if (!v?.custom || !confirm(`Remove the voice “${v.label}”? Characters using it go back to the standard voice.`)) return; try { await post('/api/voice/remove', { voice: v.key }); cur = { voice: null }; await refresh(); msg('Voice removed.'); } catch (e) { msg(e.message); } };
   /* phone: an open New voice becomes a full-screen sheet so the 3D view is out of the way (Edgar 2026-11-30) */
   const back = document.createElement('button'); back.type = 'button'; back.className = 'say-back'; back.textContent = '← Back to the model';
-  back.onclick = () => { $('#say-new').open = false; }; box.prepend(back);
-  const sheet = () => { const on = $('#say-new').open && !$('#say-new').hidden && window.matchMedia('(max-width: 820px)').matches; box.classList.toggle('say-sheet', on); document.body.classList.toggle('mf-voice-full', on); if (on) box.scrollTop = 0; };
+  let stay = false; /* after a voice is made the sheet stays so the 'ready' note and Say are in view */
+  back.onclick = () => { stay = false; $('#say-new').open = false; sheet(); }; box.prepend(back);
+  const sheet = () => { const on = ($('#say-new').open || stay) && !$('#say-new').hidden && window.matchMedia('(max-width: 820px)').matches; box.classList.toggle('say-sheet', on); document.body.classList.toggle('mf-voice-full', on); if (on) box.scrollTop = 0; };
   $('#say-new').addEventListener('toggle', sheet); window.addEventListener('resize', sheet);
   $('#say-new').ontoggle = () => { if ($('#say-new').open && st?.engines.el.ready && !st.elPlan) refresh(true).catch(() => { }); };
   box.querySelectorAll('.say-tabs .say-b').forEach(b => b.onclick = () => { box.querySelectorAll('.say-tabs .say-b').forEach(x => x.classList.toggle('on', x === b)); box.querySelectorAll('.say-pane').forEach(p => p.hidden = p.dataset.pane !== b.dataset.tab); });
@@ -150,7 +151,7 @@ export function attachSay(el, root, { THREE, clips = [], getMixer, stopAnims, mo
     if (xt) { const s0 = +$('#say-st').value; src = { extractId: xt.extractId, start: s0, end: s0 + +$('#say-ln').value, denoise: $('#say-dn').checked }; }
     else { const b64 = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = no; r.readAsDataURL(sample); }); src = { audio_b64: b64, mime: sample.type || 'audio/webm' }; }
     $('#say-make').disabled = true; msg('Making the voice… (our engine may take up to a minute the first time)');
-    try { const j = await post('/api/voice/clone', { name, consent: true, engine, ...src }); await refresh(); cur = { voice: j.voice.key, speed: 1, pitch: 0 }; fill(); $('#say-new').open = false; msg(`“${j.voice.label}” is ready. Tap Say to hear it, then “Use for this character” to keep it.`); }
+    try { const j = await post('/api/voice/clone', { name, consent: true, engine, ...src }); await refresh(); cur = { voice: j.voice.key, speed: 1, pitch: 0 }; fill(); stay = box.classList.contains('say-sheet'); $('#say-new').open = false; sheet(); msg(`“${j.voice.label}” is ready. Tap Say to hear it, then “Use for this character” to keep it.`); }
     catch (e) { msg(e.message); } finally { $('#say-make').disabled = false; }
   };
   $('#say-design').onclick = async () => {
@@ -159,7 +160,7 @@ export function attachSay(el, root, { THREE, clips = [], getMixer, stopAnims, mo
     try {
       const j = await post('/api/voice/design', { description });
       j.previews.forEach((p, i) => { const d = document.createElement('div'); d.className = 'say-prev'; d.innerHTML = `<b>Sample ${i + 1}</b><audio controls src="data:${p.mime};base64,${p.audio_b64}"></audio><button type="button" class="say-b">Keep this one</button>`;
-        d.querySelector('button').onclick = async () => { const name = prompt('Name this voice', 'Voice ' + (i + 1)); if (!name) return; try { const k = await post('/api/voice/design/save', { generatedId: p.generatedId, name, description }); await refresh(); cur = { voice: k.voice.key, speed: 1, pitch: 0 }; fill(); $('#say-new').open = false; msg(`“${k.voice.label}” is ready. Tap Say to hear it, then “Use for this character” to keep it.`); } catch (e) { msg(e.message); } };
+        d.querySelector('button').onclick = async () => { const name = prompt('Name this voice', 'Voice ' + (i + 1)); if (!name) return; try { const k = await post('/api/voice/design/save', { generatedId: p.generatedId, name, description }); await refresh(); cur = { voice: k.voice.key, speed: 1, pitch: 0 }; fill(); stay = box.classList.contains('say-sheet'); $('#say-new').open = false; sheet(); msg(`“${k.voice.label}” is ready. Tap Say to hear it, then “Use for this character” to keep it.`); } catch (e) { msg(e.message); } };
         box2.append(d); });
       msg('Play the samples and keep the one you like.');
     } catch (e) { msg(e.message); } finally { $('#say-design').disabled = false; }
