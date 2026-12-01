@@ -1,0 +1,132 @@
+{
+ "id": "cohen_talk_v2",
+ "title": "Cohen v2 · new body (his head, clean kid body, tank top and shorts)",
+ "at": "2026-12-01T23:17:59.993Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A slim, realistic boy in a white tank top, black shorts and dark sneakers with a believable overall silhouette, but the join between his scanned head and the new body is not clean up close.",
+   "problems": [
+    {
+     "part": "Neck join, left side under the ear/jaw (profile left)",
+     "problem": "A ragged, torn-looking patch of scan skin with jagged edges hangs below the ear and jaw line. It is a different tone and texture from the smooth new neck, which is exactly the torn flap / mismatched patch the rebuild was meant to remove.",
+     "severity": "major"
+    },
+    {
+     "part": "Neck join, right side behind the ear (profile right)",
+     "problem": "The scanned skin around the ear is pinker and blotchier than the flat body skin, so the seam between head and neck reads as a visible patch.",
+     "severity": "minor"
+    },
+    {
+     "part": "Nape / hairline (neck back, nape)",
+     "problem": "The hair stops on a hard, straight cut edge with a pale smeared band beneath it where the scan meets the new neck, instead of a natural hairline blending into skin.",
+     "severity": "major"
+    },
+    {
+     "part": "Skin tone, face vs body",
+     "problem": "The face is lighter and more saturated than the slightly grey-mauve, muddy body skin, so the head looks pasted onto the body in the full shots.",
+     "severity": "minor"
+    },
+    {
+     "part": "Neck shape (side view)",
+     "problem": "The neck looks long and thin, and the head sits slightly forward of it, which makes the head look perched rather than fitted.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tank top hem, left hip (main front shot)",
+     "problem": "A small white sliver of the hem sticks out past the body outline at the left hip.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tank top back",
+     "problem": "A faint vertical seam/crease runs down the centre back of the top.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sneakers (shoes close-up)",
+     "problem": "The shoes are blocky, low-detail slabs with a flat sole, noticeably cruder than the realistic head and body.",
+     "severity": "minor"
+    },
+    {
+     "part": "Skin shading on body",
+     "problem": "The arms, torso and legs are a flat, untextured tone with little shading variation, so they read as plastic next to the photo-scanned face.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The new body has good proportions for a slim 12-year-old, the clothes fit well, and the Cheer move deforms cleanly. However, the neck join still shows a jagged torn skin patch under the left ear, and the nape has a hard-cut hairline with a pale smear. Fix the head-to-neck blend and match the face and body skin tones before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A photogrammetry-scanned kid's head awkwardly grafted onto an unmatched generic base mesh body with a pinched neck and blocky shoes.",
+   "problems": [
+    {
+     "part": "Neck and head seam",
+     "problem": "Severe anatomical pinch and unnatural taper at the nape, an exaggerated forward curve in profile, and a visible jagged seam line under the jaw where the head meets the neck mesh.",
+     "severity": "major"
+    },
+    {
+     "part": "Skin tone / texturing",
+     "problem": "Stark color and shading mismatch: the head uses pale photographic skin tones while the entire body is shaded in a flat, much darker reddish-brown tone without matching color correction or texture detail.",
+     "severity": "major"
+    },
+    {
+     "part": "Shoes",
+     "problem": "The footwear is blobby, misshapen, and lacks proper sneaker modeling, appearing like melted geometric lumps around the ankles.",
+     "severity": "minor"
+    },
+    {
+     "part": "Face / eyes texture",
+     "problem": "Photogrammetry texture mapping around the mouth and eyes appears blurry with baked-in half-closed lids and low resolution compared to the clean geometry below.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Fix first. The transition between the scanned head and the new body is poorly integrated, suffering from severe neck pinching, visible seam lines, and an unblended, jarring skin tone mismatch."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A realistic slim 12-year-old boy in a tank top and shorts, with a believable scanned head and a clean, stylized body, but the neck join is visibly mismatched and broken.",
+   "problems": [
+    {
+     "part": "neck join (front, back, sides, nape)",
+     "problem": "There is a clear seam and mismatch between the scanned head and the new body, with visible color/texture difference and a jagged, broken edge at the join, especially at the nape and under the ears.",
+     "severity": "major"
+    },
+    {
+     "part": "neck (side views)",
+     "problem": "The neck shape is lumpy and does not flow smoothly into the head, with a visible step and unnatural contour.",
+     "severity": "major"
+    },
+    {
+     "part": "tank top (shoulder seams)",
+     "problem": "The tank top edges are slightly wavy and not perfectly fitted to the shoulder contour, though not severe.",
+     "severity": "minor"
+    },
+    {
+     "part": "shoes",
+     "problem": "Shoe shapes are a bit blocky and lack detail, but this is minor for the intended use.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall proportions and body shape are good for a slim 12-year-old, and the clothing fits the style. However, the neck join is a major issue: the seam is obvious, the color/texture does not match, and the edge is broken and jagged, especially at the nape and under the ears. This must be fixed for a believable avatar. Minor tweaks to the tank top fit and shoe detail would help, but the neck join is the main blocker for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "pictures": [
+  "cohen_talk_v2.jpg",
+  "extra 1_body_front_34_side_back.jpg",
+  "extra 2_neck_shoulders.jpg",
+  "extra 3_cheer_legs_shoes.jpg"
+ ]
+}
