@@ -868,6 +868,174 @@ def _r8_thighs(f=0.10, y_hem=None):
     for x in prims: x['attributes']['POSITION'] = pa
     print('r8 thighs inside the shorts: slimmer on', int((k > 0).sum()), 'points (hem at %.3f m)' % hem)
 _r8_thighs()
+# --- round 9 (review 2026-12-01 body-r8: "socks read as thick, lumpy, fur-like boot cuffs", "the shoes are chunky,
+# rounded boot or clog shapes ... not low black sneakers"): the scanned shoes and socks are replaced by clean modelled
+# ones from his photos: low black sneakers (a sole with a toe spring and a dark grey midsole line, an upper that is low at
+# the heel collar and lower at the toe) and thin black crew socks 3.5 mm outside (6 mm at the top) his ankle with a small rolled cuff. Both
+# take their weights from the nearest point of his own foot and ankle, so they move with him in every move. The scan's own
+# shoe pieces keep their nodes (the closet's "photo" shoes) but now hold the new shapes.
+def _r9_grid(R, closed_u=True):   # R: (nv, nu, 3) rings -> indexed triangles (rings along v, u round each ring)
+    nv, nu, _ = R.shape; I = []
+    for v in range(nv - 1):
+        for u in range(nu if closed_u else nu - 1):
+            a = v * nu + u; b = v * nu + (u + 1) % nu; c = (v + 1) * nu + u; d = (v + 1) * nu + (u + 1) % nu
+            I += [[a, c, b], [b, c, d]]
+    return R.reshape(-1, 3), np.array(I, np.int64)
+def _r9_cap(P, I, ring_idx, centre):   # close a ring with a fan to a new centre point
+    k = len(P); P = np.vstack([P, centre[None, :]]); n = len(ring_idx)
+    F_ = [[ring_idx[i], ring_idx[(i + 1) % n], k] for i in range(n)]
+    return P, np.vstack([I, np.array(F_, np.int64)])
+def _r9_feet():
+    from scipy.spatial import cKDTree as _KD9
+    nd = prim_of('body__base_1')[0]; prims = J['meshes'][nd['mesh']]['primitives']; bp = prims[0]
+    BPp = acc(J, B, bp['attributes']['POSITION']).astype(np.float64)
+    BJ = acc(J, B, bp['attributes']['JOINTS_0']).astype(np.int64); BW = acc(J, B, bp['attributes']['WEIGHTS_0']).astype(np.float64)
+    low = BPp[:, 1] < 0.24; kd = _KD9(BPp[low]); LJ = BJ[low]; LW = BW[low]
+    def skin_of(P):
+        d, ix = kd.query(P, k=4); w = 1 / np.maximum(d, 1e-4); w /= w.sum(1, keepdims=True)
+        nb = len(J['skins'][0]['joints']); D = np.zeros((len(P), nb))
+        for k in range(4):
+            for c in range(4): np.add.at(D, (np.arange(len(P)), LJ[ix[:, k], c]), w[:, k] * LW[ix[:, k], c])
+        top = np.argsort(-D, 1)[:, :4]; tw = np.take_along_axis(D, top, 1); tw /= np.maximum(tw.sum(1, keepdims=True), 1e-9)
+        return top.astype(np.uint8), tw.astype(np.float32)
+    pieces = {'sock': [], 'upper': [], 'sole': [], 'cuff': []}
+    ST = 0.140   # sock top: a low crew sock just over the ankle bone, as in his photos
+    for side in (-1, 1):
+        S = BPp[(np.sign(BPp[:, 0]) == side) & (BPp[:, 1] < 0.065)]
+        cx = float(np.median(S[:, 0])); z0, z1 = float(S[:, 2].min()) - 0.010, float(S[:, 2].max()) + 0.016
+        # half width of his foot along it (plus the shoe's wall)
+        zs = np.linspace(z0, z1, 40); hw = []
+        for z in zs:
+            Q = S[np.abs(S[:, 2] - z) < 0.012]; hw.append((np.percentile(np.abs(Q[:, 0] - cx), 95) if len(Q) > 4 else 0.02) + 0.009)
+        hw = np.array(hw)
+        for _ in range(6): hw[1:-1] = 0.5 * hw[1:-1] + 0.25 * (hw[:-2] + hw[2:])
+        t = (zs - z0) / (z1 - z0)
+        endf = np.sqrt(np.clip(np.minimum(t / 0.14, (1 - t) / 0.24), 0, 1))   # rounded heel and toe
+        hw = np.maximum(hw * (0.12 + 0.88 * endf), 0.003); vsq = 0.22 + 0.78 * endf   # the ends round off in height too
+        # sole: a slab 0..2.4 cm with a toe spring, its outline 3 mm outside the upper
+        spring = 0.012 * np.clip((t - 0.80) / 0.20, 0, 1) ** 2
+        nu = 40; a = np.linspace(0, 2 * np.pi, nu, endpoint=False)
+        def section(w, ybot, ytop, z, sq=4.0):   # rounded-rectangle ring (superellipse) in x-y at depth z
+            c_, s_ = np.cos(a), np.sin(a); x = w * np.sign(c_) * np.abs(c_) ** (2 / sq); yy = 0.5 * (ytop - ybot) * np.sign(s_) * np.abs(s_) ** (2 / sq)
+            return np.stack([cx + x, 0.5 * (ytop + ybot) + yy, np.full(nu, z)], 1)
+        sole = np.stack([section(hw[i] + 0.003 * endf[i], spring[i] + 0.006 * (1 - vsq[i]), spring[i] + 0.006 * (1 - vsq[i]) + 0.020 * vsq[i], zs[i], 6.0) for i in range(len(zs))])
+        P, I = _r9_grid(sole); n = len(zs)
+        P, I = _r9_cap(P, I, np.arange(nu)[::-1], sole[0].mean(0)); P, I = _r9_cap(P, I, (n - 1) * nu + np.arange(nu), sole[-1].mean(0))
+        pieces['sole'].append((P, I))
+        # upper: from the sole up to a height that is ~7.5 cm at the heel collar, 6.5 cm over the instep, 3.6 cm at the toe
+        htop = np.interp(t, [0, 0.12, 0.35, 0.62, 0.85, 1.0], [0.070, 0.078, 0.074, 0.060, 0.042, 0.030]) + spring
+        up = np.stack([section(hw[i], 0.015 + spring[i], 0.015 + spring[i] + (htop[i] - 0.015 - spring[i]) * vsq[i], zs[i], 3.2) for i in range(n)])
+        P, I = _r9_grid(up); P, I = _r9_cap(P, I, np.arange(nu)[::-1], up[0].mean(0)); P, I = _r9_cap(P, I, (n - 1) * nu + np.arange(nu), up[-1].mean(0))
+        pieces['upper'].append((P, I))
+        # sock: 48 directions round the ankle, every 5 mm from inside the shoe (5 cm) to 19 cm, 2.5 mm outside his leg
+        A = BPp[(np.sign(BPp[:, 0]) == side) & (BPp[:, 1] > 0.03) & (BPp[:, 1] < 0.23)]
+        ys = np.arange(0.050, ST - 0.0099, 0.005); nu2 = 48; a2 = np.linspace(-np.pi, np.pi, nu2, endpoint=False); rings = []
+        for y in ys:
+            Q = A[np.abs(A[:, 1] - y) < 0.006]; c = Q[:, [0, 2]].mean(0); d = Q[:, [0, 2]] - c; r = np.linalg.norm(d, axis=1); aa = np.arctan2(d[:, 1], d[:, 0])
+            rr = np.array([r[np.abs((aa - x + np.pi) % (2 * np.pi) - np.pi) < 0.3].max() if (np.abs((aa - x + np.pi) % (2 * np.pi) - np.pi) < 0.3).any() else np.median(r) for x in a2])
+            for _ in range(3): rr = 0.5 * rr + 0.25 * (np.roll(rr, 1) + np.roll(rr, -1))
+            rings.append((c, rr + 0.0035 + 0.0025 * _sstep(ST - 0.03, ST - 0.005, y)))
+        C = np.array([c for c, _ in rings]); Rr = np.array([r for _, r in rings])
+        for _ in range(4):   # smooth up the leg too
+            C[1:-1] = 0.5 * C[1:-1] + 0.25 * (C[:-2] + C[2:]); Rr[1:-1] = 0.5 * Rr[1:-1] + 0.25 * (Rr[:-2] + Rr[2:])
+        R3 = np.stack([np.stack([C[i, 0] + Rr[i] * np.cos(a2), np.full(nu2, ys[i]), C[i, 1] + Rr[i] * np.sin(a2)], 1) for i in range(len(ys))])
+        P, I = _r9_grid(R3); pieces['sock'].append((P, I))
+        # rolled cuff: a soft 1 cm band 1.5 mm proud at the top of the sock
+        cu = []
+        for k, (yy, dr) in enumerate([(ST - 0.010, 0.0), (ST - 0.007, 0.0012), (ST - 0.003, 0.0016), (ST + 0.0005, 0.0010), (ST + 0.0015, -0.0006)]):
+            i = len(ys) - 1; cu.append(np.stack([C[i, 0] + (Rr[i] + dr) * np.cos(a2), np.full(nu2, yy), C[i, 1] + (Rr[i] + dr) * np.sin(a2)], 1))
+        P, I = _r9_grid(np.stack(cu)); pieces['cuff'].append((P, I))
+    J['materials'].append({'name': 'sneaker_upper', 'doubleSided': True, 'pbrMetallicRoughness': {'baseColorFactor': [0.032, 0.032, 0.036, 1], 'metallicFactor': 0.0, 'roughnessFactor': 0.55}, 'extras': {'mf_touchup': 'modelled low sneaker (review 2026-12-01)'}})
+    m_up = len(J['materials']) - 1
+    J['materials'].append({'name': 'sneaker_sole', 'doubleSided': True, 'pbrMetallicRoughness': {'baseColorFactor': [0.06, 0.06, 0.064, 1], 'metallicFactor': 0.0, 'roughnessFactor': 0.85}})
+    m_so = len(J['materials']) - 1
+    J['materials'].append({'name': 'crew_sock', 'doubleSided': True, 'pbrMetallicRoughness': {'baseColorFactor': [0.012, 0.012, 0.013, 1], 'metallicFactor': 0.0, 'roughnessFactor': 0.95}})
+    m_so2 = len(J['materials']) - 1
+    target = {'shoes__photo': ('sock', m_so2), 'shoes__photo_1': ('upper', m_up), 'shoes__photo_2': ('sole', m_so), 'shoes__photo_3': ('cuff', m_so2)}
+    tot = 0
+    for x in J['nodes'][:len(F['nodes'])]:
+        if x.get('name') not in target or x.get('mesh') is None: continue
+        key, mat = target[x['name']]; Ps, Is = [], []; off = 0
+        for P, I in pieces[key]:
+            fn = np.cross(P[I[:, 1]] - P[I[:, 0]], P[I[:, 2]] - P[I[:, 0]]); out_ = ((P[I].mean(1) - P.mean(0)) * fn).sum()
+            if key in ('sock', 'cuff'):   # tubes: outward is away from the leg's axis, not from the centre of the piece
+                ax = P.mean(0); out_ = (((P[I].mean(1) - ax) * [1, 0, 1]) * fn).sum()
+            if out_ < 0: I = I[:, [0, 2, 1]]   # faces outwards
+            Ps.append(P); Is.append(I + off); off += len(P)
+        P = np.vstack(Ps).astype(np.float32); I = np.vstack(Is).astype(np.uint32); jj, ww = skin_of(P.astype(np.float64))
+        # normals: smooth (area-weighted), each turned to face away from its own piece (both feet are separate pieces)
+        Pd = P.astype(np.float64); Ii = I.astype(np.int64); fn = np.cross(Pd[Ii[:, 1]] - Pd[Ii[:, 0]], Pd[Ii[:, 2]] - Pd[Ii[:, 0]]); Nn = np.zeros_like(Pd)
+        for k in range(3): np.add.at(Nn, Ii[:, k], fn)
+        Nn /= np.maximum(np.linalg.norm(Nn, axis=1, keepdims=True), 1e-12)
+        ctr = np.where((Pd[:, 0] < 0)[:, None], Pd[Pd[:, 0] < 0].mean(0), Pd[Pd[:, 0] >= 0].mean(0))
+        dv = Pd - ctr
+        if key in ('sock', 'cuff'): dv[:, 1] = 0
+        Nn *= np.sign((Nn * dv).sum(1, keepdims=True) + 1e-12)
+        J['meshes'][x['mesh']]['primitives'] = [{'attributes': {'POSITION': add(P, 'VEC3', 5126, minmax=True, target=34962),
+            'NORMAL': add(Nn.astype(np.float32), 'VEC3', 5126, target=34962), 'TEXCOORD_0': add(np.zeros((len(P), 2), np.float32), 'VEC2', 5126, target=34962),
+            'JOINTS_0': add(jj, 'VEC4', 5121, target=34962), 'WEIGHTS_0': add(ww, 'VEC4', 5126, target=34962)},
+            'indices': add(I.reshape(-1, 1), 'SCALAR', 5125, target=34963), 'material': mat}]
+        tot += len(I)
+    # his feet and ankles inside the new shoes and socks are never seen: below 17.8 cm (the sock reaches 19 cm) they are left out,
+    # so nothing pokes through the sneaker or the thin sock
+    keep_all = 0
+    for q in prims:
+        Iq = acc(J, B, q['indices']).reshape(-1, 3); drop = (BPp[Iq][:, :, 1].max(1) < ST - 0.012)
+        q['indices'] = add(Iq[~drop].reshape(-1, 1).astype(np.uint32), 'SCALAR', 5125, target=34963); keep_all += int(drop.sum())
+    print('r9 feet: modelled sneakers and crew socks,', tot, 'triangles; feet left out inside the shoes:', keep_all, 'triangles')
+_r9_feet()
+
+# review round 9 (Claude/Gemini/OpenAI: "the waistband reads as a flat black slab with voids in the Cheer"): the scan's band
+# (an unlit 8.7 cm strip with holes at its top) is replaced by a modelled elastic waistband, a closed ring traced 3 mm outside
+# the shorts' top and his waist, with a seam and rolled edges, lit and with its own normals, skinned to the shorts and his waist
+def _r9_band(y0=0.634, y1=0.728):
+    from scipy.spatial import cKDTree as _KD9
+    sn = next(x for x in J['nodes'][:len(F['nodes'])] if x.get('name') == 'bottoms__photo'); sq = J['meshes'][sn['mesh']]['primitives'][0]
+    SP = acc(J, B, sq['attributes']['POSITION']).astype(np.float64); SJ = acc(J, B, sq['attributes']['JOINTS_0']).astype(np.int64); SW = acc(J, B, sq['attributes']['WEIGHTS_0']).astype(np.float64)
+    nd = prim_of('body__base_1')[0]; bp = J['meshes'][nd['mesh']]['primitives'][0]
+    BPp = acc(J, B, bp['attributes']['POSITION']).astype(np.float64); BJ = acc(J, B, bp['attributes']['JOINTS_0']).astype(np.int64); BW = acc(J, B, bp['attributes']['WEIGHTS_0']).astype(np.float64)
+    s1 = SP[:, 1] > 0.60; b1 = (BPp[:, 1] > 0.62) & (BPp[:, 1] < 0.78) & (np.abs(BPp[:, 0]) < 0.17)
+    UP = np.vstack([SP[s1], BPp[b1]]); UJ = np.vstack([SJ[s1], BJ[b1]]); UW = np.vstack([SW[s1], BW[b1]])
+    top = SP[(SP[:, 1] > 0.62) & (SP[:, 1] < 0.655)]; c = np.array([0.5 * (top[:, 0].min() + top[:, 0].max()), 0.5 * (top[:, 2].min() + top[:, 2].max())])
+    nu = 96; a = np.linspace(-np.pi, np.pi, nu, endpoint=False); ys = np.linspace(y0, y1, 24); R = []
+    for y in ys:
+        Q = UP[np.abs(UP[:, 1] - y) < 0.008]; d = Q[:, [0, 2]] - c; r = np.linalg.norm(d, axis=1); aa = np.arctan2(d[:, 1], d[:, 0])
+        rr = np.array([np.percentile(r[m], 97) if (m := np.abs((aa - x + np.pi) % (2 * np.pi) - np.pi) < 0.12).sum() > 2 else np.nan for x in a])
+        if np.isnan(rr).any(): rr[np.isnan(rr)] = np.interp(np.flatnonzero(np.isnan(rr)), np.flatnonzero(~np.isnan(rr)), rr[~np.isnan(rr)], period=nu)
+        R.append(rr)
+    R = np.array(R)
+    for _ in range(6): R = 0.5 * R + 0.25 * (np.roll(R, 1, 1) + np.roll(R, -1, 1))
+    for _ in range(4): R[1:-1] = 0.5 * R[1:-1] + 0.25 * (R[:-2] + R[2:])
+    t = (ys - y0) / (y1 - y0)
+    prof = 0.003 + 0.0015 * np.sin(np.pi * np.clip(t / 0.08, 0, 1)) * (t < 0.08) + 0.0015 * np.sin(np.pi * np.clip((1 - t) / 0.08, 0, 1)) * (t > 0.92) - 0.0012 * np.exp(-((t - 0.52) / 0.03) ** 2)
+    rings = np.stack([np.stack([c[0] + (R[i] + prof[i]) * np.cos(a), np.full(nu, ys[i]), c[1] + (R[i] + prof[i]) * np.sin(a)], 1) for i in range(len(ys))])
+    # rolled-in lips top and bottom, so no edge is seen end-on
+    lip_b = np.stack([c[0] + (R[0] - 0.004) * np.cos(a), np.full(nu, y0 + 0.002), c[1] + (R[0] - 0.004) * np.sin(a)], 1)
+    lip_t = np.stack([c[0] + (R[-1] - 0.004) * np.cos(a), np.full(nu, y1 - 0.002), c[1] + (R[-1] - 0.004) * np.sin(a)], 1)
+    P, I = _r9_grid(np.concatenate([lip_b[None], rings, lip_t[None]]))
+    fn = np.cross(P[I[:, 1]] - P[I[:, 0]], P[I[:, 2]] - P[I[:, 0]]); cc = np.array([c[0], 0, c[1]])
+    if ((((P[I].mean(1) - cc) * [1, 0, 1]) * fn).sum()) < 0: I = I[:, [0, 2, 1]]
+    fn = np.cross(P[I[:, 1]] - P[I[:, 0]], P[I[:, 2]] - P[I[:, 0]]); Nn = np.zeros_like(P)
+    for k in range(3): np.add.at(Nn, I[:, k], fn)
+    Nn /= np.maximum(np.linalg.norm(Nn, axis=1, keepdims=True), 1e-12)
+    kd = _KD9(UP); d, ix = kd.query(P, k=6); w = 1 / np.maximum(d, 1e-4); w /= w.sum(1, keepdims=True)
+    D = np.zeros((len(P), len(J['skins'][0]['joints'])))
+    for k in range(6):
+        for q_ in range(4): np.add.at(D, (np.arange(len(P)), UJ[ix[:, k], q_]), w[:, k] * UW[ix[:, k], q_])
+    tp = np.argsort(-D, 1)[:, :4]; tw = np.take_along_axis(D, tp, 1); tw /= np.maximum(tw.sum(1, keepdims=True), 1e-9)
+    # unlit like the photo shorts it sits on (their black is baked), its shape given by soft baked shading: lighter where it
+    # faces up and out to the light, the seam and the rolled lips a little darker
+    lt = np.array([0.25, 0.80, 0.55]); lt /= np.linalg.norm(lt); sh = np.clip(Nn @ lt, 0, 1)
+    ty = np.clip((P[:, 1] - y0) / (y1 - y0), 0, 1); seam = np.exp(-((ty - 0.52) / 0.035) ** 2)
+    VC = (0.0060 + 0.0300 * sh ** 1.5) * (1 - 0.45 * seam); VC = np.repeat(VC[:, None], 3, 1) * [1.0, 1.0, 1.25]
+    J['materials'].append({'name': 'waistband', 'doubleSided': True, 'pbrMetallicRoughness': {'baseColorFactor': [1, 1, 1, 1], 'metallicFactor': 0.0, 'roughnessFactor': 0.9}, 'extensions': {'KHR_materials_unlit': {}}, 'extras': {'mf_touchup': 'modelled elastic waistband (review 2026-12-01)'}})
+    bn = next(x for x in J['nodes'][:len(F['nodes'])] if x.get('name') == 'bottoms__photo_1')
+    J['meshes'][bn['mesh']]['primitives'] = [{'attributes': {'POSITION': add(P.astype(np.float32), 'VEC3', 5126, minmax=True, target=34962),
+        'NORMAL': add(Nn.astype(np.float32), 'VEC3', 5126, target=34962), 'TEXCOORD_0': add(np.zeros((len(P), 2), np.float32), 'VEC2', 5126, target=34962), 'COLOR_0': add(VC.astype(np.float32), 'VEC3', 5126, target=34962),
+        'JOINTS_0': add(tp.astype(np.uint8), 'VEC4', 5121, target=34962), 'WEIGHTS_0': add(tw.astype(np.float32), 'VEC4', 5126, target=34962)},
+        'indices': add(I.reshape(-1, 1).astype(np.uint32), 'SCALAR', 5125, target=34963), 'material': len(J['materials']) - 1}]
+    print('r9 waistband: modelled ring', len(I), 'triangles, radius %.3f..%.3f' % (R.min(), R.max()))
+_r9_band()
 # --- moves: A's eight clips, and a Flip ---
 for an in A['animations']:
     sm = []; ch = []
