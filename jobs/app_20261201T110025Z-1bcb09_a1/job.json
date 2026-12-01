@@ -1,0 +1,66 @@
+{
+ "id": "app_20261201T110025Z-1bcb09_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_0.png",
+  "left": "photo_1.png",
+  "right": "photo_3.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261201T110025Z-1bcb09: owner's instruction \"make a grocery store refrigerated multideck open dairy case with glass-free front, air curtain, five adjustable shelves, LED light strips, real-world size about 3.7 m long 1 m deep 2.1 m tall, photorealistic grocery store materials painted white steel and black base\". Owner-uploaded photos; built from the front, left, right views together.",
+ "app_build": {
+  "id": "20261201T110025Z-1bcb09",
+  "name": "Multideck Dairy Case",
+  "kind": "object",
+  "purpose": "grocery store refrigerated open dairy case",
+  "instruction": "make a grocery store refrigerated multideck open dairy case with glass-free front, air curtain, five adjustable shelves, LED light strips, real-world size about 3.7 m long 1 m deep 2.1 m tall, photorealistic grocery store materials painted white steel and black base",
+  "size": {
+   "length_m": 3.7,
+   "basis": "owner said about 3.7 m long, 1 m deep, 2.1 m tall, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 0,
+   "left": 1,
+   "right": 3
+  },
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 19 Architectural Specialty Interiors/Grocery Store",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T110025Z-1bcb09&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T110025Z-1bcb09&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T110025Z-1bcb09&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261201T110025Z-1bcb09&n=3"
+   }
+  ]
+ }
+}
