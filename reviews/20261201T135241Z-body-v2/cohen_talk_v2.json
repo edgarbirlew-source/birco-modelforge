@@ -1,0 +1,127 @@
+{
+ "id": "cohen_talk_v2",
+ "title": "Cohen v2 · new body (his head, clean kid body, tank top and shorts)",
+ "at": "2026-12-01T13:52:55.142Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A realistic slim boy in a white tank top, black shorts and black sneakers that reads well from a distance, but the join between the scanned head and the new body is torn and patchy, so it does not yet meet the clean-neck brief.",
+   "problems": [
+    {
+     "part": "neck join (front and sides)",
+     "problem": "Ragged, torn-looking edge where the scanned head's lower boundary meets the new neck. The profile views show jagged flaps and white see-through gaps below the ear, and the front view shows a visible collar-like ridge and a white spot under the chin.",
+     "severity": "major"
+    },
+    {
+     "part": "neck/nape skin tone",
+     "problem": "The scanned head's neck skin is a different, blotchier and warmer tone than the even body skin. This leaves an obvious mismatched patch with a hard border around the neck and nape.",
+     "severity": "major"
+    },
+    {
+     "part": "nape hairline",
+     "problem": "The hair ends in a hard, chopped, blotchy edge with skin-coloured smears and stray scan fragments at the back of the neck rather than a natural hairline.",
+     "severity": "major"
+    },
+    {
+     "part": "neck back",
+     "problem": "In the neck-back view the scanned head's lower shell sits visibly separate from the body neck, with a stepped edge and jagged dark bits around the collar line.",
+     "severity": "major"
+    },
+    {
+     "part": "tank top",
+     "problem": "The top is made from the body itself, so it has no hem thickness. The armholes are very deep, cutting far down the side ribs, and the edges look painted on with slightly jagged borders rather than like cloth.",
+     "severity": "minor"
+    },
+    {
+     "part": "shoes",
+     "problem": "The sneakers are chunky boot-like blocks with a high ankle cuff and a plain grey sole. They read more like ankle boots than low sneakers.",
+     "severity": "minor"
+    },
+    {
+     "part": "wrists/hands",
+     "problem": "In the whole-body front view there is a faint light seam or tone change at the wrists where the kept scanned hands meet the new arms.",
+     "severity": "minor"
+    },
+    {
+     "part": "proportions",
+     "problem": "The head looks slightly small for a 12-year-old relative to the long torso and legs, though this is within plausibility.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The new body, outfit and Cheer pose look clean and believable at full-body distance. The neck join is not ready: there are torn, gappy edges below the ears, a mismatched skin patch, and a chopped nape hairline that are obvious in any close or side view. Blend and fill the head-to-neck seam and match its skin tone to the body before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A realistic photo-scanned kid's head awkwardly grafted onto an unfinished, untextured base-mesh body with simple solid-color shorts and tank top.",
+   "problems": [
+    {
+     "part": "Neck / Head junction",
+     "problem": "Severe mesh tearing, open gaps, and unstitched jagged boundaries where the scanned head meets the base body neck, leaving visible holes into the background.",
+     "severity": "major"
+    },
+    {
+     "part": "Skin texture and tone",
+     "problem": "Harsh mismatch between the detailed, phototextured head and the completely flat, untextured, darker brown shading on the neck, torso, arms, and legs.",
+     "severity": "major"
+    },
+    {
+     "part": "Shoulders / Armpits",
+     "problem": "In raised poses such as the Cheer animation, the shoulder and armpit geometry pinches and collapses unnaturally.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tank top and shorts",
+     "problem": "Clothing lacks realistic hems, seams, or cloth thickness, appearing as flat, jaggedly delineated surface geometry.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model cannot be released in this state. The neck seam has broken geometry with open gaps through the mesh, and the photorealistic head texture severely clashes with the flat, untextured body mesh."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A slim 12-year-old boy avatar with a realistic scanned head and a stylized, clean base body in a tank top and shorts, but with visible neck join and skin mismatches.",
+   "problems": [
+    {
+     "part": "neck join (front and back)",
+     "problem": "Visible seam and mismatched skin tone/texture between the scanned head and the new base body; the join is harsh and not blended, especially at the nape and under the chin.",
+     "severity": "major"
+    },
+    {
+     "part": "neck (side views)",
+     "problem": "Jagged, faceted edge and visible geometry mismatch where the head meets the neck, especially behind the ears and at the nape.",
+     "severity": "major"
+    },
+    {
+     "part": "tank top edges (shoulders and arms)",
+     "problem": "Tank top edges are unnaturally sharp and cut into the body mesh, lacking thickness or natural cloth transition.",
+     "severity": "minor"
+    },
+    {
+     "part": "body proportions",
+     "problem": "Slightly stylized proportions (arms and torso) are acceptable for a stylized avatar but may look less realistic next to the scanned head.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall shape and clothing read well as a slim kid, and the scanned head is expressive and clear. However, the neck join is very visible and breaks realism, with harsh seams and mismatched tones. The tank top edges could be softened for a more natural look. Please blend the neck join and smooth the transition to the head before release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "pictures": [
+  "cohen_talk_v2.jpg",
+  "extra 1_body_front_34_side_back.jpg",
+  "extra 2_neck_shoulders.jpg",
+  "extra 3_cheer_legs_shoes.jpg"
+ ]
+}
