@@ -1,0 +1,128 @@
+{
+ "id": "job-20261201T182710Z-3fab92",
+ "title": "Laboratory Island Bench",
+ "at": "2026-12-01T18:49:04.384Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A recognisable lab island bench with a dark top, grey base cabinets, an overhead reagent shelf, a gooseneck sink faucet and gas taps, but the surfaces are covered in noise and blotch artefacts, so it falls well short of the photorealistic finish requested.",
+   "problems": [
+    {
+     "part": "All surfaces (cabinets, shelf frame, faucet, top)",
+     "problem": "Dense black and white speckle noise covers every surface in all views. It looks like a broken or noisy baked texture rather than clean powder-coated steel.",
+     "severity": "major"
+    },
+    {
+     "part": "Worktop surface, around the sink and behind the gas taps",
+     "problem": "Large irregular light-grey and white blotches are scattered across the black epoxy top (clearly visible in the three-quarter view). They read as texture or projection errors, not a uniform resin finish.",
+     "severity": "major"
+    },
+    {
+     "part": "Reagent bottles on the left shelf bay",
+     "problem": "The bottles are blobby and partly fused together, with smeared pink and blue caps. They lack clean, distinct forms.",
+     "severity": "minor"
+    },
+    {
+     "part": "Gas taps and faucet handle",
+     "problem": "The yellow tap handles are lumpy, melted-looking shapes with colour bleeding onto the grey pipe. The faucet base is a bulbous blob in the side views.",
+     "severity": "minor"
+    },
+    {
+     "part": "Middle and right shelf bays",
+     "problem": "These bays hold only shallow flat trays with faint, smeared colour patches, so the reagent shelf looks sparse and unfinished compared with the left bay.",
+     "severity": "minor"
+    },
+    {
+     "part": "Cabinet handles and door/drawer edges",
+     "problem": "The pull handles and panel seams are soft and lumpy rather than crisp steel hardware. This reduces the photoreal steel look.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "All the requested parts are there and the proportions read correctly for a lab island bench. However, the whole model is covered in speckle noise, and the black top has large white blotches, so it does not deliver the clean epoxy and grey steel finish requested. Clean up the textures (and ideally sharpen the bottles, taps and handles) before adding it to the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "photogrammetry scan of a laboratory workstation",
+   "problems": [
+    {
+     "part": "reagent shelf and bottles",
+     "problem": "melted, distorted geometry with fused shapes",
+     "severity": "major"
+    },
+    {
+     "part": "faucet and gas taps",
+     "problem": "blobby, deformed shapes lacking crisp hard-surface definition",
+     "severity": "major"
+    },
+    {
+     "part": "countertop",
+     "problem": "noisy surface geometry and texture speckling",
+     "severity": "minor"
+    },
+    {
+     "part": "cabinet handles",
+     "problem": "soft, uneven mesh edges typical of raw scan data",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Asset exhibits extensive scan artifacts, resulting in blobby details, melted fixtures, and uneven surfaces that need clean hard-surface remodeling."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "This reads as a laboratory island bench with a reagent shelf, sink, gas taps, and base cabinets, but the quality is well below photorealistic and the materials are not convincing.",
+   "problems": [
+    {
+     "part": "all surfaces",
+     "problem": "Heavy speckling/noise across all surfaces, making the model look dirty or poorly rendered rather than clean and realistic.",
+     "severity": "major"
+    },
+    {
+     "part": "countertop",
+     "problem": "Material does not convincingly represent black epoxy resin; it appears flat, noisy, and lacks realistic reflectivity or subtle texture.",
+     "severity": "major"
+    },
+    {
+     "part": "cabinet doors and handles",
+     "problem": "Cabinet doors and handles are overly simplified and lack detail, with visible faceting and no separation between doors or drawers.",
+     "severity": "major"
+    },
+    {
+     "part": "reagent shelf and bottles",
+     "problem": "Bottles on the shelf are low detail and appear fused or poorly separated, with indistinct shapes and colors.",
+     "severity": "major"
+    },
+    {
+     "part": "sink and faucet",
+     "problem": "Faucet and taps are lumpy and lack crisp definition; yellow coloring on taps is blotchy and unrealistic.",
+     "severity": "major"
+    },
+    {
+     "part": "general geometry",
+     "problem": "Edges are overly rounded and lack the sharpness expected in steel cabinetry and shelving; overall proportions are plausible but the execution is soft and imprecise.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The model captures the basic form and layout of a laboratory island bench, but the execution is far from photorealistic. Surfaces are noisy and lack realistic materials, and all details are overly simplified or lumpy. Significant improvements in texturing, material definition, and geometric sharpness are needed before this is ready for use."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "5819ede67a2e3958c9bc09d177107fe4179b967717e7c121a882c6ebb4497ab9",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
