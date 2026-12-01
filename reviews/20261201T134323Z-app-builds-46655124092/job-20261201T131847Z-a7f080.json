@@ -1,0 +1,133 @@
+{
+ "id": "job-20261201T131847Z-a7f080",
+ "title": "Conference Table Set",
+ "at": "2026-12-01T13:43:49.498Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Reads clearly as a conference table with swivel task chairs and a central power box, but it has eight navy-blue chairs instead of ten black ones, a table that is too short for its width, and noisy, blotchy textures throughout.",
+   "problems": [
+    {
+     "part": "Chair count",
+     "problem": "Only eight chairs are present (three per long side and one at each end), not the ten requested.",
+     "severity": "major"
+    },
+    {
+     "part": "Table top proportions",
+     "problem": "In the three-quarter view the top is only about 1.7 times as long as it is wide. The brief calls for about 3.3:1 (4 m × 1.2 m), so the table reads far too short and squat.",
+     "severity": "major"
+    },
+    {
+     "part": "Chair mesh backs and seats",
+     "problem": "The mesh is saturated navy or slate blue rather than black.",
+     "severity": "major"
+    },
+    {
+     "part": "Chair backrests (top-centre and right-end chairs in the three-quarter view)",
+     "problem": "Heavy white speckle and fleck noise is baked into the backrest texture, giving a dirty, broken look.",
+     "severity": "major"
+    },
+    {
+     "part": "Chair bases, armrests and casters",
+     "problem": "The white or silver metal is streaked with blue blotches. The caster feet show cyan patches in the front and rear views.",
+     "severity": "minor"
+    },
+    {
+     "part": "Table base/modesty panel",
+     "problem": "The panel is a reddish-brown colour with blotchy dark and blue smears. It does not match the orange top and does not read as walnut veneer.",
+     "severity": "minor"
+    },
+    {
+     "part": "Table top surface",
+     "problem": "The top is a flat orange-tan with no visible walnut grain, so it falls short of the photorealistic veneer requested.",
+     "severity": "minor"
+    },
+    {
+     "part": "Armrest loops on several chairs",
+     "problem": "The arm geometry is lumpy and uneven, with pinched or tangled sections. This is most visible on the far-side chairs.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The layout and central power box are recognisable, but the set does not meet the brief. It has eight chairs instead of ten, the table is much too short for its width, and the chairs are blue instead of black. The textures are noisy, with white speckle on the chair backs and blotchy smears on the bases and table panels, so this needs rework before it goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "A low-quality photogrammetry scan of an office meeting table with chairs",
+   "problems": [
+    {
+     "part": "chairs",
+     "problem": "Severe geometry distortion and melting artifacts across the wheel bases, frames, and armrests.",
+     "severity": "major"
+    },
+    {
+     "part": "materials and textures",
+     "problem": "Textures are noisy, blotchy, and heavily degraded with baked artifacts instead of clean photorealistic walnut veneer and black mesh.",
+     "severity": "major"
+    },
+    {
+     "part": "central power data box",
+     "problem": "The power grommet/box in the center of the table is an undefined, warped blob without functional detail or clean geometry.",
+     "severity": "major"
+    },
+    {
+     "part": "chairs",
+     "problem": "Only 8 chairs are included instead of the requested 10 task chairs.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The asset suffers from severe reconstruction artifacts, melted and distorted geometry, and degraded textures characteristic of an uncleaned 3D scan, failing to meet library standards for photorealism and clean modeling."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A conference table set with mesh office chairs, but with significant texture and material issues.",
+   "problems": [
+    {
+     "part": "chairs (all)",
+     "problem": "Texture appears blotchy and inconsistent, with visible artifacts and non-photorealistic patches, especially on the mesh backs and bases.",
+     "severity": "major"
+    },
+    {
+     "part": "chair bases",
+     "problem": "Color and shading are uneven, with blue splotches and unrealistic highlights, breaking the photorealistic intent.",
+     "severity": "major"
+    },
+    {
+     "part": "table base",
+     "problem": "Texture is patchy and lacks realistic wood grain or veneer detail, especially on the vertical surfaces.",
+     "severity": "major"
+    },
+    {
+     "part": "chair arms and legs",
+     "problem": "Jagged, lumpy surfaces are visible, indicating poor mesh or normal quality.",
+     "severity": "major"
+    },
+    {
+     "part": "power/data box",
+     "problem": "Very low detail, appears as a flat white patch without any visible ports or realistic features.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall shape and layout are correct for a conference room set, but the textures and materials are far from photorealistic. The chairs have severe blotching and artifacting, and the table lacks convincing wood detail. Surfaces on the chairs are lumpy and not smooth. Significant improvements are needed to meet photorealistic standards."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "a34d17fcd2e89f714fe6d4575757ec406a50913cd797ecb4fe31e3fb880fb26e",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
