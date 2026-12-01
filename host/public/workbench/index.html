@@ -488,6 +488,7 @@ import { attachFaceRig, faceRigInfo, findEyes } from './face-rig.js?v=20261130p'
 import { createTouchup } from '/mf-touchup.js?v=20261130f';
 import { attachSay } from '/mf-say.js?v=20261130w';
 import { smoothClips, createBodyLife } from '/mf-motion.js?v=20261130a';
+import { relight, contactShadow } from '/mf-real.js?v=20261130a';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -799,7 +800,7 @@ async function load(id,preview=null){
   window.__mfSay?.stop();window.__mfSay=attachSay(document.getElementById('face-rig'),root,{THREE,clips:parsed.animations||[],getMixer:()=>mixer,stopAnims:()=>window.__mfStopAnims?.(),model:modelId?String(modelId):String(id)});   /* Say box always attached, even when the model has no face shapes */
   /* skinned models: pose the skeleton before measuring, otherwise the bounding box is taken from un-posed bone space and the camera frames only the legs */
   root.updateMatrixWorld(true);root.traverse(o=>{if(o.isSkinnedMesh){o.skeleton.update();o.computeBoundingBox?.();}});
-  const box=new THREE.Box3().setFromObject(root);const c=box.getCenter(new THREE.Vector3());root.position.set(-c.x,-box.min.y,-c.z);scene.add(root);window.__mfFollowReset?.();   /* the hips' resting spot, before any clip moves them */
+  const box=new THREE.Box3().setFromObject(root);const c=box.getCenter(new THREE.Vector3());root.position.set(-c.x,-box.min.y,-c.z);scene.add(root);_real.shadow?.dispose();_real.light=null;_real.shadow=null;if(skinned){let b=0;root.traverse(o=>{if(o.isBone)b++;});if(b>8){root.updateMatrixWorld(true);_real.light=relight(THREE,root);_real.shadow=contactShadow(THREE,root,scene);window.__mfReal=_real;}}   /* a more real look: soft key light on photo colours + contact shadow (mf-real.js) */window.__mfFollowReset?.();   /* the hips' resting spot, before any clip moves them */
   parts=[];root.traverse(o=>{if(o.isMesh){o.userData.mat=o.userData.mat||o.material;o.userData.home=o.position.clone();o.userData.homeS=o.scale.clone();parts.push(o);}});ensurePaintableBase(parts);
   showBadges=true;applyBadges();
   const groups={};for(const p of parts){const k=groupName(p);(groups[k]=groups[k]||[]).push(p);}
@@ -1016,8 +1017,8 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{setTim
    so the animal stays in view and can still be turned and zoomed (Edgar 2026-11-29). */
 const _fol=window.__mfFol={bone:null,last:new THREE.Vector3(),rest:new THREE.Vector3(),now:new THREE.Vector3(),d:new THREE.Vector3()};
 window.__mfFollowReset=()=>{_fol.bone=null;if(!root)return;root.traverse(o=>{if(!_fol.bone&&o.isBone&&/^(hips|body|pelvis|root)$/i.test(o.name))_fol.bone=o;});if(_fol.bone){root.updateMatrixWorld(true);_fol.bone.getWorldPosition(_fol.rest);_fol.last.copy(_fol.rest);}};
-let _life=null;
-(function loop(){requestAnimationFrame(loop);const dt=clock.getDelta();if(mixer){if(_life)_life.pre();mixer.update(dt);if(_life)_life.post(clock.elapsedTime);}
+let _life=null;const _real={light:null,shadow:null};let _realN=0;
+(function loop(){requestAnimationFrame(loop);const dt=clock.getDelta();if(mixer){if(_life)_life.pre();mixer.update(dt);if(_life)_life.post(clock.elapsedTime);}if(_real.shadow&&root){_real.shadow.update();if(++_realN%30===0)_real.light?.scan();}
   if(_fol.bone&&mixer){root.updateMatrixWorld(true);_fol.bone.getWorldPosition(_fol.now);_fol.d.subVectors(_fol.now,_fol.last).multiplyScalar(Math.min(1,dt*4));if(_fol.d.lengthSq()>1e-10){ctl.target.add(_fol.d);cam.position.add(_fol.d);_fol.last.add(_fol.d);}}
   ctl.update();R.render(scene,cam);})();
 const touchup=window.__mfTouchup=createTouchup({THREE,el:document.getElementById('touchup'),camera:cam,canvas:cv,controls:ctl,reload:()=>load(picker.value)});
