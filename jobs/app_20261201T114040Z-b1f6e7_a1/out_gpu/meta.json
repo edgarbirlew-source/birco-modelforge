@@ -1,0 +1,72 @@
+{
+ "job": {
+  "id": "app_20261201T114040Z-b1f6e7_a1",
+  "model": "hunyuan3d_2",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261201T114040Z-b1f6e7: owner's instruction \"make a grocery store checkout counter lane with conveyor belt, bagging area, register stand and impulse rack, real-world size about 3 m long 0.9 m wide 0.9 m tall, photorealistic grocery store materials laminate and stainless steel\". Owner-uploaded photos; the first is the input.",
+  "app_build": {
+   "id": "20261201T114040Z-b1f6e7",
+   "name": "Grocery Checkout Counter",
+   "kind": "object",
+   "purpose": "grocery store checkout lane prop",
+   "instruction": "make a grocery store checkout counter lane with conveyor belt, bagging area, register stand and impulse rack, real-world size about 3 m long 0.9 m wide 0.9 m tall, photorealistic grocery store materials laminate and stainless steel",
+   "size": {
+    "length_m": 3,
+    "basis": "owner said about 3 m long, 0.9 m wide, 0.9 m tall, not measured"
+   },
+   "faces": 300000,
+   "views": null,
+   "attempt": 1,
+   "type": "model",
+   "material": null,
+   "rig": null,
+   "folder": "PDF 19 Architectural Specialty Interiors/Grocery Store",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T114040Z-b1f6e7&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T114040Z-b1f6e7&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T114040Z-b1f6e7&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T114040Z-b1f6e7&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":14.5904947236}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":14.5904947236}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":14.5904947236,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "9a73nsv3w7iu6m",
+ "gpu": "NVIDIA L40S",
+ "usd_per_hour": 0.79,
+ "job_uploaded_s": 39.9,
+ "status": "failed",
+ "error": "Traceback (most recent call last):\n  File \"/pod_job.py\", line 202, in <module>\n    main()\n  File \"/pod_job.py\", line 109, in main\n    sh('git clone https://github.com/Tencent/Hunyuan3D-2 /hy && git -C /hy checkout %s' % commit)\n  File \"/pod_job.py\", line 57, in sh\n    raise RuntimeError('command failed (%d): %s' % (p.returncode, cmd))\nRuntimeError: command failed (128): git clone https://github.com/Tencent/Hunyuan3D-2 /hy && git -C /hy checkout f8db63096c8282cb27354314d896feba5ba6ff8a\n",
+ "pod_deleted": true,
+ "pod_lifetime_s": 126.0,
+ "cost_usd_estimate": 0.0277,
+ "finished_utc": "2026-12-01T11:57:53Z"
+}
