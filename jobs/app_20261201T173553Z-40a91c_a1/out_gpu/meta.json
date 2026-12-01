@@ -1,0 +1,90 @@
+{
+ "job": {
+  "id": "app_20261201T173553Z-40a91c_a1",
+  "model": "hunyuan3d_2",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261201T173553Z-40a91c: owner's instruction \"make a hotel lobby front desk reception counter with stone top, back wall panel and logo area, real-world size about 4 m long 0.9 m deep 1.1 m tall, photorealistic hotel materials marble, walnut, brushed brass\". Owner-uploaded photos; the first is the input.",
+  "app_build": {
+   "id": "20261201T173553Z-40a91c",
+   "name": "Hotel Reception Desk",
+   "kind": "object",
+   "purpose": "hotel lobby front desk scenery",
+   "instruction": "make a hotel lobby front desk reception counter with stone top, back wall panel and logo area, real-world size about 4 m long 0.9 m deep 1.1 m tall, photorealistic hotel materials marble, walnut, brushed brass",
+   "size": {
+    "length_m": 4,
+    "basis": "owner said about 4 m long, 0.9 m deep, 1.1 m tall, not measured"
+   },
+   "faces": 300000,
+   "views": null,
+   "attempt": 1,
+   "type": "model",
+   "material": null,
+   "rig": null,
+   "folder": "PDF 19 Architectural Specialty Interiors/Hotel",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T173553Z-40a91c&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T173553Z-40a91c&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T173553Z-40a91c&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T173553Z-40a91c&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":13.3988172428}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":13.3988172428}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":13.3988172428,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "ge8bcdfzzl89ms",
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "usd_per_hour": 0.34,
+ "job_uploaded_s": 32.9,
+ "device": "NVIDIA GeForce RTX 4090",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2/hunyuan3d-dit-v2-0",
+ "model_load_s": 221.3,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 51.8,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 986058,
+  "faces": 1972112,
+  "watertight": true,
+  "components": 1
+ },
+ "reduced_faces": 300000,
+ "texture_s": 500.8,
+ "texture_from": "the photo",
+ "pod_total_s": 1078.5,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 1120.0,
+ "cost_usd_estimate": 0.1058,
+ "finished_utc": "2026-12-01T17:59:54Z"
+}
