@@ -1,0 +1,99 @@
+{
+ "job": {
+  "id": "app_20261201T161941Z-ef4d59_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_0.png",
+   "left": "photo_3.png",
+   "back": "photo_1.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261201T161941Z-ef4d59: owner's instruction \"make a gym squat power rack with barbell, weight plates and bench, real-world size about 1.4 m wide 1.5 m deep 2.3 m tall, photorealistic gym materials black powder-coated steel and rubber\". Owner-uploaded photos; built from the front, left, back views together.",
+  "app_build": {
+   "id": "20261201T161941Z-ef4d59",
+   "name": "Squat Power Rack",
+   "kind": "object",
+   "purpose": null,
+   "instruction": "make a gym squat power rack with barbell, weight plates and bench, real-world size about 1.4 m wide 1.5 m deep 2.3 m tall, photorealistic gym materials black powder-coated steel and rubber",
+   "size": {
+    "length_m": 1.5,
+    "basis": "owner said about 1.4 m wide, 1.5 m deep, 2.3 m tall, not measured"
+   },
+   "faces": 300000,
+   "views": {
+    "front": 0,
+    "left": 3,
+    "back": 1
+   },
+   "attempt": 1,
+   "type": "model",
+   "material": null,
+   "rig": null,
+   "folder": "PDF 19 Architectural Specialty Interiors/Gym",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T161941Z-ef4d59&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T161941Z-ef4d59&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T161941Z-ef4d59&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261201T161941Z-ef4d59&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":13.5310173764}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":13.5310173764}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":13.5310173764,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "p0rbyh6c74ta3t",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "usd_per_hour": 0.22,
+ "job_uploaded_s": 32.0,
+ "device": "NVIDIA GeForce RTX 3090",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 154.8,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 131.0,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 604779,
+  "faces": 1209706,
+  "watertight": true,
+  "components": 2
+ },
+ "reduced_faces": 300000,
+ "texture_s": 414.0,
+ "texture_from": "front view",
+ "pod_total_s": 877.8,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 924.5,
+ "cost_usd_estimate": 0.0565,
+ "finished_utc": "2026-12-01T16:55:18Z"
+}
