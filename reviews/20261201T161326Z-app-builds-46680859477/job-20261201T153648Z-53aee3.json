@@ -1,0 +1,118 @@
+{
+ "id": "job-20261201T153648Z-53aee3",
+ "title": "Daycare Crib Row",
+ "at": "2026-12-01T16:14:04.829Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Reads clearly as a row of three slatted wooden cribs on low legs, but the surfaces are soft, blotchy scan-like mesh with noisy texture rather than clean photorealistic maple and white furniture.",
+   "problems": [
+    {
+     "part": "All cribs, overall texture (front and rear views especially)",
+     "problem": "Dense dark and white speckle noise is spread over every wooden surface, so the maple looks dirty and grainy instead of finished wood.",
+     "severity": "major"
+    },
+    {
+     "part": "Slats on all long sides",
+     "problem": "The maple and white colours are smeared into blotchy patches. Pale blue-grey streaks bleed across the slats instead of forming clean, separate white and maple parts.",
+     "severity": "major"
+    },
+    {
+     "part": "Inner back walls of all three cribs (three-quarter view)",
+     "problem": "The far slatted sides render as solid, streaky pale panels with smeared vertical marks. You cannot see individual slats or gaps.",
+     "severity": "major"
+    },
+    {
+     "part": "Right crib short end (three-quarter view) and end panels (front and rear views)",
+     "problem": "The end slats are fused into a near-solid brown panel with only shallow grooves. Only a few slits open near the centre, so the sides no longer read as slatted.",
+     "severity": "major"
+    },
+    {
+     "part": "Frames, rails and legs",
+     "problem": "The geometry looks soft and melted. Corners are rounded and lumpy, rails are uneven, and the bottom rails bow, so there are no crisp furniture edges.",
+     "severity": "minor"
+    },
+    {
+     "part": "Base under each crib",
+     "problem": "A thin pale slab or shadow plane sits under each crib, and a thin bar links the cribs at floor level in the side view. These look like stray geometry.",
+     "severity": "minor"
+    },
+    {
+     "part": "Crib interiors",
+     "problem": "There is no mattress, only a slatted base. This is acceptable but makes the prop less convincing for a daycare scene.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The layout and silhouette match the brief: three compact slatted cribs in a row. However, the surfaces are noisy, the white and maple colours are smeared, and several slatted sides have fused into solid panels. Clean up the geometry so the slats are separate and the edges are crisp, then retexture with clean maple and white materials before using this in a daycare scene."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "Raw 3D scan of a row of daycare cribs",
+   "problems": [
+    {
+     "part": "side panels",
+     "problem": "Slats are mostly fused together with solid webbing instead of open gaps",
+     "severity": "major"
+    },
+    {
+     "part": "overall frame",
+     "problem": "Melted, uneven geometry typical of uncleaned photogrammetry",
+     "severity": "major"
+    },
+    {
+     "part": "materials",
+     "problem": "Noisy, low-resolution texture with baked lighting and indistinct wood grain",
+     "severity": "major"
+    }
+   ],
+   "summary": "The asset appears to be an unrefined 3D scan featuring severe mesh fusion between slats and low-quality, noisy textures."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "This reads as a row of three compact wooden cribs with slatted sides, but the materials and textures are inconsistent and not photorealistic.",
+   "problems": [
+    {
+     "part": "all crib surfaces",
+     "problem": "Texture is extremely noisy, patchy, and pixelated, with visible speckling and color artifacts. This ruins the photorealistic look and makes the material appear damaged or dirty.",
+     "severity": "major"
+    },
+    {
+     "part": "slats and frame",
+     "problem": "Material transitions are abrupt and unrealistic, with white and brown patches that do not resemble natural maple or painted wood.",
+     "severity": "major"
+    },
+    {
+     "part": "crib interiors",
+     "problem": "Texture stretching and inconsistent color on the inside faces, especially visible from the top view.",
+     "severity": "major"
+    },
+    {
+     "part": "overall model",
+     "problem": "No visible bedding or mattress, making the cribs look incomplete as daycare props.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model shape and proportions are correct for a row of daycare cribs, but the textures are a major issue: they are noisy, patchy, and not at all photorealistic. The materials do not convincingly represent maple or painted wood. Consider reworking the UVs and using higher-quality, more realistic textures. Add simple bedding for completeness."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "409a1ca679d5d479b3e7e41e9958f7d82bc6fa2d5fb7db2e0ac8421a3b1c3861",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
