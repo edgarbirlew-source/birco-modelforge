@@ -1,0 +1,123 @@
+{
+ "id": "job-20261201T120004Z-adc86d",
+ "title": "Checkout Counter Lane",
+ "at": "2026-12-01T12:28:56.082Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Reads clearly as a grocery checkout lane with a conveyor belt, register stand with monitor and pole display, and a wire rack, but materials are flat grey and the wire rack is noisy and malformed.",
+   "problems": [
+    {
+     "part": "Wire rack at register end",
+     "problem": "The rack geometry is lumpy and noisy, with broken and melted-looking wires and speckled texture artifacts. It reads as a wire basket or cart rather than a clean impulse merchandise rack.",
+     "severity": "major"
+    },
+    {
+     "part": "Overall materials",
+     "problem": "Everything is untextured grey or white. There is no laminate wood grain and no metallic stainless sheen, which fails the photorealistic laminate and stainless steel brief.",
+     "severity": "major"
+    },
+    {
+     "part": "Bagging area",
+     "problem": "There is no distinct bagging area or bagging shelf. The only candidate is the plain grey belt-end section beside the register.",
+     "severity": "major"
+    },
+    {
+     "part": "Pull-out drawer / side tray (front and rear views)",
+     "problem": "The light tray sticking out of the register base has heavy black speckle noise in its texture and hangs past the cabinet like an open cash drawer.",
+     "severity": "minor"
+    },
+    {
+     "part": "Base foot rails (front and rear views)",
+     "problem": "The dark bars at floor level stick far out beyond the cabinet footprint on both sides and have blotchy, speckled texturing.",
+     "severity": "minor"
+    },
+    {
+     "part": "Surfaces throughout",
+     "problem": "Scattered black dot artifacts and slightly wobbly edges appear on the cabinet panels, register housing and pole display.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall layout of a checkout lane is recognisable, with a conveyor, register, monitor and pole display. However, the impulse rack is malformed and noisy, there is no clear bagging area, and the requested laminate and stainless steel materials are missing. It needs rework on the rack, the bagging section and the materials before it goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A grocery store checkout counter with severe geometric distortion and scan-like artifacts",
+   "problems": [
+    {
+     "part": "impulse rack / lower shelving unit",
+     "problem": "The wire racks and shelves are severely melted, deformed, and blobby with heavy geometric noise.",
+     "severity": "major"
+    },
+    {
+     "part": "register stand and monitor mount",
+     "problem": "The terminal screen, scanner, and support pole are warped, fused, and lack crisp hard-surface definition.",
+     "severity": "major"
+    },
+    {
+     "part": "materials and surfaces",
+     "problem": "Surfaces lack realistic stainless steel and laminate finishes, displaying noisy, baked-in artifacts and blotchy diffuse shading.",
+     "severity": "major"
+    },
+    {
+     "part": "countertop and chassis edges",
+     "problem": "Edges throughout the structure appear soft, lumpy, and indistinct rather than manufactured retail fixtures.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The asset resembles a low-quality 3D scan or AI mesh with heavily melted wire racks, warped POS equipment, and noisy, non-photorealistic materials. It requires substantial hard-surface retopology and proper PBR materials before it can be accepted."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This model reads as a grocery store checkout counter lane with a conveyor belt, register, and impulse rack, but the materials and details are not convincingly photorealistic.",
+   "problems": [
+    {
+     "part": "all surfaces",
+     "problem": "Materials lack photorealistic qualities; surfaces appear flat and plastic-like rather than laminate or stainless steel, with little reflectivity or texture variation.",
+     "severity": "major"
+    },
+    {
+     "part": "impulse rack",
+     "problem": "Rack geometry is lumpy and uneven, with visible faceting and roughness that breaks the illusion of metal tubing.",
+     "severity": "major"
+    },
+    {
+     "part": "monitor and register",
+     "problem": "Edges are overly rounded and lack detail, making them look toy-like rather than realistic equipment.",
+     "severity": "minor"
+    },
+    {
+     "part": "drawer area",
+     "problem": "Drawer and surrounding area have visible geometry artifacts and lack crispness, reducing realism.",
+     "severity": "minor"
+    },
+    {
+     "part": "overall model",
+     "problem": "There is a general lack of small details (buttons, seams, screws, branding) that are typical of real checkout counters.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model has the correct overall shape and layout for a grocery checkout lane, but the materials and surface details fall short of photorealism. The impulse rack and some edges are especially rough and need refinement. Improve the materials to better mimic laminate and stainless steel, and add more small details for realism."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "5b4bb5dd36a9d094f663b6cdae9653fb4833f6a231edbaf5dd7fbb4a6c196381",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
