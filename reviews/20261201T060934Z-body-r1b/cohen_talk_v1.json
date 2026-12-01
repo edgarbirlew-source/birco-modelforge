@@ -1,0 +1,101 @@
+{
+ "id": "cohen_talk_v1",
+ "title": "Cohen (fixed: hands, eyes, chin) · layers, all moves, voice",
+ "at": "2026-12-01T06:09:51.004Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A believable slim, upright photo-scan boy in a grey hoodie and black shorts with sensible head, neck, shoulder and limb proportions, but his feet read as chunky grey boots with thick black cuffs rather than the black crew socks and black sneakers in his photos.",
+   "problems": [
+    {
+     "part": "Shoes",
+     "problem": "The default footwear is large, rounded light-grey shoes with a soft, faceted, lumpy shape (clearest in the shoes-and-socks close-up). His photos show black sneakers, so they read as moon boots and are oversized for a slim 1.55 m kid.",
+     "severity": "major"
+    },
+    {
+     "part": "Socks",
+     "problem": "The socks are thick, bulky black tubes that flare out like boot cuffs or leg warmers, not thin crew socks. The flat band where they meet the shin looks pasted on.",
+     "severity": "major"
+    },
+    {
+     "part": "Shorts hem",
+     "problem": "Seen from below in Cheer and in the legs view, the bottom edge of the shorts is ragged and torn-looking, with jagged, uneven scan edges instead of a clean hem.",
+     "severity": "minor"
+    },
+    {
+     "part": "Hoodie hem / waist",
+     "problem": "A hard black band shows between the hoodie hem and the shorts (front views and Cheer from below). It reads as a dark gap or under-layer rather than a natural fold.",
+     "severity": "minor"
+    },
+    {
+     "part": "Hair, back of head",
+     "problem": "In the side neck/shoulder view, the hair silhouette at the back and nape is spiky and frayed, like leftover scan fringe.",
+     "severity": "minor"
+    },
+    {
+     "part": "Knees",
+     "problem": "The knees look slightly knobby and inward-bent in the front and legs views, with a faint faceted look on the lower leg.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Cohen's base body proportions are good: head size, short neck tucked into the hood, narrow shoulders and slim arms and legs all suit a 12-year-old, and the shoulders hold up in Cheer. The feet are the problem: the default chunky grey shoes and thick black cuffs don't match his black crew socks and sneakers and look oversized and lumpy. Fix the footwear and tidy the ragged shorts hem and hoodie-hem band before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A photogrammetry-scanned 3D avatar of a young boy in a hoodie and shorts",
+   "problems": [
+    {
+     "part": "Waist / Lower torso",
+     "problem": "When arms are raised in the Cheer pose, the hoodie lifts and exposes a large open gap and hollow interior between the hem and the shorts waistband.",
+     "severity": "major"
+    },
+    {
+     "part": "Knees",
+     "problem": "Noticeable seam cuts, pinching, and disconnect lines across the knee joints create an unnatural segmented appearance in resting and posed states.",
+     "severity": "major"
+    },
+    {
+     "part": "Hoodie collar",
+     "problem": "The collar rim around the neck has jagged, faceted polygon edges and rough cutouts rather than a clean, rolled hem.",
+     "severity": "minor"
+    },
+    {
+     "part": "Socks and shoes",
+     "problem": "The crew socks are modeled as overly thick, bulky cylindrical cuffs resembling ankle weights, while the sneakers lack defined laces, soles, and contours.",
+     "severity": "minor"
+    },
+    {
+     "part": "Hair",
+     "problem": "Hair retains a lumpy, unrefined photogrammetry scan appearance with baked lighting, looking stiff and helmet-like around the back and sides.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model has solid proportions for a base avatar, but major skinning and geometry issues—including a gaping hole at the waist during animations and pinching at the knees—must be resolved before release."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A realistic, slim 12-year-old boy in a hoodie, shorts, socks, and sneakers, with accurate proportions and clean geometry for the intended layered avatar.",
+   "problems": [],
+   "summary": "The base body model looks well-proportioned for a slim 12-year-old, with a natural head, neck, shoulders, torso, arms, and legs. The neck is smooth and properly joined, the limbs are not blocky, and there are no visible holes, floating parts, or major mesh issues. Clothing fits as intended, and the Cheer pose shows the inside of the hoodie correctly. This is ready for release as a layered avatar base."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "release": false,
+ "pictures": [
+  "cohen_talk_v1.jpg",
+  "extra 1_body_front_34_side_back.jpg",
+  "extra 2_neck_shoulders.jpg",
+  "extra 3_cheer_legs_shoes.jpg"
+ ]
+}
