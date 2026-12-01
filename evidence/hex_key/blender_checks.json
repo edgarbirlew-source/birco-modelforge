@@ -1,0 +1,73 @@
+{
+  "blender": "4.3.2",
+  "id": "tool-hex-l-key-6mm-long",
+  "artifacts": {
+    "lod0": {
+      "sha256": "24f0aa931a93dd47a58c12525217f3af63a6ca826ebfc8ebb780d053026e20b4",
+      "bytes": 47612,
+      "world_span_m_xyz_blender": [
+        0.186,
+        0.038,
+        0.00668572
+      ],
+      "triangles": 788,
+      "short_end_across_flats_m": [
+        0.006,
+        0.006,
+        0.006,
+        0.006,
+        0.006,
+        0.006
+      ],
+      "long_end_across_flats_m": [
+        0.006,
+        0.006,
+        0.006,
+        0.006,
+        0.006,
+        0.006
+      ],
+      "socket_fixture_across_flats_m": 0.00605,
+      "maximum_test_engagement_m": 0.008,
+      "insertion_and_grip_anchors_preserved_gltf": true,
+      "watertight_outward_uvs_and_textured_pbr_metal": true,
+      "blender_reimport": true
+    },
+    "lod1": {
+      "sha256": "db116076876736187ea5ea8e1d419c831ad6674035bf5d5c845e67a5665d33ad",
+      "bytes": 25116,
+      "world_span_m_xyz_blender": [
+        0.186,
+        0.038,
+        0.0069282
+      ],
+      "triangles": 176,
+      "short_end_across_flats_m": [
+        0.006,
+        0.006,
+        0.006,
+        0.006,
+        0.006,
+        0.006
+      ],
+      "long_end_across_flats_m": [
+        0.006,
+        0.006,
+        0.006,
+        0.006,
+        0.006,
+        0.006
+      ],
+      "socket_fixture_across_flats_m": 0.00605,
+      "maximum_test_engagement_m": 0.008,
+      "insertion_and_grip_anchors_preserved_gltf": true,
+      "watertight_outward_uvs_and_textured_pbr_metal": true,
+      "blender_reimport": true
+    },
+    "master": {
+      "sha256": "cd3d833ffa9d768652534ab1657daa8b5c982cbd8e3acf20f93f4d6ff58be18b",
+      "bytes": 112768,
+      "blender_open": true
+    }
+  }
+}

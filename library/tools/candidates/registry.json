@@ -1,0 +1,94 @@
+{
+  "work_order": "09",
+  "models": [
+    {
+      "id": "tool-hex-l-key-6mm-long",
+      "category": "hand-tools/hex-keys",
+      "version": 1,
+      "status": "prototype",
+      "glb": "tool-hex-l-key-6mm-long/v1/lod0.glb",
+      "sha256": "24f0aa931a93dd47a58c12525217f3af63a6ca826ebfc8ebb780d053026e20b4",
+      "specified_dimensions_mm": {
+        "across_flats": 6,
+        "short_arm_span": 38,
+        "long_arm_span": 186
+      },
+      "unverified_specifications": [
+        "manufacturer bend radius",
+        "manufacturer tip chamfer geometry"
+      ],
+      "functional_anchors_gltf": {
+        "short_tip_m": [
+          0,
+          0,
+          0
+        ],
+        "short_axis": [
+          0,
+          0,
+          -1
+        ],
+        "long_tip_m": [
+          0.183,
+          0,
+          0.035
+        ],
+        "long_axis": [
+          1,
+          0,
+          0
+        ],
+        "grip_m": [
+          0.107,
+          0,
+          0.035
+        ]
+      },
+      "files": {
+        "lod0": {
+          "path": "tool-hex-l-key-6mm-long/v1/lod0.glb",
+          "sha256": "24f0aa931a93dd47a58c12525217f3af63a6ca826ebfc8ebb780d053026e20b4",
+          "bytes": 47612
+        },
+        "lod1": {
+          "path": "tool-hex-l-key-6mm-long/v1/lod1.glb",
+          "sha256": "db116076876736187ea5ea8e1d419c831ad6674035bf5d5c845e67a5665d33ad",
+          "bytes": 25116
+        },
+        "master": {
+          "path": "tool-hex-l-key-6mm-long/v1/master.blend",
+          "sha256": "cd3d833ffa9d768652534ab1657daa8b5c982cbd8e3acf20f93f4d6ff58be18b",
+          "bytes": 112768
+        }
+      },
+      "references": [
+        {
+          "publisher": "STAHLWILLE",
+          "title": "Hex L-Keys 10765, product 43213006",
+          "url": "https://stahlwille.com/en_gb/products/detail/12768165797",
+          "used_for": "Drive size, overall arm spans, nickel-plated steel finish",
+          "accessed": "2026-11-29",
+          "license_note": "Reference-only. Publisher media is not redistributed."
+        }
+      ],
+      "rights": {
+        "geometry": "Original BIRCO geometry",
+        "textures": "Original BIRCO microfinish map",
+        "third_party_files": []
+      },
+      "evidence": "evidence/hex_key/blender_checks.json",
+      "release_review": {
+        "Claude": "missing",
+        "Gemini": "missing",
+        "OpenAI": "missing"
+      },
+      "owner_approval": "pending",
+      "integration_authorization": "pending",
+      "perceptifx": {
+        "automated": "pass",
+        "evidence": "evidence/hex_key/perceptifx_summary.md",
+        "visual_api_review": "unverified"
+      }
+    }
+  ]
+}
