@@ -735,6 +735,139 @@ def _smooth_shoes(iters=10, cap=0.003):
         q['attributes']['POSITION'] = add(G[g].astype(np.float32), 'VEC3', 5126, minmax=True, target=34962)
         print('shoes:', mn, 'smoothed, largest move %.1f mm' % (np.abs(G - G0).max() * 1000), ('sock tops levelled: %d' % tops) if tops else '')
 _smooth_shoes()
+# --- round 8 (review 2026-12-01, base body): knees, shorts hem, socks, shoes ---
+def _r8_prims(node_prefix):
+    for x in J['nodes'][:len(F['nodes'])]:
+        if x.get('name', '').startswith(node_prefix) and x.get('mesh') is not None:
+            for q in J['meshes'][x['mesh']]['primitives']: yield x, q
+def _sstep(a, b, x): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
+# Gemini: "seam cuts, pinching and disconnect lines across the knee joints"; Claude: "knobby knees": the scan's crease
+# below each knee was only smoothed 4 mm, and the legs' baked light came from unwelded normals (a line wherever the scan
+# split its points). Smooth the knee band much further (fading in and out over 6 cm, open edges kept) and bake the legs'
+# light again from welded normals.
+def _r8_knees(lo=0.28, hi=0.56, iters=30, cap=0.012):
+    nd = prim_of('body__base_1')[0]; prims = J['meshes'][nd['mesh']]['primitives']
+    P = acc(J, B, prims[0]['attributes']['POSITION']).astype(np.float64)
+    allI = np.concatenate([acc(J, B, x['indices']).reshape(-1, 3).astype(np.int64) for x in prims])
+    g, ng, e = welded(P, allI); H = np.zeros((ng, 3)); np.add.at(H, g, P); H /= np.maximum(np.bincount(g, minlength=ng), 1)[:, None]; H0 = H.copy()
+    W = g[allI]; ed = np.concatenate([W[:, [0, 1]], W[:, [1, 2]], W[:, [2, 0]]]); ed = ed[ed[:, 0] != ed[:, 1]]
+    k2, c2 = np.unique(np.sort(ed, 1), axis=0, return_counts=True); edge = np.zeros(ng, bool); edge[k2[c2 == 1].ravel()] = True
+    w = (_sstep(lo, lo + 0.06, H0[:, 1]) * (1 - _sstep(hi - 0.06, hi, H0[:, 1])) * ~edge)[:, None]
+    for _ in range(iters):
+        for lam in (0.6, -0.63):
+            M = nb_mean(H, e, ng); H += lam * w * (M - H)
+    H = H0 + np.clip(H - H0, -cap, cap); newP = H[g].astype(np.float32)
+    pa = add(newP, 'VEC3', 5126, minmax=True, target=34962)
+    for x in prims: x['attributes']['POSITION'] = pa
+    # welded normals, then the legs' light baked as before (unlit leg skin)
+    Wt = g[allI]; fn = np.cross(H[Wt[:, 1]] - H[Wt[:, 0]], H[Wt[:, 2]] - H[Wt[:, 0]]); N = np.zeros((ng, 3))
+    for k in range(3): np.add.at(N, Wt[:, k], fn)
+    N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-12); N = N[g]
+    Lt = np.array([0.2, 0.55, 0.8]); Lt /= np.linalg.norm(Lt)
+    sh = 0.80 + 0.26 * np.clip(N @ Lt, 0, 1) + 0.06 * np.clip(N[:, 1], -1, 1)
+    leg = prims[-1]; assert J['materials'][leg['material']]['name'] == 'leg_skin_smooth'
+    C0 = acc(J, B, leg['attributes']['COLOR_0']).astype(np.float64)
+    C1 = SKIN[None, :] * 1.02 * sh[:, None]; legy = (newP[:, 1] < 0.72)[:, None]
+    leg['attributes']['COLOR_0'] = add(np.where(legy, C1, C0).astype(np.float32), 'VEC3', 5126, target=34962)
+    print('r8 knees: smoothed on', int((w[:, 0] > 0.01).sum()), 'points, largest move %.1f mm; leg light re-baked from welded normals' % (np.abs(H - H0).max() * 1000))
+_r8_knees()
+# Claude: "the bottom edge of the shorts is ragged and torn-looking": the hem's lowest 1-3 cm hangs in small teeth. Round
+# each leg opening, the hem line is the lowest point at each angle, smoothed round the leg and raised 14 mm; the bottom 3 cm
+# is squeezed up onto it, so the shorts end in one clean line
+def _r8_hem(band=0.03, lift=0.014, bins=200):
+    bn = next(x for x in J['nodes'][:len(F['nodes'])] if x.get('name') == 'bottoms__photo')
+    for q in J['meshes'][bn['mesh']]['primitives']:
+        if J['materials'][q['material']].get('name') != 'shorts_cloth': continue
+        P = acc(J, B, q['attributes']['POSITION']).astype(np.float64); moved = 0
+        for side in (-1, 1):
+            m = (np.sign(P[:, 0]) == side) & (P[:, 1] < P[:, 1].min() + 0.06)
+            c = P[m][:, [0, 2]].mean(0); a = np.arctan2(P[:, 2] - c[1], P[:, 0] - c[0]); b = ((a + np.pi) / (2 * np.pi) * bins).astype(int) % bins
+            mins = np.array([P[m & (b == k), 1].min() if (m & (b == k)).any() else np.nan for k in range(bins)])
+            ok = ~np.isnan(mins); mins = np.interp(np.arange(bins), np.arange(bins)[ok], mins[ok], period=bins)
+            Ls = mins.copy()
+            for _ in range(60): Ls = 0.5 * Ls + 0.25 * (np.roll(Ls, 1) + np.roll(Ls, -1))
+            L = Ls + lift; y = P[:, 1]; mb = mins[b]; t = (y - mb) / band
+            sel = m & (t < 1)
+            P[sel, 1] = L[b[sel]] + np.clip(t[sel], 0, 1) * (mb[sel] + band - L[b[sel]])
+            moved += int(sel.sum())
+        q['attributes']['POSITION'] = add(P.astype(np.float32), 'VEC3', 5126, minmax=True, target=34962)
+        print('r8 shorts hem: bottom band levelled on', moved, 'points')
+_r8_hem()
+# Claude: "socks are thick, bulky black tubes that flare out like boot cuffs"; "grey moon boots" (his photos: black crew
+# socks, black sneakers). Above the shoe the sock is brought in to 5 mm outside his ankle (measured at each height and
+# direction from the leg itself; it stays as it was over the shoe's own top), and the shoes are the black of his photos instead of a lit mid grey
+def _r8_socks(gap=0.005, y0=0.128, y1=0.16):
+    _, bp = prim_of('body__base_1'); LP = acc(J, B, bp['attributes']['POSITION']).astype(np.float64)
+    for x, q in _r8_prims('shoes__photo'):
+        mn = J['materials'][q['material']].get('name', '')
+        if mn == 'shoe_upper':
+            J['materials'][q['material']]['pbrMetallicRoughness'].update({'baseColorFactor': [0.016, 0.016, 0.018, 1], 'roughnessFactor': 0.75, 'metallicFactor': 0.0})
+        if mn == 'shoe_sole':
+            J['materials'][q['material']]['pbrMetallicRoughness'].update({'baseColorFactor': [0.03, 0.03, 0.032, 1], 'roughnessFactor': 0.85, 'metallicFactor': 0.0})
+        if 'sock' not in mn: continue
+        # the scan's own piece round the top of each shoe (photo texture: grey, skin and floor) showed as a pale patch
+        # through the slimmer sock; it is the sock's black there
+        for _x, _q in _r8_prims('shoes__photo'):
+            if J['materials'][_q['material']].get('name') == 'cohen_skin': _q['material'] = q['material']
+        P = acc(J, B, q['attributes']['POSITION']).astype(np.float64); P0 = P.copy(); n = 0
+        K = np.ones(len(P)); Cx = np.zeros((len(P), 2))
+        for side in (-1, 1):
+            sc = P0[np.sign(P0[:, 0]) == side][:, [0, 2]].mean(0); Cx[np.sign(P0[:, 0]) == side] = sc
+            for yc in np.arange(y0, P[:, 1].max() + 0.01, 0.01):
+                s = (np.sign(P0[:, 0]) == side) & (np.abs(P0[:, 1] - yc) <= 0.005)
+                Lg = LP[(np.sign(LP[:, 0]) == side) & (np.abs(LP[:, 1] - yc) <= 0.008)]
+                if s.sum() < 5 or len(Lg) < 8: continue
+                c = Lg[:, [0, 2]].mean(0); d = P0[s][:, [0, 2]] - c; r = np.linalg.norm(d, axis=1); a = np.arctan2(d[:, 1], d[:, 0])
+                dl = Lg[:, [0, 2]] - c; rl = np.linalg.norm(dl, axis=1); al = np.arctan2(dl[:, 1], dl[:, 0])
+                da = np.abs((a[:, None] - al[None, :] + np.pi) % (2 * np.pi) - np.pi); near = da < 0.45
+                rleg = np.where(near.any(1), np.where(near, rl[None, :], 0).max(1), np.median(rl))
+                want = np.minimum(r, rleg + gap); f = _sstep(y0, y1, P0[s][:, 1])
+                rn = r + f * (want - r); idx = np.where(s)[0]; K[idx] = rn / np.maximum(r, 1e-9); Cx[idx] = c
+                n += int((np.abs(rn - r) > 1e-4).sum())
+        # the squeeze is smoothed over the sock's surface (neighbouring points squeezed alike, so no face folds over)
+        I = acc(J, B, q['indices']).reshape(-1, 3).astype(np.int64); g, ng, e = welded(P0, I)
+        Kg = np.ones(ng); np.minimum.at(Kg, g, K); Cg = np.zeros((ng, 2)); np.add.at(Cg, g, Cx); Cg /= np.bincount(g, minlength=ng)[:, None]
+        for _ in range(25): Kg = 0.5 * Kg + 0.5 * nb_mean(Kg, e, ng)
+        Kv = np.minimum(Kg[g], 1.0); Cv = Cg[g]
+        P[:, 0] = Cv[:, 0] + (P0[:, 0] - Cv[:, 0]) * Kv; P[:, 2] = Cv[:, 1] + (P0[:, 2] - Cv[:, 1]) * Kv
+        q['attributes']['POSITION'] = add(P.astype(np.float32), 'VEC3', 5126, minmax=True, target=34962)
+        print('r8 socks: brought in on', n, 'points, largest move %.1f mm' % (np.linalg.norm(P - P0, axis=1).max() * 1000))
+_r8_socks()
+# the slimmer sock is only 5 mm outside his ankle, so the leg inside it (never seen) is made 12% slimmer below the sock
+# top, fading out over the last 3 cm, so the ankle bone never pokes through the sock
+def _r8_ankles(f=0.12, y_full=0.20, y_none=0.228):
+    nd = prim_of('body__base_1')[0]; prims = J['meshes'][nd['mesh']]['primitives']
+    P = acc(J, B, prims[0]['attributes']['POSITION']).astype(np.float64); P0 = P.copy()
+    k = f * (1 - _sstep(y_full, y_none, P[:, 1]))
+    for side in (-1, 1):
+        for yc in np.arange(0.0, y_none + 0.01, 0.01):
+            s_ = (np.sign(P0[:, 0]) == side) & (np.abs(P0[:, 1] - yc) <= 0.005) & (k > 0)
+            if s_.sum() < 3: continue
+            c = P0[(np.sign(P0[:, 0]) == side) & (np.abs(P0[:, 1] - yc) <= 0.008)][:, [0, 2]].mean(0)
+            P[s_, 0] = c[0] + (P0[s_, 0] - c[0]) * (1 - k[s_]); P[s_, 2] = c[1] + (P0[s_, 2] - c[1]) * (1 - k[s_])
+    pa = add(P.astype(np.float32), 'VEC3', 5126, minmax=True, target=34962)
+    for x in prims: x['attributes']['POSITION'] = pa
+    print('r8 ankles inside the socks: slimmer on', int((k > 0).sum()), 'points')
+_r8_ankles()
+# the jagged line round the top of each leg at the hem was the thigh cutting through the inside of the shorts (seen up the
+# leg opening). Inside the shorts, from 5 mm under the hem up, the thighs are made 10% slimmer (fading out above the
+# crotch), so that line goes up out of sight and the dark inside of the shorts shows instead
+def _r8_thighs(f=0.10, y_hem=None):
+    bn = next(x for x in J['nodes'][:len(F['nodes'])] if x.get('name') == 'bottoms__photo')
+    SP = acc(J, B, J['meshes'][bn['mesh']]['primitives'][0]['attributes']['POSITION']); hem = float(np.percentile(SP[:, 1], 0.5)) if y_hem is None else y_hem
+    nd = prim_of('body__base_1')[0]; prims = J['meshes'][nd['mesh']]['primitives']
+    P = acc(J, B, prims[0]['attributes']['POSITION']).astype(np.float64); P0 = P.copy()
+    k = f * _sstep(hem - 0.005, hem + 0.025, P[:, 1]) * (1 - _sstep(0.60, 0.66, P[:, 1]))
+    for side in (-1, 1):
+        for yc in np.arange(hem - 0.01, 0.67, 0.01):
+            band = (np.sign(P0[:, 0]) == side) & (np.abs(P0[:, 1] - yc) <= 0.008); s_ = band & (np.abs(P0[:, 1] - yc) <= 0.005) & (k > 0)
+            if s_.sum() < 3: continue
+            c = P0[band][:, [0, 2]].mean(0)
+            P[s_, 0] = c[0] + (P0[s_, 0] - c[0]) * (1 - k[s_]); P[s_, 2] = c[1] + (P0[s_, 2] - c[1]) * (1 - k[s_])
+    pa = add(P.astype(np.float32), 'VEC3', 5126, minmax=True, target=34962)
+    for x in prims: x['attributes']['POSITION'] = pa
+    print('r8 thighs inside the shorts: slimmer on', int((k > 0).sum()), 'points (hem at %.3f m)' % hem)
+_r8_thighs()
 # --- moves: A's eight clips, and a Flip ---
 for an in A['animations']:
     sm = []; ch = []
