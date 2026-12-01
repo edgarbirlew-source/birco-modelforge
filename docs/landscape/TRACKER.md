@@ -8,28 +8,41 @@ Every number is a count of registry entries; a percentage is that count divided 
 | Measure | Count | Share of base assets |
 |---|---|---|
 | Base assets on the master list | 501 | target 500 |
-| Built (candidate or better) | 0 | 0.0% |
+| Built (candidate or better) | 3 | 0.6% |
 | Passed review, waiting for Edgar | 0 | 0.0% |
 | Approved by Edgar or in game | 0 | 0.0% |
-| Only an older stylised kit version exists | 29 | 5.8% |
+| Only an older stylised kit version exists | 28 | 5.6% |
 | Sourced real-world dimensions | 0 | 0.0% |
 | Linked species profile (Plant Lab) | 0 | 0.0% |
-| Georgia / Southeast priority entries | 295 | built: 0 |
+| Georgia / Southeast priority entries | 295 | built: 2 |
 
 ## By status
 
 | Status | Meaning | Count |
 |---|---|---|
-| planned | On the list, no work yet | 472 |
-| prototype | Only an older stylised game-kit version exists (not species-accurate) | 29 |
+| planned | On the list, no work yet | 470 |
+| prototype | Only an older stylised game-kit version exists (not species-accurate) | 28 |
 | researching | Gathering specs, dimensions and reference photos | 0 |
 | reference_ready | References and dimensions sourced, ready to build | 0 |
 | in_build | Being built | 0 |
-| candidate | Built, waiting for checks and the 3-reviewer review | 0 |
+| candidate | Built, waiting for checks and the 3-reviewer review | 3 |
 | passed_review | Passed checks and 2 of 3 reviewers; waiting for Edgar | 0 |
 | approved | Approved by Edgar | 0 |
 | in_game | Approved and in the game | 0 |
 | blocked | Blocked (see notes) | 0 |
+
+## Production phases
+
+| Phase | Evidence progress | Status |
+|---|---|---|
+| References acquired | `░░░░░░░░░░` 3/501 (0.6%) | Has recorded reference material |
+| Dimensions sourced | `░░░░░░░░░░` 0/501 (0.0%) | Has sourced real-world dimensions |
+| Models generated | `░░░░░░░░░░` 3/501 (0.6%) | Has a candidate or later registry status |
+| Textures checked | `░░░░░░░░░░` 3/501 (0.6%) | Has a version with passing texture evidence |
+| Technical checks passed | `░░░░░░░░░░` 3/501 (0.6%) | Has a version with recorded technical passes |
+| Three-API reviews passed | `░░░░░░░░░░` 0/501 (0.0%) | Has a passing review or later status |
+| Owner approved | `░░░░░░░░░░` 0/501 (0.0%) | Has an owner approval record |
+| Integrated | `░░░░░░░░░░` 0/501 (0.0%) | Has an in-game registry entry |
 
 ## By category
 
@@ -50,11 +63,15 @@ Every number is a count of registry entries; a percentage is that count divided 
 | Vines and climbers | shrubs_flowers_grass | 17 | 17 | 0 | 0 | 0 | 0 |
 | Dead wood and forest floor | rocks_terrain_water | 14 | 14 | 0 | 0 | 0 | 0 |
 | Fungi, moss and lichen | shrubs_flowers_grass | 8 | 8 | 0 | 0 | 0 | 0 |
-| Rocks and geology | rocks_terrain_water | 34 | 27 | 7 | 0 | 0 | 0 |
-| Terrain surfaces and landforms | rocks_terrain_water | 25 | 25 | 0 | 0 | 0 | 0 |
+| Rocks and geology | rocks_terrain_water | 34 | 26 | 6 | 0 | 2 | 0 |
+| Terrain surfaces and landforms | rocks_terrain_water | 25 | 24 | 0 | 0 | 1 | 0 |
 | Water features | rocks_terrain_water | 16 | 16 | 0 | 0 | 0 | 0 |
 | Planting and landscape assemblies | assemblies_generator | 25 | 25 | 0 | 0 | 0 | 0 |
 
 ## Entries with work under way or done
 
-None yet.
+| id | Name | Status | Evidence |
+|---|---|---|---|
+| ls-rock-granite-boulder | Granite boulder | candidate | host/public/models/library.json#scn_rocks; docs/landscape/PRODUCTION_PILOT.md |
+| ls-rock-sandstone-boulder | Sandstone boulder | candidate | docs/landscape/PRODUCTION_PILOT.md |
+| ls-terr-georgia-red-clay-soil | Georgia red clay soil | candidate | docs/landscape/PRODUCTION_PILOT.md |

@@ -3,23 +3,27 @@
  "base_assets": 501,
  "target": 500,
  "by_status": {
-  "planned": 472,
-  "prototype": 29,
+  "planned": 470,
+  "prototype": 28,
   "researching": 0,
   "reference_ready": 0,
   "in_build": 0,
-  "candidate": 0,
+  "candidate": 3,
   "passed_review": 0,
   "approved": 0,
   "in_game": 0,
   "blocked": 0
  },
- "built_candidate_or_better": 0,
+ "built_candidate_or_better": 3,
  "approved_or_in_game": 0,
+ "with_references": 3,
+ "with_textured_version": 3,
+ "technical_checks_passed": 3,
+ "three_api_reviews_passed": 0,
  "with_species_profile": 0,
  "with_sourced_dimensions": 0,
  "georgia_priority": 295,
- "georgia_priority_built": 0,
+ "georgia_priority_built": 2,
  "by_category": {
   "aqua": {
    "planned": 18
@@ -50,8 +54,9 @@
    "planned": 17
   },
   "rock": {
-   "prototype": 7,
-   "planned": 27
+   "candidate": 2,
+   "prototype": 6,
+   "planned": 26
   },
   "shrb": {
    "prototype": 4,
@@ -62,7 +67,8 @@
    "planned": 53
   },
   "terr": {
-   "planned": 25
+   "candidate": 1,
+   "planned": 24
   },
   "tevg": {
    "prototype": 3,
