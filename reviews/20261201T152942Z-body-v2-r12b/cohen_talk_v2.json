@@ -1,0 +1,137 @@
+{
+ "id": "cohen_talk_v2",
+ "title": "Cohen v2 · new body (his head, clean kid body, tank top and shorts)",
+ "at": "2026-12-01T15:29:56.762Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A slim boy with a scanned head on a clean base body in a white tank top, black shorts and dark sneakers; the body reads well overall, but the neck join into the scanned head is clearly broken.",
+   "problems": [
+    {
+     "part": "Neck join (sides and nape)",
+     "problem": "The neck does not blend into the scanned head. In both profile views and the nape shot there is a jagged, torn-looking edge where the scanned head's lower skin overlaps the new neck. There are visible stair-stepped flaps and patches of a different skin tone and texture, with lighter scan skin over t",
+     "severity": "major"
+    },
+    {
+     "part": "Neck front / tank top neckline",
+     "problem": "In the neck-front view, ragged scan-skin fragments sit on the collarbone area just above the V-neck. The tank strap edges near the neck also look torn and jagged rather than clean hems.",
+     "severity": "major"
+    },
+    {
+     "part": "Nape hairline",
+     "problem": "The scanned hair ends in a hard, blotchy cut-off over the neck. There is a blurry, smeared texture band and no natural hairline.",
+     "severity": "major"
+    },
+    {
+     "part": "Skin tone match head vs body",
+     "problem": "The face and head scan are noticeably lighter and pinker than the uniform brown body skin. This is visible in the full-body and neck shots, so the head reads as a different person's.",
+     "severity": "major"
+    },
+    {
+     "part": "Ears",
+     "problem": "The ears show smeared, low-resolution scan texture and odd dark fragments inside the ear in the profile views.",
+     "severity": "minor"
+    },
+    {
+     "part": "Mouth / eyes close-up",
+     "problem": "The lips and teeth area is blurry, with a pinkish sliver of mouth geometry. The eyes are half-closed and soft in the close-up, but acceptable for the scan.",
+     "severity": "minor"
+    },
+    {
+     "part": "Shoes",
+     "problem": "The sneakers are very plain, with a blocky, oversized sole that reads as a slipper or clog. The shoe collar sits stiffly away from the ankle in the side close-up.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tank top",
+     "problem": "The tank top is very long and has a slightly flat, slab-like hem over the shorts. The shoulder straps are thin and almost pinched at the top of the shoulder.",
+     "severity": "minor"
+    },
+    {
+     "part": "Cheer pose shoulders",
+     "problem": "With the arms raised in Cheer, the shoulder and armhole region of the tank stretches slightly. The deltoid shape flattens but stays acceptable.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The new body, tank top and shorts look clean and proportioned like a slim 12-year-old, and the Cheer move deforms acceptably. However, the join between the scanned head and the new neck is badly broken: there are torn, stair-stepped skin flaps, a hard nape hairline, and a clearly lighter head tone than the body. Fix the neck blend and match the skin tones before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A hybrid 3D avatar of a 12-year-old boy in a white tank top and black shorts combining a photogrammetry scanned head with a procedural base mesh body.",
+   "problems": [
+    {
+     "part": "Neck and nape seam",
+     "problem": "Severe unblended and jagged mesh seam where the scanned head cut-off meets the new base body. The nape and sides of the neck display raw polygon boundary edges, color discrepancies, and broken normal shading.",
+     "severity": "major"
+    },
+    {
+     "part": "Shoulders and armpits (Cheer pose)",
+     "problem": "Poor skin weighting causes significant volume collapse and unnatural creasing around the deltoids and armpits during arm elevation.",
+     "severity": "major"
+    },
+    {
+     "part": "Tank top",
+     "problem": "The collar and armhole borders show jagged, stepped geometry and uneven cutout edges rather than clean, hemmed cloth topology.",
+     "severity": "minor"
+    },
+    {
+     "part": "Skin texture / shading transition",
+     "problem": "Noticeable clash between the photographic diffuse texture on the head/face and the flat, untextured shader used on the torso and limbs.",
+     "severity": "minor"
+    },
+    {
+     "part": "Shoes",
+     "problem": "Lumpy and poorly defined sneaker geometry with faceted, blobby contours around the ankles and soles.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Fix first. While the body proportions fit the target age well, the neck and nape junction has a raw, jagged boundary that is not properly welded or blended with the head scan, and the shoulder weight painting collapses severely when the arms are raised."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A realistic slim 12-year-old boy in a tank top and shorts, with a scanned head and a clean, stylized body, but the neck join and nape are visibly broken.",
+   "problems": [
+    {
+     "part": "neck join (front and back)",
+     "problem": "Severe mismatches and torn, jagged geometry between the scanned head and the new body; visible holes, floating polygons, and texture mismatches at the neck join, especially at the nape and under the ears.",
+     "severity": "major"
+    },
+    {
+     "part": "nape hairline",
+     "problem": "Hair texture and mesh are not blended into the new neck, leaving a floating, cut-off appearance and visible gaps.",
+     "severity": "major"
+    },
+    {
+     "part": "neck profile (both sides)",
+     "problem": "Polygon tearing and visible gaps between the head and neck, with jagged, unfinished edges.",
+     "severity": "major"
+    },
+    {
+     "part": "tank top edges (shoulders and arms)",
+     "problem": "Edges are slightly wavy and not fully smooth, but this is minor compared to the neck issues.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The new body and outfit are proportioned well for a slim 12-year-old, and the clothing fits cleanly overall. However, the neck join is visibly broken from all angles, with holes, jagged edges, and mismatched textures, especially at the nape and under the ears. This must be fixed before release, as it breaks the realism and believability of the avatar. The rest of the model is clean and ready once the neck join is properly repaired and blended."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "pictures": [
+  "cohen_talk_v2.jpg",
+  "extra 1_body_front_34_side_back.jpg",
+  "extra 2_neck_shoulders.jpg",
+  "extra 3_cheer_legs_shoes.jpg"
+ ]
+}
