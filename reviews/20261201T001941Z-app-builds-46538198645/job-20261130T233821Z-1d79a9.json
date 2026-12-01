@@ -1,0 +1,82 @@
+{
+ "id": "job-20261130T233821Z-1d79a9",
+ "title": "Rusted Iron",
+ "at": "2026-12-01T00:20:45.227Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A material preview on a sphere and ground plane with a brown rust layer and smooth grey metal patches; it reads loosely as rusted metal, but the stylised, flame-like streak pattern and visible mapping errors keep it from convincingly selling rusted iron.",
+   "problems": [
+    {
+     "part": "Sphere, front view (center, vertical line from top to bottom)",
+     "problem": "A hard texture seam runs straight down the middle of the sphere. The rust and metal patterns break and do not continue across it, so the texture is not tileable or seamless across the wrap.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere, top pole (three-quarter view)",
+     "problem": "The streaks converge and pinch into a star shape at the pole, showing visible UV stretching and distortion.",
+     "severity": "major"
+    },
+    {
+     "part": "Overall pattern (sphere and plane)",
+     "problem": "The grey metal areas form large, uniform, flame- or feather-shaped streaks with regular jagged edges. This looks stylised and camouflage-like rather than natural corrosion, with no pitting, flaking, scale or orange-to-dark rust variation.",
+     "severity": "minor"
+    },
+    {
+     "part": "Exposed metal patches",
+     "problem": "The bare-iron areas are very smooth and glossy with almost no surface detail, scratches or roughness variation, so they read as plastic-like next to the rust.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ground plane",
+     "problem": "The pattern on the plane repeats the same streak motif at a similar scale and orientation, which makes the tiling feel noticeable.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The rust colour and the idea of worn metal are there. However, a clear vertical seam on the sphere and pinching at the pole show the material does not map cleanly. Fix the seam and pole distortion, then make the corrosion pattern more natural and add surface variation before adding it to the library."
+  },
+  {
+   "by": "Gemini",
+   "error": "HTTP 402 402: Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. "
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "The material reads as a stylized or procedural rusted metal, but the rust pattern is highly repetitive and artificial.",
+   "problems": [
+    {
+     "part": "sphere seam",
+     "problem": "A visible seam runs vertically down the center of the sphere, breaking the texture continuity.",
+     "severity": "major"
+    },
+    {
+     "part": "texture tiling",
+     "problem": "Rust pattern is very repetitive and clearly tiled, especially on the flat plane, reducing realism.",
+     "severity": "major"
+    },
+    {
+     "part": "surface shading",
+     "problem": "The material lacks depth and variation; the rust and metal areas appear flat and uniform, missing the roughness and pitting typical of real rusted iron.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall look suggests rusted iron, but the visible seam and repetitive tiling make it unsuitable for close-up or high-quality use. Improving the texture mapping and adding more variation and detail to the rust would help. Address the seam and break up the tiling for a more convincing result."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "13fa314584272f47224b28f07831fe0eb1be8f2f9d33ec0c5bff83c866967607",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

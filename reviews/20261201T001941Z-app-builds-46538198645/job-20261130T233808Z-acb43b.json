@@ -1,0 +1,77 @@
+{
+ "id": "job-20261130T233808Z-acb43b",
+ "title": "Grey Loop Pile Carpet",
+ "at": "2026-12-01T00:20:13.229Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A large grey noise-textured sphere sitting on a flat grey textured plane, which reads as a material-preview scene rather than a loop pile carpet; only the plane loosely matches the subject.",
+   "problems": [
+    {
+     "part": "Sphere (centre of all views)",
+     "problem": "A large sphere dominates the model and is not part of a carpet. It looks like a material-preview ball left in the export and is the main visible object.",
+     "severity": "major"
+    },
+    {
+     "part": "Carpet plane (side, front and rear views)",
+     "problem": "The carpet is a zero-thickness flat plane that shows as a single line edge-on. It has no pile height, backing or edge finish.",
+     "severity": "major"
+    },
+    {
+     "part": "Carpet surface texture (three-quarter view)",
+     "problem": "The texture is fine random grey noise with no visible loop structure, rows or tufted relief. It reads as generic speckle or felt, not loop pile.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere/plane contact (bottom centre of front, side and rear views)",
+     "problem": "The sphere's base sinks slightly into or merges with the plane, making a small flattened dark patch at the contact point.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sphere surface (all views)",
+     "problem": "The noisy texture gives moiré-like swirl patterns across the sphere, especially near its edges.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This candidate is not a usable carpet asset. It is mostly a preview sphere on a paper-thin plane, and the grey texture does not show any loop pile detail. Remove the sphere, give the carpet real thickness and edges, and use a texture or displacement that shows the looped pile."
+  },
+  {
+   "by": "Gemini",
+   "error": "HTTP 402 402: Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. "
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "The model reads as a simple sphere on a flat plane with a grey, noisy texture, but does not convincingly represent loop pile carpet.",
+   "problems": [
+    {
+     "part": "all surfaces",
+     "problem": "The texture appears extremely noisy and grainy, resembling heavy render noise rather than a realistic loop pile carpet material. There is no visible pile structure or fiber detail.",
+     "severity": "major"
+    },
+    {
+     "part": "geometry",
+     "problem": "The model is just a sphere on a plane, which does not match the expected geometry for a carpet asset (should be a flat surface, not a sphere).",
+     "severity": "major"
+    }
+   ],
+   "summary": "This submission does not visually represent loop pile carpet. The texture looks like render noise and lacks any fiber or pile detail. The geometry is incorrect for a carpet asset. Please revise both the material and the model to better match the intended subject."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "51d73bd83632597faa0b2f0b5682d090c9dc6c18b26ce7e139d2797186ebe3e4",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
