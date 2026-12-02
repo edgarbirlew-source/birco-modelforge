@@ -4183,19 +4183,21 @@
    "category": "vehicles"
   },
   {
-   "id": "gt3rs_v7",
-   "title": "911 GT3 RS (992) v7",
-   "date": "2026-11-29",
-   "glb": "data/gt3rs_v7.glb",
-   "sha256": "4dfcf65f46b3d1681f3a775e4222440b6989c7d9c997bcaf39698bce0e4ec313",
-   "thumb": "img/gt3rs_v7_thumb.jpg",
+   "id": "gt3rs_v8",
+   "title": "911 GT3 RS (992) v8",
+   "date": "2026-12-02",
+   "glb": "data/gt3rs_v8.glb",
+   "sha256": "3192884bc174df1fcaf6d992a6a87aabce90fae15c8769b0388e15fb04e9f773",
+   "thumb": "img/gt3rs_v8_thumb.jpg",
    "photos": [
-    "img/gt3rs_v7_vs_photos.jpg",
-    "img/gt3rs_v7_before_after.jpg",
-    "img/gt3rs_v7_views.jpg",
-    "img/gt3rs_v7_side_outline.jpg"
+    "img/gt3rs_v8_edgar_fixes.jpg",
+    "img/gt3rs_v8_lamp_vs_photo.jpg",
+    "img/gt3rs_v8_vs_photos.jpg",
+    "img/gt3rs_v8_before_after.jpg",
+    "img/gt3rs_v8_views.jpg",
+    "img/gt3rs_v8_side_outline.jpg"
    ],
-   "summary": "Porsche 911 GT3 RS (992, 2023) for Cross Country Chaos, its own new car. v7 fixes the v6 review (side windows taper up to the rear like a 911, light bar as a dark band with a red line, dark lamp rings instead of chrome, exhausts set into the black rear panel, diffuser flush under the tail, no corner spikes); like v6 it is the clean hand-built body with its sections refitted to the photo-built v5 body: nose rounder in plan and higher, front lid and fenders at the photo's heights, windscreen further forward, wider cabin, roof sloping to the tail like the side photo, softer rear hips. Size from Porsche's data sheet: 4.572 x 1.900 x 1.322 m, wheelbase 2.457 m, 275/35 R20 front and 335/30 R21 rear (sources in recon/gt3rs/SPECS.md). Parts: upright oval headlamps with four-point lights, front lid radiator exits, fender-top vents, three-opening black lower front with splitter, rear quarter intakes, arch exits, swan-neck rear wing, louvred engine lid, full-width light bar, two centre exhausts, centre-lock wheels, yellow calipers. No badges and no GT3 RS lettering. Plain red by default; pick any colour in the app.",
+   "summary": "Porsche 911 GT3 RS (992, 2023) for Cross Country Chaos, its own new car. v8 fixes the four spots Edgar circled on v7 (2026-11-29): the front splitter plate no longer runs back under the car past the front wheel and sits tucked behind the nose; the A-pillar foot no longer pinches into the cowl (windscreen base set inboard of the fender crown); the corner intakes are clean pockets with no broken shards; and the headlamps are modern LED lamps like Edgar's photos (clear cover flush with the fender, thin dark bezel, LED ring near the rim, rounded projector with a lit outline, small modules above and below) instead of four dashes and a ball. v7 had fixed the v6 review (tapered quarter windows, dark light bar, exhausts in the black rear panel). Like v6 it is the clean hand-built body with its sections refitted to the photo-built v5 body: nose rounder in plan and higher, front lid and fenders at the photo's heights, windscreen further forward, wider cabin, roof sloping to the tail like the side photo, softer rear hips. Size from Porsche's data sheet: 4.572 x 1.900 x 1.322 m, wheelbase 2.457 m, 275/35 R20 front and 335/30 R21 rear (sources in recon/gt3rs/SPECS.md). Parts: upright oval LED headlamps (projector, LED ring), front lid radiator exits, fender-top vents, three-opening black lower front with splitter, rear quarter intakes, arch exits, swan-neck rear wing, louvred engine lid, full-width light bar, two centre exhausts, centre-lock wheels, yellow calipers. No badges and no GT3 RS lettering. Plain red by default; pick any colour in the app.",
    "source": "Procedural build recon/exotics/exotic_g1.py --car=gt3rs (data gt3rs() in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); ZT/HW/FB/HC/gh_inset refitted to the photo body of v5 (recon/gt3rs/photo_build.py, Hunyuan3D-2 of Edgar's white front 3/4 photo); game copy --q=0.62 --qbody=0.7. No photo pixels, no textures. No logos or badges.",
    "checks": [
     [
@@ -4211,15 +4213,15 @@
      true
     ],
     [
-     "Game copy under 100k triangles (98,433)",
+     "Game copy under 100k triangles (99,445)",
      true
     ],
     [
-     "Owner look review on v7",
+     "Owner look review on v8 (Edgar circled 4 spots on v7: splitter plate, A-pillar kink, corner intakes, headlamps; all reworked, close-ups in edgar_fixes)",
      null
     ],
     [
-     "Release review by all three vision APIs (Claude, Gemini, OpenAI) before release (Edgar 2026-11-29); v4 4/3/6, v5 3/2/5, v6 4/3/6, fix first",
+     "Release review by all three vision APIs (Claude, Gemini, OpenAI) before release (Edgar 2026-11-29); v4 4/3/6, v5 3/2/5, v6 4/3/6, v7 4/5/7, fix first; 2 of 3 ready = release (Edgar 2026-11-29)",
      null
     ],
     [
@@ -4230,7 +4232,7 @@
    "kind": "vehicle",
    "category": "vehicles",
    "use": "viewer",
-   "game_glb": "data/gt3rs_v7_game.glb"
+   "game_glb": "data/gt3rs_v8_game.glb"
   },
   {"id": "ccc_police_v6", "title": "Police Interceptor v6 (trunk + bumper lines)", "date": "2026-11-29", "glb": "data/ccc_police_v6.glb", "sha256": "5e6327378016b143dbae805135509a3cd232ea8026f7ebc615cbb04e2827f1cd", "thumb": "img/ccc_police_v6.jpg", "photos": ["img/ccc_police_v6.jpg", "img/ccc_police_v6_rear_views.jpg", "img/ccc_police_v4_views.jpg", "img/ccc_police_v6_rear_before_after.jpg"], "summary": "Candidate (not in the game). Police Interceptor (ccc_police_v5) with real rear shut lines, Edgar 2026-11-29 (\"most of the vehicles are missing the trunk lines and the bumper lines on the back\"): deck-lid seam behind the back glass, down both sides and across above the black tail panel, plus the rear bumper fascia break round the tail at 56 cm. The old thin black tubes on the deck (invisible on black paint) were removed. Lines are grooves 5.5 mm wide and 12 mm deep cut into the paint shell with a near-black floor (material shut_gap), so they read as real gaps from any angle and on any paint colour. Everything else is the unchanged ccc_police_v5 file; ccc_police_v5 stays the approved version and the rollback. Front-view photo in this entry is of ccc_police_v5 (front unchanged).", "source": "tools/vehicles/rear_seams.py on data/ccc_police_v5.glb with spec tools/vehicles/rear_seams_specs/ccc_police_v5.json (paths are sections of the car's own paint shell, so the method works on any body). Report evidence/rear_seams/ccc_police_v5.json.", "checks": [["Only the rear changed: same nodes, wheels, materials (+ shut_gap) and extensions as ccc_police_v5", true], ["Paint shell faces added by the cuts: 5,118", true], ["Close-up self-check at rear 3/4, straight rear and high rear: clean grooves, no torn or dashed cuts", true], ["Release review 2026-11-29 (release-reviews branch, reviews/20261129T155635Z-rear-seams): Claude ready 7/10, Gemini fix first 6/10, OpenAI ready 9/10: release (2 of 3)", true], ["Owner look review", null], ["Game copy: not made; the game keeps ccc_police_v5 until Edgar approves this one", null]], "kind": "vehicle", "category": "vehicles"},
   {"id": "ccc_mopar_v4", "title": "'70 Muscle Coupe v4 (trunk + bumper lines)", "date": "2026-11-29", "glb": "data/ccc_mopar_v4.glb", "sha256": "ebb66ff9a460e2a5523cc7344b4aa1599964c17c192c5dd3b3adfae4c375ffb6", "thumb": "img/ccc_mopar_v4.jpg", "photos": ["img/ccc_mopar_v4.jpg", "img/ccc_mopar_v4_rear_views.jpg", "img/ccc_mopar_v2_views.jpg", "img/ccc_mopar_v4_rear_before_after.jpg"], "summary": "Candidate (not in the game). '70 Muscle Coupe (ccc_mopar_v3) with real rear shut lines, Edgar 2026-11-29 (\"most of the vehicles are missing the trunk lines and the bumper lines on the back\"): deck-lid seam cut as a real groove (it was a thin tube laid on the paint), plus the tail-panel break just above the chrome bumper. The old deck tubes were removed. Lines are grooves 5.5 mm wide and 12 mm deep cut into the paint shell with a near-black floor (material shut_gap), so they read as real gaps from any angle and on any paint colour. Everything else is the unchanged ccc_mopar_v3 file; ccc_mopar_v3 stays the approved version and the rollback. Front-view photo in this entry is of ccc_mopar_v3 (front unchanged).", "source": "tools/vehicles/rear_seams.py on data/ccc_mopar_v3.glb with spec tools/vehicles/rear_seams_specs/ccc_mopar_v3.json (paths are sections of the car's own paint shell, so the method works on any body). Report evidence/rear_seams/ccc_mopar_v3.json.", "checks": [["Only the rear changed: same nodes, wheels, materials (+ shut_gap) and extensions as ccc_mopar_v3", true], ["Paint shell faces added by the cuts: 6,473", true], ["Close-up self-check at rear 3/4, straight rear and high rear: clean grooves, no torn or dashed cuts", true], ["Release review 2026-11-29 (release-reviews branch, reviews/20261129T155635Z-rear-seams): Claude ready 8/10, Gemini ready 10/10, OpenAI ready 9/10: release (3 of 3)", true], ["Owner look review", null], ["Game copy: not made; the game keeps ccc_mopar_v3 until Edgar approves this one", null]], "kind": "vehicle", "category": "vehicles", "use": "viewer"},
