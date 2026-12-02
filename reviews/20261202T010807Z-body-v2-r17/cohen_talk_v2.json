@@ -1,0 +1,122 @@
+{
+ "id": "cohen_talk_v2",
+ "title": "Cohen v2 · new body (his head, clean kid body, tank top and shorts)",
+ "at": "2026-12-02T01:08:35.075Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A believable slim 12-year-old in a white tank top, black shorts and sneakers from a distance, but up close the join between the scanned head and the new body shows a skin-tone mismatch and ragged edges, which falls short of the clean neck fit the brief asks for.",
+   "problems": [
+    {
+     "part": "Neck join / skin tone",
+     "problem": "The scanned face and jaw are a paler, pinker tone than the new body's warmer brown neck, arms and torso. The neck-front and eyes close-ups show a visible change in colour at the jaw and under the ears instead of one even skin tone.",
+     "severity": "major"
+    },
+    {
+     "part": "Neck join behind the ears (profile left and right)",
+     "problem": "Behind and below the ears the head mesh meets the neck with a jagged, stair-stepped edge. Patches of the lighter scan skin and blurry hair texture are cut off abruptly against the smooth body skin, so it reads as a torn or pasted-on patch.",
+     "severity": "major"
+    },
+    {
+     "part": "Nape hairline",
+     "problem": "The back hair ends in a hard, blurry cut-off line on the neck with lighter scanned skin around it. It does not blend into the nape.",
+     "severity": "minor"
+    },
+    {
+     "part": "Neck shape",
+     "problem": "The neck is thick and tube-like with a soft, lumpy contour where it widens into the head's lower edge, visible in the neck-back and nape shots.",
+     "severity": "minor"
+    },
+    {
+     "part": "Shoes",
+     "problem": "The sneakers are chunky, blocky and flat grey with little detail. They look like oversized slip-on clogs next to the realistic head and body.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tank top",
+     "problem": "The armholes are cut very deep and the top sits stiffly off the back in side view. It looks more like a shell than fitted fabric, though the edges are clean.",
+     "severity": "minor"
+    },
+    {
+     "part": "Cheer move",
+     "problem": "The pose works with no visible tearing. The shoulders bunch slightly at the top of the raise, but this is acceptable.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The new body has good proportions for a slim 12-year-old, and the tank top, shorts and Cheer move all hold up. The head-to-neck join is not clean: the face is noticeably paler than the body, and there are jagged mismatched patches behind both ears and at the nape. Match the head and body skin tones and smooth out that seam before release; the chunky shoes are worth a polish too."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A 3D character model of a 12-year-old boy in athletic wear (white tank top, black shorts, and sneakers).",
+   "problems": [
+    {
+     "part": "Neck / Nape",
+     "problem": "An unnatural forward-jutting angle and prominent bulge at the nape/cervical spine visible in the side profile, accompanied by a noticeable seam line across the mid-neck where the head scan joins the body mesh.",
+     "severity": "major"
+    },
+    {
+     "part": "Shoulders / Armpits",
+     "problem": "During the 'Cheer' pose, the underarms and shoulder joints pinch and collapse severely, causing harsh mesh deformation and flattening.",
+     "severity": "major"
+    },
+    {
+     "part": "Tank top",
+     "problem": "The collar and armhole borders have jagged, faceted geometry with noticeable stepped edges rather than smooth hems.",
+     "severity": "minor"
+    },
+    {
+     "part": "Shoes / Ankles",
+     "problem": "The shoe collars have an abrupt, blocky rim where they meet the lower shins.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The body proportions and head integration are generally recognizable, but the avatar requires fixes to the neck profile contour/seam line, jagged tank top borders, and severe pinching in the shoulder weights during raised-arm animations before release."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A realistic 3D avatar of a slim 12-year-old boy in a tank top and shorts, with a scanned head and a clean, stylized body.",
+   "problems": [
+    {
+     "part": "neck join (front and sides)",
+     "problem": "Visible seam and mismatched tone/texture between the scanned head and the new body; the join is abrupt and not blended, especially under the chin and around the ears.",
+     "severity": "major"
+    },
+    {
+     "part": "neck join (back)",
+     "problem": "Noticeable texture and color mismatch at the nape, with a sharp edge between the head and body; the nape hairline is not blended into the new body skin.",
+     "severity": "major"
+    },
+    {
+     "part": "body skin texture",
+     "problem": "The body skin is very flat and lacks the subtle detail and realism of the scanned head, making the transition more obvious.",
+     "severity": "minor"
+    },
+    {
+     "part": "tank top and shorts edges",
+     "problem": "Tank top and shorts are generally well-fitted, but the tank top's neckline and armholes look slightly too sharp and geometric, lacking natural cloth curvature.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The new body is a good match for a slim 12-year-old, and the outfit fits well overall. However, the neck join between the scanned head and the new body is too abrupt and mismatched in both color and texture, especially at the nape and under the chin—this breaks realism and must be blended better before release. The tank top and shorts could use a slight softening of their edges for a more natural look, but the main issue is the neck transition."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "pictures": [
+  "cohen_talk_v2.jpg",
+  "extra 1_body_front_34_side_back.jpg",
+  "extra 2_neck_shoulders.jpg",
+  "extra 3_cheer_legs_shoes.jpg"
+ ]
+}
