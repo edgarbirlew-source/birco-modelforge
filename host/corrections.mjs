@@ -185,7 +185,7 @@ async function saveVersion(root, item) {
 /* The 3-reviewer vote (Edgar: two of the three AIs must say ready): the reader that made the copy counts as one "ready"
    when it understood the words; each checker that agrees is another. */
 export function voteOf(r, have) {
-  const made = r.interpreted && !r.interpreted.error ? [{ by: r.interpreted.by, ready: true, note: r.interpreted.understood || '' }] : [];
+  const made = r.interpreted && !r.interpreted.error ? [{ by: r.interpreted.by, ready: !!r.interpreted.used, note: r.interpreted.used ? r.interpreted.understood || '' : 'its own commands were not used' }] : [];
   const checks = (r.reviews || []).map(v => ({ by: v.by, ready: !v.error && !!v.agrees, note: v.note || (v.error ? 'did not answer' : '') }));
   const all = [...made, ...checks], ready = all.filter(x => x.ready).length;
   return { ready, of: Math.max(have, all.length), passed: ready >= 2, by: all };
