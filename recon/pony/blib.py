@@ -180,7 +180,15 @@ def wheel(name, pos, R, rr, width, style, side, mats=('rubber_tyre', 'rim_metal'
                 ai = 2 * math.pi * (k // 2) / 10; ao = ai + (0.14 if k % 2 else -0.14)
                 d = Vector((0, math.cos(ai), math.sin(ai))); t = Vector((0, -math.sin(ai), math.cos(ai)))
                 d2 = Vector((0, math.cos(ao), math.sin(ao))); t2 = Vector((0, -math.sin(ao), math.cos(ao)))
-                p = [Vector((xi, 0, 0)) + d * 0.075 - t * 0.011, Vector((xi, 0, 0)) + d * 0.075 + t * 0.011,
+                rf = 0.14             # fork radius: a single wide trunk inside it, two thin arms out to the rim
+                if k % 2 == 0:
+                    tp = [Vector((xi, 0, 0)) + d * 0.075 - t * 0.017, Vector((xi, 0, 0)) + d * 0.075 + t * 0.017,
+                          Vector((xi + 0.6 * (xo - xi), 0, 0)) + d * (rf + 0.01) + t * 0.017, Vector((xi + 0.6 * (xo - xi), 0, 0)) + d * (rf + 0.01) - t * 0.017]
+                    tq = [v - Vector((0.035, 0, 0)) for v in tp]; tv = [bm.verts.new(v) for v in tp + tq]
+                    for ix in [(0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)]: bm.faces.new([tv[i] for i in ix]).material_index = 1
+                ao = ai + (0.17 if k % 2 else -0.17); d2 = Vector((0, math.cos(ao), math.sin(ao))); t2 = Vector((0, -math.sin(ao), math.cos(ao)))
+                xm = xi + 0.6 * (xo - xi)
+                p = [Vector((xm, 0, 0)) + d * rf - t * 0.009, Vector((xm, 0, 0)) + d * rf + t * 0.009,
                      Vector((xo, 0, 0)) + d2 * (rr - 0.02) + t2 * 0.010, Vector((xo, 0, 0)) + d2 * (rr - 0.02) - t2 * 0.010]
             else:
                 p = [Vector((xi, 0, 0)) + d * 0.075 - t * sw0, Vector((xi, 0, 0)) + d * 0.075 + t * sw0, Vector((xo, 0, 0)) + d * (rr - 0.02) + t * sw1, Vector((xo, 0, 0)) + d * (rr - 0.02) - t * sw1]
@@ -199,8 +207,8 @@ def wheel(name, pos, R, rr, width, style, side, mats=('rubber_tyre', 'rim_metal'
             pass
         bm2 = bm
         if style == 'y10':     # big caliper close behind the spokes, so its colour reads through them
-            pts = [(0.0, 0.17 * math.cos(th), 0.17 * math.sin(th)) for th in np.linspace(math.radians(80), math.radians(190), 11)]
-            tube(bm2, [Vector((face - dish_d - 0.07, p[1], p[2])) for p in pts], 0.038, 8, 4)
+            pts = [(0.0, 0.178 * math.cos(th), 0.178 * math.sin(th)) for th in np.linspace(math.radians(70), math.radians(200), 13)]
+            tube(bm2, [Vector((face - dish_d - 0.068, p[1], p[2])) for p in pts], 0.040, 8, 4)
         else:
             pts = [(0.0, 0.15 * math.cos(th), 0.15 * math.sin(th)) for th in np.linspace(math.radians(110), math.radians(170), 7)]
             tube(bm2, [Vector((-0.01, p[1], p[2])) for p in pts], 0.03, 8, 4)
