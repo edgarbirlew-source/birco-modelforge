@@ -412,24 +412,24 @@ def gt3rs():
             (-0.70, 0.0), (-0.95, 0.020), (-1.20, 0.045), (-1.45, 0.060), (-1.70, 0.055), (-1.95, 0.035), (-2.15, 0.015), (-2.30, 0.0)],      # wide rear hips
         UC=[(2.4, 0.72), (1.9, 0.80), (1.5, 0.86), (0.9, 0.86), (-2.4, 0.86)],
         # greenhouse: raked windshield, roof peak over the B-pillar, long fastback over the engine
-        HC=[(1.20, 0.0), (0.95, 0.0), (0.90, 0.045), (0.80, 0.100), (0.70, 0.152), (0.60, 0.196), (0.50, 0.239), (0.40, 0.287), (0.30, 0.325),
+        HC=[(1.20, 0.0), (0.95, 0.0), (0.90, 0.034), (0.85, 0.068), (0.80, 0.100), (0.70, 0.152), (0.60, 0.196), (0.50, 0.239), (0.40, 0.287), (0.30, 0.325),
             (0.20, 0.350), (0.10, 0.361), (0.00, 0.368), (-0.15, 0.364), (-0.30, 0.352), (-0.45, 0.332), (-0.60, 0.305), (-0.75, 0.272),
             (-0.90, 0.235), (-1.05, 0.180), (-1.20, 0.118), (-1.30, 0.075), (-1.36, 0.040), (-1.42, 0.0), (-2.4, 0.0)],
-        gh_inset=[(1.20, 0.15), (0.80, 0.15), (0.30, 0.15), (-0.20, 0.19), (-0.60, 0.27), (-1.00, 0.37), (-1.45, 0.46)],   # teardrop cabin
+        gh_inset=[(1.20, 0.215), (0.80, 0.21), (0.30, 0.175), (-0.20, 0.19), (-0.60, 0.27), (-1.00, 0.37), (-1.45, 0.46)],   # teardrop cabin
         tumble=0.26, roof_full=0.368,
-        NT=4.2, NB=3.4, ZC=0.40, fb_sig=0.26, gh_blend=0.07,
+        NT=4.2, NB=3.4, ZC=0.40, fb_sig=0.26, gh_blend=0.07, foot_run=0.6,
         door=(0.70, -0.55), zsill=0.22,
         rear_glass=(-0.62, -1.38, 0.06), side_glass_rear=-1.26, dlo_kick=(0.50, 0.60),     # quarter window tapers up to the rear
         paint=GUARDS_RED, orange=GULF_ORANGE, metal=0.2,
         interior=dict(y_seat=-0.10, y_dash=0.48, z_dash=0.84, hw=0.70, y_front=0.62, y_rear=-0.62, x_seat=0.36),
         front=dict(
-            head_ovals=[dict(x=0.665, z=0.700, rx=0.150, rz=0.128, drl=0.085)],      # upright oval LED lamps, four-point light
-            intakes=[dict(q=[(0.46, 0.15), (0.80, 0.17), (0.78, 0.43), (0.48, 0.41)], depth=0.11, slats=1, name='grille_side')],
+            head_ovals=[dict(x=0.665, z=0.700, rx=0.150, rz=0.128, style='led992')],      # upright oval LED lamps: clear cover, LED ring, projector (Edgar's photos)
+            intakes=[dict(q=[(0.46, 0.19), (0.72, 0.20), (0.71, 0.42), (0.48, 0.41)], depth=0.07, straight=True, name='grille_side')],   # kept on the forward-facing nose so the cut never grazes the corner
             centre=[dict(q=[(-0.38, 0.15), (0.38, 0.15), (0.36, 0.41), (-0.36, 0.41)], depth=0.11, hbars=1)],
             # two big radiator exits in the front lid, and the slatted vents on top of each front fender
             hood_vents=[dict(q=[(0.07, 2.05), (0.38, 2.02), (0.40, 1.74), (0.09, 1.70)], depth=0.07, slats=4),
                         dict(q=[(0.58, 1.42), (0.80, 1.42), (0.80, 0.98), (0.60, 1.00)], depth=0.05, slats=8)],
-            splitter=dict(w=1.72, z=0.15, zb=0.12)),
+            splitter=dict(w=1.72, z=0.15, zb=0.12, lip=-0.04)),
         side=dict(scoops=[dict(q=[(-0.67, 0.57), (-0.73, 0.56), (-0.92, 0.81), (-0.86, 0.83)], depth=0.08, min_dot=0.10),   # rear quarter intake
                           dict(q=[(0.90, 0.20), (0.74, 0.20), (0.74, 0.48), (0.86, 0.52)], depth=0.10, min_dot=0.10),        # front arch exit
                           dict(q=[(-1.60, 0.25), (-1.75, 0.26), (-1.78, 0.55), (-1.62, 0.55)], depth=0.10, min_dot=0.10)],   # rear arch exit

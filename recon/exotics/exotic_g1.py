@@ -118,6 +118,7 @@ mat('caliper_blue', S.get('caliper', (30, 80, 220)), 0.1, 0.3)
 mat('light_tail', (200, 16, 20), 0.0, 0.1, emit=(150, 8, 10))
 LK.materials(master=False)       # see-through lenses by blended alpha (the game does not load transmission)
 mat('lamp_head_cover', (235, 240, 245), 0.0, 0.03)
+mat('lamp_head_proj', (34, 38, 46), 0.2, 0.05)
 G.MATS['lamp_head_lens'].node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = 0.22
 b_ = G.MATS['lamp_head_cover'].node_tree.nodes['Principled BSDF']; b_.inputs['Alpha'].default_value = 0.25
 try: G.MATS['lamp_head_cover'].surface_render_method = 'BLENDED'
@@ -197,7 +198,7 @@ def upper(y, n_wall, n_cap):
     tc = cut_t(y); H = hc(y)
     td = np.linspace(tc, math.pi - tc, n_cap); xd, zd = low(y, td)
     x0, z0 = xd[0], zd[0]
-    run = x0 * S['tumble'] * H / S['roof_full'] + 2.0 * H * max(0.0, 1 - H / 0.12) ** 2
+    run = x0 * S['tumble'] * H / S['roof_full'] + S.get('foot_run', 2.0) * H * max(0.0, 1 - H / 0.12) ** 2
     k = (x0 - run) / x0
     p0 = np.array([x0, z0]); p3 = np.array([x0 * k, z0 + H])
     d0 = np.array([xd[1] - xd[0], zd[1] - zd[0]]); d0 /= max(np.linalg.norm(d0), 1e-9)
@@ -393,7 +394,7 @@ def hit(p, d):
     return np.array(loc), n
 
 
-def masked_patch(f, us, vs, d, off, face_dir=None, min_dot=0.2):
+def masked_patch(f, us, vs, d, off, face_dir=None, min_dot=0.2, along=None):
     """grid of rays f(u, v) along d, laid off the surface; cells with a missed ray, or whose surface turns away from face_dir,
     are dropped (no stretched or floating triangles)"""
     nr, nc = len(vs), len(us); Gr = np.zeros((nr, nc, 3)); ok = np.zeros((nr, nc), bool)
@@ -403,7 +404,7 @@ def masked_patch(f, us, vs, d, off, face_dir=None, min_dot=0.2):
             if p is None: continue
             if face_dir is not None and float(np.dot(n, face_dir)) < min_dot: continue
             o_ = off(i, j, nr, nc) if callable(off) else off
-            Gr[i, j] = p + n * o_; ok[i, j] = True
+            Gr[i, j] = p + (n if along is None else -np.asarray(along, float)) * o_; ok[i, j] = True
     V = Gr.reshape(-1, 3); F = []
     for i in range(nr - 1):
         for j in range(nc - 1):
@@ -510,9 +511,9 @@ def rr_map(xc, zc, w, h, r, plane):
     return f
 
 
-def recess(name_dish, name_lip, f, us, vs, d, depth, face_dir, out, min_dot=0.05, shape='rect', lip=0.006):
+def recess(name_dish, name_lip, f, us, vs, d, depth, face_dir, out, min_dot=0.05, shape='rect', lip=0.006, along=None):
     """a real opening: a dished pocket pressed into the skin (the skin over it is cut away later) and a thin lip round its rim"""
-    D = masked_patch(f, us, vs, d, dish(depth, shape=shape), face_dir, min_dot)
+    D = masked_patch(f, us, vs, d, dish(depth, shape=shape), face_dir, min_dot, along)
     out.setdefault(name_dish, []).append(D)
     rim = [f(us[0], v) for v in vs] + [f(u, vs[-1]) for u in us] + [f(us[-1], v) for v in vs[::-1]] + [f(u, vs[0]) for u in us[::-1]]
     path = []
@@ -960,7 +961,7 @@ KIT_MAT = {'lamp_head_bezel': 'chrome_bright', 'lamp_head_bucket': 'lamp_bucket_
            'tail_grille_surround': 'satin_black', 'intakes': 'mech_intake_black', 'intake_lips': 'satin_black',
            'intake_fins': 'mech_carbon', 'side_skirt': 'mech_carbon', 'splitter': 'mech_carbon', 'diffuser': 'mech_carbon',
            'engine_louvres': 'mech_carbon', 'engine_vent': 'mech_intake_black',
-           'lamp_head_pocket': 'lamp_bucket_black'}
+           'lamp_head_pocket': 'lamp_bucket_black', 'lamp_head_proj': 'lamp_head_proj'}
 KIT_MAT.update(S.get('kit_mat', {}))                   # per-car material overrides (e.g. a satin black lamp ring)
 if KIT == 'gt40':
     add('shut_lines', build_shut_lines(yA, yC), 'satin_black', body)

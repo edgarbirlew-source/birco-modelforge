@@ -11,10 +11,34 @@ def quad_map(c, plane):
     return f
 
 
-def quad_recess(name, lip, c, plane, d, depth, fd, out, nu=14, nv=8, lipw=0.005, min_dot=0.12):
+def quad_recess(name, lip, c, plane, d, depth, fd, out, nu=14, nv=8, lipw=0.005, min_dot=0.12, along=None):
     f = quad_map(c, plane)
     return recess(name, lip, f, np.linspace(0, 1, max(4, int(nu * Q) + 4)), np.linspace(0, 1, max(4, int(nv * Q) + 4)), d, depth, fd, out,
-                  min_dot=min_dot, lip=lipw)
+                  min_dot=min_dot, lip=lipw, along=along)
+
+
+def led_oval_lamp(rx, rz, q=1.0):
+    """modern LED headlamp (local x across, y out, z up): dark bucket, thin dark bezel, clear domed cover flush with the skin,
+    a thin LED ring near the rim, and a rounded-rect projector in the middle (chrome surround, lit outline, dark lens) with small
+    light modules above and below"""
+    seg = 40 if q >= 0.8 else 18; P = {}; lo_ = q < 0.8
+    def ov(VF):                                     # unit lathe -> oval
+        V = np.asarray(VF[0], float).copy(); V[:, 0] *= rx; V[:, 2] *= rz; return V, VF[1]
+    LK.add_to(P, 'lamp_head_bucket', ov(lathe([(0.0, -0.046), (0.55, -0.045), (0.90, -0.032), (0.99, -0.012), (1.0, -0.002)], seg, 'y')))
+    ring_prof = [(0.80 + 0.020 * math.cos(a), -0.016 + 0.004 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 6 if lo_ else 9)]
+    V, F = lathe(ring_prof, seg, 'y'); V = np.asarray(V, float); V[:, 0] *= rx; V[:, 2] *= rz
+    LK.add_to(P, 'lamp_head_bulb', (V, F))
+    pw, ph, pr = rx * 0.78, rz * 0.62, min(rx, rz) * 0.18      # projector, wider than tall, soft-cornered
+    LK.add_to(P, 'lamp_head_reflector', LK.frame_ring(pw, ph, pr, [(0.000, -0.040), (0.010, -0.022), (0.004, -0.019)] if lo_ else [(0.000, -0.040), (0.010, -0.034), (0.010, -0.022), (0.004, -0.019)], 3 if lo_ else 6))
+    LK.add_to(P, 'lamp_head_bulb', LK.frame_ring(pw, ph, pr, [(0.000, -0.019), (0.004, -0.019), (0.004, -0.016), (0.000, -0.016)], 3 if lo_ else 6))
+    LK.add_to(P, 'lamp_head_proj', LK.lens_grid(pw - 0.002, ph - 0.002, pr, -0.024, 5 if lo_ else 7, 4 if lo_ else 5, dome=0.008))
+    LK.add_to(P, 'lamp_head_proj', LK.ball(min(pw, ph) * 0.28, (0, -0.030, 0), 10 if lo_ else 16, 4 if lo_ else 6))
+    for zc in (rz * 0.50, -rz * 0.50):           # small LED modules above and below the projector
+        LK.add_to(P, 'lamp_head_reflector', LK.bowl(rx * 0.52, rz * 0.18, rz * 0.05, -0.020, 0.012, nc=3 if lo_ else 6, n=3 if lo_ else 6))
+        V, F = P['lamp_head_reflector'][-1]; V = np.asarray(V, float).copy(); V[:, 2] += zc; P['lamp_head_reflector'][-1] = (V, F)
+    for sx in (1, -1):                            # thin vertical LED bars either side of the projector
+        LK.add_to(P, 'lamp_head_bulb', LK.box((sx * rx * 0.58, -0.022, 0), (0.006, 0.004, rz * 0.42)))
+    return P
 
 
 def strip_on(f, pts_uv, d, off, r, out, key):
@@ -78,7 +102,8 @@ def x_front():
             nm = I.get('name', 'grille_side')
             lipn = {'grille_side': 'grille_surround_side', 'grille': 'grille_surround'}.get(nm, 'intake_lips')
             CUTTERS.append(quad_recess(nm, lipn,
-                                       c, FRONT, d, I.get('depth', 0.09), fd, out, nu=I.get('nu', 18), nv=I.get('nv', 10), lipw=0.006))
+                                       c, FRONT, d, I.get('depth', 0.09), fd, out, nu=I.get('nu', 18), nv=I.get('nv', 10), lipw=0.006,
+                                       along=d if I.get('straight') else None))
             f = quad_map(c, FRONT); bars = []
             if I.get('slats'): bars += slats(f, d, I['slats'], 0.06, diag=I.get('diag', 0.0))
             if I.get('hbars'): bars += slats(f, d, I['hbars'], 0.05, r=0.006, horiz=True)
@@ -104,11 +129,27 @@ def x_front():
                 du, dv = (u - cx) / rx, (v - cz) / rz; k_ = math.hypot(du, dv)
                 if k_ > 1: u, v = cx + (u - cx) / k_, cz + (v - cz) / k_
                 return (u, 6.0, v)
-            us = np.linspace(cx - rx, cx + rx, int(12 * Q) + 7); vs = np.linspace(cz - rz, cz + rz, int(10 * Q) + 7)
+            led = HO.get('style') == 'led992'; kq = 9 if led else 12
+            us = np.linspace(cx - rx, cx + rx, int(kq * Q) + 7); vs = np.linspace(cz - rz, cz + rz, int(kq * 10 / 12 * Q) + 7)
             if s < 0: us = us[::-1]
-            CUTTERS.append(recess('lamp_head_pocket', 'lamp_head_bezel', fo, us, vs, d, 0.05, fd, out, min_dot=0.05, shape='oval', lip=0.0045))
+            CUTTERS.append(recess('lamp_head_pocket', 'lamp_head_bezel', fo, us, vs, d, 0.05, fd, out, min_dot=0.05, shape='oval',
+                                  lip=0.0065 if led else 0.0045))
             p, n = hit((cx, 6.0, cz), d)
             if p is None: continue
+            if led:                                   # lamp fills the opening: the pocket is cut along the car, the lamp sits on the sloped
+                sink = HO.get('sink', 0.010)              # fender, so every lamp point is laid onto the skin along the same rays
+                for k, vfs in led_oval_lamp(rx * 0.97, rz * 0.97, Q).items():
+                    for V, F in vfs:
+                        V = np.asarray(V, float); W = np.empty_like(V)
+                        for i_, (x_, y_, z_) in enumerate(V):
+                            u_, v_ = cx + (x_ if s > 0 else -x_), cz + z_
+                            q_, _ = hit((u_, 6.0, v_), d)
+                            if q_ is None: q_ = p + (u_ - cx) * np.array([1.0, 0, 0]) + (v_ - cz) * np.array([0, 0, 1.0])
+                            W[i_] = q_ + n * (y_ - sink)
+                        if s < 0: F = [tuple(f_[::-1]) for f_ in F]
+                        out.setdefault(k, []).append((W, F))
+                out.setdefault('lamp_head_cover', []).append(masked_patch(fo, us, vs, d, 0.0025, fd, 0.05))   # clear cover, flush
+                continue
             kit_at(LK.round_lamp(rx * 0.92, depth=0.05, q=Q), p, n, out, sink=0.024,
                    rename={'lamp_drive_housing': 'lamp_head_bucket', 'lamp_drive_rim': 'lamp_head_bezel', 'lamp_drive_reflector': 'lamp_head_reflector',
                            'lamp_drive_bulb': 'lamp_head_bulb', 'lamp_drive': 'lamp_head'})
@@ -136,8 +177,10 @@ def x_front():
             q_, _ = hit((x, 6.0, zr), d)
             fr.append(None if q_ is None else q_[1])
         rows = [(x, yf) for x, yf in zip(xs_, fr) if yf is not None]
+        if rows:                                  # only rows that hit the nose face: a miss that lands far back made a plate under the whole front
+            ym = max(r_[1] for r_ in rows); rows = [r_ for r_ in rows if r_[1] > ym - sp.get('keep', 0.12)]
         if len(rows) > 3:
-            G1 = np.array([[(x, yf + 0.02, zb_), (x, yf - 0.16, zb_)] for x, yf in rows]).transpose(1, 0, 2)
+            G1 = np.array([[(x, yf + sp.get('lip', 0.02), zb_), (x, yf - 0.16, zb_)] for x, yf in rows]).transpose(1, 0, 2)
             n_ = np.zeros_like(G1); n_[..., 2] = 1.0
             out.setdefault('splitter', []).append(patch(G1, 0.016, n_))
     return out
