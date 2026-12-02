@@ -51,3 +51,10 @@
 
 ## Resume
 - Read `STATUS.md` (root) first, then `docs/STATUS.md` for the history.
+
+## Deployment & Railway
+- Host: Railway; web server `host/` (`host/railway.json`: Railpack, start `node server.mjs`, healthcheck `/healthz`, restart ON_FAILURE, sleepApplication true). Persistent volume `modelforge-uploads` at `/data`.
+- Voice engine: `voice-engine/Dockerfile` + `voice-engine/railway.json` (DOCKERFILE builder, watch `voice-engine/**`, `/healthz`, 300 s timeout, sleepApplication true).
+- Deploy path (AGENTS.md): branch, PR, CI `publish-check` green, merge, then confirm the Railway deploy succeeded and `/healthz` returns 200.
+- Env var names: MODELFORGE_SITE_PASSWORD, MF_UPLOAD_DIR, MF_PUBLIC_URL, MF_SPEND_CAP_USD, ANTHROPIC_API_KEY, OPENAI_API_KEY, GEMINI_API_KEY, REPLICATE_API_TOKEN, MF_GITHUB_TOKEN, PORT.
+- AI agents: after pushing, check Railway deploy status via CLI/API or GitHub commit checks; never invent deployment settings not listed here.
