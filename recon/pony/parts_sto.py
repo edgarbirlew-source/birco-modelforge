@@ -25,7 +25,8 @@ def materials():
     b = blib.MATS['lens_red'].node_tree.nodes['Principled BSDF']
     b.inputs['Base Color'].default_value = (0.50, 0.005, 0.01, 1); b.inputs['Emission Color'].default_value = (0.55, 0.0, 0.004, 1)
     blib.mat('lens_head_glass', (0.02, 0.022, 0.025), 0.0, 0.03); m = blib.MATS['lens_head_glass']
-    m.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = 0.35
+    m.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = 0.14
+    blib.mat('lamp_gunmetal', (0.10, 0.105, 0.115), 0.85, 0.28); blib.mat('lamp_chrome', (0.55, 0.56, 0.58), 1.0, 0.08); blib.mat('lamp_lens_dark', (0.03, 0.035, 0.045), 0.0, 0.02)
     blib.mat('lens_red_smoke', (0.30, 0.01, 0.015), 0.0, 0.05); m2 = blib.MATS['lens_red_smoke']
     m2.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = 0.30
     for m in (m, m2, blib.MATS['lens_clear'], blib.MATS['lens_red']):
@@ -132,38 +133,7 @@ def build(B):
     cm.mirror_modern(C, 1.80, 0.90, 'paint_gloss')
     cm.side_lines(C, (1.50, 2.78), 0.26, 0.85, lean=0.0)
     cm.wipers(C, 1.36)
-    # head lamps: two lit strips in each slanted recess, an upper line and a lower one meeting it at the outer end
-    bm = bmesh.new()
-    for sx in (1, -1):
-        # Y signature lying on its side: a stem from the outer corner, forking into an upper and a lower arm inboard
-        strip(bm, C, [(sx * y, z) for y, z in np.c_[np.linspace(0.82, 0.68, 7), np.linspace(0.625, 0.555, 7)]], 0, False, 0.0045)
-        strip(bm, C, [(sx * y, z) for y, z in np.c_[np.linspace(0.68, 0.56, 6), np.linspace(0.555, 0.540, 6)]], 0, False, 0.0045)
-        strip(bm, C, [(sx * y, z) for y, z in np.c_[np.linspace(0.68, 0.615, 5), np.linspace(0.555, 0.497, 5)]], 0, False, 0.0045)
-    obj('light_head', bm, ['led_drl'])
-    # glossy smoked lens over each lamp recess, on the body surface as it is without the recess
-    from .ponybody import Body
-    from .field import surface
-    B0 = Body({**K, 'insets': []})
-    def face0(ay, z):
-        p = surface(B0.field, (-0.3, float(ay[0]), float(z[0])), (1, 0, 0), 1.5)
-        return np.array([p[0] - 0.0015 if p is not None else 0.0])
-    lb = bmesh.new(); lp = K['insets'][0]['poly']
-    def resample(pl, n):
-        pl = np.asarray(pl, float); d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(pl, axis=0), axis=1))]
-        t = np.linspace(0, d[-1], n); return np.c_[np.interp(t, d, pl[:, 0]), np.interp(t, d, pl[:, 1])]
-    bot = resample([lp[0], lp[1], lp[2], lp[3]], 24); top = resample([lp[0], lp[5], lp[4], lp[3]], 24)
-    for sx in (1, -1):
-        rows = []
-        for a in np.linspace(0, 1, 4):
-            row = []
-            for (y0, z0), (y1, z1) in zip(bot, top):
-                y, z = y0 + (y1 - y0) * a, z0 + (z1 - z0) * a
-                row.append(lb.verts.new(C.V(float(face0(np.array([y]), np.array([z]))[0]), sx * y, z)))
-            rows.append(row)
-        for r0, r1 in zip(rows, rows[1:]):
-            for k in range(len(r0) - 1):
-                q = (r0[k], r0[k + 1], r1[k + 1], r1[k]); lb.faces.new(q if sx > 0 else q[::-1])
-    two_sided(lb); obj('lens_head', lb, ['lens_head_glass'])
+    head_lamps(C, K)
     # front and rear hex mesh
     bm = bmesh.new()
     hexes(bm, C, [(-0.60, 0.16), (0.60, 0.16), (0.60, 0.32), (-0.60, 0.32)], 0.04, False)
@@ -268,3 +238,90 @@ def build(B):
 
 def top_pt(C, u, y):
     p = C.surf((u, y, 1.9), (0, 0, -1), 1.9); return None if p is None else p[2]
+
+
+def _offset(P, d):
+    """outline P (closed, (ay, z)) grown outward by d (negative shrinks), corner by corner"""
+    P = np.asarray(P, float); n = len(P); area = 0.5 * np.sum(P[:, 0] * np.roll(P[:, 1], -1) - np.roll(P[:, 0], -1) * P[:, 1])
+    out = []
+    for i in range(n):
+        a, b, c = P[i - 1], P[i], P[(i + 1) % n]
+        e1 = (b - a) / np.linalg.norm(b - a); e2 = (c - b) / np.linalg.norm(c - b)
+        n1 = np.array([e1[1], -e1[0]]); n2 = np.array([e2[1], -e2[0]])
+        if area < 0: n1, n2 = -n1, -n2
+        m = n1 + n2; m = m / max(np.linalg.norm(m), 1e-9); out.append(b + m * d / max(np.dot(m, n1), 0.35))
+    return np.array(out)
+
+
+def _resample(pl, n):
+    pl = np.asarray(pl, float); pl = np.r_[pl, pl[:1]]; d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(pl, axis=0), axis=1))]
+    t = np.linspace(0, d[-1], n, endpoint=False); return np.c_[np.interp(t, d, pl[:, 0]), np.interp(t, d, pl[:, 1])]
+
+
+def head_lamps(C, K):
+    """real head lamp units (Edgar 2026-12-02: c5's lamps looked like stickers): the skin is opened inside the lamp
+    outline, and behind it sits a housing 7 cm deep with gunmetal walls, a black back plate, two projector lenses in
+    chrome cups, and the Y light guide standing proud of the back plate; a clear lens closes it flush with the skin"""
+    import bpy
+    from .ponybody import Body
+    from .field import surface
+    B0 = Body({**K, 'insets': []})
+    def fu(ay, z):         # u of the nose skin (as it is without the inset) at (ay, z)
+        p = surface(B0.field, (-0.3, float(ay), float(z)), (1, 0, 0), 1.5); return float(p[0]) if p is not None else 0.0
+    ic = K['insets'][0]; lp = np.asarray(ic['poly'], float); D = 0.07
+    # 1. open the skin: drop the lamp-black faces inside the outline
+    ob = bpy.data.objects.get('body_' + ic['mat'])
+    if ob is not None:
+        bm = bmesh.new(); bm.from_mesh(ob.data); L = C.L; kill = []
+        for f in bm.faces:
+            c = f.calc_center_median(); u, ay, z = L / 2 - c.y, abs(c.x), c.z
+            if u < ic['u'][1] and poly2d(np.array([ay]), np.array([z]), lp)[0] < 0.004: kill.append(f)
+        bmesh.ops.delete(bm, geom=kill, context='FACES'); bm.to_mesh(ob.data); bm.free(); ob.data.update()
+    wall = _resample(_offset(lp, 0.012), 64); back = _resample(_offset(lp, 0.002), 64)
+    hw, hb, hp, hy, hl = (bmesh.new() for _ in range(5))
+    for sx in (1, -1):
+        # 2. housing walls from just behind the skin back to the back plate (gunmetal), back plate (black)
+        r0 = [hw.verts.new(C.V(fu(y, z) + 0.002, sx * y, z)) for y, z in wall]
+        r1 = [hw.verts.new(C.V(fu(y, z) + D, sx * y, z)) for y, z in back]
+        for k in range(len(wall)):
+            q = (r0[k], r0[k - 1], r1[k - 1], r1[k]); hw.faces.new(q if sx > 0 else q[::-1])
+        cen = back.mean(0); vc = hb.verts.new(C.V(fu(*cen) + D, sx * cen[0], cen[1]))
+        rb = [hb.verts.new(C.V(fu(y, z) + D, sx * y, z)) for y, z in back]
+        for k in range(len(back)):
+            q = (vc, rb[k], rb[k - 1]); hb.faces.new(q if sx > 0 else q[::-1])
+        # 3. two projector lenses in chrome cups, inboard lower half of the lamp, pointing forward
+        for y, z, r in ((0.527, 0.497, 0.020), (0.752, 0.612, 0.015)):
+            u0 = fu(y, z); x0 = C.V(u0 + D, sx * y, z)
+            lathe(hp, [(0.030, r * 1.25), (0.008, r * 1.22), (0.002, r * 0.9), (0.0, 0.0)], 20, 0,
+                  axis_pos=(x0.x, x0.y, x0.z), axis='y')                     # chrome cup, open toward the lens
+            lathe(hl, [(0.012, 0.0), (0.012, r * 0.92), (0.019, r * 0.85), (0.025, r * 0.55), (0.028, 0.0)], 20, 0,
+                  axis_pos=(x0.x, x0.y, x0.z), axis='y')                     # domed glass lens in the cup
+        # 4. Y light guide: stem from the outer corner forking into an upper and a lower arm, 3 cm proud of the back plate
+        for pts in (np.c_[np.linspace(0.82, 0.68, 7), np.linspace(0.625, 0.555, 7)],
+                    np.c_[np.linspace(0.68, 0.565, 6), np.linspace(0.555, 0.541, 6)],
+                    np.c_[np.linspace(0.68, 0.617, 5), np.linspace(0.555, 0.499, 5)]):
+            path = [C.V(fu(y, z) + D - 0.034, sx * y, z) for y, z in pts]
+            if path[0].y > path[-1].y: path = path[::-1]
+            sweep(hy, path, [(-0.0035, -0.012), (0.0035, -0.012), (0.0035, 0.012), (-0.0035, 0.012)], 0, up=Vector((0, 1, 0)))
+    two_sided(hw); obj('lamp_housing', hw, ['lamp_gunmetal'], sharp=30); obj('lamp_back', hb, ['trim_black_gloss'])
+    obj('lamp_projector', hp, ['lamp_chrome']); two_sided(hl); obj('lamp_projector_lens', hl, ['lamp_lens_dark'])
+    obj('light_head', hy, ['led_drl'], sharp=30)
+    # 5. gloss-black surround on the skin round the opening, rolled into the housing (hides the cut edge of the skin)
+    bz = bmesh.new(); o_ = _resample(_offset(lp, 0.016), 64); i_ = _resample(_offset(lp, -0.004), 64); d_ = _resample(_offset(lp, 0.0), 64)
+    for sx in (1, -1):
+        rows = [[bz.verts.new(C.V(fu(y, z) + dd, sx * y, z)) for y, z in R] for R, dd in ((o_, -0.0010), (i_, -0.0012), (d_, 0.014))]
+        for r0, r1 in zip(rows, rows[1:]):
+            for k in range(len(r0)):
+                q = (r0[k], r0[k - 1], r1[k - 1], r1[k]); bz.faces.new(q if sx > 0 else q[::-1])
+    two_sided(bz); obj('lamp_surround', bz, ['trim_black_gloss'], sharp=50)
+    # 6. clear outer lens flush with the skin over the opening
+    lb = bmesh.new(); ring = _resample(lp, 48); cen = lp.mean(0)
+    for sx in (1, -1):
+        rows = []
+        for a in np.linspace(1, 0, 5):
+            pts = cen + (ring - cen) * a
+            rows.append([lb.verts.new(C.V(fu(y, z) - 0.0015, sx * y, z)) for y, z in pts])
+        for r0, r1 in zip(rows, rows[1:]):
+            for k in range(len(r0)):
+                q = (r0[k], r0[k - 1], r1[k - 1], r1[k]); lb.faces.new(q if sx > 0 else q[::-1])
+    two_sided(lb); obj('lens_head', lb, ['lens_head_glass'])
