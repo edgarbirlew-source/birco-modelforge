@@ -2,7 +2,8 @@
 // Sends each library model's pictures to the app's /api/inbox/release-review, where Claude, Gemini and OpenAI each review
 // it, and writes <out>/<id>.json plus <out>/summary.md. Runs in .github/workflows/release-review.yml, which signs in
 // with its GitHub Actions identity token (audience modelforge-release-review): no secret is stored anywhere.
-// Also accepts saved candidates, individual numbered work-order previews and finished job- builds.
+// Also accepts saved candidates, individual numbered work-order previews and finished job- builds, and private candidates
+// that exist only as reviews/pictures/<id>/entry.json plus pictures.
 // Pictures: the library entry's thumb and photos, plus any JPEG/PNG in reviews/pictures/<id>/ (e.g. in-game shots), with
 // reviews/pictures/<id>/about.txt added to the description when present.
 // Usage: node tools/release_review.mjs [--prepare] <out dir> <id> [<id> ...]
@@ -114,6 +115,10 @@ const rows = [], details = [];
 let failed = 0;
 for (const id of ids) {
   let entry = lib.find(m => m.id === id);
+  // a private candidate not shown anywhere yet (Edgar 2026-11-29: nothing reaches him until it passes): its title and
+  // summary in reviews/pictures/<id>/entry.json, its pictures the JPEG/PNG files in that folder
+  const pend = join(ROOT, 'reviews/pictures', id, 'entry.json');
+  if (!entry && idPattern.test(id) && existsSync(pend)) entry = { id, ...JSON.parse(await readFile(pend, 'utf8')) };
   const liveBuild = !entry && buildId.test(id);
   if (!entry && !liveBuild) { console.log(`${id}: model ID not found`); failed++; rows.push(`| ${id} | model ID not found | | | |`); continue; }
   const candidate = liveBuild || entry.workOrder;

@@ -30,7 +30,7 @@ n = face_normals(v, f); c = v[f].mean(1)
 mats = M.classify(c, n)
 v = smooth_borders(v, f, mats, it=10, fixed=fixed)
 gm = mats if groups is None else np.array([f'{m}#{g}' if m in ('paint_gloss', 'carbon_charcoal') else m for m, g in zip(mats, groups)], dtype=object)
-parts = decimate_regions(v, f, gm, int(os.environ.get('MF_TRIS') or S.get('tris', 70000)))
+parts = decimate_regions(v, f, gm, int(os.environ.get('MF_TRIS') or S.get('tris', 70000)), S.get('region_w'))
 mg = {}
 for nm, vv, ff in parts:            # put the crease groups back together per material
     b = nm.split('#')[0]
