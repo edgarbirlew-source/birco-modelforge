@@ -7,6 +7,7 @@
 import { createHash, createPublicKey, createVerify, randomBytes } from 'node:crypto';
 import { mkdir, readFile, readdir, rename, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { FULL_MESSAGE, hasRoom, isFull } from './storage.mjs';
 
 const DIR = process.env.MF_ISSUES_DIR || '/data/issues';
 const REPO = process.env.MF_GITHUB_REPO || 'edgarbirlew-source/birco-modelforge';
@@ -145,6 +146,8 @@ export async function handleIssues(req, res, url, { json, send, security, authed
       if (!/^application\/json/i.test(String(req.headers['content-type'] || ''))) return json(res, 415, { error: 'Use JSON.' });
       let b; try { b = await body(req, MAX_BODY); } catch (e) { return json(res, e instanceof RangeError ? 413 : 400, { error: e instanceof RangeError ? 'The pictures are too large together. Send fewer at a time.' : 'That report could not be read.' }); }
       let r; try { r = cleanReport(b); } catch (e) { return json(res, 400, { error: e.message }); }
+      const need = r.images.reduce((n, im) => n + im.bytes.length, 0) + 64 * 1024;
+      if (!await hasRoom(need, DIR.replace(/\/issues$/, '') || DIR)) { console.error('issues: storage full, report not saved'); return json(res, 507, { error: FULL_MESSAGE, full: true }); }
       return json(res, 201, { issue: pub(await saveReport(r)) });
     }
     if (p === '/api/issues/image' && req.method === 'GET') return sendImage(req, res, url, send, security);
@@ -157,7 +160,11 @@ export async function handleIssues(req, res, url, { json, send, security, authed
       return json(res, 200, { issue: pub(i) });
     }
     return json(res, 404, { error: 'Not found.' });
-  } catch (e) { console.error('issues:', e.code || e.name, e.message); return json(res, 503, { error: 'Reports could not be reached. Nothing was saved.' }); }
+  } catch (e) {
+    console.error('issues:', e.code || e.name, e.message);
+    if (await isFull(e, DIR.replace(/\/issues$/, '') || DIR).catch(() => false)) return json(res, 507, { error: FULL_MESSAGE, full: true });
+    return json(res, 503, { error: 'The report could not be saved (' + String(e.code || e.name || 'error').slice(0, 30) + '). Nothing was saved; try again.' });
+  }
 }
 
 async function sendImage(req, res, url, send, security) {

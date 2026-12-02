@@ -139,3 +139,15 @@ test('other ways to say a part does not belong, and vague asks, are understood',
   const v = plan('the tailgate should not look like a frame', doc);
   assert.equal(v.steps.length, 0); assert.equal(v.skipped[0].builder, true); assert.match(v.skipped[0].reason, /tailgate/);
 });
+
+// 2026-12-01: the /data volume filled up and reports failed with "Reports could not be reached". A full disk is now
+// named plainly (ENOSPC, or ENOENT from a recursive mkdir when the volume has no room left).
+test('storage full is told plainly', async () => {
+  const { isFull, hasRoom, FULL_MESSAGE } = await import('./storage.mjs');
+  assert.equal(await isFull({ code: 'ENOSPC' }), true);
+  assert.equal(await isFull({ code: 'EACCES' }), false);
+  assert.equal(await isFull({ code: 'ENOENT' }, tmpdir()), false, 'a missing file on a disk with room is not "full"');
+  assert.equal(await hasRoom(1024, tmpdir()), true);
+  assert.equal(await hasRoom(Number.MAX_SAFE_INTEGER, tmpdir()), false);
+  assert.match(FULL_MESSAGE, /storage is full/);
+});

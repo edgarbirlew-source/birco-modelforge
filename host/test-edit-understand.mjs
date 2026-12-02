@@ -257,4 +257,44 @@ const SRC = glbOf([['cactus__lod0__plant', box(0)], ['cactus__lod1__plant', box(
   await assert.rejects(readGLB(Buffer.concat([h, js, rest])), e => e.layered === true && /layered model/.test(e.message));
   console.log('ok layered model: Fix it says why and marks it for the builder');
 }
+// 2026-12-01 (Edgar: "Make the change" on Cohen v2 did nothing): with a resolver the editor reads the separate file,
+// edits the parts, and the written copy still points at that file for everything it did not change
+{
+  const raw = SRC, n = raw.readUInt32LE(12), j = JSON.parse(raw.toString('utf8', 20, 20 + n));
+  const binLen = raw.readUInt32LE(20 + n), bin = raw.subarray(20 + n + 8, 20 + n + 8 + binLen);
+  j.buffers = [{ byteLength: 0 }, { uri: '../../owner-review/head.glb', byteLength: bin.length, extras: { note: 'test' } }]; j.bufferViews.forEach(v => { v.buffer = 1; });
+  let js = Buffer.from(JSON.stringify(j)); js = Buffer.concat([js, Buffer.alloc((4 - js.length % 4) % 4, 0x20)]);
+  const h = Buffer.alloc(20); h.write('glTF'); h.writeUInt32LE(2, 4); h.writeUInt32LE(20 + js.length, 8); h.writeUInt32LE(js.length, 12); h.write('JSON', 16);
+  const layered = Buffer.concat([h, js]), asked = [];
+  const external = uri => { asked.push(uri); return uri === '../../owner-review/head.glb' ? Buffer.from(bin) : null; };
+  await assert.rejects(readGLB(layered), e => e.layered === true);
+  const doc = await readGLB(layered, { external }); assert.equal(doc.parts.length, 2);
+  const r = await runEdit(layered, 'add more detail to cactus__lod0__plant', { seamRepair: async () => { throw new Error('no'); }, external });
+  assert.equal(r.changed, true, JSON.stringify(r.notDone));
+  const back = await readGLB(r.bytes, { external }), bj = back.json;
+  assert.equal(bj.buffers[1]?.uri, '../../owner-review/head.glb', 'still points at the separate file');
+  assert.equal(bj.buffers[1].extras?.note, 'test');
+  assert.ok(bj.bufferViews.filter(v => v.buffer === 1).length >= 4, 'unchanged parts are not copied into the edited file');
+  const lod1 = p => p.parts.find(x => x.name === 'cactus__lod1__plant').prims[0].pos;
+  const flat = await runEdit(SRC, 'add more detail to cactus__lod0__plant', { seamRepair: async () => { throw new Error('no'); } }), flatDoc = await readGLB(flat.bytes);
+  assert.deepEqual([...lod1(back)], [...lod1(flatDoc)], 'the layered model gets exactly the same edit as the one-file model');
+  assert.deepEqual(back.parts.map(p => p.prims[0].pos.length), flatDoc.parts.map(p => p.prims[0].pos.length));
+  // the server's resolver: only files inside the app's public folder, the same file from the model address and the preview address
+  const { externalFor, voteOf } = await import('./corrections.mjs');
+  const pub = mkdtempSync(join(tmpdir(), 'mf-pub-')); mkdirSync(join(pub, 'owner-review')); writeFileSync(join(pub, 'owner-review/head.glb'), bin);
+  const ext = externalFor(pub, '/models/data/x.glb');
+  assert.ok(Buffer.isBuffer(await ext('../../owner-review/head.glb', {})));
+  assert.equal(await ext('../../../etc/passwd', {}), null);
+  assert.equal(await ext('/owner-review/head.glb', {}), null);
+  assert.equal(await ext('https://example.com/a.glb', {}), null);
+  assert.equal(await ext('../../owner-review/head.glb', { extras: { sha256: '0'.repeat(64) } }), null, 'a changed head file is refused');
+  assert.equal(externalFor(pub, null), null);
+  // the vote: the maker counts as ready when it understood; two of three needed
+  const v2 = voteOf({ interpreted: { by: 'Claude', understood: 'smooth the neck' }, reviews: [{ by: 'Gemini', agrees: true }, { by: 'OpenAI', agrees: false, note: 'no' }] }, 3);
+  assert.deepEqual([v2.ready, v2.of, v2.passed], [2, 3, true]);
+  const v1 = voteOf({ interpreted: { by: 'Claude', understood: 'x' }, reviews: [{ by: 'Gemini', agrees: false }, { by: 'OpenAI', error: true }] }, 3);
+  assert.deepEqual([v1.ready, v1.passed], [1, false]);
+  assert.equal(voteOf({ interpreted: { by: 'Claude', error: 'down' }, reviews: [] }, 3).passed, false);
+  console.log('ok layered model with its separate file: edited, the file kept by reference; resolver stays inside public; 2-of-3 vote');
+}
 console.log('edit-understand tests passed');
