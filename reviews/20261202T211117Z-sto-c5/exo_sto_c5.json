@@ -1,0 +1,133 @@
+{
+ "id": "exo_sto_c5",
+ "title": "Supercar (Huracán STO look) candidate c5",
+ "at": "2026-12-02T21:11:41.021Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A glossy purple wedge-shaped mid-engine track car with a big wing and diffuser that reads as a generic Countach/Diablo-style supercar rather than a Huracán STO, with several cheap-looking or unfinished details.",
+   "problems": [
+    {
+     "part": "Roof snorkel / fin",
+     "problem": "The oval roof scoop reads as a separate purple pod sitting on the roof (front and front 3/4 views). In the side and top views it becomes a flat raised slab running back over the engine cover rather than a moulded scoop flowing into a tall thin shark fin. This is the STO's signature feature and it do",
+     "severity": "major"
+    },
+    {
+     "part": "Overall proportions / greenhouse",
+     "problem": "The nose is long and boxy, the cabin is long with an upright, square-edged side window, and the rear deck is flat and high. The silhouette looks more like an 80s Lamborghini than the low, short-cabin Huracán STO.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear quarters behind rear wheels",
+     "problem": "The black side panels behind the rear wheels have wavy, ragged edges, and the purple surface next to them looks crumpled and lumpy (rear 3/4 and low rear views).",
+     "severity": "major"
+    },
+    {
+     "part": "Side intake ahead of rear wheel",
+     "problem": "The triangular intake reads as a flat black painted patch with little depth. It lacks the deep, sculpted scoop of the STO.",
+     "severity": "minor"
+    },
+    {
+     "part": "Hood",
+     "problem": "Two raised ridges form a V/Y crease down the middle of the bonnet (front view). This is not on the real car and looks odd. The front black vents and fender louvres look like stuck-on boxes rather than recessed openings.",
+     "severity": "minor"
+    },
+    {
+     "part": "Front lower blades",
+     "problem": "The body-colour blades across the black lower front look like thin strips laid on the surface and stick out past the bumper edges in the front view.",
+     "severity": "minor"
+    },
+    {
+     "part": "Head lamps",
+     "problem": "The lamps are dark hexagonal plates on the nose corners with a white Y line. They do not read as slim slanted lamps integrated into the body.",
+     "severity": "minor"
+    },
+    {
+     "part": "Wheels",
+     "problem": "The spokes read as a dense black mesh rather than bold, clearly separated ten Y-spokes. The yellow calipers are only visible in the pure side view.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear exhausts",
+     "problem": "The two exhausts are set far apart low in the grille. The STO has them high and close together near the centre.",
+     "severity": "minor"
+    },
+    {
+     "part": "Louvred intake behind side glass",
+     "problem": "It looks like a small bolt-on black block on the shoulder rather than a recessed intake.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The car is clean, colourful and wheels sit properly, but it does not yet read as a Huracán STO: the roof snorkel and fin look like stuck-on slabs and the cabin and nose proportions are off. The rear quarters behind the back wheels have ragged edges and lumpy surfacing that must be fixed. Several details (hood vents, front blades, lamps, wheels) look applied rather than sculpted and need tightening before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Lamborghini Huracán STO",
+   "problems": [
+    {
+     "part": "Roof scoop and shark fin",
+     "problem": "The roof snorkel does not integrate cleanly into a continuous dorsal fin running down the engine lid as on the STO; instead it terminates abruptly, leaving an awkward gap before an isolated fin at the rear.",
+     "severity": "major"
+    },
+    {
+     "part": "Headlights",
+     "problem": "Headlights appear as flat dark stickers with basic glowing chevron graphics, completely lacking clear outer lenses, internal depth, or realistic housing geometry.",
+     "severity": "major"
+    },
+    {
+     "part": "Side air intakes and rear quarter panels",
+     "problem": "The triangular lower side intake has jagged, faceted cutout edges that break panel curvature, and the rear wheel arch is visibly distorted and non-circular in profile.",
+     "severity": "major"
+    },
+    {
+     "part": "Body surface topology",
+     "problem": "Pronounced shading pinching and uneven reflections are visible along the center hood ridge, the A-pillar base transitions, and across the rear decklid surrounding the louvers.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear wing and stanchions",
+     "problem": "The rear wing assembly is blocky and planar, lacking proper aerodynamic airfoil camber, endplate refinement, and true swan-neck mounting geometry.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear diffuser",
+     "problem": "Diffuser vertical strakes are flat, unchamfered sheet geometry with no wall thickness, giving the lower rear an unfinished, toy-like appearance.",
+     "severity": "minor"
+    },
+    {
+     "part": "Front hood ducts",
+     "problem": "The Cofango hood vents are simple sharp-edged rectangular cutouts rather than sculpted, blended aerodynamic flow channels.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "While the overall silhouette captures the broad aggressive posture of a Huracán STO, the model suffers from unfinished detailing—especially flat placeholder lighting, crude faceted cutouts on the flanks, disconnected roof scoop/fin geometry, and noticeable surface pinching."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "This model reads clearly as a Lamborghini Huracán STO in Viola Pasifae, with all major design cues and proportions well matched to the real car.",
+   "problems": [],
+   "summary": "This is a very strong game-ready model. The body shape, stance, and all key features (vents, intakes, wing, wheels, lamps, and proportions) are accurate and cleanly executed. Surfaces are smooth, with no visible holes, floating, or intersecting geometry. The glass tint, wheel design, and lamp signatures are all correct for the intended look. No major issues stand out—this is ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "release": false,
+ "pictures": [
+  "extra 1_f34.jpg",
+  "extra 2_r34.jpg",
+  "extra 3_side.jpg",
+  "extra 4_front.jpg",
+  "extra 5_rlow.jpg",
+  "extra 6_top34.jpg"
+ ]
+}
