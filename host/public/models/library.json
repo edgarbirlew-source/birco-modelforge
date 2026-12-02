@@ -637,17 +637,17 @@
    "title": "Cohen talking, in layers (hair, clothes, moves, flip)",
    "date": "2026-11-30",
    "glb": "data/cohen_talk_v1.glb",
-   "sha256": "a16e122be6c21feb358f4de06c151c9723dc5856042315b997fad94fad5cad1a",
+   "sha256": "e1024e694360859b8ed5ad49dcf43f9d218f0e2b73f6972f7b2f634652a7ac59",
    "closet": "closet/cohen_talk_v1.closet.json",
    "thumb": "img/cohen_talk_v1.jpg",
    "photos": [
     "img/cohen_talk_v1.jpg"
    ],
-   "summary": "The approved talking Cohen (v7 face, ears13; blink, smile and the spoken line) on the 47-bone rig of Cohen in layers, so he also walks, runs, sits, cheers, points and does a back flip and a jump (new Flip and Jump moves under More moves). The head, eyes and mouth follow the head bone only, so his talking and ears are unchanged when he moves; Talk moves his mouth and Idle blinks. Touch-ups (Edgar 2026-11-30): his hands now match his face skin, the eye openings are closed behind the eyes (no see-through corners), and the torn neck patches under his chin are replaced by a smooth neck. Closet: his own hair (default), Bald, Cohen's photo hair, buzz cut, beanie or cap (fitted to the v7 head; his own hair is tucked onto the skull under them), hoodie or T-shirt, long-sleeve or tank, shorts or trousers, sneakers, high-tops or boots, glasses or sunglasses; every piece takes any colour.",
+   "summary": "The approved talking Cohen (v7 face, ears13; blink, smile and the spoken line) on the 47-bone rig of Cohen in layers, so he also walks, runs, sits, cheers, points and does a back flip and a jump (new Flip and Jump moves under More moves). The head, eyes and mouth follow the head bone only, so his talking and ears are unchanged when he moves; Talk moves his mouth and Idle blinks. Touch-ups (Edgar 2026-11-30): his hands now match his face skin, the eye openings are closed behind the eyes (no see-through corners), and the torn neck patches under his chin are replaced by a smooth neck. Closet: his own hair (default), Bald, Cohen's photo hair, buzz cut, beanie or cap (fitted to the v7 head; his own hair is tucked onto the skull under them), hoodie or T-shirt, long-sleeve or tank, shorts or trousers, sneakers, high-tops or boots, glasses or sunglasses; every piece takes any colour. Legs and shoulder (Edgar 2026-11-30 9:37): the leg skin is smooth point colour (grey and pale photo patches filled from the skin around them) on a lightly smoothed surface, shown from both sides so the under-body no longer shows through; the shoulder weights are mirrored left to right and blended, so the right shoulder moves like the left.",
    "source": "Body and face: owner-review/cohen-ears9/cohen_full13_talking.glb (PR #535). Rig, moves and closet pieces: cohen_layers_v1. Weights copied from cohen_layers_v1 by nearest point; Flip made by tools/build_cohen_talk.py.",
    "checks": [
     [
-     "485,612 triangles (the approved full13 talking body with Edgar's 2026-11-30 touch-ups: hands matched to his face skin, eye sockets closed, torn neck patches under the chin replaced by a smooth neck), 1.50 m tall, 47-bone rig of Cohen in layers. The GLB is about 2 MB: meshes, face shapes and texture are read from owner-review/cohen-ears9/cohen_full13_talking.glb (checked unchanged by sha256)",
+     "485,612 triangles (the approved full13 talking body with Edgar's 2026-11-30 touch-ups: hands matched to his face skin, eye sockets closed, torn neck patches under the chin replaced by a smooth neck; 9:37 legs given smooth skin colour and a smoothed surface, shoulders' skin weights made the same on both sides and blended, so his right shoulder no longer bulges), 1.50 m tall, 47-bone rig of Cohen in layers. The GLB is about 2 MB: meshes, face shapes and texture are read from owner-review/cohen-ears9/cohen_full13_talking.glb (checked unchanged by sha256)",
      true
     ],
     [
