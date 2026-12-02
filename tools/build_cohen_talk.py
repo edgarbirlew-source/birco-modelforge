@@ -18,6 +18,7 @@ def acc(j, b, i):
     out = np.lib.stride_tricks.as_strided(raw, shape=(a['count'], d * dt.itemsize), strides=(st, 1)).copy().view(dt).reshape(a['count'], d)
     if a.get('normalized'): out = out.astype(np.float32) / np.iinfo(dt).max
     return out
+HAND_TONE = float(os.environ.get('HAND_TONE', '1.0'))
 A, Ab = load(os.path.join(ROOT, 'models/data/cohen_layers_v1.glb'))
 F, Fb = load(os.path.join(ROOT, 'owner-review/cohen-ears9/cohen_full13_talking.glb'))
 J = copy.deepcopy(F); B = bytearray(Fb)
@@ -123,6 +124,95 @@ for i, nd in enumerate(J['nodes'][:len(F['nodes'])]):
         p['attributes']['JOINTS_0'] = add(jq, 'VEC4', 5121, target=34962); p['attributes']['WEIGHTS_0'] = add(wq, 'VEC4', 5121, normalized=True, target=34962)
     nd['skin'] = 0
     print('skinned', nd['name'])
+def accs(j, b, i):   # an accessor that may be sparse (the face shapes are)
+    a = j['accessors'][i]; out = acc(j, b, i) if 'bufferView' in a else np.zeros((a['count'], DIM[a['type']]), np.float32); sp = a.get('sparse')
+    if sp:
+        def rd(r, dt, cnt): v = j['bufferViews'][r['bufferView']]; o = v.get('byteOffset', 0) + r.get('byteOffset', 0); return np.frombuffer(bytes(b[o:o + cnt * np.dtype(dt).itemsize]), dtype=dt)
+        ix = rd(sp['indices'], CT[sp['indices']['componentType']], sp['count']).astype(np.int64); out = out.copy(); out[ix] = rd(sp['values'], CT[a['componentType']], sp['count'] * DIM[a['type']]).reshape(sp['count'], -1)
+    return out
+# --- touch-ups (Edgar 2026-11-30: "his white hands? His holes in his eyes? His chin?") ---
+def ordered_loops(I):   # boundary loops of a triangle list, each as an ordered vertex ring
+    e = np.concatenate([I[:, [0, 1]], I[:, [1, 2]], I[:, [2, 0]]]); key = np.sort(e, 1)
+    u, inv, c = np.unique(key, axis=0, return_inverse=True, return_counts=True); b = e[c[inv] == 1]
+    nxt = {int(a): int(z) for a, z in b}; seen = set(); out = []
+    for s0 in nxt:
+        if s0 in seen: continue
+        L = [s0]; seen.add(s0); x = nxt[s0]
+        while x != s0 and x not in seen: L.append(x); seen.add(x); x = nxt.get(x, s0)
+        out.append(np.array(L))
+    return out
+def prim_of(name):
+    nd = next(n for n in J['nodes'][:len(F['nodes'])] if n.get('name') == name); return nd, J['meshes'][nd['mesh']]['primitives'][0]
+def new_node(name, P, I, C, j4, w4, material):
+    jq, wq = pack(j4, w4)
+    at = {'POSITION': add(P, 'VEC3', 5126, minmax=True, target=34962), 'COLOR_0': add(C, 'VEC3', 5126, target=34962), 'JOINTS_0': add(jq, 'VEC4', 5121, target=34962), 'WEIGHTS_0': add(wq, 'VEC4', 5121, normalized=True, target=34962)}
+    J['meshes'].append({'name': name, 'primitives': [{'attributes': at, 'indices': add(I.reshape(-1, 1).astype(np.uint32), 'SCALAR', 5125, target=34963), 'material': material}]})
+    J['nodes'].append({'name': name, 'mesh': len(J['meshes']) - 1, 'skin': 0}); print('touch-up', name, len(P), 'points', len(I), 'triangles'); return len(J['nodes']) - 1
+_hnd, _hpr = prim_of('head__v7_ears13_talk')
+HPOS = acc(F, Fb, _hpr['attributes']['POSITION']); HCOL = acc(F, Fb, _hpr['attributes']['COLOR_0']).astype(np.float32)
+HIDX = acc(F, Fb, _hpr['indices']).reshape(-1, 3).astype(np.int64)
+_cheek = (HPOS[:, 1] > 1.33) & (HPOS[:, 1] < 1.37) & (np.abs(HPOS[:, 0]) > 0.03) & (np.abs(HPOS[:, 0]) < 0.06) & (HPOS[:, 2] > 0.06)
+SKIN = HCOL[_cheek].mean(0)   # his face skin tone (the approved talking head, unlit vertex colour)
+# 1) hands: the hand colours came out pale next to his face; match their average to his face skin, keep the shading
+_, _hdp = prim_of('hands__base')
+_hc = acc(J, B, _hdp['attributes']['COLOR_0']).astype(np.float32)
+_rgb = _hc[:, :3]; _m = _rgb.mean(0); _rgb = np.clip(_rgb * (SKIN * HAND_TONE / _m), 0, 1)
+_hc[:, :3] = _rgb; _hdp['attributes']['COLOR_0'] = add(_hc, 'VEC4' if _hc.shape[1] == 4 else 'VEC3', 5126, target=34962)
+_hm = J['materials'][_hdp['material']]; _hm['extensions'] = {'KHR_materials_unlit': {}}; J.setdefault('extensionsUsed', []); 'KHR_materials_unlit' in J['extensionsUsed'] or J['extensionsUsed'].append('KHR_materials_unlit')
+_hm['name'] = 'hand_skin_matched'; print('hands matched to face skin', np.round(SKIN, 3))
+# 2) eyes: the eye openings in the head showed the background at the corners; close each with a recessed socket
+_eye = acc(F, Fb, prim_of('eyes__v7')[1]['attributes']['POSITION'])
+TP, TI, TC, TL = [], [], [], []
+for L in ordered_loops(HIDX):
+    q = HPOS[L]; c = q.mean(0)
+    if not (1.37 < c[1] < 1.41 and c[2] > 0.06 and len(L) > 40): continue
+    side = _eye[np.sign(_eye[:, 0] - (-0.006)) == np.sign(c[0] - (-0.006))]; ec = (side.min(0) + side.max(0)) / 2
+    d = c - ec; d[1] = 0; d /= np.linalg.norm(d)
+    rings = [(1.0, 0.0), (0.8, 0.004), (0.45, 0.008), (0.0, 0.011)]   # (size from the opening, depth behind it); the rim is the opening itself
+    base = sum(len(x) for x in TP); n = len(L); TL.append((base, L))
+    for k, (sc, dep) in enumerate(rings):
+        r = c + (q - c) * sc - d * dep if sc > 0 else (c - d * dep)[None]
+        TP.append(r); TC.append(np.tile(np.array([0.10, 0.045, 0.04]) * (1 - 0.6 * k / 3), (len(r), 1)))
+    off = [base + n * k for k in range(3)] + [base + 3 * n]
+    for k in range(2):
+        for a in range(n):
+            b2 = (a + 1) % n; TI += [[off[k] + a, off[k] + b2, off[k + 1] + a], [off[k] + b2, off[k + 1] + b2, off[k + 1] + a]]
+    for a in range(n): TI.append([off[2] + a, off[2] + (a + 1) % n, off[3]])
+TP = np.concatenate(TP).astype(np.float32); TI = np.array(TI, np.int64); TC = np.concatenate(TC).astype(np.float32)
+# the socket is a second piece of the head itself: same head bone, and it follows every face shape (blink, smile, talk)
+# because its rim is the opening's edge and carries the same shape keys, fading to nothing at the back of the socket
+_j = np.zeros((len(TP), 4), np.int64); _j[:, 0] = ji['head']; _w = np.zeros((len(TP), 4), np.float32); _w[:, 0] = 1
+_jq, _wq = pack(_j, _w); _tg = []
+for t in _hpr['targets']:
+    D = accs(F, Fb, t['POSITION']); DT = np.zeros_like(TP)
+    for base, L in TL:
+        n = len(L)
+        for k, f in enumerate([1.0, 0.6, 0.25]): DT[base + k * n: base + (k + 1) * n] = D[L] * f
+    _tg.append({'POSITION': add(DT, 'VEC3', 5126, minmax=True, target=34962)})
+_sock = {'attributes': {'POSITION': add(TP, 'VEC3', 5126, minmax=True, target=34962), 'COLOR_0': add(TC, 'VEC3', 5126, target=34962),
+         'JOINTS_0': add(_jq, 'VEC4', 5121, target=34962), 'WEIGHTS_0': add(_wq, 'VEC4', 5121, normalized=True, target=34962)},
+         'indices': add(np.concatenate([TI, TI[:, ::-1]]).reshape(-1, 1).astype(np.uint32), 'SCALAR', 5125, target=34963), 'material': _hpr['material'], 'targets': _tg,
+         'extras': {'mf_touchup': 'eye sockets closed (Edgar 2026-11-30)'}}
+J['meshes'][_hnd['mesh']]['primitives'].append(_sock); print('touch-up eye sockets', len(TP), 'points', 2 * len(TI), 'triangles, in the head with its', len(_tg), 'face shapes')
+EYE_SOCKETS = None
+# 3) chin and neck: the loose neck patches under his jaw were torn (110 holes) and blotchy; drop them and run a smooth
+#    neck down from the head's own lower edge into the hoodie, in his neck colour
+NECK_PATCHES = {'top__neckskin', 'body__base__neck', 'body__base_1__neck'}
+L = max(ordered_loops(HIDX), key=len); q = HPOS[L]; c = q.mean(0); n = len(L)
+col = HCOL[L]; RS = []; RC = []
+for k, (dy, sc) in enumerate([(0, 1.0), (-0.015, 0.97), (-0.035, 0.93), (-0.06, 0.88), (-0.085, 0.85)]):
+    r = q.copy(); r[:, [0, 2]] = c[[0, 2]] + (q[:, [0, 2]] - c[[0, 2]]) * sc; r[:, 1] += dy
+    RS.append(r); RC.append(col * (1 - 0.04 * k))
+NP = np.concatenate(RS).astype(np.float32); NC = np.concatenate(RC).astype(np.float32); NI = []
+for k in range(4):
+    for a in range(n):
+        b2 = (a + 1) % n; NI += [[k * n + a, k * n + b2, (k + 1) * n + a], [k * n + b2, (k + 1) * n + b2, (k + 1) * n + a]]
+NI = np.array(NI, np.int64); nn = nearest(NP); _j = RJ[nn].copy(); _w = RW[nn].copy()
+_j[:n] = 0; _w[:n] = 0; _j[:n, 0] = ji['head']; _w[:n, 0] = 1   # the top ring is the head's edge: it moves with the head
+_low = np.where(HPOS[:, 1] < 1.30)[0]
+if len(_low):
+    _r, _ = nn_grid(HPOS[_low], q, 0.01); _nn2 = nearest(HPOS[_low][_r]); _j[:n] = RJ[_nn2]; _w[:n] = RW[_nn2]   # same weights as those edge points
+NECK = new_node('body__neck_smooth', NP, np.concatenate([NI, NI[:, ::-1]]), NC, _j, _w, _hpr['material'])
 # --- moves: A's eight clips, and a Flip ---
 for an in A['animations']:
     sm = []; ch = []
@@ -183,8 +273,9 @@ join('talk', 'talk_spoken_line'); join('idle', 'blink')
 # --- layers for the Workbench closet ---
 LAY = {'top': ('top', 'photo', 'Grey hoodie'), 'bottoms': ('bottoms', 'photo', 'Black shorts'), 'shoes': ('shoes', 'photo', 'Black sneakers'), 'hands': ('hands', 'base', 'Hands'), 'body': ('body', 'base', 'Body')}
 groups = {}; roots = []
-for i in J['scenes'][0]['nodes']:
+for i in J['scenes'][0]['nodes'] + [NECK]:
     nmn = J['nodes'][i].get('name', ''); k = nmn.split('__')[0]
+    if nmn in NECK_PATCHES: continue
     if nmn == 'top__neckskin': k = 'body'
     if k in LAY:
         if k not in groups:

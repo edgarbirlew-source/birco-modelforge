@@ -56,7 +56,7 @@ figcaption{font-size:.84rem;color:var(--muted)}
 .figs{display:grid;gap:18px}
 .status{font-size:.84rem;color:var(--muted);min-height:1.2em}
 .outfit{border:1px solid var(--line);border-radius:6px;padding:10px;display:grid;gap:8px;background:var(--panel)}.outfit-head{font-weight:600}.outfit-row{display:grid;gap:4px}.outfit-label{font-size:.82rem;font-weight:600;color:var(--muted)}.outfit-opts,.outfit-sw,.outfit-act{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.outfit-opts button.on{outline:2px solid var(--accent,#2f6fed);font-weight:600}.outfit .sw{width:28px;height:28px;min-width:28px;padding:0;border-radius:50%;border:2px solid var(--line)}.outfit .sw.on{border-color:var(--accent,#2f6fed);box-shadow:0 0 0 2px var(--accent,#2f6fed)}.outfit input[type=color]{width:34px;height:30px;padding:0;border:0;background:none}
-.face-rig{border:1px solid var(--line);border-radius:6px;padding:10px;display:grid;gap:8px;background:var(--panel)}.face-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}.face-rig fieldset{border:1px solid var(--line);border-radius:6px;margin:0;padding:6px 8px;display:grid;gap:4px;min-width:0;align-content:start}.face-rig legend{font-weight:600;font-size:.82rem}.face-rig label{display:grid;font-size:.8rem;color:var(--muted)}.face-rig input[type=range]{width:100%}
+.touchup{border:1px solid var(--line);border-radius:6px;padding:10px;display:grid;gap:8px;background:var(--panel)}.touchup .tu-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.touchup .tu-b{border-radius:6px;min-height:40px;padding:6px 10px}.touchup .tu-b.on{background:#e8590c;color:#fff;border-color:#e8590c}.touchup .tu-sw{display:inline-block;width:28px;height:28px;border-radius:6px;border:1px solid var(--line)}.touchup .tu-sub,.say-sub{opacity:.75;font-size:.9em}.touchup #tu-size{flex:1;min-width:120px}.touchup #tu-note{flex:1;min-width:140px;min-height:36px;border-radius:6px}.say-box{display:grid;gap:6px;border-bottom:1px solid var(--line);padding-bottom:8px}.say-row{display:flex;gap:6px}.say-row input{flex:1;min-height:40px;border-radius:6px;min-width:0}.say-row button{border-radius:6px;min-height:40px;background:#e8590c;color:#fff;border:1px solid #e8590c;padding:6px 12px}.face-rig{border:1px solid var(--line);border-radius:6px;padding:10px;display:grid;gap:8px;background:var(--panel)}.face-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}.face-rig fieldset{border:1px solid var(--line);border-radius:6px;margin:0;padding:6px 8px;display:grid;gap:4px;min-width:0;align-content:start}.face-rig legend{font-weight:600;font-size:.82rem}.face-rig label{display:grid;font-size:.8rem;color:var(--muted)}.face-rig input[type=range]{width:100%}
 </style>
 
 <div class="wrap">
@@ -108,6 +108,7 @@ figcaption{font-size:.84rem;color:var(--muted)}
       <div id="wbpaint" class="wbpaint" hidden></div>
       <div id="mfpaint" class="mfpaint" hidden></div>
       <div id="face-rig" class="face-rig" hidden></div>
+      <div id="touchup" class="touchup" hidden></div>
       <div id="outfit" class="outfit" hidden></div>
       <div id="mfc-slot" class="mfc-panel" hidden></div>
       <button id="original-model" type="button" hidden>Show before</button>
@@ -458,7 +459,8 @@ window.mfWhen(()=>{const v=document.getElementById('view');return v&&v.parentEle
         state:()=>({disabled:$('wbcloset').disabled||$('outfit').hidden,title:$('wbcloset').title})},
       {key:'moves',icon:'🏃',label:'Moves',content:moves,title:'Play the moves this model has'},
       {key:'face',icon:'🙂',label:'Face',onTap:()=>dock.reveal($('face-rig')),title:'Face: talk, smile, blink',
-        state:()=>({disabled:!vis('face-rig'),title:vis('face-rig')?'Face: talk, smile, blink':'This model has no face controls'})}],
+        state:()=>({disabled:!vis('face-rig'),title:vis('face-rig')?'Face: talk, smile, blink':'This model has no face controls'})},
+      {key:'touch',icon:'🩹',label:'Touch up',onTap:()=>dock.reveal($('touchup')),title:'Touch up: fix skin colour, smooth lumps, fill small holes (saved as a new version)',state:()=>({disabled:$('touchup').hidden})}],
     right:[
       {key:'look',icon:'◐',label:'Look',content:look,title:'Clay, materials, wireframe'},
       {key:'view',icon:'🎥',label:'View',content:view,title:'Camera: 3/4, side, front, rear, top'},
@@ -476,6 +478,8 @@ window.mfWhen(()=>{const v=document.getElementById('view');return v&&v.parentEle
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { attachFaceRig, faceRigInfo, findEyes } from './face-rig.js';
+import { createTouchup } from '/mf-touchup.js?v=20261130a';
+import { attachSay } from '/mf-say.js?v=20261130a';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -733,6 +737,7 @@ async function load(id,preview=null){
   if(mixer){mixer.stopAllAction();mixer=null;}
   setAnims(parsed.animations||[]);
   const faceRig=attachFaceRig(document.getElementById('face-rig'),root,{stopAnims:()=>window.__mfStopAnims?.(),onFace:faceCloseup});
+  window.__mfSay?.stop();window.__mfSay=faceRig?attachSay(document.getElementById('face-rig'),root,{THREE,clips:parsed.animations||[],getMixer:()=>mixer,stopAnims:()=>window.__mfStopAnims?.()}):null;   /* Say box: ElevenLabs voice, mouth follows the sound */
   /* skinned models: pose the skeleton before measuring, otherwise the bounding box is taken from un-posed bone space and the camera frames only the legs */
   root.updateMatrixWorld(true);root.traverse(o=>{if(o.isSkinnedMesh){o.skeleton.update();o.computeBoundingBox?.();}});
   const box=new THREE.Box3().setFromObject(root);const c=box.getCenter(new THREE.Vector3());root.position.set(-c.x,-box.min.y,-c.z);scene.add(root);window.__mfFollowReset?.();   /* the hips' resting spot, before any clip moves them */
@@ -761,6 +766,7 @@ async function load(id,preview=null){
       if(seq===loadSeq){paint.attach(root,{entry:LIBM[id]||null,asset:a,saved:savedPaint,title});wbp.colour=null;wbp.finish='';wbp.layer=null;if(wbp.open)wbpToggle(true);}
       if(seq===loadSeq){await outfit.attach(root,{wardrobeUrl:WARDROBE[id]||null,closetUrl:CLOSET[id]||null,sharedUrl:'/models/closet/shared.closet.json',loader:new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),asset:a,saved});
         closetButton();const dressing=!document.getElementById('outfit').hidden;document.body.classList.toggle('dressing',dressing);if(dressing){const hd=document.querySelector('.mf-shell-head');const hs=hd&&getComputedStyle(hd).position;document.body.style.setProperty('--mf-pin-top',(hs==='sticky'||hs==='fixed')?hd.getBoundingClientRect().height+'px':'0px');size();fitPerson(root);}}}
+    if(seq===loadSeq)await touchup.attach(root,preview?null:activeAsset);   /* Touch up: saved Fix skin / Smooth / Fill hole versions go back on */
     if(seq===loadSeq)twinBanner(preview?null:id,entry);
     return true;
   }catch(e){
@@ -914,7 +920,8 @@ window.__mfFollowReset=()=>{_fol.bone=null;if(!root)return;root.traverse(o=>{if(
 (function loop(){requestAnimationFrame(loop);const dt=clock.getDelta();if(mixer)mixer.update(dt);
   if(_fol.bone&&mixer){root.updateMatrixWorld(true);_fol.bone.getWorldPosition(_fol.now);_fol.d.subVectors(_fol.now,_fol.last).multiplyScalar(Math.min(1,dt*4));if(_fol.d.lengthSq()>1e-10){ctl.target.add(_fol.d);cam.position.add(_fol.d);_fol.last.add(_fol.d);}}
   ctl.update();R.render(scene,cam);})();
-window.__mfView={camera:cam,controls:ctl,baseAspect:16/9,reset:()=>view('front34')}; // hosted app: phone controls (mf-mobile.js)
+const touchup=window.__mfTouchup=createTouchup({THREE,el:document.getElementById('touchup'),camera:cam,canvas:cv,controls:ctl,reload:()=>load(picker.value)});
+window.__mfView={camera:cam,controls:ctl,scene,baseAspect:16/9,reset:()=>view('front34')}; // hosted app: phone controls (mf-mobile.js)
 function faceCloseup(){if(!root)return;root.updateMatrixWorld(true);const rig=faceRigInfo(root),e=Object.values(findEyes(root,rig)).map(o=>o.getWorldPosition(new THREE.Vector3()));if(!e.length)return;
   const up=new THREE.Vector3(...(rig?.up||[0,1,0])).normalize(),fwd=new THREE.Vector3(...(rig?.right||[1,0,0])).cross(up).normalize(); /* face looks along right x up */
   const m=e[0].clone().add(e[e.length-1]).multiplyScalar(.5).addScaledVector(up,-0.03);ctl.target.copy(m);cam.up.set(0,1,0);
