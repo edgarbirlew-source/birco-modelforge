@@ -78,3 +78,9 @@ bumper ends and the ground; the profile was traced from it with the wheel centre
 - v7 (2026-11-29): side glass tapers up to the rear (`dlo_kick`, glass to -1.26), light bar one piece across the car as a dark
   band with a red line (`mirror=False`, `strips`, `kit_mat`), satin black head lamp rings, exhausts at z 0.40 in the black
   rear panel, diffuser flush at z 0.162 with fins hanging below (`fins_down`), ducktail hx 0.66. All gates PASS, 98,433 tris.
+- v8 (2026-12-02): Edgar's four circles on v7. Splitter rows that missed the nose are dropped (`keep`) and the lip sits
+  4 cm behind the face (`lip`); greenhouse inset 0.215 at the cowl so the A-pillar foot lands inboard of the fender crown,
+  `foot_run` 0.6 (softer pillar foot); corner intakes x 0.46-0.72 with flat floors (`straight`); headlamps `style='led992'`
+  (`led_oval_lamp`: clear cover over the pocket, LED ring, rounded projector with lit outline, modules above and below,
+  every point laid onto the fender along the pocket's rays). Gates all PASS, 99,445 tris. Rear seam cutter (PR #472) tried:
+  its boolean leaves folds on this deck (smooth gate), so not applied yet.
