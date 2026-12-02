@@ -21,7 +21,7 @@ def materials():
     for nm, rgb in (('grille_mesh', (0.026, 0.026, 0.028)), ('trim_black_gloss', (0.026, 0.026, 0.028)), ('carbon_gloss', (0.028, 0.028, 0.031))):
         blib.MATS[nm].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (*rgb, 1)
     blib.MATS['trim_black_gloss'].node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = 0.42
-    blib.MATS['glass_tinted'].node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = 0.80
+    blib.MATS['glass_tinted'].node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = 0.62
     b = blib.MATS['lens_red'].node_tree.nodes['Principled BSDF']
     b.inputs['Base Color'].default_value = (0.50, 0.005, 0.01, 1); b.inputs['Emission Color'].default_value = (0.55, 0.0, 0.004, 1)
     blib.mat('lens_head_glass', (0.02, 0.022, 0.025), 0.0, 0.03); m = blib.MATS['lens_head_glass']
@@ -34,9 +34,10 @@ def materials():
     blib.mat('led_tail', (0.9, 0.02, 0.02), 0.0, 0.3); b = blib.MATS['led_tail'].node_tree.nodes['Principled BSDF']
     b.inputs['Emission Color'].default_value = (1.0, 0.02, 0.02, 1); b.inputs['Emission Strength'].default_value = 2.0
     blib.mat('carbon_charcoal', (0.035, 0.038, 0.045), 0.5, 0.3)
+    blib.mat('carbon_satin', (0.03, 0.03, 0.034), 0.0, 0.6)       # wing: satin, so it does not mirror the sky
     blib.mat('interior_seat_satin', (0.05, 0.05, 0.055), 0.0, 0.55)
     for old, new in (('paint_gloss', 'paint_body'), ('trim_black_satin', 'paint_livery_satin_black'), ('carbon_charcoal', 'paint_livery_carbon'),
-                     ('grille_mesh', 'mech_grille_mesh'), ('underbody', 'mech_underbody'), ('carbon_gloss', 'mech_carbon_aero')):
+                     ('grille_mesh', 'mech_grille_mesh'), ('underbody', 'mech_underbody'), ('carbon_gloss', 'mech_carbon_aero'), ('carbon_satin', 'mech_carbon_satin')):
         if old in blib.MATS: blib.MATS[old].name = new
 
 
@@ -228,12 +229,14 @@ def build(B):
     bm = bmesh.new(); n = 10
     us = np.linspace(2.28, 3.05, n)
     def scoop_sec(i):
-        t = i / (n - 1); w = 0.15 - 0.08 * t; h = 0.085 - 0.035 * t ** 1.4
-        return [(-w, -0.01), (-w, h * 0.85), (-w * 0.8, h), (w * 0.8, h), (w, h * 0.85), (w, -0.01)]
+        t = i / (n - 1); w = 0.15 - 0.10 * t ** 0.8; h = 0.085 - 0.035 * t ** 1.4
+        return [(-w, -0.01)] + [(-w * math.cos(a), h * math.sin(a) ** 0.7) for a in np.linspace(0.12, math.pi - 0.12, 11)] + [(w, -0.01)]
     path = [q for q in (top_pt(C, u, 0.0) for u in us)]
     path = [V(u, 0.0, z - 0.004) for u, z in zip(us, path)]
     sweep(bm, path[::-1], lambda i: scoop_sec(n - 1 - i), 0)
-    q = path[0]; box(bm, q + Vector((0, -0.004, 0.045)), (0.125, 0.004, 0.034), 1)        # dark mouth facing forward
+    q = path[0]; mo = [q + Vector((0.12 * math.cos(a), -0.006, 0.006 + 0.066 * math.sin(a) ** 0.7)) for a in np.linspace(0.18, math.pi - 0.18, 11)]
+    mv = [bm.verts.new(v) for v in mo + [q + Vector((-0.11, -0.006, 0.006)), q + Vector((0.11, -0.006, 0.006))]]
+    bm.faces.new(mv).material_index = 1        # dark rounded mouth facing forward
     fin = [(u, top_pt(C, u, 0.0)) for u in np.linspace(3.00, 4.40, 16)]
     fp = [V(u, 0.0, z - 0.004) for u, z in fin if z is not None]
     hf = lambda i: 0.05 + 0.15 * (1 - i / (len(fp) - 1)) ** 1.1      # path runs tail to roof: tallest at the tail, meeting the scoop
@@ -260,7 +263,7 @@ def build(B):
                 V(uw + 0.17, sx * 0.34, zw + 0.05), V(uw + 0.08, sx * 0.34, zw + 0.03)]
         if sx < 0: path = path[::-1]
         sweep(bm, path, [(-0.005, -0.032), (0.005, -0.032), (0.005, 0.032), (-0.005, 0.032)], 0, up=Vector((1, 0, 0)))
-    obj('rear_wing', bm, ['carbon_gloss'], sharp=50)
+    obj('rear_wing', bm, ['carbon_satin'], sharp=50)
 
 
 def top_pt(C, u, y):
