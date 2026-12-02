@@ -66,7 +66,7 @@ figcaption{font-size:.84rem;color:var(--muted)}
         <button id="c7c10" hidden title="Switch between C14 and C15, same camera (C14 is in the archive)">C14 vs C15</button>
         <select id="seamv" hidden aria-label="Seam close-up"><option value="">Seam close-up…</option></select>
         <span id="anims" hidden role="group" aria-label="Animations" title="Animated animals: play each move"></span>
-        <button id="mfpaint-open" type="button" hidden title="Paint this animal: pick a part, tap a colour, colours fade into each other. The real colours stay the default.">🎨 Paint</button>
+        <button id="mfpaint-open" type="button" hidden title="Paint this animal: pick a part, tap a colour, colours fade into each other. The real colours stay the default.">🎨 Paint</button><button id="mfchar-open" type="button" hidden title="Turn this animal into a character: stand up, talk, wave, hats, glasses, bow tie, scarf, backpack. The animal itself is not changed.">🧸 Character</button>
         <button id="rigit" type="button" hidden title="Add a skeleton and moves (people, four-legged animals, vehicle wheels and propellers). Runs on ModelForge for free and saves a new version; the original is kept.">Rig it</button><button id="rigflip" type="button" hidden title="The moves face the wrong way: rig again from the original with front and back swapped">Wrong way round?</button>
         <button id="wbdel" type="button" class="mf-rm-btn" hidden title="Delete this model: it leaves the Models list and the Workbench and goes to Deleted models on the Archive page, where Restore brings it back. Nothing is erased.">Delete</button><button id="openfile" type="button" title="Open a .glb file from this device. It is not uploaded anywhere.">Open file</button><input id="openfile-in" type="file" accept=".glb,model/gltf-binary" hidden>
       </div>
@@ -75,6 +75,7 @@ figcaption{font-size:.84rem;color:var(--muted)}
       <div id="face-rig" class="face-rig" hidden></div>
       <div id="outfit" class="outfit" hidden></div>
       <div id="mfpaint" class="mfpaint" hidden></div>
+      <div id="mfchar" class="outfit" hidden></div>
       <div id="mfc-slot" class="mfc-panel" hidden></div>
       <button id="original-model" type="button" hidden>Show before</button>
     </div>
@@ -420,6 +421,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { PartLooks, stampKeys } from '/mf-parts.js?v=20261129s';
 import { OutfitPanel } from '/mf-layers.js?v=20261129';
 import { CreaturePaint } from '/mf-paint-ui.js?v=20261129b';
+import { CharacterPanel } from '/mf-character.js?v=20261130';
 // Hosted app: AI meshes ship without surface normals; without them most phone GPUs light every pixel black.
 function mfFixNormals(root){root.traverse(o=>{if(o.isMesh&&o.geometry&&!o.geometry.attributes.normal)o.geometry.computeVertexNormals();if(o.isMesh)for(const m of [].concat(o.material||[]))if(m.userData&&m.userData.mf_as_painted){m.toneMapped=false;m.needsUpdate=true;}});return root;}   /* mf_as_painted: photo paint already holds its light, show it as painted (Cohen, 2026-11-30) */
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
@@ -475,6 +477,16 @@ const paint=new CreaturePaint(document.getElementById('mfpaint'),{canvas:cv,came
     const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j;}});
 paintBtn.onclick=()=>paint.toggle();
 window.__mfPaint=paint;
+/* Turn any animal into a character (Edgar 2026-11-30): stand up, talk, wave and dress-up pieces fitted to the animal's own
+   bones. The animal's file is never changed; saved on the model as look.character (mf-character.js). */
+const charPanel=new CharacterPanel(document.getElementById('mfchar'),{button:document.getElementById('mfchar-open'),status:t=>{st.textContent=t;},
+  save:async(c)=>{const a=activeAsset;if(!a)throw new Error('not a library model');
+    const q='source='+encodeURIComponent(a.source)+'&modelId='+encodeURIComponent(a.id);
+    const g=await fetch('/api/appearance?'+q,{credentials:'same-origin'});const cur=g.ok?await g.json():{};
+    const look={...(cur.look||{parts:{},regions:[]}),character:c};
+    const r=await fetch('/api/appearance',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-MF':'1'},body:JSON.stringify({source:a.source,modelId:a.id,sourceSha256:a.sha256,look,note:'Character'})});
+    const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j;}});
+window.__mfChar=charPanel;
 /* Workbench lists every model in the library (/models/library.json) by the Models page's categories, plus the two
    workbench drafts. Archived models stay out. Library models load from /models/; drafts from this folder's data/. */
 const URLS=Object.create(null),LIB_IDS=Object.create(null),WARDROBE=Object.create(null),CLOSET=Object.create(null),LABELS={candidate_c15:'F-350 truck C15 (draft)',gt40_g6:'GT40 G6 (preview)'};
@@ -557,7 +569,7 @@ async function load(id,preview=null){
   const seq=++loadSeq, title=contextFor(id), key=preview||id;
   const gen=GENERATED[id], modelId=LIB_IDS[id]||gen?.id;
   window.mfSetAssetNavigation?.(LIB_IDS[id]||(gen?.id?id:''));
-  activeId=null;activeAsset=null;window.mfCorrections?.set(null);looks.detach();outfit.detach();paint.detach();document.body.classList.remove('dressing');
+  activeId=null;activeAsset=null;window.mfCorrections?.set(null);looks.detach();outfit.detach();paint.detach();charPanel.detach();document.body.classList.remove('dressing');
   const partControls=document.getElementById('part-controls');partControls.inert=true;
   backOriginal.hidden=true;
   st.textContent='Loading '+title+'…';
@@ -611,9 +623,10 @@ async function load(id,preview=null){
     } else if(modelId)st.textContent+=' · Correction unavailable: could not verify this model’s version.';
     rigButtons(preview?null:activeAsset,parsed);
     looks.attach(root,null,preview?null:activeAsset,{readOnly:preview?'This is an edited copy that is not accepted yet, so looks cannot be saved on it. Accept it as a version first, or Show before.':activeAsset?'':'This draft is not a saved library model, so looks can be tried here but not saved.'});
-    if(!preview){let saved=null,savedPaint=null;const a=activeAsset;
-      if(a){try{const r=await fetch('/api/appearance?source='+encodeURIComponent(a.source)+'&modelId='+encodeURIComponent(a.id),{credentials:'same-origin'});if(r.ok){const L=(await r.json()).look;saved=L?.outfit||null;savedPaint=L?.paint||null;}}catch(e){}}
+    if(!preview){let saved=null,savedPaint=null,savedChar=null;const a=activeAsset;
+      if(a){try{const r=await fetch('/api/appearance?source='+encodeURIComponent(a.source)+'&modelId='+encodeURIComponent(a.id),{credentials:'same-origin'});if(r.ok){const L=(await r.json()).look;saved=L?.outfit||null;savedPaint=L?.paint||null;savedChar=L?.character||null;}}catch(e){}}
       if(seq===loadSeq)paint.attach(root,{entry:LIBM[id]||null,asset:a,saved:savedPaint,title});
+      if(seq===loadSeq)charPanel.attach(root,{clips:parsed.animations||[],asset:a,saved:savedChar,title:LIBM[id]?.title||title});
       if(seq===loadSeq){await outfit.attach(root,{wardrobeUrl:WARDROBE[id]||null,closetUrl:CLOSET[id]||null,loader:new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),asset:a,saved});
         const dressing=!document.getElementById('outfit').hidden;document.body.classList.toggle('dressing',dressing);if(dressing){const hd=document.querySelector('.mf-shell-head');const hs=hd&&getComputedStyle(hd).position;document.body.style.setProperty('--mf-pin-top',(hs==='sticky'||hs==='fixed')?hd.getBoundingClientRect().height+'px':'0px');size();fitPerson(root);}}}
     return true;
@@ -739,7 +752,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{setTim
    so the animal stays in view and can still be turned and zoomed (Edgar 2026-11-29). */
 const _fol=window.__mfFol={bone:null,last:new THREE.Vector3(),rest:new THREE.Vector3(),now:new THREE.Vector3(),d:new THREE.Vector3()};
 window.__mfFollowReset=()=>{_fol.bone=null;if(!root)return;root.traverse(o=>{if(!_fol.bone&&o.isBone&&/^(hips|body|pelvis|root)$/i.test(o.name))_fol.bone=o;});if(_fol.bone){root.updateMatrixWorld(true);_fol.bone.getWorldPosition(_fol.rest);_fol.last.copy(_fol.rest);}};
-(function loop(){requestAnimationFrame(loop);const dt=clock.getDelta();if(mixer)mixer.update(dt);
+(function loop(){requestAnimationFrame(loop);const dt=clock.getDelta();charPanel.before();if(mixer)mixer.update(dt);charPanel.after(dt);
   if(_fol.bone&&mixer){root.updateMatrixWorld(true);_fol.bone.getWorldPosition(_fol.now);_fol.d.subVectors(_fol.now,_fol.last).multiplyScalar(Math.min(1,dt*4));if(_fol.d.lengthSq()>1e-10){ctl.target.add(_fol.d);cam.position.add(_fol.d);_fol.last.add(_fol.d);}}
   ctl.update();R.render(scene,cam);})();
 window.__mfView={camera:cam,controls:ctl,baseAspect:16/9,reset:()=>view('front34')}; // hosted app: phone controls (mf-mobile.js)

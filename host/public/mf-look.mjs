@@ -145,8 +145,19 @@ export function cleanLookDoc(d) {
   const out = { format: LOOK_FORMAT, parts, regions, names: Object.fromEntries(Object.entries(d.names || {}).filter(([k]) => parseKey(k)).map(([k, v]) => [k, String(v).slice(0, 80)])) };
   const fit = cleanOutfit(d.outfit); if (fit) out.outfit = fit;
   const paint = cleanPaint(d.paint); if (paint && !isEmptyPaint(paint)) out.paint = paint;   // creature paint (mf-paint.mjs): colours per body part, never geometry
+  const ch = cleanCharacter(d.character); if (ch && !isPlainCharacter(ch)) out.character = ch;   // animal as a character (mf-character.js): stance, head size, dress-up pieces, never geometry
   return out;
 }
+/* Animal characters: { stance: 'four'|'up', head: 1..1.4, layers: { hat: 'tophat', eyes, neck, back }, colors: { hat: '#1d1d1f' } }.
+   Same layer/colour shape as the people outfit. Unknown words are dropped, never stored. */
+export function cleanCharacter(c) {
+  if (!c || typeof c !== 'object') return null;
+  const out = { stance: c.stance === 'up' ? 'up' : 'four', head: Math.round(Math.min(1.4, Math.max(1, Number(c.head) || 1)) * 100) / 100, layers: {}, colors: {} };
+  for (const [k, v] of Object.entries(c.layers || {}).slice(0, 8)) if (WORD.test(k) && WORD.test(String(v)) && v !== 'none') out.layers[k] = String(v);
+  for (const [k, v] of Object.entries(c.colors || {}).slice(0, 8)) if (WORD.test(k) && HEX.test(String(v))) out.colors[k] = String(v).toLowerCase();
+  return out;
+}
+export const isPlainCharacter = c => !c || (c.stance !== 'up' && (c.head || 1) === 1 && !Object.keys(c.layers || {}).length);
 /* Layered people: which option each layer shows and its colour ({layers:{hair:'buzz'}, colors:{top:'#23407a'}}). Never geometry. */
 const WORD = /^[a-z][a-z0-9_]{0,31}$/;
 export function cleanOutfit(o) {
