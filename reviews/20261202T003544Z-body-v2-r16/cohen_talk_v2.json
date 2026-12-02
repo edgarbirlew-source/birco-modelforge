@@ -1,0 +1,127 @@
+{
+ "id": "cohen_talk_v2",
+ "title": "Cohen v2 · new body (his head, clean kid body, tank top and shorts)",
+ "at": "2026-12-02T00:36:06.572Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A realistic slim boy in a white tank top, black shorts and black sneakers, close to the brief overall, but the join between the scanned head and the new body is visibly patched and the two skin tones do not match.",
+   "problems": [
+    {
+     "part": "Neck join, side of neck below the ears (profile right and left)",
+     "problem": "The silhouette where the neck meets the shoulder has a jagged, stepped outline that looks like a cut flap. The scan's blotchy, hair-tinted skin under the ear ends in a visible patch edge against the smooth new body skin.",
+     "severity": "major"
+    },
+    {
+     "part": "Skin tone, face versus body",
+     "problem": "The scanned face and ears are pinker and lighter, while the neck, chest, arms and legs are a flatter greyish mauve-brown. Most of all in the neck-front view, the head reads as coming from a different person. The brief asks for one even skin tone, and the head is not blended into it.",
+     "severity": "major"
+    },
+    {
+     "part": "Nape and hairline (neck back, nape views)",
+     "problem": "The hair stops on an abrupt, blurry edge. Below it is a mottled band of scan skin that does not blend into the smooth body skin, so the back of the neck looks like two textures pasted together.",
+     "severity": "major"
+    },
+    {
+     "part": "Tank top, right armhole (neck front view)",
+     "problem": "There is a small rectangular notch or step in the armhole edge under the arm. The garment also has no hem or edge thickness, so it reads as paint on the skin rather than a fitted top.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sneakers",
+     "problem": "The shoes are boxy and slab-like with a flat, faceted sole and a rough top opening around the ankle. They look low-detail next to the realistic body.",
+     "severity": "minor"
+    },
+    {
+     "part": "Overall proportions",
+     "problem": "The head looks slightly small for the shoulders and torso. The figure reads a little older and more adult-built than a slim 12-year-old.",
+     "severity": "minor"
+    },
+    {
+     "part": "Cheer move, shoulders",
+     "problem": "The tank-top straps stretch thin over the raised shoulders. This is acceptable, but the shoulder skin creases are soft and slightly smeared.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The new body, clothes and Cheer pose work at a distance, but the neck seam is not finished. There is a jagged flap at the side of the neck, a patchy scan-skin band at the nape, and the face is a clearly different skin tone from the body. Blend the neck into the head and match the skin colour before release, then tidy the tank-top armhole and the blocky shoes."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A hybrid 3D scan and base mesh of a young boy wearing a white tank top and black shorts",
+   "problems": [
+    {
+     "part": "neck and spine",
+     "problem": "Severe anatomical distortion in profile view; the neck protrudes forward with an unnatural hump and sharp pinching at the nape where the head mesh meets the body.",
+     "severity": "major"
+    },
+    {
+     "part": "arms and proportions",
+     "problem": "Arms are excessively long, extending down past mid-thigh almost to the knees in the idle pose.",
+     "severity": "major"
+    },
+    {
+     "part": "shoulders and rigging",
+     "problem": "In the Cheer pose, the shoulder joints and deltoids collapse and deform unnaturally, pinching severely under the armpits.",
+     "severity": "major"
+    },
+    {
+     "part": "shoes",
+     "problem": "Sneakers are lumpy, melted-looking, and heavily faceted, lacking defined collars, soles, tongue, or lace details.",
+     "severity": "major"
+    },
+    {
+     "part": "texturing and materials",
+     "problem": "Harsh stylistic mismatch between the photo-scanned facial texture and the flat, unshaded body skin, alongside featureless solid-tone clothing that lacks hems, seams, or fabric definition.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Fix first. The model suffers from disproportionately long arms, bad neck curvature and pinching at the head seam, severe shoulder collapse during poses, and unfinished, blobby footwear."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A realistic, slim 12-year-old boy avatar with a scanned head and a clean, stylized kid body, wearing a tank top and shorts.",
+   "problems": [
+    {
+     "part": "neck join (front and back)",
+     "problem": "Visible seam and shading mismatch between the scanned head and the new body, especially at the front and back of the neck; the join is not smooth and is visually distracting.",
+     "severity": "major"
+    },
+    {
+     "part": "neck profile (both sides)",
+     "problem": "The head-to-neck transition is abrupt, with a noticeable step and color difference, breaking the illusion of a single, continuous skin surface.",
+     "severity": "major"
+    },
+    {
+     "part": "nape hairline",
+     "problem": "The hairline at the nape is too sharp and does not blend naturally into the neck, making the join look artificial.",
+     "severity": "minor"
+    },
+    {
+     "part": "tank top edges (shoulders and arms)",
+     "problem": "Tank top edges are slightly wavy and lack thickness, making them look painted on rather than like real fabric.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall body proportions and clothing are believable for a slim 12-year-old, and the scanned head is well integrated in terms of expression and rig. However, the neck join between the scanned head and the new body is too obvious from all angles, with mismatched color and an abrupt transition that breaks realism. The tank top could use a little more thickness and definition at the edges. Please smooth and blend the neck join, improve the color match, and refine the tank top edges before release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "pictures": [
+  "cohen_talk_v2.jpg",
+  "extra 1_body_front_34_side_back.jpg",
+  "extra 2_neck_shoulders.jpg",
+  "extra 3_cheer_legs_shoes.jpg"
+ ]
+}
