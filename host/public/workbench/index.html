@@ -94,7 +94,7 @@ figcaption{font-size:.84rem;color:var(--muted)}
           <select id="moremoves" aria-label="More moves" title="Other moves this model has" disabled><option value="">More moves…</option></select>
         </div>
         <div class="wb-mrow"><span class="wb-ml">Model</span>
-          <button id="rigit" type="button" title="Add a skeleton and moves (people, four-legged animals, vehicle wheels and propellers). Runs on ModelForge for free and saves a new version; the original is kept.">Rig it</button><button id="rigflip" type="button" title="The moves face the wrong way: rig again from the original with front and back swapped">Wrong way round?</button>
+          <button id="rigit" type="button" title="Add a skeleton and moves (people, four-legged animals, vehicle wheels and propellers). Runs on ModelForge for free and saves a new version; the original is kept.">Rig it</button><button id="rigflip" type="button" title="The moves face the wrong way: rig again from the original with front and back swapped">Wrong way round?</button><button id="standup" type="button" disabled title="Animal to character: stand a four-legged animal up on its back legs and rig it as a person (walks on two legs, waves, talks, wears the dress room). Free, no GPU; saves a new version and keeps the original.">🧍 Make it a character</button>
           <button id="toviewer" type="button" title="Vehicles: open the vehicle viewer (paint, lights and views)">Vehicle viewer</button>
           <button id="wbdel" type="button" class="mf-rm-btn" title="Delete this model: it leaves the Models list and the Workbench and goes to Deleted models on the Archive page, where Restore brings it back. Nothing is erased.">Delete</button><button id="wbmove" type="button" title="Move this model to another category or folder on the Models page">Move to…</button><button id="wbsave" type="button" title="Add this model to the ModelForge library (Models page) so it can be moved, rigged and given saved looks">Add to library</button><button id="openfile" type="button" title="Open a .glb file from this device. It is not uploaded anywhere.">Open file</button><input id="openfile-in" type="file" accept=".glb,model/gltf-binary" hidden>
         </div>
@@ -481,7 +481,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { PartLooks, stampKeys } from '/mf-parts.js?v=20261129s';
 import { kindOf } from '/mf-look.mjs';
-import { OutfitPanel } from '/mf-layers.js?v=20261129';
+import { OutfitPanel } from '/mf-layers.js?v=20261130b';
 import { CreaturePaint } from '/mf-paint-ui.js?v=20261129b';
 // Hosted app: AI meshes ship without surface normals; without them most phone GPUs light every pixel black.
 function mfFixNormals(root){root.traverse(o=>{if(o.isMesh&&o.geometry&&!o.geometry.attributes.normal)o.geometry.computeVertexNormals();if(o.isMesh)for(const m of [].concat(o.material||[]))if(m.userData&&m.userData.mf_as_painted){m.toneMapped=false;m.needsUpdate=true;}});return root;}   /* mf_as_painted: photo paint already holds its light, show it as painted (Cohen, 2026-11-30) */
@@ -600,7 +600,7 @@ wbp.btn.onclick=()=>wbpToggle();
 /* Hair & clothes (closet, PR #347): always in the menu; greyed when this model is one piece with no swappable layers */
 const closetBtn=document.getElementById('wbcloset');
 function closetButton(){const on=!document.getElementById('outfit').hidden;closetBtn.disabled=!on;
-  closetBtn.title=on?'Change hair, top, bottoms, shoes and accessories':'This model is one piece: its hair and clothes are not separate swappable layers, so there is nothing to change here yet';}
+  closetBtn.title=on?'Dress room: change or add hair, top, bottoms, shoes and glasses, and recolour them':'Dress room: this model has no person-shaped skeleton (hips, head, arms and legs). Rig it first (Model row), then the dress room opens';}
 closetBtn.onclick=()=>document.getElementById('outfit').scrollIntoView({behavior:'smooth',block:'start'});
 window.__mfWbPaint={toggle:wbpToggle,colour:wbpColour,finish:wbpFinish,reset:wbpReset,state:wbp};
 /* Workbench lists every model in the library (/models/library.json) by the Models page's categories, plus the two
@@ -749,7 +749,7 @@ async function load(id,preview=null){
     if(!preview){let saved=null,savedPaint=null;const a=activeAsset;
       if(a){try{const r=await fetch('/api/appearance?source='+encodeURIComponent(a.source)+'&modelId='+encodeURIComponent(a.id),{credentials:'same-origin'});if(r.ok){const L=(await r.json()).look;saved=L?.outfit||null;savedPaint=L?.paint||null;}}catch(e){}}
       if(seq===loadSeq){paint.attach(root,{entry:LIBM[id]||null,asset:a,saved:savedPaint,title});wbp.colour=null;wbp.finish='';if(wbp.open)wbpToggle(true);}
-      if(seq===loadSeq){await outfit.attach(root,{wardrobeUrl:WARDROBE[id]||null,closetUrl:CLOSET[id]||null,loader:new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),asset:a,saved});
+      if(seq===loadSeq){await outfit.attach(root,{wardrobeUrl:WARDROBE[id]||null,closetUrl:CLOSET[id]||null,sharedUrl:'/models/closet/shared.closet.json',loader:new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),asset:a,saved});
         closetButton();const dressing=!document.getElementById('outfit').hidden;document.body.classList.toggle('dressing',dressing);if(dressing){const hd=document.querySelector('.mf-shell-head');const hs=hd&&getComputedStyle(hd).position;document.body.style.setProperty('--mf-pin-top',(hs==='sticky'||hs==='fixed')?hd.getBoundingClientRect().height+'px':'0px');size();fitPerson(root);}}}
     return true;
   }catch(e){
@@ -767,9 +767,13 @@ function rigButtons(asset,parsed){
   const made=parsed?.scene?.userData?.rig?.made==='Rig it'||(parsed?.scenes||[]).some(s=>s.userData?.rig?.made==='Rig it'), moves=(parsed?.animations||[]).length;
   rigBtn.disabled=!asset||!!moves; rigBtn.title=!asset?'Rig it works on saved library models and ModelForge builds. A private upload or a file opened from this device has to be added to the library first.':moves?'This model already has moves (see the Moves row). Rig it again from Edit with instructions > Versions if they are wrong.':'Add a skeleton and moves (people, four-legged animals, vehicle wheels and propellers). Runs on ModelForge for free and saves a new version; the original is kept.'; rigFlip.disabled=!asset||!made||!['humanoid','quadruped'].includes(parsed?.scene?.userData?.rig?.type);   /* greyed, never hidden: the menu stays the same on every model */
   rigBtn.onclick=()=>rigRun(asset,'Rig it'); rigFlip.onclick=()=>rigRun(asset,'Rig it, front and back swapped');
+  /* Animal to character (item 3): any saved model can ask; the server says plainly if it is not a four-legged animal */
+  const sb=document.getElementById('standup');if(sb){const person=!!parsed&&(()=>{let h=false;parsed.scene?.traverse(o=>{if(o.isBone&&/^upperarm\./.test(o.name))h=true;});return h;})();
+    sb.disabled=!asset||person;sb.title=!asset?'Make it a character works on saved library models, builds and uploads.':person?'This model is already rigged as a person.':'Animal to character: stand a four-legged animal up on its back legs and rig it as a person (walks on two legs, waves, talks, wears the dress room). Free, no GPU; saves a new version and keeps the original.';
+    sb.onclick=()=>rigRun(asset,'Make it a character');}
 }
 async function rigRun(asset,words){
-  if(!asset)return;rigBtn.disabled=rigFlip.disabled=true;const was=st.textContent;st.textContent='Rigging '+asset.title+'… (runs on ModelForge, no cost; big models take up to a minute)';
+  if(!asset)return;rigBtn.disabled=rigFlip.disabled=true;const was=st.textContent;st.textContent=(/character/i.test(words)?'Standing '+asset.title+' up as a character… ':'Rigging '+asset.title+'… ')+'(runs on ModelForge, no cost; big models take up to a minute)';
   const post=async(p,b)=>{const r=await fetch(p,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-MF':'1'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j;};
   try{
     const j=await post('/api/corrections',{source:asset.source,modelId:asset.id,sourceSha256:asset.sha256,instructions:words,requestId:crypto.randomUUID()}),c=j.correction,rep=c?.report||{};

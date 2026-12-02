@@ -78,3 +78,16 @@ test('private uploads open as real models: Rig it, edits and looks find the uplo
   assert.ok(wb.includes("source:'upload'") && wb.includes('id="wbmove"') && wb.includes('id="wbsave"') && wb.includes("'/api/categories/move'"), 'Workbench: uploads are assets; Move to… and Add to library');
   assert.ok(up.includes('&add=1') && up.includes('Add to library'), 'Uploads: Add to library');
 });
+test('dress room (Edgar 2026-11-30): any person-shaped rig can wear the shared closet, one-piece models split into layers', () => {
+  const c = JSON.parse(readFileSync('public/models/closet/shared.closet.json', 'utf8'));
+  assert.ok(c.items.length >= 10, 'shared closet pieces');
+  for (const L of ['hair', 'top', 'bottoms', 'shoes']) assert.ok(c.items.some(i => i.layer === L), 'shared closet has ' + L);
+  for (const i of c.items) assert.ok(existsSync('public/models/closet/' + i.file), 'closet piece file ' + i.file);
+  for (const b of ['hips', 'spine', 'chest', 'head', 'upperarm.L', 'forearm.R', 'thigh.L', 'shin.R', 'foot.L']) assert.ok(c.ref.bones[b]?.map?.length > 100, "Cohen's measured body: " + b);
+  const d = readFileSync('public/mf-dress.js', 'utf8'), l = readFileSync('public/mf-layers.js', 'utf8'), wb = readFileSync('public/workbench/index.html', 'utf8');
+  assert.ok(d.includes('export class Fitter') && d.includes('export function splitLayers') && d.includes('accessory(kind)'), 'fitter, splitter and glasses');
+  assert.ok(l.includes("['acc', 'Accessories']") && l.includes("id: 'bald'") && l.includes('!!opt.keep'), 'accessories layer, bald where there is a scalp, split parts stay on');
+  assert.ok(wb.includes("sharedUrl:'/models/closet/shared.closet.json'"), 'Workbench opens the dress room');
+  const dock = readFileSync('public/mf-dock.js', 'utf8');
+  assert.ok(dock.includes('.mfd-fly{left:62px;right:62px'), 'phone tray sits between the button columns');
+});

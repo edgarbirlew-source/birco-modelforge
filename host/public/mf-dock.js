@@ -29,7 +29,7 @@
  :root:not([data-theme="light"]) .mfd-b{background:rgba(17,29,43,.88);color:#e3eaf3;border-color:rgba(255,255,255,.14)}:root:not([data-theme="light"]) .mfd-x{background:#1b2a3c;color:#e3eaf3}}
 :root[data-theme="dark"] .mfd-fly{background:rgba(17,29,43,.86);color:#e3eaf3}:root[data-theme="dark"] .mfd-fh{color:#93a3b8}
 :root[data-theme="dark"] .mfd-b{background:rgba(17,29,43,.88);color:#e3eaf3;border-color:rgba(255,255,255,.14)}:root[data-theme="dark"] .mfd-x{background:#1b2a3c;color:#e3eaf3}
-@media (max-width:520px){.mfd-fly{left:6px;right:6px;width:auto;transform:none;bottom:58px}.mfd-b{width:52px;min-height:48px}}
+@media (max-width:520px){.mfd-fly{left:62px;right:62px;width:auto;transform:none;bottom:58px;max-height:min(52%,360px);padding:6px 8px 8px}.mfd-fly button,.mfd-fly select{min-height:38px;padding:5px 9px}.mfd-b{width:52px;min-height:48px}}
 /* the view stays pinned under the app header while the panels it opens scroll beneath it */
 html:has(body.mfd-pin),body.mfd-pin{overflow-x:clip;overflow-y:visible}
 body.mfd-pin .mfd-stage:not(.mf-full){position:sticky;top:var(--mf-pin-top,0px);z-index:6;box-shadow:0 8px 14px -6px rgba(0,0,0,.45);border-radius:6px}

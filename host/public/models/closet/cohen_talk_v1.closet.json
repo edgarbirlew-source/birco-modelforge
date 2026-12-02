@@ -1,0 +1,152 @@
+{
+ "avatar": "cohen_talk_v1",
+ "note": "Cohen talking, in layers: the hoodie, shorts and sneakers are in the model; every other piece is cohen_layers_v1's, on the same rig. Hair pieces were made for the v4 head, so they are fitted to the v7 head in the browser (mf-dress.js). His own hair is part of the talking head; Bald and the other hairstyles push it onto the skull and paint it skin (attribute _BALD, made by tools/build_cohen_talk.py).",
+ "items": [
+  {
+   "layer": "hair",
+   "id": "own",
+   "label": "His own hair",
+   "none": true,
+   "default": true
+  },
+  {
+   "layer": "hair",
+   "id": "bald",
+   "label": "Bald",
+   "none": true,
+   "cap": true,
+   "skin": [
+    0.2,
+    0.11,
+    0.088
+   ]
+  },
+  {
+   "layer": "hair",
+   "id": "photo",
+   "label": "Cohen's hair",
+   "file": "cohen_layers_v1/hair__photo.glb",
+   "default": false,
+   "kind": "photo",
+   "tris": 23083,
+   "fit": true,
+   "cap": true,
+   "skin": [
+    0.2,
+    0.11,
+    0.088
+   ]
+  },
+  {
+   "layer": "hair",
+   "id": "beanie",
+   "label": "Beanie",
+   "file": "cohen_layers_v1/hair__beanie.glb",
+   "default": false,
+   "kind": "modelled",
+   "tris": 7680,
+   "fit": true,
+   "cap": true,
+   "skin": [
+    0.2,
+    0.11,
+    0.088
+   ]
+  },
+  {
+   "layer": "hair",
+   "id": "buzz",
+   "label": "Buzz cut",
+   "file": "cohen_layers_v1/hair__buzz.glb",
+   "default": false,
+   "kind": "modelled",
+   "tris": 7680,
+   "fit": true,
+   "cap": true,
+   "skin": [
+    0.2,
+    0.11,
+    0.088
+   ]
+  },
+  {
+   "layer": "hair",
+   "id": "cap",
+   "label": "Baseball cap",
+   "file": "cohen_layers_v1/hair__cap.glb",
+   "default": false,
+   "kind": "modelled",
+   "tris": 8008,
+   "fit": true,
+   "cap": true,
+   "skin": [
+    0.2,
+    0.11,
+    0.088
+   ]
+  },
+  {
+   "layer": "top",
+   "id": "longsleeve",
+   "label": "Long-sleeve top",
+   "file": "cohen_layers_v1/top__longsleeve.glb",
+   "default": false,
+   "kind": "modelled",
+   "tris": 28888
+  },
+  {
+   "layer": "top",
+   "id": "tank",
+   "label": "Tank top",
+   "file": "cohen_layers_v1/top__tank.glb",
+   "default": false,
+   "kind": "modelled",
+   "tris": 12368
+  },
+  {
+   "layer": "top",
+   "id": "tshirt",
+   "label": "T-shirt",
+   "file": "cohen_layers_v1/top__tshirt.glb",
+   "default": false,
+   "kind": "modelled",
+   "tris": 18428
+  },
+  {
+   "layer": "bottoms",
+   "id": "shorts",
+   "label": "Shorts",
+   "file": "cohen_layers_v1/bottoms__shorts.glb",
+   "default": false,
+   "kind": "modelled",
+   "tris": 7452
+  },
+  {
+   "layer": "bottoms",
+   "id": "trousers",
+   "label": "Long trousers",
+   "file": "cohen_layers_v1/bottoms__trousers.glb",
+   "default": false,
+   "kind": "modelled",
+   "tris": 19884
+  },
+  {
+   "layer": "shoes",
+   "id": "boots",
+   "label": "Boots",
+   "file": "cohen_layers_v1/shoes__boots.glb",
+   "default": false,
+   "kind": "modelled",
+   "tris": 8999
+  },
+  {
+   "layer": "shoes",
+   "id": "hightops",
+   "label": "High-top sneakers",
+   "file": "cohen_layers_v1/shoes__hightops.glb",
+   "default": false,
+   "kind": "modelled",
+   "tris": 48988
+  }
+ ]
+}
