@@ -90,6 +90,7 @@ figcaption{font-size:.84rem;color:var(--muted)}
           <button type="button" data-light="overcast" title="The same sky, overcast">Overcast</button>
           <button id="wbpaint-open" type="button" class="wb-paint" title="Paint and colour: change the colour and finish of the whole model or of one part. The original colours are kept and come back with Reset.">🎨 Paint &amp; colour</button>
           <button id="wbcloset" type="button" disabled title="People built in layers: change hair, top, bottoms, shoes and accessories">👕 Hair &amp; clothes</button>
+          <button id="mfchar-open" type="button" disabled title="Animals with a skeleton: turn this animal into a character (stand up, talk, wave, hats, glasses, bow tie, scarf, backpack). The animal itself is not changed. Greyed out for models that are not rigged animals.">🧸 Character</button>
           <button id="clay" class="on">Clay</button><button id="mats">Materials</button><button id="wire">Wireframe</button>
           <button id="badges" type="button" class="on" disabled title="Badges, emblems, logos, brand script and plate text. Shown here. A game export takes this layer off.">Badges</button>
         </div>
@@ -114,6 +115,7 @@ figcaption{font-size:.84rem;color:var(--muted)}
       <div class="status" id="status" role="status">Loading…</div>
       <div id="wbpaint" class="wbpaint" hidden></div>
       <div id="mfpaint" class="mfpaint" hidden></div>
+      <div id="mfchar" class="outfit" hidden></div>
       <div id="face-rig" class="face-rig" hidden></div>
       <div id="touchup" class="touchup" hidden></div>
       <div id="outfit" class="outfit" hidden></div>
@@ -467,6 +469,9 @@ window.mfWhen(()=>{const v=document.getElementById('view');return v&&v.parentEle
       {key:'moves',icon:'🏃',label:'Moves',content:moves,title:'Play the moves this model has'},
       {key:'face',icon:'🙂',label:'Face',onTap:()=>dock.reveal($('face-rig')),title:'Face: talk, smile, blink',
         state:()=>({disabled:false,title:'Face: talk, smile, blink'})},
+      {key:'character',icon:'🧸',label:'Character',title:'Turn this animal into a character: stand up, talk, wave, hats, glasses, bow tie, scarf, backpack',
+        onTap:()=>{const b=$('mfchar-open');if(b.disabled)return;const was=!$('mfchar').hidden;b.click();if(!was)setTimeout(()=>dock.reveal($('mfchar')),120);},
+        state:()=>({disabled:$('mfchar-open').disabled,on:!$('mfchar').hidden,title:$('mfchar-open').disabled?'Character: for animals with a skeleton (Rig it adds one)':'Character: stand up, talk, wave and dress up this animal'})},
       {key:'touch',icon:'🩹',label:'Touch up',onTap:()=>dock.reveal($('touchup')),title:'Touch up: fix skin colour, smooth lumps, fill small holes (saved as a new version)',state:()=>({disabled:false})}],
     right:[
       {key:'look',icon:'◐',label:'Look',content:look,title:'Clay, materials, wireframe, and natural light'},
@@ -499,6 +504,7 @@ import { PartLooks, stampKeys } from '/mf-parts.js?v=20261130a';
 import { kindOf } from '/mf-look.mjs';
 import { OutfitPanel } from '/mf-layers.js?v=20261201t';
 import { CreaturePaint } from '/mf-paint-ui.js?v=20261129b';
+import { CharacterPanel } from '/mf-character.js?v=20261202';
 // Hosted app: AI meshes ship without surface normals; without them most phone GPUs light every pixel black.
 function mfFixNormals(root){root.traverse(o=>{if(o.isMesh&&o.geometry&&!o.geometry.attributes.normal)o.geometry.computeVertexNormals();if(o.isMesh)for(const m of [].concat(o.material||[]))if(m.userData&&m.userData.mf_as_painted){m.toneMapped=false;m.needsUpdate=true;}});return root;}   /* mf_as_painted: photo paint already holds its light, show it as painted (Cohen, 2026-11-30) */
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
@@ -671,6 +677,16 @@ const closetBtn=document.getElementById('wbcloset');
 function closetButton(){closetBtn.disabled=false;
   closetBtn.title=!document.getElementById('outfit').hidden?'Dress room: change or add hair, top, bottoms, shoes and glasses, and recolour them':'Dress room: hair, clothes and glasses. If this model is not a person yet, Make it a character (Model row) stands it up so the clothes fit.';}
 const closetOpen=()=>document.getElementById('outfit').scrollIntoView({behavior:'smooth',block:'start'});closetBtn.onclick=closetOpen;
+/* Turn any animal into a character (Edgar 2026-11-30): stand up, talk, wave and dress-up pieces fitted to the animal's own
+   bones. The animal's file is never changed; saved on the model as look.character (mf-character.js). */
+const charPanel=new CharacterPanel(document.getElementById('mfchar'),{button:document.getElementById('mfchar-open'),status:t=>{st.textContent=t;},
+  save:async(c)=>{const a=activeAsset;if(!a)throw new Error('not a library model');
+    const q='source='+encodeURIComponent(a.source)+'&modelId='+encodeURIComponent(a.id);
+    const g=await fetch('/api/appearance?'+q,{credentials:'same-origin'});const cur=g.ok?await g.json():{};
+    const look={...(cur.look||{parts:{},regions:[]}),character:c};
+    const r=await fetch('/api/appearance',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-MF':'1'},body:JSON.stringify({source:a.source,modelId:a.id,sourceSha256:a.sha256,look,note:'Character'})});
+    const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j;}});
+window.__mfChar=charPanel;
 window.__mfWbPaint={toggle:wbpToggle,colour:wbpColour,finish:wbpFinish,reset:wbpReset,state:wbp};
 /* Workbench lists every model in the library (/models/library.json) by the Models page's categories, plus the two
    workbench drafts. Archived models stay out. Library models load from /models/; drafts from this folder's data/. */
@@ -765,7 +781,7 @@ async function load(id,preview=null){
   const seq=++loadSeq, title=contextFor(id), key=preview||id;
   const gen=GENERATED[id], modelId=LIB_IDS[id]||gen?.id;
   window.mfSetAssetNavigation?.(LIB_IDS[id]||(gen?.id?id:''));
-  activeId=null;activeAsset=null;window.mfCorrections?.set(null);looks.detach();outfit.detach();paint.detach();document.body.classList.remove('dressing');
+  activeId=null;activeAsset=null;window.mfCorrections?.set(null);looks.detach();outfit.detach();paint.detach();charPanel.detach();document.body.classList.remove('dressing');
   const partControls=document.getElementById('part-controls');partControls.inert=true;
   backOriginal.hidden=true;rigButtons(null,null);closetButton();document.getElementById('mf-twin')?.remove();
   st.textContent='Loading '+title+'…';
@@ -822,9 +838,10 @@ async function load(id,preview=null){
     } else if(modelId)st.textContent+=' · Correction unavailable: could not verify this model’s version.';
     rigButtons(preview?null:activeAsset,parsed);moveButtons();
     looks.attach(root,null,preview?null:activeAsset,{readOnly:preview?'This is an edited copy that is not accepted yet, so looks cannot be saved on it. Accept it as a version first, or Show before.':activeAsset?'':'This draft is not a saved library model, so looks can be tried here but not saved.'});
-    if(!preview){let saved=null,savedPaint=null;const a=activeAsset;
-      if(a){try{const r=await fetch('/api/appearance?source='+encodeURIComponent(a.source)+'&modelId='+encodeURIComponent(a.id),{credentials:'same-origin'});if(r.ok){const L=(await r.json()).look;saved=L?.outfit||null;savedPaint=L?.paint||null;}}catch(e){}}
+    if(!preview){let saved=null,savedPaint=null,savedChar=null;const a=activeAsset;
+      if(a){try{const r=await fetch('/api/appearance?source='+encodeURIComponent(a.source)+'&modelId='+encodeURIComponent(a.id),{credentials:'same-origin'});if(r.ok){const L=(await r.json()).look;saved=L?.outfit||null;savedPaint=L?.paint||null;savedChar=L?.character||null;}}catch(e){}}
       if(seq===loadSeq){paint.attach(root,{entry:LIBM[id]||null,asset:a,saved:savedPaint,title});wbp.colour=null;wbp.finish='';wbp.layer=null;if(wbp.open)wbpToggle(true);}
+      if(seq===loadSeq)charPanel.attach(root,{clips:parsed.animations||[],asset:a,saved:savedChar,title:LIBM[id]?.title||title});
       if(seq===loadSeq){await outfit.attach(root,{wardrobeUrl:WARDROBE[id]||null,closetUrl:CLOSET[id]||null,sharedUrl:'/models/closet/shared.closet.json',loader:new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),asset:a,saved});
         closetButton();const dressing=!document.getElementById('outfit').hidden;document.body.classList.toggle('dressing',dressing);if(dressing){const hd=document.querySelector('.mf-shell-head');const hs=hd&&getComputedStyle(hd).position;document.body.style.setProperty('--mf-pin-top',(hs==='sticky'||hs==='fixed')?hd.getBoundingClientRect().height+'px':'0px');size();fitPerson(root);}}}
     if(seq===loadSeq)await touchup.attach(root,preview?null:activeAsset);   /* Touch up: saved Fix skin / Smooth / Fill hole versions go back on */
@@ -1018,7 +1035,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{setTim
 const _fol=window.__mfFol={bone:null,last:new THREE.Vector3(),rest:new THREE.Vector3(),now:new THREE.Vector3(),d:new THREE.Vector3()};
 window.__mfFollowReset=()=>{_fol.bone=null;if(!root)return;root.traverse(o=>{if(!_fol.bone&&o.isBone&&/^(hips|body|pelvis|root)$/i.test(o.name))_fol.bone=o;});if(_fol.bone){root.updateMatrixWorld(true);_fol.bone.getWorldPosition(_fol.rest);_fol.last.copy(_fol.rest);}};
 let _life=null;const _real={light:null,shadow:null};let _realN=0;
-(function loop(){requestAnimationFrame(loop);const dt=clock.getDelta();if(mixer){if(_life)_life.pre();mixer.update(dt);if(_life)_life.post(clock.elapsedTime);}if(_real.shadow&&root){_real.shadow.update();if(++_realN%30===0)_real.light?.scan();}
+(function loop(){requestAnimationFrame(loop);const dt=clock.getDelta();charPanel.before();if(mixer){if(_life)_life.pre();mixer.update(dt);if(_life)_life.post(clock.elapsedTime);}charPanel.after(dt);if(_real.shadow&&root){_real.shadow.update();if(++_realN%30===0)_real.light?.scan();}
   if(_fol.bone&&mixer){root.updateMatrixWorld(true);_fol.bone.getWorldPosition(_fol.now);_fol.d.subVectors(_fol.now,_fol.last).multiplyScalar(Math.min(1,dt*4));if(_fol.d.lengthSq()>1e-10){ctl.target.add(_fol.d);cam.position.add(_fol.d);_fol.last.add(_fol.d);}}
   ctl.update();R.render(scene,cam);})();
 const touchup=window.__mfTouchup=createTouchup({THREE,el:document.getElementById('touchup'),camera:cam,canvas:cv,controls:ctl,reload:()=>load(picker.value)});

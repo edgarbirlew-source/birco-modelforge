@@ -84,7 +84,7 @@ export async function optionsFor(bytes, ix, title) {
     parts: Object.fromEntries(Object.entries(v.look.parts).map(([k, l]) => { const p = parseKey(k), n = json.nodes?.[p.node], prim = n && json.meshes[n.mesh]?.primitives[p.prim];
       const m = l.hidden ? null : gltfWithLook(json.materials?.[prim?.material] || {}, l); return [name(k), m ? { hidden: false, baseColorFactor: m.pbrMetallicRoughness.baseColorFactor, metallicFactor: m.pbrMetallicRoughness.metallicFactor, roughnessFactor: m.pbrMetallicRoughness.roughnessFactor, alphaMode: m.alphaMode || 'OPAQUE', look: l, says: describeLook(l) } : { hidden: true }]; })),
     areas: v.look.regions.map(r => ({ on: name(r.part), label: r.label, triangles: r.count, says: describeLook(r.look) })),
-    ...(v.look.paint ? { paint: v.look.paint } : {}) });   // creature paint: body-part colours, applied with mf-paint.mjs (docs/INTEGRATION_CONTRACT.md §4b)
+    ...(v.look.paint ? { paint: v.look.paint } : {}), ...(v.look.character ? { character: v.look.character } : {}) });   // creature paint: body-part colours, applied with mf-paint.mjs (docs/INTEGRATION_CONTRACT.md §4b)
   return { format: LOOK_FORMAT, asset: title, current: ix.current, note: 'Node names are the contract. Each option lists only the parts it changes; everything else keeps the shipped material. Areas need the baked GLB (/api/appearance/glb).', options: [{ version: 0, name: 'Original', parts: {}, areas: [] }, ...ix.versions.map(opt)] };
 }
 
@@ -166,7 +166,8 @@ export async function handleAppearance(req, res, url, { json, send, root }) {
     let look; try { look = cleanLookDoc(b.look); } catch (e) { return json(res, 400, { error: e.message }); }
     if (!b.look || !('outfit' in b.look)) { const prev = ix.versions.find(v => v.n === ix.current)?.look?.outfit; if (prev) look.outfit = prev; }   // saving part looks keeps the saved outfit
     if (!b.look || !('paint' in b.look)) { const prev = ix.versions.find(v => v.n === ix.current)?.look?.paint; if (prev) look.paint = prev; }   // ... and the saved creature paint
-    if (!Object.keys(look.parts).length && !look.regions.length && !look.outfit && !look.paint && !(b.look && ('outfit' in b.look || 'paint' in b.look) && ix.current)) return json(res, 400, { error: 'Nothing is changed yet. Pick a part and change it first, or choose Original look.' });
+    if (!b.look || !('character' in b.look)) { const prev = ix.versions.find(v => v.n === ix.current)?.look?.character; if (prev) look.character = prev; }   // ... and the animal character
+    if (!Object.keys(look.parts).length && !look.regions.length && !look.outfit && !look.paint && !look.character && !(b.look && ('outfit' in b.look || 'paint' in b.look || 'character' in b.look) && ix.current)) return json(res, 400, { error: 'Nothing is changed yet. Pick a part and change it first, or choose Original look.' });
     for (const r of look.regions) if (isEmptyLook(r.look)) return json(res, 400, { error: `${r.label} has no change yet.` });
     const n = ix.versions.reduce((m, v) => Math.max(m, v.n), 0) + 1;
     ix.versions.push({ n, created: new Date().toISOString(), note: String(b.note || '').trim().slice(0, 120) || 'Look ' + n, look, baseSha256: t.info.sha256, geometryVersion: t.info.version });
