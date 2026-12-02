@@ -1,0 +1,103 @@
+{
+ "id": "20261202T015626Z-8b4636",
+ "created": "2026-12-02T01:56:26.818Z",
+ "state": "open",
+ "model": {
+  "source": "library",
+  "id": "cohen_talk_v2",
+  "title": "Cohen v2 · new body (his head, clean kid body, tank top and shorts)",
+  "sha256": "4ba2f83a9c16f0fa9fa9d730fa5ca20d7a44b258bb75020a25b1dd2ea240fbc0",
+  "version": 0
+ },
+ "page": "/models/?m=cohen_talk_v2",
+ "view": "rear",
+ "part": "",
+ "note": "Test from Grok with its own screenshots of Cohen v2. Smooth the jagged edge behind both ears and blend his head into his neck. Smooth his lumpy neck. Smooth the jagged skin at his wrists and where his ankles meet the shoes. The skin on his arms and legs is patchy and blotchy. The shoes are blocky and grey with a jagged collar.",
+ "from": "edit",
+ "correctionId": "ec7c7f99-3d9d-4029-beb0-9aa98b41295a",
+ "images": [
+  {
+   "n": 1,
+   "file": "1.jpg",
+   "bytes": 280745,
+   "kind": "picture",
+   "name": "phone0.jpg",
+   "marks": [],
+   "hits": [],
+   "camera": null,
+   "view": "",
+   "width": 923,
+   "height": 1024,
+   "url": "/api/issues/image?id=20261202T015626Z-8b4636&n=1"
+  },
+  {
+   "n": 2,
+   "file": "2.jpg",
+   "bytes": 279967,
+   "kind": "picture",
+   "name": "phone1.jpg",
+   "marks": [],
+   "hits": [],
+   "camera": null,
+   "view": "",
+   "width": 923,
+   "height": 1024,
+   "url": "/api/issues/image?id=20261202T015626Z-8b4636&n=2"
+  },
+  {
+   "n": 3,
+   "file": "3.jpg",
+   "bytes": 280453,
+   "kind": "picture",
+   "name": "phone2.jpg",
+   "marks": [],
+   "hits": [],
+   "camera": null,
+   "view": "",
+   "width": 923,
+   "height": 1024,
+   "url": "/api/issues/image?id=20261202T015626Z-8b4636&n=3"
+  },
+  {
+   "n": 4,
+   "file": "4.jpg",
+   "bytes": 280219,
+   "kind": "picture",
+   "name": "phone3.jpg",
+   "marks": [],
+   "hits": [],
+   "camera": null,
+   "view": "",
+   "width": 923,
+   "height": 1024,
+   "url": "/api/issues/image?id=20261202T015626Z-8b4636&n=4"
+  },
+  {
+   "n": 5,
+   "file": "5.jpg",
+   "bytes": 280604,
+   "kind": "picture",
+   "name": "phone4.jpg",
+   "marks": [],
+   "hits": [],
+   "camera": null,
+   "view": "",
+   "width": 923,
+   "height": 1024,
+   "url": "/api/issues/image?id=20261202T015626Z-8b4636&n=5"
+  }
+ ],
+ "github": null,
+ "history": [],
+ "builder": {
+  "correctionId": "ec7c7f99-3d9d-4029-beb0-9aa98b41295a",
+  "at": "2026-12-02T01:59:05.558Z",
+  "clauses": [
+   {
+    "text": "Test from Grok with its own screenshots of Cohen v2. Smooth the jagged edge behind both ears and blend his head into his neck. Smooth his lumpy neck. Smooth the jagged skin at his wrists and where his ankles meet the shoes. The skin on his arms and legs is patchy and blotchy. The shoes are blocky and grey with a jagged collar.",
+    "parts": [],
+    "reason": "The patchy, blotchy skin on the arms and legs needs a rebuild that redoes the skin colour (texture) on the body and hands so it is one even, matching tone. The shoes need a rebuild that remakes them as proper sneakers with a real shape, colour and a clean, smooth collar at the ankle, since the editor can only smooth and refine the current blocky grey shoes."
+   }
+  ]
+ }
+}
