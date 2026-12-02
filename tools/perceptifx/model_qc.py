@@ -221,19 +221,27 @@ def shade_maps(model, tri, nrm, uv, light, view):
     L = light / (np.linalg.norm(light) + 1e-12)
     if not _is_material_preview(model):
         ndl = np.abs(nrm @ L)
-        return nrm, 0.38 + 0.62 * ndl, np.zeros(len(tri))
+        return nrm, 0.38 + 0.62 * ndl, np.zeros(len(tri)), np.zeros((len(tri), 3))
     n = nrm.copy()
     rough = np.full(len(tri), 0.7)
     metal = np.zeros(len(tri))
     trans = np.zeros(len(tri))
+    coat = np.zeros(len(tri))
     mats = model.tri_mat[tri]
     for mi, m in enumerate(model.materials):
         sel = mats == mi
         if not sel.any():
             continue
+        extras = m.get('extras') or {}
+        name = (m.get('name') or '').lower()
+        kind = str(extras.get('kind') or '')
         rough[sel] = float(m.get('roughness') if m.get('roughness') is not None else 0.7)
         metal[sel] = float(m.get('metallic') if m.get('metallic') is not None else 0.0)
         trans[sel] = float(m.get('transmission') or 0.0)
+        if kind == 'leather' or 'leather' in name or 'suede' in name:
+            coat[sel] = 0.4
+        elif extras.get('polished') or 'polish' in name or 'honed' in name:
+            coat[sel] = 0.32
         if m.get('mrImage') and m['mrImage'] in model.tex:
             mr = tex_lookup(model.tex[m['mrImage']], uv[sel])
             # glTF ORM: G = roughness, B = metallic
@@ -249,13 +257,15 @@ def shade_maps(model, tri, nrm, uv, light, view):
     H = L + V; H /= np.linalg.norm(H) + 1e-12
     ndl = np.abs(n @ L)
     ndh = np.clip(n @ H, 0, 1)
-    shin = 8.0 + 80.0 * (1.0 - rough) ** 2
-    spec = (0.08 + 0.55 * (1.0 - rough)) * (0.35 + 0.65 * metal) * np.power(ndh, shin)
-    # transmissive materials: wrap lighting so the sphere looks milky, not a painted shell
+    shin = 8.0 + 120.0 * (1.0 - rough) ** 2
+    spec = (0.10 + 0.70 * (1.0 - rough)) * (0.40 + 0.60 * metal) * np.power(ndh, shin)
+    # satin / polished clearcoat lobe the first pass never drew, so leather and granite stayed matte
+    spec = spec + coat * 0.55 * np.power(ndh, 160.0)
     wrap = np.clip(0.5 + 0.5 * (n @ L), 0, 1)
-    diff = 0.32 + 0.68 * ndl
-    diff = diff * (1.0 - 0.65 * trans) + (0.55 + 0.35 * wrap) * trans
-    return n, diff, spec
+    # transmissive: knock back the opaque albedo and add a milky through-light so frost is not a painted shell
+    diff = (0.32 + 0.68 * ndl) * (1.0 - 0.85 * trans)
+    milk = ((0.70 + 0.40 * wrap) * trans)[:, None] * np.array([0.86, 0.90, 0.94])
+    return n, diff, spec, milk
 
 
 def shade_points(model, tri, nrm, uv, paint_rgb=None):
@@ -314,9 +324,9 @@ def render(model, view, width, pts, paint_rgb=None, R=None):
     # are used when flatten_glb exported them, so material previews show sheen, pores and frosted diffusion.
     L = -d + up2 * 0.6 - right * 0.4
     L /= np.linalg.norm(L)
-    n, diff, spec = shade_maps(model, tri, n, uv, L, -d)
+    n, diff, spec, milk = shade_maps(model, tri, n, uv, L, -d)
     facing = np.abs(n @ d)
-    rgb = np.clip(col * diff[:, None] + spec[:, None], 0, 1)
+    rgb = np.clip(col * diff[:, None] + spec[:, None] + milk, 0, 1)
     flat = py * width + px
     order = np.argsort(-zs[ok], kind='stable')  # far first, near last (last write wins)
     sel = np.nonzero(ok)[0][order]

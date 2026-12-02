@@ -34,9 +34,9 @@ class DerivePbrTest(unittest.TestCase):
         self.assertEqual(flags['kind'], 'leather')
         self.assertFalse(flags['subsurface'])
         r = maps['roughness']
-        self.assertGreaterEqual(float(r.min()), 0.22)
-        self.assertLessEqual(float(r.max()), 0.62)
-        self.assertLess(float(r.mean()), 0.55)
+        self.assertGreaterEqual(float(r.min()), 0.12)
+        self.assertLessEqual(float(r.max()), 0.40)
+        self.assertLess(float(r.mean()), 0.32)
 
     def test_frosted_glass_transmission_and_roughness(self):
         img = Image.fromarray((voronoi(128) * 255).astype(np.uint8))
@@ -84,6 +84,34 @@ class DerivePbrTest(unittest.TestCase):
         rgb = d.make_tileable(rgb)
         out = d.even_albedo(rgb, 'stone', 'polished granite')
         self.assertLess(d.seam_error(out), 1.6)
+
+    def test_polished_stone_is_glossy_and_flat(self):
+        rng = np.random.default_rng(4)
+        img = Image.fromarray((np.clip(0.45 + 0.2 * rng.random((128, 128, 3)), 0, 1) * 255).astype(np.uint8))
+        maps, flags, _ = d.derive(img, 'stone', 'Polished Granite slab', '1k', 1.0, name='Polished Granite')
+        self.assertTrue(flags['polished'])
+        self.assertLess(float(maps['roughness'].mean()), 0.25)
+        self.assertLessEqual(float(maps['roughness'].max()), 0.28)
+        # weaker bump than a raw stone (normal Z closer to 1)
+        z = maps['normal'][..., 2]
+        self.assertGreater(float(z.mean()), 0.85)
+        glb = d.preview_glb({k: d.resize_f(v, 1024) if v.shape[0] != 1024 else v for k, v in maps.items()}, 1.0, 'Polished Granite', flags)
+        self.assertIn(b'KHR_materials_clearcoat', glb)
+
+    def test_sphere_uv_seam_is_at_the_back(self):
+        P, N, UV, I = d.sphere_plane(1.0)
+        Ps, UVs = P[4:], UV[4:]  # skip the floor plane
+        period = 2 * 3.1415926535 * 0.5 / 1.0  # 2π r / tile_m
+        # equator front (+X): not at the wrap
+        front = (Ps[:, 0] > 0.45) & (np.abs(Ps[:, 1] - 0.5) < 0.12)
+        self.assertTrue(front.any())
+        u = np.mod(UVs[front, 0], period)
+        self.assertTrue(np.all(np.abs(u - 0.5 * period) < 0.12 * period))
+        # equator back (-X): at the wrap (0 or period)
+        back = (Ps[:, 0] < -0.45) & (np.abs(Ps[:, 1] - 0.5) < 0.12)
+        self.assertTrue(back.any())
+        wrap = np.minimum(np.mod(UVs[back, 0], period), period - np.mod(UVs[back, 0], period))
+        self.assertLess(float(np.median(wrap)), 0.12)
 
 
 if __name__ == '__main__':
