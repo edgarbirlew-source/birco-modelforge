@@ -18,7 +18,7 @@ const PRIOR = { usd: 1.60, note: 'image-to-3D runs made from Claude sessions on 
 const KINDS = { character: { tapose: true, mesh_mode: 'Quad' }, vehicle: { tapose: false, mesh_mode: 'Raw' }, object: { tapose: false, mesh_mode: 'Quad' } };
 const MAX_BODY = 25 * 1024 * 1024, MAX_IMG = 5;
 const ID = /^[0-9]{8}T[0-9]{6}Z-[a-f0-9]{6}$/;
-const FILE = /^(model\.glb|model_parts\.glb|input_[0-4]\.(jpg|png|webp))$/;
+const FILE = /^(model\.glb|model_parts\.glb|model_rigged\.glb|material\.json|mat_(basecolor|normal|roughness|metallic|ao|height|orm)_(1k|2k|4k)\.png|input_[0-4]\.(jpg|png|webp))$/; // rigged copy and material maps: builds.mjs EXTRA_FILE
 const token = () => process.env.REPLICATE_API_TOKEN || '';
 let busy = false; // one start at a time, so two taps can't both pass the cap check
 
@@ -49,6 +49,10 @@ const publicJob = j => ({ id: j.id, name: j.name, kind: j.kind, status: j.status
   images: j.images, model: j.model ? `/api/gen/file?id=${j.id}&f=model.glb` : null, bytes: j.bytes || null,
   // builds started from the Uploads screen (builds.mjs): the owner's own words and the builder's progress
   route: j.route || 'replicate', instruction: j.instruction || null, purpose: j.purpose || null, step: j.step || null, cost: j.cost ?? null, size: j.size || null, engine: j.engine || null, summary: j.summary || null, photo_reason: j.photo_reason || null, understood_by: j.understood_by || null, faces: j.faces || null, views: j.views ? Object.keys(j.views) : null, from_words: !!j.from_words, refs: j.refs ? { by: j.refs.by, cost: j.refs.cost } : null,
+  // category folder, auto-rig, material master and the owner's Approve / Deny (builds.mjs, 2026-11-29)
+  folder: j.folder || null, type: j.type || 'model', sha256: j.sha256 || null, decision: j.decision || null, rig: j.rig || null,
+  rigged: j.rigged ? { ...j.rigged, model: j.rigged.file ? `/api/gen/file?id=${j.id}&f=${j.rigged.file}` : null } : null,
+  material: j.material ? { ...j.material, files: (j.material.maps || []).map(f => ({ name: f, url: `/api/gen/file?id=${j.id}&f=${f}` })), json: j.files?.['material.json'] ? `/api/gen/file?id=${j.id}&f=material.json` : null } : null,
   parts: j.parts?.file ? { model: `/api/gen/file?id=${j.id}&f=${j.parts.file}`, count: j.parts.count || null, names: j.parts.names || [], spec: j.parts.spec || [], subject: j.parts.subject || null } : null });
 
 const outputs = o => Array.isArray(o) ? o : typeof o === 'string' ? [o] : o && typeof o === 'object' ? Object.values(o).flat() : [];
@@ -136,7 +140,7 @@ async function sendFile(req, res, id, f, security) {
   if (!ID.test(id || '') || !FILE.test(f || '')) { res.writeHead(404, security); return res.end('Not found'); }
   const file = join(GEN_DIR, id, f);
   try { const st = await stat(file);
-    res.writeHead(200, { ...security, 'Content-Type': f.endsWith('.glb') ? 'model/gltf-binary' : f.endsWith('.png') ? 'image/png' : f.endsWith('.webp') ? 'image/webp' : 'image/jpeg', 'Content-Length': st.size, 'Cache-Control': 'private, max-age=86400', 'Content-Security-Policy': "default-src 'none'" });
+    res.writeHead(200, { ...security, 'Content-Type': f.endsWith('.glb') ? 'model/gltf-binary' : f.endsWith('.json') ? 'application/json' : f.endsWith('.png') ? 'image/png' : f.endsWith('.webp') ? 'image/webp' : 'image/jpeg', 'Content-Length': st.size, 'Cache-Control': 'private, max-age=86400', 'Content-Security-Policy': "default-src 'none'" });
     if (req.method === 'HEAD') return res.end(); await pipeline(createReadStream(file), res);
   } catch { if (!res.headersSent) { res.writeHead(404, security); res.end('Not found'); } }
 }

@@ -527,7 +527,7 @@ function primWeights(sk, prim, G, cell) {
 }
 
 /* ---------- clips: each frame gives a world rotation per joint (relative to rest) and a root offset ---------- */
-function humanClips(sk) {
+function humanClips(sk, extended = false) {
   const { fr, J, H } = sk, Lt = fr.L, U = fr.U, F = fr.F, down = mulS(U, -1);
   const armRest = s => norm(sub(J['hand.' + s], J['upperarm.' + s])), sideS = s => s === 'L' ? 1 : -1;
   const aim = (out, fwd, s) => { const o = out * RAD, w = fwd * RAD; return norm(add(add(mulS(U, -Math.cos(o) * Math.cos(w)), mulS(Lt, sideS(s) * Math.sin(o))), mulS(F, Math.cos(o) * Math.sin(w) + (out > 90 ? 0 : 0)))); };
@@ -551,9 +551,38 @@ function humanClips(sk) {
     Talk: [2.5, t => { const u = 2 * Math.PI * t, G = {}; spine(G, 3 * Math.sin(u), 2, 3 * Math.sin(u)); head(G, 5 * Math.sin(2 * u), 6 * Math.sin(u)); arm(G, 'L', 18 + 6 * Math.sin(u), 18, 70 + 15 * Math.sin(2 * u + 1)); arm(G, 'R', 18 + 6 * Math.sin(u + 2), 18, 70 + 15 * Math.sin(2 * u)); legs(G, 'L', 0, 0); legs(G, 'R', 0, 0); return { G, plant: true }; }],
     Sit: [3, t => { const s = Math.sin(2 * Math.PI * t), G = {}; spine(G, 0, 10 + s); head(G, -6, 8 * Math.sin(2 * Math.PI * t + 1)); arm(G, 'L', 12, 42, 40); arm(G, 'R', 12, 42, 40); legs(G, 'L', -86, 88, -2); legs(G, 'R', -86, 88, -2); return { G, plant: true, seat: thighLen }; }],
   };
+  if (!extended) return clips;
+  // Extended set for the build pipeline (app-builds `rig`, 2026-11-29; PDF 18 motions). Same hand-keyed method as above:
+  // procedural keyframes on the 17-bone skeleton, in place (root speeds are written to the rig notes as root motion).
+  const ease = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+  Object.assign(clips, {
+    Jog: [.8, t => { const u = 2 * Math.PI * t, s = Math.sin(u), G = {}; spine(G, 6 * s, 8, -11 * s); head(G, -4, 0);
+      for (const [k, sg] of [['L', 1], ['R', -1]]) { const ph = sg > 0 ? u : u + Math.PI; legs(G, k, -32 * Math.sin(ph) - 4, 12 + 65 * Math.max(0, Math.cos(ph)) ** 1.3, 16 * Math.sin(ph) - 4); arm(G, k, 12, 30 * Math.sin(ph), 70); }
+      return { G, plant: true, lift: .02 * H * Math.max(0, Math.sin(2 * u)) }; }],
+    Crouch: [3, t => { const s = Math.sin(2 * Math.PI * t), G = {}; spine(G, 0, 24 + 1.5 * s); head(G, -14, 6 * Math.sin(2 * Math.PI * t + 1)); arm(G, 'L', 14, 30, 50); arm(G, 'R', 14, 30, 50);
+      legs(G, 'L', -62, 104, -40); legs(G, 'R', -58, 100, -40); return { G, plant: true }; }],
+    Jump: [1.3, t => { const prep = ease(t / .22) * (1 - ease((t - .22) / .08)), air = t > .26 && t < .66 ? Math.sin(Math.PI * (t - .26) / .4) : 0, land = t >= .66 ? Math.sin(Math.PI * Math.min(1, (t - .66) / .34)) : 0, c = Math.max(prep, .7 * land), G = {};
+      spine(G, 0, 22 * c - 4 * air); head(G, -10 * c, 0); for (const k of 'LR') { arm(G, k, 14 + 20 * air, -30 * c + 140 * air, 20 + 30 * c); legs(G, k, -55 * c - 18 * air, 95 * c + 30 * air, -35 * c + 20 * air); }
+      return { G, plant: true, lift: .32 * H * air }; }],
+    Climb: [1.4, t => { const u = 2 * Math.PI * t, G = {}; spine(G, 0, 6, 0, 3 * Math.sin(u)); head(G, -18, 0);
+      for (const [k, sg] of [['L', 1], ['R', -1]]) { const ph = sg > 0 ? u : u + Math.PI, up = .5 + .5 * Math.sin(ph); arm(G, k, 18, 120 + 45 * up, 70 - 55 * up); legs(G, k, -15 - 55 * (1 - up), 25 + 80 * (1 - up), -10); }
+      return { G, plant: false }; }],
+    Swim: [1.6, t => { const u = 2 * Math.PI * t, G = {}; G.hips = qaa(Lt, 78); G.spine = qmul(G.hips, qaa(U, 6 * Math.sin(u))); G.chest = qmul(G.spine, qaa(F, 10 * Math.sin(u))); head(G, -55, 12 * Math.sin(u));
+      for (const [k, sg] of [['L', 1], ['R', -1]]) { const ph = sg > 0 ? u : u + Math.PI; arm(G, k, 14, 90 + 95 * Math.sin(ph), 20 + 25 * Math.max(0, -Math.cos(ph))); legs(G, k, 14 * Math.sin(4 * u + (sg > 0 ? 0 : Math.PI)), 12, 30); }
+      return { G, plant: false, off: mulS(U, -.35 * H) }; }],
+    Combat: [1.2, t => { const jab = t > .2 && t < .55 ? Math.sin(Math.PI * (t - .2) / .35) : 0, cross_ = t > .55 && t < .95 ? Math.sin(Math.PI * (t - .55) / .4) : 0, G = {};
+      spine(G, -18 + 24 * cross_, 6, -8 * jab + 14 * cross_); head(G, -4, 14);
+      arm(G, 'L', 16, 70 + 15 * jab, 110 - 100 * jab); arm(G, 'R', 16, 60 + 25 * cross_, 120 - 105 * cross_); legs(G, 'L', -18, 22, -6); legs(G, 'R', 12, 20, 6);
+      return { G, plant: true }; }],
+    Hit: [.8, t => { const e = Math.sin(Math.PI * Math.min(1, t / .35)) * (t < .35 ? 1 : Math.exp(-6 * (t - .35))), G = {};
+      spine(G, 10 * e, -18 * e, 8 * e, -6 * e); head(G, -22 * e, 10 * e); arm(G, 'L', 10 + 30 * e, -10 * e, 20 + 30 * e); arm(G, 'R', 10 + 30 * e, -10 * e, 20 + 30 * e);
+      legs(G, 'L', -8 * e, 18 * e, -6 * e); legs(G, 'R', 6 * e, 10 * e, 0); return { G, plant: true }; }],
+    Recovery: [1.6, t => { const c = 1 - ease(t / .85), G = {}; spine(G, 0, 38 * c); head(G, -20 * c, 0); arm(G, 'L', 16, 40 * c, 50 * c + 10); arm(G, 'R', 16, 55 * c, 60 * c + 10);
+      legs(G, 'L', -80 * c, 125 * c, -45 * c); legs(G, 'R', -40 * c, 110 * c, 20 * c); return { G, plant: true }; }],
+  });
   return clips;
 }
-function quadClips(sk) {
+function quadClips(sk, extended = false) {
   const { fr, H, J } = sk, Lt = fr.L, U = fr.U;
   const body = (G, pitch = 0, roll = 0, yaw = 0) => { G.hips = qmul(qaa(U, yaw), qmul(qaa(fr.F, roll), qaa(Lt, pitch))); G.chest = G.hips; };
   const neck = (G, nod, turn) => { G.neck = qmul(G.chest, qmul(qaa(U, turn * .5), qaa(Lt, nod * .5))); G.head = qmul(G.neck, qmul(qaa(U, turn * .5), qaa(Lt, nod * .5))); };
@@ -561,7 +590,7 @@ function quadClips(sk) {
   const leg = (G, k, top, mid, low) => { const p = k[0] === 'F' ? G.chest : G.hips, s = k[0] === 'F' ? 1 : -1; G['leg' + k] = qmul(p, qaa(Lt, top)); G['leg' + k + '_knee'] = qmul(G['leg' + k], qaa(Lt, s * mid)); G['leg' + k + '_ankle'] = qmul(G['leg' + k + '_knee'], qaa(Lt, low)); };
   const gait = (G, t, ph, swing, lift) => { for (const k of LEGS) { const u = 2 * Math.PI * (t + ph[k]), s = Math.sin(u), up = Math.max(0, Math.cos(u)) ** 1.4; leg(G, k, -swing * s, lift * up, -.5 * lift * up * (k[0] === 'F' ? 1 : -1) * .6); } };
   const legLen = len(sub(J.legRL, J.legRL_ankle));
-  return {
+  const clips = {
     Idle: [3, t => { const s = Math.sin(2 * Math.PI * t), G = {}; body(G, .8 * s); neck(G, 4 * s, 10 * Math.sin(2 * Math.PI * t + 1)); tail(G, 10 * s, 0); for (const k of LEGS) leg(G, k, 0, 0, 0); return { G, plant: true, off: mulS(U, .004 * H * s) }; }],
     Walk: [1.2, t => { const G = {}; body(G, 0, 1.5 * Math.sin(2 * Math.PI * t), 2 * Math.sin(2 * Math.PI * t)); neck(G, 4 * Math.sin(4 * Math.PI * t), -3 * Math.sin(2 * Math.PI * t)); tail(G, 8 * Math.sin(2 * Math.PI * t + 1), 0);
       gait(G, t, { RL: 0, FL: .25, RR: .5, FR: .75 }, 20, 42); return { G, plant: true, off: mulS(U, -.01 * H * Math.cos(4 * Math.PI * t)) }; }],
@@ -573,6 +602,25 @@ function quadClips(sk) {
       // sphinx pose: elbows tucked back under the chest, forearms flat forward; thighs forward, shins folded back under the hips
       for (const k of ['FL', 'FR']) leg(G, k, 45, -135, 85); for (const k of ['RL', 'RR']) leg(G, k, -75, -165, -85); return { G, plant: false, off: mulS(U, -sk.belly * .92) }; }],
   };
+  if (!extended) return clips;
+  // Extended set for the build pipeline (app-builds `rig`): trot, leap, paddle, strike, flinch and get up, in place.
+  Object.assign(clips, {
+    Jog: [.85, t => { const G = {}, s = Math.sin(4 * Math.PI * t); body(G, 1.5 * s); neck(G, -4 * s, 0); tail(G, 6 * Math.sin(2 * Math.PI * t), -4);
+      gait(G, t, { RL: 0, FR: 0, RR: .5, FL: .5 }, 28, 58); return { G, plant: true, lift: .02 * H * Math.max(0, s) }; }],
+    Jump: [1.3, t => { const prep = t < .3 ? Math.sin(Math.PI * t / .3) : 0, air = t > .25 && t < .7 ? Math.sin(Math.PI * (t - .25) / .45) : 0, land = t >= .7 ? Math.sin(Math.PI * (t - .7) / .3) : 0, G = {};
+      body(G, -14 * air * (t < .47 ? 1 : -1) - 6 * prep); neck(G, -10 * air + 10 * land, 0); tail(G, 0, 15 * air);
+      for (const k of ['FL', 'FR']) leg(G, k, 50 * air - 15 * prep, 40 * (prep + land), 0); for (const k of ['RL', 'RR']) leg(G, k, -40 * air + 30 * prep, 70 * prep + 30 * land, -20 * prep);
+      return { G, plant: true, lift: .3 * H * air }; }],
+    Swim: [1.4, t => { const G = {}; body(G, -8); neck(G, 22, 6 * Math.sin(2 * Math.PI * t)); tail(G, 14 * Math.sin(2 * Math.PI * t), 0);
+      gait(G, t, { RL: 0, FR: 0, RR: .5, FL: .5 }, 30, 70); return { G, plant: false, off: mulS(U, -.45 * H) }; }],
+    Combat: [1.1, t => { const e = t > .25 && t < .7 ? Math.sin(Math.PI * (t - .25) / .45) : 0, G = {}; body(G, 6 - 10 * e); neck(G, -18 * e, 0); tail(G, 0, 20 * e);
+      for (const k of ['FL', 'FR']) leg(G, k, 15 * e, 20, 0); for (const k of ['RL', 'RR']) leg(G, k, -10 * e, 30 + 10 * e, -10); return { G, plant: true }; }],
+    Hit: [.8, t => { const e = Math.sin(Math.PI * Math.min(1, t / .35)) * (t < .35 ? 1 : Math.exp(-6 * (t - .35))), G = {}; body(G, 8 * e, 10 * e); neck(G, 18 * e, -15 * e); tail(G, 10 * e, -10 * e);
+      for (const k of LEGS) leg(G, k, 0, 15 * e, 0); return { G, plant: true }; }],
+    Recovery: [1.6, t => { const c = 1 - Math.min(1, t / .85), G = {}; body(G, 0); neck(G, -10 * c, 0); tail(G, 0, 5 * c);
+      for (const k of ['FL', 'FR']) leg(G, k, 45 * c, -135 * c, 85 * c); for (const k of ['RL', 'RR']) leg(G, k, -75 * c, -165 * c, -85 * c); return { G, plant: c < .4, off: mulS(U, -sk.belly * .92 * c) }; }],
+  });
+  return clips;
 }
 
 /* ---------- mouth: a jaw bone under the head when the model carries jaw weights (recon/creatures_v2/mouth.py) ---------- */
@@ -805,7 +853,33 @@ function classify(doc, kind, P, box, title = '') {
   return 'none';
 }
 
-export async function rigModel(bytes, { kind = '', title = '', flip = false, legs = 0 } = {}) {
+/* Root motion for the build pipeline: clips stay in place, and the forward (or upward) speed a game should move the root at
+   is written beside them, scaled from the model's height. Estimates from typical gaits, not measured. */
+const ROOT_SPEED = { humanoid: { Walk: [.8, 'forward'], Jog: [1.45, 'forward'], Run: [2.3, 'forward'], Climb: [.3, 'up'], Swim: [.55, 'forward'] },
+  quadruped: { Walk: [.75, 'forward'], Jog: [1.5, 'forward'], Run: [3, 'forward'], Swim: [.5, 'forward'] } };
+function rootMotion(sk, names) {
+  const t = ROOT_SPEED[sk.kind] || {}, out = {};
+  for (const n of names) if (t[n]) out[n] = { speed_mps: +(t[n][0] * sk.H).toFixed(3), axis: t[n][1] };
+  return out;
+}
+/* Hand sockets: empty nodes under each hand joint (humanoid), a little past the wrist toward the fingers, so a game can
+   attach a tool or weapon. They carry no weights and do not change the shape. */
+function addSockets(json, sk) {
+  if (sk.kind !== 'humanoid') return [];
+  const made = [];
+  for (const s of 'LR') {
+    const hi = json.nodes.findIndex(n => n.name === 'hand.' + s); if (hi < 0 || !sk.J['forearm.' + s]) continue;
+    const d = norm(sub(sk.J['hand.' + s], sk.J['forearm.' + s])), reach = .045 * sk.H;
+    json.nodes.push({ name: 'socket.hand.' + s, translation: mulS(d, reach).map(Math.fround), extras: { socket: true } });
+    json.nodes[hi].children = [...(json.nodes[hi].children || []), json.nodes.length - 1]; made.push('socket.hand.' + s);
+  }
+  return made;
+}
+
+// extended + as: the build pipeline (tools/app_builds.mjs `rig` input). `as` forces humanoid / quadruped / flyer instead of
+// reading the shape; `extended` adds Jog Crouch Jump Climb Swim Combat Hit Recovery (people) or Jog Jump Swim Combat Hit
+// Recovery (four-legged), root-motion speeds and hand sockets. The Workbench's Rig it button keeps its usual set.
+export async function rigModel(bytes, { kind = '', title = '', flip = false, legs = 0, extended = false, as = '' } = {}) {
   const doc = await readGLB(Buffer.from(bytes)), { json } = doc;
   const out = (o) => ({ changed: false, done: [], checks: [], ...o });
   if (json.skins?.length || json.animations?.length) {
@@ -813,7 +887,8 @@ export async function rigModel(bytes, { kind = '', title = '', flip = false, leg
     return out({ already: true, clips: names, notDone: [{ step: 'Rig it', text: 'Rig it', reason: `This model already moves${names.length ? ': ' + names.join(', ') : ''}. Use the move buttons above the view. To rig it again from scratch, go back to the original in Versions first.` }] });
   }
   if (!doc.parts.length) return out({ notDone: [{ step: 'Rig it', text: 'Rig it', reason: 'This file has no shapes to rig.' }] });
-  const P = allPoints(doc, 120000), box = boxOf(P), type = classify(doc, kind, P, box, title), before = box;
+  const P = allPoints(doc, 120000), box = boxOf(P), before = box;
+  const type = ['humanoid', 'quadruped', 'flyer'].includes(as) ? as : classify(doc, kind, P, box, title);
   const t0 = Date.now();
   if (type === 'none' || type === 'humanoid-shaped animal') return out({ type, notDone: [{ step: 'Rig it', text: 'Rig it', reason: type === 'none' ? 'Rig it works on people and characters, four-legged animals, and vehicles that have separate wheels or propellers. This model is none of those, so nothing was changed.' : 'This animal stands upright like a person (a bird, a T-rex or a bear on its hind legs). Rig it does four-legged animals and people so far; upright animals are not supported yet, so nothing was changed.' }] });
   if (type === 'vehicle') {
@@ -830,12 +905,13 @@ export async function rigModel(bytes, { kind = '', title = '', flip = false, leg
   const sk = type === 'humanoid' ? humanSkeleton(doc, P, box, flip) : type === 'flyer' ? flyerSkeleton(P, box, flip) : quadSkeleton(doc, P, box, flip, legs);
   if (sk.refuse) return out({ type, notDone: [{ step: 'Rig it', text: 'Rig it', reason: sk.refuse + ' Nothing was changed.' }] });
   const mouth = sk.kind !== 'humanoid' && addJaw(json, sk);
-  let clips = sk.kind === 'humanoid' ? humanClips(sk) : sk.kind === 'biped' ? bipedClips(sk) : sk.kind === 'flyer' ? flyerClips(sk) : quadClips(sk);
+  let clips = sk.kind === 'humanoid' ? humanClips(sk, extended) : sk.kind === 'biped' ? bipedClips(sk) : sk.kind === 'flyer' ? flyerClips(sk) : quadClips(sk, extended);
   if (mouth) clips = mouthClips(sk, clips, mouth);
   const { worst, verts } = writeSkinned(doc, sk, clips);
   prune(json);
+  const sockets = extended ? addSockets(json, sk) : [], root_motion = extended ? rootMotion(sk, Object.keys(clips)) : null;
   json.asset = { ...(json.asset || {}), version: '2.0' };
-  const sc = json.scenes[json.scene || 0]; sc.extras = { ...(sc.extras || {}), rig: { made: 'Rig it', type: sk.kind, bones: sk.bones, clips: Object.keys(clips), facing: sk.facing, notes: sk.notes, ...sk.extra } };
+  const sc = json.scenes[json.scene || 0]; sc.extras = { ...(sc.extras || {}), rig: { made: extended ? 'app-builds auto-rig (Rig it, extended clips)' : 'Rig it', type: sk.kind, bones: sk.bones, clips: Object.keys(clips), facing: sk.facing, notes: sk.notes, ...(extended ? { sockets, root_motion, in_place: true } : {}), ...sk.extra } };
   const b2 = writeGLB(doc), re = await readGLB(b2);
   const reClips = (re.json.animations || []).map(a => a.name), reJoints = re.json.skins?.[0]?.joints?.length || 0;
   const checks = [
@@ -844,7 +920,8 @@ export async function rigModel(bytes, { kind = '', title = '', flip = false, leg
     { name: 'Shape at rest is unchanged', pass: sameBox(before, boxOf(allPoints(re, 120000, true))), detail: 'size and position before and after' },
     { name: 'Reopens with its moves', pass: reClips.length === Object.keys(clips).length && re.json.skins?.length === 1, detail: reClips.join(', ') },
     ...sk.notes.map(t => ({ name: 'Note', pass: null, detail: t }))];
-  return { changed: true, bytes: b2, sha256: sha(b2), type: sk.kind, clips: Object.keys(clips), bones: sk.bones, facing: sk.facing,
+  if (extended) checks.push({ name: 'Hand sockets', pass: sk.kind !== 'humanoid' || (sockets.length === 2 && sockets.every(n => re.json.nodes.some(x => x.name === n))), detail: sockets.join(', ') || 'none (not a person)' });
+  return { changed: true, bytes: b2, sha256: sha(b2), type: sk.kind, clips: Object.keys(clips), bones: sk.bones, facing: sk.facing, sockets, root_motion,
     done: [{ step: 'Rig it', target: sk.kind === 'humanoid' ? 'person' : sk.kind === 'biped' ? 'two-legged animal' : sk.kind === 'flyer' ? 'winged animal' : 'four-legged animal', result: `${sk.bones.length}-bone skeleton and moves: ${Object.keys(clips).join(', ')}. Front found ${sk.facing}.` }],
     notDone: [], checks, seconds: (Date.now() - t0) / 1000 };
 }

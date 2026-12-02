@@ -6,6 +6,9 @@ name: app-builds (run builds started in the ModelForge app)
 # approved 2026-11-03), keeps a copy on the mf-gen-jobs branch, and sends the model back to the app, where it opens in
 # the Workbench. It runs every hour, or at once when the app holds MF_GITHUB_TOKEN. A builder can also queue a build
 # from photos already uploaded with workflow_dispatch (instruction + match on the upload note or file name).
+# 2026-11-29: `category` files the build in a folder on the Models page; `rig` rigs the finished model with Rig it's
+# extended clips (CPU, free); `material` makes a PDF 17 tiling PBR material master instead of a model. Material GPU runs
+# go through the same $40/month cap check as model builds (tools/app_builds.mjs prepare).
 on:
   workflow_dispatch:
     inputs:
@@ -32,6 +35,15 @@ on:
         required: false
       take:
         description: 'Builds per run, 1 to 8, built at the same time (optional, default 6)'
+        required: false
+      category:
+        description: 'Folder on the Models page, e.g. PDF 19 Architectural Specialty Interiors/Dental Operatory (optional; with instruction)'
+        required: false
+      rig:
+        description: 'Rig the finished model: humanoid, quadruped, flyer or auto (optional; CPU on this runner, no cost)'
+        required: false
+      material:
+        description: 'Make a tiling PBR material instead of a model: resolution and tile size, e.g. 2k, 0.6 m (optional; with instruction)'
         required: false
   schedule:
     - cron: '17 * * * *'
@@ -62,6 +74,9 @@ jobs:
           MF_PHOTOS: ${{ github.event.inputs.photos }}
           MF_FACES: ${{ github.event.inputs.faces }}
           MF_PHOTOS_REF: ${{ github.event.inputs.photos_ref }}
+          MF_CATEGORY: ${{ github.event.inputs.category }}
+          MF_RIG: ${{ github.event.inputs.rig }}
+          MF_MATERIAL: ${{ github.event.inputs.material }}
           GITHUB_TOKEN: ${{ github.token }}
   build:
     needs: queue
@@ -102,7 +117,7 @@ jobs:
         env:
           RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
         run: |
-          pip install -q Pillow
+          pip install -q Pillow numpy
           python main/engine/gen3d/gpu/runpod_run.py run
       - name: Send results to the app
         if: always() && steps.poll.outputs.count != '0' && steps.prep.outputs.count != '0'

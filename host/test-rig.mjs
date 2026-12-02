@@ -24,4 +24,18 @@ const rocks = await rigModel(file('scn_rocks'), { kind: 'scenery' }); assert.equ
 // front and back swapped: the elk's head end moves to the other end
 const a = await rigModel(file('elk_v2'), { kind: 'creature' }), b = await rigModel(file('elk_v2'), { kind: 'creature', flip: true });
 assert.notEqual(a.facing, b.facing);
+// the build pipeline's auto-rig (app-builds `rig`): extended clips, root-motion speeds and hand sockets; forced type
+{
+  const HX = ['Idle', 'Walk', 'Run', 'Wave', 'Cheer', 'Point', 'Talk', 'Sit', 'Jog', 'Crouch', 'Jump', 'Climb', 'Swim', 'Combat', 'Hit', 'Recovery'];
+  const h = await rigModel(file('cohen_avatar_v3'), { kind: 'avatar', extended: true, as: 'humanoid' });
+  assert.equal(h.changed, true); assert.deepEqual(h.clips, HX); assert.ok(h.checks.every(c => c.pass !== false), JSON.stringify(h.checks));
+  assert.deepEqual(h.sockets, ['socket.hand.L', 'socket.hand.R']); assert.ok(h.root_motion.Walk.speed_mps > 0.5 && h.root_motion.Run.speed_mps > h.root_motion.Jog.speed_mps && h.root_motion.Climb.axis === 'up');
+  const hr = await readGLB(h.bytes); assert.deepEqual(hr.json.animations.map(a => a.name), HX); assert.equal(hr.json.skins[0].joints.length, 17);
+  assert.ok(['L', 'R'].every(s => { const hi = hr.json.nodes.findIndex(n => n.name === 'hand.' + s); return (hr.json.nodes[hi].children || []).some(c => hr.json.nodes[c].name === 'socket.hand.' + s); }), 'sockets sit under the hands');
+  for (const a of hr.json.animations) for (const s of a.samplers) { const acc = hr.json.accessors[s.output]; assert.ok(acc.count > 0); }
+  const q = await rigModel(file('elk_v2'), { kind: 'creature', extended: true });
+  assert.deepEqual(q.clips, ['Idle', 'Walk', 'Run', 'Sit', 'Lay', 'Jog', 'Jump', 'Swim', 'Combat', 'Hit', 'Recovery']); assert.ok(q.checks.every(c => c.pass !== false)); assert.deepEqual(q.sockets, []);
+  const forced = await rigModel(file('elk_v2'), { kind: 'scenery', as: 'quadruped' }); assert.equal(forced.type, 'quadruped', 'as overrides the kind');
+  console.log('ok auto-rig extended: person', HX.length, 'clips + 2 hand sockets; four-legged', q.clips.length, 'clips');
+}
 console.log('rig tests passed');
