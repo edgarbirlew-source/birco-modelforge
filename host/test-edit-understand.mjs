@@ -298,4 +298,8 @@ const SRC = glbOf([['cactus__lod0__plant', box(0)], ['cactus__lod1__plant', box(
   assert.equal(voteOf({ interpreted: { by: 'Claude', understood: 'x', used: false }, reviews: [{ by: 'Gemini', agrees: true }] }, 3).passed, false, 'a maker whose commands did not run is not a ready vote');
   console.log('ok layered model with its separate file: edited, the file kept by reference; resolver stays inside public; 2-of-3 vote');
 }
+// 2026-12-01 live test: the AI's commands arrive one per line; each line must stay its own command (they were run as one)
+{ const d = await readGLB(SRC), p = plan('smooth cactus__lod0__plant\nadd more detail to cactus__lod1__plant', d, null);
+  assert.equal(p.steps.length, 2); assert.deepEqual(p.steps.map(s => s.op), ['smooth', 'detail']);
+  console.log('ok one command per line stays one command'); }
 console.log('edit-understand tests passed');
