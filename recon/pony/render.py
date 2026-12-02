@@ -1,6 +1,6 @@
 """Matched-camera review renders of a pony GLB.
 usage: python3 -m recon.pony.render model.glb outprefix view[,view...] [samples]
-A view is name:az:el:lens:dist[:tz]  (az 0 = looking at the nose, +90 = the car's left side; el degrees up; dist in car lengths)
+A view is name:az:el:lens:dist[:x:y:z]  (az 0 = looking at the nose, +90 = the car's left side; el degrees up; dist in car lengths)
 Built-in views: f34, r34, side, front, rear, top, photo_<car> (camera matched to Edgar's photo by eye)."""
 import bpy, sys, math
 from mathutils import Vector
@@ -42,6 +42,7 @@ def main():
             name = v; az, el, lens, dist = PRESET[v]
         az, el = math.radians(az), math.radians(el); d = dist * L * (lens / 50)
         tgt = Vector((ctr.x, ctr.y, mn.z + size.z * 0.45))
+        if ':' in v and len(p) >= 8: tgt = Vector(tuple(map(float, p[5:8])))     # close-up: name:az:el:lens:dist:x:y:z (world target)
         cam.data.lens = lens; cam.location = tgt + d * Vector((-math.sin(az) * math.cos(el), math.cos(az) * math.cos(el), math.sin(el)))
         cam.rotation_euler = (tgt - cam.location).to_track_quat('-Z', 'Y').to_euler()
         scn.render.filepath = f'{pre}_{name}.png'; bpy.ops.render.render(write_still=True)
