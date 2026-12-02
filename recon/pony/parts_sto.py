@@ -25,7 +25,7 @@ def materials():
     b = blib.MATS['lens_red'].node_tree.nodes['Principled BSDF']
     b.inputs['Base Color'].default_value = (0.50, 0.005, 0.01, 1); b.inputs['Emission Color'].default_value = (0.55, 0.0, 0.004, 1)
     blib.mat('lens_head_glass', (0.02, 0.022, 0.025), 0.0, 0.03); m = blib.MATS['lens_head_glass']
-    m.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = 0.9
+    m.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = 0.35
     blib.mat('lens_red_smoke', (0.30, 0.01, 0.015), 0.0, 0.05); m2 = blib.MATS['lens_red_smoke']
     m2.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = 0.30
     for m in (m, m2, blib.MATS['lens_clear'], blib.MATS['lens_red']):
@@ -125,7 +125,7 @@ def build(B):
             wr = max(float(K['WR'](np.array([u]))[0]), 0.3); zr = float(K['ZR'](np.array([u]))[0]) - 0.05 * min(ay / wr, 1.2) ** 2.2
             z = min(z, zr - 0.035)
         v.co.z = z
-    cm.wheels(C, 0.254, (0.25, 0.31), 'forged10', ('rubber_tyre', 'rim_metal', 'rim_polished', 'brake_disc', 'caliper', 'trim_black_satin'))
+    cm.wheels(C, 0.254, (0.25, 0.31), 'y10', ('rubber_tyre', 'rim_metal', 'rim_polished', 'brake_disc', 'caliper', 'trim_black_satin'))
     for a, b in (('FL', 'front_l'), ('FR', 'front_r'), ('RL', 'rear_l'), ('RR', 'rear_r')):     # names the gates and the game both read
         o = blib.PARTS.pop('wheel_' + a); o.name = 'wheel_' + b; o.data.name = 'wheel_' + b; blib.PARTS['wheel_' + b] = o
     cm.mirror_modern(C, 1.80, 0.90, 'paint_gloss')
@@ -163,10 +163,32 @@ def build(B):
     two_sided(lb); obj('lens_head', lb, ['lens_head_glass'])
     # front and rear hex mesh
     bm = bmesh.new()
-    hexes(bm, C, pk['intake']['poly'], 0.05, False)
-    for sx in (1, -1): hexes(bm, C, [(sx * y, z) for y, z in pk['corner_intake']['poly']], 0.045, False)
+    hexes(bm, C, [(-0.60, 0.16), (0.60, 0.16), (0.60, 0.32), (-0.60, 0.32)], 0.04, False)
     hexes(bm, C, pk['grille']['poly'], 0.042, True)
     obj('grille_insert', bm, ['grille_mesh'], sharp=40)
+    # front intake: vertical carbon fins across the centre opening, and the body-colour blades running diagonally from
+    # the outer top corners (under the lamps) down and in to the splitter, flush with the skin
+    bm = bmesh.new()
+    for y in np.linspace(-0.52, 0.52, 9):
+        p = C.surf((-0.4, y, 0.24), (1, 0, 0), 2.0)
+        if p is not None: box(bm, V(p[0] - 0.045, y, 0.245), (0.045, 0.0035, 0.08), 1)
+    for sx in (1, -1):
+        a, b_ = np.array([0.88, 0.425]), np.array([0.42, 0.15]); d = (b_ - a) / np.linalg.norm(b_ - a); nrm = np.array([-d[1], d[0]])
+        rings = []
+        for t in np.linspace(0, 1, 12):
+            y, z = a + (b_ - a) * t; w = 0.026 - 0.008 * t
+            ring = []
+            for o, back in ((-w, 0.0), (w, 0.0), (w, 0.10), (-w, 0.10)):
+                yy, zz = np.array([y, z]) + nrm * o
+                u0 = float(K['nose_u'](np.array([abs(yy)]), np.array([zz]))[0]) - 0.004
+                ring.append(bm.verts.new(V(u0 + back, sx * yy, zz)))
+            rings.append(ring)
+        for r0, r1 in zip(rings, rings[1:]):
+            for k in range(4):
+                q = (r0[k], r0[(k + 1) % 4], r1[(k + 1) % 4], r1[k]); bm.faces.new(q if sx > 0 else q[::-1]).material_index = 0
+        for r in (rings[0], rings[-1][::-1]): bm.faces.new(r if sx > 0 else r[::-1]).material_index = 0
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    obj('front_blades', bm, ['paint_gloss', 'carbon_gloss'], sharp=40)
     # tail lamps: an arrow of two red strips pointing inward in the black band, a gloss-black cover over it
     bm = bmesh.new()
     for sx in (1, -1):
@@ -186,18 +208,19 @@ def build(B):
     obj('exhaust', bm, ['exhaust_tip', 'trim_black_gloss'])
     # diffuser fins under the tail
     bm = bmesh.new()
-    for yy in np.linspace(-0.46, 0.46, 6):
-        box(bm, V(L - 0.10, yy, 0.27), (0.004, 0.08, 0.075), 0)
+    for yy in np.linspace(-0.48, 0.48, 6):          # thin blade fins, rising toward the tail
+        fp = [V(u, yy, 0.19) for u in np.linspace(L - 0.42, L - 0.03, 8)]
+        sweep(bm, fp[::-1], lambda i: [(-0.0035, 0.0), (0.0035, 0.0), (0.0025, 0.03 + 0.11 * (1 - i / 7) ** 1.3), (-0.0025, 0.03 + 0.11 * (1 - i / 7) ** 1.3)], 0, up=Vector((0, 0, 1)))
     box(bm, V(L - 0.22, 0.0, 0.185), (0.62, 0.20, 0.008), 0)          # diffuser floor the fins stand on
     obj('diffuser_fins', bm, ['carbon_gloss'])
     # carbon splitter lip and side skirts
     bm = bmesh.new(); pts = []
-    for y in np.linspace(0.86, -0.86, 35):
+    for y in np.linspace(0.90, -0.90, 37):
         h = C.surf((-0.3, y, 0.135), (1, 0, 0))
         if h is not None: pts.append((h[0], y))
-    outer = [V(u - 0.05 * np.clip((0.86 - abs(y)) / 0.3, 0, 1) - 0.004, y, 0.105) for u, y in pts]; inner = [V(u + 0.35, y * 0.95, 0.105) for u, y in pts]
+    outer = [V(u - 0.075 * np.clip((0.90 - abs(y)) / 0.25, 0, 1) - 0.006, y, 0.10) for u, y in pts]; inner = [V(u + 0.35, y * 0.95, 0.105) for u, y in pts]
     vo = [bm.verts.new(p) for p in outer]; vi = [bm.verts.new(p) for p in inner]
-    vo2 = [bm.verts.new(p + Vector((0, 0, 0.018))) for p in outer]; vi2 = [bm.verts.new(p + Vector((0, 0, 0.018))) for p in inner]
+    vo2 = [bm.verts.new(p + Vector((0, 0, 0.026))) for p in outer]; vi2 = [bm.verts.new(p + Vector((0, 0, 0.026))) for p in inner]
     for k in range(len(pts) - 1):
         bm.faces.new((vo[k], vi[k], vi[k + 1], vo[k + 1])); bm.faces.new((vo2[k], vo2[k + 1], vi2[k + 1], vi2[k])); bm.faces.new((vo[k], vo[k + 1], vo2[k + 1], vo2[k]))
     for sx in (1, -1):
@@ -209,19 +232,21 @@ def build(B):
     bm = bmesh.new(); n = 10
     us = np.linspace(2.50, 3.05, n)
     def scoop_sec(i):
-        t = i / (n - 1); w = 0.12 - 0.03 * t; h = 0.035 * (1 - t) ** 0.6 + 0.01
+        t = i / (n - 1); w = 0.14 - 0.05 * t; h = 0.065 * (1 - t) ** 0.7 + 0.012
         return [(-w, -0.01), (-w, h * 0.85), (-w * 0.8, h), (w * 0.8, h), (w, h * 0.85), (w, -0.01)]
     path = [q for q in (top_pt(C, u, 0.0) for u in us)]
     path = [V(u, 0.0, z - 0.004) for u, z in zip(us, path)]
     sweep(bm, path[::-1], lambda i: scoop_sec(n - 1 - i), 0)
-    q = path[0]; box(bm, q + Vector((0, -0.004, 0.022)), (0.095, 0.004, 0.015), 1)        # dark mouth facing forward
+    q = path[0]; box(bm, q + Vector((0, -0.004, 0.036)), (0.115, 0.004, 0.026), 1)        # dark mouth facing forward
     fin = [(u, top_pt(C, u, 0.0)) for u in np.linspace(3.02, 4.36, 14)]
     fp = [V(u, 0.0, z - 0.004) for u, z in fin if z is not None]
-    sweep(bm, fp[::-1], lambda i: [(-0.007, 0.0), (0.007, 0.0), (0.005, 0.03 + 0.04 * (i / (len(fp) - 1))), (-0.005, 0.03 + 0.04 * (i / (len(fp) - 1)))], 0)
+    hf = lambda i: 0.05 + 0.12 * (1 - i / (len(fp) - 1)) ** 1.2      # path runs tail to roof: tallest at the tail
+    sweep(bm, fp[::-1], lambda i: [(-0.0045, 0.0), (0.0045, 0.0), (0.0015, hf(i)), (-0.0015, hf(i))], 0)
     obj('roof_scoop', bm, ['paint_gloss', 'grille_mesh'], sharp=45)
     # louvres: hood vents, front fender tops, engine cover
     bm = bmesh.new()
     slats(bm, C, tcs['fender_louvre'], 6, 0)
+    slats(bm, C, dict(c=(1.075, 0.285), h=(0.07, 0.19)), 5, 1, sink=0.03)      # blades down in the hood vents
     slats(bm, C, tcs['deck_louvre'], 8, 0)
     for sx in (1, -1):                       # vertical slats in the intake behind the side glass
         for u in np.linspace(3.10, 3.32, 6):
@@ -229,14 +254,15 @@ def build(B):
     obj('louvres', bm, ['paint_gloss', 'carbon_gloss'], sharp=40)
     # factory wing on two posts
     bm = bmesh.new(); span = 0.90; uw = 4.30; zw = 1.19; c = 1.2
-    sec = [(-0.17 * c, 0.0), (-0.1 * c, 0.03 * c), (0.05 * c, 0.03 * c), (0.17 * c, -0.005 * c), (0.16 * c, -0.02 * c), (0.0, -0.01 * c), (-0.16 * c, -0.012 * c)]
+    sec = [(-0.17 * c, 0.0), (-0.13 * c, 0.022 * c), (-0.05 * c, 0.03 * c), (0.06 * c, 0.022 * c), (0.17 * c, -0.035 * c), (0.165 * c, -0.042 * c),
+           (0.06 * c, -0.012 * c), (-0.06 * c, -0.012 * c), (-0.15 * c, -0.008 * c)]     # cambered profile, trailing edge kicked up
     sweep(bm, [V(uw, y, zw) for y in np.linspace(span, -span, 17)], sec, 0, up=Vector((0, 0, 1)))
     for sx in (1, -1):
         box(bm, V(uw + 0.02, sx * (span + 0.005), zw - 0.04), (0.005, 0.16, 0.06), 0)
         ub = 4.08; zb = top_pt(C, ub, sx * 0.28) or 0.99
         path = [V(ub, sx * 0.28, zb - 0.01), V(ub + 0.05, sx * 0.30, zb + 0.07), V(uw - 0.02, sx * 0.34, zw - 0.02)]
         if sx < 0: path = path[::-1]
-        sweep(bm, path, [(-0.008, -0.05), (0.008, -0.05), (0.008, 0.05), (-0.008, 0.05)], 0, up=Vector((1, 0, 0)))
+        sweep(bm, path, [(-0.005, -0.032), (0.005, -0.032), (0.005, 0.032), (-0.005, 0.032)], 0, up=Vector((1, 0, 0)))
     obj('rear_wing', bm, ['carbon_gloss'], sharp=50)
 
 
