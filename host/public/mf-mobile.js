@@ -45,7 +45,7 @@
       const isTurn = e => e.pointerType === 'touch' || e.pointerType === 'pen' ? ptrs.size === 1 : e.button === 0 && !e.shiftKey && !e.ctrlKey && !e.metaKey;
       el.addEventListener('pointerdown', e => {
         ptrs.set(e.pointerId, 1); vel = null;
-        if (ctl.enabled === false || !isTurn(e)) { last = null; return; }
+        if (ctl.enabled === false || ctl.mfToolBusy || !isTurn(e)) { last = null; return; }   // mfToolBusy: a Touch up tool has the one-finger strokes
         last = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() };
         if (ctl.autoRotate) V.pauseSpin ? V.pauseSpin() : (ctl.autoRotate = false);
       });
