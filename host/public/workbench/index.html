@@ -469,6 +469,9 @@ window.mfWhen(()=>{const v=document.getElementById('view');return v&&v.parentEle
       {key:'moves',icon:'🏃',label:'Moves',content:moves,title:'Play the moves this model has'},
       {key:'face',icon:'🙂',label:'Face',onTap:()=>dock.reveal($('face-rig')),title:'Face: talk, smile, blink',
         state:()=>({disabled:false,title:'Face: talk, smile, blink'})},
+      {key:'character',icon:'🧸',label:'Character',title:'Turn this animal into a character: stand up, talk, wave, hats, glasses, bow tie, scarf, backpack',
+        onTap:()=>{const b=$('mfchar-open');if(b.disabled)return;const was=!$('mfchar').hidden;b.click();if(!was)setTimeout(()=>dock.reveal($('mfchar')),120);},
+        state:()=>({disabled:$('mfchar-open').disabled,on:!$('mfchar').hidden,title:$('mfchar-open').disabled?'Character: for animals with a skeleton (Rig it adds one)':'Character: stand up, talk, wave and dress up this animal'})},
       {key:'touch',icon:'🩹',label:'Touch up',onTap:()=>dock.reveal($('touchup')),title:'Touch up: fix skin colour, smooth lumps, fill small holes (saved as a new version)',state:()=>({disabled:false})}],
     right:[
       {key:'look',icon:'◐',label:'Look',content:look,title:'Clay, materials, wireframe, and natural light'},

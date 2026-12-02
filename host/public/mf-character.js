@@ -129,9 +129,9 @@ const MAKERS = {
     for (const sx of [-1, 1]) { const wing = new THREE.Mesh(new THREE.ConeGeometry(s * 0.42, s, 4), m); wing.rotation.z = sx * Math.PI / 2; wing.position.x = sx * s * 0.5; wing.scale.set(1, 1, 0.35); g.add(wing); }
     const knot = new THREE.Mesh(new THREE.SphereGeometry(s * 0.2, 12, 8), m); knot.scale.z = 0.6; g.add(knot); return g; },
   scarf(c, fit) { const g = new THREE.Group(), m = mat(c, { rough: 0.9 });
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(fit.r * 1.04, fit.r * 0.2, 12, 40), m); ring.rotation.x = Math.PI / 2; g.add(ring);
-    const tail = new THREE.Mesh(new THREE.BoxGeometry(fit.r * 0.5, fit.r * 0.12, fit.r * 1.6), m); tail.position.set(fit.r * 0.25, -fit.r * 0.1, fit.r * 1.6 / 2 + fit.r * 0.9); tail.rotation.x = 0.25;
-    const stripe = new THREE.Mesh(new THREE.BoxGeometry(fit.r * 0.52, fit.r * 0.13, fit.r * 0.12), mat('#f2f2ee', { rough: 0.9 })); stripe.position.set(fit.r * 0.25, -fit.r * 0.1 + Math.sin(0.25) * -fit.r * 0.6, fit.r * 2.2); stripe.rotation.x = 0.25;
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(fit.r * 0.78, fit.r * 0.15, 12, 40), m); ring.rotation.x = Math.PI / 2; g.add(ring);
+    const tail = new THREE.Mesh(new THREE.BoxGeometry(fit.r * 0.38, fit.r * 0.09, fit.r * 1.2), m); tail.position.set(fit.r * 0.2, -fit.r * 0.05, fit.r * 0.6 + fit.r * 0.85); tail.rotation.x = 0.2;
+    const stripe = new THREE.Mesh(new THREE.BoxGeometry(fit.r * 0.39, fit.r * 0.1, fit.r * 0.1), mat('#f2f2ee', { rough: 0.9 })); stripe.position.set(fit.r * 0.2, -fit.r * 0.05 - Math.sin(0.2) * fit.r * 0.45, fit.r * 1.85); stripe.rotation.x = 0.2;
     g.add(tail, stripe); return g; },
   backpack(c) { const g = new THREE.Group(), m = mat(c, { rough: 0.8 });
     const bag = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.34, 0.5), m); bag.position.y = 0.17;
@@ -205,7 +205,7 @@ export class AnimalCharacter {
     if (this.wave > 1e-3) {
       const paw = this.front.find(n => /R$/.test(n)) || this.front[0];
       if (paw) {
-        this.turnWorld(B[paw], new THREE.Quaternion().setFromAxisAngle(this.sideW, -(up > 0.5 ? 2.3 : 1.2) * this.wave));
+        this.turnWorld(B[paw], new THREE.Quaternion().setFromAxisAngle(this.sideW, (up > 0.5 ? 2.4 : 1.2) * this.wave));
         const knee = B[paw + '_knee']; if (knee) this.turnWorld(knee, new THREE.Quaternion().setFromAxisAngle(this.fwdW, 0.45 * this.wave * Math.sin(this.t * 9)));
       }
     }
@@ -275,11 +275,14 @@ export class AnimalCharacter {
     // the throat: the side of the neck that faces down at rest
     const yS = V().copy(F.up).addScaledVector(axis, -F.up.dot(axis)); if (yS.lengthSq() < 1e-6) yS.copy(F.fwd); yS.normalize();
     const down = yS.clone().negate(), throatR = pct(radial.filter(d => d.length() > 1e-6 && d.clone().normalize().dot(down) > 0.85).map(d => d.length()), 0.85) || r;
-    return (this.fits.neck = { F, axis, len, c, r, yS, throat: c.clone().addScaledVector(down, throatR * 1.02).addScaledVector(axis, 0.18 * len), size: Math.max(0.05, r * 0.95) });
+    return (this.fits.neck = { F, axis, len, c, r, yS, throat: c.clone().addScaledVector(down, throatR * 1.02).addScaledVector(axis, 0.18 * len), size: Math.max(0.03, 0.28 * this.fitHead().width) });
   }
   fitBack() {
     if (this.fits.back) return this.fits.back;
-    const bn = this.info.bones.chest ? 'chest' : 'hips', F = boneFrame(this.info, this.pose, bn), P = bonePoints(this.info, bn, 0.5);
+    // the whole skin, seen from the chest bone, cut to a slice across the shoulders (skin weights alone can miss the back)
+    const bn = this.info.bones.chest ? 'chest' : 'hips', F = boneFrame(this.info, this.pose, bn), B = this.info.bones, wr = this.pose.worldRest;
+    const bodyLen = V().setFromMatrixPosition(wr.get(B.hips)).distanceTo(V().setFromMatrixPosition(wr.get(B.head))) || 1;
+    const P = bonePoints(this.info, bn, 0, m => m === this.info.body).filter(p => Math.abs(p.dot(F.fwd)) < 0.12 * bodyLen);
     const s = P.map(p => p.dot(F.side)), width = Math.max(0.05, pct(s, 0.92) - pct(s, 0.08)), sMid = (pct(s, 0.08) + pct(s, 0.92)) / 2;
     const strip = P.filter((p, i) => Math.abs(s[i] - sMid) < 0.12 * width), su = strip.map(p => p.dot(F.up)), top = pct(su, 0.9);
     const cr = strip.filter((p, i) => su[i] > top - 0.06 * width), fc = mean(cr.map(p => p.dot(F.fwd)));
@@ -303,8 +306,8 @@ export class AnimalCharacter {
     else if (layer === 'eyes') { const E = this.fitEyes(); this.items.eyes = this.mount('eyes', MAKERS[id](c, E), 'head', E.F.side, E.F.up, E.F.fwd, E.anchor, 1); }
     else if (layer === 'neck') { const N = this.fitNeck();
       const z = N.yS.clone().negate(), y = N.axis.clone(), x = V().crossVectors(y, z).normalize();   // y along the neck, z out of the throat
-      this.items.neck = id === 'scarf' ? this.mount('neck', MAKERS.scarf(c, N), 'neck', x, y, z, N.c, 1) : this.mount('neck', MAKERS.bowtie(c, N), 'neck', x, y, z, N.throat, 1); }
-    else if (layer === 'back') { const K = this.fitBack(); this.items.back = this.mount('back', MAKERS[id](c), K.bone, K.F.side, K.F.up, K.F.fwd, K.anchor, K.width * 0.75); }
+      this.items.neck = id === 'scarf' ? this.mount('neck', MAKERS.scarf(c, N), 'neck', x, y, z, N.c.clone().addScaledVector(N.yS, 0.38 * N.r), 1) : this.mount('neck', MAKERS.bowtie(c, N), 'neck', V().crossVectors(N.F.up, N.F.fwd).normalize(), N.F.up, N.F.fwd, N.throat, 1); }
+    else if (layer === 'back') { const K = this.fitBack(); this.items.back = this.mount('back', MAKERS[id](c), K.bone, K.F.side, K.F.up, K.F.fwd, K.anchor, K.width * 0.6); }
   }
   recolor(layer, color) { this.state.colors[layer] = color; const id = this.state.layers[layer]; if (id) this.dress(layer, id, color); }
   apply(c) {
@@ -327,7 +330,7 @@ export class CharacterPanel {
     if (this.btn) { this.btn.disabled = false; this.btn.onclick = () => this.toggle(); }
     this.render(); this.el.hidden = !this.open; return true;
   }
-  toggle() { this.open = !this.open; this.el.hidden = !this.open; this.btn?.classList.toggle('on', this.open); if (this.open) this.el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  toggle() { this.open = !this.open; this.el.hidden = !this.open; this.btn?.classList.toggle('on', this.open); }
   before() { this.ch?.before(); }
   after(dt) { this.ch?.after(dt); }
   render() {
