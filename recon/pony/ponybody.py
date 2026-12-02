@@ -61,10 +61,35 @@ def field(G, K):
         F = ssub(F, rbox(U, AY, Z, r[0], r[1], r[2]), r[3])
     for r in K.get('pockets', []):    # crisp openings cut into the nose or tail face along the car: dict(at, poly (ay, z), depth, r, k)
         F = ssub(F, pocket(U, AY, Z, K, r), r.get('k', 0.006))
+    for tc in K.get('top_cuts', []):     # pocket sunk tc['depth'] below the hood / deck (floor follows the surface, so depth is even)
+        d2 = _top_d2(U, AY, tc)
+        if tc.get('ref') == 'cab': zt = zr - 0.05 * np.clip(AY / np.maximum(wr, 0.3), 0, 1.2) ** 2.2
+        else:
+            zt = zd + K.get('crown', 0.012) * (1 - np.clip(AY / 0.8, 0, 1) ** 2) + (zs - zd) * sstep((AY - K.get('peak_y', 0.45)) / 0.3)
+            if 'BULGE' in K:
+                b = K['BULGE']; zt = zt + b['h'] * sstep((U - b['u'][0]) / 0.25) * (1 - sstep((U - b['u'][1]) / 0.08)) * (1 - sstep((AY - b['hw']) / 0.1))
+        F = ssub(F, np.maximum(d2, zt - tc['depth'] - Z), tc.get('k', 0.006))
+    for ic in K.get('insets', []):       # shallow recess pressed into whatever surface lies in the outline (seen from the front)
+        F = F + ic['depth'] * _inset_w(U, AY, Z, ic)
     for ua, R in ((S['FA'], S['ARCH_R'][0]), (S['RA'], S['ARCH_R'][1])):
         d = np.sqrt((U - ua) ** 2 + (Z - S['AZ']) ** 2)
         F = ssub(F, np.maximum(d - R, K.get('well_y', 0.42) - AY), K.get('k_arch', 0.012))
     return F
+
+
+def _inset_w(U, AY, Z, ic):
+    """0 outside an inset outline (poly in (ay, z), seen along the car, limited to u in ic['u']), 1 inside, with a crisp wall"""
+    d2 = poly2d(AY, Z, ic['poly']) - ic.get('r', 0.0)
+    w = ic.get('wall', 0.004)
+    lim = np.maximum(ic['u'][0] - U, U - ic['u'][1])
+    return sstep(-d2 / w) * sstep(-lim / 0.02)
+
+
+def _top_d2(U, AY, tc):
+    """plan-view distance to a top cut's outline: a rounded rectangle (c, h, r) or a polygon (poly in (u, ay), r)"""
+    if 'poly' in tc: return poly2d(U, AY, tc['poly']) - tc.get('r', 0.0)
+    qx = np.abs(U - tc['c'][0]) - tc['h'][0] + tc['r']; qy = np.abs(AY - tc['c'][1]) - tc['h'][1] + tc['r']
+    return np.hypot(np.maximum(qx, 0), np.maximum(qy, 0)) + np.minimum(np.maximum(qx, qy), 0) - tc['r']
 
 
 def pocket(U, AY, Z, K, r):
@@ -134,6 +159,16 @@ def opening_levels(u, ay, z, K):
         qx = np.abs(u - sc['c'][0]) - sc['h'][0] + sc['r']; qz = np.abs(z - sc['c'][1]) - sc['h'][1] + sc['r']
         g = np.hypot(np.maximum(qx, 0), np.maximum(qz, 0)) + np.minimum(np.maximum(qx, qz), 0) - sc['r'] - K.get('open_out', -0.002)
         out.append((sc['mat'], np.where(ay < K['HW'](u) - 0.3, 1.0, g)))
+    if K.get('arch_exact'):                 # wheel-well black on an exact circle just inside the arch lip (no ragged face edge)
+        S = K['SPEC']
+        for ua, R in ((S['FA'], S['ARCH_R'][0]), (S['RA'], S['ARCH_R'][1])):
+            d = np.hypot(u - ua, z - S['AZ']); out.append(('trim_black_satin', np.where(ay < K['HW'](u) - 0.02, d - (R - 0.004), 1.0)))
+    for ic in K.get('insets', []):
+        g = poly2d(ay, z, ic['poly']) - ic.get('r', 0.0) - 0.003      # paint line just outside the wall, on the smooth face
+        out.append((ic['mat'], np.where((u < ic['u'][0]) | (u > ic['u'][1]), 1.0, g)))
+    for tc in K.get('top_cuts', []):        # dict(mat, c=(u, ay), h=(half u, half ay), r, zmin): vents and louvre bays in the hood or deck (seen from above)
+        g = _top_d2(u, ay, tc) - K.get('open_out', -0.002)
+        out.append((tc['mat'], np.where(z < tc.get('zmin', 0.6), 1.0, g)))
     return out
 
 
@@ -177,7 +212,7 @@ def classify(c, n, K):
         for r in K.get('pockets', []):
             if r.get('mat'): m[in_pocket(u, ay, z, K, r)] = r['mat']
     for ua, R in ((S['FA'], S['ARCH_R'][0]), (S['RA'], S['ARCH_R'][1])):
-        d = np.hypot(u - ua, z - S['AZ']); m[(d < R + 0.005) & (ay < K['HW'](u) - 0.02)] = 'trim_black_satin'
+        d = np.hypot(u - ua, z - S['AZ']); m[(d < (R - 0.004 if K.get('arch_exact') else R + 0.005)) & (ay < K['HW'](u) - 0.02)] = 'trim_black_satin'
     m[(nz < -0.5) & (z < 0.42)] = 'underbody'
     return m
 
