@@ -376,7 +376,7 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
         _ratio = np.median(at(P[_nk], rcol), 0) / np.maximum(np.median(C[_nk], 0), 1e-4); _ratio = np.clip(_ratio, 0.8, 1.35) ** float(os.environ.get('V2_MATCHPOW', '0.6'))
         print('v2 skin: body scaled %s to match the scan at the neck' % np.round(_ratio, 3).tolist()); C = C * _ratio[None, :]
     wn = (sstep(at(P, ry) - float(os.environ.get('V2_NECKBLEND', '0.14')), at(P, ry) - 0.005, P[:, 1]) * (rr(P) < 0.11))[:, None]
-    _sat = float(os.environ.get('V2_BODYSAT', '1.10')); _lit = float(os.environ.get('V2_BODYLIGHT', '1.04'))
+    _sat = float(os.environ.get('V2_BODYSAT', '1.10')); _lit = float(os.environ.get('V2_BODYLIGHT', '1.07'))
     _Lm = C.mean(1, keepdims=True); C = (_Lm + (C - _Lm) * _sat) * _lit   # reviewers: body greyer and darker than his face
     C = C * (1 - wn) + at(P, rcol) * wn
     _st = float(os.environ.get('V2_SCANTEX', '0.6'))
@@ -695,9 +695,63 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
     # --- 10. the new body node; the scanned body, hoodie, shorts and neck patches leave the scene ---
     J['materials'].append({'name': 'kid_skin', 'doubleSided': False, 'pbrMetallicRoughness': {'baseColorFactor': [1, 1, 1, 1], 'metallicFactor': 0.0, 'roughnessFactor': 1.0},
                            'extensions': {'KHR_materials_unlit': {}}, 'extras': {'mf_as_painted': True, 'mf_touchup': 'Cohen v2: MakeHuman (CC0) kid base body, his skin tone (Edgar 2026-12-01)'}})
+    _tex = os.environ.get('V2_SKINTEX', '1') == '1' and kw.get('view') is not None
+    if _tex:   # 10a. a real skin texture made from his own scanned skin: the scan's skin detail (cheek, jaw and throat, its
+        # light and shade evened out) is measured, and a seamless tile with the same blotches and grain is grown from it and laid over
+        # the whole body (box-projected, 1 tile per V2_TEXTILE m), so the body is no longer flat next to his photo-lit head
+        from scipy.interpolate import griddata
+        import io
+        from PIL import Image as _Im
+        hy_ = HP[:, 1] - at(HP, ry); t_ = th(HP)
+        sl_ = (hy_ > 0.02) & (hy_ < 0.055) & (rr(HP) < 0.09) & (np.abs(t_) < 1.2) & (HC[:, :3].mean(1) > 0.03)
+        Uq = np.c_[t_[sl_] * at(HP[sl_], rrad), hy_[sl_]]; Cq = np.log(np.maximum(HC[sl_, :3], 1e-3))
+        px = 0.0004; gx = np.arange(Uq[:, 0].min(), Uq[:, 0].max(), px); gy = np.arange(Uq[:, 1].min(), Uq[:, 1].max(), px)
+        GX, GY = np.meshgrid(gx, gy); Im = np.stack([griddata(Uq, Cq[:, c], (GX, GY), method='linear') for c in range(3)], -1)
+        ok_ = np.isfinite(Im).all(-1)
+        # take out the scan's light and shade (anything wider than ~1.5 cm), keep the skin's own detail
+        from scipy.ndimage import gaussian_filter
+        Im0 = np.where(ok_[..., None], Im, 0); wgt = gaussian_filter(ok_.astype(float), 15)
+        low = np.stack([gaussian_filter(Im0[..., c], 15) for c in range(3)], -1) / np.maximum(wgt, 1e-6)[..., None]
+        R_ = np.where(ok_[..., None], Im - low, 0); L_ = R_.mean(-1)
+        sd_ = float(L_[ok_].std()); beta = np.array([np.polyfit(L_[ok_], R_[..., c][ok_], 1)[0] for c in range(3)])
+        # its spectrum (how much blotch at each size), radially averaged
+        Lw = np.where(ok_, L_, 0) * np.outer(np.hanning(L_.shape[0]), np.hanning(L_.shape[1]))
+        F_ = np.abs(np.fft.fft2(Lw)) ** 2; fy = np.fft.fftfreq(L_.shape[0], px); fx = np.fft.fftfreq(L_.shape[1], px)
+        FR = np.hypot(*np.meshgrid(fx, fy)); fb = np.geomspace(20, 1.0 / (2 * px), 18); pw = np.array([F_[(FR >= fb[i]) & (FR < fb[i + 1])].mean() if ((FR >= fb[i]) & (FR < fb[i + 1])).any() else np.nan for i in range(17)])
+        fc = np.sqrt(fb[:-1] * fb[1:]); g_ = np.isfinite(pw) & (pw > 0); slope = np.polyfit(np.log(fc[g_]), np.log(pw[g_]), 1)[0]
+        # the tile: random phases with that spectrum (periodic, so it repeats without a seam), extended to finer pores at the same slope
+        TS = float(os.environ.get('V2_TEXTILE', '0.06')); NPX = int(os.environ.get('V2_TEXPX', '512')); tp = TS / NPX
+        ky = np.fft.fftfreq(NPX, tp); KR = np.hypot(*np.meshgrid(ky, ky)); KR[0, 0] = 1
+        amp = np.exp(0.5 * np.interp(np.log(KR), np.log(fc[g_]), np.log(pw[g_]), left=np.nan, right=np.nan))
+        ext = np.exp(0.5 * (np.log(pw[g_][-1]) + slope * (np.log(KR) - np.log(fc[g_][-1]))))
+        amp = np.where(np.isfinite(amp), amp, np.where(KR > fc[g_][-1], ext * float(os.environ.get('V2_TEXFINE', '0.8')), 0)); amp[0, 0] = 0; amp[KR < 1 / TS * 1.5] = 0
+        rg = np.random.default_rng(16); Z_ = np.real(np.fft.ifft2(amp * np.exp(2j * np.pi * rg.random((NPX, NPX)))))
+        Z_ = Z_ / Z_.std() * sd_ * float(os.environ.get('V2_TEXAMP', '1.5'))
+        # plus the skin's fine grain and pores (finer than the scan could hold; ~0.5 to 1.5 mm), seamless as well
+        _nz = rg.standard_normal((NPX, NPX)); _po = gaussian_filter(_nz, 1.5, mode='wrap') - gaussian_filter(_nz, 5, mode='wrap'); _po /= _po.std()
+        _dots = gaussian_filter((rg.random((NPX, NPX)) < 0.004).astype(float), 1.2, mode='wrap'); _dots /= max(_dots.max(), 1e-6)
+        Z_ = Z_ + float(os.environ.get('V2_TEXPORE', '0.03')) * _po - float(os.environ.get('V2_TEXDOTS', '0.06')) * _dots
+        lvl = float(os.environ.get('V2_TEXLEVEL', '0.78'))
+        TX = np.clip(lvl * np.exp(Z_[..., None] * (beta[None, None, :] / max(beta.mean(), 1e-6))), 0, 1)   # linear, mean about lvl
+        mlin = TX.reshape(-1, 3).mean(0)
+        srgb = np.where(TX <= 0.0031308, 12.92 * TX, 1.055 * TX ** (1 / 2.4) - 0.055)
+        buf_ = io.BytesIO(); _Im.fromarray((np.clip(srgb, 0, 1) * 255 + 0.5).astype(np.uint8)).save(buf_, 'JPEG', quality=92)
+        print('v2 skin texture: from %d scan points, detail %.3f (log), slope %.2f, colour %s; tile %d px over %.0f mm, mean %s'
+              % (int(sl_.sum()), sd_, slope, np.round(beta, 2).tolist(), NPX, TS * 1000, np.round(mlin, 3).tolist()))
+        if os.environ.get('V2_TEXDUMP'): _Im.fromarray((np.clip(srgb, 0, 1) * 255).astype(np.uint8)).save('/tmp/v2_skintex.png')
+        C = C / mlin[None, :]   # the vertex colours carry the tone, the texture only the detail around 1
+        # box projection: each triangle takes the plane its normal faces most; its corners are split from the others' there
+        fn_ = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]); ax_ = np.argmax(np.abs(fn_), 1)
+        key = T * 3 + ax_[:, None]; uk, inv_ = np.unique(key.ravel(), return_inverse=True); src = uk // 3; axv = uk % 3
+        Pq = P[src]; UVq = np.where(axv[:, None] == 0, Pq[:, [2, 1]], np.where(axv[:, None] == 1, Pq[:, [0, 2]], Pq[:, [0, 1]])) / TS + np.array([[0.37, 0.11], [0.73, 0.59], [0.19, 0.83]])[axv]
+        P, N, C, top, tw = P[src], N[src], C[src], top[src], tw[src]; T = inv_.reshape(-1, 3)
+        J.setdefault('images', []).append({'bufferView': kw['view'](buf_.getvalue()), 'mimeType': 'image/jpeg', 'name': 'cohen_skin_detail'})
+        J.setdefault('samplers', []).append({'magFilter': 9729, 'minFilter': 9987, 'wrapS': 10497, 'wrapT': 10497})
+        J.setdefault('textures', []).append({'source': len(J['images']) - 1, 'sampler': len(J['samplers']) - 1})
+        J['materials'][-1]['pbrMetallicRoughness']['baseColorTexture'] = {'index': len(J['textures']) - 1}
     prim = {'attributes': {'POSITION': add(P.astype(np.float32), 'VEC3', 5126, minmax=True, target=34962), 'NORMAL': add(N.astype(np.float32), 'VEC3', 5126, target=34962),
             'COLOR_0': add(np.clip(C, 0, 1).astype(np.float32), 'VEC3', 5126, target=34962), 'JOINTS_0': add(top.astype(np.uint8), 'VEC4', 5121, target=34962),
-            'WEIGHTS_0': add(tw.astype(np.float32), 'VEC4', 5126, target=34962)}, 'indices': add(T.reshape(-1, 1).astype(np.uint32), 'SCALAR', 5125, target=34963), 'material': len(J['materials']) - 1}
+            'WEIGHTS_0': add(tw.astype(np.float32), 'VEC4', 5126, target=34962), **({'TEXCOORD_0': add(UVq.astype(np.float32), 'VEC2', 5126, target=34962)} if _tex else {})}, 'indices': add(T.reshape(-1, 1).astype(np.uint32), 'SCALAR', 5125, target=34963), 'material': len(J['materials']) - 1}
     J['meshes'].append({'name': 'body__kid', 'primitives': [prim]}); nodes.append({'name': 'body__kid', 'mesh': len(J['meshes']) - 1, 'skin': 0}); BODY = len(nodes) - 1
     gone = ('body__base', 'top__', 'bottoms__')
     J['scenes'][0]['nodes'] = [i for i in J['scenes'][0]['nodes'] if not nodes[i].get('name', '').startswith(gone)] + kw.get('extra_nodes', [])
