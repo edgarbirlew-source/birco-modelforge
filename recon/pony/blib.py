@@ -182,14 +182,14 @@ def wheel(name, pos, R, rr, width, style, side, mats=('rubber_tyre', 'rim_metal'
                 d2 = Vector((0, math.cos(ao), math.sin(ao))); t2 = Vector((0, -math.sin(ao), math.cos(ao)))
                 rf = 0.14             # fork radius: a single wide trunk inside it, two thin arms out to the rim
                 if k % 2 == 0:
-                    tp = [Vector((xi, 0, 0)) + d * 0.075 - t * 0.017, Vector((xi, 0, 0)) + d * 0.075 + t * 0.017,
-                          Vector((xi + 0.6 * (xo - xi), 0, 0)) + d * (rf + 0.01) + t * 0.017, Vector((xi + 0.6 * (xo - xi), 0, 0)) + d * (rf + 0.01) - t * 0.017]
+                    tp = [Vector((xi, 0, 0)) + d * 0.075 - t * 0.021, Vector((xi, 0, 0)) + d * 0.075 + t * 0.021,
+                          Vector((xi + 0.6 * (xo - xi), 0, 0)) + d * (rf + 0.01) + t * 0.024, Vector((xi + 0.6 * (xo - xi), 0, 0)) + d * (rf + 0.01) - t * 0.024]
                     tq = [v - Vector((0.035, 0, 0)) for v in tp]; tv = [bm.verts.new(v) for v in tp + tq]
                     for ix in [(0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)]: bm.faces.new([tv[i] for i in ix]).material_index = 1
-                ao = ai + (0.17 if k % 2 else -0.17); d2 = Vector((0, math.cos(ao), math.sin(ao))); t2 = Vector((0, -math.sin(ao), math.cos(ao)))
+                ao = ai + (0.27 if k % 2 else -0.27); d2 = Vector((0, math.cos(ao), math.sin(ao))); t2 = Vector((0, -math.sin(ao), math.cos(ao)))
                 xm = xi + 0.6 * (xo - xi)
-                p = [Vector((xm, 0, 0)) + d * rf - t * 0.009, Vector((xm, 0, 0)) + d * rf + t * 0.009,
-                     Vector((xo, 0, 0)) + d2 * (rr - 0.02) + t2 * 0.010, Vector((xo, 0, 0)) + d2 * (rr - 0.02) - t2 * 0.010]
+                p = [Vector((xm, 0, 0)) + d * rf - t * 0.013, Vector((xm, 0, 0)) + d * rf + t * 0.013,
+                     Vector((xo, 0, 0)) + d2 * (rr - 0.02) + t2 * 0.014, Vector((xo, 0, 0)) + d2 * (rr - 0.02) - t2 * 0.014]
             else:
                 p = [Vector((xi, 0, 0)) + d * 0.075 - t * sw0, Vector((xi, 0, 0)) + d * 0.075 + t * sw0, Vector((xo, 0, 0)) + d * (rr - 0.02) + t * sw1, Vector((xo, 0, 0)) + d * (rr - 0.02) - t * sw1]
             q = [v - Vector((0.035, 0, 0)) for v in p]; vs = [bm.verts.new(v) for v in p + q]
