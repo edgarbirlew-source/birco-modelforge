@@ -290,11 +290,12 @@ const SRC = glbOf([['cactus__lod0__plant', box(0)], ['cactus__lod1__plant', box(
   assert.equal(await ext('../../owner-review/head.glb', { extras: { sha256: '0'.repeat(64) } }), null, 'a changed head file is refused');
   assert.equal(externalFor(pub, null), null);
   // the vote: the maker counts as ready when it understood; two of three needed
-  const v2 = voteOf({ interpreted: { by: 'Claude', understood: 'smooth the neck' }, reviews: [{ by: 'Gemini', agrees: true }, { by: 'OpenAI', agrees: false, note: 'no' }] }, 3);
+  const v2 = voteOf({ interpreted: { by: 'Claude', understood: 'smooth the neck', used: true }, reviews: [{ by: 'Gemini', agrees: true }, { by: 'OpenAI', agrees: false, note: 'no' }] }, 3);
   assert.deepEqual([v2.ready, v2.of, v2.passed], [2, 3, true]);
-  const v1 = voteOf({ interpreted: { by: 'Claude', understood: 'x' }, reviews: [{ by: 'Gemini', agrees: false }, { by: 'OpenAI', error: true }] }, 3);
+  const v1 = voteOf({ interpreted: { by: 'Claude', understood: 'x', used: true }, reviews: [{ by: 'Gemini', agrees: false }, { by: 'OpenAI', error: true }] }, 3);
   assert.deepEqual([v1.ready, v1.passed], [1, false]);
   assert.equal(voteOf({ interpreted: { by: 'Claude', error: 'down' }, reviews: [] }, 3).passed, false);
+  assert.equal(voteOf({ interpreted: { by: 'Claude', understood: 'x', used: false }, reviews: [{ by: 'Gemini', agrees: true }] }, 3).passed, false, 'a maker whose commands did not run is not a ready vote');
   console.log('ok layered model with its separate file: edited, the file kept by reference; resolver stays inside public; 2-of-3 vote');
 }
 console.log('edit-understand tests passed');

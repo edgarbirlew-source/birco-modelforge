@@ -515,7 +515,7 @@ export async function runEdit(source, text, { seamRepair, focus = null, understa
     else if (u) {
       interpreted = { by: u.by, understood: u.understood, commands: u.commands, rebuild: u.rebuild, used: false, original: text, pictures: pictures.length };
       if (u.commands.length) { const alt = plan(u.commands.join('\n'), doc0, focus);
-        if (alt.steps.length && (ask ? score(alt) >= score(pre) : score(alt) > score(pre))) { text = u.commands.join('\n'); pre = alt; interpreted.used = true; } }
+        if (alt.steps.length && (ask ? true : score(alt) > score(pre))) { text = u.commands.join('\n'); pre = alt; interpreted.used = true; } } // a picked reader (or the team's maker) runs its own commands: the plain word reader reads "grey shoes" as "paint everything grey"
     }
   }
   const withMeaning = r => interpreted ? { ...r, interpreted } : r;
