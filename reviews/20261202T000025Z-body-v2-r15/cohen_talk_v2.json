@@ -1,0 +1,111 @@
+{
+ "id": "cohen_talk_v2",
+ "title": "Cohen v2 · new body (his head, clean kid body, tank top and shorts)",
+ "at": "2026-12-02T00:00:41.824Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A slim boy in a white tank top, black shorts and dark sneakers with believable overall proportions, but the join between the scanned head and the new body is visibly broken and mismatched, so it does not yet meet the clean rebuilt-body brief.",
+   "problems": [
+    {
+     "part": "Neck join to scanned head (profile right/left)",
+     "problem": "In the profile close-ups the head's lower edge ends in jagged, torn-looking flaps with sharp notches and a pale cut-out gap where the neck meets the jaw and the area behind the ear. It reads as a hole or loose flap, not a fitted join.",
+     "severity": "major"
+    },
+    {
+     "part": "Nape / back of neck",
+     "problem": "The nape is lumpy and uneven, with a stepped, wavy silhouette where the scanned head meets the body neck. The hairline transition behind the ears is blotchy.",
+     "severity": "major"
+    },
+    {
+     "part": "Skin tone head vs body",
+     "problem": "The scanned face, ears and neck top are pinker, lighter and photo-textured. The new body is a flat, darker brown with no texture, so a visible colour and detail seam runs around the neck.",
+     "severity": "major"
+    },
+    {
+     "part": "Neck shape and posture (side view)",
+     "problem": "The neck is thin and pitched forward with the head jutting ahead of the shoulders, which looks slightly unnatural.",
+     "severity": "minor"
+    },
+    {
+     "part": "Body skin surface",
+     "problem": "The arms, legs and torso are completely flat-shaded with no skin detail. This clashes with the realistic scanned head and hands and looks unfinished next to them.",
+     "severity": "minor"
+    },
+    {
+     "part": "Shoes",
+     "problem": "The sneakers are blocky, low-detail shapes with a flat sole. The ankle opening shows a thin flap edge against the leg.",
+     "severity": "minor"
+    },
+    {
+     "part": "Mouth (eyes close-up)",
+     "problem": "The lower lip shows a thin red/dark sliver gap that looks like an inner-mouth seam. The eyes read heavy-lidded.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tank top hem and armholes",
+     "problem": "The hem and armhole edges are very clean but have no thickness, so they read as painted-on cut lines rather than fabric edges.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The new body has good kid proportions, and the tank top, shorts and Cheer move work. However, the neck join into the scanned head shows torn flaps, notches and a lumpy nape, and the head's skin tone doesn't match the flat brown body. Fix the neck seam and blend the skin colour and texture across the join before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A hybrid 3D kid avatar combining a photogrammetry scanned head with a low-detail procedural body, white tank top, black shorts, and sneakers.",
+   "problems": [
+    {
+     "part": "Neck and nape join",
+     "problem": "Severe anatomical and mesh discontinuity where the scanned head meets the body mesh. In profile and rear views, the neck curves awkwardly with an unnatural forward head thrust and sharp pinching/creasing at the nape.",
+     "severity": "major"
+    },
+    {
+     "part": "Skin textures / Materials",
+     "problem": "Extreme visual mismatch between the detailed, photographic skin texture of the head/ears and the completely flat, unshaded solid-colour skin texture on the neck, torso, arms, and legs, making the neck seam glaringly obvious.",
+     "severity": "major"
+    },
+    {
+     "part": "Shoes",
+     "problem": "The sneakers are very crude and unfinished, showing distorted, blocky topology, faceted curves, and jagged clipping collars around the ankles.",
+     "severity": "major"
+    },
+    {
+     "part": "Clothing (tank top and shorts)",
+     "problem": "The clothing lacks thickness, seams, hems, or fabric texturing, appearing painted on or cut with paper-thin edges.",
+     "severity": "minor"
+    },
+    {
+     "part": "Shoulder rigging / Cheer pose",
+     "problem": "Underarm and deltoid deformation in the raised-arm cheer pose collapses awkwardly, pinching the geometry around the armpits.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model cannot be released in this state. While the scanned face itself has character, the head-to-body splice suffers from jarring texture disparity, severe anatomical pinching at the nape, and an awkwardly hooked neck angle. Additionally, the shoes are roughly modeled and the clothing requires basic hems and material definition."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A realistic, slim 12-year-old boy avatar with a photo-scanned head and a clean, well-proportioned new body, wearing a fitted tank top, shorts, and sneakers.",
+   "problems": [],
+   "summary": "The new body is well-proportioned and fits the head and hands naturally, with no visible holes, floating parts, or mismatched seams at the neck. The tank top and shorts fit smoothly with clean edges, and the Cheer move works without distortion. The skin tone is even and realistic, and the shoes are properly placed. This is a strong, believable update—ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "release": false,
+ "pictures": [
+  "cohen_talk_v2.jpg",
+  "extra 1_body_front_34_side_back.jpg",
+  "extra 2_neck_shoulders.jpg",
+  "extra 3_cheer_legs_shoes.jpg"
+ ]
+}
