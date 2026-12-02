@@ -3801,8 +3801,8 @@
      true
     ],
     [
-     "Release review: 2 of 3 vision APIs ready (Claude 5, Gemini 4, OpenAI 9)",
-     false
+     "Release review NOT passed yet: needs 2 of 3 ready, has 1 (Claude 5, Gemini 4, OpenAI 9 ready)",
+     null
     ],
     [
      "Owner look review on c5",
