@@ -1,0 +1,138 @@
+{
+ "id": "exo_sto_c3",
+ "title": "Supercar (Huracán STO look) candidate c3",
+ "at": "2026-12-02T20:30:10.174Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A purple wedge-shaped track supercar with a big wing, closer to a 90s Diablo/Countach-style concept than a 2022 Huracán STO: most of the listed features are present, but the nose, lamps, roof scoop and wheels do not match the reference.",
+   "problems": [
+    {
+     "part": "Overall proportions / greenhouse",
+     "problem": "The side profile reads as a long, flat 90s wedge. The glasshouse is long and low with a near-straight roofline. The front overhang is long with a pointed, drooping nose. The STO's short cab-forward cabin and tall rear haunches are missing.",
+     "severity": "major"
+    },
+    {
+     "part": "Headlamps",
+     "problem": "The lamps are hexagon/chevron black pods with three white strips, sitting high on the fender corners. They are not the slim, slanted Y-signature lamps of the STO and look like stick-on decals.",
+     "severity": "major"
+    },
+    {
+     "part": "Roof scoop and fin",
+     "problem": "The roof scoop is a small box perched at the rear edge of the roof rather than a large central snorkel. No clear tall, thin fin runs back over the engine cover; there is only a soft hump. The brief specifically asked for both in c3.",
+     "severity": "major"
+    },
+    {
+     "part": "Wheels",
+     "problem": "The wheels are a dense, thin multi-spoke design (about 20 spokes), not ten Y-spoke forged wheels. The yellow calipers are only faintly visible in the side view and hidden in the others.",
+     "severity": "major"
+    },
+    {
+     "part": "Front lower intake",
+     "problem": "The vertical black slats with small round dots read like a cheap radiator grille. The body-colour diagonal blades are thin strips that look applied on top rather than integrated. The splitter is flat and plain.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear deck / wing area surfacing",
+     "problem": "The low rear view shows wavy, lumpy reflections on the engine cover and wing underside, with smeared purple highlights. This suggests uneven normals or faceting where the surface should be smooth.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear wheel-arch flicks",
+     "problem": "The black panels behind the rear wheels and at the rear corners are flat, slab-like extrusions. They look unfinished compared with the sculpted body.",
+     "severity": "minor"
+    },
+    {
+     "part": "Side intake",
+     "problem": "The triangular intake ahead of the rear wheel is a flat black triangle cut into the door/quarter area with little depth. It reads as a decal rather than a deep duct.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tail lamps",
+     "problem": "The tail band is a broad dark-red strip with thin arrow lines at the ends. The STO's slim hexagonal lamp shapes and black rear band are only loosely suggested.",
+     "severity": "minor"
+    },
+    {
+     "part": "Wing posts",
+     "problem": "The posts look grey/white in the top view and appear to pierce the engine cover with no visible mounting base.",
+     "severity": "minor"
+    },
+    {
+     "part": "Mirrors",
+     "problem": "The mirror heads sit on very thin single stalks that barely appear to meet the door/A-pillar. In the front view they look almost detached.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model is clean, closed and colourful, and it carries most of the requested parts: hood vents, fender louvres, engine louvres, side intake, hex grille, twin exhausts, diffuser and wing. However, it does not read as a Huracán STO. The silhouette, headlamps, roof scoop and fin, and wheel design are all off, and some rear surfaces show wavy shading. Fix the proportions, lamps, scoop/fin and wheels before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Lamborghini Huracán STO (stylized track supercar)",
+   "problems": [
+    {
+     "part": "front lower intake",
+     "problem": "Features a row of crude vertical black bars resembling a radiator grille/jail bars, which conflicts with the authentic Huracán STO open aerodynamic front ducting.",
+     "severity": "major"
+    },
+    {
+     "part": "headlights",
+     "problem": "Headlight assemblies are flat, rudimentary geometric blocks with two white diagonal lines rather than recessed lens housings with proper Y-shaped signature DRLs.",
+     "severity": "major"
+    },
+    {
+     "part": "body surfacing / rear quarters",
+     "problem": "Severe topology pinching and surface shading distortion around the triangular lower side intake, door shut line, and rear wheel arch transitions.",
+     "severity": "major"
+    },
+    {
+     "part": "roof scoop and shark fin",
+     "problem": "The roof scoop is an awkward blocky protrusion, and the dorsal shark fin is truncated and poorly integrated into the louvred engine deck rather than extending cleanly along the spine.",
+     "severity": "major"
+    },
+    {
+     "part": "rear wing and mounts",
+     "problem": "The wing uses plain angled support struts instead of proper swan-neck pylons, and the main aerofoil element is overly thick and flat.",
+     "severity": "minor"
+    },
+    {
+     "part": "side air intakes",
+     "problem": "The lower triangular side intake is an abrupt, non-sculpted cut into the sheet metal that causes polygonal creasing around its corners.",
+     "severity": "minor"
+    },
+    {
+     "part": "rear diffuser and taillights",
+     "problem": "Rear diffuser strakes are chunky and slab-sided, while the taillight band is a generic horizontal lightbar lacking authentic STO detailing.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "While the car captures the basic silhouette and colorway of an STO, it suffers from noticeable surface pinching around the flanks, primitive headlight/taillight geometry, an uncharacteristic vertical-slat front grille, and an underdeveloped roof scoop and wing assembly. Requires significant mesh cleanup and detail rework before release."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "This model reads very clearly as a Lamborghini Huracán STO in Viola Pasifae, with accurate proportions, sculpted bodywork, and all major signature features present.",
+   "problems": [],
+   "summary": "This is a strong, clean sculpt that captures the Huracán STO's aggressive, track-focused look. The wedge nose, slim headlamps, deep front intake with body-colour blades, and carbon splitter are all well executed. The louvres, roof scoop, fin, and side intakes are present and correctly shaped, and the rear end has the right diffuser, exhausts, and wing. Wheels and calipers are visible and correct. No major mesh or shading defects are visible, and all parts are well integrated. This model is ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "release": false,
+ "pictures": [
+  "extra 1_f34.jpg",
+  "extra 2_r34.jpg",
+  "extra 3_side.jpg",
+  "extra 4_front.jpg",
+  "extra 5_rlow.jpg",
+  "extra 6_top34.jpg"
+ ]
+}
