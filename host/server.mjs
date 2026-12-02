@@ -23,6 +23,7 @@ import { handleCategories } from './categories.mjs'; // Move to…: put a model 
 import { handleRemoved } from './removed.mjs'; // Delete button: hide a model from the lists, restore from the Archive (files kept)
 import { handleFaceReview } from './face-review.mjs'; // Claude, Gemini and OpenAI review a person avatar's expressions (owner only)
 import { handleReleaseReview } from './release-review.mjs'; // Claude, Gemini and OpenAI review a model before it goes into the game
+import { report as storageReport } from './storage.mjs'; // /api/storage: free space and size per folder on the volume
 import { handleIssues } from './issues.mjs'; // problem reports with screenshots, tied to the model and view // per-part looks (tap a part: colour, finish, see-through, hide), saved apart from geometry
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), 'public');
@@ -171,6 +172,10 @@ async function serveFile(req, res, path, override = null) {
 const HTTP_SERVER = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x'), path = url.pathname;
   if (path === '/healthz') return send(res, 200, 'ok');
+  if (path === '/api/storage' && req.method === 'GET') { // owner only: how full the /data volume is, per folder
+    if (!PASSWORD || !authed(req)) return json(res, 401, { error: 'Sign in first.' });
+    try { return json(res, 200, await storageReport({ fresh: url.searchParams.has('fresh') })); } catch (e) { return json(res, 503, { error: 'Storage report unavailable.' }); }
+  }
   if (path.startsWith('/api/inbox/issues') || path === '/api/issues' || path.startsWith('/api/issues/')) { // problem reports: owner pages, plus the GitHub sync workflow
     if (!PASSWORD && !path.startsWith('/api/inbox/')) return send(res, 503, 'ModelForge is not configured yet (MF_PASSWORD missing).');
     try { return await handleIssues(req, res, url, { json, send, security, authed: r => !!PASSWORD && authed(r), inboxKeyOk: k => !!INBOX_KEY && !!k && same(sign('k:' + k), sign('k:' + INBOX_KEY)) }); }

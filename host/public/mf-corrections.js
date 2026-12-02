@@ -189,6 +189,7 @@
       li.append(el('div',{class:'mfc-panel'},''),out);li.lastChild.previousSibling.append(b);}
      ul.append(li);}
     box.append(el('h4',{},'Checked by'),ul);}
+   if(rep.vote){const v=rep.vote;box.append(el('p',{class:'mfc-vote'},'Vote: '+v.ready+' of '+v.of+' AIs said ready'+(v.by?.length?' ('+v.by.map(x=>(x.ready?'✓ ':'✕ ')+x.by).join(', ')+')':'')+(v.passed?'.':'; two are needed to save a version.')));}
    if(rep.understood?.text){const u=el('p',{class:'mfc-understood'});u.append(el('strong',{},(rep.understood.by?rep.understood.by+' understood: ':'Understood: ')),root.createTextNode(rep.understood.text+(rep.understood.commands?.length?' Ran: '+rep.understood.commands.join('; ')+'.':'')));box.append(u);}
    if(rep.done?.length){box.append(el('h4',{},'Done'));const ul=el('ul',{class:'mfc-done'});for(const d of rep.done){const li=el('li');li.append(el('strong',{},d.step),root.createTextNode(' · '+(d.target||'')+': '+d.result));ul.append(li);}box.append(ul);}
    if(rep.notDone?.length){box.append(el('h4',{},rep.done?.length?'Not done':'Nothing was changed'));const ul=el('ul',{class:'mfc-notdone'});for(const d of rep.notDone){const li=el('li');li.append(el('strong',{},d.step||'Not done'),root.createTextNode(' · “'+(d.text||'').slice(0,120)+'”: '+d.reason));ul.append(li);}box.append(ul);}
@@ -272,7 +273,11 @@
    const body={source:current.source,modelId:current.id,sourceSha256:current.sha256,instructions:field.value.trim(),requestId:uuid||(uuid=crypto.randomUUID()),...(baseId?{baseId}:{})};
    const seq=generation;busy=true;field.disabled=true;mic.disabled=true;stop();resetErr();result.replaceChildren();lastResults=null;info.textContent='Reading your instructions and editing a copy… (a few seconds)';update();
    try{
-    if(tray.count&&!fromIssue){info.textContent='Saving your screenshots…';const iss=await sendReport(current,current,body.instructions,tray,{from:'edit'});fromIssue={id:iss.id};tray.clear();issueNote.hidden=false;issueNote.textContent='Screenshots saved with the problem list'+(iss.images.some(i=>i.hits.length)?' (circled: '+[...new Set(iss.images.flatMap(i=>i.hits.map(h=>nn(h.name))))].join(', ')+')':'')+'.';info.textContent='Reading your instructions and editing a copy… (a few seconds)';}
+    if(tray.count&&!fromIssue){const n=tray.count;info.textContent='Step 1 of 3: saving your '+n+' picture'+(n>1?'s':'')+' with the problem list…';
+     // 2026-12-01: a picture that cannot be saved no longer stops the change; the words still go to the AIs, and the reason is shown
+     try{const iss=await sendReport(current,current,body.instructions,tray,{from:'edit'});fromIssue={id:iss.id};tray.clear();issueNote.hidden=false;issueNote.textContent='Screenshots saved with the problem list'+(iss.images.some(i=>i.hits.length)?' (circled: '+[...new Set(iss.images.flatMap(i=>i.hits.map(h=>nn(h.name))))].join(', ')+')':'')+'.';}
+     catch(e){issueNote.hidden=false;issueNote.textContent='Your pictures could not be saved: '+e.message+' The change is still being made from your words.';}}
+    info.textContent=(fromIssue?'Step 2 of 3: ':'')+(reader==='team'?'Claude is reading your words'+(fromIssue?' and pictures':'')+' and editing a copy, then Gemini and OpenAI check it… (up to a minute)':'Reading your instructions and editing a copy… (up to a minute)');
     if(fromIssue)body.issueId=fromIssue.id;
     if(reader==='all'){
      const names={claude:'Claude',gemini:'Gemini',openai:'OpenAI'},use=Object.keys(names).filter(k=>!have||have[k]!==false);
@@ -294,9 +299,13 @@
     const j=await post('/api/corrections',body);
     if(draftKey===body.source+':'+body.modelId&&uuid===body.requestId){uuid=null;}
     if(seq!==generation)return;
-    const c=j.correction;
-    info.textContent=c.state==='preview_ready'?(c.report?.gatesPassed===false?'Edited copy made, but a check failed (see below). The original is unchanged.':'Edited copy ready. The original is unchanged.'):'Nothing was changed. Here is why:';
-    report(c,result);result.append(actions(c));result.scrollIntoView({block:'start',behavior:'smooth'});
+    const c=j.correction,vt=c.report?.vote;
+    info.textContent=j.saved?.version?'Done: saved as version '+j.saved.version+' ('+vt.ready+' of '+vt.of+' AIs said ready, every check passed). Tap “Show version '+j.saved.version+' now” to see it; “Go back to the original” undoes it.'
+     :c.state==='preview_ready'?(c.report?.gatesPassed===false?'Edited copy made, but a check failed (see below), so it was not saved as a version. The model is unchanged.'
+     :vt&&!vt.passed?'Edited copy made, but only '+vt.ready+' of '+vt.of+' AIs said ready, so it was not saved as a version. Look at it below and accept it yourself if you like it.'
+     :j.saved?.error?'Edited copy ready, but it could not be saved as a version: '+j.saved.error:'Edited copy ready. The model is unchanged until you accept it.'):'Nothing was changed. Here is why:';
+    report(c,result);result.append(actions(c));
+    if(j.saved?.version){const rl=mkButton('Show version '+j.saved.version+' now');rl.onclick=()=>location.reload();result.append(el('div',{class:'mfc-panel'},''));result.lastChild.append(rl);}result.scrollIntoView({block:'start',behavior:'smooth'});
     lastResults={ready:c.state==='preview_ready'&&c.report?.gatesPassed!==false?1:0,total:1};
     }
     if(lastResults.ready)field.value='';

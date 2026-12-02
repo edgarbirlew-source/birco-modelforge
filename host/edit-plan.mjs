@@ -500,9 +500,9 @@ function piecesSteps(list, doc, ctx, protect, done, notDone, cands) {
 /* Run instructions on a copy of the model bytes. Throws EditError for unreadable models. */
 /* ask: the owner picked a reader (Claude, Gemini or OpenAI) for this edit, so it is always asked, even when the word
    reader could do it alone, and its commands are used whenever they do at least as much. */
-export async function runEdit(source, text, { seamRepair, focus = null, understand = null, title = null, pictures = [], ask = false } = {}) {
+export async function runEdit(source, text, { seamRepair, focus = null, understand = null, title = null, pictures = [], ask = false, external = null } = {}) {
   let bytes = source, seamNote = null, interpreted = null;
-  const doc0 = await readGLB(Buffer.from(source));
+  const doc0 = await readGLB(Buffer.from(source), { external });
   let pre = plan(text, doc0, focus), cands0 = null;
   const stray0 = () => cands0 || (cands0 = strayCandidates(doc0));
   // the word reader left something undone, or could not tell which stray piece, or there are pictures to look at: the
@@ -524,7 +524,7 @@ export async function runEdit(source, text, { seamRepair, focus = null, understa
     try { const r = await seamRepair(bytes); bytes = r.bytes; seamNote = { ok: true, text: `open edges ${r.openBefore} → ${r.openAfter}, ${r.trianglesAdded} triangles added` }; }
     catch (e) { seamNote = { ok: false, text: String(e.message || e).slice(0, 220) }; }
   }
-  const doc = await readGLB(Buffer.from(bytes));
+  const doc = await readGLB(Buffer.from(bytes), { external });
   const { steps, skipped, protect, protectNames } = plan(text, doc, focus);
   const done = [], notDone = skipped.filter(s => !(interpreted?.rebuild && s.builder)).map(s => ({ step: 'Not done', text: s.text, reason: s.reason, ...(s.builder ? { builder: true, parts: s.parts || [] } : {}) }));
   if (interpreted?.rebuild) notDone.push({ step: 'Needs a rebuild', text: interpreted.original || text, reason: interpreted.rebuild, builder: true, rebuild: true, parts: [...new Set(skipped.flatMap(s => s.parts || []))] });
@@ -548,7 +548,7 @@ export async function runEdit(source, text, { seamRepair, focus = null, understa
     const blocked = s.parts.filter(p => protect.has(p));
     const parts = s.parts.filter(p => !protect.has(p) && !p.removed);
     if (!parts.length) { notDone.push({ step: LABEL[s.op], text: s.clause, reason: `You asked me to keep ${blocked.map(p => p.name).join(', ')} unchanged, so I left ${blocked.length > 1 ? 'them' : 'it'} alone.` }); continue; }
-    if (parts.some(p => p.skinned) && !['paint', 'remove', 'detail'].includes(s.op)) { notDone.push({ step: LABEL[s.op], text: s.clause, reason: 'This part is rigged for animation; reshaping rigged parts in the app is not available yet. Colour changes and more detail work.' }); continue; }
+    if (parts.some(p => p.skinned) && !['paint', 'remove', 'detail', 'smooth', 'blend', 'round'].includes(s.op)) { notDone.push({ step: LABEL[s.op], text: s.clause, reason: 'This part is rigged for animation; moving, resizing or reshaping rigged parts in the app is not available yet (it would pull the skin off the bones). Smoothing, blending, colour changes and more detail work.' }); continue; }
     let result = null;
     try {
       const geo = ['chop', 'taper', 'rake_rear', 'rake_front', 'round', 'blend', 'scale', 'move'].includes(s.op);
