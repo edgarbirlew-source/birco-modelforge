@@ -1,11 +1,60 @@
-# birco-modelforge: rules for every agent
+# AGENTS.md: BIRCO ModelForge permanent rules
 
-- This is **BIRCO ModelForge**, not the racing game. Never edit `car-game` from here; game changes go through that repo's own PR process.
-- Follow BIRCO Rules of Engagement v1.6 (Drive file `19ZZkIfJN1psU-Swxre4HHefWYvD1qyq_`). Before any BIRCO Drive read/write, read AGENTBRIDGE_CONFIG.txt (`1KlaHn8bhg2Vr75aZCMAv8PLXVFT3_m-h`).
-- Never claim accuracy without a trusted reference. Every parameter carries a provenance status; AI renders are never dimension sources (rule MF-R003).
-- Never overwrite an approved component version. Versions are append-only; approvals bind to a geometry or material hash and only the owner records them.
-- Material edits must never change the geometry hash (MF-R002). Run `tests/studio.test.mjs` before every push.
-- Geometry heavy lifting goes to Blender (separate process). Do not write a new subdivision/boolean kernel.
-- No purchases, paid GPU runs, public publishing or production releases without Edgar's approval.
-- Resume: read `docs/STATUS.md` first.
-- Models: every library model a change adds or alters must pass the Perceptifx model gate (`tools/perceptifx/`, publish-check job `perceptifx-model-gate`). Its rules come from Edgar's verdicts and live in Perceptifx; change them there and sync, never edit the copy here.
+## Project
+- BIRCO ModelForge is a proprietary 3D model/asset platform owned by BIRCO, Inc. Owner and final authority: Edgar Birlew (GitHub `edgarbirlew-source`).
+- Live app: https://modelforge-web-production.up.railway.app (password-gated; the password is in env `MODELFORGE_SITE_PASSWORD`, never print or commit it).
+- First consumer: the Cross Country Chaos game (`car-game` repo). The Gamer bot owns that game code. Never edit it from here.
+- Agents: KATHY (ChatGPT, planner), GROK (coding/orchestration), TOM (Perplexity, research), CLAUDE (manager assistant). Use these names in work orders.
+
+## Tech stack
+- `host/`: Node >=20 ESM web server (`server.mjs`) deployed on Railway (Railpack builder, `/healthz` healthcheck). Persistent volume `modelforge-uploads` is mounted at `/data` (resized to 25 GB on 2026-12-01).
+- `host/public/`: the static web UI (Models, Workbench, Uploads, Sounds, Status), using three.js.
+- In-app AI: Claude (`@anthropic-ai/sdk`), Gemini and OpenAI, used as the editor brain and the 3-reviewer vote.
+- 3D generation: GitHub Actions `app-builds.yml` sends jobs to RunPod Hunyuan3D-2 (textured, faces 300000). Job results go through the `mf-gen-jobs` store.
+- `tools/`: Python/Node build scripts (e.g. `build_cohen_talk.py`, `cohen_body_v2.py`, `publish_check.py`, `release_review.mjs`, `perceptifx/`).
+- `core/`, `schemas/`, `domains/`, `studio/`, `engine/`, `library/`: the shared core, record schemas, domain models, legacy Studio, and the approved library.
+
+## Folder map
+- `host/*.mjs` holds the server routes: builds, gen, issues (Report a problem), corrections/edit-engine (Make the change), rig, say/voice, sounds, storage, build-kits, categories, release-review.
+- `host/test-*.mjs` holds the host test suites.
+- `.github/workflows/`: `publish-check.yml` is the CI (publish-check, host-smoke, trust-tools, perceptifx-model-gate). Also `app-builds.yml`, `app-issues.yml`, `release-review.yml`, `material-repreview.yml`, `phone-screenshots.yml`, `sound-listen.yml`.
+- `reviews/` holds the AI vote outputs; the full ones live on the `release-reviews` branch.
+- `docs/` holds the architecture docs, `MATERIAL_REVIEW.md`, `INTEGRATION_CONTRACT.md`, and the long-form `docs/STATUS.md` history.
+
+## Commands
+- Run locally: `cd host && npm ci && node server.mjs`
+- Host tests: `cd host && npm test` (and the individual `node test-<name>.mjs` suites)
+- Studio test: `node tests/studio.test.mjs studio <three> /tmp/shots`
+- Publish gate: `python tools/publish_check.py`
+- Builds: dispatch `app-builds.yml` (the app does this itself). Never call RunPod directly.
+
+## Workflow
+- Branch, then PR, then wait for CI green on `publish-check`, then merge, then confirm the Railway deploy succeeded and `/healthz` returns 200. The owner granted standing permission to merge and deploy.
+- Checkpoint every work item (one checkpoint file per workstream). Check the live state first and never duplicate a build, PR or kit.
+- Report only what actually reached ModelForge and what is still blocked. Never invent progress.
+- Directions to Edgar: one step per line, one thing at a time.
+
+## Hard constraints
+- **Everything runs inside ModelForge** through its own built-in AI APIs and pipeline. No outside tools for model work. That includes no Blender, which supersedes older docs that mention a Blender worker.
+- **AI vote before the owner:** a model reaches Edgar as finished only after 2 of 3 reviewers (Claude, Gemini, OpenAI) say "ready". Edgar is the last say, not the first.
+- **GPU budget:** $100/month cap, and workers stop at $95. Non-CCC work runs one GPU job at a time. CCC items may go full speed.
+- **Pipeline:** use only `app-builds.yml` with RunPod Hunyuan3D-2 at faces 300000. Every build goes in a category folder.
+- **Append-only:** never overwrite or reopen an approved version. Approvals bind to a hash and only the owner records them. Material edits never change the geometry hash (MF-R002).
+- **Scene kits:** Approve/Deny on each asset.
+- **Work orders:** no sound, and nothing that isn't on the list.
+- **Privacy:** never commit people's photos. Cohen's photos stay off-repo. Never print secrets or keys.
+- **Models gate:** every added or changed library model must pass `perceptifx-model-gate`. Its rules live in Perceptifx; sync them, never edit the copy here.
+- **Material review** follows `docs/MATERIAL_REVIEW.md`: compare the actual exported GLBs in the signed-in app under matched lighting.
+- **Accuracy:** never claim accuracy without a trusted reference. AI renders are never a source of dimensions (MF-R003).
+- No purchases, new paid services, or public releases without Edgar's approval.
+- BIRCO Drive work: read AGENTBRIDGE_CONFIG.txt (`1KlaHn8bhg2Vr75aZCMAv8PLXVFT3_m-h`) first, and follow the Rules of Engagement (`19ZZkIfJN1psU-Swxre4HHefWYvD1qyq_`).
+
+## Resume
+- Read `STATUS.md` (root) first, then `docs/STATUS.md` for the history.
+
+## Deployment & Railway
+- Host: Railway; web server `host/` (`host/railway.json`: Railpack, start `node server.mjs`, healthcheck `/healthz`, restart ON_FAILURE, sleepApplication true). Persistent volume `modelforge-uploads` at `/data`.
+- Voice engine: `voice-engine/Dockerfile` + `voice-engine/railway.json` (DOCKERFILE builder, watch `voice-engine/**`, `/healthz`, 300 s timeout, sleepApplication true).
+- Deploy path (AGENTS.md): branch, PR, CI `publish-check` green, merge, then confirm the Railway deploy succeeded and `/healthz` returns 200.
+- Env var names: MODELFORGE_SITE_PASSWORD, MF_UPLOAD_DIR, MF_PUBLIC_URL, MF_SPEND_CAP_USD, ANTHROPIC_API_KEY, OPENAI_API_KEY, GEMINI_API_KEY, REPLICATE_API_TOKEN, MF_GITHUB_TOKEN, PORT.
+- AI agents: after pushing, check Railway deploy status via CLI/API or GitHub commit checks; never invent deployment settings not listed here.

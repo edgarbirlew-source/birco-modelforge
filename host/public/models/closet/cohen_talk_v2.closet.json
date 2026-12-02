@@ -1,0 +1,70 @@
+{
+ "avatar": "cohen_talk_v2",
+ "note": "Cohen v2 (new body): the tank top, shorts and sneakers are in the model; hair, headwear and glasses are cohen_talk_v1's (his head is the same).",
+ "items": [
+  {
+   "layer": "hair",
+   "id": "bald",
+   "label": "None (bald)",
+   "none": true,
+   "default": false
+  },
+  {
+   "layer": "hair",
+   "id": "beanie",
+   "label": "Beanie",
+   "file": "cohen_talk_v1/hair__beanie.glb",
+   "default": false,
+   "kind": "modelled",
+   "tris": 35611,
+   "fit": false
+  },
+  {
+   "layer": "hair",
+   "id": "buzz",
+   "label": "Buzz cut",
+   "file": "cohen_talk_v1/hair__buzz.glb",
+   "default": false,
+   "kind": "modelled",
+   "tris": 52582,
+   "fit": false
+  },
+  {
+   "layer": "hair",
+   "id": "cap",
+   "label": "Baseball cap",
+   "file": "cohen_talk_v1/hair__cap.glb",
+   "default": false,
+   "kind": "modelled",
+   "tris": 43381,
+   "fit": false
+  },
+  {
+   "id": "none",
+   "layer": "acc",
+   "label": "None",
+   "none": true,
+   "default": true
+  },
+  {
+   "layer": "acc",
+   "id": "glasses",
+   "label": "Glasses",
+   "file": "cohen_talk_v1/acc__glasses.glb",
+   "default": false,
+   "kind": "modelled",
+   "tris": 7716,
+   "fit": false
+  },
+  {
+   "layer": "acc",
+   "id": "sunglasses",
+   "label": "Sunglasses",
+   "file": "cohen_talk_v1/acc__sunglasses.glb",
+   "default": false,
+   "kind": "modelled",
+   "tris": 7716,
+   "fit": false
+  }
+ ]
+}

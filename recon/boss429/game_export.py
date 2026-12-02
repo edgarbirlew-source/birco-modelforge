@@ -8,8 +8,8 @@ everything that carries the maker's name (the game's no-maker-names rule, car-ga
     -> <out_dir>/bigblock69.glb     LOD0  --q=1.0 --qbody=1.2 --game  (about 214k tris, under car-game's 220k cap with modelLo)
     -> <out_dir>/bigblock69_lo.glb  rivals --q=0.6 --qbody=0.75 --game (about 110k)
 
-The v7 "BOSS 429" fender lettering is a Ford word mark, so it is left off the game files unless --decals is given (the game's
-no-maker-names rule; with --decals the decal node is renamed fender_decal, the lettering itself stays).
+The v7 "BOSS 429" fender lettering is brand script on the badge layer. A game file always has that layer removed
+(engine/vehicle/badges.py), including when --decals was passed: the workbench keeps the script, the game file does not.
 
 v6 (shipped 2026-11-28): spec = recon/boss429/v6/spec_boss429_v6.json. To swap in a later version (v7...), run this with that
 version's spec, copy both files over car-game assets/vehicles/bigblock69*.glb and bump modelDate on 74_bigblock_69 in
@@ -53,7 +53,13 @@ def main():
         p = os.path.join(out, f)
         subprocess.run([sys.executable, BUILDER, p, '--car=boss429', *q, '--game', '--spec', spec], check=True,
                        stdout=subprocess.DEVNULL)
-        rename(p); print('wrote', p)
+        # brand script is a badge__ node; take the layer off before the maker-name rename
+        sys.path.insert(0, os.path.abspath(os.path.join(HERE, '..', '..')))
+        from engine.vehicle.badges import strip_file, assert_game_clean
+        strip_file(p, p)
+        rename(p)
+        assert_game_clean(p)
+        print('wrote', p)
 
 
 if __name__ == '__main__':

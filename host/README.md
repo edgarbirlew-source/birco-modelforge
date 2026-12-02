@@ -40,6 +40,15 @@ on the `modelforge-web` service (Railway `set-variables`), waits for the redeplo
 
 ## Problem reports with screenshots (2026-11-26)
 
+**Voice and quick switching (Workbench, 2026-11-29).** A bar over the 3D view has previous / next model, the model's
+name (tap it to find any model by typing; recent ones first) and a big mic. Say "next", "go back", "open the black
+bear", "side view", "make it roar" (plays a move the model has), or a change ("make the tail thinner and paint it brown"). Changes run Edit with instructions
+straight away and only make an edited copy; nothing is saved until Accept. Start with "ask Gemini to ...", "use
+OpenAI ...", "Claude ..." or "all three ..." to pick who reads it; the Edit dialog has the same choice (Auto, Claude,
+Gemini, OpenAI, All three, Team; Team is the default: Claude makes the copy, Gemini and OpenAI check it, and one that disagrees offers its own version in one tap), remembered on the device. "Add more detail" now works on rigged animals too (bone weights and face shapes carried to the new points). All three makes one copy per reader to compare side by side.
+A reader that is not connected or does not answer changes nothing and says why. The browser turns speech into words;
+no audio is recorded or uploaded by ModelForge. Keys on a computer: [ and ] step models, / finds one, M is the mic.
+
 Every model viewer (Models page, Workbench, Paint/lights/views) has **Report a problem** next to Edit with instructions.
 The owner snaps the 3D view or adds pictures (phone screenshots, photos, or paste on a computer; up to 6, shrunk to
 1600 px on the phone), circles the problem with a finger, and writes or dictates a note. A circle drawn on a snapshot
@@ -132,6 +141,29 @@ Type what to make in the Uploads box ("make a buffalo for the forest maps"), pic
 uploaded) and press Upload and build. `builds.mjs` reads the words (Claude via the server's `ANTHROPIC_API_KEY` when set:
 name, kind, typical size, best photo; otherwise a word reader) and queues the build as a model job. The workflow
 `.github/workflows/app-builds.yml` collects it (GitHub identity token, no secret in the app), runs Hunyuan3D-2 on the
-approved RunPod GPU ($10/month cap), scales it to the typical size, keeps a copy on `mf-gen-jobs` (`jobs/app_<id>_a<n>/`)
+approved RunPod GPU ($100/month cap), scales it to the typical size, keeps a copy on `mf-gen-jobs` (`jobs/app_<id>_a<n>/`)
 and posts the GLB back. It then shows under Builds and opens at `/workbench/?model=job-<id>`. The workflow runs hourly;
 with `MF_GITHUB_TOKEN` (actions: write) on the server it starts at once. Test: `node test-builds.mjs`.
+
+### Folders, material masters and auto-rig (2026-11-29)
+
+Three optional `app-builds.yml` inputs, each used with `instruction` (details, and what is real versus stubbed, in
+`docs/BUILD_FOLDERS_MATERIALS_RIG.md`):
+
+- `category`: a folder path such as `PDF 19 Architectural Specialty Interiors/Dental Operatory` (up to 5 levels). It is
+  stored on the build (`folder`) and the Models page lists the top folder as its own category, grouped by sub-folder with a
+  folder picker. Builds without a folder keep the automatic categories (Characters, Vehicles, ...).
+- `material`: e.g. `2k, 0.6 m` (tier 1k/2k/4k and the real-world size of one tile). The build makes a PDF 17 tiling PBR
+  material instead of a model: a seamless albedo on the GPU (`engine/gen3d/gpu/pod_material.py`, SDXL with circular
+  padding, same $100 cap check), then `engine/materials/derive_pbr.py` on the runner derives normal, roughness, metallic, AO
+  and height maps, `material.json` (flags, tile size, tiers, checks) and `preview.glb` (plane + sphere). The Models page
+  shows the preview with Approve / Deny and the map downloads.
+- `rig`: `humanoid`, `quadruped`, `flyer` or `auto`. After the build the runner rigs the model with `rig.mjs` (CPU, no
+  cost) using the extended clips (Jog, Crouch, Jump, Climb, Swim, Combat, Hit, Recovery besides the usual ones), hand
+  sockets and root-motion speeds, and sends `model_rigged.glb` back beside the build.
+
+Builder endpoints (inbox key or the workflow's identity token): `POST /api/inbox/builds/file?id=&f=` (allow-listed rigged
+or material files, checked by type) and `POST /api/inbox/builds/meta?id=` (rig or material summary). Owner endpoint:
+`POST /api/builds/decision` `{id, decision: approve|deny, sha256}`; the hash must be the current file (the rigged copy when
+there is one), so a rebuilt or re-rigged model needs a new decision.
+

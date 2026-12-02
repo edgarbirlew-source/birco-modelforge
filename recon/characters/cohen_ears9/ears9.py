@@ -1,0 +1,138 @@
+# Cohen ear-only revision on the APPROVED v7 head (Edgar 2026-11-29 21:34Z).
+# Baseline = v8/head_geo_c.npz + head_col.npy (re-rendering cohen_head_review_2.jpg from them is pixel-identical).
+# Nothing outside the two ear zones moves: the head is refined (flat midpoint splits, so the surface and paint are
+# unchanged) only around each ear, then each ear is grown out of the SAME surface (no separate shell, so no gap).
+# Each ear is fitted on its own from his photos (no mirroring):
+#   outline + upper root + lobe attachment: traced on his profile photo of that side (cells of an 80 mm gridded crop)
+#   how far it sticks out (angle about the root line): his straight-front photo 11, outer edge of each ear
+#   folds: his own painted ear (photo pixels already on the mesh) high-passed into relief, plus a rolled helix rim
+# Usage: python ears9.py out.npz            (writes V, F, col, eyeV, eyeF, n_base, ear masks)
+import sys, json, numpy as np, cv2, trimesh, open3d as o3d
+from scipy.spatial import cKDTree
+from scipy.sparse import coo_matrix, diags
+O = '/tmp/claude-0/cohen/v8/'; FFULL = None
+sys.path.insert(0, '/tmp/claude-0/cohen/src')
+from hr import FFULL
+G = np.load(O + 'head_geo_c.npz'); V0 = G['V'].copy(); F0 = G['F'].copy(); COL0 = np.load(O + 'head_col.npy')
+nS = int(G['nS']); xa, ya, fw = G['xa'], G['ya'], G['fwd']; NB = len(V0)
+CAM = np.load(O + 'paint_cams.npy', allow_pickle=True).item()
+ANN = json.load(open(__file__.replace('ears9.py', 'ear_trace.json')))
+COLH = np.nan_to_num(COL0[:NB], nan=0.5)                      # head paint (eyes appended after)
+
+# ---- 1. refine around the ears (red-green midpoint splits: conforming, surface unchanged) -------------------------
+def refine(V, F, C, fmask):
+    E = np.sort(np.r_[F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]], 1)
+    split = {tuple(e) for e in np.sort(np.r_[F[fmask][:, [0, 1]], F[fmask][:, [1, 2]], F[fmask][:, [2, 0]]], 1)}
+    keys = sorted(split); mid = {k: len(V) + i for i, k in enumerate(keys)}
+    K = np.array(keys); V = np.r_[V, (V[K[:, 0]] + V[K[:, 1]]) / 2]; C = np.r_[C, (C[K[:, 0]] + C[K[:, 1]]) / 2]
+    out = []
+    for a, b, c in F:
+        m = [mid.get(tuple(sorted(e))) for e in ((a, b), (b, c), (c, a))]
+        n = sum(x is not None for x in m)
+        if n == 0: out.append((a, b, c))
+        elif n == 3: ab, bc, ca = m; out += [(a, ab, ca), (ab, b, bc), (ca, bc, c), (ab, bc, ca)]
+        elif n == 1:
+            i = [x is not None for x in m].index(True); v = (a, b, c); p = m[i]
+            out += [(v[i], p, v[(i + 2) % 3]), (p, v[(i + 1) % 3], v[(i + 2) % 3])]
+        else:
+            i = [x is None for x in m].index(True); v = (a, b, c)        # edge i unsplit: v[i]-v[i+1]
+            p1, p2 = m[(i + 1) % 3], m[(i + 2) % 3]                     # mid of v[i+1]v[i+2], mid of v[i+2]v[i]
+            out += [(v[i], v[(i + 1) % 3], p1), (v[i], p1, p2), (p2, p1, v[(i + 2) % 3])]
+    return V, np.array(out), C
+
+def ear_centre(s): return V0[nS + s] - fw * 0.014 - ya * 0.008
+V, F, C = V0.copy(), F0.copy(), COLH.copy()
+for R_ in (0.034, 0.030):
+    cen = np.r_[[ear_centre(234)], [ear_centre(454)]]
+    fc = V[F].mean(1); d = np.min(np.linalg.norm(fc[:, None] - cen[None], axis=2), 1)
+    V, F, C = refine(V, F, C, d < R_)
+print('refined verts', len(V), 'faces', len(F), '(base', NB, ')')
+mesh = trimesh.Trimesh(V, F, process=False); N = mesh.vertex_normals.copy()
+scene = o3d.t.geometry.RaycastingScene(); scene.add_triangles(o3d.core.Tensor(V.astype(np.float32)), o3d.core.Tensor(F.astype(np.uint32)))
+
+def proj(k, P):
+    R, t = CAM[k]; pc = P @ R.T + t; return pc[:, :2] / pc[:, 2:] * FFULL + [1500, 2000], pc[:, 2]
+def cell2px(k, s, pts):
+    b = np.load(ANN['box_dir'] + 'fbox_%02d_%d.npy' % (k, s)); pts = np.asarray(pts, float)
+    return np.c_[b[0] + pts[:, 0] / 10 * (b[2] - b[0]), b[1] + pts[:, 1] / 10 * (b[3] - b[1])]
+def hit(k, px):
+    R, t = CAM[k]; o = -R.T @ t; d = np.c_[(px - [1500, 2000]) / FFULL, np.ones(len(px))] @ R; d /= np.linalg.norm(d, axis=1, keepdims=True)
+    r = scene.cast_rays(o3d.core.Tensor(np.c_[np.tile(o, (len(px), 1)), d].astype(np.float32)))['t_hit'].numpy()
+    return o[None] + d * r[:, None]
+
+# ---- 2. per-ear fit ---------------------------------------------------------------------------------------------
+Vn = V.copy(); Cn = C.copy(); EARM = np.zeros(len(V)); info = {}
+Lap = None
+for key, s in (('A_234', 234), ('B_454', 454)):
+    a = ANN[key]; k = a['profile_photo']; sg = np.sign((V0[nS + s] - V0[nS + 1]) @ xa); lat = xa * sg
+    poly = cell2px(k, s, a['outline']).astype(np.float32)
+    root = hit(k, cell2px(k, s, [a['upper_root']]))[0]; lobe = hit(k, cell2px(k, s, [a['lobe_attach']]))[0]
+    uv, _ = proj(k, V); R, t = CAM[k]; cc = -R.T @ t
+    facing = ((cc[None] - V) * N).sum(1) > 0
+    side = ((V - V0[nS + 1]) @ xa) * sg > 0.03
+    sd = np.array([cv2.pointPolygonTest(poly, (float(u), float(v)), True) for u, v in uv])     # px, + inside
+    mm_per_px = np.linalg.norm(root - lobe) * 1000 / np.linalg.norm(np.diff(proj(k, np.r_[[root], [lobe]])[0], axis=0))
+    inside = (sd > 0) & facing & side
+    # hinge frame in the (fwd, up) plane: line root->lobe; a = distance behind it, b = along it
+    hz = lambda P: np.c_[(P - root) @ fw, (P - root) @ ya]
+    h2 = hz(lobe[None])[0]; hl = np.linalg.norm(h2); hu = h2 / hl; hn = np.array([hu[1], -hu[0]])   # hn: perpendicular
+    if hn @ np.array([-1.0, 0.0]) < 0: hn = -hn                                                    # hn points backward
+    Q = hz(V); A = Q @ hn; Bp = np.clip(Q @ hu, 0, hl) / hl
+    th = np.radians(a['angle_deg'])
+    surf_lat = lambda P: (P - root) @ lat
+    # flap: rotate the traced (profile) footprint out about the root line, stretched by 1/cos so the profile still matches
+    Pin = np.where(inside)[0]
+    back3 = hn[0] * fw + hn[1] * ya; back3 /= np.linalg.norm(back3)                               # world "behind the hinge"
+    up3 = hu[0] * fw + hu[1] * ya
+    Am = np.clip(A[Pin], 0, None)
+    Hl = np.interp(Bp[Pin], [0, 1], [0.0, float((lobe - root) @ lat)])                            # hinge lateral, root->lobe
+    flap = root[None] + up3[None] * (Q[Pin] @ hu)[:, None] + lat[None] * Hl[:, None] + back3[None] * Am[:, None] \
+        + lat[None] * (Am * np.tan(th))[:, None]
+    # never inside the head
+    flap_lat = (flap - root) @ lat; s_lat = surf_lat(V[Pin]); flap += lat[None] * np.maximum(s_lat + 0.0008 - flap_lat, 0)[:, None]
+    # ramp in from the root line (front of the ear stays on the head)
+    wr = np.clip(Am / a.get('root_ramp_m', 0.005), 0, 1) ** 1.2
+    D = np.zeros((len(V), 3)); D[Pin] = (flap - V[Pin]) * wr[:, None]
+    # relief: his own painted ear, high-passed (bright ridges up, dark bowls down), plus a rolled helix rim
+    L = C @ [0.30, 0.59, 0.11]
+    if Lap is None:
+        E_ = np.r_[F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]; Aj = coo_matrix((np.ones(len(E_)), (E_[:, 0], E_[:, 1])), shape=(len(V),) * 2).tocsr()
+        Aj = ((Aj + Aj.T) > 0).astype(float); Lap = diags(1 / np.maximum(np.asarray(Aj.sum(1)).ravel(), 1)) @ Aj
+    Lb = L.copy()
+    for _ in range(25): Lb = Lap @ Lb
+    rel = np.clip((L - Lb) / 0.06, -1, 1) * a['relief_m']
+    for _ in range(a.get('relief_smooth', 3)): rel = Lap @ rel
+    mmin = sd * mm_per_px / 1000                                         # metres inside the outline
+    rim = a['rim_m'] * np.exp(-((mmin - 0.0022) / 0.0014) ** 2) - a['rim_m'] * 0.6 * np.exp(-((mmin - 0.0055) / 0.0016) ** 2)
+    concha = -a['concha_m'] * np.clip((Lb - L) / 0.05, 0, 1) * np.clip((mmin - 0.004) / 0.004, 0, 1)
+    for _ in range(4): concha = Lap @ concha
+    nflap = lat * np.cos(th) + back3 * np.sin(th)                       # outward normal of the flap
+    D[Pin] += nflap[None] * ((rel + rim + concha)[Pin] * wr)[:, None]
+    # back wall: just outside the outline behind/above the root line, fall from the flap edge to the scalp
+    w_m = a['wall_m']; out = (~inside) & side & (sd < 0) & (-sd * mm_per_px / 1000 < w_m) & (A > 0.002)
+    tree = cKDTree(V[Pin]); dd, j = tree.query(V[out])
+    fall = np.clip(1 - (-sd[out] * mm_per_px / 1000) / w_m, 0, 1) ** 1.5
+    # the back of the ear: wall verts fold in UNDER the rim (to the rim's own position, set 1.5 mm in toward the head), so in
+    # profile they hide behind the ear instead of widening it
+    edge_new = V[Pin][j] + D[Pin][j] - nflap[None] * 0.0015
+    D[out] = (edge_new - V[out]) * fall[:, None]
+    # smooth the displacement (not the surface) a little, root line pinned
+    m = np.zeros(len(V), bool); m[Pin] = True; m[out] = True
+    for _ in range(a['smooth_it']):
+        Ds = Lap @ D; D[m] = 0.5 * D[m] + 0.5 * Ds[m]
+    Vn = Vn + D
+    # colour: keep his paint; hair-dark pixels caught at the rim and the new wall take his ear skin (no colour jump)
+    skin = np.median(C[Pin][(L[Pin] > np.percentile(L[Pin], 40))], 0)
+    hsv = cv2.cvtColor((C[None] * 255).astype(np.uint8), cv2.COLOR_RGB2HSV)[0].astype(float)
+    hairish = np.clip((np.percentile(L[Pin], 30) - L) / 0.08, 0, 1)
+    wc = np.zeros(len(V)); wc[Pin] = hairish[Pin] * np.clip(1 - mmin[Pin] / 0.003, 0, 1) * 0.8; wc[out] = fall * 0.9
+    Cn = Cn * (1 - wc[:, None]) + (skin * np.array([0.93, 0.90, 0.90]))[None] * wc[:, None]
+    EARM[Pin] = 1; EARM[out] = np.maximum(EARM[out], 0.5)
+    info[key] = dict(photo=k, verts=int(len(Pin)), wall=int(out.sum()), mm_per_px=float(mm_per_px), angle=a['angle_deg'],
+                     height_mm=float(np.ptp(V[Pin] @ ya) * 1000), max_out_mm=float(((Vn[Pin] - V[Pin]) @ lat).max() * 1000))
+    print(key, info[key])
+
+np.savez(sys.argv[1], V=Vn, F=F, col=Cn, eyeV=G['eyeV'], eyeF=G['eyeF'], n_base=NB, ear=EARM, V_refined_base=V, info=json.dumps(info))
+# face lock: every baseline vertex outside the ear zones must be bit-identical
+moved = np.linalg.norm(Vn[:NB] - V0, axis=1) > 0
+print('baseline verts moved', int(moved.sum()), 'all inside ear zones:', bool((EARM[:NB][moved] > 0).all()))

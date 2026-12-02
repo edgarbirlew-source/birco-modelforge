@@ -1,0 +1,1451 @@
+{
+"_doc": "Animal library roster: the animals in Edgar's MASTER ANIMAL ASSET LIBRARY work order (2026-11-29), grouped as he listed them, plus the dinosaurs already in the library. The Animal library page uses this only when /animals/registry.json (the registry lane's file) is not there yet. rig = body type for the reusable rig family; match = extra words that link a library model id (cr2_<name>_vN) to the animal.",
+"groups": [
+{
+"id": "primates",
+"label": "Primates"
+},
+{
+"id": "large_cats",
+"label": "Large cats"
+},
+{
+"id": "bears",
+"label": "Bears"
+},
+{
+"id": "canines",
+"label": "Canines and predators"
+},
+{
+"id": "safari",
+"label": "African and safari"
+},
+{
+"id": "north_america",
+"label": "North American and woodland"
+},
+{
+"id": "australia_tropics",
+"label": "Australian and tropical"
+},
+{
+"id": "farm",
+"label": "Farm and domestic"
+},
+{
+"id": "reptiles",
+"label": "Reptiles and amphibians"
+},
+{
+"id": "marine",
+"label": "Marine animals"
+},
+{
+"id": "birds",
+"label": "Birds"
+},
+{
+"id": "small",
+"label": "Insects and small creatures"
+},
+{
+"id": "prehistoric",
+"label": "Dinosaurs and prehistoric"
+}
+],
+"animals": [
+{
+"id": "gorilla",
+"name": "Gorilla",
+"species": "Gorilla gorilla",
+"group": "primates",
+"rig": "primate"
+},
+{
+"id": "orangutan",
+"name": "Orangutan",
+"species": "Pongo pygmaeus",
+"group": "primates",
+"rig": "primate"
+},
+{
+"id": "chimpanzee",
+"name": "Chimpanzee",
+"species": "Pan troglodytes",
+"group": "primates",
+"rig": "primate"
+},
+{
+"id": "baboon",
+"name": "Baboon",
+"species": "Papio anubis",
+"group": "primates",
+"rig": "primate"
+},
+{
+"id": "mandrill",
+"name": "Mandrill",
+"species": "Mandrillus sphinx",
+"group": "primates",
+"rig": "primate"
+},
+{
+"id": "spider_monkey",
+"name": "Spider monkey",
+"species": "Ateles geoffroyi",
+"group": "primates",
+"rig": "primate"
+},
+{
+"id": "capuchin_monkey",
+"name": "Capuchin monkey",
+"species": "Cebus capucinus",
+"group": "primates",
+"rig": "primate"
+},
+{
+"id": "howler_monkey",
+"name": "Howler monkey",
+"species": "Alouatta palliata",
+"group": "primates",
+"rig": "primate"
+},
+{
+"id": "macaque",
+"name": "Macaque",
+"species": "Macaca mulatta",
+"group": "primates",
+"rig": "primate"
+},
+{
+"id": "lemur",
+"name": "Lemur",
+"species": "Lemur catta",
+"group": "primates",
+"rig": "primate"
+},
+{
+"id": "gibbon",
+"name": "Gibbon",
+"species": "Hylobates lar",
+"group": "primates",
+"rig": "primate"
+},
+{
+"id": "lion",
+"name": "Lion",
+"species": "Panthera leo",
+"group": "large_cats",
+"rig": "quadruped"
+},
+{
+"id": "tiger",
+"name": "Tiger",
+"species": "Panthera tigris",
+"group": "large_cats",
+"rig": "quadruped"
+},
+{
+"id": "leopard",
+"name": "Leopard",
+"species": "Panthera pardus",
+"group": "large_cats",
+"rig": "quadruped"
+},
+{
+"id": "cheetah",
+"name": "Cheetah",
+"species": "Acinonyx jubatus",
+"group": "large_cats",
+"rig": "quadruped"
+},
+{
+"id": "jaguar",
+"name": "Jaguar",
+"species": "Panthera onca",
+"group": "large_cats",
+"rig": "quadruped"
+},
+{
+"id": "snow_leopard",
+"name": "Snow leopard",
+"species": "Panthera uncia",
+"group": "large_cats",
+"rig": "quadruped"
+},
+{
+"id": "cougar",
+"name": "Cougar",
+"species": "Puma concolor",
+"group": "large_cats",
+"rig": "quadruped"
+},
+{
+"id": "bobcat",
+"name": "Bobcat",
+"species": "Lynx rufus",
+"group": "large_cats",
+"rig": "quadruped"
+},
+{
+"id": "lynx",
+"name": "Lynx",
+"species": "Lynx lynx",
+"group": "large_cats",
+"rig": "quadruped"
+},
+{
+"id": "grizzly_bear",
+"name": "Grizzly bear",
+"species": "Ursus arctos horribilis",
+"group": "bears",
+"rig": "quadruped",
+"match": [
+"grizzly"
+]
+},
+{
+"id": "black_bear",
+"name": "Black bear",
+"species": "Ursus americanus",
+"group": "bears",
+"rig": "quadruped"
+},
+{
+"id": "polar_bear",
+"name": "Polar bear",
+"species": "Ursus maritimus",
+"group": "bears",
+"rig": "quadruped"
+},
+{
+"id": "giant_panda",
+"name": "Giant panda",
+"species": "Ailuropoda melanoleuca",
+"group": "bears",
+"rig": "quadruped"
+},
+{
+"id": "sloth_bear",
+"name": "Sloth bear",
+"species": "Melursus ursinus",
+"group": "bears",
+"rig": "quadruped"
+},
+{
+"id": "red_panda",
+"name": "Red panda",
+"species": "Ailurus fulgens",
+"group": "bears",
+"rig": "quadruped"
+},
+{
+"id": "gray_wolf",
+"name": "Gray wolf",
+"species": "Canis lupus",
+"group": "canines",
+"rig": "quadruped",
+"match": [
+"wolf",
+"greywolf"
+]
+},
+{
+"id": "arctic_wolf",
+"name": "Arctic wolf",
+"species": "Canis lupus arctos",
+"group": "canines",
+"rig": "quadruped"
+},
+{
+"id": "red_fox",
+"name": "Red fox",
+"species": "Vulpes vulpes",
+"group": "canines",
+"rig": "quadruped"
+},
+{
+"id": "arctic_fox",
+"name": "Arctic fox",
+"species": "Vulpes lagopus",
+"group": "canines",
+"rig": "quadruped"
+},
+{
+"id": "coyote",
+"name": "Coyote",
+"species": "Canis latrans",
+"group": "canines",
+"rig": "quadruped"
+},
+{
+"id": "jackal",
+"name": "Jackal",
+"species": "Lupulella mesomelas",
+"group": "canines",
+"rig": "quadruped"
+},
+{
+"id": "hyena",
+"name": "Hyena",
+"species": "Crocuta crocuta",
+"group": "canines",
+"rig": "quadruped"
+},
+{
+"id": "african_wild_dog",
+"name": "African wild dog",
+"species": "Lycaon pictus",
+"group": "canines",
+"rig": "quadruped"
+},
+{
+"id": "dingo",
+"name": "Dingo",
+"species": "Canis familiaris dingo",
+"group": "canines",
+"rig": "quadruped"
+},
+{
+"id": "african_elephant",
+"name": "African elephant",
+"species": "Loxodonta africana",
+"group": "safari",
+"rig": "quadruped",
+"match": [
+"elephant"
+]
+},
+{
+"id": "asian_elephant",
+"name": "Asian elephant",
+"species": "Elephas maximus",
+"group": "safari",
+"rig": "quadruped"
+},
+{
+"id": "giraffe",
+"name": "Giraffe",
+"species": "Giraffa camelopardalis",
+"group": "safari",
+"rig": "quadruped"
+},
+{
+"id": "zebra",
+"name": "Zebra",
+"species": "Equus quagga",
+"group": "safari",
+"rig": "quadruped"
+},
+{
+"id": "rhinoceros",
+"name": "Rhinoceros",
+"species": "Ceratotherium simum",
+"group": "safari",
+"rig": "quadruped",
+"match": [
+"rhino"
+]
+},
+{
+"id": "hippopotamus",
+"name": "Hippopotamus",
+"species": "Hippopotamus amphibius",
+"group": "safari",
+"rig": "quadruped",
+"match": [
+"hippo"
+]
+},
+{
+"id": "wildebeest",
+"name": "Wildebeest",
+"species": "Connochaetes taurinus",
+"group": "safari",
+"rig": "quadruped"
+},
+{
+"id": "gazelle",
+"name": "Gazelle",
+"species": "Eudorcas thomsonii",
+"group": "safari",
+"rig": "quadruped"
+},
+{
+"id": "impala",
+"name": "Impala",
+"species": "Aepyceros melampus",
+"group": "safari",
+"rig": "quadruped"
+},
+{
+"id": "african_buffalo",
+"name": "African buffalo",
+"species": "Syncerus caffer",
+"group": "safari",
+"rig": "quadruped"
+},
+{
+"id": "warthog",
+"name": "Warthog",
+"species": "Phacochoerus africanus",
+"group": "safari",
+"rig": "quadruped"
+},
+{
+"id": "meerkat",
+"name": "Meerkat",
+"species": "Suricata suricatta",
+"group": "safari",
+"rig": "quadruped"
+},
+{
+"id": "ostrich",
+"name": "Ostrich",
+"species": "Struthio camelus",
+"group": "safari",
+"rig": "bird"
+},
+{
+"id": "okapi",
+"name": "Okapi",
+"species": "Okapia johnstoni",
+"group": "safari",
+"rig": "quadruped"
+},
+{
+"id": "raccoon",
+"name": "Raccoon",
+"species": "Procyon lotor",
+"group": "north_america",
+"rig": "quadruped"
+},
+{
+"id": "beaver",
+"name": "Beaver",
+"species": "Castor canadensis",
+"group": "north_america",
+"rig": "quadruped"
+},
+{
+"id": "river_otter",
+"name": "River otter",
+"species": "Lontra canadensis",
+"group": "north_america",
+"rig": "quadruped",
+"match": [
+"otter"
+]
+},
+{
+"id": "skunk",
+"name": "Skunk",
+"species": "Mephitis mephitis",
+"group": "north_america",
+"rig": "quadruped"
+},
+{
+"id": "squirrel",
+"name": "Squirrel",
+"species": "Sciurus carolinensis",
+"group": "north_america",
+"rig": "quadruped"
+},
+{
+"id": "chipmunk",
+"name": "Chipmunk",
+"species": "Tamias striatus",
+"group": "north_america",
+"rig": "quadruped"
+},
+{
+"id": "rabbit",
+"name": "Rabbit",
+"species": "Sylvilagus floridanus",
+"group": "north_america",
+"rig": "quadruped"
+},
+{
+"id": "hare",
+"name": "Hare",
+"species": "Lepus americanus",
+"group": "north_america",
+"rig": "quadruped"
+},
+{
+"id": "moose",
+"name": "Moose",
+"species": "Alces alces",
+"group": "north_america",
+"rig": "quadruped"
+},
+{
+"id": "elk",
+"name": "Elk",
+"species": "Cervus canadensis",
+"group": "north_america",
+"rig": "quadruped"
+},
+{
+"id": "white_tailed_deer",
+"name": "White-tailed deer",
+"species": "Odocoileus virginianus",
+"group": "north_america",
+"rig": "quadruped",
+"match": [
+"whitetaildeer",
+"whitetail",
+"deer",
+"buck"
+]
+},
+{
+"id": "bison",
+"name": "Bison",
+"species": "Bison bison",
+"group": "north_america",
+"rig": "quadruped"
+},
+{
+"id": "mountain_goat",
+"name": "Mountain goat",
+"species": "Oreamnos americanus",
+"group": "north_america",
+"rig": "quadruped"
+},
+{
+"id": "bighorn_sheep",
+"name": "Bighorn sheep",
+"species": "Ovis canadensis",
+"group": "north_america",
+"rig": "quadruped"
+},
+{
+"id": "badger",
+"name": "Badger",
+"species": "Taxidea taxus",
+"group": "north_america",
+"rig": "quadruped"
+},
+{
+"id": "porcupine",
+"name": "Porcupine",
+"species": "Erethizon dorsatum",
+"group": "north_america",
+"rig": "quadruped"
+},
+{
+"id": "opossum",
+"name": "Opossum",
+"species": "Didelphis virginiana",
+"group": "north_america",
+"rig": "quadruped"
+},
+{
+"id": "groundhog",
+"name": "Groundhog",
+"species": "Marmota monax",
+"group": "north_america",
+"rig": "quadruped"
+},
+{
+"id": "wolverine",
+"name": "Wolverine",
+"species": "Gulo gulo",
+"group": "north_america",
+"rig": "quadruped"
+},
+{
+"id": "armadillo",
+"name": "Armadillo",
+"species": "Dasypus novemcinctus",
+"group": "north_america",
+"rig": "quadruped"
+},
+{
+"id": "kangaroo",
+"name": "Kangaroo",
+"species": "Osphranter rufus",
+"group": "australia_tropics",
+"rig": "biped"
+},
+{
+"id": "wallaby",
+"name": "Wallaby",
+"species": "Notamacropus rufogriseus",
+"group": "australia_tropics",
+"rig": "biped"
+},
+{
+"id": "koala",
+"name": "Koala",
+"species": "Phascolarctos cinereus",
+"group": "australia_tropics",
+"rig": "quadruped"
+},
+{
+"id": "wombat",
+"name": "Wombat",
+"species": "Vombatus ursinus",
+"group": "australia_tropics",
+"rig": "quadruped"
+},
+{
+"id": "tasmanian_devil",
+"name": "Tasmanian devil",
+"species": "Sarcophilus harrisii",
+"group": "australia_tropics",
+"rig": "quadruped"
+},
+{
+"id": "platypus",
+"name": "Platypus",
+"species": "Ornithorhynchus anatinus",
+"group": "australia_tropics",
+"rig": "quadruped"
+},
+{
+"id": "echidna",
+"name": "Echidna",
+"species": "Tachyglossus aculeatus",
+"group": "australia_tropics",
+"rig": "quadruped"
+},
+{
+"id": "sloth",
+"name": "Sloth",
+"species": "Bradypus variegatus",
+"group": "australia_tropics",
+"rig": "quadruped"
+},
+{
+"id": "anteater",
+"name": "Anteater",
+"species": "Myrmecophaga tridactyla",
+"group": "australia_tropics",
+"rig": "quadruped"
+},
+{
+"id": "tapir",
+"name": "Tapir",
+"species": "Tapirus terrestris",
+"group": "australia_tropics",
+"rig": "quadruped"
+},
+{
+"id": "capybara",
+"name": "Capybara",
+"species": "Hydrochoerus hydrochaeris",
+"group": "australia_tropics",
+"rig": "quadruped"
+},
+{
+"id": "pangolin",
+"name": "Pangolin",
+"species": "Smutsia temminckii",
+"group": "australia_tropics",
+"rig": "quadruped"
+},
+{
+"id": "chinchilla",
+"name": "Chinchilla",
+"species": "Chinchilla lanigera",
+"group": "australia_tropics",
+"rig": "quadruped"
+},
+{
+"id": "horse",
+"name": "Horse",
+"species": "Equus caballus",
+"group": "farm",
+"rig": "quadruped"
+},
+{
+"id": "donkey",
+"name": "Donkey",
+"species": "Equus asinus",
+"group": "farm",
+"rig": "quadruped"
+},
+{
+"id": "mule",
+"name": "Mule",
+"species": "Equus asinus x caballus",
+"group": "farm",
+"rig": "quadruped"
+},
+{
+"id": "cow",
+"name": "Cow",
+"species": "Bos taurus",
+"group": "farm",
+"rig": "quadruped"
+},
+{
+"id": "bull",
+"name": "Bull",
+"species": "Bos taurus",
+"group": "farm",
+"rig": "quadruped"
+},
+{
+"id": "pig",
+"name": "Pig",
+"species": "Sus domesticus",
+"group": "farm",
+"rig": "quadruped"
+},
+{
+"id": "sheep",
+"name": "Sheep",
+"species": "Ovis aries",
+"group": "farm",
+"rig": "quadruped"
+},
+{
+"id": "goat",
+"name": "Goat",
+"species": "Capra hircus",
+"group": "farm",
+"rig": "quadruped"
+},
+{
+"id": "llama",
+"name": "Llama",
+"species": "Lama glama",
+"group": "farm",
+"rig": "quadruped"
+},
+{
+"id": "alpaca",
+"name": "Alpaca",
+"species": "Vicugna pacos",
+"group": "farm",
+"rig": "quadruped"
+},
+{
+"id": "camel",
+"name": "Camel",
+"species": "Camelus dromedarius",
+"group": "farm",
+"rig": "quadruped"
+},
+{
+"id": "domestic_cat",
+"name": "Domestic cat",
+"species": "Felis catus",
+"group": "farm",
+"rig": "quadruped",
+"match": [
+"cat"
+]
+},
+{
+"id": "german_shepherd",
+"name": "German shepherd",
+"species": "Canis familiaris",
+"group": "farm",
+"rig": "quadruped"
+},
+{
+"id": "golden_retriever",
+"name": "Golden retriever",
+"species": "Canis familiaris",
+"group": "farm",
+"rig": "quadruped"
+},
+{
+"id": "bulldog",
+"name": "Bulldog",
+"species": "Canis familiaris",
+"group": "farm",
+"rig": "quadruped"
+},
+{
+"id": "labrador",
+"name": "Labrador",
+"species": "Canis familiaris",
+"group": "farm",
+"rig": "quadruped"
+},
+{
+"id": "chicken",
+"name": "Chicken",
+"species": "Gallus gallus domesticus",
+"group": "farm",
+"rig": "bird",
+"match": [
+"hen"
+]
+},
+{
+"id": "rooster",
+"name": "Rooster",
+"species": "Gallus gallus domesticus",
+"group": "farm",
+"rig": "bird"
+},
+{
+"id": "turkey",
+"name": "Turkey",
+"species": "Meleagris gallopavo",
+"group": "farm",
+"rig": "bird"
+},
+{
+"id": "duck",
+"name": "Duck",
+"species": "Anas platyrhynchos",
+"group": "farm",
+"rig": "bird"
+},
+{
+"id": "goose",
+"name": "Goose",
+"species": "Anser anser",
+"group": "farm",
+"rig": "bird"
+},
+{
+"id": "alligator",
+"name": "Alligator",
+"species": "Alligator mississippiensis",
+"group": "reptiles",
+"rig": "reptile"
+},
+{
+"id": "crocodile",
+"name": "Crocodile",
+"species": "Crocodylus niloticus",
+"group": "reptiles",
+"rig": "reptile"
+},
+{
+"id": "komodo_dragon",
+"name": "Komodo dragon",
+"species": "Varanus komodoensis",
+"group": "reptiles",
+"rig": "reptile"
+},
+{
+"id": "iguana",
+"name": "Iguana",
+"species": "Iguana iguana",
+"group": "reptiles",
+"rig": "reptile"
+},
+{
+"id": "chameleon",
+"name": "Chameleon",
+"species": "Chamaeleo calyptratus",
+"group": "reptiles",
+"rig": "reptile"
+},
+{
+"id": "gecko",
+"name": "Gecko",
+"species": "Eublepharis macularius",
+"group": "reptiles",
+"rig": "reptile"
+},
+{
+"id": "bearded_dragon",
+"name": "Bearded dragon",
+"species": "Pogona vitticeps",
+"group": "reptiles",
+"rig": "reptile"
+},
+{
+"id": "cobra",
+"name": "Cobra",
+"species": "Ophiophagus hannah",
+"group": "reptiles",
+"rig": "snake"
+},
+{
+"id": "rattlesnake",
+"name": "Rattlesnake",
+"species": "Crotalus atrox",
+"group": "reptiles",
+"rig": "snake"
+},
+{
+"id": "python",
+"name": "Python",
+"species": "Python bivittatus",
+"group": "reptiles",
+"rig": "snake"
+},
+{
+"id": "anaconda",
+"name": "Anaconda",
+"species": "Eunectes murinus",
+"group": "reptiles",
+"rig": "snake"
+},
+{
+"id": "tortoise",
+"name": "Tortoise",
+"species": "Chelonoidis niger",
+"group": "reptiles",
+"rig": "reptile"
+},
+{
+"id": "sea_turtle",
+"name": "Sea turtle",
+"species": "Chelonia mydas",
+"group": "reptiles",
+"rig": "reptile"
+},
+{
+"id": "box_turtle",
+"name": "Box turtle",
+"species": "Terrapene carolina",
+"group": "reptiles",
+"rig": "reptile"
+},
+{
+"id": "frog",
+"name": "Frog",
+"species": "Lithobates catesbeianus",
+"group": "reptiles",
+"rig": "reptile"
+},
+{
+"id": "toad",
+"name": "Toad",
+"species": "Anaxyrus americanus",
+"group": "reptiles",
+"rig": "reptile"
+},
+{
+"id": "salamander",
+"name": "Salamander",
+"species": "Ambystoma maculatum",
+"group": "reptiles",
+"rig": "reptile"
+},
+{
+"id": "axolotl",
+"name": "Axolotl",
+"species": "Ambystoma mexicanum",
+"group": "reptiles",
+"rig": "reptile"
+},
+{
+"id": "bottlenose_dolphin",
+"name": "Bottlenose dolphin",
+"species": "Tursiops truncatus",
+"group": "marine",
+"rig": "marine_mammal",
+"match": [
+"dolphin"
+]
+},
+{
+"id": "orca",
+"name": "Orca",
+"species": "Orcinus orca",
+"group": "marine",
+"rig": "marine_mammal"
+},
+{
+"id": "humpback_whale",
+"name": "Humpback whale",
+"species": "Megaptera novaeangliae",
+"group": "marine",
+"rig": "marine_mammal"
+},
+{
+"id": "blue_whale",
+"name": "Blue whale",
+"species": "Balaenoptera musculus",
+"group": "marine",
+"rig": "marine_mammal"
+},
+{
+"id": "great_white_shark",
+"name": "Great white shark",
+"species": "Carcharodon carcharias",
+"group": "marine",
+"rig": "fish"
+},
+{
+"id": "hammerhead_shark",
+"name": "Hammerhead shark",
+"species": "Sphyrna mokarran",
+"group": "marine",
+"rig": "fish"
+},
+{
+"id": "tiger_shark",
+"name": "Tiger shark",
+"species": "Galeocerdo cuvier",
+"group": "marine",
+"rig": "fish"
+},
+{
+"id": "stingray",
+"name": "Stingray",
+"species": "Dasyatis americana",
+"group": "marine",
+"rig": "fish"
+},
+{
+"id": "manta_ray",
+"name": "Manta ray",
+"species": "Mobula birostris",
+"group": "marine",
+"rig": "fish"
+},
+{
+"id": "octopus",
+"name": "Octopus",
+"species": "Octopus vulgaris",
+"group": "marine",
+"rig": "tentacled"
+},
+{
+"id": "squid",
+"name": "Squid",
+"species": "Loligo vulgaris",
+"group": "marine",
+"rig": "tentacled"
+},
+{
+"id": "jellyfish",
+"name": "Jellyfish",
+"species": "Aurelia aurita",
+"group": "marine",
+"rig": "tentacled"
+},
+{
+"id": "seahorse",
+"name": "Seahorse",
+"species": "Hippocampus kuda",
+"group": "marine",
+"rig": "fish"
+},
+{
+"id": "clownfish",
+"name": "Clownfish",
+"species": "Amphiprion ocellaris",
+"group": "marine",
+"rig": "fish"
+},
+{
+"id": "tuna",
+"name": "Tuna",
+"species": "Thunnus thynnus",
+"group": "marine",
+"rig": "fish"
+},
+{
+"id": "salmon",
+"name": "Salmon",
+"species": "Salmo salar",
+"group": "marine",
+"rig": "fish"
+},
+{
+"id": "lobster",
+"name": "Lobster",
+"species": "Homarus americanus",
+"group": "marine",
+"rig": "multi_legged"
+},
+{
+"id": "crab",
+"name": "Crab",
+"species": "Callinectes sapidus",
+"group": "marine",
+"rig": "multi_legged"
+},
+{
+"id": "seal",
+"name": "Seal",
+"species": "Phoca vitulina",
+"group": "marine",
+"rig": "marine_mammal"
+},
+{
+"id": "sea_lion",
+"name": "Sea lion",
+"species": "Zalophus californianus",
+"group": "marine",
+"rig": "marine_mammal"
+},
+{
+"id": "walrus",
+"name": "Walrus",
+"species": "Odobenus rosmarus",
+"group": "marine",
+"rig": "marine_mammal"
+},
+{
+"id": "manatee",
+"name": "Manatee",
+"species": "Trichechus manatus",
+"group": "marine",
+"rig": "marine_mammal"
+},
+{
+"id": "sea_otter",
+"name": "Sea otter",
+"species": "Enhydra lutris",
+"group": "marine",
+"rig": "marine_mammal"
+},
+{
+"id": "bald_eagle",
+"name": "Bald eagle",
+"species": "Haliaeetus leucocephalus",
+"group": "birds",
+"rig": "bird",
+"match": [
+"eagle"
+]
+},
+{
+"id": "golden_eagle",
+"name": "Golden eagle",
+"species": "Aquila chrysaetos",
+"group": "birds",
+"rig": "bird"
+},
+{
+"id": "hawk",
+"name": "Hawk",
+"species": "Buteo jamaicensis",
+"group": "birds",
+"rig": "bird"
+},
+{
+"id": "falcon",
+"name": "Falcon",
+"species": "Falco peregrinus",
+"group": "birds",
+"rig": "bird"
+},
+{
+"id": "owl",
+"name": "Owl",
+"species": "Bubo virginianus",
+"group": "birds",
+"rig": "bird"
+},
+{
+"id": "raven",
+"name": "Raven",
+"species": "Corvus corax",
+"group": "birds",
+"rig": "bird"
+},
+{
+"id": "crow",
+"name": "Crow",
+"species": "Corvus brachyrhynchos",
+"group": "birds",
+"rig": "bird"
+},
+{
+"id": "parrot",
+"name": "Parrot",
+"species": "Psittacus erithacus",
+"group": "birds",
+"rig": "bird"
+},
+{
+"id": "macaw",
+"name": "Macaw",
+"species": "Ara macao",
+"group": "birds",
+"rig": "bird"
+},
+{
+"id": "cockatoo",
+"name": "Cockatoo",
+"species": "Cacatua galerita",
+"group": "birds",
+"rig": "bird"
+},
+{
+"id": "toucan",
+"name": "Toucan",
+"species": "Ramphastos toco",
+"group": "birds",
+"rig": "bird"
+},
+{
+"id": "flamingo",
+"name": "Flamingo",
+"species": "Phoenicopterus roseus",
+"group": "birds",
+"rig": "bird"
+},
+{
+"id": "peacock",
+"name": "Peacock",
+"species": "Pavo cristatus",
+"group": "birds",
+"rig": "bird"
+},
+{
+"id": "pelican",
+"name": "Pelican",
+"species": "Pelecanus occidentalis",
+"group": "birds",
+"rig": "bird"
+},
+{
+"id": "penguin",
+"name": "Penguin",
+"species": "Aptenodytes forsteri",
+"group": "birds",
+"rig": "bird"
+},
+{
+"id": "woodpecker",
+"name": "Woodpecker",
+"species": "Dryocopus pileatus",
+"group": "birds",
+"rig": "bird"
+},
+{
+"id": "hummingbird",
+"name": "Hummingbird",
+"species": "Archilochus colubris",
+"group": "birds",
+"rig": "bird"
+},
+{
+"id": "cardinal",
+"name": "Cardinal",
+"species": "Cardinalis cardinalis",
+"group": "birds",
+"rig": "bird"
+},
+{
+"id": "blue_jay",
+"name": "Blue jay",
+"species": "Cyanocitta cristata",
+"group": "birds",
+"rig": "bird"
+},
+{
+"id": "pigeon",
+"name": "Pigeon",
+"species": "Columba livia",
+"group": "birds",
+"rig": "bird"
+},
+{
+"id": "swan",
+"name": "Swan",
+"species": "Cygnus olor",
+"group": "birds",
+"rig": "bird"
+},
+{
+"id": "seagull",
+"name": "Seagull",
+"species": "Larus argentatus",
+"group": "birds",
+"rig": "bird"
+},
+{
+"id": "emu",
+"name": "Emu",
+"species": "Dromaius novaehollandiae",
+"group": "birds",
+"rig": "bird"
+},
+{
+"id": "roadrunner",
+"name": "Roadrunner",
+"species": "Geococcyx californianus",
+"group": "birds",
+"rig": "bird"
+},
+{
+"id": "butterfly",
+"name": "Butterfly",
+"species": "Danaus plexippus",
+"group": "small",
+"rig": "insect"
+},
+{
+"id": "dragonfly",
+"name": "Dragonfly",
+"species": "Anax junius",
+"group": "small",
+"rig": "insect"
+},
+{
+"id": "honeybee",
+"name": "Honeybee",
+"species": "Apis mellifera",
+"group": "small",
+"rig": "insect"
+},
+{
+"id": "bumblebee",
+"name": "Bumblebee",
+"species": "Bombus terrestris",
+"group": "small",
+"rig": "insect"
+},
+{
+"id": "wasp",
+"name": "Wasp",
+"species": "Vespula vulgaris",
+"group": "small",
+"rig": "insect"
+},
+{
+"id": "ant",
+"name": "Ant",
+"species": "Camponotus pennsylvanicus",
+"group": "small",
+"rig": "insect"
+},
+{
+"id": "ladybug",
+"name": "Ladybug",
+"species": "Coccinella septempunctata",
+"group": "small",
+"rig": "insect"
+},
+{
+"id": "grasshopper",
+"name": "Grasshopper",
+"species": "Schistocerca americana",
+"group": "small",
+"rig": "insect"
+},
+{
+"id": "praying_mantis",
+"name": "Praying mantis",
+"species": "Mantis religiosa",
+"group": "small",
+"rig": "insect"
+},
+{
+"id": "beetle",
+"name": "Beetle",
+"species": "Lucanus cervus",
+"group": "small",
+"rig": "insect"
+},
+{
+"id": "firefly",
+"name": "Firefly",
+"species": "Photinus pyralis",
+"group": "small",
+"rig": "insect"
+},
+{
+"id": "caterpillar",
+"name": "Caterpillar",
+"species": "Danaus plexippus larva",
+"group": "small",
+"rig": "insect"
+},
+{
+"id": "tarantula",
+"name": "Tarantula",
+"species": "Aphonopelma chalcodes",
+"group": "small",
+"rig": "multi_legged"
+},
+{
+"id": "scorpion",
+"name": "Scorpion",
+"species": "Hadrurus arizonensis",
+"group": "small",
+"rig": "multi_legged"
+},
+{
+"id": "snail",
+"name": "Snail",
+"species": "Cornu aspersum",
+"group": "small",
+"rig": "snake"
+},
+{
+"id": "earthworm",
+"name": "Earthworm",
+"species": "Lumbricus terrestris",
+"group": "small",
+"rig": "snake"
+},
+{
+"id": "centipede",
+"name": "Centipede",
+"species": "Scolopendra heros",
+"group": "small",
+"rig": "multi_legged"
+},
+{
+"id": "tyrannosaurus_rex",
+"name": "Tyrannosaurus rex",
+"species": "Tyrannosaurus rex",
+"group": "prehistoric",
+"rig": "biped",
+"match": [
+"trex"
+]
+},
+{
+"id": "utahraptor",
+"name": "Utahraptor",
+"species": "Utahraptor ostrommaysi",
+"group": "prehistoric",
+"rig": "biped",
+"match": [
+"raptor"
+]
+},
+{
+"id": "brachiosaurus",
+"name": "Brachiosaurus",
+"species": "Brachiosaurus altithorax",
+"group": "prehistoric",
+"rig": "quadruped",
+"match": [
+"longneck"
+]
+},
+{
+"id": "triceratops",
+"name": "Triceratops",
+"species": "Triceratops horridus",
+"group": "prehistoric",
+"rig": "quadruped",
+"match": [
+"threehorn"
+]
+},
+{
+"id": "stegosaurus",
+"name": "Stegosaurus",
+"species": "Stegosaurus stenops",
+"group": "prehistoric",
+"rig": "quadruped",
+"match": [
+"plateback"
+]
+},
+{
+"id": "pteranodon",
+"name": "Pteranodon",
+"species": "Pteranodon longiceps",
+"group": "prehistoric",
+"rig": "bird",
+"match": [
+"pterosaur"
+]
+}
+]
+}

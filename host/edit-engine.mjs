@@ -38,12 +38,22 @@ function inv(m) {
 const xf = (m, p, i, o, w = 1) => { const x = p[i], y = p[i + 1], z = p[i + 2]; o[i] = m[0] * x + m[4] * y + m[8] * z + m[12] * w; o[i + 1] = m[1] * x + m[5] * y + m[9] * z + m[13] * w; o[i + 2] = m[2] * x + m[6] * y + m[10] * z + m[14] * w; };
 
 /* ---------- GLB read ---------- */
-export async function readGLB(src) {
+/* external: (uri, buffer) => Buffer|null. A layered model (Cohen) keeps some parts in a separate source file named by a
+   buffer uri. With a resolver the editor reads those parts too; writeGLB keeps them pointing at that file (unchanged
+   parts are not copied), so an edit of the body leaves the approved head file alone. */
+export async function readGLB(src, { external = null } = {}) {
   if (!Buffer.isBuffer(src) || src.length > MAX_BYTES || src.length < 28 || src.toString('ascii', 0, 4) !== 'glTF' || src.readUInt32LE(4) !== 2) fail('Edits need a GLB 2 file up to 40 MB.');
   const n = src.readUInt32LE(12); if (src.toString('ascii', 16, 20) !== 'JSON' || 20 + n > src.length) fail('The model file is damaged.');
   const json = JSON.parse(src.toString('utf8', 20, 20 + n));
   const binStart = 20 + n + 8, bin = src.length > binStart ? src.subarray(binStart, binStart + src.readUInt32LE(20 + n)) : Buffer.alloc(0);
-  if ((json.buffers || []).some((b, i) => b.uri && !(json.bufferViews || []).every(v => v.buffer !== i || v.extensions?.EXT_meshopt_compression))) fail('This model keeps data outside the GLB file.');
+  const ext = {};
+  for (const [i, b] of (json.buffers || []).entries()) {
+    if (!b.uri || (json.bufferViews || []).every(v => v.buffer !== i || v.extensions?.EXT_meshopt_compression)) continue;
+    const data = external ? await Promise.resolve(external(b.uri, b)).catch(() => null) : null;
+    if (!Buffer.isBuffer(data) || data.length < (b.byteLength || 0)) { const e = new EditError('This is a layered model built from a separate source file, so Fix it cannot change its shapes in the app.'); e.layered = true; throw e; }
+    ext[i] = data;
+  }
+  const extBuffers = (json.buffers || []).map((b, i) => ext[i] ? { ...b } : null);
   const views = [];
   for (const v of json.bufferViews || []) {
     const x = v.extensions?.EXT_meshopt_compression;
@@ -53,10 +63,11 @@ export async function readGLB(src) {
       MeshoptDecoder.decodeGltfBuffer(out, x.count, x.byteStride, bin.subarray(x.byteOffset || 0, (x.byteOffset || 0) + x.byteLength), x.mode, x.filter || 'NONE');
       if (x.mode === 'ATTRIBUTES') v.byteStride = x.byteStride;
       v._stride = x.byteStride; views.push(out); delete v.extensions.EXT_meshopt_compression; if (!Object.keys(v.extensions).length) delete v.extensions;
-    } else if (v.buffer === 0 || (json.buffers[v.buffer] && !json.buffers[v.buffer].uri)) views.push(bin.subarray(v.byteOffset || 0, (v.byteOffset || 0) + v.byteLength));
+    } else if (ext[v.buffer]) { v._ext = { buffer: v.buffer, byteOffset: v.byteOffset || 0 }; views.push(ext[v.buffer].subarray(v.byteOffset || 0, (v.byteOffset || 0) + v.byteLength)); }
+    else if (v.buffer === 0 || (json.buffers[v.buffer] && !json.buffers[v.buffer].uri)) views.push(bin.subarray(v.byteOffset || 0, (v.byteOffset || 0) + v.byteLength));
     else views.push(null); // meshopt fallback buffer, never referenced after decode
   }
-  const doc = { json, views, added: [] };
+  const doc = { json, views, added: [], extBuffers };
   for (const k of ['extensionsUsed', 'extensionsRequired']) if (json[k]) { json[k] = json[k].filter(e => e !== 'EXT_meshopt_compression'); if (!json[k].length) delete json[k]; }
   buildParts(doc);
   return doc;
@@ -528,18 +539,36 @@ export const OPS = {
     let lv = levels; while (lv > 1 && all + before * (4 ** lv - 1) > maxTris) lv--;
     if (all + before * (4 ** lv - 1) > maxTris) fail(`That would take the model from ${all.toLocaleString('en-US')} to about ${(all + before * 3).toLocaleString('en-US')} triangles, more than the ${maxTris.toLocaleString('en-US')} the app can edit. Name fewer parts.`);
     const crease = Math.cos(35 * Math.PI / 180), out = [];
+    /* where another part sits on this one (lips, eyes and teeth on an animal's body), new points stay on the flat
+       triangle, so the finer surface does not bulge into it */
+    const others = ctx.doc.parts.filter(p => !p.removed && !parts.includes(p)), box = bbox(parts), R = Math.max(0.01, 0.015 * Math.hypot(...box.size)), grid = new Map(), gk = (x, y, z) => x + ',' + y + ',' + z;
+    for (const o of others) for (const q of o.prims) for (let i = 0; i < q.pos.length; i += 3) { const k = gk(Math.floor(q.pos[i] / R), Math.floor(q.pos[i + 1] / R), Math.floor(q.pos[i + 2] / R)); let l = grid.get(k); if (!l) grid.set(k, l = []); l.push(q.pos[i], q.pos[i + 1], q.pos[i + 2]); }
+    const near = grid.size ? (x, y, z) => { const a = Math.floor(x / R), b = Math.floor(y / R), c = Math.floor(z / R);
+      for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (let k = -1; k <= 1; k++) { const l = grid.get(gk(a + i, b + j, c + k)); if (l) for (let n = 0; n < l.length; n += 3) if ((l[n] - x) ** 2 + (l[n + 1] - y) ** 2 + (l[n + 2] - z) ** 2 < R * R) return true; }
+      return false; } : null;
     for (const pt of parts) {
       pt.changed = true; const t0 = tris(pt);
-      for (const p of pt.prims) for (let l = 0; l < lv; l++) subdivide(ctx.doc, p, crease);
+      for (const p of pt.prims) for (let l = 0; l < lv; l++) subdivide(ctx.doc, p, crease, near);
       out.push(`${pt.name} ${t0.toLocaleString('en-US')} → ${tris(pt).toLocaleString('en-US')} triangles`);
     }
     return out.join('; ') + ' (finer curves; original points and sharp edges kept)';
   },
 };
 const SKIP_ATTR = /^(POSITION|NORMAL|TANGENT|JOINTS_\d+|WEIGHTS_\d+)$/;
-function subdivide(doc, p, crease) {
+function subdivide(doc, p, crease, near = null) {
   const P = p.pos, idx = p.idx, nv = P.length / 3, { map } = weld(p, 'pos');
   if (!p.extra) { p.extra = {}; for (const [name, a] of Object.entries(p.p.attributes || {})) if (!SKIP_ATTR.test(name)) { const acc = doc.json.accessors[a]; p.extra[name] = { type: acc.type, data: accessor(doc, a) }; } }
+  /* rigged meshes (2026-11-29, Edgar: "add more polygons and more detail" on the animals): each new point takes the bone
+     weights of the two points it sits between, and the face shapes (morph targets) are split the same way, so the
+     animal still moves, blinks and opens its mouth after the finer mesh */
+  if (p.bones === undefined) { const A = p.p.attributes || {}, sets = [];
+    for (let s = 0; A['JOINTS_' + s] != null && A['WEIGHTS_' + s] != null; s++) sets.push({ j: accessor(doc, A['JOINTS_' + s]), w: accessor(doc, A['WEIGHTS_' + s]) });
+    p.bones = sets.length ? sets : null; }
+  if (p.morphs === undefined) p.morphs = (p.p.targets || []).map(t => Object.fromEntries(Object.entries(t).filter(([n]) => n === 'POSITION' || n === 'NORMAL').map(([n, a]) => [n, Array.from(accessor(doc, a))])));
+  const bones = p.bones ? p.bones.map(x => ({ j: Array.from(x.j), w: Array.from(x.w) })) : null, morphs = p.morphs;
+  const mixBones = (i, k) => { const m = new Map(); for (const x of bones) for (const v of [i, k]) for (let c = 0; c < 4; c++) { const w = x.w[v * 4 + c]; if (w > 0) m.set(x.j[v * 4 + c], (m.get(x.j[v * 4 + c]) || 0) + w / 2); }
+    const top = [...m].sort((a, b) => b[1] - a[1]).slice(0, bones.length * 4), sum = top.reduce((n, t) => n + t[1], 0) || 1;
+    bones.forEach((x, s) => { for (let c = 0; c < 4; c++) { const t = top[s * 4 + c]; x.j.push(t ? t[0] : 0); x.w.push(t ? t[1] / sum : 0); } }); };
   // per welded edge: the far corners of the faces on it, and whether the faces meet at a sharp angle
   const fn = []; for (let t = 0; t < idx.length; t += 3) fn.push(triN(P, idx[t], idx[t + 1], idx[t + 2]));
   const wedge = new Map(), wk = (a, b) => a < b ? a * 4294967296 + b : b * 4294967296 + a;
@@ -550,6 +579,7 @@ function subdivide(doc, p, crease) {
   const point = new Map(); // welded edge -> new position, so both sides of a colour or texture seam get the same point
   const edgePoint = (i, j) => { const k = wk(map[i], map[j]); let q = point.get(k); if (q) return q; const w = wedge.get(k);
     let smooth = w.opp.length === 2; if (smooth) { const [n1, n2] = w.faces.map(f => fn[f]); smooth = n1[0] * n2[0] + n1[1] * n2[1] + n1[2] * n2[2] >= crease; }
+    if (smooth && near && near((P[i * 3] + P[j * 3]) / 2, (P[i * 3 + 1] + P[j * 3 + 1]) / 2, (P[i * 3 + 2] + P[j * 3 + 2]) / 2)) smooth = false;
     q = [0, 1, 2].map(c => smooth ? 0.375 * (P[i * 3 + c] + P[j * 3 + c]) + 0.125 * (P[w.opp[0] * 3 + c] + P[w.opp[1] * 3 + c]) : 0.5 * (P[i * 3 + c] + P[j * 3 + c]));
     point.set(k, q); return q; };
   const mid = new Map(), pos = Array.from(P), flat = Array.from(P), nor = p.nor ? Array.from(p.nor) : null, ex = Object.values(p.extra).map(x => ({ x, d: DIMS[x.type], out: Array.from(x.data) }));
@@ -557,12 +587,15 @@ function subdivide(doc, p, crease) {
     pos.push(...edgePoint(i, j)); for (let c = 0; c < 3; c++) flat.push(0.5 * (P[i * 3 + c] + P[j * 3 + c]));
     if (nor) { const n = [0, 1, 2].map(c => p.nor[i * 3 + c] + p.nor[j * 3 + c]), l = Math.hypot(...n) || 1; nor.push(n[0] / l, n[1] / l, n[2] / l); }
     for (const e of ex) for (let c = 0; c < e.d; c++) e.out.push(0.5 * (e.x.data[i * e.d + c] + e.x.data[j * e.d + c]));
+    if (bones) mixBones(i, j);
+    for (const t of morphs) for (const d of Object.values(t)) for (let c = 0; c < 3; c++) d.push(0.5 * (d[i * 3 + c] + d[j * 3 + c]));
     return v; };
   const ni = [];
   for (let t = 0; t < idx.length; t += 3) { const a = idx[t], b = idx[t + 1], c = idx[t + 2], ab = vert(a, b), bc = vert(b, c), ca = vert(c, a); ni.push(a, ab, ca, ab, b, bc, ca, bc, c, ab, bc, ca); }
   p.pos = Float64Array.from(pos); p.orig = Float64Array.from(flat); p.idx = Uint32Array.from(ni);
   if (nor) { p.nor = Float64Array.from(nor); p.origNor = p.nor.slice(); }
   for (const e of ex) e.x.data = Float64Array.from(e.out);
+  if (bones) p.bones = bones.map(x => ({ j: Float64Array.from(x.j), w: Float64Array.from(x.w) }));
   p.idxChanged = true; p.vertsChanged = true; p.resmooth = true; delete p.fields;
   return nv;
 }
@@ -658,22 +691,32 @@ export function writeGLB(doc) {
       if (p.vertsChanged) { // more points than before: every other per-point attribute is written again at the new count
         for (const [name, x] of Object.entries(p.extra || {})) prim.attributes[name] = addAcc(x.data, x.type);
         delete prim.attributes.TANGENT; // viewers rebuild tangents when a normal map needs them
+        if (p.bones) p.bones.forEach((x, s) => { // joints as whole numbers (glTF requires it), weights as they are
+          const jb = Buffer.from(Uint16Array.from(x.j).buffer); json.accessors.push({ bufferView: addView(jb, 34962), componentType: 5123, count: x.j.length / 4, type: 'VEC4' }); prim.attributes['JOINTS_' + s] = json.accessors.length - 1;
+          prim.attributes['WEIGHTS_' + s] = addAcc(x.w, 'VEC4'); });
       }
-      if (prim.targets) delete prim.targets; // morph targets would no longer line up with the edited shape
+      if (prim.targets && p.vertsChanged && p.morphs?.length === prim.targets.length) // finer mesh: face shapes carried at the new count
+        prim.targets = p.morphs.map(t => Object.fromEntries(Object.entries(t).map(([n, d]) => { const mn = [0, 1, 2].map(c => { let v = Infinity; for (let i = c; i < d.length; i += 3) v = Math.min(v, d[i]); return Math.fround(v); }), mx = [0, 1, 2].map(c => { let v = -Infinity; for (let i = c; i < d.length; i += 3) v = Math.max(v, d[i]); return Math.fround(v); }); return [n, addAcc(d, 'VEC3', n === 'POSITION' ? mn : undefined, n === 'POSITION' ? mx : undefined)]; })));
+      else if (prim.targets) delete prim.targets; // morph targets would no longer line up with the edited shape
     }
   }
   // drop unreferenced views, pack the rest into one buffer
   const used = new Set(); for (const a of json.accessors || []) { if (a.bufferView != null) used.add(a.bufferView); if (a.sparse) { used.add(a.sparse.indices.bufferView); used.add(a.sparse.values.bufferView); } }
   for (const im of json.images || []) if (im.bufferView != null) used.add(im.bufferView);
-  const remap = new Map(), views = [], parts = []; let off = 0;
-  json.bufferViews.forEach((v, i) => { if (!used.has(i)) return; const data = doc.views[i]; if (!data) fail('The model refers to missing data.'); const pad = (4 - off % 4) % 4; if (pad) { parts.push(Buffer.alloc(pad)); off += pad; }
+  const remap = new Map(), views = [], parts = [], keptExt = []; let off = 0;
+  json.bufferViews.forEach((v, i) => { if (!used.has(i)) return; const data = doc.views[i]; if (!data) fail('The model refers to missing data.');
+    if (v._ext && doc.extBuffers?.[v._ext.buffer]) { // still in the layered model's source file: keep pointing at it
+      let k = keptExt.indexOf(v._ext.buffer); if (k < 0) { keptExt.push(v._ext.buffer); k = keptExt.length - 1; }
+      const nv = { buffer: 1 + k, byteOffset: v._ext.byteOffset, byteLength: data.length }; if (v.byteStride) nv.byteStride = v.byteStride; if (v.target) nv.target = v.target; if (v.name) nv.name = v.name;
+      remap.set(i, views.length); views.push(nv); return; }
+    const pad = (4 - off % 4) % 4; if (pad) { parts.push(Buffer.alloc(pad)); off += pad; }
     const nv = { buffer: 0, byteOffset: off, byteLength: data.length }; if (v.byteStride) nv.byteStride = v.byteStride; if (v.target) nv.target = v.target; if (v.name) nv.name = v.name;
     remap.set(i, views.length); views.push(nv); parts.push(data); off += data.length; });
   for (const a of json.accessors || []) { if (a.bufferView != null) a.bufferView = remap.get(a.bufferView); if (a.sparse) { a.sparse.indices.bufferView = remap.get(a.sparse.indices.bufferView); a.sparse.values.bufferView = remap.get(a.sparse.values.bufferView); } }
   for (const im of json.images || []) if (im.bufferView != null) im.bufferView = remap.get(im.bufferView);
   json.bufferViews = views;
   let bin = Buffer.concat(parts); if (bin.length % 4) bin = Buffer.concat([bin, Buffer.alloc(4 - bin.length % 4)]);
-  json.buffers = [{ byteLength: bin.length }];
+  json.buffers = [{ byteLength: bin.length }, ...keptExt.map(b => doc.extBuffers[b])];
   for (const v of views) delete v._stride;
   let js = Buffer.from(JSON.stringify(json)); if (js.length % 4) js = Buffer.concat([js, Buffer.alloc(4 - js.length % 4, 0x20)]);
   const h = Buffer.alloc(20); h.write('glTF'); h.writeUInt32LE(2, 4); h.writeUInt32LE(28 + js.length + bin.length, 8); h.writeUInt32LE(js.length, 12); h.write('JSON', 16);

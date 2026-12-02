@@ -1,0 +1,244 @@
+[
+  {
+    "id": "pdf-02-maples",
+    "bytes": 20812308,
+    "sha256": "5d116b9f14db2db5eb3dae0348c639b234c6f5ab3d4d87e412111347d8f0447a",
+    "khronos": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "members": [
+      {
+        "assetId": "ls-tdec-red-maple",
+        "revision": "108cbc65fc570ff9daf005f2edefa5cfa0b80d1fc5281a08e393c8e60c1d5dd5",
+        "levels": [
+          {
+            "id": "lod0",
+            "sourceSha256": "9e03f6953a769d9c1a7a140773112d321e43ad252eabbc2b541e32cca4a9f812",
+            "node": 1
+          }
+        ]
+      },
+      {
+        "assetId": "ls-tdec-sugar-maple",
+        "revision": "103163ffb5136b893c7a3f79d8172affab30b1129a6c0ec605925ace9f9ebc98",
+        "levels": [
+          {
+            "id": "lod0",
+            "sourceSha256": "057cf4311a9810ba6ba0d26c0d9d7fb802eb4a616fc44ed1257aca4f40e26020",
+            "node": 6
+          }
+        ]
+      },
+      {
+        "assetId": "ls-tdec-silver-maple",
+        "revision": "4b15711e7e8981ea9d766120770bec4d08386a1ca69fe2972260d23dd874f19e",
+        "levels": [
+          {
+            "id": "lod0",
+            "sourceSha256": "808cfdf0c3becdacc0578c9f2788b5a45f1518f224f6470745814727927ee914",
+            "node": 11
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pdf-03-city",
+    "bytes": 6757488,
+    "sha256": "23d0939ad9bc6da44c0a734c17c806c85200c8b62ee17d8df55e44f8c04425e9",
+    "khronos": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "members": [
+      {
+        "assetId": "world-city-glazed-setback-skyscraper",
+        "revision": "09d26456627370b9eec4153596e7818710a73c3b49be3beeaf0df9ecc9cb1977",
+        "levels": [
+          {
+            "id": "lod0",
+            "sourceSha256": "9199f484382c69a48dd5b6bb1ac231c03a6b9c8c7138f7848401b056d71dffd1",
+            "node": 1
+          }
+        ]
+      },
+      {
+        "assetId": "world-city-limestone-office",
+        "revision": "8d8e6b9db9b34c5285848f3e60f987d27eef463a74453803668e5e2c57e2ddeb",
+        "levels": [
+          {
+            "id": "lod0",
+            "sourceSha256": "ed062398514e5270ae00ab2b238e09c846ed06e3a11b9c6089a4b37a3d6e53ce",
+            "node": 24
+          }
+        ]
+      },
+      {
+        "assetId": "world-city-brick-apartment-building",
+        "revision": "27b44d2276edbca9df0a70a77a5d6bf2948ba8cdea28404bf914aec9cd42c193",
+        "levels": [
+          {
+            "id": "lod0",
+            "sourceSha256": "9d21b1e41b28931852c326138bcb76e8e4f092285eebc44441b1845348d9f970",
+            "node": 44
+          }
+        ]
+      },
+      {
+        "assetId": "world-city-art-deco-hotel",
+        "revision": "e9711cbf1d4b51a5fe361163273f89ed70ab1dd587464f6731ccc841a19a63c3",
+        "levels": [
+          {
+            "id": "lod0",
+            "sourceSha256": "189bc47d42e04d66e13e06375cc370ea4c31692660a9d35daa5d7c6305548704",
+            "node": 65
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pdf-02-oaks",
+    "bytes": 32373176,
+    "sha256": "7f62338ca4c42a12d3e892cf8bd9cacfbdd5697f97587a735dac63679274c033",
+    "khronos": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "members": [
+      {
+        "assetId": "ls-tdec-white-oak",
+        "revision": "95814bba21b4bbf0acc51b8ba5996c5fc4600cbe2fecdc9661673bf27339ddb4",
+        "levels": [
+          {
+            "id": "lod0",
+            "sourceSha256": "a1401513a3178637d2877111b3942e3d19b2f0d273d25033fa9261b9b73a2e2a",
+            "node": 1
+          }
+        ]
+      },
+      {
+        "assetId": "ls-tdec-northern-red-oak",
+        "revision": "515e93c7d1d30f23ebaa6fd84c1c9c3fc913ed26468fabc8549db3a804aec9ef",
+        "levels": [
+          {
+            "id": "lod0",
+            "sourceSha256": "4e4645d0a7c6e72d092b9980d3752be123d93c1f2cc2d0614cdacc7cff416dd2",
+            "node": 7
+          }
+        ]
+      },
+      {
+        "assetId": "ls-tdec-live-oak",
+        "revision": "ba0c9a1590a7711f3af27dc91454af518ffe1661e15cadbba54ec22df0c984ac",
+        "levels": [
+          {
+            "id": "lod0",
+            "sourceSha256": "627d4a25b0d54f228934ef022f0cffe88676a4433febfc58d8c436f48402b09c",
+            "node": 13
+          }
+        ]
+      },
+      {
+        "assetId": "ls-tdec-water-oak",
+        "revision": "1df0ef7f4c9262367980593c3bb28b868f711a49867a6ef81e4275c44e1ec599",
+        "levels": [
+          {
+            "id": "lod0",
+            "sourceSha256": "a3cd9a67e1a9588a00e51b956125e10deb9ddf31d64a43562e1ee32971c4e3e2",
+            "node": 19
+          }
+        ]
+      },
+      {
+        "assetId": "ls-tdec-willow-oak",
+        "revision": "5d266cd76a8cbbce5c2be8f2bc4d066c5439589156af9fb61994facb86f1d8de",
+        "levels": [
+          {
+            "id": "lod0",
+            "sourceSha256": "4443e0d902290a0ddec8798d6249116d9dde4088930816f075fc4e14a3c5d88f",
+            "node": 25
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pdf-03-city-02",
+    "bytes": 4150964,
+    "sha256": "c8e73369b92981ae67ad9bdf5d1d316a2e9a52bf26acf5d70869a5017ae9a2d4",
+    "khronos": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "members": [
+      {
+        "assetId": "world-city-urban-shop",
+        "revision": "d6c1d067856fe2e0f3436e79cf53f4ff3985414d98d89217fcd472e8c8cbd40e",
+        "levels": [
+          {
+            "id": "lod0",
+            "sourceSha256": "0efd4860455fd6ca31cc8a6385ccdce2c5ce6eef40efbec5a79a145ce044cfce",
+            "node": 1
+          }
+        ]
+      },
+      {
+        "assetId": "world-city-corner-restaurant",
+        "revision": "a80d6d51306955b1434e1e8108a876105fa5e3183cb008d75c8b3b1f191657db",
+        "levels": [
+          {
+            "id": "lod0",
+            "sourceSha256": "d768b323f650f3a39a760381bfe7073094909719444c228326f7a399178afa6d",
+            "node": 27
+          }
+        ]
+      },
+      {
+        "assetId": "world-city-brick-school",
+        "revision": "a364a5582042293583e770a102672fa39c58edcac251d4d1b050f386b7c1136c",
+        "levels": [
+          {
+            "id": "lod0",
+            "sourceSha256": "5b48e754a28e0892763250c9f0511d3eb523e433409cade1cf0e1bd578ce9e0f",
+            "node": 47
+          }
+        ]
+      },
+      {
+        "assetId": "world-city-urban-hospital",
+        "revision": "a84c11d66a93fa05714d572b4e3a3d758d19edc37de991ef5af8ed0456a89bd1",
+        "levels": [
+          {
+            "id": "lod0",
+            "sourceSha256": "bcc4e9d75efa1c56395fd5a7db143ab8fe78ed4b257779be6d3d43a94c91e884",
+            "node": 67
+          }
+        ]
+      },
+      {
+        "assetId": "world-city-classical-town-hall",
+        "revision": "06a26650e9648ff1b5d41fd3f6d576096e29d366f71669f3c4724274d3910279",
+        "levels": [
+          {
+            "id": "lod0",
+            "sourceSha256": "3fb32fdd3cc0e531a5a8c6670d63ab65156fd67a4fb024c6bc65c65b0df98f01",
+            "node": 90
+          }
+        ]
+      },
+      {
+        "assetId": "world-city-open-deck-parking-garage",
+        "revision": "83473114cd7f5de3250ab68a69bc12714fa086b93e4301bb0146a592b23ba6be",
+        "levels": [
+          {
+            "id": "lod0",
+            "sourceSha256": "5d7af644cb2f5319f47098354b1f72954378513b2c7a2ff4a130caec33a447d3",
+            "node": 113
+          }
+        ]
+      }
+    ]
+  }
+]

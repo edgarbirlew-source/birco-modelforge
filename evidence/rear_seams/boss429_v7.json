@@ -1,0 +1,76 @@
+{
+ "in": "boss429_v7.glb",
+ "out": "/home/claude/work/out_boss429_v7.glb",
+ "spec": {
+  "objects": "body_shell_.*",
+  "lid": {
+   "v0": 1.7,
+   "w": 0.7,
+   "z_rear": 0.872,
+   "r": 0.05
+  },
+  "bumper": {
+   "z": 0.5,
+   "wrap": 0.45
+  }
+ },
+ "paths": {
+  "lid": 1047,
+  "bumper0": 642
+ },
+ "cuts": [
+  {
+   "mesh": "body_shell_deck_lid",
+   "faces_before": 22082,
+   "faces_after": 22369,
+   "blades": 1
+  },
+  {
+   "mesh": "body_shell_quarter_l",
+   "faces_before": 16534,
+   "faces_after": 17330,
+   "blades": 2
+  },
+  {
+   "mesh": "body_shell_quarter_r",
+   "faces_before": 16472,
+   "faces_after": 17235,
+   "blades": 2
+  },
+  {
+   "mesh": "body_shell_roof",
+   "faces_before": 72382,
+   "faces_after": 73675,
+   "blades": 1
+  },
+  {
+   "mesh": "body_shell_tail_panel",
+   "faces_before": 13893,
+   "faces_after": 16393,
+   "blades": 2
+  }
+ ],
+ "paint_meshes": [
+  "body_shell_cowl",
+  "body_shell_deck_lid",
+  "body_shell_door_l",
+  "body_shell_door_r",
+  "body_shell_fender_front_l",
+  "body_shell_fender_front_r",
+  "body_shell_floor_pan",
+  "body_shell_hood",
+  "body_shell_nose_panel",
+  "body_shell_quarter_l",
+  "body_shell_quarter_r",
+  "body_shell_roof",
+  "body_shell_tail_panel"
+ ],
+ "removed_old_lines": [
+  {
+   "mesh": "shut_lines",
+   "faces_before": 8928,
+   "faces_removed": 1952,
+   "rule": "v > 1.670"
+  }
+ ]
+}

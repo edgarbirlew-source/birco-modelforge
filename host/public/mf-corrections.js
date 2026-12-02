@@ -128,6 +128,21 @@
   const mic=mkButton('Use mic'),speechMsg=el('small',{role:'status'}),mics=el('div',{class:'mfc-panel'});
   mic.setAttribute('aria-label','Dictate instructions');mic.setAttribute('aria-pressed','false');
   const stop=dictate(field,mic,speechMsg);
+  /* who reads the words (Edgar 2026-11-29: use the three APIs, each one of them): Auto, one of the three, or all three
+     side by side, each making its own edited copy to compare. The choice is remembered on this device. */
+  const READ=[['team','Team'],['auto','Auto'],['claude','Claude'],['gemini','Gemini'],['openai','OpenAI'],['all','All three']];
+  const readers=el('fieldset',{class:'mfc-readers'}),readHelp=el('small',{class:'mfc-readhelp'});
+  readers.append(el('legend',{},'Who reads it'));
+  let reader='team';try{const v=localStorage.getItem('mf.reader');if(READ.some(r=>r[0]===v))reader=v;}catch(e){} // Edgar 2026-11-29: one makes it, two check it, by default
+  const radios={};
+  for(const [v,t] of READ){const lab=el('label',{class:'mfc-chip'}),r=el('input',{type:'radio',name:'mfc-reader',value:v});r.checked=v===reader;
+   r.onchange=()=>{if(r.checked){reader=v;try{localStorage.setItem('mf.reader',v);}catch(e){}sayReader();}};radios[v]={r,lab};lab.append(r,root.createTextNode(' '+t));readers.append(lab);}
+  let have=null;
+  function sayReader(){const n={claude:'Claude',gemini:'Gemini',openai:'OpenAI'};
+   for(const k of Object.keys(n)){const off=have&&have[k]===false;radios[k].r.disabled=off;radios[k].lab.classList.toggle('off',off);radios[k].lab.title=off?n[k]+' is not connected to ModelForge':'';}
+   readHelp.textContent=reader==='team'?'Team: Claude makes the edited copy, then Gemini and OpenAI check it against your words. If one disagrees, you can make its version with one tap.':reader==='auto'?'Auto: the built-in word reader first, then Claude, Gemini or OpenAI when it needs help.':reader==='all'?'All three: Claude, Gemini and OpenAI each read your words and make their own edited copy. Compare them and accept the one you like.':n[reader]+' reads your words and makes the edited copy.';}
+  function setReader(v){if(!radios[v])return;reader=v;radios[v].r.checked=true;try{localStorage.setItem('mf.reader',v);}catch(e){}sayReader();}
+  sayReader();
   const shotHead=el('h3',{},'Screenshots (optional)'),shotHelp=el('small',{},'Snap the view and circle the problem, then say “fix this”: the change goes to what you circled. Pictures are saved with the model’s problem list.');
   const tray=Tray(()=>{fromIssue=null;issueNote.hidden=true;}),issueNote=el('p',{class:'mfc-base',hidden:''});
   form.addEventListener('paste',e=>tray.paste(e));
@@ -138,12 +153,12 @@
   const versHead=el('h3',{},'Versions'),vers=el('ol',{class:'mfc-versions'});
   const historyHead=el('h3',{},'Earlier edits'),history=el('ol',{'data-mfc-history':''});
   mics.append(mic,speechMsg);buttons.append(save,close);
-  form.append(title,model,explain,baseNote,label,field,mics,shotHead,shotHelp,issueNote,tray.el,info,error,buttons,result,versHead,vers,historyHead,history);
+  form.append(title,model,explain,baseNote,label,field,mics,readers,readHelp,shotHead,shotHelp,issueNote,tray.el,info,error,buttons,result,versHead,vers,historyHead,history);
   root.body.append(form);
   const resetErr=()=>{error.hidden=true;error.textContent='';};
   function err(s){error.textContent=s;error.hidden=false;}
   function update(){save.disabled=busy||!current||!field.value.trim();}
-  let current=null;
+  let current=null,lastResults=null;
   async function query(t){
    const query=new URLSearchParams({source:t.source, modelId:t.id});
    const r=await fetch('/api/corrections?'+query,{credentials:'same-origin',cache:'no-store'});
@@ -158,16 +173,31 @@
   function setBase(id,text){baseId=id;baseLabel=text||'';baseNote.hidden=!id;baseNote.replaceChildren();
    if(id){baseNote.append(root.createTextNode('Next instruction builds on your edited copy ('+baseLabel.slice(0,80)+'). '));const x=mkButton('Start from the current model instead');x.onclick=()=>setBase(null);baseNote.append(x);}
    uuid=null;}
-  function report(r,box){
+  function report(r,box,compact=false){
    box.replaceChildren();const rep=r.report;
    if(!rep){box.append(el('p',{},r.state==='preview_ready'?'Edited copy ready.':'Nothing was changed.'));return;}
-   if(rep.understood?.text){const u=el('p',{class:'mfc-understood'});u.append(el('strong',{},'Understood: '),root.createTextNode(rep.understood.text+(rep.understood.commands?.length?' Ran: '+rep.understood.commands.join('; ')+'.':'')));box.append(u);}
+   if(rep.understood?.error){box.append(el('p',{class:'mfc-error'},rep.understood.error));}
+   if(rep.reviews?.length){const ul=el('ul',{class:'mfc-reviews'});
+    for(const v of rep.reviews){const li=el('li');
+     li.append(el('strong',{},v.error?v.by:v.agrees?'✓ '+v.by+' agrees':'✕ '+v.by+' disagrees'),root.createTextNode(v.error?' did not answer the check.':v.note?': '+v.note:'.'));
+     if(!v.error&&!v.agrees&&v.ai&&r.model){const b=mkButton('Make '+v.by+'’s version'),out=el('div');
+      b.onclick=async()=>{b.disabled=true;b.textContent=v.by+' is making its copy…';
+       try{const j=await post('/api/corrections',{source:r.model.source,modelId:r.model.id,sourceSha256:r.model.sha256,instructions:r.instructions,requestId:crypto.randomUUID(),ai:v.ai});
+        const c=j.correction;b.remove();out.replaceChildren(el('h4',{},v.by+'’s version: '+(c.state==='preview_ready'?(c.report?.gatesPassed===false?'copy made, but a check failed':'edited copy ready'):'nothing changed')));
+        const bx=el('div');report(c,bx,true);out.append(actions(c,v.by),bx);}
+       catch(e){b.disabled=false;b.textContent='Make '+v.by+'’s version';out.textContent=e.message;}};
+      li.append(el('div',{class:'mfc-panel'},''),out);li.lastChild.previousSibling.append(b);}
+     ul.append(li);}
+    box.append(el('h4',{},'Checked by'),ul);}
+   if(rep.vote){const v=rep.vote;box.append(el('p',{class:'mfc-vote'},'Vote: '+v.ready+' of '+v.of+' AIs said ready'+(v.by?.length?' ('+v.by.map(x=>(x.ready?'✓ ':'✕ ')+x.by).join(', ')+')':'')+(v.passed?'.':'; two are needed to save a version.')));}
+   if(rep.understood?.text){const u=el('p',{class:'mfc-understood'});u.append(el('strong',{},(rep.understood.by?rep.understood.by+' understood: ':'Understood: ')),root.createTextNode(rep.understood.text+(rep.understood.commands?.length?' Ran: '+rep.understood.commands.join('; ')+'.':'')));box.append(u);}
    if(rep.done?.length){box.append(el('h4',{},'Done'));const ul=el('ul',{class:'mfc-done'});for(const d of rep.done){const li=el('li');li.append(el('strong',{},d.step),root.createTextNode(' · '+(d.target||'')+': '+d.result));ul.append(li);}box.append(ul);}
    if(rep.notDone?.length){box.append(el('h4',{},rep.done?.length?'Not done':'Nothing was changed'));const ul=el('ul',{class:'mfc-notdone'});for(const d of rep.notDone){const li=el('li');li.append(el('strong',{},d.step||'Not done'),root.createTextNode(' · “'+(d.text||'').slice(0,120)+'”: '+d.reason));ul.append(li);}box.append(ul);}
    if(rep.build){buildCard(rep.build,box);}
    if(rep.builder){box.append(el('p',{class:'mfc-builder'},rep.builder.issueId?'Sent to a builder: what I could not do is saved as problem report '+rep.builder.issueId+' with your words'+(rep.screenshot?' and pictures':'')+'. It is listed under Report a problem for this model and goes to GitHub at the next copy.':rep.builder.error));}
    if(rep.screenshot){box.append(el('p',{class:'mfc-shot'},rep.screenshot.readBy?(rep.screenshot.used?'Screenshot: aimed at what you circled, and ':'Screenshot: ')+rep.screenshot.readBy+' looked at your picture'+(rep.screenshot.pictures>1?'s':'')+' to see what you circled. Saved with the model’s problem list.':rep.screenshot.used?'Screenshot: aimed at what you circled ('+(rep.screenshot.circled.map(nn).join(', ')||'the circled area')+'). Saved with the model’s problem list.':'Screenshot saved with the model’s problem list'+(rep.screenshot.circled?.length?'':' (no picture reader was available, so the words alone chose what to change)')+'.'));}
-   if(rep.checks?.length){box.append(el('h4',{},'Checks'));const ul=el('ul',{class:'mfc-checks'});for(const c of rep.checks){const li=el('li',{class:c.pass===true?'ok':c.pass===false?'bad':'warn'});li.append(el('span',{},c.pass===true?'✓ ':c.pass===false?'✕ ':'… '),root.createTextNode(c.name+(c.detail?' ('+c.detail+')':'')));ul.append(li);}box.append(ul);}
+   if(rep.checks?.length){const ul=el('ul',{class:'mfc-checks'});
+    if(compact){const bad=rep.checks.filter(c=>c.pass===false).length,d=el('details');d.append(el('summary',{},bad?'Checks: '+bad+' failed':'Checks: all passed'),ul);box.append(d);}else box.append(el('h4',{},'Checks'),ul);for(const c of rep.checks){const li=el('li',{class:c.pass===true?'ok':c.pass===false?'bad':'warn'});li.append(el('span',{},c.pass===true?'✓ ':c.pass===false?'✕ ':'… '),root.createTextNode(c.name+(c.detail?' ('+c.detail+')':'')));ul.append(li);}}
    if(rep.size){const n=['width','height','length'],f=v=>(v*100).toFixed(1)+' cm';const diff=rep.size.before.map((v,i)=>Math.abs(v-rep.size.after[i])>0.0005?n[i]+' '+f(v)+' → '+f(rep.size.after[i]):null).filter(Boolean);box.append(el('p',{},diff.length?'Overall size: '+diff.join(', ')+'.':'Overall size unchanged.'));}
   }
   // a rebuild started from here: its progress, and an Open button once the model is back
@@ -180,11 +210,11 @@
    const tick=async()=>{if(!card.isConnected)return;try{const r=await fetch('/api/builds',{credentials:'same-origin',cache:'no-store'});const j=(await r.json()).builds?.find(x=>x.id===b.id);if(j){show(j);if(j.status==='succeeded'||j.status==='failed')return;}}catch{}setTimeout(tick,20000);};
    setTimeout(tick,20000);
   }
-  function actions(r){
+  function actions(r,who=''){
    const acts=el('div',{class:'mfc-panel'});
    const url=String(r.preview?.url||'');
    if(r.state!=='preview_ready'||!PREVIEW.test(url))return acts;
-   const view=mkButton('View edited copy');view.onclick=()=>{const asset={...target};form.close();window.dispatchEvent(new CustomEvent('mf:show-preview',{detail:{url,asset}}));};
+   const view=mkButton(who?'View '+who+'’s copy':'View edited copy');view.onclick=()=>{const asset={...target};form.close();window.dispatchEvent(new CustomEvent('mf:show-preview',{detail:{url,asset,who}}));};
    const more=mkButton('Keep editing this copy');more.onclick=()=>{setBase(r.id,r.chain||r.instructions);field.value='';field.focus();update();};
    const ok=mkButton('Accept as new version');ok.disabled=r.report?.gatesPassed===false;
    if(ok.disabled)ok.title='A check failed, so this copy cannot become a version.';
@@ -228,6 +258,7 @@
    try{
     const j=await query(t);if(seq!==generation||!form.open)return;
     if(j.model.sha256!==t.sha256){info.textContent='';return err('The model changed since you opened the viewer. Reload it, then try again.');}
+    have=j.readers||null;sayReader();
     current=j.model;model.textContent=j.model.title+(j.model.version?' · version '+j.model.version:' · original')+' · '+j.model.sha256.slice(0,8);
     info.textContent='';showVersions(j.versions);showHistory(j.corrections||[]);field.focus();
    }catch(e){if(seq===generation){info.textContent='';err(e.message);}}
@@ -240,23 +271,61 @@
   save.onclick=async()=>{
    if(busy||!current)return;
    const body={source:current.source,modelId:current.id,sourceSha256:current.sha256,instructions:field.value.trim(),requestId:uuid||(uuid=crypto.randomUUID()),...(baseId?{baseId}:{})};
-   const seq=generation;busy=true;field.disabled=true;mic.disabled=true;stop();resetErr();result.replaceChildren();info.textContent='Reading your instructions and editing a copy… (a few seconds)';update();
+   const seq=generation;busy=true;field.disabled=true;mic.disabled=true;stop();resetErr();result.replaceChildren();lastResults=null;info.textContent='Reading your instructions and editing a copy… (a few seconds)';update();
    try{
-    if(tray.count&&!fromIssue){info.textContent='Saving your screenshots…';const iss=await sendReport(current,current,body.instructions,tray,{from:'edit'});fromIssue={id:iss.id};tray.clear();issueNote.hidden=false;issueNote.textContent='Screenshots saved with the problem list'+(iss.images.some(i=>i.hits.length)?' (circled: '+[...new Set(iss.images.flatMap(i=>i.hits.map(h=>nn(h.name))))].join(', ')+')':'')+'.';info.textContent='Reading your instructions and editing a copy… (a few seconds)';}
+    if(tray.count&&!fromIssue){const n=tray.count;info.textContent='Step 1 of 3: saving your '+n+' picture'+(n>1?'s':'')+' with the problem list…';
+     // 2026-12-01: a picture that cannot be saved no longer stops the change; the words still go to the AIs, and the reason is shown
+     try{const iss=await sendReport(current,current,body.instructions,tray,{from:'edit'});fromIssue={id:iss.id};tray.clear();issueNote.hidden=false;issueNote.textContent='Screenshots saved with the problem list'+(iss.images.some(i=>i.hits.length)?' (circled: '+[...new Set(iss.images.flatMap(i=>i.hits.map(h=>nn(h.name))))].join(', ')+')':'')+'.';}
+     catch(e){issueNote.hidden=false;issueNote.textContent='Your pictures could not be saved: '+e.message+' The change is still being made from your words.';}}
+    info.textContent=(fromIssue?'Step 2 of 3: ':'')+(reader==='team'?'Claude is reading your words'+(fromIssue?' and pictures':'')+' and editing a copy, then Gemini and OpenAI check it… (up to a minute)':'Reading your instructions and editing a copy… (up to a minute)');
     if(fromIssue)body.issueId=fromIssue.id;
+    if(reader==='all'){
+     const names={claude:'Claude',gemini:'Gemini',openai:'OpenAI'},use=Object.keys(names).filter(k=>!have||have[k]!==false);
+     info.textContent=use.map(k=>names[k]).join(', ')+' are each reading your words and making a copy… (up to a minute)';
+     const grid=el('div',{class:'mfc-compare'});result.append(grid);
+     const cards=use.map(k=>{const c=el('section',{class:'mfc-card'}),st=el('p',{class:'mfc-cardst'},'Reading…');c.append(el('h4',{},names[k]),st);grid.append(c);return {k,c,st};});
+     const outs=await Promise.all(cards.map(async x=>{try{const j=await post('/api/corrections',{...body,ai:x.k,requestId:crypto.randomUUID()});return {x,c:j.correction};}catch(e){return {x,e};}}));
+     uuid=null;if(seq!==generation)return;
+     let ready=0;
+     for(const o of outs){const {x}=o;if(o.e){x.st.textContent='Did not finish: '+o.e.message;continue;}
+      const c=o.c;if(c.state==='preview_ready'&&c.report?.gatesPassed!==false)ready++;
+      x.st.textContent=c.state==='preview_ready'?(c.report?.gatesPassed===false?'Copy made, but a check failed.':'Edited copy ready.'):'Nothing changed.';
+      const box=el('div');report(c,box,true);x.c.append(actions(c,names[x.k]),box);}
+     info.textContent=ready?ready+' of '+cards.length+' copies are ready. Tap “View edited copy” on each to look, then accept the one you want. Nothing is saved until you accept.':'None of the readers could make that change. See why below.';
+     lastResults={ready,total:cards.length};
+     grid.scrollIntoView({block:'start',behavior:'smooth'});
+    }else{
+    if(reader!=='auto')body.ai=reader;
     const j=await post('/api/corrections',body);
     if(draftKey===body.source+':'+body.modelId&&uuid===body.requestId){uuid=null;}
     if(seq!==generation)return;
-    const c=j.correction;
-    info.textContent=c.state==='preview_ready'?(c.report?.gatesPassed===false?'Edited copy made, but a check failed (see below). The original is unchanged.':'Edited copy ready. The original is unchanged.'):'Nothing was changed. Here is why:';
-    report(c,result);result.append(actions(c));result.scrollIntoView({block:'start',behavior:'smooth'});
-    if(c.state==='preview_ready')field.value='';
+    const c=j.correction,vt=c.report?.vote;
+    info.textContent=j.saved?.version?'Done: saved as version '+j.saved.version+' ('+vt.ready+' of '+vt.of+' AIs said ready, every check passed). Tap “Show version '+j.saved.version+' now” to see it; “Go back to the original” undoes it.'
+     :c.state==='preview_ready'?(c.report?.gatesPassed===false?'Edited copy made, but a check failed (see below), so it was not saved as a version. The model is unchanged.'
+     :vt&&!vt.passed?'Edited copy made, but only '+vt.ready+' of '+vt.of+' AIs said ready, so it was not saved as a version. Look at it below and accept it yourself if you like it.'
+     :j.saved?.error?'Edited copy ready, but it could not be saved as a version: '+j.saved.error:'Edited copy ready. The model is unchanged until you accept it.'):'Nothing was changed. Here is why:';
+    report(c,result);result.append(actions(c));
+    if(j.saved?.version){const rl=mkButton('Show version '+j.saved.version+' now');rl.onclick=()=>location.reload();result.append(el('div',{class:'mfc-panel'},''));result.lastChild.append(rl);}result.scrollIntoView({block:'start',behavior:'smooth'});
+    lastResults={ready:c.state==='preview_ready'&&c.report?.gatesPassed!==false?1:0,total:1};
+    }
+    if(lastResults.ready)field.value='';
     await refresh({source:body.source,id:body.modelId}).catch(()=>null);
    }catch(e){if(seq===generation){info.textContent='';err(e.message);}}
-   finally{busy=false;field.disabled=false;mic.disabled=false;update();}
+   finally{busy=false;field.disabled=false;mic.disabled=false;update();window.dispatchEvent(new CustomEvent('mf:edit-done',{detail:lastResults}));}
   };
   window.addEventListener('pagehide',stop);
-  return {button,form,openWith:(t,issue)=>{open().then(()=>{if(issue){fromIssue={id:issue.id};tray.clear();issueNote.hidden=false;const c=[...new Set(issue.images.flatMap(i=>i.hits.map(h=>nn(h.name))))];issueNote.textContent='Using your problem report from '+when(issue.created)+(issue.images.length?' ('+issue.images.length+' picture'+(issue.images.length>1?'s':'')+(c.length?', circled: '+c.join(', '):'')+')':'')+'.';}});if(t){field.value=t;uuid=null;resetErr();update();field.focus();}}};
+  /* voice: open with the spoken words and make the change straight away (an edited copy only; nothing is saved
+     until Accept). reader: a reader named in the words ("ask Gemini to ...") for this request and the next. */
+  async function say(text,opts={}){
+   if(opts.reader)setReader(opts.reader);
+   if(busy)return false;
+   if(!form.open||!current)await open();
+   if(!current)return false;
+   field.value=String(text||'').slice(0,2400);uuid=null;resetErr();update();
+   if(!field.value.trim())return false;
+   await save.onclick();return true;
+  }
+  return {button,form,say,reopen:()=>{if(!form.open&&target)form.showModal();},openWith:(t,issue)=>{open().then(()=>{if(issue){fromIssue={id:issue.id};tray.clear();issueNote.hidden=false;const c=[...new Set(issue.images.flatMap(i=>i.hits.map(h=>nn(h.name))))];issueNote.textContent='Using your problem report from '+when(issue.created)+(issue.images.length?' ('+issue.images.length+' picture'+(issue.images.length>1?'s':'')+(c.length?', circled: '+c.join(', '):'')+')':'')+'.';}});if(t){field.value=t;uuid=null;resetErr();update();field.focus();}}};
  }
 
  function buildReport(){
@@ -321,6 +390,7 @@
  }
  /* the part panel's “Describe a change…”: open the dialog with the part's name typed in */
  window.mfCorrections={set,sourceSHA,open:t=>{if(dialog&&target)dialog.openWith(t);},
-  openIssue:i=>{if(dialog&&target)dialog.openWith(i.note||'Fix this.',i);},report:()=>{if(reporter&&target)reporter.open();}};
+  openIssue:i=>{if(dialog&&target)dialog.openWith(i.note||'Fix this.',i);},
+  say:(t,o)=>dialog&&target?dialog.say(t,o):Promise.resolve(false),results:()=>{if(dialog&&target)dialog.reopen();},hasModel:()=>!!target,report:()=>{if(reporter&&target)reporter.open();}};
  if(root.readyState==='loading')root.addEventListener('DOMContentLoaded',attachGenerationMic,{once:true});else attachGenerationMic();
 })();

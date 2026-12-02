@@ -5,21 +5,25 @@ import { link, mkdir, readFile, readdir, rename, stat, unlink, writeFile, copyFi
 import { join } from 'node:path';
 import { repairSingleSeam } from './mesh-repair.mjs';
 import { runEdit } from './edit-plan.mjs';
-import { EditError } from './edit-engine.mjs';
-import { understandEdit } from './edit-understand.mjs';
-import { rigModel, isRigRequest, wantsFlip } from './rig.mjs'; // "Rig it": skeleton + moves, saved as a new version like any edit
+import { EditError, readGLB } from './edit-engine.mjs';
+import { understandEdit, checkEdit, teamOf, READERS, readersAvailable } from './edit-understand.mjs';
+import { rigModel, isRigRequest, wantsFlip, standUp, isStandRequest } from './rig.mjs'; // "Rig it": skeleton + moves, saved as a new version like any edit
 import { rebuildFrom } from './builds.mjs';
-import { focusOf, fileForBuilder, picturesOf } from './issues.mjs'; // a screenshot attached to the instruction: what its marks circled
+import { focusOf, fileForBuilder, picturesOf } from './issues.mjs';
+import { FULL_MESSAGE, isFull } from './storage.mjs'; // a screenshot attached to the instruction: what its marks circled
 
 const DIR = process.env.MF_CORRECTIONS_DIR || '/data/corrections';
 const GEN = process.env.MF_GEN_DIR || '/data/gen';
 const ID = /^[a-z0-9][a-z0-9_-]{0,79}$/i;
 const RUN = /^\d{8}T\d{6}Z-[a-f0-9]{6}$/;
+const UP = /^[0-9TZ-]+_[A-Za-z0-9._-]{1,180}\.glb$/i; // a .glb uploaded on the Uploads screen (stored name)
+const UPLOADS = () => process.env.MF_UPLOAD_DIR || '/data/uploads';
 const UUID = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
 const DATE_LIMIT = 150;
 const MAX_BYTES = 30000;
 const shaMemo = new Map();
-let activeRepair = false;
+let activeRepair = 0; // edits running now; up to three at once so "All three" readers can run side by side
+const MAX_EDITS = 3;
 async function jsonFile(file) { return JSON.parse(await readFile(file, 'utf8')); }
 async function modelSHA(file) {
   const st = await stat(file);
@@ -35,28 +39,31 @@ async function modelSHA(file) {
 }
 
 export async function findModel(root, source, id) {
-  let file, title, kind = '';
+  let file, title, kind = '', served = null;
   if (source === 'library' && ID.test(id)) {
     const catalog = await jsonFile(join(root, 'models/library.json'));
     const item = catalog.models.find(m => m.id === id);
     if (!item || !/^data\/[a-z0-9][a-z0-9_.-]{0,90}\.glb$/i.test(item.glb)) return null;
-    file = join(root, 'models', item.glb); title = item.title; kind = item.kind || '';
+    file = join(root, 'models', item.glb); title = item.title; kind = item.kind || ''; served = '/models/' + item.glb;
   } else if (source === 'workbench' && ID.test(id)) {
     // A model explicitly offered by the production vehicle viewer, not an arbitrary upload.
     const html = await readFile(join(root, 'workbench/gt40.html'), 'utf8');
     const opt = Array.from(html.matchAll(/<option value="([a-z0-9_]+)">([^<]+)<\/option>/gi)).find(m => m[1] === id);
     if (!opt || !/^gt40_/.test(id)) return null;
-    file = join(root, 'workbench/data', id + '.glb'); title = opt[2];
+    file = join(root, 'workbench/data', id + '.glb'); title = opt[2]; served = '/workbench/data/' + id + '.glb';
   } else if (source === 'generated' && RUN.test(id.replace(/~parts$/, ''))) { // "<build>~parts": the builder's split copy (model_parts.glb)
     const run = id.replace(/~parts$/, ''), split = run !== id, job = await jsonFile(join(GEN, run, 'job.json'));
     if (job.id !== run || job.status !== 'succeeded' || (split && job.parts?.file !== 'model_parts.glb')) return null;
     file = join(GEN, run, split ? 'model_parts.glb' : 'model.glb'); title = (job.name || 'Generated model') + (split ? ' (in parts)' : ''); kind = job.kind || '';
+  } else if (source === 'upload' && UP.test(id) && !id.includes('..')) { // private uploads: Rig it, edits and looks work on them too (Edgar 2026-11-30); the uploaded file is never replaced
+    file = join(UPLOADS(), id); title = id.replace(/^[0-9TZ-]+_/, '').replace(/\.glb$/i, '');
+    try { const m = await jsonFile(file + '.meta.json'); if (m.original) title = String(m.original).replace(/\.glb$/i, ''); } catch {}
   } else return null;
   const shipped = await modelSHA(file);
   if (!shipped) return null;
   const v = await currentVersion(source, id, shipped);
-  if (v) return { info: { source, id, title: String(title || id).slice(0, 140), sha256: v.sha256, version: v.n }, file: v.file, shipped, shippedFile: file, kind };
-  return { info: { source, id, title: String(title || id).slice(0, 140), sha256: shipped, version: 0 }, file, shipped, shippedFile: file, kind };
+  if (v) return { info: { source, id, title: String(title || id).slice(0, 140), sha256: v.sha256, version: v.n }, file: v.file, shipped, shippedFile: file, kind, served };
+  return { info: { source, id, title: String(title || id).slice(0, 140), sha256: shipped, version: 0 }, file, shipped, shippedFile: file, kind, served };
 }
 
 /* ---------- accepted versions: append-only, the shipped file is never replaced ---------- */
@@ -141,6 +148,49 @@ async function versionsFor(source, id, shipped) {
   return { current: ix.current || 0, list: ix.versions.map(v => ({ n: v.n, created: v.created, instructions: v.instructions, sha256: v.sha256, fromCorrection: v.fromCorrection })) };
 }
 
+
+/* A layered model (Cohen v2) keeps its approved head in a separate file that its GLB names by a relative link. The
+   editor may read that file (inside the app's own public folder only, checked against its recorded sha256) so the
+   body can be edited; the edited copy keeps the same link. The copy is shown from /api/corrections/preview and a saved
+   version from the model's own address, so the link must lead to the same file from both. */
+export function externalFor(root, served) {
+  if (!served) return null;
+  return async (uri, b) => {
+    if (typeof uri !== 'string' || !uri || /^[a-z][a-z0-9+.-]*:/i.test(uri) || uri.startsWith('/') || uri.includes('\\')) return null;
+    const a = new URL(uri, 'http://mf' + served).pathname, p = new URL(uri, 'http://mf/api/corrections/preview').pathname;
+    if (a !== p || !/\.(glb|bin)$/i.test(a)) return null;
+    const file = join(root, decodeURIComponent(a));
+    if (!file.startsWith(join(root, '/'))) return null;
+    const data = await readFile(file);
+    if (b?.extras?.sha256 && createHash('sha256').update(data).digest('hex') !== b.extras.sha256) return null;
+    return data;
+  };
+}
+/* Save an edited copy as the next version and show it (the original and every version stay; Go back undoes it). */
+async function saveVersion(root, item) {
+  const target = await findModel(root, item.model.source, item.model.id).catch(e => { if (e.code === 'ENOENT') return null; throw e; });
+  if (!target) return { status: 404, error: 'The model no longer exists.' };
+  if (target.info.sha256 !== item.model.sha256) return { status: 409, error: 'The model changed since this copy was made. Reload and run the instruction again.' };
+  let ix = await versionIndex(item.model.source, item.model.id);
+  if (!ix || ix.shippedSha256 !== target.shipped) ix = { shippedSha256: target.shipped, current: 0, versions: [] };
+  const prior = ix.versions.find(v => v.fromCorrection === item.id);
+  if (prior) { ix.current = prior.n; await saveIndex(item.model.source, item.model.id, ix); return { version: prior.n }; }
+  const n = (ix.versions.reduce((m, v) => Math.max(m, v.n), 0)) + 1, d = vdir(item.model.source, item.model.id);
+  await mkdir(d, { recursive: true, mode: 0o700 });
+  await copyFile(join(DIR, item.id + '.preview.glb'), join(d, 'v' + n + '.glb'));
+  ix.versions.push({ n, created: new Date().toISOString(), instructions: item.chain || item.instructions, sha256: item.preview.sha256, fromCorrection: item.id, parentSha256: item.model.sha256, ...(item.vote ? { vote: item.vote } : {}) });
+  ix.current = n; await saveIndex(item.model.source, item.model.id, ix);
+  return { version: n, fresh: true };
+}
+/* The 3-reviewer vote (Edgar: two of the three AIs must say ready): the reader that made the copy counts as one "ready"
+   when it understood the words; each checker that agrees is another. */
+export function voteOf(r, have) {
+  const made = r.interpreted && !r.interpreted.error ? [{ by: r.interpreted.by, ready: !!r.interpreted.used, note: r.interpreted.used ? r.interpreted.understood || '' : 'its own commands were not used' }] : [];
+  const checks = (r.reviews || []).map(v => ({ by: v.by, ready: !v.error && !!v.agrees, note: v.note || (v.error ? 'did not answer' : '') }));
+  const all = [...made, ...checks], ready = all.filter(x => x.ready).length;
+  return { ready, of: Math.max(have, all.length), passed: ready >= 2, by: all };
+}
+
 export async function handleCorrections(req, res, url, { json, send, root }) {
   if (url.pathname === '/api/corrections/preview') {
     if (req.method !== 'GET') return json(res,405,{error:'Method not allowed.'});
@@ -162,19 +212,9 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
         const item = await priorRequest(b.id);
         if (item?.state !== 'preview_ready') return json(res, 404, { error: 'That edited copy no longer exists.' });
         if (item.report && item.report.gatesPassed === false) return json(res, 422, { error: 'This copy failed a check, so it cannot become a version. Try a smaller change or a different wording.' });
-        const target = await findModel(root, item.model.source, item.model.id).catch(e => { if (e.code === 'ENOENT') return null; throw e; });
-        if (!target) return json(res, 404, { error: 'The model no longer exists.' });
-        if (target.info.sha256 !== item.model.sha256) return json(res, 409, { error: 'The model changed since this copy was made. Reload and run the instruction again.' });
-        let ix = await versionIndex(item.model.source, item.model.id);
-        if (!ix || ix.shippedSha256 !== target.shipped) ix = { shippedSha256: target.shipped, current: 0, versions: [] };
-        const prior = ix.versions.find(v => v.fromCorrection === item.id);
-        if (prior) { ix.current = prior.n; await saveIndex(item.model.source, item.model.id, ix); return json(res, 200, { ok: true, version: prior.n }); }
-        const n = (ix.versions.reduce((m, v) => Math.max(m, v.n), 0)) + 1, d = vdir(item.model.source, item.model.id);
-        await mkdir(d, { recursive: true, mode: 0o700 });
-        await copyFile(join(DIR, item.id + '.preview.glb'), join(d, 'v' + n + '.glb'));
-        ix.versions.push({ n, created: new Date().toISOString(), instructions: item.chain || item.instructions, sha256: item.preview.sha256, fromCorrection: item.id, parentSha256: item.model.sha256 });
-        ix.current = n; await saveIndex(item.model.source, item.model.id, ix);
-        return json(res, 201, { ok: true, version: n });
+        const sv = await saveVersion(root, item);
+        if (sv.error) return json(res, sv.status, { error: sv.error });
+        return json(res, sv.fresh ? 201 : 200, { ok: true, version: sv.version });
       }
       // restore: make an earlier version (0 = the original) the current one; nothing is deleted
       if (typeof b.source !== 'string' || typeof b.modelId !== 'string' || !Number.isInteger(b.version) || b.version < 0) return json(res, 400, { error: 'Choose a version.' });
@@ -196,6 +236,7 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
       typeof b.instructions !== 'string' || typeof b.requestId !== 'string' || !UUID.test(b.requestId)) return json(res, 400, { error: 'Model, revision, description and request ID are required.' });
     if (b.instructions.length > 2400 || !b.instructions.trim()) return json(res, 400, { error: 'Enter correction instructions, up to 2,400 characters.' });
     if (b.baseId != null && (typeof b.baseId !== 'string' || !UUID.test(b.baseId))) return json(res, 400, { error: 'Invalid edited copy.' });
+    if (b.ai != null && b.ai !== 'auto' && b.ai !== 'team' && !Object.hasOwn(READERS, b.ai)) return json(res, 400, { error: 'Pick Team, Claude, Gemini, OpenAI or Auto to read the instructions.' });
     if (b.issueId != null && (typeof b.issueId !== 'string' || !/^\d{8}T\d{6}Z-[a-f0-9]{6}$/.test(b.issueId))) return json(res, 400, { error: 'Invalid screenshot report.' });
   }
   const source = b ? b.source : url.searchParams.get('source') || '';
@@ -204,9 +245,9 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
     const target = await findModel(root, source, id).catch(err => { if (err.code === 'ENOENT') return null; throw err; });
     if (!target) return json(res, 404, { error: 'Choose a saved model that still exists.' });
     const model=target.info;
-    if (!b) return json(res, 200, { model, corrections: await loadRequests(id, source), versions: await versionsFor(source, id, target.shipped) });
-    if (model.sha256 !== b.sourceSha256) return json(res, 409, { error: 'The model version changed. Reload before running an edit.' });
-    const instructions = b.instructions.trim(), record={id:b.requestId,model,instructions,...(b.baseId?{baseId:b.baseId}:{}),...(b.issueId?{issueId:b.issueId}:{})};
+    if (!b) return json(res, 200, { model, corrections: await loadRequests(id, source), versions: await versionsFor(source, id, target.shipped), readers: readersAvailable() });
+    if (model.sha256 !== b.sourceSha256) return json(res, 409, { error: 'The model version changed. Reload before running an edit.', currentSha256: model.sha256 });
+    const instructions = b.instructions.trim(), record={id:b.requestId,model,instructions,...(b.ai&&b.ai!=='auto'?{ai:b.ai}:{}),...(b.baseId?{baseId:b.baseId}:{}),...(b.issueId?{issueId:b.issueId}:{})};
     const prior=await priorRequest(record.id);
     if(prior) return sameRequest(prior,record) ? json(res,200,{correction:prior}) : json(res,409,{error:'That request was already used for another edit.'});
     let baseFile = target.file, base = null;
@@ -215,8 +256,8 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
       if (base?.state !== 'preview_ready' || base.model?.source !== source || base.model?.id !== id || base.model?.sha256 !== model.sha256) return json(res, 409, { error: 'That edited copy belongs to another model version. Start again from the current model.' });
       baseFile = join(DIR, base.id + '.preview.glb');
     }
-    if(activeRepair)return json(res,429,{error:'Another edit is running. Try again in a few seconds.'});
-    activeRepair=true;
+    if(activeRepair>=MAX_EDITS)return json(res,429,{error:'Other edits are running. Try again in a few seconds.'});
+    activeRepair++;
     try{
       const fs=await stat(baseFile);
       if(fs.size>40*1024*1024)return json(res,422,{error:'This model is over 40 MB, too large for in-app edits.'});
@@ -228,14 +269,28 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
       const aim = focus && focus.model?.source === source && focus.model?.id === id && focus.hits.length ? focus : null;
       // the pictures themselves, for the vision model to see what was circled (only pictures taken of this model)
       const pictures = focus && focus.model?.source === source && focus.model?.id === id ? await picturesOf(b.issueId).catch(() => []) : [];
-      const rig = isRigRequest(instructions) && !b.baseId;
-      try { if (rig) { // "rig it, front and back swapped" on an already rigged version: start again from the original as built
+      const external = externalFor(root, target.served);
+      const rig = isRigRequest(instructions) && !b.baseId, stand = isStandRequest(instructions) && !b.baseId;
+      try { if (stand) r = await standUp(original, { title: model.title, flip: wantsFlip(instructions) });   // animal to character: stood up and rigged as a person
+        else if (rig) { // "rig it, front and back swapped" on an already rigged version: start again from the original as built
           const opts = { kind: target.kind, title: model.title, flip: wantsFlip(instructions) };
           r = await rigModel(original, opts);
           if (r.already && opts.flip && model.version) { r = await rigModel(await readFile(target.shippedFile), opts); if (r.changed) r.done.push({ step: 'Rig it', target: 'model', result: 'Started again from the original as built, front and back swapped.' }); } }
-        else r = await runEdit(original, instructions, { seamRepair: repairSingleSeam, focus: aim, understand: understandEdit, title: model.title, pictures });
+        else {
+          // team (Edgar 2026-11-29, "one makes it, two check it"): the first connected reader makes the copy, the others check it
+          const team = record.ai === 'team' ? teamOf() : null, maker = team ? team.maker : record.ai;
+          r = await runEdit(original, instructions, { seamRepair: repairSingleSeam, focus: aim, understand: a => understandEdit({ ...a, ai: maker || 'auto' }), ask: !!maker, title: model.title, pictures, external });
+          if (team?.checkers.length && r.interpreted && !r.interpreted.error) {
+            const doc = await readGLB(original, { external }).catch(() => null);
+            if (doc) r.reviews = (await Promise.all(team.checkers.map(ai => checkEdit({ text: instructions, doc, title: model.title, by: r.interpreted.by, done: r.done, notDone: r.notDone, ai })))).filter(Boolean).map(v => ({ ...v, ai: Object.keys(READERS).find(k => READERS[k] === v.by) }));
+          }
+        }
         if (b.issueId) r.screenshot = { issueId: b.issueId, circled: aim ? [...new Set(aim.hits.map(h => h.name).filter(Boolean))] : [], used: !!aim, pictures: pictures.length, readBy: r.interpreted?.pictures ? r.interpreted.by : null }; }
-      catch (e) { if (!(e instanceof EditError) && !(e instanceof SyntaxError)) throw e; r = { changed: false, done: [], notDone: [{ step: 'Read the model', text: instructions, reason: String(e.message || 'The model could not be read.').slice(0, 220) }], checks: [] }; }
+      catch (e) { if (!(e instanceof EditError) && !(e instanceof SyntaxError)) throw e; r = e.layered
+        // Edgar 2026-11-30 ("these glasses are terrible ... holes in his hoodie"): a layered model (Cohen) keeps its
+        // parts in a separate source file. Say so plainly and send the words to the builder, with Paint and Closet as what works now
+        ? { changed: false, done: [], notDone: [{ step: 'Sent to the builder', text: instructions, builder: true, parts: [], reason: 'This is a layered model: its parts are built from a separate source file, so Fix it cannot reshape them here. Your request went to the builder as a problem report. Colours: use Paint. Hair, hats and glasses: use Closet or Parts.' }], checks: [] }
+        : { changed: false, done: [], notDone: [{ step: 'Read the model', text: instructions, reason: String(e.message || 'The model could not be read.').slice(0, 220) }], checks: [] }; }
       // what the app could not do goes to a builder as a problem report, instead of only a refusal
       // a photo-built model that needs a rebuild: its photos go straight back to the GPU builder with the owner's words
       const rebuild = r.notDone.find(d => d.rebuild);
@@ -249,7 +304,9 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
         catch (e) { console.error('builder report:', e.code || e.name, e.message); r.builder = { issueId: null, clauses: forBuilder.length, error: 'Could not file it as a problem report. Use Report a problem to send it.' }; }
       }
       const gatesPassed = r.changed ? r.checks.every(c => c.pass !== false) : false;
-      const report = { done: r.done, notDone: r.notDone, checks: r.checks, size: r.size || null, changedParts: r.changedParts || [], gatesPassed, ...(r.screenshot ? { screenshot: r.screenshot } : {}), ...(r.builder ? { builder: r.builder } : {}), ...(r.build ? { build: r.build } : {}), ...(r.interpreted ? { understood: { by: r.interpreted.by, text: r.interpreted.understood, commands: r.interpreted.used ? r.interpreted.commands : [] } } : {}) };
+      const team = record.ai === 'team' || !record.ai ? teamOf() : null;
+      const vote = team && r.changed && !rig && !stand ? voteOf(r, [team.maker, ...team.checkers].filter(Boolean).length) : null;
+      const report = { done: r.done, notDone: r.notDone, checks: r.checks, size: r.size || null, changedParts: r.changedParts || [], gatesPassed, ...(r.screenshot ? { screenshot: r.screenshot } : {}), ...(r.builder ? { builder: r.builder } : {}), ...(r.build ? { build: r.build } : {}), ...(r.interpreted ? { understood: { by: r.interpreted.by, text: r.interpreted.understood, commands: r.interpreted.used ? r.interpreted.commands : [], ...(r.interpreted.error ? { error: r.interpreted.error } : {}) } } : {}), ...(record.ai && record.ai !== 'team' ? { reader: READERS[record.ai] } : {}), ...(r.reviews ? { reviews: r.reviews } : {}), ...(vote ? { vote } : {}) };
       const chain = base ? (base.chain || base.instructions) + '\n' + instructions : instructions;
       if (!r.changed) {
         const entry = await addRequest({ ...record, chain, createState: 'isolated', state: 'not_changed', created: new Date().toISOString(), report });
@@ -258,10 +315,19 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
       await addPreview(record.id, r.bytes);
       const entry=await addRequest({...record,chain,op:'edit',createState:'isolated',state:'preview_ready',created:new Date().toISOString(),report,
        preview:{url:'/api/corrections/preview?id='+record.id,sha256:r.sha256}});
-      return entry?json(res,entry.fresh?201:200,{correction:entry.record}):json(res,409,{error:'That request ID belongs to another edit.'});
-    }finally{activeRepair=false;}
+      if(!entry)return json(res,409,{error:'That request ID belongs to another edit.'});
+      // Edgar 2026-12-01: "Make the change" should make the change. When every check passed and two of the three AIs
+      // say ready, the copy is saved as the next version straight away (Go back to the original undoes it).
+      let saved=null;
+      if(entry.fresh&&gatesPassed&&vote?.passed){
+        try{const sv=await saveVersion(root,{...entry.record,vote});saved=sv.error?{error:sv.error}:{version:sv.version};}
+        catch(e){console.error('auto version:',e.code||e.name,e.message);saved={error:e.code==='ENOSPC'?'ModelForge storage is full, so the version could not be saved.':'The version could not be saved. Use Accept as new version.'};}
+      }
+      return json(res,entry.fresh?201:200,{correction:entry.record,...(saved?{saved}:{})});
+    }finally{activeRepair--;}
   } catch (err) {
     console.error('correction store:', err.code || err.name, err.message);
-    return json(res, 503, { error: 'Could not reach saved corrections. Nothing was started.' });
+    if (await isFull(err).catch(() => false)) return json(res, 507, { error: FULL_MESSAGE, full: true });
+    return json(res, 503, { error: 'The edit could not be saved (' + String(err.code || err.name || 'error').slice(0, 30) + '). Nothing was changed.' });
   }
 }

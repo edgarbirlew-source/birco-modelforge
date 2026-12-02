@@ -6,10 +6,10 @@
 //      shows on the Models page and opens in the Workbench). Status: queued.
 //   2. The GitHub workflow .github/workflows/app-builds.yml signs in to the app with its GitHub identity token,
 //      collects queued builds, and runs each on the owner-approved RunPod GPU (Hunyuan3D-2, textured, ~$0.05-0.40,
-//      inside the $40/month GPU cap). It reports progress (building) and posts the finished GLB back.
+//      inside the $100/month GPU cap). It reports progress (building) and posts the finished GLB back.
 //      If MF_GITHUB_TOKEN is set on the server the workflow is started at once; otherwise its hourly run picks it up.
 //   3. The result is saved as model.glb in the job: Models page "Made" list and /workbench/?model=job-<id>.
-import { randomBytes } from 'node:crypto';
+import { randomBytes, createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir, readdir, stat, rename, copyFile, unlink } from 'node:fs/promises';
 import { createReadStream, createWriteStream } from 'node:fs';
 import { pipeline } from 'node:stream/promises';
@@ -24,7 +24,8 @@ const REPO = process.env.MF_GITHUB_REPO || 'edgarbirlew-source/birco-modelforge'
 const WORKFLOW = 'app-builds.yml';
 const MAX_PHOTOS = 16, PHOTO_SIDE = 1280, MAX_GLB = 80 * 1024 * 1024;
 const PHOTO = { '.jpg': 'jpg', '.jpeg': 'jpg', '.png': 'png', '.webp': 'webp' };
-export const GPU = { est: '0.05 to 0.40', cap: 40 }; // owner-approved RunPod GPU, $40/month cap (Edgar raised it from $10 on 2026-11-28)
+export const EXTRA_FILE = /^(model_rigged\.glb|material\.json|mat_(basecolor|normal|roughness|metallic|ao|height|orm)_(1k|2k|4k)\.png)$/;
+export const GPU = { est: '0.05 to 0.40', cap: 100 }; // owner-approved RunPod GPU, $100/month cap (Edgar raised it from $40 on 2026-11-30)
 
 /* ---------- reading the instruction ---------- */
 const KIND_WORDS = {
@@ -170,6 +171,39 @@ export function facesOf(v, text = '') {
   if (!(n > 0)) { const m = String(text).match(/(\d[\d,.]*)\s*(k|thousand)?\s*(?:triangles|tris|polygons|polys|faces|poly)\b/i); if (m) n = parseFloat(m[1].replace(/,/g, '')) * (m[2] ? 1000 : 1); }
   return n > 0 ? Math.round(Math.min(FACES.max, Math.max(FACES.min, n))) : null;
 }
+/* Category folders (2026-11-29, Edgar: "make sure every[thing] is in a category folder inside ModelForge so I can see it
+   as it's built"): an optional folder path such as "PDF 19 Architectural Specialty Interiors/Dental Operatory", from the
+   app-builds workflow input `category`. Stored on the build; the Models page files the build under its top folder and
+   groups it by the full path. Builds without one keep the automatic type categories (Characters, Vehicles, ...). */
+export function folderOf(v) {
+  const segs = String(v ?? '').replace(/[\u0000-\u001f]+/g, ' ').split(/[\/\\>]+/).map(x => x.replace(/[^\w .,&'()+#-]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60)).filter(x => x && x !== '.' && x !== '..');
+  return segs.length ? segs.slice(0, 5).join('/') : null;
+}
+/* Auto-rig after the build (2026-11-29, Edgar: "add rigging to the pipeline code"): `rig` = humanoid, quadruped, flyer
+   or auto; anything else (or none) leaves the build static. The workflow runs Rig it (rig.mjs, CPU, no cost) on the
+   finished model with the extended clip set and sends the rigged copy back beside the build as made. */
+export const RIGS = ['humanoid', 'quadruped', 'flyer', 'auto'];
+export const rigOf = v => { const r = String(v ?? '').trim().toLowerCase(); return RIGS.includes(r) ? r : null; };
+/* Material masters (PDF 17, 2026-11-29): `material` = "2k, 0.6 m" style text (resolution tier 1k/2k/4k and the real-world
+   size of one tile). Present means the build makes a tiling PBR material (engine/materials) instead of a 3D model. */
+export const MATERIAL_RES = ['1k', '2k', '4k'];
+const MAT_CLASSES = { leather: /\b(leather|suede|nubuck)\b/i, metal: /\b(metal|steel|stainless|alumin(i)?um|copper|brass|bronze|iron|chrome|zinc|galvani[sz]ed|tin|nickel|titanium)\b/i,
+  glass: /\b(glass|glazing|mirror|acrylic|polycarbonate)\b/i, wood: /\b(wood|oak|maple|walnut|pine|cedar|cherry|birch|ash|teak|plywood|veneer|bamboo|timber|mdf|osb)\b/i,
+  stone: /\b(stone|granite|marble|slate|limestone|travertine|quartz(ite)?|terrazzo|sandstone|basalt)\b/i, masonry: /\b(brick|block|cmu|masonry|stucco|plaster|mortar|grout)\b/i,
+  concrete: /\b(concrete|cement|asphalt|gravel|aggregate)\b/i, ceramic: /\b(tile|ceramic|porcelain|enamel)\b/i,
+  fabric: /\b(fabric|carpet|rug|upholstery|textile|vinyl|felt|canvas|linen|wool|cotton)\b/i, plastic: /\b(plastic|laminate|rubber|epoxy|resin|pvc|linoleum|lvt|lvp)\b/i,
+  organic: /\b(grass|soil|dirt|sand|moss|leaves|bark|mulch)\b/i };
+export function materialOf(v, text = '') {
+  if (v == null || String(v).trim() === '' || /^(0|no|none|false)$/i.test(String(v).trim())) return null;
+  const s = String(v), res = (s.match(/\b([124])\s*k\b/i)?.[1] || '2') + 'k';
+  const m = s.match(/(\d+(?:\.\d+)?)\s*(mm|cm|metres?|meters?|m|inch(?:es)?|in|feet|foot|ft|')(?![a-z])/i);
+  let tile = m ? +m[1] * ({ cm: .01, mm: .001, in: .0254, inch: .0254, inches: .0254, ft: .3048, feet: .3048, foot: .3048, "'": .3048 }[m[2].toLowerCase()] || 1) : 1;
+  if (!(tile >= .01 && tile <= 20)) tile = 1;
+  const cls = Object.keys(MAT_CLASSES).find(k => MAT_CLASSES[k].test(text)) || 'generic';
+  return { res: MATERIAL_RES.includes(res) ? res : '2k', tile_m: +tile.toFixed(4), class: cls };
+}
+const sha256 = b => createHash('sha256').update(b).digest('hex');
+
 /* Photo intake (2026-11-28, multi-view + people fix). Every photo is stood upright first (phone photos are saved
    sideways with a turn note; the first Cohen came out lying down because the builder ignored it) and made no larger
    than the builder needs. Claude then names the subject, picks the clearest photo and says which way the subject faces
@@ -204,14 +238,15 @@ async function intake(id, dir, instruction, use, { from, labels } = {}) {
   }
   return { r, inputs, images, views: r.by === 'Claude' || labels ? pickViews(perNew) : null };
 }
-export async function createBuild({ instruction, uploads, faces }) {
+export async function createBuild({ instruction, uploads, faces, category, rig, material }) {
+  if (materialOf(material, instruction)) return createMaterial({ instruction, material, category });
   if (!readInstruction(instruction).instruction) return [400, { error: 'Type what ModelForge should make, for example "make a buffalo for the forest maps".' }];
   const names = (Array.isArray(uploads) ? uploads : []).map(String).filter(Boolean);
   const photos = [];
   for (const n of names) { const f = storedUpload(n); const ext = f && PHOTO[extname(n).toLowerCase()]; if (!f || !ext) continue;
     try { await stat(f); photos.push({ file: f, ext, name: n }); } catch {} }
   if (!photos.length) {
-    if (!names.length && canDraw()) return createFromWords({ instruction, faces });
+    if (!names.length && canDraw()) return createFromWords({ instruction, faces, category, rig });
     return [400, { error: 'Pick at least one photo (JPEG, PNG or WebP) to build from.' }];
   }
   const use = photos.slice(0, MAX_PHOTOS);
@@ -220,6 +255,7 @@ export async function createBuild({ instruction, uploads, faces }) {
   const started = await dispatch();
   const job = { id, route: 'gpu', engine: 'Hunyuan3D-2 on the ModelForge GPU', name: r.name, kind: r.kind, purpose: r.purpose, instruction: r.instruction, size: r.size,
     understood_by: r.by, summary: r.summary || null, photo_reason: r.photo_reason || null, faces: facesOf(faces, instruction), views,
+    folder: folderOf(category), rig: rigOf(rig),
     status: 'queued', step: nextRunNote(started), created: now(), attempt: 1, images, inputs,
     log: [{ at: now(), text: 'Queued from the Uploads screen' + (started ? '; builder started' : '') }] };
   await saveJob(job);
@@ -229,14 +265,28 @@ export async function createBuild({ instruction, uploads, faces }) {
 
 /* Build from words alone (no photo): see references.mjs. The job shows at once as "Making reference pictures"; the
    views are drawn in the background, read like uploaded photos, and the build is then queued for the GPU builder. */
-export async function createFromWords({ instruction, faces }) {
+export async function createFromWords({ instruction, faces, category, rig }) {
   const base = readInstruction(instruction);
   const id = newId(), dir = join(GEN_DIR, id); await mkdir(dir, { recursive: true });
   const job = { id, route: 'gpu', engine: 'Hunyuan3D-2 on the ModelForge GPU', name: base.name, kind: base.kind, purpose: base.purpose, instruction: base.instruction, size: base.size,
-    from_words: true, faces: facesOf(faces, instruction), status: 'preparing', step: 'Looking up what it looks like, then drawing front, side and back reference views (about a minute).',
+    from_words: true, faces: facesOf(faces, instruction), folder: folderOf(category), rig: rigOf(rig), status: 'preparing', step: 'Looking up what it looks like, then drawing front, side and back reference views (about a minute).',
     created: now(), attempt: 1, images: [], inputs: [], log: [{ at: now(), text: 'Started from words alone on the Uploads screen' }] };
   await saveJob(job);
   wordsJob(job).catch(() => {});
+  return [200, { ok: true, job: publicJob(job) }];
+}
+/* A material master (PDF 17): no photos and no reference views; the GPU builder makes a seamless base colour from the
+   words and the workflow derives the other maps (engine/materials/derive_pbr.py). Same queue, same $100 cap. */
+export async function createMaterial({ instruction, material, category }) {
+  const base = readInstruction(instruction); if (!base.instruction) return [400, { error: 'Say which material to make, for example "white oak plank flooring".' }];
+  const mat = materialOf(material, base.instruction);
+  const id = newId(), dir = join(GEN_DIR, id); await mkdir(dir, { recursive: true });
+  const started = await dispatch();
+  const job = { id, route: 'gpu', type: 'material', engine: 'Seamless SDXL base colour on the ModelForge GPU + ModelForge PBR map derivation', name: base.name, kind: 'material',
+    purpose: base.purpose, instruction: base.instruction, material: mat, folder: folderOf(category), status: 'queued', step: nextRunNote(started), created: now(), attempt: 1, images: [], inputs: [],
+    log: [{ at: now(), text: `Material queued (${mat.res}, one tile = ${mat.tile_m} m, ${mat.class})` + (started ? '; builder started' : '') }] };
+  await saveJob(job);
+  console.log('mf-build ' + JSON.stringify({ id, name: job.name, type: 'material', material: mat, folder: job.folder, dispatched: started }));
   return [200, { ok: true, job: publicJob(job) }];
 }
 export const subjectOf = t => String(t || '').replace(/^(please\s+)?(make|build|create|model|generate)\s+(me\s+)?((a|an|the)\s+)?/i, '')
@@ -298,7 +348,7 @@ export async function rebuildFrom(genId, { instruction, brief }) {
   const { r, inputs, images, views } = await intake(id, dir, `make ${old.name || 'the model'}: ${old.instruction || ''}. ${words}`.slice(0, 600), old_files, { from: genId });
   const started = await dispatch();
   const job = { id, route: 'gpu', engine: 'Hunyuan3D-2 on the ModelForge GPU', name: String(old.name || 'Model').slice(0, 50) + ' (rebuilt)', kind: old.kind || 'object', purpose: old.purpose || '',
-    instruction: words, size: r.by === 'Claude' && r.size ? r.size : old.size || null, views, understood_by: 'Claude', summary: String(brief || '').slice(0, 300) || null, rebuild_of: genId, faces: facesOf(null, instruction) || 300000,
+    instruction: words, size: r.by === 'Claude' && r.size ? r.size : old.size || null, views, understood_by: 'Claude', summary: String(brief || '').slice(0, 300) || null, rebuild_of: genId, faces: facesOf(null, instruction) || 300000, folder: old.folder || null, rig: old.rig || null,
     status: 'queued', step: nextRunNote(started), created: now(), attempt: 1, images, inputs,
     log: [{ at: now(), text: 'Rebuild asked for in Edit with instructions' + (started ? '; builder started' : '') }] };
   await saveJob(job);
@@ -316,7 +366,7 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
     if (p === '/api/inbox/builds' && req.method === 'GET') {
       const all = await gpuJobs();
       return json(res, 200, { builds: all.filter(j => j.status === 'queued').map(j => ({ id: j.id, name: j.name, kind: j.kind, purpose: j.purpose, instruction: j.instruction,
-        size: j.size, faces: j.faces || null, views: j.views || null, attempt: j.attempt || 1, photos: (j.inputs || []).map(x => ({ n: x.n, ext: x.ext, url: `/api/inbox/builds/photo?id=${j.id}&n=${x.n}` })) })) });
+        size: j.size, faces: j.faces || null, views: j.views || null, attempt: j.attempt || 1, type: j.type || 'model', material: j.material || null, rig: j.rig || null, folder: j.folder || null, photos: (j.inputs || []).map(x => ({ n: x.n, ext: x.ext, url: `/api/inbox/builds/photo?id=${j.id}&n=${x.n}` })) })) });
     }
     if (p === '/api/inbox/builds/photo' && req.method === 'GET') {
       const id = url.searchParams.get('id') || '', n = +url.searchParams.get('n');
@@ -327,12 +377,20 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
       try { const st = await stat(f); res.writeHead(200, { ...security, 'Content-Type': 'application/octet-stream', 'Content-Length': st.size }); return await pipeline(createReadStream(f), res); }
       catch { if (!res.headersSent) return send(res, 404, 'Not found'); return; }
     }
+    // Scene kits from finished builds (build-kits.mjs): the workflow input `kit` lists builds to pack into one kit and
+    // files each member in the kit's folder. No GPU, no cost.
+    if (p === '/api/inbox/builds/kit' && req.method === 'POST') {
+      let b; try { b = await body(req); } catch { return json(res, 400, { error: 'bad request' }); }
+      const { createBuildKit } = await import('./build-kits.mjs');
+      const [code, out] = await createBuildKit(b || {}); return json(res, code, out);
+    }
     // Part splitting (engine/parts): the workflow fetches a finished one-piece model, splits it into named parts and
     // sends the split copy back as model_parts.glb. model.glb, the build as made, is never replaced.
     if (p === '/api/inbox/builds/unsplit' && req.method === 'GET') {
       const want = (url.searchParams.get('ids') || '').split(',').map(x => x.trim().replace(/^job-/, '')).filter(x => ID.test(x));
       const all = (await gpuJobs()).filter(j => j.status === 'succeeded' && j.model && (want.length ? want.includes(j.id) : !j.parts && j.finished > new Date(Date.now() - 864e5).toISOString()));
-      return json(res, 200, { builds: all.slice(0, 4).map(j => ({ id: j.id, name: j.name, kind: j.kind, instruction: j.instruction, model: `/api/inbox/builds/model?id=${j.id}` })) });
+      return json(res, 200, { builds: all.slice(0, 4).map(j => ({ id: j.id, name: j.name, kind: j.kind, instruction: j.instruction, model: `/api/inbox/builds/model?id=${j.id}`,
+        decision: j.decision?.decision || null, rigged: j.rigged?.file ? (j.rigged.clips || []) : null, folder: j.folder || null })) });
     }
     if (p === '/api/inbox/builds/model' && req.method === 'GET') {
       const id = url.searchParams.get('id') || ''; if (!ID.test(id)) return send(res, 404, 'Not found');
@@ -383,7 +441,45 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
           let meta = {}; try { meta = JSON.parse(await readFile(join(UPLOAD_DIR, n + '.meta.json'), 'utf8')); } catch {}
           if ((meta.note || '').toLowerCase().includes(re) || n.toLowerCase().includes(re)) hits.push(n); }
         names = hits; if (!hits.length) return json(res, 400, { error: 'no upload matches ' + JSON.stringify(b.match) }); }
-      const [code, out] = await createBuild({ instruction: b.instruction, uploads: names, faces: b.faces }); return json(res, code, out);
+      const [code, out] = await createBuild({ instruction: b.instruction, uploads: names, faces: b.faces, category: b.category, rig: b.rig, material: b.material }); return json(res, code, out);
+    }
+    // Extra files a finished build sends beside model.glb: the auto-rigged copy, and a material's maps and material.json.
+    // Only these names are taken; each is checked by its first bytes. Nothing here replaces model.glb.
+    if (p === '/api/inbox/builds/file' && req.method === 'POST') {
+      const id = url.searchParams.get('id') || '', f = url.searchParams.get('f') || '';
+      if (!ID.test(id) || !EXTRA_FILE.test(f)) return json(res, 404, { error: 'not found' });
+      let job; try { job = await readJob(id); } catch { return json(res, 404, { error: 'not found' }); }
+      if (job.route !== 'gpu' || job.status !== 'succeeded') return json(res, 409, { error: 'not a finished build' });
+      const len = +req.headers['content-length'] || 0; if (!len || len > MAX_GLB) return json(res, 413, { error: 'file missing or too large' });
+      const dest = join(GEN_DIR, id, f); let got = 0;
+      req.on('data', c => { got += c.length; if (got > MAX_GLB) req.destroy(); });
+      try { await pipeline(req, createWriteStream(dest + '.part')); } catch { return json(res, 400, { error: 'upload interrupted' }); }
+      const buf = await readFile(dest + '.part'), magic = { glb: 'glTF', png: '\x89PNG' }[f.split('.').pop()];
+      let okType = magic ? buf.toString('latin1', 0, 4) === magic : false; if (f.endsWith('.json')) try { JSON.parse(buf.toString('utf8')); okType = true; } catch {}
+      if (!okType) { await unlink(dest + '.part').catch(() => {}); return json(res, 400, { error: 'file is not what its name says' }); }
+      await rename(dest + '.part', dest);
+      job.files = { ...(job.files || {}), [f]: { bytes: buf.length, sha256: sha256(buf), at: now() } };
+      await saveJob(job); return json(res, 200, { ok: true, sha256: job.files[f].sha256 });
+    }
+    if (p === '/api/inbox/builds/meta' && req.method === 'POST') { // what the rig or the material step made (shown on the Models page)
+      const id = url.searchParams.get('id') || ''; if (!ID.test(id)) return json(res, 404, { error: 'not found' });
+      let job; try { job = await readJob(id); } catch { return json(res, 404, { error: 'not found' }); }
+      if (job.route !== 'gpu' || job.status !== 'succeeded') return json(res, 409, { error: 'not a finished build' });
+      let b; try { b = await body(req); } catch { return json(res, 400, { error: 'bad request' }); }
+      const clean = (v, n = 200) => String(v ?? '').slice(0, n), list = (v, n = 40) => (Array.isArray(v) ? v : []).slice(0, n).map(x => clean(x, 60));
+      if (b.rigged && job.files?.['model_rigged.glb']) {
+        const r = b.rigged; job.rigged = { file: 'model_rigged.glb', type: clean(r.type, 30), clips: list(r.clips), bones: +r.bones || null, sockets: list(r.sockets, 10),
+          root_motion: r.root_motion && typeof r.root_motion === 'object' ? Object.fromEntries(Object.entries(r.root_motion).slice(0, 30).map(([k, v]) => [clean(k, 30), { speed_mps: +v?.speed_mps || 0, axis: clean(v?.axis, 10) }])) : null,
+          checks: (Array.isArray(r.checks) ? r.checks : []).slice(0, 20).map(c => ({ name: clean(c.name, 80), pass: c.pass == null ? null : !!c.pass, detail: clean(c.detail) })),
+          notDone: list(r.notDone, 10).map(x => clean(x, 300)), sha256: job.files['model_rigged.glb'].sha256 };
+        (job.log ||= []).push({ at: now(), text: `Rigged (${job.rigged.type}): ${job.rigged.clips.join(', ')}` });
+      } else if (b.rigged?.notDone) { job.rigged = { file: null, notDone: list(b.rigged.notDone, 10).map(x => clean(x, 300)) }; (job.log ||= []).push({ at: now(), text: 'Not rigged: ' + job.rigged.notDone.join(' ') }); }
+      if (b.material && job.type === 'material' && job.files?.['material.json']) {
+        job.material = { ...(job.material || {}), maps: Object.keys(job.files).filter(n => /^mat_/.test(n)).sort(), checks: (Array.isArray(b.material.checks) ? b.material.checks : []).slice(0, 20).map(c => ({ name: clean(c.name, 80), pass: c.pass == null ? null : !!c.pass, detail: clean(c.detail) })) };
+        (job.log ||= []).push({ at: now(), text: `Material maps received (${job.material.maps.length} files)` });
+      }
+      job.decision = null; // a new rigged copy or new maps need a new decision
+      await saveJob(job); return json(res, 200, { ok: true });
     }
     if (p === '/api/inbox/builds/status' && req.method === 'POST') {
       let b; try { b = await body(req); } catch { return json(res, 400, { error: 'bad request' }); }
@@ -409,7 +505,7 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
       try { await pipeline(req, createWriteStream(dest + '.part')); } catch { return json(res, 400, { error: 'upload interrupted' }); }
       if (!head || head.toString('latin1') !== 'glTF') { await unlink(dest + '.part').catch(() => {}); return json(res, 400, { error: 'not a GLB file' }); }
       await rename(dest + '.part', dest);
-      job.model = 'model.glb'; job.bytes = (await stat(dest)).size; job.status = 'succeeded'; job.finished = now(); job.error = null;
+      job.model = 'model.glb'; job.bytes = (await stat(dest)).size; job.sha256 = sha256(await readFile(dest)); job.status = 'succeeded'; job.finished = now(); job.error = null; job.decision = null;
       const cost = url.searchParams.get('cost'); if (cost && isFinite(+cost)) job.cost = +(+cost).toFixed(3);
       const scaled = url.searchParams.get('scaled'); if (scaled) job.size = { ...(job.size || {}), applied: scaled === '1' };
       job.step = 'Ready. Open it in the Workbench.';
@@ -428,6 +524,19 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
   if (p === '/api/builds' && req.method === 'POST') {
     let b; try { b = await body(req); } catch { return json(res, 400, { error: 'bad request' }); }
     const [code, out] = await createBuild(b); return json(res, code, out);
+  }
+  // Approve / Deny a finished build (Models page). The decision binds to the exact file shown: the rigged copy when there
+  // is one, else model.glb; a new file clears it. Only the signed-in owner can record it.
+  if (p === '/api/builds/decision' && req.method === 'POST') {
+    let b; try { b = await body(req); } catch { return json(res, 400, { error: 'bad request' }); }
+    if (!ID.test(b.id || '') || !['approve', 'deny'].includes(b.decision)) return json(res, 400, { error: 'bad request' });
+    let job; try { job = await readJob(b.id); } catch { return json(res, 404, { error: 'not found' }); }
+    if (job.route !== 'gpu' || job.status !== 'succeeded') return json(res, 409, { error: 'Only a finished build can be approved or denied.' });
+    const hash = job.rigged?.sha256 || job.sha256 || null;
+    if (!hash || b.sha256 !== hash) return json(res, 409, { error: 'This build changed since the page loaded. Reload Models before deciding.' });
+    job.decision = { decision: b.decision, at: now(), sha256: hash, file: job.rigged?.sha256 ? 'model_rigged.glb' : 'model.glb' };
+    (job.log ||= []).push({ at: now(), text: (b.decision === 'approve' ? 'Approved' : 'Denied') + ' by the owner' });
+    await saveJob(job); return json(res, 200, { ok: true, decision: job.decision });
   }
   if (p === '/api/builds/retry' && req.method === 'POST') {
     const id = url.searchParams.get('id') || ''; if (!ID.test(id)) return json(res, 404, { error: 'not found' });

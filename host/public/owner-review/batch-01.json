@@ -1,0 +1,747 @@
+{
+  "batch": "01",
+  "models": [
+    {
+      "id": "world-cmu-8x8x16-two-core",
+      "title": "Hollow concrete block",
+      "originalVersion": "v1",
+      "revisionVersion": "v2",
+      "baselineCommit": "5ab10d2c2cf341d21eba080a457d34fb88569104",
+      "status": "Ready",
+      "note": "Dry-cast concrete with exposed aggregate in a cement matrix. Recessed pores and partly embedded aggregate respond to the light independently of the base color.",
+      "detail": {
+        "focus": [
+          0.15,
+          0.21,
+          0.48
+        ],
+        "scale": 0.3
+      },
+      "references": [
+        {
+          "title": "CMHA concrete masonry shapes and face finishes",
+          "url": "https://www.cmha.org/resource/cmu-tec-001/"
+        },
+        {
+          "title": "FHWA concrete voids and petrography",
+          "url": "https://www.fhwa.dot.gov/publications/research/infrastructure/pavements/pccp/04150/chapt6.cfm"
+        },
+        {
+          "title": "ambientCG cast concrete surface reference",
+          "url": "https://ambientcg.com/view?id=Concrete037"
+        }
+      ],
+      "levels": [
+        {
+          "id": "lod0",
+          "old": {
+            "path": "/owner-review/batch-01/world-cmu-8x8x16-two-core/v1/lod0.glb",
+            "sha256": "15e7e64dc69891794b928d44755c055117dffc90cd6eb2ad222a0ea6e546528c"
+          },
+          "new": {
+            "path": "/owner-review/batch-01/world-cmu-8x8x16-two-core/v2/lod0.glb",
+            "sha256": "0807d3456648f82b16ace5e6fa734816f00350965ca95a6fdf33ee066158cb68"
+          }
+        },
+        {
+          "id": "lod1",
+          "old": {
+            "path": "/owner-review/batch-01/world-cmu-8x8x16-two-core/v1/lod1.glb",
+            "sha256": "9d5cd8a8c64771d5e62c69940f5a497a6fc85aae54419c7c50c4e318a54227a9"
+          },
+          "new": {
+            "path": "/owner-review/batch-01/world-cmu-8x8x16-two-core/v2/lod1.glb",
+            "sha256": "86fa4cca26bee61013cd0d61ddf77b4a72bc872ab6c58d22d07a0bae537610f7"
+          }
+        }
+      ],
+      "category": "building-materials"
+    },
+    {
+      "id": "world-cmu-4x8x16-solid",
+      "title": "Solid concrete block",
+      "originalVersion": "v1",
+      "revisionVersion": "v2",
+      "baselineCommit": "5ab10d2c2cf341d21eba080a457d34fb88569104",
+      "status": "Ready",
+      "note": "Finer exposed aggregate and shallower air voids across the solid masonry unit. The face remains matte and the original edge profile is preserved.",
+      "detail": {
+        "focus": [
+          0.15,
+          0.21,
+          0.48
+        ],
+        "scale": 0.3
+      },
+      "references": [
+        {
+          "title": "CMHA concrete masonry shapes and face finishes",
+          "url": "https://www.cmha.org/resource/cmu-tec-001/"
+        },
+        {
+          "title": "FHWA concrete voids and petrography",
+          "url": "https://www.fhwa.dot.gov/publications/research/infrastructure/pavements/pccp/04150/chapt6.cfm"
+        },
+        {
+          "title": "ambientCG cast concrete surface reference",
+          "url": "https://ambientcg.com/view?id=Concrete037"
+        }
+      ],
+      "levels": [
+        {
+          "id": "lod0",
+          "old": {
+            "path": "/owner-review/batch-01/world-cmu-4x8x16-solid/v1/lod0.glb",
+            "sha256": "c05f570ac7bf279af4ded6d3508368568bcceaa7117de263238f5ec6f9d5b127"
+          },
+          "new": {
+            "path": "/owner-review/batch-01/world-cmu-4x8x16-solid/v2/lod0.glb",
+            "sha256": "bce7e39851ec2e176b89f0f114b7cae20cb21954616bbc97abece66667cb7e2b"
+          }
+        },
+        {
+          "id": "lod1",
+          "old": {
+            "path": "/owner-review/batch-01/world-cmu-4x8x16-solid/v1/lod1.glb",
+            "sha256": "51ba08d9c0ccfcc4b048a4bff83b8191f363c974e19d0c69ddfd3f6c4c03bfd7"
+          },
+          "new": {
+            "path": "/owner-review/batch-01/world-cmu-4x8x16-solid/v2/lod1.glb",
+            "sha256": "c8e4f5b8ccf9bf7300a10111f2d33532c9d1ed13bd87eae82f1edcf1c850642c"
+          }
+        }
+      ],
+      "category": "building-materials"
+    },
+    {
+      "id": "ls-rock-granite-boulder",
+      "title": "Granite boulder",
+      "originalVersion": "v1",
+      "revisionVersion": "v2",
+      "baselineCommit": "28a74c75da2644e59b2532f47aa3bb3e4bc585d4",
+      "status": "Ready",
+      "note": "Quartz, feldspar and darker biotite separate in the close-up. Weathering and shallow fracture traces continue across the boulder's faces.",
+      "detail": {
+        "focus": [
+          0.05,
+          0.09,
+          0.32
+        ],
+        "scale": 0.36
+      },
+      "references": [
+        {
+          "title": "USGS medium-grained granite specimen",
+          "url": "https://pubs.usgs.gov/of/2003/of03-221/htmldocs/bedrock_photos/95mw0209.htm"
+        },
+        {
+          "title": "USGS fracture weathering in the Granite Mountains",
+          "url": "https://pubs.usgs.gov/of/2004/1007/granite.html"
+        },
+        {
+          "title": "Poly Haven weathered boulder surface reference",
+          "url": "https://polyhaven.com/a/rock_boulder_dry"
+        }
+      ],
+      "levels": [
+        {
+          "id": "lod0",
+          "old": {
+            "path": "/owner-review/batch-01/ls-rock-granite-boulder/v1/lod0.glb",
+            "sha256": "eb901ce9496630f4b2d79585da3fdb6425d53ce31e4bbb5f5f3d3e58813d2356"
+          },
+          "new": {
+            "path": "/owner-review/batch-01/ls-rock-granite-boulder/v2/lod0.glb",
+            "sha256": "1aec9cedf289f68af06559c318587c933d524e6e48f8240d11e746c239400541"
+          }
+        },
+        {
+          "id": "lod1",
+          "old": {
+            "path": "/owner-review/batch-01/ls-rock-granite-boulder/v1/lod1.glb",
+            "sha256": "240ef8f56d6ebbff86fcc7a97068fcd6b8b396979ddbe23e438198d6a1ef4fe7"
+          },
+          "new": {
+            "path": "/owner-review/batch-01/ls-rock-granite-boulder/v2/lod1.glb",
+            "sha256": "a7ce4f01b6b3416d6231b59641db354a0a95d62bd0d88559de80fe79ef80e72f"
+          }
+        },
+        {
+          "id": "lod2",
+          "old": {
+            "path": "/owner-review/batch-01/ls-rock-granite-boulder/v1/lod2.glb",
+            "sha256": "28ffa722308fd05a381b934455abf74d264b0449fcc4cd620f48760b609c024b"
+          },
+          "new": {
+            "path": "/owner-review/batch-01/ls-rock-granite-boulder/v2/lod2.glb",
+            "sha256": "43632fb6f46e27901126680540b06d9ac3e0fcd04f65406f21ce8710bc54d8b9"
+          }
+        }
+      ],
+      "category": "world"
+    },
+    {
+      "id": "ls-rock-sandstone-boulder",
+      "title": "Sandstone boulder",
+      "originalVersion": "v1",
+      "revisionVersion": "v2",
+      "baselineCommit": "28a74c75da2644e59b2532f47aa3bb3e4bc585d4",
+      "status": "Ready",
+      "note": "Bedding runs continuously across the rock. Narrow laminae and small partings respond to the side light over a fine, matte sand surface.",
+      "detail": {
+        "focus": [
+          0.05,
+          0.09,
+          0.32
+        ],
+        "scale": 0.36
+      },
+      "references": [
+        {
+          "title": "NPS sandstone grain and cross-bedding",
+          "url": "https://home.nps.gov/zion/learn/nature/sand-source.htm"
+        },
+        {
+          "title": "NPS Temple Cap sandstone bedding photos",
+          "url": "https://www.nps.gov/zion/learn/nature/temple-cap.htm"
+        },
+        {
+          "title": "Poly Haven sandstone surface reference",
+          "url": "https://polyhaven.com/a/sandstone_cracks"
+        }
+      ],
+      "levels": [
+        {
+          "id": "lod0",
+          "old": {
+            "path": "/owner-review/batch-01/ls-rock-sandstone-boulder/v1/lod0.glb",
+            "sha256": "16ac814eccdcf9598f755671cbdab3a92a65636f48f957267deb0e3e5a7b32ca"
+          },
+          "new": {
+            "path": "/owner-review/batch-01/ls-rock-sandstone-boulder/v2/lod0.glb",
+            "sha256": "0a5d79e4b2bead30f60d8e9a367bcf44739b0e03b8e15d1c88e1f9bef451b3db"
+          }
+        },
+        {
+          "id": "lod1",
+          "old": {
+            "path": "/owner-review/batch-01/ls-rock-sandstone-boulder/v1/lod1.glb",
+            "sha256": "d4dc43d108061a3a802b379a59e3ac62eee93bb72ea28829b0715f5544b8f14f"
+          },
+          "new": {
+            "path": "/owner-review/batch-01/ls-rock-sandstone-boulder/v2/lod1.glb",
+            "sha256": "f5c45cbb3a15273a2006a21b498a7d26135a79f615765a8ab2dcb45c16e6166c"
+          }
+        },
+        {
+          "id": "lod2",
+          "old": {
+            "path": "/owner-review/batch-01/ls-rock-sandstone-boulder/v1/lod2.glb",
+            "sha256": "f2fa9dfbd353ea967544ba4d469111278195657b5bc3a858cbec5a6d83a49c81"
+          },
+          "new": {
+            "path": "/owner-review/batch-01/ls-rock-sandstone-boulder/v2/lod2.glb",
+            "sha256": "f20b7eed685761bd45313592814c76ac4464b8a4eb760be9fbf060cbc2ea46a1"
+          }
+        }
+      ],
+      "category": "world"
+    },
+    {
+      "id": "ls-terr-georgia-red-clay-soil",
+      "title": "Georgia red-clay tile",
+      "originalVersion": "v1",
+      "revisionVersion": "v2",
+      "baselineCommit": "28a74c75da2644e59b2532f47aa3bb3e4bc585d4",
+      "status": "Ready",
+      "note": "Iron-rich Piedmont matrix with compacted clay peds and sparse muted quartz inclusions, at tile scale.",
+      "detail": {
+        "scale": 0.13,
+        "focus": [
+          0.13,
+          0.25,
+          0.05
+        ],
+        "angle": [
+          0.4,
+          1.6,
+          0.9
+        ]
+      },
+      "references": [
+        {
+          "title": "USDA Davidson soil series",
+          "url": "https://soilseries.sc.egov.usda.gov/OSD_Docs/D/Davidson.html"
+        },
+        {
+          "title": "USDA Cataula soil series",
+          "url": "https://soilseries.sc.egov.usda.gov/OSD_Docs/C/CATAULA.html"
+        },
+        {
+          "title": "University of Georgia Piedmont soils",
+          "url": "https://viticulture.uga.edu/ga-regions/piedmont/"
+        },
+        {
+          "title": "USDA Georgia Piedmont soils",
+          "url": "https://research.fs.usda.gov/download/treesearch/927.pdf"
+        }
+      ],
+      "levels": [
+        {
+          "id": "lod0",
+          "old": {
+            "path": "/owner-review/batch-01/ls-terr-georgia-red-clay-soil/v1/lod0.glb",
+            "sha256": "1fc61cc0e2e57270c2cfac1ef6d62342ab543d7d00cf77ce51971d71f6f0388c"
+          },
+          "new": {
+            "path": "/owner-review/batch-01/ls-terr-georgia-red-clay-soil/v2/lod0.glb",
+            "sha256": "a07e92d2201de9296967891fae492da2e1821ae9e15b82f6e938f924d0d37a94"
+          }
+        }
+      ],
+      "category": "world"
+    },
+    {
+      "id": "food-beverage-can-355ml-standard",
+      "title": "355 mL beverage can",
+      "originalVersion": "v1",
+      "revisionVersion": "v2",
+      "baselineCommit": "eb44fc1a879b266e2ac37abdb3e456ef67abfc06",
+      "status": "Ready",
+      "note": "Smooth lacquered color over the cylindrical wall and lower shoulder. The exposed rolled rim, end, tab, rivet, and formed base retain reflective aluminum with subdued forming marks.",
+      "detail": {
+        "scale": 0.59,
+        "focus": [
+          0,
+          0.32,
+          0
+        ],
+        "angle": [
+          1,
+          0.83,
+          1.1
+        ]
+      },
+      "references": [
+        {
+          "title": "Ball beverage can manufacturing",
+          "url": "https://www.ball.com/getmedia/4db64513-133d-4fa8-9de0-89fd7c2724f9/How_a_Ball_Metal_Beverage_Can_Is_Made.pdf"
+        },
+        {
+          "title": "Cascadia 355 mL can specification",
+          "url": "https://www.cascadiacan.com/wp-content/uploads/2021/01/12oz-Can-Spec-Sheet.pdf"
+        }
+      ],
+      "levels": [
+        {
+          "id": "lod0",
+          "old": {
+            "path": "/owner-review/batch-01/food-beverage-can-355ml-standard/v1/lod0.glb",
+            "sha256": "cb124880a0d27dd7fe20477e683b1337d4434ca8daaaca76421b2f4be9b73db9"
+          },
+          "new": {
+            "path": "/owner-review/batch-01/food-beverage-can-355ml-standard/v2/lod0.glb",
+            "sha256": "4f3b3a36df5e0406ac1ab514793e411a2138ac598505466640839553c19aa285"
+          }
+        },
+        {
+          "id": "lod1",
+          "old": {
+            "path": "/owner-review/batch-01/food-beverage-can-355ml-standard/v1/lod1.glb",
+            "sha256": "dec68f0d4b9eba68647325d6a6205bb5374045820369dc4fa4be6a45e541fbcf"
+          },
+          "new": {
+            "path": "/owner-review/batch-01/food-beverage-can-355ml-standard/v2/lod1.glb",
+            "sha256": "918bed76fdc1d300c336976746eed45b284f48c9deb6820fa64595b10ae2e5a6"
+          }
+        }
+      ],
+      "category": "objects"
+    },
+    {
+      "id": "furniture-shelf-boltless-five-tier-36x18x72",
+      "title": "Five-tier utility shelf",
+      "originalVersion": "v1",
+      "revisionVersion": "v3",
+      "baselineCommit": "eb44fc1a879b266e2ac37abdb3e456ef67abfc06",
+      "status": "Ready",
+      "note": "Pressed wood faces use fine flakes under matte sealer. Cut edges expose coarser compressed chips in oriented layers. Steel uprights and rails have a subdued powder coat, while zinc-colored coupling tabs respond as metal.",
+      "detail": {
+        "scale": 0.24,
+        "focus": [
+          0.17,
+          0.36,
+          0.3
+        ],
+        "angle": [
+          1,
+          0.23,
+          1.35
+        ]
+      },
+      "references": [
+        {
+          "title": "Edsal construction and finish references",
+          "url": "https://edsal.com/products/musclerack%E2%84%A2-heavy-duty-z-beam%E2%84%A2-steel-boltless-shelving-with-particleboard-decking"
+        },
+        {
+          "title": "Edsal board and frame close-up",
+          "url": "https://static.globalindustrial.com/products/pdf/4607/EDA_UR364P-BLK-1-SPEC.pdf"
+        }
+      ],
+      "levels": [
+        {
+          "id": "lod0",
+          "old": {
+            "path": "/owner-review/batch-01/furniture-shelf-boltless-five-tier-36x18x72/v1/lod0.glb",
+            "sha256": "7d40d9b7c16c2ba40888a357964f0b1ae8e7c270d9b41326b418d53e77a809ac"
+          },
+          "new": {
+            "path": "/owner-review/batch-01/furniture-shelf-boltless-five-tier-36x18x72/v3/lod0.glb",
+            "sha256": "723dab9bac834815199164ca18f2c3af28f843d1efad71aa8a3b9432f3603480"
+          }
+        },
+        {
+          "id": "lod1",
+          "old": {
+            "path": "/owner-review/batch-01/furniture-shelf-boltless-five-tier-36x18x72/v1/lod1.glb",
+            "sha256": "cb36a7d3ca1d2e4016f4b98426186c2b7f81d593c858c358051a121320c4cc54"
+          },
+          "new": {
+            "path": "/owner-review/batch-01/furniture-shelf-boltless-five-tier-36x18x72/v3/lod1.glb",
+            "sha256": "5a8028d665c8b83410f271403b5452aafdcf23e4edd8630ad2e07d37c0b4bdbc"
+          }
+        }
+      ],
+      "category": "objects"
+    },
+    {
+      "id": "tool-hex-l-key-6mm-long",
+      "title": "6 mm long hex key",
+      "originalVersion": "v1",
+      "revisionVersion": "v2",
+      "baselineCommit": "eb44fc1a879b266e2ac37abdb3e456ef67abfc06",
+      "status": "Ready",
+      "note": "Nickel-plated tool steel uses lengthwise finishing marks and finer end-grind marks on the original 0.7 mm tip transitions. Both working ends retain their verified fit.",
+      "detail": {
+        "scale": 0.34,
+        "focus": [
+          -0.36,
+          0,
+          -0.28
+        ],
+        "angle": [
+          0.75,
+          2,
+          1
+        ]
+      },
+      "references": [
+        {
+          "title": "STAHLWILLE nickel-plated chrome alloy steel, product 43213006",
+          "url": "https://stahlwille.com/en_gb/products/detail/12768165797"
+        }
+      ],
+      "levels": [
+        {
+          "id": "lod0",
+          "old": {
+            "path": "/owner-review/batch-01/tool-hex-l-key-6mm-long/v1/lod0.glb",
+            "sha256": "24f0aa931a93dd47a58c12525217f3af63a6ca826ebfc8ebb780d053026e20b4"
+          },
+          "new": {
+            "path": "/owner-review/batch-01/tool-hex-l-key-6mm-long/v2/lod0.glb",
+            "sha256": "dff12be287c1583e6721bfb57858e67ec6a7876b9b27dfc742f6c10f8915fea4"
+          }
+        },
+        {
+          "id": "lod1",
+          "old": {
+            "path": "/owner-review/batch-01/tool-hex-l-key-6mm-long/v1/lod1.glb",
+            "sha256": "db116076876736187ea5ea8e1d419c831ad6674035bf5d5c845e67a5665d33ad"
+          },
+          "new": {
+            "path": "/owner-review/batch-01/tool-hex-l-key-6mm-long/v2/lod1.glb",
+            "sha256": "909000f65d11dd03bf520d732ec0c35a3b3aa7695a12a4febcf05db38fa96b43"
+          }
+        }
+      ],
+      "category": "objects"
+    },
+    {
+      "id": "sports-ball-tennis-type-2",
+      "title": "Type 2 tennis ball",
+      "originalVersion": "v1",
+      "revisionVersion": "v3",
+      "baselineCommit": "eb44fc1a879b266e2ac37abdb3e456ef67abfc06",
+      "status": "Ready",
+      "note": "The bonded seam now rounds through the former pointed joins in a continuous curve. Both exports retain the 67 mm shell and felt outside the seam transition.",
+      "detail": {
+        "scale": 0.3,
+        "focus": [
+          0.15,
+          0.06,
+          0.29
+        ]
+      },
+      "references": [
+        {
+          "title": "ITF tennis ball manufacture",
+          "url": "https://www.itftennis.com/media/2167/balls-ball-manufacture.pdf"
+        },
+        {
+          "title": "Dunlop Fort All Court",
+          "url": "https://dunlopsports.com/en-gb/tennis/balls/fort-all-court-ts-4pet"
+        }
+      ],
+      "levels": [
+        {
+          "id": "lod0",
+          "old": {
+            "path": "/owner-review/batch-01/sports-ball-tennis-type-2/v1/lod0.glb",
+            "sha256": "d0c4f666488c2e64f6ba00d52386b00e5ba9b16a3b692927e3c7148ba59c9816"
+          },
+          "new": {
+            "path": "/owner-review/batch-01/sports-ball-tennis-type-2/v3/lod0.glb",
+            "sha256": "e6335058ce4ab9c1b257a534f789f3ac582bd5c9a94309e27c953f38deed2aa3"
+          }
+        },
+        {
+          "id": "lod1",
+          "old": {
+            "path": "/owner-review/batch-01/sports-ball-tennis-type-2/v1/lod1.glb",
+            "sha256": "e8dbaef9ea8d3152bbb39e428fdad7675e10b466d1d550ae776586ace50518fe"
+          },
+          "new": {
+            "path": "/owner-review/batch-01/sports-ball-tennis-type-2/v3/lod1.glb",
+            "sha256": "2056d4e11c1aaae900e55f31a3d883fb0254aaf468ade5ba09014aad0d529ea1"
+          }
+        }
+      ],
+      "category": "objects",
+      "previousRevisions": [
+        {
+          "version": "v2",
+          "status": "Fix First",
+          "note": "Fine felt fibers across two panels, with softened raised felt shoulders and a recessed bonded rubber seam. The white seam joins need to round into a continuous curve.",
+          "files": [
+            {
+              "path": "/owner-review/batch-01/sports-ball-tennis-type-2/v2/lod0.glb",
+              "sha256": "9100cf95ff7ccce6eca3c8c78e6e9c8f78e268f6a94c47739316524905b40f9e"
+            },
+            {
+              "path": "/owner-review/batch-01/sports-ball-tennis-type-2/v2/lod1.glb",
+              "sha256": "d38d4cb7d3d91771cfbdc979e8f7d95d085577d78a3683085623ea1579b9e457"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sports-ball-table-tennis-40mm",
+      "title": "40 mm table tennis ball",
+      "originalVersion": "v1",
+      "revisionVersion": "v2",
+      "baselineCommit": "eb44fc1a879b266e2ac37abdb3e456ef67abfc06",
+      "status": "Ready",
+      "note": "Smooth matte orange molded plastic, with a broad highlight, a close-up-only mold join and fine, low-amplitude relief.",
+      "detail": {
+        "scale": 0.3,
+        "focus": [
+          0.11,
+          0.11,
+          0.34
+        ]
+      },
+      "references": [
+        {
+          "title": "ITTF ball technical requirements",
+          "url": "https://www.ittf.com/equipment-dft/ball-draft/"
+        },
+        {
+          "title": "JOOLA molded ABS ball",
+          "url": "https://joola.com/products/advanced-training-abs-table-tennis-balls"
+        },
+        {
+          "title": "ITTF 2026 statutes and laws",
+          "url": "https://db.ittf.com/sites/default/files/public/2026-02/2026_Statutes_v1_consolidated_clean.pdf"
+        }
+      ],
+      "levels": [
+        {
+          "id": "lod0",
+          "old": {
+            "path": "/owner-review/batch-01/sports-ball-table-tennis-40mm/v1/lod0.glb",
+            "sha256": "a49d9514256196e3b7118264fb1e60a4c28b328fcdadfba68521aa6fdae0764c"
+          },
+          "new": {
+            "path": "/owner-review/batch-01/sports-ball-table-tennis-40mm/v2/lod0.glb",
+            "sha256": "38d2113fcd96120457d34dd85e5e9bc61f6595d09c6161a219bb6f374a506fa4"
+          }
+        },
+        {
+          "id": "lod1",
+          "old": {
+            "path": "/owner-review/batch-01/sports-ball-table-tennis-40mm/v1/lod1.glb",
+            "sha256": "5b9fd29f770f4dee2f6b3deb459d1d0918aa9dabc0b97ab3c45abd37e9abd613"
+          },
+          "new": {
+            "path": "/owner-review/batch-01/sports-ball-table-tennis-40mm/v2/lod1.glb",
+            "sha256": "755803218755ee8e8b58f1fe671e1341bf6fe9e26294b1139bac412cdd41b83c"
+          }
+        }
+      ],
+      "category": "objects"
+    }
+  ],
+  "ownerReview": [
+    {
+      "id": "world-cmu-8x8x16-two-core",
+      "version": "v2",
+      "files": [
+        [
+          "lod0",
+          "0807d3456648f82b16ace5e6fa734816f00350965ca95a6fdf33ee066158cb68"
+        ],
+        [
+          "lod1",
+          "86fa4cca26bee61013cd0d61ddf77b4a72bc872ab6c58d22d07a0bae537610f7"
+        ]
+      ],
+      "decision": "approve",
+      "source": "Owner confirmed Batch 01 visual approvals on 2026-11-29"
+    },
+    {
+      "id": "world-cmu-4x8x16-solid",
+      "version": "v2",
+      "files": [
+        [
+          "lod0",
+          "bce7e39851ec2e176b89f0f114b7cae20cb21954616bbc97abece66667cb7e2b"
+        ],
+        [
+          "lod1",
+          "c8e4f5b8ccf9bf7300a10111f2d33532c9d1ed13bd87eae82f1edcf1c850642c"
+        ]
+      ],
+      "decision": "approve",
+      "source": "Owner confirmed Batch 01 visual approvals on 2026-11-29"
+    },
+    {
+      "id": "ls-rock-granite-boulder",
+      "version": "v2",
+      "files": [
+        [
+          "lod0",
+          "1aec9cedf289f68af06559c318587c933d524e6e48f8240d11e746c239400541"
+        ],
+        [
+          "lod1",
+          "a7ce4f01b6b3416d6231b59641db354a0a95d62bd0d88559de80fe79ef80e72f"
+        ],
+        [
+          "lod2",
+          "43632fb6f46e27901126680540b06d9ac3e0fcd04f65406f21ce8710bc54d8b9"
+        ]
+      ],
+      "decision": "approve",
+      "source": "Owner confirmed Batch 01 visual approvals on 2026-11-29"
+    },
+    {
+      "id": "ls-rock-sandstone-boulder",
+      "version": "v2",
+      "files": [
+        [
+          "lod0",
+          "0a5d79e4b2bead30f60d8e9a367bcf44739b0e03b8e15d1c88e1f9bef451b3db"
+        ],
+        [
+          "lod1",
+          "f5c45cbb3a15273a2006a21b498a7d26135a79f615765a8ab2dcb45c16e6166c"
+        ],
+        [
+          "lod2",
+          "f20b7eed685761bd45313592814c76ac4464b8a4eb760be9fbf060cbc2ea46a1"
+        ]
+      ],
+      "decision": "approve",
+      "source": "Owner confirmed Batch 01 visual approvals on 2026-11-29"
+    },
+    {
+      "id": "ls-terr-georgia-red-clay-soil",
+      "version": "v2",
+      "files": [
+        [
+          "lod0",
+          "a07e92d2201de9296967891fae492da2e1821ae9e15b82f6e938f924d0d37a94"
+        ]
+      ],
+      "decision": "approve",
+      "source": "Owner confirmed Batch 01 visual approvals on 2026-11-29"
+    },
+    {
+      "id": "food-beverage-can-355ml-standard",
+      "version": "v2",
+      "files": [
+        [
+          "lod0",
+          "4f3b3a36df5e0406ac1ab514793e411a2138ac598505466640839553c19aa285"
+        ],
+        [
+          "lod1",
+          "918bed76fdc1d300c336976746eed45b284f48c9deb6820fa64595b10ae2e5a6"
+        ]
+      ],
+      "decision": "approve",
+      "source": "Owner confirmed Batch 01 visual approvals on 2026-11-29"
+    },
+    {
+      "id": "furniture-shelf-boltless-five-tier-36x18x72",
+      "version": "v3",
+      "files": [
+        [
+          "lod0",
+          "723dab9bac834815199164ca18f2c3af28f843d1efad71aa8a3b9432f3603480"
+        ],
+        [
+          "lod1",
+          "5a8028d665c8b83410f271403b5452aafdcf23e4edd8630ad2e07d37c0b4bdbc"
+        ]
+      ],
+      "decision": "approve",
+      "source": "Owner confirmed Batch 01 visual approvals on 2026-11-29"
+    },
+    {
+      "id": "tool-hex-l-key-6mm-long",
+      "version": "v2",
+      "files": [
+        [
+          "lod0",
+          "dff12be287c1583e6721bfb57858e67ec6a7876b9b27dfc742f6c10f8915fea4"
+        ],
+        [
+          "lod1",
+          "909000f65d11dd03bf520d732ec0c35a3b3aa7695a12a4febcf05db38fa96b43"
+        ]
+      ],
+      "decision": "approve",
+      "source": "Owner confirmed Batch 01 visual approvals on 2026-11-29"
+    },
+    {
+      "id": "sports-ball-table-tennis-40mm",
+      "version": "v2",
+      "files": [
+        [
+          "lod0",
+          "38d2113fcd96120457d34dd85e5e9bc61f6595d09c6161a219bb6f374a506fa4"
+        ],
+        [
+          "lod1",
+          "755803218755ee8e8b58f1fe671e1341bf6fe9e26294b1139bac412cdd41b83c"
+        ]
+      ],
+      "decision": "approve",
+      "source": "Owner confirmed Batch 01 visual approvals on 2026-11-29"
+    }
+  ]
+}

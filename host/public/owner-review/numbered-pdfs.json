@@ -1,0 +1,513 @@
+{
+  "kits": [
+    {
+      "id": "pdf-02-maples",
+      "title": "Scene kit: maples",
+      "category": "trees",
+      "models": [
+        {
+          "id": "ls-tdec-red-maple",
+          "title": "Red maple",
+          "version": "v1",
+          "summary": "Procedural Acer rubrum specimen. PDF 02 page 1, deciduous trees.",
+          "references": [
+            {
+              "title": "UF/IFAS Extension",
+              "url": "https://ask.ifas.ufl.edu/publication/ST041"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "9e03f6953a769d9c1a7a140773112d321e43ad252eabbc2b541e32cca4a9f812"
+            }
+          ]
+        },
+        {
+          "id": "ls-tdec-sugar-maple",
+          "title": "Sugar maple",
+          "version": "v1",
+          "summary": "Procedural Acer saccharum specimen. PDF 02 page 1, deciduous trees.",
+          "references": [
+            {
+              "title": "NC State Extension",
+              "url": "https://plants.ces.ncsu.edu/plants/acer-saccharum/"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "057cf4311a9810ba6ba0d26c0d9d7fb802eb4a616fc44ed1257aca4f40e26020"
+            }
+          ]
+        },
+        {
+          "id": "ls-tdec-silver-maple",
+          "title": "Silver maple",
+          "version": "v1",
+          "summary": "Procedural Acer saccharinum specimen. PDF 02 page 1, deciduous trees.",
+          "references": [
+            {
+              "title": "NC State Extension",
+              "url": "https://plants.ces.ncsu.edu/plants/acer-saccharinum/"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "808cfdf0c3becdacc0578c9f2788b5a45f1518f224f6470745814727927ee914"
+            }
+          ]
+        }
+      ],
+      "spacing": 20,
+      "collection": "scn_trees"
+    },
+    {
+      "id": "pdf-03-city",
+      "title": "Scene kit: city buildings",
+      "category": "buildings",
+      "models": [
+        {
+          "id": "world-city-glazed-setback-skyscraper",
+          "title": "Glazed setback skyscraper",
+          "version": "v1",
+          "summary": "Original generic tower. PDF 03 page 1, City > skyscrapers. Dimensions are design targets.",
+          "references": [
+            {
+              "title": "PDF 03 work order",
+              "url": "https://drive.google.com/file/d/198BGeOB_aX9mpNHCGBAXZKHD-BKOIQVV/view"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "9199f484382c69a48dd5b6bb1ac231c03a6b9c8c7138f7848401b056d71dffd1"
+            }
+          ]
+        },
+        {
+          "id": "world-city-limestone-office",
+          "title": "Limestone office building",
+          "version": "v1",
+          "summary": "Original generic office building. PDF 03 page 1, City > offices. Dimensions are design targets.",
+          "references": [
+            {
+              "title": "PDF 03 work order",
+              "url": "https://drive.google.com/file/d/198BGeOB_aX9mpNHCGBAXZKHD-BKOIQVV/view"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "ed062398514e5270ae00ab2b238e09c846ed06e3a11b9c6089a4b37a3d6e53ce"
+            }
+          ]
+        },
+        {
+          "id": "world-city-brick-apartment-building",
+          "title": "Terraced masonry apartments",
+          "version": "v1",
+          "summary": "Original generic apartment block. PDF 03 page 1, City > apartments. Dimensions are design targets.",
+          "references": [
+            {
+              "title": "PDF 03 work order",
+              "url": "https://drive.google.com/file/d/198BGeOB_aX9mpNHCGBAXZKHD-BKOIQVV/view"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "9d21b1e41b28931852c326138bcb76e8e4f092285eebc44441b1845348d9f970"
+            }
+          ]
+        },
+        {
+          "id": "world-city-art-deco-hotel",
+          "title": "Art Deco hotel",
+          "version": "v1",
+          "summary": "Original hotel exterior. PDF 03 page 1, City > hotels. Dimensions are design targets.",
+          "references": [
+            {
+              "title": "PDF 03 work order",
+              "url": "https://drive.google.com/file/d/198BGeOB_aX9mpNHCGBAXZKHD-BKOIQVV/view"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "189bc47d42e04d66e13e06375cc370ea4c31692660a9d35daa5d7c6305548704"
+            }
+          ]
+        }
+      ],
+      "spacing": 48
+    },
+    {
+      "id": "pdf-02-oaks",
+      "title": "Scene kit: oaks",
+      "category": "trees",
+      "spacing": 35,
+      "models": [
+        {
+          "id": "ls-tdec-white-oak",
+          "title": "White oak",
+          "version": "v1",
+          "summary": "Procedural species specimen. PDF 02 page 1, deciduous trees.",
+          "references": [
+            {
+              "title": "NC State Extension",
+              "url": "https://plants.ces.ncsu.edu/plants/quercus-alba/"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "a1401513a3178637d2877111b3942e3d19b2f0d273d25033fa9261b9b73a2e2a"
+            }
+          ]
+        },
+        {
+          "id": "ls-tdec-northern-red-oak",
+          "title": "Northern red oak",
+          "version": "v1",
+          "summary": "Procedural species specimen. PDF 02 page 1, deciduous trees.",
+          "references": [
+            {
+              "title": "NC State Extension",
+              "url": "https://plants.ces.ncsu.edu/plants/quercus-rubra/"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "4e4645d0a7c6e72d092b9980d3752be123d93c1f2cc2d0614cdacc7cff416dd2"
+            }
+          ]
+        },
+        {
+          "id": "ls-tdec-live-oak",
+          "title": "Southern live oak",
+          "version": "v1",
+          "summary": "Procedural species specimen. PDF 02 page 1, deciduous trees.",
+          "references": [
+            {
+              "title": "NC State Extension",
+              "url": "https://plants.ces.ncsu.edu/plants/quercus-virginiana/"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "627d4a25b0d54f228934ef022f0cffe88676a4433febfc58d8c436f48402b09c"
+            }
+          ]
+        },
+        {
+          "id": "ls-tdec-water-oak",
+          "title": "Water oak",
+          "version": "v1",
+          "summary": "Procedural species specimen. PDF 02 page 1, deciduous trees.",
+          "references": [
+            {
+              "title": "NC State Extension",
+              "url": "https://plants.ces.ncsu.edu/plants/quercus-nigra/"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "a3cd9a67e1a9588a00e51b956125e10deb9ddf31d64a43562e1ee32971c4e3e2"
+            }
+          ]
+        },
+        {
+          "id": "ls-tdec-willow-oak",
+          "title": "Willow oak",
+          "version": "v1",
+          "summary": "Procedural species specimen. PDF 02 page 1, deciduous trees.",
+          "references": [
+            {
+              "title": "NC State Extension",
+              "url": "https://plants.ces.ncsu.edu/plants/quercus-phellos/"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "4443e0d902290a0ddec8798d6249116d9dde4088930816f075fc4e14a3c5d88f"
+            }
+          ]
+        }
+      ],
+      "collection": "scn_trees"
+    },
+    {
+      "id": "pdf-03-city-02",
+      "title": "Scene kit: city storefronts and public buildings",
+      "category": "buildings",
+      "spacing": 72,
+      "models": [
+        {
+          "id": "world-city-urban-shop",
+          "title": "Urban shop",
+          "version": "v1",
+          "summary": "Original design. PDF 03 page 1, City > shops.",
+          "references": [
+            {
+              "title": "PDF 03 work order",
+              "url": "https://drive.google.com/file/d/198BGeOB_aX9mpNHCGBAXZKHD-BKOIQVV/view"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "0efd4860455fd6ca31cc8a6385ccdce2c5ce6eef40efbec5a79a145ce044cfce"
+            }
+          ]
+        },
+        {
+          "id": "world-city-corner-restaurant",
+          "title": "Corner restaurant",
+          "version": "v1",
+          "summary": "Original design. PDF 03 page 1, City > restaurants.",
+          "references": [
+            {
+              "title": "PDF 03 work order",
+              "url": "https://drive.google.com/file/d/198BGeOB_aX9mpNHCGBAXZKHD-BKOIQVV/view"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "d768b323f650f3a39a760381bfe7073094909719444c228326f7a399178afa6d"
+            }
+          ]
+        },
+        {
+          "id": "world-city-brick-school",
+          "title": "Brick school",
+          "version": "v1",
+          "summary": "Original design. PDF 03 page 1, City > schools.",
+          "references": [
+            {
+              "title": "PDF 03 work order",
+              "url": "https://drive.google.com/file/d/198BGeOB_aX9mpNHCGBAXZKHD-BKOIQVV/view"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "5b48e754a28e0892763250c9f0511d3eb523e433409cade1cf0e1bd578ce9e0f"
+            }
+          ]
+        },
+        {
+          "id": "world-city-urban-hospital",
+          "title": "Urban hospital",
+          "version": "v1",
+          "summary": "Original design. PDF 03 page 1, City > hospitals.",
+          "references": [
+            {
+              "title": "PDF 03 work order",
+              "url": "https://drive.google.com/file/d/198BGeOB_aX9mpNHCGBAXZKHD-BKOIQVV/view"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "bcc4e9d75efa1c56395fd5a7db143ab8fe78ed4b257779be6d3d43a94c91e884"
+            }
+          ]
+        },
+        {
+          "id": "world-city-classical-town-hall",
+          "title": "Classical town hall",
+          "version": "v1",
+          "summary": "Original design. PDF 03 page 1, City > civic buildings.",
+          "references": [
+            {
+              "title": "PDF 03 work order",
+              "url": "https://drive.google.com/file/d/198BGeOB_aX9mpNHCGBAXZKHD-BKOIQVV/view"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "3fb32fdd3cc0e531a5a8c6670d63ab65156fd67a4fb024c6bc65c65b0df98f01"
+            }
+          ]
+        },
+        {
+          "id": "world-city-open-deck-parking-garage",
+          "title": "Open-deck parking garage",
+          "version": "v1",
+          "summary": "Original three-deck design. PDF 03 page 1, City > garages. Drive surfaces were checked by ray sampling.",
+          "references": [
+            {
+              "title": "PDF 03 work order",
+              "url": "https://drive.google.com/file/d/198BGeOB_aX9mpNHCGBAXZKHD-BKOIQVV/view"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "5d7af644cb2f5319f47098354b1f72954378513b2c7a2ff4a130caec33a447d3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pdf-02-deciduous-02",
+      "title": "Scene kit: pin oak, bur oak and American elm",
+      "category": "trees",
+      "spacing": 34,
+      "models": [
+        {
+          "id": "ls-tdec-pin-oak",
+          "title": "Pin oak",
+          "version": "v1",
+          "summary": "Procedural species specimen. PDF 02 page 1, deciduous trees.",
+          "references": [
+            {
+              "title": "NC State Extension",
+              "url": "https://plants.ces.ncsu.edu/plants/quercus-palustris/"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "ba483b6e2f8e8fe95df8f1eb4cbd86003bf6f76926275129e6192ea324583e27"
+            }
+          ]
+        },
+        {
+          "id": "ls-tdec-bur-oak",
+          "title": "Bur oak",
+          "version": "v1",
+          "summary": "Procedural species specimen. PDF 02 page 1, deciduous trees.",
+          "references": [
+            {
+              "title": "NC State Extension",
+              "url": "https://plants.ces.ncsu.edu/plants/quercus-macrocarpa/"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "30b4cc1964b1d42a8d7405e6fa3417ce0381e8206b1789bfe65427b9ef98587c"
+            }
+          ]
+        },
+        {
+          "id": "ls-tdec-american-elm",
+          "title": "American elm",
+          "version": "v1",
+          "summary": "Procedural species specimen. PDF 02 page 1, deciduous trees.",
+          "references": [
+            {
+              "title": "NC State Extension",
+              "url": "https://plants.ces.ncsu.edu/plants/ulmus-americana/"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "452252d58b14ebfcdff73bc6de2887cf3bd4a086d13e5f044edbddb6efc047e3"
+            }
+          ]
+        }
+      ],
+      "collection": "scn_trees"
+    },
+    {
+      "id": "pdf-03-city-03",
+      "title": "Scene kit: historic and modern city buildings",
+      "category": "buildings",
+      "spacing": 40,
+      "models": [
+        {
+          "id": "world-city-historic-brick-infill",
+          "title": "Historic brick infill",
+          "version": "v1",
+          "summary": "Original mansard infill design. PDF 03 page 1, City > historic and modern buildings.",
+          "references": [
+            {
+              "title": "PDF 03 work order",
+              "url": "https://drive.google.com/file/d/198BGeOB_aX9mpNHCGBAXZKHD-BKOIQVV/view"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "3f6f79394359869d57fe7d541f7e680f31c1fc96e49f55c0a8c794747aae9f4f"
+            }
+          ]
+        },
+        {
+          "id": "world-city-modern-cantilever-building",
+          "title": "Modern cantilever building",
+          "version": "v1",
+          "summary": "Original exhibition building. PDF 03 page 1, City > historic and modern buildings.",
+          "references": [
+            {
+              "title": "PDF 03 work order",
+              "url": "https://drive.google.com/file/d/198BGeOB_aX9mpNHCGBAXZKHD-BKOIQVV/view"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "f1522054305aeb372fe38aa51dc2ba01d134bc880f40ef0a5e513ca82ff53a5c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pdf-03-street-01",
+      "title": "Scene kit: streetlight and traffic signal",
+      "category": "street-furniture",
+      "spacing": 12,
+      "models": [
+        {
+          "id": "world-street-single-arm-led-light",
+          "title": "Single-arm LED streetlight",
+          "version": "v1",
+          "summary": "Original roadway light design. PDF 03 page 1, Street furniture > lights.",
+          "references": [
+            {
+              "title": "PDF 03 work order",
+              "url": "https://drive.google.com/file/d/198BGeOB_aX9mpNHCGBAXZKHD-BKOIQVV/view"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "e1c9b53f0d416fef33ac56bde8010aeaedef5c081537ed5cd5f336bbd63b30e0"
+            }
+          ]
+        },
+        {
+          "id": "world-street-three-aspect-traffic-signal",
+          "title": "Three-aspect traffic signal",
+          "version": "v1",
+          "summary": "Original traffic signal design. PDF 03 page 1, Street furniture > signals. Static preview has a separate animated source export.",
+          "references": [
+            {
+              "title": "PDF 03 work order",
+              "url": "https://drive.google.com/file/d/198BGeOB_aX9mpNHCGBAXZKHD-BKOIQVV/view"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "1963a347843b86d72aca807f49491b4f5f85e73146e22c2633d5d579005f5210"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

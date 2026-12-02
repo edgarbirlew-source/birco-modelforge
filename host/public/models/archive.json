@@ -949,7 +949,7 @@
    "id": "scn_trees_v1",
    "title": "Scenery kit: trees v1 (straight limbs)",
    "note": "pilot batch 1",
-   "category": "world",
+   "category": "trees",
    "why": "Replaced by v2 on 2026-11-27: curved limbs and detailed trunks. Kept for rollback.",
    "glb": "/models/data/scn_trees_v1.glb",
    "from": "Models"
@@ -1637,6 +1637,168 @@
    "from": "Models",
    "why": "Replaced by gt3rs_v7 on 2026-11-29 after the 3-API review (Claude 4, Gemini 3, OpenAI 6: flat roof into a long deck, faint light bar, chrome lamp bowls, loose exhausts). Kept for rollback.",
    "glb": "/models/data/gt3rs_v6.glb"
+  },
+  {
+   "id": "cr2_trex_v2",
+   "title": "T-rex (realistic) (v2)",
+   "note": "Realistic Tyrannosaurus rex for the Dinosaur Jungle maps, replacing the kit-built T-rex. 12.3 m long: deep skull with brow ridges, glossy amber eyeballs, small two-fingered arms, heavy legs with three-toed clawed feet, long tail. Working mouth: rows of sharp teeth in both jaws, tongue, dark lip skin at the corners, dark inside sealed to the lips; the jaw opens on its own bone. Two-legged rig with Idle, Walk, Run, Sit, Lay, Eat, Browse and Roar.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_trex_v3 on 2026-11-29: skin detail layer (scales and wrinkles) added. Kept for rollback.",
+   "glb": "/models/data/cr2_trex_v2.glb"
+  },
+  {
+   "id": "cr2_utahraptor_v2",
+   "title": "Utahraptor (realistic) (v2)",
+   "note": "Realistic Utahraptor for the jungle maps, replacing the kit-built raptor. 4.9 m long: long low head, glossy eyeballs, grasping clawed arms, long stiff tail, sickle-clawed feet. Working mouth: rows of sharp teeth, tongue, folded skin webbing at the corners, dark inside sealed to the lips; the jaw opens on its own bone. Two-legged rig with Idle, Walk, Run, Sit, Lay, Eat, Browse and Roar.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_utahraptor_v3 on 2026-11-29: skin detail layer (scales and wrinkles) added. Kept for rollback.",
+   "glb": "/models/data/cr2_utahraptor_v2.glb"
+  },
+  {
+   "id": "cr2_brachiosaurus_v5",
+   "title": "Brachiosaurus (realistic) (v5)",
+   "note": "Realistic Brachiosaurus, replacing the cartoon Long-neck. 22 m long with the long upright neck, small head with the raised nose crest, deep chest, longer front legs than back legs, pillar feet and olive hide. Fixes from Edgar's 22:31 review: the floating tail piece is gone, the bare paint patches are refilled, and eyes are added. Edgar 23:26: eyes needed to be better, so they are now real glossy eyeballs (amber iris, black pupil, highlight) set in sockets with raised lids. Rigged with Idle, Walk, Run, Sit and Lay. v2 has a working mouth: the jaw opens on its own bone, with a dark red palate, tongue, throat, cheeks and small peg teeth at the front. New moves: Browse (neck stretches up into the treetops, bites, pulls and chews), Eat (head down, bites and chews) and Roar. The mouth stays shut at rest. Mouth v4 and nostrils (Edgar 2026-11-29 05:07Z \"no nostrils\"): two nostrils (moved in v5, below); peg teeth, tongue, darker inside and skin at the corners. v5 (Edgar 2026-11-29 14:00Z: \"they need to go on the end of his snout\"): the two nostrils now sit on the front of the snout tip, close to the middle, instead of on top of the head.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_brachiosaurus_v6 on 2026-11-29: skin detail layer (scales and wrinkles) added. Kept for rollback.",
+   "glb": "/models/data/cr2_brachiosaurus_v5.glb"
+  },
+  {
+   "id": "cr2_triceratops_v4",
+   "title": "Triceratops (realistic) (v4)",
+   "note": "Realistic Triceratops for the jungle maps, replacing the cartoon Three-horn. 8.5 m long, 4.7 m to the tips of the brow horns: two long brow horns, short nose horn, scalloped frill, parrot beak, wrinkled grey-brown hide, heavy legs with blunt toes. Eyes added in the finishing pass. Rigged with Idle, Walk, Run, Sit and Lay. Now with a working mouth: the beak opens, with a tongue, throat and cheeks inside. New moves Eat, Browse (reach up and bite) and Roar. The mouth stays shut at rest. Mouth v4 (Edgar 2026-11-29 05:07Z \"holes need to be filled ... needs teeth or something. Tongue\"): the front of the beak stays whole when the mouth opens (the line now runs under the beak), horn-coloured beak inside, rows of cheek teeth, a tongue and skin-coloured mouth corners.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_triceratops_v5 on 2026-11-29: skin detail layer (scales and wrinkles) added. Kept for rollback.",
+   "glb": "/models/data/cr2_triceratops_v4.glb"
+  },
+  {
+   "id": "cr2_pteranodon_v4",
+   "title": "Pteranodon (realistic) (v4)",
+   "note": "Realistic Pteranodon for the dinosaur and jungle maps, v3: long wings that narrow to sharp swept-back tips (v2 ended in round paddles), with the full colour and skin pass from v2. Seabird-style colouring: dark slate-brown back, cream belly and throat; dark charcoal-brown wings with paler undersides, a darker trailing edge, fine fibres running out along the span and branching blood vessels; a crest going from grey to deep red and orange with dark bands; an ivory beak with a grey-black tip; dark scaly legs and feet. Skin grain, scales and membrane wrinkles are in a normal map so they catch the light. 7 m wingspan, rigged with Idle, Walk, Flap and Glide. Now with a working mouth: the long beak opens (toothless, as in the fossils), with a tongue and throat. New moves Eat, Browse (reach up and bite) and Roar; the jaw also moves a little with each breath in Idle.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_pteranodon_v5 on 2026-11-29: skin detail layer (scales and wrinkles) added. Kept for rollback.",
+   "glb": "/models/data/cr2_pteranodon_v4.glb"
+  },
+  {
+   "id": "cr_polar_bear_v1",
+   "title": "Polar bear (v1)",
+   "note": "Polar bear for the arctic maps (about 2.5 m long, 1.3 m at the shoulder). Heavy barrel body with a high rump, long low-carried neck, narrow tapered head with a Roman-nose profile, small round ears, black nose pad and dark eyes, broad snowshoe paws with five curved black claws each and a creamy coat with soft fur clumps. Built with the shared four-legged animal builder recon/creatures/mammal.py.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr_polar_bear_v2 on 2026-11-29: working mouth (inside, tongue, teeth) with Eat, Browse and Roar, and the shoulder/haunch crease in Run fixed. Kept for rollback.",
+   "glb": "/models/data/cr_polar_bear_v1.glb"
+  },
+  {
+   "id": "cr_grizzly_v1",
+   "title": "Grizzly bear (v1)",
+   "note": "Grizzly for the mountain and forest maps (about 2.3 m long, 1.4 m tall over the shoulder hump). Big shoulder hump, broad head with round ears, brown coat with a paler muzzle, dark legs and long curved claws.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr_grizzly_v2 on 2026-11-29: working mouth (inside, tongue, teeth) with Eat, Browse and Roar, and the shoulder/haunch crease in Run fixed. Kept for rollback.",
+   "glb": "/models/data/cr_grizzly_v1.glb"
+  },
+  {
+   "id": "cr_arctic_wolf_v1",
+   "title": "Arctic wolf (v1)",
+   "note": "White wolf for the arctic maps (about 1.75 m nose to tail tip, 0.95 m tall to the ear tips). Lean deep-chested body, long legs with padded paws and claws, upright pointed ears, amber eyes, black nose, a bushy low-carried tail and a thick creamy-white coat.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr_arctic_wolf_v2 on 2026-11-29: working mouth (inside, tongue, teeth) with Eat, Browse and Roar, and the shoulder/haunch crease in Run fixed. Kept for rollback.",
+   "glb": "/models/data/cr_arctic_wolf_v1.glb"
+  },
+  {
+   "id": "cr_elk_v1",
+   "title": "Elk (v1)",
+   "note": "Bull elk for the forest and mountain maps (about 2.6 m long, 1.7 m tall to the antler tips). Tan body, dark chocolate neck mane and head, pale rump patch, dark legs and hooves, and a big rack of antlers sweeping back with six points a side.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr_elk_v2 on 2026-11-29: working mouth (inside, tongue, teeth) with Eat, Browse and Roar, and the shoulder/haunch crease in Run fixed. Kept for rollback.",
+   "glb": "/models/data/cr_elk_v1.glb"
+  },
+  {
+   "id": "cr_moose_v1",
+   "title": "Moose (v1)",
+   "note": "Bull moose for the northern forest maps (about 3 m long, 2 m tall to the antler tips). Tall shoulder hump, long pale legs, near-black coat, long overhanging nose and broad flat palm antlers with a fringe of points.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr_moose_v2 on 2026-11-29: working mouth (inside, tongue, teeth) with Eat, Browse and Roar, and the shoulder/haunch crease in Run fixed. Kept for rollback.",
+   "glb": "/models/data/cr_moose_v1.glb"
+  },
+  {
+   "id": "cr_stegosaurus_v1",
+   "title": "Plate-back (v1)",
+   "note": "New plate-backed dinosaur for the jungle maps (about 8.5 m). Two staggered rows of seventeen plates, tallest over the hips, coloured dark at the base through red to gold at the tips; four tail spikes; small low head with a beak; short front legs and tall back legs; rows of bony knobs on the flanks and green blotched hide.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr_stegosaurus_v2 on 2026-11-29: working mouth (inside, tongue, teeth) with Eat, Browse and Roar, and the shoulder/haunch crease in Run fixed. Kept for rollback.",
+   "glb": "/models/data/cr_stegosaurus_v1.glb"
+  },
+  {
+   "id": "cr2_triceratops_v5",
+   "title": "Triceratops (realistic) (v5)",
+   "note": "Realistic Triceratops for the jungle maps, replacing the cartoon Three-horn. 8.5 m long, 4.7 m to the tips of the brow horns: two long brow horns, short nose horn, scalloped frill, parrot beak, wrinkled grey-brown hide, heavy legs with blunt toes. Eyes added in the finishing pass. Rigged with Idle, Walk, Run, Sit and Lay. Now with a working mouth: the beak opens, with a tongue, throat and cheeks inside. New moves Eat, Browse (reach up and bite) and Roar. The mouth stays shut at rest. Mouth v4 (Edgar 2026-11-29 05:07Z \"holes need to be filled ... needs teeth or something. Tongue\"): the front of the beak stays whole when the mouth opens (the line now runs under the beak), horn-coloured beak inside, rows of cheek teeth, a tongue and skin-coloured mouth corners. Skin detail (Edgar 2026-11-29 14:49Z: \"add another layer of texture. Try to show the wrinkles in the skin and skin texture\"): pebbly scales all over, larger scutes along the back, and wrinkle creases ringing the neck, tail, body and legs, baked as a normal map plus darker creases in the paint by recon/creatures_v2/skin_detail.py; beak, horns, claws and bright crests keep their smooth finish.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_triceratops_v6 on 2026-11-29: real eyeballs instead of the painted eyes (Edgar: fix eyes on triceratops). Kept for rollback.",
+   "glb": "/models/data/cr2_triceratops_v5.glb"
+  },
+  {
+   "id": "cr_stegosaurus_v2",
+   "title": "Plate-back (v2)",
+   "note": "New plate-backed dinosaur for the jungle maps (about 8.5 m). Two staggered rows of seventeen plates, tallest over the hips, coloured dark at the base through red to gold at the tips; four tail spikes; small low head with a beak; short front legs and tall back legs; rows of bony knobs on the flanks and green blotched hide. v2 (2026-11-29): a working mouth. The jaw opens onto a dark red mouth with palate ridges, a tongue and small leaf-shaped teeth behind the beak. New moves Eat (head down to the ground, bite and chew), Browse (reach up and nibble) and Roar (a bugle or bellow, less wide). Every clip keys every joint, so switching moves never leaves the mouth open. Run no longer folds the skin at the shoulders and haunches: the leg-to-body blend is wider and fades out above the shoulder and hip, and the forward leg swing is smaller.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Taken off the Models list on 2026-11-29: Edgar had deleted these old kit animals, and v2 (mouth + crease fix) put them back by mistake under new ids. Not to be listed again unless Edgar asks.",
+   "glb": "/models/data/cr_stegosaurus_v2.glb"
+  },
+  {
+   "id": "cr_polar_bear_v2",
+   "title": "Polar bear (v2)",
+   "note": "Polar bear for the arctic maps (about 2.5 m long, 1.3 m at the shoulder). Heavy barrel body with a high rump, long low-carried neck, narrow tapered head with a Roman-nose profile, small round ears, black nose pad and dark eyes, broad snowshoe paws with five curved black claws each and a creamy coat with soft fur clumps. Built with the shared four-legged animal builder recon/creatures/mammal.py. v2 (2026-11-29): a working mouth. The jaw opens onto a dark red mouth with palate ridges, a tongue and incisors, long canines and cheek teeth, with dark lips. New moves Eat (head down to the ground, bite and chew), Browse (reach up and nibble) and Roar (wide open). Every clip keys every joint, so switching moves never leaves the mouth open. Run no longer folds the skin at the shoulders and haunches: the leg-to-body blend is wider and fades out above the shoulder and hip, and the forward leg swing is smaller.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Taken off the Models list on 2026-11-29: Edgar had deleted these old kit animals, and v2 (mouth + crease fix) put them back by mistake under new ids. Not to be listed again unless Edgar asks.",
+   "glb": "/models/data/cr_polar_bear_v2.glb"
+  },
+  {
+   "id": "cr_arctic_wolf_v2",
+   "title": "Arctic wolf (v2)",
+   "note": "White wolf for the arctic maps (about 1.75 m nose to tail tip, 0.95 m tall to the ear tips). Lean deep-chested body, long legs with padded paws and claws, upright pointed ears, amber eyes, black nose, a bushy low-carried tail and a thick creamy-white coat. v2 (2026-11-29): a working mouth. The jaw opens onto a dark red mouth with palate ridges, a tongue and incisors, long canines and cheek teeth, with dark lips. New moves Eat (head down to the ground, bite and chew), Browse (reach up and nibble) and Roar (wide open). Every clip keys every joint, so switching moves never leaves the mouth open. Run no longer folds the skin at the shoulders and haunches: the leg-to-body blend is wider and fades out above the shoulder and hip, and the forward leg swing is smaller.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Taken off the Models list on 2026-11-29: Edgar had deleted these old kit animals, and v2 (mouth + crease fix) put them back by mistake under new ids. Not to be listed again unless Edgar asks.",
+   "glb": "/models/data/cr_arctic_wolf_v2.glb"
+  },
+  {
+   "id": "cr_elk_v2",
+   "title": "Elk (v2)",
+   "note": "Bull elk for the forest and mountain maps (about 2.6 m long, 1.7 m tall to the antler tips). Tan body, dark chocolate neck mane and head, pale rump patch, dark legs and hooves, and a big rack of antlers sweeping back with six points a side. v2 (2026-11-29): a working mouth. The jaw opens onto a dark red mouth with palate ridges, a tongue and lower front teeth (no upper front teeth, as in deer), with dark lips. New moves Eat (head down to the ground, bite and chew), Browse (reach up and nibble) and Roar (a bugle or bellow, less wide). Every clip keys every joint, so switching moves never leaves the mouth open. Run no longer folds the skin at the shoulders and haunches: the leg-to-body blend is wider and fades out above the shoulder and hip, and the forward leg swing is smaller.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Taken off the Models list on 2026-11-29: Edgar had deleted these old kit animals, and v2 (mouth + crease fix) put them back by mistake under new ids. Not to be listed again unless Edgar asks.",
+   "glb": "/models/data/cr_elk_v2.glb"
+  },
+  {
+   "id": "cr_moose_v2",
+   "title": "Moose (v2)",
+   "note": "Bull moose for the northern forest maps (about 3 m long, 2 m tall to the antler tips). Tall shoulder hump, long pale legs, near-black coat, long overhanging nose and broad flat palm antlers with a fringe of points. v2 (2026-11-29): a working mouth. The jaw opens onto a dark red mouth with palate ridges, a tongue and lower front teeth (no upper front teeth, as in deer), with dark lips. New moves Eat (head down to the ground, bite and chew), Browse (reach up and nibble) and Roar (a bugle or bellow, less wide). Every clip keys every joint, so switching moves never leaves the mouth open. Run no longer folds the skin at the shoulders and haunches: the leg-to-body blend is wider and fades out above the shoulder and hip, and the forward leg swing is smaller.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Taken off the Models list on 2026-11-29: Edgar had deleted these old kit animals, and v2 (mouth + crease fix) put them back by mistake under new ids. Not to be listed again unless Edgar asks.",
+   "glb": "/models/data/cr_moose_v2.glb"
+  },
+  {
+   "id": "cr_grizzly_v2",
+   "title": "Grizzly bear (v2)",
+   "note": "Grizzly for the mountain and forest maps (about 2.3 m long, 1.4 m tall over the shoulder hump). Big shoulder hump, broad head with round ears, brown coat with a paler muzzle, dark legs and long curved claws. v2 (2026-11-29): a working mouth. The jaw opens onto a dark red mouth with palate ridges, a tongue and incisors, long canines and cheek teeth, with dark lips. New moves Eat (head down to the ground, bite and chew), Browse (reach up and nibble) and Roar (wide open). Every clip keys every joint, so switching moves never leaves the mouth open. Run no longer folds the skin at the shoulders and haunches: the leg-to-body blend is wider and fades out above the shoulder and hip, and the forward leg swing is smaller.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Taken off the Models list on 2026-11-29: Edgar had deleted these old kit animals, and v2 (mouth + crease fix) put them back by mistake under new ids. Not to be listed again unless Edgar asks.",
+   "glb": "/models/data/cr_grizzly_v2.glb"
   }
  ]
 }

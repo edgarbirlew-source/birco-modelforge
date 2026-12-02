@@ -126,13 +126,15 @@ def pack(d):
             job['images'] = [ren.get(f, f) for f in job['images']]
         if 'views' in job:
             job['views'] = {k: ren.get(f, f) for k, f in job['views'].items()}
+        if job.get('model') == 'material_sdxl':   # PDF 17 material masters (seamless base colour)
+            add('pod_material.py', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pod_material.py'), 'rb').read())
         if job.get('model') == 'trellis2':
             add('pod_trellis2.py', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pod_trellis2.py'), 'rb').read())
         add('job.json', json.dumps(job).encode())
     return base64.b64encode(b.getvalue()).decode()
 
 
-def run(jid, d):
+def run(jid, d, cloud=None):
     out = os.path.join(d, 'out_gpu')
     import shutil; shutil.rmtree(out, ignore_errors=True)   # a previous attempt's files must not mix into this one
     os.makedirs(out, exist_ok=True)
@@ -140,7 +142,7 @@ def run(jid, d):
     pod = None; t0 = time.time(); meta = {'job': job, 'key_check': KEY_CHECK}
     try:
         mvs = job.get('model') in ('colmap_mvs', 'gs2d')   # big jobs: raw photos in chunks, long pod life
-        max_s = min(int(job.get('max_pod_s', MAX_POD_S)), 10800) if mvs else MAX_POD_S
+        max_s = min(int(job.get('max_pod_s', MAX_POD_S)), 10800) if mvs else min(int(job.get('max_pod_s', MAX_POD_S)), MAX_POD_S)   # a material job asks for a shorter life (30 min)
         guard = min(float(job.get('spend_guard_usd', SPEND_GUARD_USD)), 3.0) if mvs else SPEND_GUARD_USD
         code = base64.b64encode(open(os.path.join(os.path.dirname(__file__), {'colmap_mvs': 'pod_colmap.py', 'gs2d': 'pod_2dgs.py'}.get(job.get('model'), 'pod_job.py')), 'rb').read()).decode()
         # RunPod's create call fails on large env values, so the job is uploaded to the pod once it is up
@@ -148,7 +150,7 @@ def run(jid, d):
         env = {'JOB_TOKEN': token, 'HY_COMMIT': HY_COMMIT, 'MAX_POD_S': str(max_s), 'POD_PY_B64': code}
         t2 = job.get('model') == 'trellis2'
         body = {'name': 'modelforge-' + jid[:40], 'imageName': IMAGE, 'gpuTypeIds': GPUS_MVS if mvs else GPUS_LARGE if t2 else GPUS, 'gpuCount': 1,
-                'cloudType': os.environ.get('RUNPOD_CLOUD', 'COMMUNITY'), 'containerDiskInGb': 100 if t2 else 60, 'allowedCudaVersions': ['12.4', '12.5', '12.6', '12.7', '12.8', '12.9', '13.0'], 'volumeInGb': 0,
+                'cloudType': cloud or os.environ.get('RUNPOD_CLOUD', 'COMMUNITY'), 'containerDiskInGb': 100 if t2 else 60, 'allowedCudaVersions': ['12.4', '12.5', '12.6', '12.7', '12.8', '12.9', '13.0'], 'volumeInGb': 0,
                 'ports': ['8000/http'],
                 'env': env,
                 'dockerStartCmd': ['bash', '-c', 'echo "$POD_PY_B64" | base64 -d > /pod_job.py && python /pod_job.py']}
@@ -210,7 +212,7 @@ def run(jid, d):
             print(jid, round(time.time() - t0), st.get('state'), st.get('step'), flush=True)
             if st.get('state') in ('done', 'failed'):
                 break
-        for f in ['status.json', 'log.txt', 'meta.json', 'mesh.glb', 'mesh_raw.glb', 'mesh_reduced.glb', 'textured.glb', 'input_seen.png',
+        for f in ['status.json', 'log.txt', 'meta.json', 'albedo.png', 'mesh.glb', 'mesh_raw.glb', 'mesh_reduced.glb', 'textured.glb', 'input_seen.png',
                   'input_seen_front.png', 'input_seen_left.png', 'input_seen_back.png', 'input_seen_right.png', 't2_results.json'] + \
                  ['gs_build.ply', 'gs_all.ply'] + ['gs_maps_%s_%d.npz' % (t, i) for t in ('build', 'all') for i in range(8)] + [ 'sparse.tgz', 'dense_sparse.tgz', 'raw_matches.json', 'fused_build.npz', 'fused_all.npz'] + ['depth_part%d.npz' % i for i in range(12)] + \
                  ['t2_%d%s' % (i, s) for i in range(len(job.get('images', []))) for s in ('.glb', '_input_seen.png')]:
@@ -308,8 +310,26 @@ def main():
     # (Edgar 2026-11-29: "Can we not do multiples at one time?"). GPU_PARALLEL=1 goes back to one after another.
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(max_workers=max(1, int(os.environ.get('GPU_PARALLEL', '6')))) as ex:
-        for f in [ex.submit(run, jid, d) for jid, d in todo]:
+        for f in [ex.submit(run_once_more_on_bad_gpu, jid, d) for jid, d in todo]:
             f.result()
+
+
+BAD_GPU = ('BAD_GPU_MACHINE', 'CUDA unknown error')
+
+
+def run_once_more_on_bad_gpu(jid, d):
+    """A material job whose pod's GPU would not start is tried once more on the secure cloud (2026-11-30: a community
+    RTX 3090 failed with 'CUDA unknown error'). The failed try costs cents and stays in gpu_attempts.jsonl, so the monthly
+    cap still counts it. Other models keep one paid attempt per job."""
+    run(jid, d)
+    try:
+        job = json.load(open(os.path.join(d, 'job.json')))
+        meta = json.load(open(os.path.join(d, 'out_gpu', 'meta.json')))
+    except (OSError, ValueError):
+        return
+    if job.get('model') == 'material_sdxl' and meta.get('status') == 'failed' and any(k in (meta.get('error') or '') for k in BAD_GPU):
+        print(jid, 'GPU did not start on that machine; trying once more on the secure cloud', flush=True)
+        run(jid, d, cloud='SECURE')
 
 
 if __name__ == '__main__':

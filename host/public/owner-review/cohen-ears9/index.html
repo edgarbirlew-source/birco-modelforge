@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0F2437">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Cohen ears review · ModelForge</title>
+  <link rel="stylesheet" href="/owner-review/cohen-review.css">
+  <script src="/mf-shell.js" defer></script>
+  <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
+  <script type="module" src="/owner-review/cohen-ears9/viewer.mjs"></script>
+  <script type="module" src="/owner-review/cohen-ears9/body.mjs"></script>
+  <style>
+    .pair { grid-template-columns: repeat(3, minmax(0,1fr)) !important; gap: 6px; }
+    .pair.five { grid-template-columns: repeat(5, minmax(0,1fr)) !important; }
+    .pair canvas { aspect-ratio: 2 / 3; max-height: 72vh; touch-action: none; }
+    @media (max-width: 760px) { figcaption { font-size: .74rem; } }
+    figcaption { font-weight: 650; color: var(--ink); }
+    .group { margin: 12px 0 0; }
+    .group h3 { font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 6px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .btns button[aria-pressed="true"] { background: #fdf2e8; border-color: #e8590c; color: #4a1d03; }
+    .sheet img { width: 100%; height: auto; border-radius: 5px; border: 1px solid var(--line); background: #fff; }
+    .sheet { margin: 12px 0 0; }
+    /* light cards always carry their own dark text (the app theme can make --ink light) */
+    .banner { border: 1px solid #e8590c; background: #fff7ef; color: #2b1a0e; border-radius: 6px; padding: 10px 12px; margin-bottom: 14px; }
+    .banner b { color: #8a3206; }
+    ul.notes { padding-left: 20px; }
+    .bodywrap { position: relative; max-width: 560px; margin: 0 auto; }
+    #body3d { display: block; width: 100%; aspect-ratio: 3 / 4; max-height: 78vh; background: #e2e3e2; border-radius: 5px; touch-action: none; }
+    .shapes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px 14px; }
+    .shape { display: grid; grid-template-columns: 96px minmax(0,1fr); align-items: center; gap: 8px; font-size: .86rem; }
+    .shape input { width: 100%; min-height: 32px; }
+    details.prev { margin-top: 16px; border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; }
+    details.prev > summary { cursor: pointer; font-weight: 650; min-height: 32px; }
+    #bodyLoad { position: absolute; inset: 0; margin: auto; width: max-content; height: max-content; }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <div><p class="eyebrow">Private · person avatar · not released</p><h1>Cohen ears review</h1></div>
+      <p>The full talking avatar with the newest ears, then the ear-by-ear versions on the approved v7 face.</p>
+    </header>
+    <section class="panel" style="margin-bottom:16px">
+      <h2>Full body, talking (newest: full13)</h2>
+      <p class="banner"><b>For your review, not approved.</b> The approved v7 face with its photo paint (the sheet face you picked) and the new ears13, on his body with his own hoodie, shorts and shoes. He can now say his line, smile and blink, and you can try each mouth shape. The live avatar, the library and the game are unchanged.</p>
+      <div class="bodywrap">
+        <canvas id="body3d" aria-label="Cohen full body, drag to turn, pinch or scroll to zoom"></canvas>
+        <button id="bodyLoad">Load the full body (39.9 MB)</button>
+      </div>
+      <p id="bodyStatus" role="status"></p>
+      <div class="group"><h3>Version</h3><div class="btns" id="bodyVer">
+        <button data-ver="full13" aria-pressed="true">Talking, ears13 (newest)</button><button data-ver="r2" aria-pressed="false">Previous: r2, ears12 (still)</button></div></div>
+      <div class="group"><h3>View</h3><div class="btns" id="bodyViews">
+        <button data-bview="full" aria-pressed="true">Full body</button><button data-bview="head" aria-pressed="false">Head and shoulders</button><button data-bview="face" aria-pressed="false">Face close-up</button><button data-bview="back" aria-pressed="false">Back</button></div></div>
+      <div id="bodyRig" hidden>
+        <div class="group"><h3>Play</h3><div class="btns" id="bodyAnim">
+          <button id="playLine">His spoken line</button><button id="playLineSlow">Spoken line at half speed</button><button id="playSmile">Smile</button><button id="playBlink">Blink</button><button id="playStop">Stop</button></div></div>
+        <div class="group"><h3>Mouth and face shapes</h3>
+          <div class="shapes" id="bodyShapes"></div>
+          <div class="btns" style="margin-top:6px"><button id="shapeReset">Back to rest</button></div></div>
+      </div>
+      <h3 style="margin-top:16px">What's new in full13</h3>
+      <ul class="notes">
+        <li><b>Face:</b> the approved v7 face and photo paint, shown as painted so it matches the comparison sheets (before, the page lit the paint a second time, which made the face darker and browner).</li>
+        <li><b>Ears13:</b> thicker ears with clean outer edges from the front and from below.</li>
+        <li><b>Talking:</b> his spoken line (3.5 s), taken frame by frame from his video as the v8 rig posed it, plus a smile and a blink. The ears never move in any shape.</li>
+        <li><b>Inside the mouth:</b> lining, teeth and tongue. Pale scraps of the old scan and see-through holes inside the open mouth were removed.</li>
+      </ul>
+      <h3 style="margin-top:12px">Not yet</h3>
+      <ul class="notes">
+        <li>No head turn or eye movement yet.</li>
+        <li>A pale ragged edge where the hood meets the neck at the sides, and the small spike at the back of the crown (from the approved head).</li>
+        <li>Heavy file (39.9 MB, about 470k triangles). A lighter copy is needed before it can go into the Models list and Workbench (limit 200k).</li>
+      </ul>
+      <h3 style="margin-top:12px">Self-check and face shapes</h3>
+      <figure class="sheet"><img src="/owner-review/cohen-ears9/cohen_full13_selfcheck.jpg" alt="Full13 self-check views" loading="lazy" width="2400" height="560"></figure>
+      <figure class="sheet"><img src="/owner-review/cohen-ears9/cohen_full13_face_shapes.jpg" alt="The eight face shapes on full13" loading="lazy" width="1800" height="800"></figure>
+      <details class="prev"><summary>Previous version: full body r2 (ears12, still)</summary>
+      <h3 style="margin-top:8px">How the head joins the body</h3>
+      <ul class="notes">
+        <li><b>Fit:</b> the v7 head was built in the scan's own coordinates, so it sits on the body with no move or scale. The typical gap is 1.5 to 2 mm.</li>
+        <li><b>Hoodie strip removed from the head:</b> the v7 head carried a grey strip of the old scan's hoodie below the neck. That strip is gone and his real hoodie shows. No face point was touched.</li>
+        <li><b>Old head and neck removed:</b> the old scan head and the skull under it are gone, with no gap left at the back of the neck.</li>
+        <li><b>Neck colour matched</b> to his jaw skin above the collar, so it no longer reads pale pink with dark specks.</li>
+        <li><b>Ears:</b> ears12, with the shading behind the ears made lighter so the backs of the ears don't go near-black. Their shape is unchanged.</li>
+      </ul>
+      <h3 style="margin-top:12px">New in r2: neck and chin</h3>
+      <ul class="notes">
+        <li><b>Under the chin:</b> the skin is now one even tone matched to his jaw, so the dark band and blotches under the chin are gone. The face itself is untouched.</li>
+        <li><b>Neck:</b> the neck now takes his skin tone, with no specks of the old hair.</li>
+        <li><b>Still there:</b> some pale, speckled bits of the old scan's neck on the inner rim of the hood at the sides and back of the collar. They go when the hoodie is rebuilt.</li>
+      </ul>
+      <h3 style="margin-top:12px">Found in the check, not fixed yet</h3>
+      <ul class="notes">
+        <li><b>Spike on the back of the crown.</b> A small point at the upper back of the head reads like a little horn from the side and three-quarter views. It's in the approved v7 head too, so it isn't from the ears. Fixing it changes the scalp, so it's planned for the scalp and hair pass unless you want it now.</li>
+                <li><b>Heavy file:</b> 20.6 MB and about 467k triangles, so it loads only when you reach it. A lighter game version comes after approval.</li>
+        <li><b>Clothes</b> are the existing photo clothes with no new folds.</li>
+      </ul>
+      <h3 style="margin-top:12px">Self-check</h3>
+      <p>Full body from the front, three-quarter, side and back, then the head and neck from six angles, in this page's 3D light.</p>
+      <figure class="sheet"><img src="/owner-review/cohen-ears9/cohen_full_body_selfcheck_r2.jpg" alt="Full-body self-check: body from four sides and head and neck from six angles" loading="lazy" width="2000" height="1188"></figure>
+      </details>
+    </section>
+
+    <p class="banner"><b>New: ears12.</b> Builds on ears11, which you said was better: a real tragus (the small flap in front of the ear opening, now its own feature standing out about 4 mm), a cupped ear whose outer part stands up to 2.5 mm further out than the root so the front is a shallow cup instead of a flat plate, and a thicker rim that folds under 3 mm instead of 1.5 mm. Position, tilt and the face are unchanged.</p>
+    <p class="banner"><b>ears11:</b> The same approved ear position, now deeper: the bowl and ear opening get their full depth, the rim is thicker and curls over the groove, the inner ridge, the bump in front of the opening and the lobe are stronger, the fine streaks are gone, and the deep parts carry their own shading so the depth shows in any light. The face is untouched.</p>
+    <p class="banner"><b>ears10:</b> Same ear position you approved in ears9, with much more detail: a rolled rim with the groove inside it, the inner ridge and its upper branch, a deep bowl and ear opening, the small bumps in front of and below the opening, a fuller lobe, and colour taken sharply from his own ear photos (photo 6 for the right ear, photo 2 for the left). The face is untouched.</p>
+    <p class="banner"><b>For your review, not approved.</b> Only the two ears changed. Every point of the face outside the ears is identical to the approved v7 head. The live avatar, the library and the game are unchanged. There's no hair layer, rig or talking in this pass.</p>
+
+    <section class="panel">
+      <div class="pair">
+        <figure><canvas id="left" aria-label="Approved v7 head, drag to turn"></canvas><figcaption>Approved v7 (before)</figcaption></figure>
+        <figure hidden><canvas id="c9" aria-label="v7 with ears9, drag to turn"></canvas><figcaption>Ears9 (position approved)</figcaption></figure>
+        <figure hidden><canvas id="c10" aria-label="v7 with ears10, drag to turn"></canvas><figcaption>Ears10</figcaption></figure>
+        <figure><canvas id="c11" aria-label="v7 with ears11, drag to turn"></canvas><figcaption>Ears11</figcaption></figure>
+        <figure><canvas id="c12" aria-label="v7 with ears12, drag to turn"></canvas><figcaption>Ears12 (newest)</figcaption></figure>
+      </div>
+      <p id="loading" role="status">Loading the heads…</p>
+      <p style="color:var(--muted);font-size:.86rem">All heads use the same camera and scale. Drag or zoom any one and the others follow.</p>
+      <div class="group"><h3>View</h3><div class="btns" id="views">
+        <button data-view="front">Front</button>
+        <button data-view="profR">Right profile (his right ear)</button><button data-view="profL">Left profile (his left ear)</button>
+        <button data-view="q34R">¾ right</button><button data-view="q34L">¾ left</button>
+        <button data-view="low">Low angle</button><button data-view="back">Behind</button></div></div>
+      <div class="group"><h3>Ear close-up</h3><div class="btns">
+        <button id="close" aria-pressed="false">Close-up off</button> <button id="older" aria-pressed="false">Show older ears (9 and 10)</button></div></div>
+    </section>
+
+    <section class="panel" style="margin-top:16px">
+      <h2>Ears12: what changed</h2>
+      <ul class="notes">
+        <li><b>Real tragus.</b> In ears11 the traced tragus point sat half off the ear, so it only got half a bump. It now sits at the front edge of the bowl, where it is on his photos, taller than wide and leaning back over the ear opening.</li>
+        <li><b>Cupped ear.</b> The outer part of each ear stands up to 2.5 mm further out than the root, so the rim sticks out about that much more.</li>
+        <li><b>Thicker rim.</b> The back of the rim folds under by 3 mm instead of 1.5 mm, so it has more body from above and behind.</li>
+        <li><b>Kept from ears11:</b> the bowl and canal depth, the curled rim, the ear-only shading and the cleaner colour.</li>
+        <li><b>Face lock:</b> every point outside the two ears is identical to v7 (588 moved, all in the ears). No new holes.</li>
+      </ul>
+      <h2 style="margin-top:22px">Ears11 vs ears12 in this page's 3D light</h2>
+      <p>Each ear from the side, the front and above.</p>
+      <figure class="sheet"><img src="/owner-review/cohen-ears9/cohen_ears11_vs_ears12_3d.jpg" alt="Ears11 and ears12 rendered in the review page's studio light from the side, front and above" loading="lazy" width="1500" height="2160"></figure>
+      <h2 style="margin-top:22px">Ears12 ear close-ups</h2>
+      <p>Columns: his photo, the approved v7, ears12 with paint, ears12 unpainted.</p>
+      <figure class="sheet"><img src="/owner-review/cohen-ears9/cohen_ears12_ear_closeups.jpg" alt="Ear close-ups: photo, approved v7, ears12 painted and unpainted" loading="lazy" width="1440" height="3240"></figure>
+      <h2 style="margin-top:22px">Ears12 photos vs model</h2>
+      <figure class="sheet"><img src="/owner-review/cohen-ears9/cohen_ears12_full_sheet.jpg" alt="Photos of Cohen next to the approved v7 head and the ears12 head" loading="lazy" width="1600" height="3262"></figure>
+      <h2 style="margin-top:14px">Ears12 known limits</h2>
+      <ul class="notes">
+        <li>In the unpainted view the tragus still reads a little like a separate bump. With paint it blends in.</li>
+        <li>From directly above is still the weakest angle, because the ear is one folded sheet.</li>
+        <li>No lighter game copy yet (7.8 MB). Not rig-tested yet: the ears and tragus must not move with any expression.</li>
+        <li>From behind, the painted hair is fuller than his real hair; that's the later hair pass.</li>
+      </ul>
+    </section>
+
+    <section class="panel" style="margin-top:16px">
+      <h2>Ears9: what changed</h2>
+      <ul class="notes">
+        <li>Each ear is grown out of the same head surface, so there's no separate shell. The two ears were fitted separately, and neither is a mirror of the other.</li>
+        <li>His right ear was traced on photo 6 and sticks out at 30°, set from photo 11. His left ear was traced on photo 2 and sticks out at 20°. Both are about 46 to 48 mm tall.</li>
+        <li>The folds come from his own ear in the photos, with a rolled rim and a deeper bowl. The back of each ear folds under to the scalp with no gap.</li>
+        <li>Only 563 of the 61,901 head points moved, all of them in the two ears.</li>
+      </ul>
+      <h2 style="margin-top:14px">Ears9 known limits</h2>
+      <ul class="notes">
+        <li>The colour is still the approved paint, which is soft at the ears. The folds show best in the unpainted column of the sheets.</li>
+        <li>From behind (photo 3), the approved head's painted hair is fuller than his real hair, so the ears show less than in the photo. That gets fixed in the later scalp and hair pass.</li>
+        <li>Not tested with the rig yet. When it's added, the ears must not move with any expression.</li>
+      </ul>
+    </section>
+
+    <section class="panel" style="margin-top:16px">
+      <h2>Why ears10 looked flatter in 3D than on the sheets</h2>
+      <ul class="notes">
+        <li><b>The bowl was flattened.</b> The bowl, ear opening and the bump in front of it sit right where the ear joins the head, and the blend that keeps that edge on the head was also shrinking them.</li>
+        <li><b>No shading in the deep parts.</b> The 3D view only shades by light direction, so the bowl and the area under the rim looked as bright as the rim itself.</li>
+        <li><b>Photo colour smeared onto side walls.</b> The ear's photo colour was aimed using the old flat head surface, not the new ear, so walls turned away from the side camera got streaks.</li>
+      </ul>
+      <h2 style="margin-top:22px">Ears10 vs ears11 in this page's 3D light</h2>
+      <p>Each ear from the side, the front and above.</p>
+      <figure class="sheet"><img src="/owner-review/cohen-ears9/cohen_ears10_vs_ears11_3d.jpg" alt="Ears10 and ears11 rendered in the review page's studio light from the side, front and above" loading="lazy" width="1500" height="2160"></figure>
+      <h2 style="margin-top:22px">Ears11 ear close-ups</h2>
+      <p>Columns: his photo, the approved v7, ears11 with paint, ears11 unpainted.</p>
+      <figure class="sheet"><img src="/owner-review/cohen-ears9/cohen_ears11_ear_closeups.jpg" alt="Ear close-ups: photo, approved v7, ears11 painted and unpainted" loading="lazy" width="1440" height="3240"></figure>
+      <h2 style="margin-top:22px">Ears11 photos vs model</h2>
+      <figure class="sheet"><img src="/owner-review/cohen-ears9/cohen_ears11_full_sheet.jpg" alt="Photos of Cohen next to the approved v7 head and the ears11 head" loading="lazy" width="1600" height="3262"></figure>
+      <h2 style="margin-top:14px">Ears11 known limits</h2>
+      <ul class="notes">
+        <li>Front and top views are still the weakest: no photo sees into the ear from there, and the ear is still one folded sheet, so from above it reads a bit like a plate.</li>
+        <li>No lighter game copy yet (7.8 MB, about 250k triangles).</li>
+        <li>From behind, the painted hair is fuller than his real hair; that's the later hair pass.</li>
+      </ul>
+    </section>
+
+    <section class="panel" style="margin-top:16px">
+      <h2>Ears10 ear close-ups</h2>
+      <p>Columns: his photo, the approved v7, ears10 with paint, ears10 unpainted.</p>
+      <figure class="sheet"><img src="/owner-review/cohen-ears9/cohen_ears10_ear_closeups.jpg" alt="Ear close-ups: photo, approved v7, ears10 painted and unpainted" loading="lazy" width="1440" height="2880"></figure>
+      <h2 style="margin-top:22px">Ears10 photos vs model</h2>
+      <figure class="sheet"><img src="/owner-review/cohen-ears9/cohen_ears10_full_sheet.jpg" alt="Photos of Cohen next to the approved v7 head and the ears10 head" loading="lazy" width="1600" height="3262"></figure>
+      <h2 style="margin-top:14px">Ears10 known limits</h2>
+      <ul class="notes">
+        <li>From the front and low angle, the inside of the ear uses his side-photo colour stretched a little, because no photo looks straight into the ear.</li>
+        <li>The unpainted view shows faint streaks in the fine detail.</li>
+        <li>It's heavier than ears9 (7.8 MB, about 250k triangles) because the ear mesh is finer. The game copy will be reduced later.</li>
+      </ul>
+    </section>
+
+    <section class="panel" style="margin-top:16px">
+      <h2>Ears9 photos vs model</h2>
+      <p>Columns: his photo, the approved v7, new ears with paint, new ears unpainted. Each row uses that photo's own camera. Photo 10 (low angle) wasn't used for fitting.</p>
+      <figure class="sheet"><img src="/owner-review/cohen-ears9/cohen_ears9_full_sheet.jpg" alt="Photos of Cohen next to the approved v7 head and the new-ears head, with and without paint" loading="lazy" width="1600" height="3262"></figure>
+      <h2 style="margin-top:22px">Ears9 ear close-ups</h2>
+      <figure class="sheet"><img src="/owner-review/cohen-ears9/cohen_ears9_ear_closeups.jpg" alt="Ear close-ups: photo, approved v7, new ears painted and unpainted" loading="lazy" width="1440" height="2880"></figure>
+    </section>
+  </main>
+</body>
+</html>

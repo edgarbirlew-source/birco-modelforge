@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0F2437">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Cohen v8 review · ModelForge</title>
+  <link rel="stylesheet" href="/owner-review/cohen-review.css">
+  <script src="/mf-shell.js" defer></script>
+  <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
+  <script type="module" src="/owner-review/cohen-v8/viewer.mjs"></script>
+  <style>
+    .viewer { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 14px; align-items: start; }
+    #view { aspect-ratio: 1 / 1; max-height: 78vh; background: #e2e3e2; touch-action: none; }
+    .group { margin: 0 0 12px; }
+    .group h3 { font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 6px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .btns button[aria-pressed="true"] { background: #fdf2e8; border-color: #e8590c; }
+    table { border-collapse: collapse; width: 100%; font-size: .86rem; }
+    td { padding: 3px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    td:first-child { color: var(--muted); width: 46%; }
+    .issues { list-style: none; padding: 0; margin: 0; }
+    .issues li { display: grid; grid-template-columns: 112px minmax(0,1fr); gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .st { align-self: start; text-align: center; border-radius: 4px; padding: 3px 6px; font-size: .74rem; font-weight: 750; }
+    .st.fixed { color: #15563a; background: #e3f6ea; }
+    .st.progress { color: #963707; background: #fff0dc; }
+    .st.blocked { color: #8a1c1c; background: #fde5e5; }
+    .sheet img { width: 100%; height: auto; border-radius: 5px; border: 1px solid var(--line); background: #fff; }
+    .sheet { margin: 18px 0 0; }
+    .banner { border: 1px solid #e8590c; background: #fff7ef; border-radius: 6px; padding: 10px 12px; margin-bottom: 14px; }
+    @media (max-width: 860px) { .viewer { grid-template-columns: 1fr; } #view { max-height: 62vh; } .issues li { grid-template-columns: 1fr; gap: 4px; } .st { justify-self: start; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <div><p class="eyebrow">Private · person avatar · not released</p><h1>Cohen v8 head</h1></div>
+      <p>Saved 2026-11-29 as a new version. The current avatar (v6, layers, closet), v7 and the game are untouched.</p>
+    </header>
+    <p class="banner"><b>For your review, not marked ready.</b> The bare scalp, ears and talking mouth are fixed. The hair is a first pass and still looks like a helmet with a hard edge. The phone copy still needs a cleaner mouth and hair.</p>
+
+    <section class="panel">
+      <div class="viewer">
+        <div>
+          <canvas id="view" aria-label="Cohen v8 head, drag to turn, pinch or scroll to zoom"></canvas>
+          <p id="loading" role="status">Loading the model…</p>
+        </div>
+        <div>
+          <div class="group"><h3>Copy</h3><div class="btns" id="copies">
+            <button data-copy="master" aria-pressed="true">Master (13.2 MB)</button>
+            <button data-copy="mobile">Phone (2.3 MB)</button></div></div>
+          <div class="group"><h3>Hair</h3><div class="btns">
+            <button id="hair" aria-pressed="true">Hair on</button></div></div>
+          <div class="group"><h3>View (same scale)</h3><div class="btns" id="views">
+            <button data-view="front">Front</button><button data-view="q34l">¾ left</button><button data-view="q34r">¾ right</button>
+            <button data-view="left">Left profile</button><button data-view="right">Right profile</button>
+            <button data-view="back">Back</button><button data-view="top">Top of head</button>
+            <button data-view="earl">Left ear</button><button data-view="earr">Right ear</button></div></div>
+          <div class="group"><h3>Rig tests</h3><div class="btns" id="poses">
+            <button data-pose="rest">Rest</button><button data-pose="turnl">Turn left</button><button data-pose="turnr">Turn right</button>
+            <button data-pose="blink">Blink</button><button data-pose="smile">Smile</button><button data-pose="mbp">M/B/P</button>
+            <button data-pose="fv">F/V</button><button data-pose="oo">OO</button><button data-pose="ee">EE</button><button data-pose="aa">AA</button></div></div>
+          <div class="group"><h3>Spoken-line test animation</h3><div class="btns">
+            <button id="play1">Play</button><button id="play05">Play at half speed</button><button id="stop">Stop</button></div></div>
+          <div class="group"><h3>This device</h3>
+            <table id="stats"><tbody></tbody></table>
+            <div class="btns" style="margin-top:8px"><button id="measure">Measure 10 s frame rate</button></div>
+            <p style="font-size:.8rem;color:var(--muted)">The result is saved to the ModelForge server log so it can be added to this report. Please run it once on your desktop and once on the Fold, with each copy.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:16px">
+      <h2>Issues</h2>
+      <ul class="issues">
+        <li><span class="st fixed">Fixed</span><div><b>Bare scalp.</b> The baked hair bulk is removed from the head itself: the crown is narrower and lower. No bald cap, no second shell, no global shrink, and the face proportions are unchanged. Turn hair off above to check.</div></li>
+        <li><span class="st fixed">Fixed</span><div><b>Ear size, height, angle and attachment.</b> Each ear is placed on its own against photos 1, 2, 6 and 7 (one side 2 mm down and 14 mm back, the other 5 mm down and 8 mm back), 50 × 34 mm, real light on the folds, and the ears never move with expressions.</div></li>
+        <li><span class="st progress">In progress</span><div><b>Ears from the front.</b> They show a little more than in his photos, where his hair covers their tops. This should be fixed with the shaggier hair.</div></li>
+        <li><span class="st fixed">Fixed</span><div><b>Talking mouth.</b> The lip gap follows his line frame by frame (correlation 0.97). Closed lips seal with no white teeth strip, F/V tucks the lower lip, upper teeth stay on the head and lower teeth ride the jaw. His audio timing is not stretched.</div></li>
+        <li><span class="st progress">Improved</span><div><b>Smile.</b> The posed smile lifts the corners up and out and shows both rows of teeth. In the video his own smile stays nearly closed, as he does in that clip.</div></li>
+        <li><span class="st progress">In progress</span><div><b>Hair.</b> It's a separate removable piece that follows the new scalp with no ledge, blond, with the fringe over the forehead. It still reads as a smooth helmet with a hard, jagged edge; his hair is shaggy, layered, darker underneath and over the tops of his ears. Next step: hair cards (strand clumps).</div></li>
+        <li><span class="st progress">In progress</span><div><b>Phone copy.</b> 66k triangles and 2.3 MB, with all 35 face shapes and the animation. Reducing it left the hair blotchy and the teeth small, so the mouth and hair need a cleaner reduced version.</div></li>
+        <li><span class="st progress">In progress</span><div><b>Separate parts.</b> The hair is its own piece. The eyes, lids, teeth, gums and tongue are shaped separately but exported inside one face mesh, so they can't yet be swapped one by one.</div></li>
+        <li><span class="st blocked">Waiting on you</span><div><b>Real frame rate on desktop and the Fold.</b> The build computer has no graphics card (software rendering: master 1.7 to 1.9 fps, phone copy 4.4 to 6 fps, which isn't a real measurement). Tap <i>Measure 10 s frame rate</i> above on each device.</div></li>
+        <li><span class="st blocked">Waiting on you</span><div><b>Speaking clips on this page.</b> His original clip and the rendered clips are attached in the project thread, not stored here, because they hold his real video and voice. Say if you want them added to this private page too.</div></li>
+      </ul>
+      <p style="margin-top:12px"><b>Estimated, not measured:</b> the crown and top-back of the skull are under hair in every photo and video frame. Their shape is fitted to the visible temples, nape and hair outline minus the hair thickness. 7,125 of the 61,901 head points are never seen in any photo.</p>
+    </section>
+
+    <section class="panel" style="margin-top:16px">
+      <h2>Reference vs model</h2>
+      <p>Each row is drawn at that photo's own camera angle and scale: photo, then bald, then hair on. The last row (photo 10) wasn't used for fitting.</p>
+      <figure class="sheet"><img src="/owner-review/cohen-v8/cohen_v8_reference_sheet.jpg" alt="Photos of Cohen next to the v8 model bald and with hair, at matching angles" loading="lazy" width="1080" height="2520"></figure>
+      <h2 style="margin-top:22px">Ears</h2>
+      <figure class="sheet"><img src="/owner-review/cohen-v8/cohen_v8_ears_vs_photos.jpg" alt="Ear close-ups of the model next to photos 2, 6, 7 and 1" loading="lazy" width="1212" height="600"></figure>
+      <h2 style="margin-top:22px">Rig tests</h2>
+      <figure class="sheet"><img src="/owner-review/cohen-v8/cohen_v8_rig_test_sheet.jpg" alt="Rest, turns, blink, smile, M/B/P, F/V, OO, EE and AA at front and three-quarter" loading="lazy" width="1500" height="1200"></figure>
+    </section>
+  </main>
+</body>
+</html>

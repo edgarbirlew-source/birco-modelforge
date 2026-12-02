@@ -1,0 +1,180 @@
+{
+ "model": "v34_game.glb",
+ "pass_mark": 0.9,
+ "note": "development photos (the model was built from them); not an independent test",
+ "worst_first": [
+  {
+   "photo": "19352",
+   "view": "rear 3/4, right side",
+   "iou": 0.917,
+   "pass": true
+  },
+  {
+   "photo": "19353",
+   "view": "front 3/4, right side",
+   "iou": 0.9174,
+   "pass": true
+  },
+  {
+   "photo": "19350",
+   "view": "left side",
+   "iou": 0.9317,
+   "pass": true
+  },
+  {
+   "photo": "19349",
+   "view": "front 3/4, left side",
+   "iou": 0.9327,
+   "pass": true
+  },
+  {
+   "photo": "19351",
+   "view": "rear 3/4, left side",
+   "iou": 0.9328,
+   "pass": true
+  },
+  {
+   "photo": "19354",
+   "view": "front, low",
+   "iou": 0.9352,
+   "pass": true
+  },
+  {
+   "photo": "19357",
+   "view": "rear, high (deck)",
+   "iou": 0.9533,
+   "pass": true
+  },
+  {
+   "photo": "19356",
+   "view": "rear",
+   "iou": 0.9639,
+   "pass": true
+  },
+  {
+   "photo": "19355",
+   "view": "front, high (hood)",
+   "iou": 0.9678,
+   "pass": true
+  }
+ ],
+ "segmentation": {
+  "19349": {
+   "subject": {
+    "cls": "car",
+    "conf": 0.853,
+    "bbox": [
+     91,
+     301,
+     609,
+     582
+    ]
+   },
+   "mask_frac": 0.1155
+  },
+  "19350": {
+   "subject": {
+    "cls": "car",
+    "conf": 0.894,
+    "bbox": [
+     5,
+     344,
+     674,
+     617
+    ]
+   },
+   "mask_frac": 0.1436
+  },
+  "19351": {
+   "subject": {
+    "cls": "car",
+    "conf": 0.924,
+    "bbox": [
+     189,
+     315,
+     706,
+     588
+    ]
+   },
+   "mask_frac": 0.1173
+  },
+  "19352": {
+   "subject": {
+    "cls": "car",
+    "conf": 0.711,
+    "bbox": [
+     26,
+     296,
+     651,
+     676
+    ]
+   },
+   "mask_frac": 0.188
+  },
+  "19353": {
+   "subject": {
+    "cls": "car",
+    "conf": 0.711,
+    "bbox": [
+     76,
+     263,
+     651,
+     605
+    ]
+   },
+   "mask_frac": 0.1566
+  },
+  "19354": {
+   "subject": {
+    "cls": "car",
+    "conf": 0.901,
+    "bbox": [
+     95,
+     303,
+     605,
+     558
+    ]
+   },
+   "mask_frac": 0.1289
+  },
+  "19355": {
+   "subject": {
+    "cls": "car",
+    "conf": 0.969,
+    "bbox": [
+     124,
+     275,
+     617,
+     710
+    ]
+   },
+   "mask_frac": 0.1949
+  },
+  "19356": {
+   "subject": {
+    "cls": "car",
+    "conf": 0.869,
+    "bbox": [
+     118,
+     328,
+     612,
+     601
+    ]
+   },
+   "mask_frac": 0.1319
+  },
+  "19357": {
+   "subject": {
+    "cls": "car",
+    "conf": 0.965,
+    "bbox": [
+     39,
+     253,
+     662,
+     763
+    ]
+   },
+   "mask_frac": 0.283
+  }
+ }
+}

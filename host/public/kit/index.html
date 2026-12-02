@@ -63,7 +63,7 @@ const g = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMateri
 const grid = new THREE.GridHelper(20, 20, 0x888888, 0xaaaaaa); grid.material.transparent = true; grid.material.opacity = 0.35; S.add(grid);
 const cam = new THREE.PerspectiveCamera(36, 1, 0.05, 300), ctl = new OrbitControls(cam, R.domElement); ctl.enableDamping = true;
 const VIEWS = { front34: [[-6.2, 2.6, -6.6], [0, 0.95, 0]], rear34: [[6, 2.8, 6.8], [0, 0.95, 0]], side: [[-11, 1.1, 0], [0, 1, 0]], front: [[0, 1.2, -11], [0, 1, 0]], top: [[0, 14, 0.01], [0, 0, 0]], wheel: [[-3.2, 0.9, -3.6], [-0.9, 0.6, -2.2]] };
-const view_ = k => { cam.position.set(...VIEWS[k][0]); ctl.target.set(...VIEWS[k][1]); ctl.update(); };
+const view_ = k => { cam.up.set(0, 1, 0); cam.position.set(...VIEWS[k][0]); ctl.target.set(...VIEWS[k][1]); ctl.update(); };
 document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => view_(b.dataset.v));
 function size() { const w = view.clientWidth, h = view.clientHeight; R.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); }
 addEventListener('resize', size);

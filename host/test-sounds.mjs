@@ -6,7 +6,7 @@ import { mkdtemp, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Readable } from 'node:stream';
-import { buildSoundSet, encodeWav, decodeWav, analyse, clean, SOUND_FORMAT, SampleEngine } from './public/mf-sound.mjs';
+import { buildSoundSet, encodeWav, decodeWav, analyse, clean, devoice, SOUND_FORMAT, SampleEngine } from './public/mf-sound.mjs';
 import { cleanHints, checkRequest, handleSoundListen, listen } from './sound-listen.mjs';
 
 process.env.MF_SOUNDS_DIR = await mkdtemp(join(tmpdir(), 'mf-sounds-'));
@@ -73,12 +73,25 @@ test('store: save, versions, restore, approve, files, refusals', async () => {
 });
 
 test('built-in Comet set: manifest valid, every piece present and a WAV', async () => {
-  for (const v of ['comet63_v1', 'comet63_v2']) { const dir = join(ROOT, 'sounds/lib/' + v), m = JSON.parse(await readFile(join(dir, 'manifest.json'), 'utf8'));
+  for (const v of ['comet63_v1', 'comet63_v2', 'comet63_v3']) { const dir = join(ROOT, 'sounds/lib/' + v), m = JSON.parse(await readFile(join(dir, 'manifest.json'), 'utf8'));
   assert.equal(m.format, SOUND_FORMAT); assert.equal(m.approved, false);
   for (const x of [...m.layers, ...m.oneshots]) { const r = decodeWav(new Uint8Array(await readFile(join(dir, x.file)))); assert.ok(r.samples.length > 1000, x.file); } }
-  const lib = JSON.parse(await readFile(join(ROOT, 'sounds/lib/library.json'), 'utf8')).sounds.find(s => s.car === 'comet63'); assert.equal(lib.dir, 'comet63_v2');
+  const lib = JSON.parse(await readFile(join(ROOT, 'sounds/lib/library.json'), 'utf8')).sounds.find(s => s.car === 'comet63'); assert.equal(lib.dir, 'comet63_v3');
   const m2 = JSON.parse(await readFile(join(ROOT, 'sounds/lib/comet63_v2/manifest.json'), 'utf8'));
   assert.equal(m2.listen.by, 'Gemini'); assert.equal(m2.engine.handoff, false); assert.equal(m2.engine.maxStretch, 1.5); assert.ok(m2.oneshots.every(o => o.kind === 'blip'));
+});
+
+test('devoice: a held voice-like tone over the engine is taken out, the engine pulses and rumble stay', () => {
+  const sr = 48000, eng = fakeV8(sr).subarray(0, 6 * sr), x = Float32Array.from(eng);
+  for (let i = 0; i < x.length; i++) { const t = i / sr; if (t > 2 && t < 4) x[i] += 0.05 * (Math.sin(2 * Math.PI * 440 * t) + 0.6 * Math.sin(2 * Math.PI * 660 * t)) * Math.sin(Math.PI * (t - 2) / 2); }
+  const y = devoice(x, sr, { from: 0, to: 6 });
+  // energy of the tone: project onto 440 Hz over 2.5-3.5 s; energy of the engine: everything in the same window before the tone was added
+  const amp = (z, f) => { let c = 0, s = 0; for (let i = 2.5 * sr; i < 3.5 * sr; i++) { c += z[i] * Math.cos(2 * Math.PI * f * i / sr); s += z[i] * Math.sin(2 * Math.PI * f * i / sr); } return Math.hypot(c, s) / sr; };
+  const rms = (z, a, b) => { let e = 0; for (let i = a * sr; i < b * sr; i++) e += z[i] * z[i]; return Math.sqrt(e / ((b - a) * sr)); };
+  const toneIn = amp(x, 440) - amp(eng, 440), toneOut = amp(y, 440) - amp(eng, 440);
+  assert.ok(toneOut < toneIn * 0.3, `tone ${toneIn.toFixed(4)} -> ${toneOut.toFixed(4)}`);
+  const engDb = 20 * Math.log10(rms(y, 0.5, 1.8) / rms(eng, 0.5, 1.8)); assert.ok(Math.abs(engDb) < 3, 'engine level kept: ' + engDb.toFixed(2) + ' dB');
+  const z = devoice(x, sr, { from: 4.5, to: 6 }); assert.equal(z[3 * sr], x[3 * sr]); // outside the range nothing changes
 });
 
 test('Gemini marks: its loop, its blip and its "not the engine" stretch are used; seam still locked on the waveform', () => {
@@ -155,4 +168,50 @@ test('player: RPM bands crossfade, pitch held to maxStretch, one-shots by kind, 
   assert.equal(E.trigger('pull_away'), null);
   const H = new SampleEngine(fakeCtx(), { ...m, engine: { idleRpm: 800 } }, { 'idle.wav': buf, 'steady_2000.wav': buf, 'steady_3500.wav': buf }, null);
   assert.equal(H.setRpm(3500), 0); assert.equal(H.setRpm(9000), 1, 'a set that allows hand-over gives the top end to the coded voice');
+});
+
+test('Audio.com: registers ModelForge, PKCE sign-in, lists the owner audio, fetches a clip only from audio.com', async () => {
+  process.env.MF_AUDIOCOM_DIR = await mkdtemp(join(tmpdir(), 'mf-ac-')); delete process.env.AUDIO_COM_CLIENT_ID;
+  const { handleAudiocom } = await import('./audiocom.mjs');
+  const calls = [], audio = { id: '42', title: 'Comet held 2000', play: { url: 'https://s3.audio.com/audio/42.mp3', duration: 9500 }, category: 'recording' };
+  let playUrl = audio.play.url;
+  const fake = async (u, o = {}) => { calls.push([u, o]); const J = (code, b) => ({ ok: code < 300, status: code, json: async () => b, headers: new Map([['content-type', 'audio/mpeg']]), arrayBuffer: async () => new TextEncoder().encode('ID3fake').buffer });
+    if (u.endsWith('/.well-known/oauth-authorization-server')) return J(404, {});
+    if (u === 'https://audio.com/auth/client') return J(201, { client_id: 'cid1' });
+    if (u === 'https://audio.com/auth/token') return J(200, { access_token: 'tok', refresh_token: 'ref', expires_in: 3600 });
+    if (u.startsWith('https://api.audio.com/v1/audio/list')) return J(o.headers.Authorization === 'Bearer tok' ? 200 : 401, [audio]);
+    if (u.startsWith('https://api.audio.com/v1/audio/view')) return J(200, { ...audio, play: { ...audio.play, url: playUrl } });
+    if (u === playUrl) return J(200, null);
+    return J(404, {}); };
+  const run = async (path, method = 'GET') => { let out; const res = {}; const send = (r, code, body, h = {}) => { out = { code, body, h }; }; const json = (r, code, obj) => { out = { code, obj }; };
+    await handleAudiocom({ method, headers: { host: 'mf.example' } }, res, new URL('http://x' + path), { json, send, fetchImpl: fake }); return out; };
+  assert.equal((await run('/api/audiocom/list')).code, 401);
+  const c = await run('/api/audiocom/connect'); assert.equal(c.code, 302);
+  const loc = new URL(c.h.Location); assert.equal(loc.origin + loc.pathname, 'https://audio.com/auth/authorize');
+  assert.equal(loc.searchParams.get('client_id'), 'cid1'); assert.equal(loc.searchParams.get('code_challenge_method'), 'S256');
+  assert.equal(loc.searchParams.get('redirect_uri'), 'https://mf.example/api/audiocom/callback'); assert.equal(loc.searchParams.get('scope'), 'public');
+  assert.equal((await run('/api/audiocom/callback?code=x&state=wrong')).h.Location, '/sounds/?audiocom=expired');
+  const c2 = new URL((await run('/api/audiocom/connect')).h.Location);
+  assert.equal((await run('/api/audiocom/callback?code=abc&state=' + c2.searchParams.get('state'))).h.Location, '/sounds/?audiocom=connected');
+  const tok = calls.find(([u, o]) => u === 'https://audio.com/auth/token'); assert.ok(String(tok[1].body).includes('code_verifier='));
+  assert.equal((await run('/api/audiocom/status')).obj.connected, true);
+  const l = await run('/api/audiocom/list'); assert.deepEqual(l.obj.items[0], { id: '42', title: 'Comet held 2000', seconds: 9.5, category: 'recording', ready: true });
+  const a = await run('/api/audiocom/audio?id=42'); assert.equal(a.code, 200); assert.equal(a.h['Content-Type'], 'audio/mpeg');
+  playUrl = 'https://evil.example/x.mp3'; assert.equal((await run('/api/audiocom/audio?id=42')).code, 502); // only audio.com file hosts
+  assert.equal((await run('/api/audiocom/audio?id=../x')).code, 400);
+  await run('/api/audiocom/disconnect', 'POST'); assert.equal((await run('/api/audiocom/status')).obj.connected, false);
+});
+
+test('Audio.com: finds the sign-in server from the API host and registers there; error says what was tried', async () => {
+  process.env.MF_AUDIOCOM_DIR = await mkdtemp(join(tmpdir(), 'mf-ac2-')); delete process.env.AUDIO_COM_CLIENT_ID;
+  const { handleAudiocom } = await import('./audiocom.mjs?v=2');
+  let regOk = true; const posted = [];
+  const fake = async (u, o = {}) => { const J = (code, b) => ({ ok: code < 300, status: code, json: async () => b });
+    if (u === 'https://api.audio.com/.well-known/oauth-protected-resource') return J(200, { authorization_servers: ['https://api.audio.com'] });
+    if (u === 'https://api.audio.com/.well-known/oauth-authorization-server') return J(200, { authorization_endpoint: 'https://audio.com/auth/authorize', token_endpoint: 'https://api.audio.com/auth/token', registration_endpoint: 'https://api.audio.com/auth/client' });
+    if (o.method === 'POST') { posted.push(u); return u === 'https://api.audio.com/auth/client' && regOk ? J(201, { client_id: 'cid2' }) : J(404, { message: 'nope' }); }
+    return J(404, {}); };
+  const run = async path => { let out; await handleAudiocom({ method: 'GET', headers: { host: 'mf.example' } }, {}, new URL('http://x' + path), { json: (r, code, obj) => { out = { code, obj }; }, send: (r, code, body, h = {}) => { out = { code, h }; }, fetchImpl: fake }); return out; };
+  const c = await run('/api/audiocom/connect'); assert.equal(c.code, 302); assert.equal(new URL(c.h.Location).searchParams.get('client_id'), 'cid2');
+  assert.deepEqual(posted, ['https://api.audio.com/auth/client']);
 });

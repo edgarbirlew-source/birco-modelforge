@@ -42,12 +42,14 @@ _n=len(_LMv); CF=np.full((_n,4),np.nan)
 for f in range(_n):
     if np.isfinite(_LMv[f]).all() and _okp[f]: CF[f]=_cfeat(_LMv[f][:,:2])
 _m=np.isfinite(CF[:,0]); _A=np.c_[np.ones(_n),GAP,_eu[:,1],np.abs(_eu[:,0])]
-CK=(float(os.environ.get('CORNER_KX','0.85')),float(os.environ.get('CORNER_KY','0.7')))
+CK=(float(os.environ.get('CORNER_KX','0.55')),float(os.environ.get('CORNER_KY','0.5'))); CORNER_REST_UP=float(os.environ.get('CORNER_REST_UP','1.4'))
 CORN=np.zeros((_n,4)); _ix=np.arange(_n)
 for j in range(4):
     c_,*_=np.linalg.lstsq(_A[_m],CF[_m,j],rcond=None); r=np.where(_m,CF[:,j]-_A@c_,np.nan)
     r=np.interp(_ix,_ix[_m],r[_m]); r=savgol_filter(r,9,2)
-    CORN[:,j]=np.clip(r*CK[j%2]*FWM*1000,-4.0 if j%2==0 else -4.5,4.0 if j%2==0 else 4.5)
+    # Edgar 14:54Z test 17 'worse': letting corners drop read as a frown/hook. Corners now only lift (never below rest), with a rest lift
+    # (his corners sit ~2 mm higher vs the lip centre than the fit), and smaller side travel.
+    CORN[:,j]=np.clip(r*CK[j%2]*FWM*1000,-2.0,2.5) if j%2==0 else CORNER_REST_UP+np.clip(r*CK[1]*FWM*1000,0,3.0)
 print('corner handles mm std',CORN.std(0).round(2))
 views=[]
 for k in (11,7):
@@ -71,7 +73,32 @@ AP=O+'refine/ai_fixes.json'; AIF=json.load(open(AP)) if os.path.exists(AP) else 
 ALPHA={'eyes':1.0,'brows':0.5,'mouth':0.65,'jaw':0.6}; ALPHA.update({x['group']:x['alpha'] for x in AIF.get('smoothing',[])})
 import skin7; skin7.LEVEL.update(AIF.get('shader',{}))
 print('mode', 'solved' if SOLVED is not None else 'legacy', 'ai fixes', bool(AIF))
-os.makedirs(WD+'out',exist_ok=True); parts=[]
+# micro-saccades (Edgar 18:21Z): tiny involuntary eye jumps (0.2-0.5 deg every 0.3-0.9 s) on top of the tracked gaze, so the eyes
+# never sit dead still between his real eye movements; fixed seed so every render is the same
+_rs=np.random.RandomState(7); _ms=np.zeros((len(GAZE),2)); _t=0
+while _t<len(GAZE):
+    _n=int(_rs.uniform(9,27)); _ms[_t:_t+_n]=_rs.normal(0,0.30,2); _t+=_n
+if not os.environ.get('NO_SACCADE'): GAZE=GAZE+_ms
+# springs: critically damped second-order filter per weight (ease-in/ease-out instead of the one-pole lag); natural
+# frequency per group in rad/s. Blinks stay crisp (eyes not filtered).
+SPRING=not os.environ.get('NO_SPRING'); OMEGA={'mouth':float(os.environ.get('OM_MOUTH','34')),'jaw':float(os.environ.get('OM_JAW','30')),'brows':18.0}
+SPX={}; SPV={}
+def spring(k,g,x):
+    if k not in SPX: SPX[k]=x; SPV[k]=0.0; return x
+    om=OMEGA[g]; dt=1/30.0
+    for _ in range(4):   # 4 substeps for stability
+        h=dt/4; a_=om*om*(x-SPX[k])-2*om*SPV[k]; SPV[k]+=a_*h; SPX[k]+=SPV[k]*h
+    return float(np.clip(SPX[k],0,1.2))
+# hair spring (follow-through): the hair layer lags behind head turns like a damped spring (under-damped, ~2.5 Hz)
+HS={'x':None,'v':np.zeros(2)}
+def hair_lag(head):
+    h=np.array(head[:2],float)
+    if HS['x'] is None: HS['x']=h.copy(); return (0.0,0.0)
+    om,ze=2*np.pi*2.5,0.35; dt=1/30.0
+    for _ in range(4):
+        a_=om*om*(h-HS['x'])-2*ze*om*HS['v']; HS['v']=HS['v']+a_*dt/4; HS['x']=HS['x']+HS['v']*dt/4
+    d=np.clip(HS['x']-h,-6,6); return (float(d[0]),float(d[1]))
+os.makedirs(WD+'out',exist_ok=True); parts=[]; WDUMP={}
 for si,(nm,a,b) in enumerate(seg):
     f0,f1=int(round(a*30)),int(round(b*30)); d=WD+'out/s%d/'%si; os.makedirs(d,exist_ok=True)
     for j,fi in enumerate(range(f0,f1)):
@@ -126,14 +153,24 @@ for si,(nm,a,b) in enumerate(seg):
                 if c_['driver'] in w and c_['target'] in w: w[c_['target']]=float(np.clip(w[c_['target']]+c_['amount']*w[c_['driver']],0,1))
             for c_ in AIF.get('channels',[]):
                 if c_['shape'] in w: w[c_['shape']]=min(c_['clamp'],w[c_['shape']]*c_['gain'])
-            if j>0:
+            if SPRING:
+                for k_ in w:
+                    g_=('brows' if k_.startswith('brow') else 'jaw' if k_.startswith('jaw') else 'mouth' if k_.startswith('mouth') else None)
+                    if g_: w[k_]=spring(k_,g_,w[k_])
+            elif j>0:
                 for k_ in w:
                     g_=('eyes' if k_.startswith('eye') else 'brows' if k_.startswith('brow') else 'jaw' if k_.startswith('jaw') else 'mouth' if k_.startswith('mouth') else None)
                     if g_ and k_ in WPREV: w[k_]=WPREV[k_]+ALPHA[g_]*(w[k_]-WPREV[k_])
+            # brow-to-lid coupling: raised brows lift the upper lids (eyes open wider), lowered brows bring the lids down a little
+            for s_ in ('Left','Right'):
+                bu=max(w.get('browInnerUp',0.0),w.get('browOuterUp'+s_,0.0)); bd=w.get('browDown'+s_,0.0)
+                w['eyeWide'+s_]=min(1.0,w.get('eyeWide'+s_,0.0)+0.30*bu)
+                w['eyeBlink'+s_]=float(np.clip(w.get('eyeBlink'+s_,0.0)-0.10*bu+0.12*bd,0,1))
             WPREV=dict(w)
         if not os.environ.get('NO_CORNER'): w.update(cornerOutA=CORN[fi,0],cornerUpA=CORN[fi,1],cornerOutB=CORN[fi,2],cornerUpB=CORN[fi,3])
         w['lipGap']=float(GAP[fi]); w['jawOpen']=max(w.get('jawOpen',0.0),0.42*float(GAP[fi]))   # Edgar 03:06Z: his lips part (dark gap) whenever his video shows it, even if the solved jaw is small
-        V=posed(w,gaze=tuple(GAZE[fi]),head=tuple(HEAD[fi])); tiles=[]
+        WDUMP[fi]=(dict(w),tuple(GAZE[fi]),tuple(HEAD[fi]))
+        V=posed(w,gaze=tuple(GAZE[fi]),head=tuple(HEAD[fi]),hair_lag=hair_lag(HEAD[fi])); tiles=[]
         fr=cv2.imread(WD+'frames/%05d.jpg'%(fi+1))[30:820,0:720]; tiles.append(cv2.resize(fr,(360,400)))
         for R,t,box,sc in views:
             im,_=render(V,F,R,t,box,sc,col=smile_col(sm),mat=MAT if USE_MAT else None); tiles.append(cv2.resize(im,(360,400)))
@@ -146,3 +183,4 @@ for si,(nm,a,b) in enumerate(seg):
     parts.append(out); print('segment',nm,f1-f0,'frames done',flush=True)
 open(WD+'out/list.txt','w').write(''.join("file '%s'\n"%p for p in parts))
 subprocess.run(['ffmpeg','-loglevel','error','-y','-f','concat','-safe','0','-i',WD+'out/list.txt','-c','copy',WD+'out/cohen_head_video_test_1.mp4'],check=True)
+import pickle; pickle.dump(WDUMP,open(WD+'out/weights_dump.pkl','wb'))

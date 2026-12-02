@@ -24,7 +24,7 @@ test('signed-in ModelForge performs an isolated edit, preserves source and refus
  const root=await mkdtemp(join(tmpdir(),'mf-correction-test-'));
  t.after(()=>rm(root,{recursive:true,force:true}));
  const serverPath=join(root,'server.mjs'), asset=join(root,'public/models/data/test.glb');
- for(const name of ['server.mjs','corrections.mjs','connect.mjs','gen.mjs','mesh-repair.mjs','edit-engine.mjs','edit-plan.mjs','edit-understand.mjs','rig.mjs','appearance.mjs','issues.mjs','builds.mjs','photo-prep.mjs','references.mjs','removed.mjs','sounds.mjs','sound-listen.mjs','release-review.mjs','face-review.mjs']) await copyFile(new URL(name,import.meta.url),join(root,name));
+ for(const name of ['server.mjs','corrections.mjs','wardrobe.mjs','connect.mjs','gen.mjs','mesh-repair.mjs','edit-engine.mjs','edit-plan.mjs','edit-understand.mjs','rig.mjs','appearance.mjs','issues.mjs','builds.mjs','photo-prep.mjs','references.mjs','removed.mjs','categories.mjs','sounds.mjs','sound-listen.mjs','audiocom.mjs','release-review.mjs','face-review.mjs','model-candidates.mjs','candidate-kit-pack.mjs','build-kits.mjs','touchup.mjs','say.mjs','voice-providers.mjs','storage.mjs']) await copyFile(new URL(name,import.meta.url),join(root,name));
  await mkdir(join(root,'public/models/data'),{recursive:true});
  await copyFile(new URL('public/mf-look.mjs',import.meta.url),join(root,'public/mf-look.mjs'));
  await copyFile(new URL('public/mf-paint.mjs',import.meta.url),join(root,'public/mf-paint.mjs'));
@@ -55,7 +55,8 @@ test('signed-in ModelForge performs an isolated edit, preserves source and refus
  const post=(b,header, stringify=true)=>fetch(url+'/api/corrections',{method:'POST',headers:{Cookie,...(header?{'X-MF':'1'}:{}),'Content-Type':'application/json'},body:stringify?JSON.stringify(b):b});
  assert.deepEqual((await (await get()).json()).model,{source:'library',id:'test_v3',title:'Chip test fixture',sha256:sha,version:0});
  assert.equal((await post(row,false)).status,403);
- assert.equal((await post({...row,sourceSha256:'a'.repeat(64)},true)).status,409);
+ const stale=await post({...row,sourceSha256:'a'.repeat(64)},true); assert.equal(stale.status,409);
+ const staleJ=await stale.json(); assert.equal(staleJ.error,'The model version changed. Reload before running an edit.'); assert.equal(staleJ.currentSha256,sha);
  assert.equal((await post({...row,modelId:'../server'},true)).status,404);
  assert.equal((await post({...row,instructions:' '},true)).status,400);
  assert.equal((await post('x'.repeat(30500),true,false)).status,413);

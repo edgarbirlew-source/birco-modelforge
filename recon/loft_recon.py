@@ -321,7 +321,7 @@ def details(body, labels, meta, side, lm):
     parts['grille_mesh'] = trimesh.util.concatenate(mesh)
     parts['grille_bars'] = trimesh.util.concatenate([box([-gx1, y - 0.03, zf - 0.012], [gx1, y + 0.03, zf + 0.04]) for y in lm['grille_bars_y']])
     (bx, by), (bw, bh) = lm['badge_c'], lm['badge_wh']
-    parts['badge'] = cyl_z(bh / 2, zf - 0.03, zf - 0.008, 0.0, by, 48, sx=bw / bh)
+    parts['badge__emblem__badge'] = cyl_z(bh / 2, zf - 0.03, zf - 0.008, 0.0, by, 48, sx=bw / bh)
     for sg, nm in ((-1, 'L'), (1, 'R')):
         xa, xb = sorted((sg * lx0, sg * lx1))
         housing = box([xa, ly0, zf + 0.045], [xb, ly1, zf + 0.06]); proj, rings = [], []
@@ -446,7 +446,7 @@ def split_panels(body, labels):
 
 
 CLASS = {'hood_louvres': 'trim', 'hood_scoop': 'paint', 'grille_surround': 'grille', 'grille_mesh': 'mesh', 'grille_bars': 'grille',
-         'badge': 'badge', 'headlamp_L': 'trim', 'headlamp_R': 'trim', 'bullbar': 'steel', 'roof_lights': 'amber', 'wheel_wells': 'trim', 'underbody': 'steel', 'front_fascia': 'trim',
+         'badge__emblem__badge': 'badge', 'headlamp_L': 'trim', 'headlamp_R': 'trim', 'bullbar': 'steel', 'roof_lights': 'amber', 'wheel_wells': 'trim', 'underbody': 'steel', 'front_fascia': 'trim',
          'bumper_front': 'steel', 'bumper_rear': 'steel', 'cab_glass': 'glass', 'cap_glass': 'glass', 'windshield': 'glass'}
 
 

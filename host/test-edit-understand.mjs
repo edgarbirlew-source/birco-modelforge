@@ -172,4 +172,138 @@ const SRC = glbOf([['cactus__lod0__plant', box(0)], ['cactus__lod1__plant', box(
   assert.equal(await understandEdit({ text: 'x', doc }), null, 'no keys: no call');
   console.log('ok picture reader: Claude, then Gemini, then OpenAI; pictures sent, keys only in headers and never logged');
 }
+
+// 8. the owner picks the reader (voice commands, 2026-11-29): only that one is asked, it is asked even when the word
+// reader could do it, and when it cannot answer nothing changes and the reason is shown
+{
+  const seen = [];
+  const srv = http.createServer(async (req, res) => { let b = ''; for await (const c of req) b += c; seen.push(req.url);
+    if (req.url.includes(':generateContent')) { res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify({ understood: 'Paint the cactus red', commands: ['paint cactus__lod0__plant red'], rebuild_needed: false, rebuild_brief: '' }) }] } }] })); }
+    res.writeHead(500); res.end('{}'); });
+  await new Promise(r => srv.listen(0, '127.0.0.1', r)); const base = `http://127.0.0.1:${srv.address().port}`;
+  Object.assign(process.env, { ANTHROPIC_API_KEY: 'a-key', ANTHROPIC_BASE_URL: base, GEMINI_API_KEY: 'gem-key', MF_GEMINI_BASE_URL: base, MF_OPENAI_BASE_URL: base }); delete process.env.OPENAI_API_KEY;
+  const { readersAvailable } = await import('./edit-understand.mjs');
+  assert.deepEqual(readersAvailable(), { claude: true, gemini: true, openai: false });
+  const doc = await readGLB(SRC), log = console.log; console.log = () => {};
+  let u, none, down;
+  try {
+    u = await understandEdit({ text: 'make it red', doc, ai: 'gemini' });
+    none = await understandEdit({ text: 'make it red', doc, ai: 'openai' });
+    down = await understandEdit({ text: 'make it red', doc, ai: 'claude' });
+  } finally { console.log = log; }
+  assert.equal(u.by, 'Gemini'); assert.ok(seen.every(x => x.includes(':generateContent')), 'Claude was not asked when Gemini was picked');
+  assert.equal(none.by, 'OpenAI'); assert.match(none.error, /not connected/);
+  assert.equal(down.by, 'Claude'); assert.match(down.error, /did not answer/);
+  // runEdit: picked reader asked although the word reader could do "add more detail" alone; its commands win on a tie
+  let asked = 0;
+  let r = await runEdit(SRC, 'add more detail', { ask: true, understand: async () => { asked++; return { by: 'Gemini', understood: 'More detail on the cactus', commands: ['add more detail to cactus__lod0__plant'], rebuild: null }; } });
+  assert.equal(asked, 1); assert.ok(r.changed); assert.equal(r.interpreted.by, 'Gemini'); assert.equal(r.interpreted.used, true);
+  r = await runEdit(SRC, 'add more detail', { ask: true, understand: async () => ({ by: 'OpenAI', error: 'OpenAI did not answer (429).', commands: [], understood: '', rebuild: null }) });
+  assert.equal(r.changed, false); assert.match(r.notDone[0].reason, /OpenAI did not answer/); assert.equal(r.interpreted.error, 'OpenAI did not answer (429).');
+  srv.close(); for (const k of ['ANTHROPIC_API_KEY', 'ANTHROPIC_BASE_URL', 'GEMINI_API_KEY', 'MF_GEMINI_BASE_URL', 'MF_OPENAI_BASE_URL']) delete process.env[k];
+  console.log('ok picked reader: only that one asked, always asked, a failed reader changes nothing and says why');
+}
+
+// 9. more detail on a rigged animal (2026-11-29): bone weights and face shapes carried to every new point
+{
+  const m = box(0), n = m.P.length / 3;
+  const J = new Uint16Array(n * 4), W = new Float32Array(n * 4), T = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { const up = m.P[i * 3 + 1] > 0.5; J[i * 4] = up ? 1 : 0; W[i * 4] = 1; T[i * 3 + 1] = up ? 0.2 : 0; }
+  const doc0 = await readGLB(glbOf([['body', m]])), j = doc0.json, bins = [];
+  const add = (buf, comp, type, count, target) => { j.bufferViews.push({ buffer: 0, byteLength: buf.length, target }); doc0.views.push(Buffer.from(buf.buffer)); j.accessors.push({ bufferView: j.bufferViews.length - 1, componentType: comp, count, type }); return j.accessors.length - 1; };
+  const prim = j.meshes[0].primitives[0];
+  prim.attributes.JOINTS_0 = add(J, 5123, 'VEC4', n, 34962); prim.attributes.WEIGHTS_0 = add(W, 5126, 'VEC4', n, 34962);
+  const ta = add(T, 5126, 'VEC3', n, 34962); j.accessors[ta].min = [0, 0, 0]; j.accessors[ta].max = [0, 0.2, 0]; prim.targets = [{ POSITION: ta }]; j.meshes[0].weights = [0];
+  j.nodes.push({ name: 'root' }, { name: 'top' }); j.nodes[1].children = [2]; j.scenes[0].nodes.push(1); j.skins = [{ joints: [1, 2] }]; j.nodes[0].skin = 0;
+  const { writeGLB: w } = await import('./edit-engine.mjs'); const RIG = w(doc0);
+  const r = await runEdit(RIG, 'add more detail');
+  assert.ok(r.changed, JSON.stringify(r.notDone)); assert.match(r.done[0].result, /12 → 48/);
+  const out = await readGLB(r.bytes), oj = out.json, op = oj.meshes[0].primitives[0], cnt = oj.accessors[op.attributes.POSITION].count;
+  assert.equal(oj.accessors[op.attributes.JOINTS_0].count, cnt); assert.equal(oj.accessors[op.attributes.JOINTS_0].componentType, 5123);
+  assert.equal(op.targets.length, 1); assert.equal(oj.accessors[op.targets[0].POSITION].count, cnt);
+  // every point's weights add up to one, and points between top and bottom share both bones
+  const wb = out.views[oj.accessors[op.attributes.WEIGHTS_0].bufferView], wts = new Float32Array(wb.buffer.slice(wb.byteOffset, wb.byteOffset + wb.length));
+  for (let i = 0; i < cnt; i++) assert.ok(Math.abs(wts[i * 4] + wts[i * 4 + 1] + wts[i * 4 + 2] + wts[i * 4 + 3] - 1) < 1e-4, 'weights sum to 1');
+  assert.ok(Array.from({ length: cnt }, (_, i) => wts[i * 4]).some(v => Math.abs(v - 0.5) < 1e-4), 'a point between the bones is shared half and half');
+  // other edits on a rigged part are still refused
+  const r2 = await runEdit(RIG, 'make body 10% wider'); assert.equal(r2.changed, false); assert.match(r2.notDone[0].reason, /rigged/);
+  console.log('ok more detail on a rigged model: bone weights and face shapes carried, other reshapes still refused');
+}
+
+// 10. team (one makes it, two check it): the checkers get the words and what was done, text only, and can disagree
+{
+  const srv = http.createServer(async (req, res) => { let b = ''; for await (const c of req) b += c; const body = JSON.parse(b);
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    if (req.url.includes(':generateContent')) { assert.ok(!body.contents[0].parts.some(p => p.inline_data), 'checks send no pictures'); assert.match(body.contents[0].parts[0].text, /Claude did:\n- Change paint: body/); return res.end(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify({ agrees: true, note: 'Right part.', commands: ['ignored'] }) }] } }] })); }
+    res.end(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ agrees: false, note: 'Too dark.', commands: ['paint body #7a4a24'] }) } }] })); });
+  await new Promise(r => srv.listen(0, '127.0.0.1', r)); const base = `http://127.0.0.1:${srv.address().port}`;
+  Object.assign(process.env, { GEMINI_API_KEY: 'g', OPENAI_API_KEY: 'o', MF_GEMINI_BASE_URL: base, MF_OPENAI_BASE_URL: base }); delete process.env.ANTHROPIC_API_KEY;
+  const { checkEdit, teamOf } = await import('./edit-understand.mjs');
+  assert.deepEqual(teamOf(), { maker: 'gemini', checkers: ['openai'] }, 'without Claude, Gemini makes it and OpenAI checks');
+  process.env.ANTHROPIC_API_KEY = 'a'; assert.deepEqual(teamOf(), { maker: 'claude', checkers: ['gemini', 'openai'] }); delete process.env.ANTHROPIC_API_KEY;
+  const doc = await readGLB(SRC), done = [{ step: 'Change paint', target: 'body', result: 'tinted' }];
+  const g = await checkEdit({ text: 'make it brown', doc, by: 'Claude', done, ai: 'gemini' }), o = await checkEdit({ text: 'make it brown', doc, by: 'Claude', done, ai: 'openai' });
+  assert.deepEqual(g, { by: 'Gemini', agrees: true, note: 'Right part.', commands: [] }); assert.deepEqual(o, { by: 'OpenAI', agrees: false, note: 'Too dark.', commands: ['paint body #7a4a24'] });
+  assert.equal(await checkEdit({ text: 'x', doc, by: 'Claude', done, ai: 'claude' }), null, 'no key: no check');
+  srv.close(); for (const k of ['GEMINI_API_KEY', 'OPENAI_API_KEY', 'MF_GEMINI_BASE_URL', 'MF_OPENAI_BASE_URL']) delete process.env[k];
+  console.log('ok team: one reader makes it, the others check what was done and can disagree with their own commands');
+}
+// a layered model with a part kept in a separate file (Cohen): a plain, marked refusal that the server sends to the builder
+{
+  const raw = SRC, n = raw.readUInt32LE(12), j = JSON.parse(raw.toString('utf8', 20, 20 + n));
+  j.buffers.push({ uri: '../other.glb', byteLength: 8 }); j.bufferViews.push({ buffer: 1, byteOffset: 0, byteLength: 8 });
+  let js = Buffer.from(JSON.stringify(j)); js = Buffer.concat([js, Buffer.alloc((4 - js.length % 4) % 4, 0x20)]);
+  const rest = raw.subarray(20 + n), h = Buffer.alloc(20); h.write('glTF'); h.writeUInt32LE(2, 4); h.writeUInt32LE(20 + js.length + rest.length, 8); h.writeUInt32LE(js.length, 12); h.write('JSON', 16);
+  await assert.rejects(readGLB(Buffer.concat([h, js, rest])), e => e.layered === true && /layered model/.test(e.message));
+  console.log('ok layered model: Fix it says why and marks it for the builder');
+}
+// 2026-12-01 (Edgar: "Make the change" on Cohen v2 did nothing): with a resolver the editor reads the separate file,
+// edits the parts, and the written copy still points at that file for everything it did not change
+{
+  const raw = SRC, n = raw.readUInt32LE(12), j = JSON.parse(raw.toString('utf8', 20, 20 + n));
+  const binLen = raw.readUInt32LE(20 + n), bin = raw.subarray(20 + n + 8, 20 + n + 8 + binLen);
+  j.buffers = [{ byteLength: 0 }, { uri: '../../owner-review/head.glb', byteLength: bin.length, extras: { note: 'test' } }]; j.bufferViews.forEach(v => { v.buffer = 1; });
+  let js = Buffer.from(JSON.stringify(j)); js = Buffer.concat([js, Buffer.alloc((4 - js.length % 4) % 4, 0x20)]);
+  const h = Buffer.alloc(20); h.write('glTF'); h.writeUInt32LE(2, 4); h.writeUInt32LE(20 + js.length, 8); h.writeUInt32LE(js.length, 12); h.write('JSON', 16);
+  const layered = Buffer.concat([h, js]), asked = [];
+  const external = uri => { asked.push(uri); return uri === '../../owner-review/head.glb' ? Buffer.from(bin) : null; };
+  await assert.rejects(readGLB(layered), e => e.layered === true);
+  const doc = await readGLB(layered, { external }); assert.equal(doc.parts.length, 2);
+  const r = await runEdit(layered, 'add more detail to cactus__lod0__plant', { seamRepair: async () => { throw new Error('no'); }, external });
+  assert.equal(r.changed, true, JSON.stringify(r.notDone));
+  const back = await readGLB(r.bytes, { external }), bj = back.json;
+  assert.equal(bj.buffers[1]?.uri, '../../owner-review/head.glb', 'still points at the separate file');
+  assert.equal(bj.buffers[1].extras?.note, 'test');
+  assert.ok(bj.bufferViews.filter(v => v.buffer === 1).length >= 4, 'unchanged parts are not copied into the edited file');
+  const lod1 = p => p.parts.find(x => x.name === 'cactus__lod1__plant').prims[0].pos;
+  const flat = await runEdit(SRC, 'add more detail to cactus__lod0__plant', { seamRepair: async () => { throw new Error('no'); } }), flatDoc = await readGLB(flat.bytes);
+  assert.deepEqual([...lod1(back)], [...lod1(flatDoc)], 'the layered model gets exactly the same edit as the one-file model');
+  assert.deepEqual(back.parts.map(p => p.prims[0].pos.length), flatDoc.parts.map(p => p.prims[0].pos.length));
+  // the server's resolver: only files inside the app's public folder, the same file from the model address and the preview address
+  const { externalFor, voteOf } = await import('./corrections.mjs');
+  const pub = mkdtempSync(join(tmpdir(), 'mf-pub-')); mkdirSync(join(pub, 'owner-review')); writeFileSync(join(pub, 'owner-review/head.glb'), bin);
+  const ext = externalFor(pub, '/models/data/x.glb');
+  assert.ok(Buffer.isBuffer(await ext('../../owner-review/head.glb', {})));
+  assert.equal(await ext('../../../etc/passwd', {}), null);
+  assert.equal(await ext('/owner-review/head.glb', {}), null);
+  assert.equal(await ext('https://example.com/a.glb', {}), null);
+  assert.equal(await ext('../../owner-review/head.glb', { extras: { sha256: '0'.repeat(64) } }), null, 'a changed head file is refused');
+  assert.equal(externalFor(pub, null), null);
+  // the vote: the maker counts as ready when it understood; two of three needed
+  const v2 = voteOf({ interpreted: { by: 'Claude', understood: 'smooth the neck', used: true }, reviews: [{ by: 'Gemini', agrees: true }, { by: 'OpenAI', agrees: false, note: 'no' }] }, 3);
+  assert.deepEqual([v2.ready, v2.of, v2.passed], [2, 3, true]);
+  const v1 = voteOf({ interpreted: { by: 'Claude', understood: 'x', used: true }, reviews: [{ by: 'Gemini', agrees: false }, { by: 'OpenAI', error: true }] }, 3);
+  assert.deepEqual([v1.ready, v1.passed], [1, false]);
+  assert.equal(voteOf({ interpreted: { by: 'Claude', error: 'down' }, reviews: [] }, 3).passed, false);
+  assert.equal(voteOf({ interpreted: { by: 'Claude', understood: 'x', used: false }, reviews: [{ by: 'Gemini', agrees: true }] }, 3).passed, false, 'a maker whose commands did not run is not a ready vote');
+  console.log('ok layered model with its separate file: edited, the file kept by reference; resolver stays inside public; 2-of-3 vote');
+}
+// 2026-12-01 live test: the AI's commands arrive one per line; each line must stay its own command (they were run as one)
+{ const d = await readGLB(SRC), p = plan('smooth cactus__lod0__plant\nadd more detail to cactus__lod1__plant', d, null);
+  assert.equal(p.steps.length, 2); assert.deepEqual(p.steps.map(s => s.op), ['smooth', 'detail']);
+  console.log('ok one command per line stays one command'); }
+// 2026-12-01 live test #4: "smooth body__base__neck" smoothed body__base, body__base_1 and body__neck_smooth too (shared words)
+{ const d = await readGLB(SRC), p = plan('smooth cactus__lod0__plant', d, null);
+  assert.deepEqual(p.steps[0].parts.map(x => x.name), ['cactus__lod0__plant'], 'an exact part name picks that part only');
+  console.log('ok an exact part name picks only that part'); }
 console.log('edit-understand tests passed');

@@ -553,6 +553,34 @@
     "tail_grille*"
    ],
    "reason": "lamp housings meet the tail grille panels"
+  },
+  {
+   "pair": [
+    "deck_lip",
+    "body_shell*"
+   ],
+   "reason": "v3.2: the deck lid's trailing lip is laid on the rolled-down deck skin and overhangs the tail panel (Edgar's photo 19800)"
+  },
+  {
+   "pair": [
+    "deck_lip",
+    "lamp_*"
+   ],
+   "reason": "the lamp bullets and lamp band sit tucked right under the deck lip"
+  },
+  {
+   "pair": [
+    "deck_lip",
+    "tail_panel_*"
+   ],
+   "reason": "the ribbed chrome centre panel sits tucked right under the deck lip"
+  },
+  {
+   "pair": [
+    "deck_lip",
+    "shut_lines"
+   ],
+   "reason": "the deck lid gap runs along the lip"
   }
  ],
  "approved_small": [
