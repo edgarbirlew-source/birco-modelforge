@@ -378,6 +378,11 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
     wn = (sstep(at(P, ry) - float(os.environ.get('V2_NECKBLEND', '0.14')), at(P, ry) - 0.005, P[:, 1]) * (rr(P) < 0.11))[:, None]
     _sat = float(os.environ.get('V2_BODYSAT', '1.10')); _lit = float(os.environ.get('V2_BODYLIGHT', '1.07'))
     _Lm = C.mean(1, keepdims=True); C = (_Lm + (C - _Lm) * _sat) * _lit   # reviewers: body greyer and darker than his face
+    _hb2 = float(os.environ.get('V2_HEADBAND', '1'))
+    if _hb2 > 0: wn = wn * 0   # (r17: the head's bottom band takes the body's colour instead, 10b, so the neck keeps the body's own)
+    _tg = np.array([float(v) for v in os.environ.get('V2_TONEGAIN', '0.985,1.02,1.023').split(',')])
+    C = C * (1 + float(os.environ.get('V2_NECKLIFT', '0.06')) * (sstep(at(P, ry) - 0.14, at(P, ry) - 0.04, P[:, 1]) * (rr(P) < 0.11))[:, None])   # (renders: neck 5% darker than his face)
+    C = C * _tg[None, :]   # body toward his face's measured average in the renders (live16: face/chest, linear)
     C = C * (1 - wn) + at(P, rcol) * wn
     _st = float(os.environ.get('V2_SCANTEX', '0.6'))
     if _st > 0:   # his scanned skin's own mottling (freckles, pores, blotches) tiled over the body, so it is not flat next to the head
@@ -752,6 +757,31 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
     prim = {'attributes': {'POSITION': add(P.astype(np.float32), 'VEC3', 5126, minmax=True, target=34962), 'NORMAL': add(N.astype(np.float32), 'VEC3', 5126, target=34962),
             'COLOR_0': add(np.clip(C, 0, 1).astype(np.float32), 'VEC3', 5126, target=34962), 'JOINTS_0': add(top.astype(np.uint8), 'VEC4', 5121, target=34962),
             'WEIGHTS_0': add(tw.astype(np.float32), 'VEC4', 5126, target=34962), **({'TEXCOORD_0': add(UVq.astype(np.float32), 'VEC2', 5126, target=34962)} if _tex else {})}, 'indices': add(T.reshape(-1, 1).astype(np.uint32), 'SCALAR', 5125, target=34963), 'material': len(J['materials']) - 1}
+    if _hb2 > 0:   # 10b. his head's bottom 3-4 cm (under the jaw, the neck sides under the ears, the nape under the hair) painted with
+        # the body's own colour and skin texture, fading softly into the scan above, so the seam lies on one clean skin
+        _bodyC = np.clip(C, 0, 1)
+        if _tex:
+            _uv = np.mod(UVq, 1.0) * NPX - 0.5; _i0 = np.floor(_uv).astype(int); _f = _uv - _i0
+            _x0 = _i0[:, 0] % NPX; _y0 = _i0[:, 1] % NPX; _x1 = (_x0 + 1) % NPX; _y1 = (_y0 + 1) % NPX
+            _tv = (TX[_y0, _x0] * ((1 - _f[:, 0]) * (1 - _f[:, 1]))[:, None] + TX[_y0, _x1] * (_f[:, 0] * (1 - _f[:, 1]))[:, None]
+                   + TX[_y1, _x0] * ((1 - _f[:, 0]) * _f[:, 1])[:, None] + TX[_y1, _x1] * (_f[:, 0] * _f[:, 1])[:, None])
+            _bodyC = np.clip(_bodyC * _tv, 0, 1)
+        _kb = cKDTree(P)
+        def _band(Pv):
+            a_ = np.abs(th(Pv)); cl_ = at(Pv, cutb); hy2 = Pv[:, 1] - cl_
+            full = np.interp(a_, [0, 0.9, 1.4, np.pi], [float(os.environ.get('V2_HB_FRONT', '0.006'))] * 2 + [float(os.environ.get('V2_HB_SIDE', '0.022'))] * 2)
+            top = full + np.interp(a_, [0, 0.9, 1.4, np.pi], [float(os.environ.get('V2_HB_FRONTFADE', '0.014'))] * 2 + [float(os.environ.get('V2_HB_SIDEFADE', '0.016'))] * 2)
+            w_ = 1 - sstep(full, top, hy2)
+            w_ = w_ * (1 - sstep(at(Pv, rrad) + 0.010, at(Pv, rrad) + 0.018, rr(Pv)) * (a_ > 0.7) * (a_ < 2.2))   # never the ears
+            return w_ * (rr(Pv) < 0.11) * _hb2
+        _hps = J['meshes'][hn['mesh']]['primitives']; _np_ = 0
+        for _pr in ([_hps[0], _hps[-1]] if len(_hps) > 1 else [_hps[0]]):
+            Pv = acc(J, B, _pr['attributes']['POSITION']).astype(np.float64); ca_ = J['accessors'][_pr['attributes']['COLOR_0']]
+            Cv = acc(J, B, _pr['attributes']['COLOR_0']).astype(np.float32).copy(); w_ = _band(Pv)
+            d_, j_ = _kb.query(Pv, k=4); wq = 1 / np.maximum(d_, 1e-4); wq /= wq.sum(1, keepdims=True)
+            tgt = (_bodyC[j_] * wq[..., None]).sum(1)
+            Cv[:, :3] = Cv[:, :3] * (1 - w_[:, None]) + tgt * w_[:, None]; _pr['attributes']['COLOR_0'] = add(Cv, ca_['type'], 5126); _np_ += int((w_ > 0.5).sum())
+        print('v2 neck: head\'s bottom band painted with the body skin at %d points (soft fade above)' % _np_)
     J['meshes'].append({'name': 'body__kid', 'primitives': [prim]}); nodes.append({'name': 'body__kid', 'mesh': len(J['meshes']) - 1, 'skin': 0}); BODY = len(nodes) - 1
     gone = ('body__base', 'top__', 'bottoms__')
     J['scenes'][0]['nodes'] = [i for i in J['scenes'][0]['nodes'] if not nodes[i].get('name', '').startswith(gone)] + kw.get('extra_nodes', [])
