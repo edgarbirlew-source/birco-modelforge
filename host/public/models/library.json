@@ -3780,6 +3780,45 @@
    "category": "creatures"
   },
   {
+   "id": "exo_sto_c5",
+   "title": "Huracán STO look (Viola) c5, FAILING review",
+   "date": "2026-12-02",
+   "glb": "data/exo_sto_c5.glb",
+   "sha256": "800853131bc28f67ee5ceac9731f42e57c7889902a4a42be5550653738a9c4c5",
+   "thumb": "img/exo_sto_c5_thumb.jpg",
+   "photos": [
+    "img/exo_sto_c5_views.jpg"
+   ],
+   "summary": "Shown at Edgar's request (2026-12-02 card) although it has NOT passed review: private 3-API scores Claude 5, Gemini 4, OpenAI 9 ready = 1 of 3 (2 needed). Stock 2022 mid-engine track supercar (Huracán STO look, no badges) in Viola Pasifae at factory size 4549 x 1945 x 1220 mm, wheelbase 2620 mm, shaped from Edgar's eight reference photos. Wedge nose with Y-signature lamps, black lower front with body-colour blades and carbon splitter, V hood spine, hood vents and fender louvres, roof snorkel and fin, louvred engine cover, big side intake, black tail band with red arrow lamps, hex grille with two exhausts, diffuser, swan-neck wing, ten Y-spoke black wheels with yellow calipers, rear deck-lid and bumper seams. Still failing: side silhouette reads older Lamborghini (long nose and cabin, high flat rear deck), snorkel and fin not one piece, flat-looking lamps and cut edges.",
+   "source": "Procedural sculpted-field build recon/pony/body_sto.py + parts_sto.py (python3 -m recon.pony.make_body sto / assemble sto, STEP 0.009) + tools/vehicles/rear_seams.py spec exo_sto_c5.json. No photo pixels, no textures. Look-alike with no logos or badges.",
+   "checks": [
+    [
+     "Size from published specs (R1)",
+     true
+    ],
+    [
+     "Game export under 200,000 triangles (148,559)",
+     true
+    ],
+    [
+     "Release review NOT passed yet: needs 2 of 3 ready, has 1 (Claude 5, Gemini 4, OpenAI 9 ready)",
+     null
+    ],
+    [
+     "Owner look review on c5",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "viewer",
+   "game_glb": "data/exo_sto_c5.glb"
+  },
+  {
    "id": "exo_c8",
    "title": "American Mid-Engine GT (C8-style) v3",
    "date": "2026-11-29",
