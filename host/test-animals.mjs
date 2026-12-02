@@ -61,12 +61,6 @@ test('options float on the 3D view (Edgar 2026-11-30): Workbench menu and Animal
   const dock = readFileSync('public/mf-dock.js', 'utf8'), wb = readFileSync('public/workbench/index.html', 'utf8'), an = readFileSync('public/animals/index.html', 'utf8');
   assert.ok(dock.includes('window.mfDock') && dock.includes('mfd-fly') && dock.includes('position:sticky'), 'dock: buttons on the view, tray over it, view pinned');
   for (const k of ['paint', 'closet', 'moves', 'face', 'look', 'view', 'model', 'fix', 'parts']) assert.ok(wb.includes(`key:'${k}'`), 'Workbench dock item ' + k);
-  assert.ok(wb.includes("disabled:false,title:$('wbcloset').title") && wb.includes("disabled:false,title:'Face: talk, smile, blink'"), 'Closet and Face stay enabled on every model');
-  assert.ok(wb.includes("['fur','Fur']") && wb.includes("['skin','Skin']"), 'Paint includes fur and skin finishes');
-  assert.ok(!wb.includes('Animals keep their real skin finish'), 'animal finishes are not greyed out');
-  assert.ok(wb.includes('postRig') && wb.includes('currentSha256') && wb.includes('ensurePaintableBase'), 'Rig it retries a stale version; untextured models get a paintable base');
-  assert.ok(wb.includes('materialAlreadyPainted') && wb.includes('isMeshBasicMaterial') && wb.includes('vertexColors') && wb.includes('attributes?.color'), 'paintable base skips unlit, textured and vertex-coloured meshes');
-  assert.ok(!wb.includes('function grainMap'), 'does not stamp a grain map over existing materials');
   assert.ok(wb.includes('/mf-dock.js') && wb.includes('pin:true'), 'Workbench loads the dock and pins the view');
   for (const k of ['moves', 'faces', 'look', 'tex', 'stats', 'export', 'vers', 'fix']) assert.ok(an.includes(`it('${k}'`), 'Animal library dock item ' + k);
   assert.ok(an.includes('/mf-dock.js') && an.includes('tabs.hidden=true'), 'Animal library tabs move onto the view');
@@ -107,29 +101,4 @@ test('layers everywhere (Edgar 2026-11-30): Cohen upload opens layered Cohen, ri
   assert.ok(wb.includes('function wbpLayers') && wb.includes('wbp-layer'), 'Paint one piece');
   assert.ok(l.includes('ownHair(hex)') && l.includes('baldCap(skin)'), 'his own hair takes a colour, bald cap');
   assert.ok(d.includes('let bare = true'), 'bodysuits and mannequins split by bones');
-});
-
-test('moves play smoother and the body breathes (mf-motion.js, in the Workbench)', async () => {
-  const { smoothClips } = await import('./public/mf-motion.js');
-  class Track { constructor(name, times, values) { Object.assign(this, { name, times, values }); } clone() { return new this.constructor(this.name, Float32Array.from(this.times), Float32Array.from(this.values)); } getInterpolation() { return 2301; } }
-  class Q extends Track { getValueSize() { return 4; } }
-  class V3 extends Track { getValueSize() { return 3; } }
-  const T = { QuaternionKeyframeTrack: Q, VectorKeyframeTrack: V3, InterpolateDiscrete: 2300, AnimationClip: class { constructor(name, duration, tracks) { Object.assign(this, { name, duration, tracks }); } } };
-  const h = Math.sin(0.4), c = Math.cos(0.4), q = new Q('arm.quaternion', [0, 1 / 24, 2 / 24, 3 / 24, 4 / 24], [0, 0, 0, 1, h, 0, 0, c, 0, 0, 0, 1, -h, 0, 0, c, 0, 0, 0, 1]);
-  const [out] = smoothClips(T, [new T.AnimationClip('walk', 4 / 24, [q, new V3('hips.position', [0, 1], [0, 1, 0, 0, 1, 0])])]);
-  const s = out.tracks[0];
-  assert.equal(s.times.length, 11, 're-sampled at 60 fps');
-  for (let i = 0; i < s.times.length; i++) assert.ok(Math.abs(Math.hypot(...s.values.slice(i * 4, i * 4 + 4)) - 1) < 1e-5, 'unit turns');
-  assert.ok(Math.abs(s.values[0]) < 1e-6 && out.userData.loop, 'loop seam kept');
-  assert.equal(out.tracks[1].times.length, 2, 'two-key tracks untouched');
-  const wb = readFileSync('public/workbench/index.html', 'utf8');
-  assert.ok(wb.includes("from '/mf-motion.js") && wb.includes('clips=smoothClips(THREE,clips)') && wb.includes('_life.pre();mixer.update(dt);'), 'Workbench smooths every model\'s moves and adds breathing');
-  assert.ok(wb.includes('fadeIn(.4)'), 'moves blend over 0.4 s');
-});
-
-test('photo-painted characters get a soft key light and a contact shadow (mf-real.js), photo colours kept', () => {
-  const r = readFileSync('public/mf-real.js', 'utf8'), wb = readFileSync('public/workbench/index.html', 'utf8');
-  assert.ok(r.includes('m.isMeshBasicMaterial') && r.includes("replace('#include <opaque_fragment>'"), 'unlit photo materials stay unlit, only shaded on top');
-  assert.ok(!r.includes('new THREE.MeshStandardMaterial'), 'no switch to lit materials (#596 washed Cohen out)');
-  assert.ok(wb.includes("from '/mf-real.js") && wb.includes('relight(THREE,root)') && wb.includes('contactShadow(THREE,root,scene)') && wb.includes('_real.shadow.update()'), 'Workbench uses it for rigged bodies');
 });

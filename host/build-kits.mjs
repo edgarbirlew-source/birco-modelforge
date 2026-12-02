@@ -11,7 +11,7 @@
 import { createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir, rename, stat } from 'node:fs/promises';
 import { join } from 'node:path';
-import { GEN_DIR, ID, readJob, saveJob, publicReview } from './gen.mjs';
+import { GEN_DIR, ID, readJob, saveJob } from './gen.mjs';
 import { folderOf } from './builds.mjs';
 
 const DIR = () => process.env.MF_BUILD_KITS_DIR || '/data/build-kits';
@@ -61,7 +61,6 @@ function candidateOf(kit, m) {
     thumb: job.images?.[0] || undefined,
     levels: [{ id: 'lod0', sha256: hash, file, glb: '/api/model-candidates/file?' + new URLSearchParams({ id, revision, lod: 'lod0' }) }],
     decision: d ? { decision: d.decision, id, version, at: d.at } : null,
-    review: (job.review && job.review.sha256 === hash) ? publicReview(job.review) : null,
   };
 }
 

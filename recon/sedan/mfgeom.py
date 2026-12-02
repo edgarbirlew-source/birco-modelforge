@@ -180,14 +180,7 @@ def bake_ao(fixed=None, samples=64):
     SC.world = bpy.data.worlds.new('w')
     for o in meshes:
         ca = o.data.color_attributes['Col']; n = len(ca.data); a = np.ones(n * 4)
-        bare = o.name
-        if bare.startswith('badge__'):                 # badge__kind__original still takes the original part's fixed shade
-            rest = bare[7:]; kind, sep, original = rest.partition('__')
-            if sep and kind in ('emblem', 'logo', 'script', 'grille', 'plate_text', 'decal', 'badge'): bare = original
-            else: bare = rest
-        shade = next((v for k, v in fixed.items() if o.name.startswith(k) or bare.startswith(k)), None)
-        if shade is None and o.name.startswith('badge__'):
-            shade = 0.98                               # a badge laid on the paint is not baked into the body shade
+        shade = next((v for k, v in fixed.items() if o.name.startswith(k)), None)
         if shade is None:
             for s in SC.objects: s.select_set(False)
             o.select_set(True); bpy.context.view_layer.objects.active = o

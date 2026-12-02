@@ -61,8 +61,6 @@ details.mfdet .mfdet-body{padding:0 12px 10px;max-height:50vh;overflow:auto}
 .mf-rm .mf-rm-row button.mf-mv-go{background:var(--accent);border-color:var(--accent);color:#fff}
 #selmode{min-height:44px}#selmode.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .item.picked{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent)}.item.picked b::before{content:'✓ ';color:var(--accent)}
-.ai-vote{margin:4px 0 0;font-size:12px;line-height:1.35;flex-basis:100%;color:var(--mute)}.ai-vote strong{margin-right:4px}.ai-vote.ok{color:var(--ok)}.ai-vote.bad{color:var(--bad)}.ai-vote.warn{color:var(--warn)}
-
 #selbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px max(12px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:var(--panel);border-top:2px solid var(--accent);font-weight:600}
 #selbar button{min-height:44px}
 </style></head><body>
@@ -108,7 +106,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { candidateBadge, candidateItem, candidateDecisionFeedback, saveCandidateDecision, aiReviewHtml, reviewFlag } from './candidates.mjs?v=review1';
+import { candidateBadge, candidateItem, candidateDecisionFeedback, saveCandidateDecision } from './candidates.mjs?v=kit1';
 import { PartLooks } from '/mf-parts.js?v=20261129s';
 window.__mfStep = 'imports loaded';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
@@ -327,7 +325,7 @@ function renderDetails(it) {
   const members = entry.collectionMembers || entry.members;
   const kitControls = members ? '<div class="kit-controls"><label>Asset in kit <select id="kit-member">' +
     members.map(member => '<option value="' + esc(member.id) + '"' + (member === it ? ' selected' : '') + '>' + esc(member.title) + '</option>').join('') + '</select></label></div>' : '';
-  const voteControls = it.candidate || it.buildVote ? '<div class="candidate-actions">' + aiReviewHtml(it) + '<button type="button" data-member-decision="approve" class="ok">Approve</button><button type="button" data-member-decision="deny" class="bad">Deny</button><p id="member-decision-status" class="kit-decision-status" role="status" aria-live="polite"></p></div>' : '';
+  const voteControls = it.candidate || it.buildVote ? '<div class="candidate-actions"><button type="button" data-member-decision="approve" class="ok">Approve</button><button type="button" data-member-decision="deny" class="bad">Deny</button><p id="member-decision-status" class="kit-decision-status" role="status" aria-live="polite"></p></div>' : '';
   $('details').innerHTML = kitControls + `<h2 style="margin-top:12px">${esc(it.title)}</h2>` +
     voteControls + (inner ? `<details class="mfdet" id="mfdet"${detailsOpen() ? ' open' : ''}><summary>Details <small>${esc(what)}</small></summary><div class="mfdet-body">${inner}</div></details>` : '') +
     (it.candidate && it.levels.length > 1 ? `<label>Detail level <select id="candidate-lod">${it.levels.map(level => `<option value="${esc(level.id)}"${(it.kit ? level.id === it.levelId : level.glb === it.glb) ? ' selected' : ''}>LOD ${esc(level.id.slice(3))}</option>`).join('')}</select></label>` : '') +
@@ -490,7 +488,7 @@ const itemHtml = it => {
   const thumb = it.thumb ? `<img alt="" src="${esc(it.thumb)}">` : '<div class="ph">3D</div>';
   const remove = it.rmKey && !it.deleted ? `<button type="button" class="mf-rm-mini" data-del="1" aria-label="Delete ${esc(it.title)}">Delete</button>` : '';
   const move = movable(it) && !SELMODE ? `<button type="button" class="mf-mv-mini" data-move="1" aria-label="Move ${esc(it.title)} to another category">Move</button>` : '';
-  const details = `<div>${remove}${move}<b>${esc(it.title)}</b><small>${esc(it.sub)}</small>${tag ? `<span class="tag ${tagCls}">${esc(tag)}</span>` : ''}${(it.buildVote || it.candidate) ? aiReviewHtml(it, { compact: true }) : ''}</div>`;
+  const details = `<div>${remove}${move}<b>${esc(it.title)}</b><small>${esc(it.sub)}</small>${tag ? `<span class="tag ${tagCls}">${esc(tag)}</span>` : ''}</div>`;
   const button = (label, decision, tone) => `<button type="button" data-decision="${decision}" class="${tone}" aria-pressed="${it.decision?.decision === decision}"${it.saving ? ' disabled' : ''}>${label}</button>`;
   const actions = it.buildVote ? `<div class="candidate-actions">${button('Approve', 'approve', 'ok')}${button('Deny', 'deny', 'bad')}<p class="note" role="status"${it.saving || it.voteError ? '' : ' hidden'}>${esc(it.saving ? 'Saving…' : it.voteError)}</p></div>` : it.candidate ? `<div class="candidate-actions"><button type="button" data-preview>Preview</button>${button('Approve', 'approve', 'ok')}${button('Deny', 'deny', 'bad')}<p class="note" role="status"${it.saving || it.voteError ? '' : ' hidden'}>${esc(it.saving ? 'Saving…' : it.voteError)}</p></div>` : '';
   return `<div class="item${SELMODE && PICKED.has(it.key) ? ' picked' : ''}" data-key="${esc(it.key)}"${SELMODE && movable(it) ? ` aria-pressed="${PICKED.has(it.key)}"` : ''}>${thumb}${details}${actions}</div>`;
@@ -546,10 +544,9 @@ function jobItem(j) {
     it.flags = m.flags || null;
   }
   it.buildVote = !!j.sha256; it.sha256 = j.rigged?.sha256 || j.sha256 || null; it.decision = j.decision || null;
-  it.review = j.review || null;
   if (it.decision && it.decision.sha256 !== it.sha256) it.decision = null;
   if (it.decision) { it.tag = it.decision.decision === 'approve' ? 'Approved' : 'Denied'; it.tagCls = it.decision.decision === 'approve' ? 'ok' : 'bad'; }
-  else if (it.buildVote) { const flag = reviewFlag(it.review, it.sha256); it.tag = flag.tag; it.tagCls = flag.cls; }
+  else if (it.buildVote) { it.tag = 'Awaiting decision'; it.tagCls = 'warn'; }
   return it;
 }
 async function saveBuildDecision(it, decision) {
@@ -558,13 +555,8 @@ async function saveBuildDecision(it, decision) {
   if (d.decision.sha256 !== it.sha256 || d.decision.decision !== decision) throw new Error('The decision was sent, but I could not confirm it. Reload Models before retrying.');
   return d.decision;
 }
-const buildFeedback = it => {
-  if (it.saving) return { text: 'Saving decision…', tone: 'warn' };
-  if (it.voteError) return { text: it.voteError, tone: 'bad' };
-  const ai = reviewFlag(it.review, it.sha256);
-  if (it.decision) return { text: (it.decision.decision === 'approve' ? 'Approved' : 'Denied') + ' · saved · ' + (it.sha256 || '').slice(0, 12) + ' · ' + ai.tag, tone: it.decision.decision === 'approve' ? 'ok' : 'bad' };
-  return { text: ai.text + (it.sha256 ? ' · ' + it.sha256.slice(0, 12) : ''), tone: ai.tone };
-};
+const buildFeedback = it => it.saving ? { text: 'Saving decision…', tone: 'warn' } : it.voteError ? { text: it.voteError, tone: 'bad' } :
+  it.decision ? { text: (it.decision.decision === 'approve' ? 'Approved' : 'Denied') + ' · saved · ' + it.sha256.slice(0, 12), tone: it.decision.decision === 'approve' ? 'ok' : 'bad' } : { text: 'Awaiting decision · ' + (it.sha256 || '').slice(0, 12), tone: 'warn' };
 const ARCHIVE = new URLSearchParams(location.search).get('view') === 'archive';
 let CATS = [], curCat = null;
 if (ARCHIVE) $('selmode').hidden = true; // Move to… is for the live lists, not the Archive

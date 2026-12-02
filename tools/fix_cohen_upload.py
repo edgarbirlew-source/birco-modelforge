@@ -139,5 +139,5 @@ out = os.path.join(ROOT, 'models/data/cohen_full13_talk_fixed.glb')
 with open(out, 'wb') as f:
     f.write(struct.pack('<III', 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(B))); f.write(struct.pack('<I4s', len(js), b'JSON')); f.write(js); f.write(struct.pack('<I4s', len(B), b'BIN\x00')); f.write(B)
 print('wrote', out, os.path.getsize(out) // 1024, 'KB')
-subprocess.run(['node', os.path.join(os.path.dirname(__file__), 'meshopt_views.mjs'), out, out], check=True, env={**os.environ, 'MESHOPT_MORE': '1'})   # index lists and morph deltas packed too, so the file stays small
+subprocess.run(['node', os.path.join(os.path.dirname(__file__), 'meshopt_views.mjs'), out, out], check=True)
 print('packed', os.path.getsize(out) // 1024, 'KB')

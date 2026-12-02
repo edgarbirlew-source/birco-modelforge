@@ -25,7 +25,6 @@ CHECKLIST = [
     ('Clean modelled surface (no scan wrinkles, no photo pixels)', ['VG07']),
     ('Colours and livery are the recipe default', ['VG08']),
     ('Text and badges readable on a phone', ['VG09']),
-    ('Badges, emblems, logos and plate text are their own layer', ['VG23']),
     ('Left and right match', ['VG14']),
     ('Game file under 100k triangles', ['VG13']),
     ('Workbench serves this exact file; approved masters untouched', ['VG16', 'VG17']),
@@ -41,7 +40,6 @@ PLAIN = {
     'VG18': 'no crisp body crease (soft rounded slab sides)', 'VG19': 'lamps look like plastic slabs (opaque lens, nothing behind it, or flat)',
     'VG20': 'grille is a flat slab (not recessed)', 'VG21': 'toy-plastic finish (no clear coat on the paint, or crushed pure-black plastics)',
     'VG22': 'a shut line stops in open paint (black stub)', 'VG17': 'an approved master would be overwritten',
-    'VG23': 'a badge, emblem, logo, brand script or plate text is still part of the body instead of the badge layer',
 }
 
 

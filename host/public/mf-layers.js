@@ -19,29 +19,6 @@ const SWATCHES = {
   acc: ['#141414', '#2a2a2e', '#7a5534', '#c9a227', '#b3262e', '#23407a', '#f2f2ee', '#6a3f8c'],
   shoes: ['#101012', '#f2f2f2', '#5c3a22', '#9b2b2b', '#23407a', '#7a7a7a', '#2f6b3a', '#e0b030'],
 };
-/* Emoji on every closet button and ready-made outfits as emoji buttons (Edgar 2026-11-30: "more outfits ... clothing options as
-   emojis"). Each outfit is a mix of this model's own pieces and colours; one only shows when the model has all its pieces. */
-const EMOJI_ID = { own: '💇', bald: '🧑‍🦲', beanie: '🧶', buzz: '💈', cap: '🧢', longsleeve: '👚', tank: '🎽', tshirt: '👕', shorts: '🩳', trousers: '👖', boots: '🥾', hightops: '👟', none: '🚫', glasses: '👓', sunglasses: '🕶️' };
-const EMOJI_WORD = [[/hoodie|jacket|coat|sweat/i, '🧥'], [/dress/i, '👗'], [/skirt/i, '👗'], [/short/i, '🩳'], [/trouser|jean|pant/i, '👖'], [/boot/i, '🥾'], [/sneaker|trainer|shoe/i, '👟'], [/sandal/i, '🩴'], [/hat|cap/i, '🧢'], [/beanie/i, '🧶'], [/sunglass/i, '🕶️'], [/glass/i, '👓'], [/tank|vest/i, '🎽'], [/shirt|top|tee/i, '👕'], [/hair/i, '💇'], [/bald/i, '🧑‍🦲']];
-const EMOJI_LAYER = { hair: '💇', top: '👕', bottoms: '👖', shoes: '👟', acc: '✨' };
-export async function photoForAI(file, max = 1024) {   /* a phone photo, made small enough to send: longest side 1024 px, JPEG */
-  const img = await createImageBitmap(file); const k = Math.min(1, max / Math.max(img.width, img.height));
-  const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-  return { mime: 'image/jpeg', data: c.toDataURL('image/jpeg', 0.85).split(',')[1] };
-}
-export function emojiFor(L, o) { return EMOJI_ID[o.id] || (EMOJI_WORD.find(([re]) => re.test(o.label || '')) || [])[1] || EMOJI_LAYER[L] || '👕'; }
-export const OUTFITS = [
-  { e: '🧥', name: 'His own clothes', layers: {}, colors: {} },
-  { e: '🏀', name: 'Sporty', layers: { top: 'tank', bottoms: 'shorts', shoes: 'hightops', acc: 'none' }, colors: { top: '#b3262e', bottoms: '#141416', shoes: '#f2f2f2' } },
-  { e: '☀️', name: 'Summer', layers: { top: 'tshirt', bottoms: 'shorts', shoes: 'hightops', hair: 'cap', acc: 'sunglasses' }, colors: { top: '#f2f2ee', bottoms: '#2d3e62', hair: '#23407a', shoes: '#f2f2f2' } },
-  { e: '❄️', name: 'Winter', layers: { top: 'longsleeve', bottoms: 'trousers', shoes: 'boots', hair: 'beanie', acc: 'none' }, colors: { top: '#23407a', bottoms: '#5a5f66', hair: '#b3262e', shoes: '#5c3a22' } },
-  { e: '🤓', name: 'Smart', layers: { top: 'longsleeve', bottoms: 'trousers', shoes: 'boots', acc: 'glasses' }, colors: { top: '#f2f2ee', bottoms: '#20304f', shoes: '#101012' } },
-  { e: '🌃', name: 'Night out', layers: { top: 'tshirt', bottoms: 'trousers', shoes: 'hightops', acc: 'none' }, colors: { top: '#1d1d1f', bottoms: '#141416', shoes: '#101012' } },
-  { e: '🏖️', name: 'Beach', layers: { top: 'tank', bottoms: 'shorts', acc: 'sunglasses' }, colors: { top: '#e0b030', bottoms: '#2f6b3a' } },
-  { e: '🎒', name: 'School', layers: { bottoms: 'trousers', shoes: 'hightops', acc: 'none' }, colors: { top: '#23407a', bottoms: '#2d3e62', shoes: '#f2f2f2' } },
-  { e: '🥾', name: 'Hiking', layers: { top: 'longsleeve', bottoms: 'shorts', shoes: 'boots', hair: 'cap', acc: 'sunglasses' }, colors: { top: '#2f6b3a', bottoms: '#6b5a43', hair: '#6b5a43', shoes: '#5c3a22' } },
-  { e: '💈', name: 'Fresh cut', layers: { top: 'tshirt', bottoms: 'shorts', shoes: 'hightops', hair: 'buzz', acc: 'none' }, colors: { top: '#6a3f8c', bottoms: '#141416' } },
-];
 const toLin = c => c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
 const hexLin = h => { const n = parseInt(h.slice(1), 16); return [toLin((n >> 16 & 255) / 255), toLin((n >> 8 & 255) / 255), toLin((n & 255) / 255)]; };
 
@@ -87,27 +64,12 @@ function meanLum(mesh, tex) {
 export class OutfitPanel {
   constructor(el, { status, post, orig, assign, changed } = {}) { this.el = el; this.changed = changed || (() => {}); this.status = status || (() => {}); this.post = post; this.orig = orig || (m => m.material); this.assign = assign || ((m, mat) => { m.material = mat; }); this.root = null; this.choice = {}; this.colors = {}; this.options = {}; }
   detach() { this.root = null; this.scalp = null; this._skin = null; this.options = {}; this.choice = {}; this.colors = {}; if (this.el) { this.el.hidden = true; this.el.textContent = ''; } }
-  /* Always show the Closet panel, even on animals and props, so the Workbench tools stay the same (Edgar 2026-11-30). */
-  showClosed(msg) {
-    const el = this.el; if (!el) return;
-    el.textContent = ''; el.hidden = false;
-    const h = document.createElement('div'); h.className = 'outfit-head'; h.textContent = 'Dress room';
-    const p = document.createElement('p'); p.className = 'note'; p.textContent = msg;
-    const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Make it a character';
-    b.title = 'Stand a four-legged animal up and rig it as a person so hair, clothes and glasses fit. Free, no GPU; saves a new version and keeps the original.';
-    b.onclick = () => document.getElementById('standup')?.click();
-    el.append(h, p, b);
-  }
   /* root: the loaded avatar scene; wardrobeUrl: optional GLB with more choices; asset: {source,id,sha256} for saving */
   /* sharedUrl: the shared closet (Cohen's pieces, fitted to any humanoid) - see mf-dress.js */
   async attach(root, { wardrobeUrl = null, closetUrl = null, sharedUrl = null, loader = null, asset = null, saved = null } = {}) {
     this.detach(); this.fitter = null; this.mode = 'layers';
     if (!isLayered(root)) {
-      if (!sharedUrl || !loader || !isHumanoid(root)) {
-        this.root = root; this.asset = asset;
-        this.showClosed('This model is not a person-shaped character yet, so clothes are not fitted. Use Make it a character (Model row) to stand it up and open the dress room. The original is kept.');
-        return false;
-      }
+      if (!sharedUrl || !loader || !isHumanoid(root)) return false;
       this.mode = 'dress'; try { splitLayers(root); } catch (e) { this.status('This model could not be split into layers: ' + e.message); }
     }
     this.root = root; this.asset = asset; this.loader = loader;
@@ -133,9 +95,7 @@ export class OutfitPanel {
         const r = await fetch(closetUrl, { credentials: 'same-origin' }); if (!r.ok) throw new Error('closet list ' + r.status);
         const c = await r.json(); if (this.root !== root) return false;
         for (const it of c.items || []) {
-          const had = this.options[it.layer]?.findIndex(o => o.id === it.id) ?? -1;
-          if (had >= 0 && !(it.file && this.options[it.layer][had].make)) continue;
-          if (had >= 0) this.options[it.layer].splice(had, 1);   /* a piece made for this model (Cohen's own glasses) replaces the generic made-to-fit one */
+          if (this.options[it.layer]?.some(o => o.id === it.id)) continue;
           (this.options[it.layer] = this.options[it.layer] || []).push(it.none ? { id: it.id, label: it.label || it.id, def: !!it.default, node: null, meshes: [], cap: !!it.cap, skin: it.skin }   /* e.g. bald: nothing worn */
             : { id: it.id, label: it.label || it.id, def: !!it.default, node: null, meshes: [], fit: !!it.fit, cap: !!it.cap, skin: it.skin, file: new URL(it.file, new URL(closetUrl, location.href)).href });
         }
@@ -236,17 +196,6 @@ export class OutfitPanel {
       C.needsUpdate = true;
     });
   }
-  /* a layer painted in point colours (Cohen's own hair, its own node since 2026-11-30): new colour, same light and shade */
-  vcTint(m, hex) {
-    const C = m.geometry.attributes.color, n = C.itemSize, u = m.userData;
-    if (!u.mfVC) { const o = C.array.slice(); let t = 0; for (let i = 0; i < C.count; i++) t += 0.2126 * o[i * n] + 0.7152 * o[i * n + 1] + 0.0722 * o[i * n + 2]; u.mfVC = { o, L0: Math.max(1e-4, t / Math.max(1, C.count)) }; }
-    const { o, L0 } = u.mfVC, lin = hex ? hexLin(hex) : null;
-    for (let i = 0; i < C.count; i++) {
-      const l = lin ? Math.min(2.2, (0.2126 * o[i * n] + 0.7152 * o[i * n + 1] + 0.0722 * o[i * n + 2]) / L0) : 0;
-      for (let k = 0; k < 3; k++) C.array[i * n + k] = lin ? Math.min(1, lin[k] * l) : o[i * n + k];
-    }
-    C.needsUpdate = true;
-  }
   /* hair that is part of the head (cohen_talk_v1): the _BALD attribute pushes it onto the skull (xyz) and paints it skin (w) */
   baldCap(skin) {
     this.root?.traverse(m => {
@@ -288,7 +237,6 @@ export class OutfitPanel {
       M.needsUpdate = true;
     }
     for (const m of opt.meshes) {
-      if (m.userData.mf_vc_tint && m.geometry.attributes.color) { this.vcTint(m, hex); continue; }   /* hair in point colours (Cohen's own hair): tint it, keep its light and shade */
       const base = m.userData.mfLayerBase;
       if (!m.userData.mfLayerOwn) { const c = (this.orig(m) || m.material).clone(); m.userData.mfLayerOwn = c; this.assign(m, c); }
       const M = m.userData.mfLayerOwn, lin = hex ? hexLin(hex) : null;
@@ -296,94 +244,24 @@ export class OutfitPanel {
       if (base.map) {   /* photo texture: grey copy x colour, scaled so the average comes out as the picked colour */
         const mean = m.userData.mfLum ?? (m.userData.mfLum = meanLum(m, base.map)), k = 1 / toLin(188 / 255);   /* levelled map averages mid-grey */
         M.map = grayMap(base.map, mean); M.color.setRGB(Math.min(4, lin[0] * k), Math.min(4, lin[1] * k), Math.min(4, lin[2] * k), THREE.LinearSRGBColorSpace);
-      } else if (/sole|^lens$|_under$|^pad$/i.test(base.name)) continue;   /* soles, dark lenses and the dark undersides of caps keep their colour */
+      } else if (/sole|^lens$/i.test(base.name)) continue;   /* soles and dark lenses keep their colour */
       else M.color.setRGB(lin[0], lin[1], lin[2], THREE.LinearSRGBColorSpace);
       M.needsUpdate = true;
     }
   }
-  outfitsFor() { return OUTFITS.filter(p => Object.entries(p.layers).every(([L, id]) => (this.options[L] || []).some(o => o.id === id)) && Object.keys(p.colors).every(L => this.options[L])); }
-  wear(p) {   /* a whole outfit at once: every layer not named goes back to the model's own piece */
-    for (const [L, opts] of Object.entries(this.options)) {
-      if (!LAYERS.some(([k]) => k === L)) continue;
-      const id = p.layers[L] || (opts.find(o => o.def) || opts[0]).id, hex = p.colors[L] || null;
-      this.colors[L] = hex; this.show(L, id); this.paint(L, hex); if (!hex) delete this.colors[L];
-    }
-    this.worn = p.name;
-  }
-  /* My wardrobe: outfits kept on this device for this model, one emoji button each */
-  wardrobeKey() { return 'mfWardrobe:' + (this.asset || new URLSearchParams(location.search).get('model') || 'model'); }
-  wardrobe() { try { return JSON.parse(localStorage.getItem(this.wardrobeKey()) || '[]'); } catch { return []; } }
-  keepWardrobe(list) { try { localStorage.setItem(this.wardrobeKey(), JSON.stringify(list.slice(0, 40))); } catch {} }
-  saveToWardrobe(name) {
-    const layers = {}; for (const [L] of LAYERS) if (this.choice[L]) layers[L] = this.choice[L];
-    const top = (this.options.top || []).find(o => o.id === layers.top), list = this.wardrobe();
-    list.push({ e: top ? emojiFor('top', top) : '👕', name: name || 'Outfit ' + (list.length + 1), layers, colors: Object.fromEntries(Object.entries(this.colors).filter(([, v]) => v)) });
-    this.keepWardrobe(list); return list.at(-1);
-  }
-  /* Wardrobe on command: a photo or a few words go to ModelForge's AI readers, which pick this model's matching pieces */
-  async dressFrom({ picture, text, ai }) {
-    const options = {}; for (const [L] of LAYERS) if (this.options[L]?.length) options[L] = this.options[L].map(o => ({ id: o.id, label: o.label }));
-    const r = await fetch('/api/wardrobe/dress', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-MF': '1' }, body: JSON.stringify({ options, picture, text, ai }) });
-    const j = await r.json().catch(() => ({ error: 'The wardrobe did not answer (' + r.status + ').' }));
-    if (!r.ok || j.error) throw new Error(j.error || 'The wardrobe did not answer (' + r.status + ').');
-    const p = { e: picture ? '📸' : '💬', name: picture ? 'From your photo' : 'As asked', layers: j.layers || {}, colors: j.colors || {} };
-    this.wear(p); this.lastDressed = { ...p, name: j.understood || p.name, by: j.by }; return this.lastDressed;
-  }
   outfit() { const d = {}; for (const [L, opts] of Object.entries(this.options)) { const def = (opts.find(o => o.def) || opts[0]).id; if (this.choice[L] && this.choice[L] !== def) d[L] = this.choice[L]; }
     return { layers: d, colors: Object.fromEntries(Object.entries(this.colors).filter(([, v]) => v)) }; }
-  renderWardrobe(el) {
-    const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
-    const box = mk('div', 'outfit-row wardrobe'); box.appendChild(mk('div', 'outfit-label', 'Wardrobe on command'));
-    const row = mk('div', 'outfit-opts');
-    const file = document.createElement('input'); file.type = 'file'; file.accept = 'image/*'; file.setAttribute('capture', 'environment'); file.hidden = true; file.className = 'wardrobe-file';
-    const snap = mk('button', 'outfit-emoji wardrobe-photo'); snap.type = 'button'; snap.innerHTML = '<span class="oe">📸</span><span class="on2">Wear from photo</span>'; snap.title = 'Take or pick a photo; the avatar wears what is in it';
-    const pickAi = document.createElement('select'); pickAi.className = 'wardrobe-ai'; pickAi.title = 'Which AI reads the photo';
-    for (const [v, t] of [['auto', 'Auto AI'], ['claude', 'Claude'], ['gemini', 'Gemini'], ['openai', 'OpenAI']]) { const o = document.createElement('option'); o.value = v; o.textContent = t; pickAi.appendChild(o); }
-    pickAi.value = this.wardrobeAi || 'auto'; pickAi.onchange = () => { this.wardrobeAi = pickAi.value; };
-    const say = document.createElement('input'); say.type = 'text'; say.className = 'wardrobe-text'; say.placeholder = 'or type: red hoodie, jeans and a cap'; say.maxLength = 400;
-    const go = mk('button', 'wardrobe-go', '👗 Dress me'); go.type = 'button';
-    const note = mk('div', 'wardrobe-note', this.lastDressed ? `${this.lastDressed.e} ${this.lastDressed.name}${this.lastDressed.by ? ' (read by ' + this.lastDressed.by + ')' : ''}` : '');
-    const run = async (args, btn) => { btn.disabled = true; note.textContent = args.picture ? 'Reading your photo…' : 'Reading…';
-      try { await this.dressFrom({ ...args, ai: this.wardrobeAi || 'auto' }); this.render(); this.status('Dressed: ' + this.lastDressed.name); }
-      catch (e) { note.textContent = e.message; this.status(e.message); } btn.disabled = false; };
-    snap.onclick = () => file.click();
-    file.onchange = async () => { const f = file.files?.[0]; if (!f) return; let pic; try { pic = await photoForAI(f); } catch { note.textContent = 'Could not read that photo.'; return; } run({ picture: pic, text: say.value.trim() }, snap); };
-    go.onclick = () => { if (!say.value.trim()) { say.focus(); note.textContent = 'Type what to wear, or use a photo.'; return; } run({ text: say.value.trim() }, go); };
-    say.onkeydown = e => { if (e.key === 'Enter') go.click(); };
-    row.append(snap, file, say, go, pickAi); box.append(row, note); el.appendChild(box);
-    /* My wardrobe */
-    const mine = this.wardrobe(), wr = mk('div', 'outfit-row my-wardrobe'); wr.appendChild(mk('div', 'outfit-label', `My wardrobe (${mine.length})`));
-    const ws = mk('div', 'outfit-opts');
-    mine.forEach((p, i) => { const b = mk('button', 'outfit-emoji'); b.type = 'button'; b.dataset.wardrobe = String(i); b.title = p.name; b.innerHTML = `<span class="oe"></span><span class="on2"></span>`; b.firstChild.textContent = p.e; b.lastChild.textContent = p.name;
-      b.classList.toggle('on', this.worn === 'w:' + i); b.onclick = () => { this.wear(p); this.worn = 'w:' + i; this.render(); this.status('Wearing: ' + p.name); };
-      const x = mk('button', 'wardrobe-del', '×'); x.type = 'button'; x.title = 'Remove ' + p.name; x.onclick = () => { const l = this.wardrobe(); l.splice(i, 1); this.keepWardrobe(l); this.worn = null; this.render(); };
-      const g = mk('span', 'wardrobe-item'); g.append(b, x); ws.appendChild(g); });
-    const keep = mk('button', 'wardrobe-keep', '⭐ Keep this outfit'); keep.type = 'button'; keep.title = 'Adds what he is wearing now to My wardrobe';
-    keep.onclick = () => { const p = this.saveToWardrobe(); this.worn = 'w:' + (this.wardrobe().length - 1); this.render(); this.status('Kept in My wardrobe: ' + p.name); };
-    ws.appendChild(keep); wr.appendChild(ws); el.appendChild(wr);
-  }
   render() {
     const el = this.el; if (!el) return; el.textContent = ''; el.hidden = false;
     const h = document.createElement('div'); h.className = 'outfit-head'; h.textContent = this.mode === 'dress' ? 'Dress room: add hair, clothes and glasses fitted to this body, or recolour its own clothes' : 'Outfit: swap or recolour each layer';
     el.appendChild(h);
-    const presets = this.outfitsFor();
-    if (presets.length > 1) {   /* ready-made outfits, one emoji button each */
-      const row = document.createElement('div'); row.className = 'outfit-row outfit-presets';
-      const t = document.createElement('div'); t.className = 'outfit-label'; t.textContent = 'Outfits'; row.appendChild(t);
-      const bs = document.createElement('div'); bs.className = 'outfit-opts';
-      for (const p of presets) { const b = document.createElement('button'); b.type = 'button'; b.className = 'outfit-emoji'; b.dataset.outfit = p.name; b.title = p.name; b.setAttribute('aria-label', p.name);
-        b.innerHTML = `<span class="oe">${p.e}</span><span class="on2">${p.name}</span>`; b.classList.toggle('on', this.worn === p.name);
-        b.onclick = () => { this.wear(p); this.render(); this.status('Wearing: ' + p.name); }; bs.appendChild(b); }
-      row.appendChild(bs); el.appendChild(row);
-    }
-    if (Object.keys(this.options).some(L => L !== 'body' && L !== 'hands')) this.renderWardrobe(el);
     for (const [L, label] of LAYERS) {
       const opts = this.options[L]; if (!opts?.length) continue;
       const row = document.createElement('div'); row.className = 'outfit-row';
       const t = document.createElement('div'); t.className = 'outfit-label'; t.textContent = label; row.appendChild(t);
       const bs = document.createElement('div'); bs.className = 'outfit-opts';
-      for (const o of opts) { const b = document.createElement('button'); b.type = 'button'; b.textContent = emojiFor(L, o) + ' ' + o.label; b.dataset.layer = L; b.dataset.option = o.id; b.classList.toggle('on', this.choice[L] === o.id);
-        b.onclick = () => { this.worn = null; this.show(L, o.id); this.render(); }; bs.appendChild(b); }
+      for (const o of opts) { const b = document.createElement('button'); b.type = 'button'; b.textContent = o.label; b.dataset.layer = L; b.dataset.option = o.id; b.classList.toggle('on', this.choice[L] === o.id);
+        b.onclick = () => { this.show(L, o.id); this.render(); }; bs.appendChild(b); }
       row.appendChild(bs);
       const sw = document.createElement('div'); sw.className = 'outfit-sw';
       const orig = document.createElement('button'); orig.type = 'button'; orig.className = 'sw-orig'; orig.textContent = 'Original'; orig.title = 'Original colour';

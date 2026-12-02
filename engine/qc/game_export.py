@@ -8,13 +8,7 @@ faces is cut to a common cap (water filling) for the rest (LOD1/LOD2: 45 % / 18 
 import sys, os, json, numpy as np, trimesh
 import fast_simplification as fs
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
-from engine.vehicle.badges import prepare_game, assert_game_clean, game_problems
-
 src, out, name = sys.argv[1:4]; ground = float(sys.argv[4]) if len(sys.argv) > 4 else -0.405
-src, badges_removed = prepare_game(src)          # game files carry no badge layer
 os.makedirs(out, exist_ok=True)
 s = trimesh.load(src)
 lo, hi = s.bounds; shift = np.array([0, -ground, -(lo[2] + hi[2]) / 2])
@@ -99,7 +93,6 @@ for lod, ratio in (('LOD0', float(os.environ.get('LOD0', '1.0'))), ('LOD1', 0.45
                             checks=dict(total_le_50000=bool(tris <= 50000), body_le_60000=bool(body <= 60000),
                                         wheels_le_7000=bool(all(v <= 7000 for v in wt.values())), wheel_nodes=sorted(wc) == sorted(WHEELS),
                                         size_le_15MB=bool(os.path.getsize(p) <= 15 * 2 ** 20),
-                                        badges_removed=badges_removed, badges_clear=not game_problems(p),
                                         front_is_minus_z=bool(np.mean([g.bounds.mean(0)[2] for k, g in sc.geometry.items() if k.startswith('grille')]) < np.mean([g.bounds.mean(0)[2] for k, g in sc.geometry.items() if k.startswith('camper')]))),
                             **({'parts_with_open_edges': opens} if lod == 'LOD0' else {}))
 wc = rep['lods']['LOD0']['wheel_centres']
@@ -108,5 +101,3 @@ if len(wc) == 4:
                         hub_y=wc['wheel_FL'][1], front_track=round(wc['wheel_FR'][0] - wc['wheel_FL'][0], 3))
 json.dump(rep, open(os.path.join(out, f'{name}_game_check.json'), 'w'), indent=1)
 print(json.dumps({k: (v['tris'], v['checks']) for k, v in rep['lods'].items()}), json.dumps(rep.get('axles')))
-if any(not v['checks']['badges_clear'] for v in rep['lods'].values()):
-    sys.exit('game export still has a badge layer')

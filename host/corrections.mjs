@@ -212,7 +212,7 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
     if (!target) return json(res, 404, { error: 'Choose a saved model that still exists.' });
     const model=target.info;
     if (!b) return json(res, 200, { model, corrections: await loadRequests(id, source), versions: await versionsFor(source, id, target.shipped), readers: readersAvailable() });
-    if (model.sha256 !== b.sourceSha256) return json(res, 409, { error: 'The model version changed. Reload before running an edit.', currentSha256: model.sha256 });
+    if (model.sha256 !== b.sourceSha256) return json(res, 409, { error: 'The model version changed. Reload before running an edit.' });
     const instructions = b.instructions.trim(), record={id:b.requestId,model,instructions,...(b.ai&&b.ai!=='auto'?{ai:b.ai}:{}),...(b.baseId?{baseId:b.baseId}:{}),...(b.issueId?{issueId:b.issueId}:{})};
     const prior=await priorRequest(record.id);
     if(prior) return sameRequest(prior,record) ? json(res,200,{correction:prior}) : json(res,409,{error:'That request was already used for another edit.'});
@@ -251,11 +251,7 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
           }
         }
         if (b.issueId) r.screenshot = { issueId: b.issueId, circled: aim ? [...new Set(aim.hits.map(h => h.name).filter(Boolean))] : [], used: !!aim, pictures: pictures.length, readBy: r.interpreted?.pictures ? r.interpreted.by : null }; }
-      catch (e) { if (!(e instanceof EditError) && !(e instanceof SyntaxError)) throw e; r = e.layered
-        // Edgar 2026-11-30 ("these glasses are terrible ... holes in his hoodie"): a layered model (Cohen) keeps its
-        // parts in a separate source file. Say so plainly and send the words to the builder, with Paint and Closet as what works now
-        ? { changed: false, done: [], notDone: [{ step: 'Sent to the builder', text: instructions, builder: true, parts: [], reason: 'This is a layered model: its parts are built from a separate source file, so Fix it cannot reshape them here. Your request went to the builder as a problem report. Colours: use Paint. Hair, hats and glasses: use Closet or Parts.' }], checks: [] }
-        : { changed: false, done: [], notDone: [{ step: 'Read the model', text: instructions, reason: String(e.message || 'The model could not be read.').slice(0, 220) }], checks: [] }; }
+      catch (e) { if (!(e instanceof EditError) && !(e instanceof SyntaxError)) throw e; r = { changed: false, done: [], notDone: [{ step: 'Read the model', text: instructions, reason: String(e.message || 'The model could not be read.').slice(0, 220) }], checks: [] }; }
       // what the app could not do goes to a builder as a problem report, instead of only a refusal
       // a photo-built model that needs a rebuild: its photos go straight back to the GPU builder with the owner's words
       const rebuild = r.notDone.find(d => d.rebuild);

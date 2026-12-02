@@ -6,7 +6,7 @@
    so no secret leaves Railway. Keys are sent only in their own provider's request header and never logged. */
 import { client } from './builds.mjs';
 import { verifyActionsToken } from './issues.mjs';
-import { GEN_DIR, ID, readJob, saveJob, publicReview } from './gen.mjs';
+import { GEN_DIR, ID, readJob } from './gen.mjs';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -127,34 +127,6 @@ export async function reviewModel({ id, title, about, pics, target }, ask = ASK)
     ready_votes: answered.filter(r => r.verdict === 'ready').length, release: !library && answered.filter(r => r.verdict === 'ready').length >= 2 };
 }
 
-
-export function jobIdOf(id) {
-  const s = String(id || '').trim();
-  const m = s.match(/^job-([0-9]{8}T[0-9]{6}Z-[a-f0-9]{6})$/i);
-  if (m) return m[1];
-  return ID.test(s) ? s : null;
-}
-
-/* Bind a 3-API vote to a finished build so the Models page can show it next to Approve / Deny.
-   sha256 is the file that was reviewed (glb_sha256 from the client, else the rigged or as-made hash). */
-export async function recordBuildReview(id, result) {
-  const jobId = jobIdOf(id);
-  if (!jobId) return null;
-  let job; try { job = await readJob(jobId); } catch { return null; }
-  if (!job || job.status !== 'succeeded') return null;
-  const given = (typeof result?.sha256 === 'string' && /^[0-9a-f]{64}$/.test(result.sha256)) ? result.sha256
-    : (typeof result?.glb_sha256 === 'string' && /^[0-9a-f]{64}$/.test(result.glb_sha256) ? result.glb_sha256 : null);
-  const sha256 = given || job.rigged?.sha256 || job.sha256 || null;
-  const stored = publicReview({ ...result, sha256, at: result?.at || new Date().toISOString() });
-  if (!stored) return null;
-  job.review = stored;
-  (job.log ||= []).push({ at: new Date().toISOString(), text: stored.passed
-    ? `AI review passed ${stored.ready_votes} of 3`
-    : `AI review: ${stored.ready_votes} of 3 ready` });
-  await saveJob(job);
-  return stored;
-}
-
 async function readBody(req, limit) {
   let len = 0; const parts = [];
   for await (const c of req) { len += c.length; if (len <= limit) parts.push(c); }
@@ -189,23 +161,14 @@ async function sendBuildForReview(res, url, { json, send, buildEdit }) {
     'X-MF-Review-Model': metadata });
 }
 
-export async function handleReleaseReview(req, res, url, opts) {
-  const { json, send, buildEdit, verifyToken = verifyActionsToken } = opts;
+export async function handleReleaseReview(req, res, url, { json, send, buildEdit, verifyToken = verifyActionsToken }) {
   if (url.pathname !== '/api/inbox/release-review' || !['GET', 'POST'].includes(req.method)) return json(res, 404, { error: 'Not found' });
   const auth = String(req.headers.authorization || '');
   const ok = auth.startsWith('Bearer ') && await verifyToken(auth.slice(7), { workflow: 'release-review.yml', audience: AUDIENCE }).catch(() => null);
   if (!ok) return json(res, 403, { error: 'Forbidden' });
   if (req.method === 'GET') return sendBuildForReview(res, url, { json, send, buildEdit });
   let b; try { b = JSON.parse(await readBody(req, 30 * 1024 * 1024)); } catch { return json(res, 400, { error: 'Bad request' }); }
-  if (b && b.record === true) {
-    if (!b.id || !Array.isArray(b.reviews)) return json(res, 400, { error: 'record needs id and reviews' });
-    const saved = await recordBuildReview(b.id, b);
-    if (!saved) return json(res, 404, { error: 'Finished build not found' });
-    return json(res, 200, { ok: true, review: saved });
-  }
   const r = checkRequest(b); if (r.error) return json(res, 400, r);
   console.log(`release review: ${r.id}, ${r.pics.length} picture(s)`);
-  const result = await reviewModel(r, opts.ask);
-  try { await recordBuildReview(r.id, result); } catch (e) { console.log('release review: could not save vote on the build: ' + String(e?.message || e).slice(0, 200)); }
-  return json(res, 200, result);
+  return json(res, 200, await reviewModel(r));
 }

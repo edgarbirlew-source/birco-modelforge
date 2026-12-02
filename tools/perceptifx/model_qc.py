@@ -66,11 +66,9 @@ class Model:
             self.jnt = self.wgt = None
         self.tex = {}
         for m in self.materials:
-            for key in ('image', 'normalImage', 'mrImage'):
-                fn = m.get(key)
-                if fn and fn not in self.tex:
-                    im = Image.open(os.path.join(flat_dir, fn)).convert('RGB')
-                    self.tex[fn] = np.asarray(im, dtype=np.float32) / 255.0
+            if m.get('image') and m['image'] not in self.tex:
+                im = Image.open(os.path.join(flat_dir, m['image'])).convert('RGB')
+                self.tex[m['image']] = np.asarray(im, dtype=np.float32) / 255.0
 
     def classes(self):
         return [mat_class(m['name']) for m in self.materials]
@@ -191,73 +189,6 @@ def tex_lookup(img, uv):
             img[y1, x0] * (1 - fx) * fy + img[y1, x1] * fx * fy)
 
 
-
-def _tangent_frame(nrm):
-    """Build a stable tangent/bitangent for each normal (no UV derivatives in the point splat)."""
-    up = np.array([0.0, 1.0, 0.0])
-    alt = np.array([1.0, 0.0, 0.0])
-    axis = np.where(np.abs(nrm[:, 1:2]) < 0.9, up, alt)
-    t = np.cross(axis, nrm); t /= np.linalg.norm(t, axis=1, keepdims=True) + 1e-12
-    b = np.cross(nrm, t)
-    return t, b
-
-
-def _is_material_preview(model):
-    """Material masters are a 1 m sphere + 2 m plane (~8k verts). Library vehicles/props are much heavier."""
-    if len(model.pos) <= 20000:
-        return True
-    return any((m.get('transmission') or 0) > 0 or (m.get('extras') or {}).get('material_preview') for m in model.materials)
-
-
-def shade_maps(model, tri, nrm, uv, light, view):
-    """Apply normal, roughness and transmission maps (if present) for the look renders.
-
-    The previous look path was Lambert on mesh normals only, so leather showed no satin sheen or pore relief
-    and frosted glass showed no translucency even when those maps were in the GLB.
-
-    Full map shading samples millions of points, so it is used on material previews only. Library vehicles
-    keep the cheap Lambert look so the publish gate stays around a minute when tools/perceptifx/ changes.
-    """
-    L = light / (np.linalg.norm(light) + 1e-12)
-    if not _is_material_preview(model):
-        ndl = np.abs(nrm @ L)
-        return nrm, 0.38 + 0.62 * ndl, np.zeros(len(tri))
-    n = nrm.copy()
-    rough = np.full(len(tri), 0.7)
-    metal = np.zeros(len(tri))
-    trans = np.zeros(len(tri))
-    mats = model.tri_mat[tri]
-    for mi, m in enumerate(model.materials):
-        sel = mats == mi
-        if not sel.any():
-            continue
-        rough[sel] = float(m.get('roughness') if m.get('roughness') is not None else 0.7)
-        metal[sel] = float(m.get('metallic') if m.get('metallic') is not None else 0.0)
-        trans[sel] = float(m.get('transmission') or 0.0)
-        if m.get('mrImage') and m['mrImage'] in model.tex:
-            mr = tex_lookup(model.tex[m['mrImage']], uv[sel])
-            # glTF ORM: G = roughness, B = metallic
-            rough[sel] = mr[:, 1] * (float(m.get('roughness') if m.get('roughness') is not None else 1.0))
-            metal[sel] = mr[:, 2] * (float(m.get('metallic') if m.get('metallic') is not None else 1.0))
-        if m.get('normalImage') and m['normalImage'] in model.tex:
-            nt = tex_lookup(model.tex[m['normalImage']], uv[sel]) * 2.0 - 1.0
-            tt, bb = _tangent_frame(n[sel])
-            nn = tt * nt[:, 0:1] + bb * nt[:, 1:2] + n[sel] * nt[:, 2:3]
-            n[sel] = nn / (np.linalg.norm(nn, axis=1, keepdims=True) + 1e-12)
-    n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12
-    V = view / (np.linalg.norm(view) + 1e-12)
-    H = L + V; H /= np.linalg.norm(H) + 1e-12
-    ndl = np.abs(n @ L)
-    ndh = np.clip(n @ H, 0, 1)
-    shin = 8.0 + 80.0 * (1.0 - rough) ** 2
-    spec = (0.08 + 0.55 * (1.0 - rough)) * (0.35 + 0.65 * metal) * np.power(ndh, shin)
-    # transmissive materials: wrap lighting so the sphere looks milky, not a painted shell
-    wrap = np.clip(0.5 + 0.5 * (n @ L), 0, 1)
-    diff = 0.32 + 0.68 * ndl
-    diff = diff * (1.0 - 0.65 * trans) + (0.55 + 0.35 * wrap) * trans
-    return n, diff, spec
-
-
 def shade_points(model, tri, nrm, uv, paint_rgb=None):
     """Base colour per point (+ paint weight, material, part). paint_rgb repaints the paint material like the game."""
     n = len(tri)
@@ -310,13 +241,13 @@ def render(model, view, width, pts, paint_rgb=None, R=None):
     px = ((xs / span_x + 0.5) * width).astype(int)
     py = ((0.5 - ys / span_y) * height).astype(int)
     ok = (px >= 0) & (px < width) & (py >= 0) & (py < height)
-    # light: key from camera-upper-left + ambient; two-sided. Normal / roughness / transmission maps
-    # are used when flatten_glb exported them, so material previews show sheen, pores and frosted diffusion.
+    # light: key from camera-upper-left + ambient; two-sided
     L = -d + up2 * 0.6 - right * 0.4
     L /= np.linalg.norm(L)
-    n, diff, spec = shade_maps(model, tri, n, uv, L, -d)
+    ndl = np.abs(n @ L)
     facing = np.abs(n @ d)
-    rgb = np.clip(col * diff[:, None] + spec[:, None], 0, 1)
+    lit = 0.38 + 0.62 * ndl
+    rgb = np.clip(col * lit[:, None], 0, 1)
     flat = py * width + px
     order = np.argsort(-zs[ok], kind='stable')  # far first, near last (last write wins)
     sel = np.nonzero(ok)[0][order]
@@ -619,13 +550,9 @@ def check_texture_blotch(model, rule, ctx):
     """Smeared or blotchy texture (Nov 22 verdict): uneven mid-size patches across the colour texture."""
     P = rule['check'].get('params', {})
     worst = None
-    skip = set(P.get('skip_classes', ['never_paint']))  # lights/glass/tyres on vehicles carry sharp detail on purpose
-    textured = [m for m in model.materials if m.get('image')]
-    # A material-preview sphere is often named "Frosted Glass", which maps to never_paint and would
-    # skip the only texture (UNVERIFIED "no textured material"). Measure it anyway when there is no body paint.
-    has_body = any(mat_class(m['name']) not in skip for m in textured)
+    skip = set(P.get('skip_classes', ['never_paint']))  # lights/glass/tyres carry sharp detail on purpose
     for mi, m in enumerate(model.materials):
-        if not m.get('image') or (has_body and mat_class(m['name']) in skip):
+        if not m.get('image') or mat_class(m['name']) in skip:
             continue
         tex = model.tex[m['image']]
         mask = uv_mask(model, mi, tex.shape)

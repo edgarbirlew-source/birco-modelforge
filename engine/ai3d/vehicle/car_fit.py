@@ -6,7 +6,7 @@
 #  - decimates the body to <= BODY_TRIS and each wheel to <= WHEEL_TRIS so the game keeps the texture (it bakes it away otherwise)
 # usage: car_fit.py -- raw.glb out.glb L yFront yRear zAxle r [bodyTris=58000] [wheelTris=6500] [xin=0.24]
 #   yFront/yRear/zAxle/r are wheel centres and radius in the RAW model's units (measure on a side render first)
-import bpy, bmesh, os, subprocess, sys, math, colorsys
+import bpy, bmesh, sys, math, colorsys
 from mathutils import Vector as V, Matrix
 a=sys.argv[sys.argv.index("--")+1:]
 src,out=a[0],a[1]; L=float(a[2]); YF,YR,ZA,RW=map(float,a[3:7])
@@ -123,6 +123,3 @@ for o in objs:
 print("SIZE L %.3f W %.3f H %.3f"%(mx.y-mn.y,mx.x-mn.x,mx.z-mn.z))
 for w in wheels: print("WPOS",w.name,tuple(round(x,3) for x in w.location),"r",round(max(v.co.z for v in w.data.vertices),3))
 bpy.ops.export_scene.gltf(filepath=out,export_format='GLB',export_image_format='JPEG',export_jpeg_quality=88,export_animations=False,export_skins=False,export_morph=False,export_normals=False,export_tangents=False,export_draco_mesh_compression_enable=False)
-# badges baked into the scan texture become a badge__decal layer the game export can remove
-_root=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','..','..'))
-subprocess.run(['python3','-m','engine.vehicle.badges','--separate-baked',out,out],cwd=_root)

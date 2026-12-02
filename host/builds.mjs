@@ -6,7 +6,7 @@
 //      shows on the Models page and opens in the Workbench). Status: queued.
 //   2. The GitHub workflow .github/workflows/app-builds.yml signs in to the app with its GitHub identity token,
 //      collects queued builds, and runs each on the owner-approved RunPod GPU (Hunyuan3D-2, textured, ~$0.05-0.40,
-//      inside the $100/month GPU cap). It reports progress (building) and posts the finished GLB back.
+//      inside the $40/month GPU cap). It reports progress (building) and posts the finished GLB back.
 //      If MF_GITHUB_TOKEN is set on the server the workflow is started at once; otherwise its hourly run picks it up.
 //   3. The result is saved as model.glb in the job: Models page "Made" list and /workbench/?model=job-<id>.
 import { randomBytes, createHash } from 'node:crypto';
@@ -25,7 +25,7 @@ const WORKFLOW = 'app-builds.yml';
 const MAX_PHOTOS = 16, PHOTO_SIDE = 1280, MAX_GLB = 80 * 1024 * 1024;
 const PHOTO = { '.jpg': 'jpg', '.jpeg': 'jpg', '.png': 'png', '.webp': 'webp' };
 export const EXTRA_FILE = /^(model_rigged\.glb|material\.json|mat_(basecolor|normal|roughness|metallic|ao|height|orm)_(1k|2k|4k)\.png)$/;
-export const GPU = { est: '0.05 to 0.40', cap: 100 }; // owner-approved RunPod GPU, $100/month cap (Edgar raised it from $40 on 2026-11-30)
+export const GPU = { est: '0.05 to 0.40', cap: 40 }; // owner-approved RunPod GPU, $40/month cap (Edgar raised it from $10 on 2026-11-28)
 
 /* ---------- reading the instruction ---------- */
 const KIND_WORDS = {
@@ -187,11 +187,11 @@ export const rigOf = v => { const r = String(v ?? '').trim().toLowerCase(); retu
 /* Material masters (PDF 17, 2026-11-29): `material` = "2k, 0.6 m" style text (resolution tier 1k/2k/4k and the real-world
    size of one tile). Present means the build makes a tiling PBR material (engine/materials) instead of a 3D model. */
 export const MATERIAL_RES = ['1k', '2k', '4k'];
-const MAT_CLASSES = { leather: /\b(leather|suede|nubuck)\b/i, metal: /\b(metal|steel|stainless|alumin(i)?um|copper|brass|bronze|iron|chrome|zinc|galvani[sz]ed|tin|nickel|titanium)\b/i,
+const MAT_CLASSES = { metal: /\b(metal|steel|stainless|alumin(i)?um|copper|brass|bronze|iron|chrome|zinc|galvani[sz]ed|tin|nickel|titanium)\b/i,
   glass: /\b(glass|glazing|mirror|acrylic|polycarbonate)\b/i, wood: /\b(wood|oak|maple|walnut|pine|cedar|cherry|birch|ash|teak|plywood|veneer|bamboo|timber|mdf|osb)\b/i,
   stone: /\b(stone|granite|marble|slate|limestone|travertine|quartz(ite)?|terrazzo|sandstone|basalt)\b/i, masonry: /\b(brick|block|cmu|masonry|stucco|plaster|mortar|grout)\b/i,
   concrete: /\b(concrete|cement|asphalt|gravel|aggregate)\b/i, ceramic: /\b(tile|ceramic|porcelain|enamel)\b/i,
-  fabric: /\b(fabric|carpet|rug|upholstery|textile|vinyl|felt|canvas|linen|wool|cotton)\b/i, plastic: /\b(plastic|laminate|rubber|epoxy|resin|pvc|linoleum|lvt|lvp)\b/i,
+  fabric: /\b(fabric|carpet|rug|upholstery|textile|leather|vinyl|felt|canvas|linen|wool|cotton)\b/i, plastic: /\b(plastic|laminate|rubber|epoxy|resin|pvc|linoleum|lvt|lvp)\b/i,
   organic: /\b(grass|soil|dirt|sand|moss|leaves|bark|mulch)\b/i };
 export function materialOf(v, text = '') {
   if (v == null || String(v).trim() === '' || /^(0|no|none|false)$/i.test(String(v).trim())) return null;
@@ -276,7 +276,7 @@ export async function createFromWords({ instruction, faces, category, rig }) {
   return [200, { ok: true, job: publicJob(job) }];
 }
 /* A material master (PDF 17): no photos and no reference views; the GPU builder makes a seamless base colour from the
-   words and the workflow derives the other maps (engine/materials/derive_pbr.py). Same queue, same $100 cap. */
+   words and the workflow derives the other maps (engine/materials/derive_pbr.py). Same queue, same $40 cap. */
 export async function createMaterial({ instruction, material, category }) {
   const base = readInstruction(instruction); if (!base.instruction) return [400, { error: 'Say which material to make, for example "white oak plank flooring".' }];
   const mat = materialOf(material, base.instruction);

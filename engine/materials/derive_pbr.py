@@ -25,14 +25,8 @@ CLASSES = {
     'wood': (0.62, 0.0, False, False, False, False, 1.4), 'stone': (0.7, 0.0, False, False, False, False, 1.8),
     'masonry': (0.85, 0.0, False, False, False, False, 2.4), 'concrete': (0.88, 0.0, False, False, False, False, 2.0),
     'ceramic': (0.3, 0.0, False, False, False, False, 1.2), 'fabric': (0.92, 0.0, False, False, False, True, 1.6),
-    # leather was filed under fabric (base roughness 0.92), so the preview looked like matte noise with no satin sheen
-    'leather': (0.42, 0.0, False, False, False, False, 2.2),
     'plastic': (0.45, 0.0, False, False, False, False, 0.8), 'organic': (0.9, 0.0, False, False, False, True, 2.2),
     'generic': (0.6, 0.0, False, False, False, False, 1.4)}
-# (kind, mid-luma compress 0..1): stronger flatten on glass/metal/leather (SDXL colour blotch), lighter on brick/bark
-BLOTCH_COMPRESS = {
-    'glass': 0.72, 'metal': 0.55, 'leather': 0.5, 'plastic': 0.5, 'ceramic': 0.45,
-    'fabric': 0.4, 'concrete': 0.4, 'generic': 0.4, 'wood': 0.3, 'stone': 0.35, 'masonry': 0.35, 'organic': 0.3}
 SUBSURFACE_WORDS = ('marble', 'jade', 'wax', 'onyx', 'alabaster', 'leaf', 'leaves', 'skin', 'soap')
 OPACITY_WORDS = ('perforated', 'mesh', 'lattice', 'screen', 'grille', 'grate', 'lace')
 EMISSIVE_WORDS = ('led', 'neon', 'glow', 'emissive', 'backlit', 'light panel')
@@ -67,95 +61,14 @@ def make_tileable(rgb):
     return rgb * (1 - m[..., None]) + sh * m[..., None]
 
 
-
-def resolve_kind(cls, words, name=''):
-    """Word overrides: 'leather' must not stay on the matte fabric preset; frosted glass keeps transmission but is rougher."""
-    w = f'{words or ""} {name or ""}'.lower()
-    if 'leather' in w or 'suede' in w or 'nubuck' in w or cls == 'leather':
-        return 'leather'
-    if cls == 'glass' or 'glass' in w or 'glazing' in w:
-        return 'glass'
-    return cls if cls in CLASSES else 'generic'
-
-
-def wrap_noise(h, w, cell, seed=1):
-    """Tileable value noise in 0..1, used for pores and fine frosted grain (wraps at the edges)."""
-    gh, gw = max(2, int(round(h / cell)) + 1), max(2, int(round(w / cell)) + 1)
-    rng = np.random.default_rng(seed)
-    g = rng.random((gh, gw))
-    g[-1] = g[0]; g[:, -1] = g[:, 0]
-    ys = np.linspace(0, gh - 2, h, endpoint=False); xs = np.linspace(0, gw - 2, w, endpoint=False)
-    y0, x0 = np.floor(ys).astype(int), np.floor(xs).astype(int)
-    fy, fx = (ys - y0)[:, None], (xs - x0)[None, :]
-    fy = fy * fy * (3 - 2 * fy); fx = fx * fx * (3 - 2 * fx)
-    return (g[y0][:, x0] * (1 - fy) * (1 - fx) + g[y0][:, x0 + 1] * (1 - fy) * fx
-            + g[y0 + 1][:, x0] * fy * (1 - fx) + g[y0 + 1][:, x0 + 1] * fy * fx)
-
-
-def mid_blotch(rgb, px=12):
-    """Same mid-frequency luma energy PFX-M06 measures (mean |lum - blur(lum, 12px)| at 1k)."""
-    lum = rgb @ np.array([0.2126, 0.7152, 0.0722])
-    return float(np.abs(lum - blur(lum, max(1, px))).mean())
-
-
-def flatten_cells(rgb):
-    """Frosted glass from SDXL often comes out as a cracked Voronoi mosaic. Keep the mean colour and a fine grain, drop the cells."""
-    h, w = rgb.shape[:2]
-    n = min(h, w)
-    base = blur(rgb, max(2, n / 10))
-    # pull strong yellow/blue patches toward the mean (reviewers flagged these as seam artefacts)
-    mean = base.mean(axis=(0, 1), keepdims=True)
-    sat = base.max(-1, keepdims=True) - base.min(-1, keepdims=True)
-    base = base * (1 - 0.65 * sat) + mean * (0.65 * sat)
-    fine = rgb - blur(rgb, max(1, n / 256))
-    grain = (wrap_noise(h, w, max(2, n / 220), seed=7) - 0.5) * 0.04
-    out = np.clip(base + 0.28 * fine + grain[..., None], 0, 1)
-    # almost-even pale tint: frosted glass should not stay a stained-glass mosaic
-    lum = (out @ np.array([0.2126, 0.7152, 0.0722]))[..., None]
-    out = 0.55 * out + 0.45 * (0.72 + 0.2 * lum)
-    return np.clip(out, 0, 1)
-
-
-def even_albedo(rgb, kind, words=''):
-    """Cut mid-size colour blotches (PFX-M06 / yellow-blue smears) while keeping fine grain. Wrap-around, so tiling stays."""
-    h, w = rgb.shape[:2]
-    n = min(h, w)
-    wds = (words or '').lower()
-    # cell / mosaic patterns on glass: replace with a milky fine grain (CPU, no new GPU albedo)
-    if kind == 'glass' and any(k in wds for k in ('frost', 'etched', 'sandblast', 'matte', 'translucent')) or (
-            kind == 'glass' and mid_blotch(rgb, max(2, 12 * n / 1024)) > 0.09):
-        rgb = flatten_cells(rgb)
-    # shrink mid-scale chroma (hue patches) toward a smooth field
-    lum = rgb @ np.array([0.2126, 0.7152, 0.0722])
-    chroma = rgb - lum[..., None]
-    chroma = blur(chroma, max(2, n / 10)) + 0.25 * (chroma - blur(chroma, max(2, n / 10)))
-    # compress mid-frequency luminance at the same scale PFX-M06 uses (12 px at 1k)
-    rad = max(2, int(round(12 * n / 1024)))
-    mid = lum - blur(lum, rad)
-    amt = BLOTCH_COMPRESS.get(kind, 0.4)
-    lum2 = lum - amt * mid
-    out = np.clip(lum2[..., None] + chroma, 0, 1)
-    if kind == 'leather':
-        # faint pores / crease darkening so the colour itself shows grain the look renderer can see
-        pores = wrap_noise(h, w, max(2, n / 90), seed=3)
-        creases = wrap_noise(h, w, max(3, n / 18), seed=11)
-        creases = np.clip(creases - 0.55, 0, None)
-        out = np.clip(out * (1 - 0.08 * (pores - 0.5)[..., None] - 0.10 * creases[..., None]), 0, 1)
-    return out
-
-
-def derive(albedo, cls, words, res, tile_m, name=''):
-    kind = resolve_kind(cls, words, name)
-    base_r, metal, opac, trans, emis, sss, nstr = CLASSES.get(kind, CLASSES['generic'])
-    w = f'{words or ""} {name or ""}'.lower()
+def derive(albedo, cls, words, res, tile_m):
+    base_r, metal, opac, trans, emis, sss, nstr = CLASSES.get(cls, CLASSES['generic'])
+    w = (words or '').lower()
     sss = sss or any(k in w for k in SUBSURFACE_WORDS); opac = opac or any(k in w for k in OPACITY_WORDS); emis = any(k in w for k in EMISSIVE_WORDS)
-    if kind == 'glass' and any(k in w for k in ('frost', 'etched', 'sandblast', 'matte', 'translucent')):
-        base_r, nstr = 0.62, 0.45  # frosted: rough diffusion, not clear-glass 0.05
     src = np.asarray(albedo.convert('RGB'), dtype=np.float64) / 255.0
     n = min(src.shape[:2]); src = src[:n, :n]
     seam_before = seam_error(src)
     tiled = src if seam_before < 1.6 else make_tileable(src)
-    tiled = even_albedo(tiled, kind, w)
     seam_after = seam_error(tiled)
     # baked light out: divide by the very low-frequency luminance, keep the mean brightness
     lum = tiled @ np.array([0.2126, 0.7152, 0.0722])
@@ -164,10 +77,6 @@ def derive(albedo, cls, words, res, tile_m, name=''):
     L = delit @ np.array([0.2126, 0.7152, 0.0722])
     # height: band-pass of luminance (fine + medium detail), 0..1
     hgt = blur(L, max(1, n / 512)) - blur(L, n / 24)
-    if kind == 'leather':
-        pores = wrap_noise(n, n, max(2, n / 90), seed=3)
-        creases = np.clip(wrap_noise(n, n, max(3, n / 18), seed=11) - 0.55, 0, None)
-        hgt = hgt + 0.35 * (0.5 - pores) + 0.45 * creases
     hgt = (hgt - hgt.min()) / (np.ptp(hgt) + 1e-9)
     # normal from height, wrap-around central differences; strength scaled to the texel size of the real tile
     # relief depth: 1% of the tile (6 mm on a 0.6 m tile), times the class strength; slope in metres per metre
@@ -179,14 +88,9 @@ def derive(albedo, cls, words, res, tile_m, name=''):
     # roughness: class base, rougher in fine detail and cavities, smoother on raised flat parts
     detail = np.abs(L - blur(L, max(1, n / 256))); detail = detail / (detail.max() + 1e-9)
     rough = np.clip(base_r + 0.18 * (detail - detail.mean()) + 0.08 * (1 - ao), 0.02, 1)
-    if kind == 'leather':
-        # satin: raised grain a little smoother, pores a little rougher, stay well below the old 0.92 fabric floor
-        rough = np.clip(0.38 + 0.12 * (1 - hgt) + 0.08 * detail, 0.22, 0.62)
     metallic = np.full_like(hgt, metal)
     return {'basecolor': delit, 'normal': nor * 0.5 + 0.5, 'roughness': rough, 'metallic': metallic, 'ao': ao, 'height': hgt}, \
-        {'opacity': opac, 'transmission': trans, 'emissive': emis, 'subsurface': sss, 'kind': kind}, {'seam_before': seam_before, 'seam_after': seam_after, 'src_px': n}
-
-
+        {'opacity': opac, 'transmission': trans, 'emissive': emis, 'subsurface': sss}, {'seam_before': seam_before, 'seam_after': seam_after, 'src_px': n}
 
 
 def resize_f(a, px):
@@ -224,10 +128,7 @@ def sphere_plane(tile_m):
     for i in range(s):
         for j in range(2 * s):
             a = o + i * (2 * s + 1) + j; b = a + 2 * s + 1
-            if i > 0:  # skip the zero-area triangles at the poles (AI review: 1.6% degenerate)
-                I += [a, a + 1, b]
-            if i < s - 1:
-                I += [a + 1, b + 1, b]
+            I += [a, a + 1, b, a + 1, b + 1, b]
     return np.array(P, np.float32), np.array(N, np.float32), np.array(UV, np.float32), np.array(I, np.uint32)
 
 
@@ -245,17 +146,9 @@ def preview_glb(maps1k, tile_m, name, flags):
         views.append(v); binb += bl
     binb += b'\0' * ((-len(binb)) % 4)
     mat = {'name': name, 'pbrMetallicRoughness': {'baseColorTexture': {'index': 0}, 'metallicRoughnessTexture': {'index': 2}, 'metallicFactor': 1.0, 'roughnessFactor': 1.0},
-           'normalTexture': {'index': 1, 'scale': 1.0}, 'occlusionTexture': {'index': 2}}
-    ext = {}
+           'normalTexture': {'index': 1}, 'occlusionTexture': {'index': 2}}
     if flags['transmission']:
-        ext['KHR_materials_transmission'] = {'transmissionFactor': 0.92}
-        ext['KHR_materials_volume'] = {'thicknessFactor': 0.08, 'attenuationColor': [0.92, 0.94, 0.96]}
-        ext['KHR_materials_ior'] = {'ior': 1.5}
-        mat['pbrMetallicRoughness']['baseColorFactor'] = [0.92, 0.94, 0.96, 1]
-    if flags.get('kind') == 'leather':
-        ext['KHR_materials_clearcoat'] = {'clearcoatFactor': 0.18, 'clearcoatRoughnessFactor': 0.25}
-    if ext:
-        mat['extensions'] = ext
+        mat['extensions'] = {'KHR_materials_transmission': {'transmissionFactor': 0.9}}; mat['pbrMetallicRoughness']['baseColorFactor'] = [1, 1, 1, 1]
     j = {'asset': {'version': '2.0', 'generator': 'ModelForge derive_pbr.py'}, 'scene': 0, 'scenes': [{'nodes': [0], 'extras': {'material_preview': True, 'tile_m': tile_m}}],
          'nodes': [{'name': name + ' preview', 'mesh': 0}],
          'meshes': [{'name': 'preview', 'primitives': [{'attributes': {'POSITION': 0, 'NORMAL': 1, 'TEXCOORD_0': 2}, 'indices': 3, 'material': 0}]}],
@@ -267,13 +160,8 @@ def preview_glb(maps1k, tile_m, name, flags):
                        {'bufferView': 2, 'componentType': 5126, 'count': len(UV), 'type': 'VEC2'},
                        {'bufferView': 3, 'componentType': 5125, 'count': len(I), 'type': 'SCALAR'}],
          'bufferViews': views, 'buffers': [{'byteLength': len(binb)}]}
-    used = []
     if flags['transmission']:
-        used += ['KHR_materials_transmission', 'KHR_materials_volume', 'KHR_materials_ior']
-    if flags.get('kind') == 'leather':
-        used += ['KHR_materials_clearcoat']
-    if used:
-        j['extensionsUsed'] = used
+        j['extensionsUsed'] = ['KHR_materials_transmission']
     js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * ((-len(js)) % 4)
     return b'glTF' + struct.pack('<II', 2, 12 + 8 + len(js) + 8 + len(binb)) + struct.pack('<I', len(js)) + b'JSON' + js + struct.pack('<I', len(binb)) + b'BIN\0' + binb
 
@@ -285,7 +173,7 @@ def main():
     ap.add_argument('--class', dest='cls', default='generic'); ap.add_argument('--name', default='Material'); ap.add_argument('--words', default='')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
-    maps, flags, info = derive(Image.open(a.albedo), a.cls, a.words + ' ' + a.name, a.res, a.tile_m, a.name)
+    maps, flags, info = derive(Image.open(a.albedo), a.cls, a.words + ' ' + a.name, a.res, a.tile_m)
     n = info['src_px']; files = {}
     for tier, px in TIERS.items():
         if px > TIERS[a.res]:
@@ -304,7 +192,7 @@ def main():
         {'name': 'Native resolution', 'pass': None, 'detail': 'base colour generated at %d px; larger tiers are upsampled, not new detail' % n},
         {'name': 'Physical values', 'pass': None, 'detail': 'roughness and metallic are %s class defaults shaped by the image, not measured' % a.cls}]
     mj = {'name': a.name, 'class': a.cls, 'tile_m': a.tile_m, 'resolution': a.res, 'source_px': n, 'normal_convention': 'OpenGL (+Y)', 'color_space': {'basecolor': 'sRGB', 'other': 'linear'},
-          'flags': flags, 'maps': files, 'height_range_m': round(0.01 * a.tile_m * CLASSES.get(flags.get('kind') or a.cls, CLASSES['generic'])[6] / 1.4, 5), 'preview': 'preview.glb (2 m plane + 1 m sphere, 1k maps, UV 1 = %.3f m)' % a.tile_m,
+          'flags': flags, 'maps': files, 'height_range_m': round(0.01 * a.tile_m * CLASSES.get(a.cls, CLASSES['generic'])[6] / 1.4, 5), 'preview': 'preview.glb (2 m plane + 1 m sphere, 1k maps, UV 1 = %.3f m)' % a.tile_m,
           'derived_by': 'engine/materials/derive_pbr.py (deterministic)', 'checks': checks}
     open(os.path.join(a.out, 'material.json'), 'w').write(json.dumps(mj, indent=1))
     print(json.dumps({'files': len(files), 'seam_before': round(info['seam_before'], 2), 'seam_after': round(info['seam_after'], 2), 'preview_bytes': len(glb)}))

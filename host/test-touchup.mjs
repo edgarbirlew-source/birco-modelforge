@@ -72,7 +72,7 @@ test('touch-up tools on a test mesh: pick and fix skin, smooth, fill a hole, sav
 
 test('say: ElevenLabs behind the server, short lines, cached, key never in the reply', async () => {
   const S = (b, f) => call(handleSay, b ? 'POST' : 'GET', b ? '/api/say' : '/api/say/status', b, f ? { fetchImpl: f } : {});
-  delete process.env.ELEVENLABS_API_KEY; delete process.env.MF_VOICE_ENGINE_URL;
+  delete process.env.ELEVENLABS_API_KEY;
   let r = await S(null); assert.equal(r.out.ready, false);
   r = await S({ text: 'Hi' }); assert.equal(r.code, 503); assert.match(r.out.error, /ELEVENLABS_API_KEY/);
   process.env.ELEVENLABS_API_KEY = 'test-key-not-real';
@@ -122,27 +122,4 @@ test('Cohen touch-ups in the asset: hands match his face, eye sockets closed, sm
   let tris = 0; for (const i of used) { const m = J.nodes[i].mesh; if (m != null) for (const p of J.meshes[m].primitives) tris += J.accessors[p.indices].count / 3; }
   assert.ok(tris < 500000, `${tris} triangles`);
   assert.match(COHEN.summary, /Touch-ups/);
-  // Edgar 2026-11-30 9:37: smooth leg skin, and the under-body thighs in the same skin (no pale patches below the shorts)
-  const legs = J.meshes[node('body__base').mesh].primitives[0], lm = J.materials[legs.material];
-  assert.equal(lm.name, 'leg_skin_smooth'); assert.ok(lm.doubleSided && lm.extensions?.KHR_materials_unlit && legs.attributes.COLOR_0 != null && legs.attributes.TEXCOORD_0 == null, 'legs: smooth point colour, seen from both sides');
-  assert.equal(J.meshes[node('body__base_1').mesh].primitives.at(-1).material, legs.material, 'under-body thighs wear the leg skin');
-  assert.match(COHEN.summary, /right shoulder/);
-});
-
-test('Smooth evens out blotchy skin colour, not only lumps (Edgar 2026-11-30: the skin on his legs)', async () => {
-  const THREE = await import('./public/vendor/three/build/three.module.js');
-  globalThis.window ??= { addEventListener() { } };
-  const el = { hidden: true, innerHTML: '', querySelector: () => ({ value: '' }), querySelectorAll: () => [] };
-  const canvas = { addEventListener() { }, getBoundingClientRect: () => ({ left: 0, top: 0, width: 100, height: 100 }), style: {}, setPointerCapture() { } };
-  const { createTouchup } = await import('./public/mf-touchup.js');
-  const g = new THREE.PlaneGeometry(1, 1, 20, 20), n = g.attributes.position.count, c = new Float32Array(n * 3);
-  for (let i = 0; i < n; i++) { const v = (i * 7919) % 13 < 4 ? 0.4 : 1; c.set([v, v, v], i * 3); }   // blotches
-  g.setAttribute('color', new THREE.BufferAttribute(c, 3));
-  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true })); const root = new THREE.Group(); root.add(m); root.updateMatrixWorld(true);
-  const cam = new THREE.PerspectiveCamera(40, 1, 0.01, 10); cam.position.set(0, 0, 2); cam.lookAt(0, 0, 0); cam.updateMatrixWorld(true);
-  const tu = createTouchup({ THREE, el, camera: cam, canvas, controls: { enabled: true } }); await tu.attach(root, null); tu.setSize(30);
-  const spread = () => { const a = m.geometry.attributes.color.array; let lo = 9, hi = 0; for (let i = 0; i < n; i++) { const x = m.geometry.attributes.position.getX(i), y = m.geometry.attributes.position.getY(i); if (Math.hypot(x, y) < 0.08) { lo = Math.min(lo, a[i * 3]); hi = Math.max(hi, a[i * 3]); } } return hi - lo; };
-  const s0 = spread(); tu.setTool('smooth'); for (let k = 0; k < 4; k++) tu._act({ clientX: 50, clientY: 50 }, k === 0);
-  const s1 = spread(); assert.ok(s1 < s0 * 0.6, `colour spread under the brush ${s0.toFixed(2)} -> ${s1.toFixed(2)}`);
-  assert.ok(tu.edits().pieces[0].ci?.length, 'the evened colour is saved with the version');
 });

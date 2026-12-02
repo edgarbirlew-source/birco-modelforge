@@ -141,7 +141,7 @@ Type what to make in the Uploads box ("make a buffalo for the forest maps"), pic
 uploaded) and press Upload and build. `builds.mjs` reads the words (Claude via the server's `ANTHROPIC_API_KEY` when set:
 name, kind, typical size, best photo; otherwise a word reader) and queues the build as a model job. The workflow
 `.github/workflows/app-builds.yml` collects it (GitHub identity token, no secret in the app), runs Hunyuan3D-2 on the
-approved RunPod GPU ($100/month cap), scales it to the typical size, keeps a copy on `mf-gen-jobs` (`jobs/app_<id>_a<n>/`)
+approved RunPod GPU ($40/month cap), scales it to the typical size, keeps a copy on `mf-gen-jobs` (`jobs/app_<id>_a<n>/`)
 and posts the GLB back. It then shows under Builds and opens at `/workbench/?model=job-<id>`. The workflow runs hourly;
 with `MF_GITHUB_TOKEN` (actions: write) on the server it starts at once. Test: `node test-builds.mjs`.
 
@@ -155,7 +155,7 @@ Three optional `app-builds.yml` inputs, each used with `instruction` (details, a
   folder picker. Builds without a folder keep the automatic categories (Characters, Vehicles, ...).
 - `material`: e.g. `2k, 0.6 m` (tier 1k/2k/4k and the real-world size of one tile). The build makes a PDF 17 tiling PBR
   material instead of a model: a seamless albedo on the GPU (`engine/gen3d/gpu/pod_material.py`, SDXL with circular
-  padding, same $100 cap check), then `engine/materials/derive_pbr.py` on the runner derives normal, roughness, metallic, AO
+  padding, same $40 cap check), then `engine/materials/derive_pbr.py` on the runner derives normal, roughness, metallic, AO
   and height maps, `material.json` (flags, tile size, tiers, checks) and `preview.glb` (plane + sphere). The Models page
   shows the preview with Approve / Deny and the map downloads.
 - `rig`: `humanoid`, `quadruped`, `flyer` or `auto`. After the build the runner rigs the model with `rig.mjs` (CPU, no

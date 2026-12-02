@@ -10,7 +10,6 @@ import { fileURLToPath } from 'node:url';
 import { handleConnect } from './connect.mjs'; // BIRCO-APPLINK-HUB v1 + BIRCO-ASK v1
 import { handleGen } from './gen.mjs'; // on-screen image to 3D (AI 3D pipeline step 1)
 import { handleCorrections, versionFileFor, libraryIdForPath } from './corrections.mjs';
-import { handleWardrobe } from './wardrobe.mjs'; // closet: dress from a photo or words with ModelForge's AI readers
 import { handleAppearance } from './appearance.mjs';
 import { handleTouchup } from './touchup.mjs';
 import { handleSay } from './say.mjs';
@@ -168,7 +167,7 @@ async function serveFile(req, res, path, override = null) {
   } catch { send(res, 404, 'Not found'); }
 }
 
-const HTTP_SERVER = http.createServer(async (req, res) => {
+http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x'), path = url.pathname;
   if (path === '/healthz') return send(res, 200, 'ok');
   if (path.startsWith('/api/inbox/issues') || path === '/api/issues' || path.startsWith('/api/issues/')) { // problem reports: owner pages, plus the GitHub sync workflow
@@ -249,16 +248,10 @@ const HTTP_SERVER = http.createServer(async (req, res) => {
     if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
     return handleCorrections(req, res, url, { json, send, root: ROOT });
   }
-  if (path === '/api/say' || path === '/api/say/status' || path.startsWith('/api/voice/')) { // Workbench Say box + voices: our engine or ElevenLabs, all keys stay on the server
+  if (path === '/api/say' || path === '/api/say/status') { // Workbench Say box: ElevenLabs voice (key stays on the server)
     if (!authed(req)) return json(res, 401, { error: 'Sign in to use the voice.' });
     if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
     return handleSay(req, res, url, { json, send });
-  }
-  if (path === '/api/wardrobe' || path.startsWith('/api/wardrobe/')) { // Workbench closet: wear what is in a photo (or typed), picked by Claude/Gemini/OpenAI
-    if (!authed(req)) return json(res, 401, { error: 'Sign in to use the wardrobe.' });
-    if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
-    try { return await handleWardrobe(req, res, url, { json }); }
-    catch (e) { console.error('wardrobe route:', e.message); if (!res.headersSent) return json(res, 500, { error: 'Something went wrong.' }); return; }
   }
   if (path === '/api/touchup' || path.startsWith('/api/touchup/')) { // Workbench Touch up: Fix skin, Smooth, Fill hole, saved as new versions (originals kept)
     if (!authed(req)) return json(res, 401, { error: 'Sign in to save touch-ups.' });
@@ -333,5 +326,4 @@ const HTTP_SERVER = http.createServer(async (req, res) => {
   }
   return serveFile(req, res, path);
 }).listen(PORT, () => console.log(`ModelForge listening on ${PORT}`));
-HTTP_SERVER.requestTimeout = 20 * 60e3;   // a phone uploading a long video for a voice (up to 200 MB) needs more than Node's 5-minute default
 if (process.env.MF_KEYCHECK === '1') setTimeout(() => import('./references.mjs').then(m => m.keyCheck()).catch(() => {}), 3000); // one-off image key check, see references.mjs

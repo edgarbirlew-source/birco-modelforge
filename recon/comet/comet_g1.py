@@ -1205,13 +1205,8 @@ KIT_MAT = {'lamp_head_bezel': 'chrome_bright', 'lamp_head_bucket': 'lamp_bucket_
            'tail_panel_chrome': 'chrome_bright', 'tail_panel_ribs': 'chrome_bright',
            'tail_grille_surround': 'chrome_bright', 'tail_grille': 'mech_grille_argent', 'tail_grille_bars': 'chrome_bright', 'tail_grille_centre_bar': 'chrome_bright', 'tail_grille_boss': 'chrome_bright'}
 mat('lamp_halo', (240, 244, 255), 0.0, 0.2, emit=(235, 240, 255))
-def badge_node(k):
-    """Comet script, hash marks and the deck emblem are the badge layer (pulled off for a game file)."""
-    return {'badge_script_front': 'badge__script__badge_script_front', 'badge_script_rear': 'badge__script__badge_script_rear',
-            'badge_letters_side': 'badge__script__badge_letters_side', 'deck_emblem': 'badge__emblem__deck_emblem'}.get(k, k)
-
 for k, vfs in build_front().items():
-    add(badge_node(k), merge(*vfs), KIT_MAT[k], body, sharp=40 if k.startswith('grille_') else None)
+    add(k, merge(*vfs), KIT_MAT[k], body, sharp=40 if k.startswith('grille_') else None)
 fb, rbm, guards, brk, plate_f, pocket_f = build_bumpers()
 mat('lamp_park', (236, 236, 230), 0.0, 0.2)
 add('bumper_front', fb, 'bumper_chrome', body, sharp=35); add('bumper_rear', rbm, 'bumper_chrome', body, sharp=35)
@@ -1222,12 +1217,12 @@ LK.materials(master=False)            # tail lenses defined now: make them see-t
 tl, pl, hd, ex = build_rear()
 for k, vfs in tl.items(): add(k, merge(*vfs), KIT_MAT[k], body)
 add('plate_pocket', merge(*pl['plate_pocket']), 'mech_plate_pocket', body); add('plate', merge(*pl['plate']), 'plate_number', body)
-add(badge_node('badge_script_rear'), merge(*hd['badge_script_rear']), 'chrome', body); add(badge_node('deck_emblem'), merge(*hd['deck_emblem']), 'chrome', body)
+add('badge_script_rear', merge(*hd['badge_script_rear']), 'chrome', body); add('deck_emblem', merge(*hd['deck_emblem']), 'chrome', body)
 add('exhaust', ex, 'chrome', body)
 add('deck_lip', build_deck_lip(), 'paint_body', body)
 sp, wedge, letters = build_spears()
 add('side_trim', sp, 'chrome', body); add('livery_quarter_insert', wedge, 'paint_livery_dark', body)
-add(badge_node('badge_letters_side'), letters, 'chrome', body)
+add('badge_letters_side', letters, 'chrome', body)
 # v3: no fin tips (Edgar 2026-11-29: the rear rolls down, it does not swoop up)
 ht, vent, dice = build_hood_trim()
 add('hood_trim', ht, 'chrome', body); add('cowl_vent', vent, 'satin_black', body)

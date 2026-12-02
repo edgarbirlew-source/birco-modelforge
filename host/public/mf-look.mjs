@@ -15,21 +15,15 @@ export const FINISHES = {
   satin:  { label: 'Satin',  metal: 0,    rough: 0.5,  clearcoat: 0.2 },
   matte:  { label: 'Matte',  metal: 0,    rough: 0.88, clearcoat: 0 },
   chrome: { label: 'Chrome', metal: 1,    rough: 0.08, clearcoat: 0, color: '#f2f4f7', solid: true },
-  /* Coloured mirror wrap. The vehicle viewer's metallic checkbox was metalness 0.65 and its shine
-     slider at the top was roughness 0.05, clearcoat 1, clearcoat roughness 0.02 (gt40.html applyPaint).
-     Colour is kept (a wrap, not the silver Chrome plate). Needs a natural-light environment to read. */
-  wrap:   { label: 'Chrome wrap', metal: 0.65, rough: 0.05, clearcoat: 1, clearcoatRoughness: 0.02 },
   metal:  { label: 'Brushed metal', metal: 1, rough: 0.34, clearcoat: 0, color: '#b8bcc2', solid: true },
   glass:  { label: 'Clear glass', metal: 0, rough: 0.03, clearcoat: 0, opacity: 0.28, solid: true, color: '#dfe8ee' },
   film:   { label: 'Tinted film', metal: 0, rough: 0.05, clearcoat: 0, opacity: 0.78, tint: 0.7, solid: true },
   mirror: { label: 'Mirror lens', metal: 1, rough: 0.02, clearcoat: 0, opacity: 0.92, solid: true, color: '#9aa7b8' },
   rubber: { label: 'Rubber', metal: 0, rough: 0.95, clearcoat: 0, color: '#161616', solid: true },
-  fur:    { label: 'Fur',    metal: 0, rough: 0.84, clearcoat: 0.08, clearcoatRoughness: 0.6 },
-  skin:   { label: 'Skin',   metal: 0, rough: 0.46, clearcoat: 0.28, clearcoatRoughness: 0.35 },
 };
 /* Words that name a finish in a typed instruction ("make the mirror chrome", "rubber tyres", "brushed metal grille"). */
-export const FINISH_WORDS = { 'chrome wrap': 'wrap', 'chrome wrapped': 'wrap', chrome: 'chrome', chromed: 'chrome', 'chrome plated': 'chrome', 'brushed metal': 'metal', 'bare metal': 'metal', 'brushed aluminium': 'metal', 'brushed aluminum': 'metal', 'polished metal': 'chrome',
-  rubber: 'rubber', 'mirror tint': 'mirror', 'mirrored': 'mirror', 'tinted film': 'film', 'window film': 'film', 'clear glass': 'glass', satin: 'satin', fur: 'fur', furred: 'fur', skin: 'skin', 'bare skin': 'skin' };
+export const FINISH_WORDS = { chrome: 'chrome', chromed: 'chrome', 'chrome plated': 'chrome', 'brushed metal': 'metal', 'bare metal': 'metal', 'brushed aluminium': 'metal', 'brushed aluminum': 'metal', 'polished metal': 'chrome',
+  rubber: 'rubber', 'mirror tint': 'mirror', 'mirrored': 'mirror', 'tinted film': 'film', 'window film': 'film', 'clear glass': 'glass', satin: 'satin' };
 export const FINISH_RE = new RegExp('\\b(' + Object.keys(FINISH_WORDS).sort((a, b) => b.length - a.length).map(w => w.replace(/ /g, '\\s+')).join('|') + ')\\b', 'i');
 export const finishOf = text => { const m = String(text || '').match(FINISH_RE); return m ? FINISH_WORDS[m[1].toLowerCase().replace(/\s+/g, ' ')] : null; };
 
@@ -77,9 +71,7 @@ export function resolveLook(base, look = {}) {
   if (tint > 0) color = color.map(v => v * (1 - 0.92 * tint));
   const keepMap = base.hasMap && (look.keepTexture ?? !(look.color || f?.solid));
   return { color, opacity: Math.max(0, Math.min(1, opacity)), metal: Math.max(0, Math.min(1, metal)), rough: Math.max(0.02, Math.min(1, rough)),
-    clearcoat: f ? f.clearcoat : base.clearcoat ?? 0,
-    clearcoatRoughness: f ? (f.clearcoatRoughness ?? (f.clearcoat > 0 ? 0.08 : 0)) : (base.clearcoatRoughness ?? 0),
-    keepMap, hidden: !!look.hidden, transparent: opacity < 0.999 };
+    clearcoat: f ? f.clearcoat : base.clearcoat ?? 0, keepMap, hidden: !!look.hidden, transparent: opacity < 0.999 };
 }
 export const isEmptyLook = l => !l || !Object.entries(l).some(([k, v]) => v != null && v !== false && !(k === 'keepTexture'));
 
@@ -96,7 +88,7 @@ export function gltfWithLook(m = {}, look = {}, name = '') {
   if (!r.keepMap) delete p.baseColorTexture;
   if (r.metal > 0.5 && !look.keepTexture) delete p.metallicRoughnessTexture; // chrome/metal presets: flat values, not the old roughness map
   if (r.transparent) { out.alphaMode = 'BLEND'; out.doubleSided = true; } else if (out.alphaMode === 'BLEND') delete out.alphaMode;
-  if (r.clearcoat > 0) out.extensions = { ...(out.extensions || {}), KHR_materials_clearcoat: { clearcoatFactor: r.clearcoat, clearcoatRoughnessFactor: r.clearcoatRoughness ?? 0.08 } };
+  if (r.clearcoat > 0) out.extensions = { ...(out.extensions || {}), KHR_materials_clearcoat: { clearcoatFactor: r.clearcoat, clearcoatRoughnessFactor: 0.08 } };
   else if (out.extensions?.KHR_materials_clearcoat) { delete out.extensions.KHR_materials_clearcoat; if (!Object.keys(out.extensions).length) delete out.extensions; }
   out.name = (m.name || 'material') + (name ? '_' + name : '_look');
   out.extras = { ...(out.extras || {}), birco_look: look };

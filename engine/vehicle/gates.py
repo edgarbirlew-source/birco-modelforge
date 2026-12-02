@@ -27,10 +27,7 @@ Gate ids (VG = vehicle gate):
   VG20 front_depth  the grille is recessed into the nose (not a flat black slab)
   VG21 finish       real-car finish, not moulded toy plastic: clear-coated paint, no crushed pure-black plastics
   VG22 line_ends    shut lines and seams end on something (no black stub ending in open paint)
-  VG23 badge_layer  badges, emblems, logos, brand script, grille badges and plate text are on a badge__ layer
 Library / version gates (VG15 served, VG16 master) are in engine/vehicle/library_gates.py.
-A game export must then contain none of that layer (engine/vehicle/badges.py --game). That check is not VG23:
-VG23 passes a workbench file that still shows the layer, and passes a game file that had it removed.
 """
 import argparse, fnmatch, json, math, os, sys
 import numpy as np
@@ -62,10 +59,7 @@ def load_recipe(path):
 
 # ------------------------------------------------------------------ classification helpers
 def match(name, pats):
-    # a badge-layer node keeps its old name after the prefix, so kit_livery_star* still hits badge__emblem__kit_livery_star
-    from engine.vehicle.badges import bare_name
-    names = {name, bare_name(name)}
-    return any(fnmatch.fnmatch(n.lower(), p.lower()) for n in names for p in pats)
+    return any(fnmatch.fnmatch(name.lower(), p.lower()) for p in pats)
 
 
 def is_glass(mn): mn = mn.lower(); return 'glass' in mn and 'mirror' not in mn
@@ -831,35 +825,11 @@ def g_line_ends(x):
     return result('VG22', 'line_ends', 'PASS' if not rows else 'FAIL', ['L-MT5'], free_ends=ends, dead_ends=rows[:12], dead_count=len(rows),
                   rule=f'every shut line / seam / reveal end meets another line, a part or a panel edge within {lim * 100:g} cm (no stub ending in open paint)')
 
-
-# ------------------------------------------------------------------ VG23 badge layer
-def g_badge_layer(x):
-    """Badges, emblems, logos, brand script, grille badges and plate text sit on nodes named badge__.
-    A file with none of those passes. A file that still has them under the old names fails."""
-    from engine.vehicle.badges import badge_kind, f350_grille_script, PREFIX
-    names = [p.name for p in x.m.parts]
-    extra = f350_grille_script(names)
-    rows = []
-    ok = True
-    for n in names:
-        kind = badge_kind(n, extra)
-        if not kind:
-            continue
-        layered = n.lower().startswith(PREFIX)
-        rows.append(dict(part=n, kind=kind, layered=layered))
-        ok = ok and layered
-    if not rows:
-        return result('VG23', 'badge_layer', 'PASS', ['BADGE-LAYER'], why='no badge, emblem, logo, brand script, grille badge or plate text', rows=[])
-    return result('VG23', 'badge_layer', 'PASS' if ok else 'FAIL', ['BADGE-LAYER'], rows=rows, untagged=[r['part'] for r in rows if not r['layered']],
-                  rule='badges, emblems, logos, brand script, grille badges and license-plate text are nodes named badge__ so a game export can remove them')
-
-
-GATES = [g_size, g_cab, g_windshield, g_attached, g_glass, g_interior, g_clean, g_palette, g_legible, g_seated, g_details, g_props, g_lod, g_symmetry, g_laid_on, g_crisp, g_lamps, g_front_depth, g_finish, g_line_ends, g_badge_layer]
+GATES = [g_size, g_cab, g_windshield, g_attached, g_glass, g_interior, g_clean, g_palette, g_legible, g_seated, g_details, g_props, g_lod, g_symmetry, g_laid_on, g_crisp, g_lamps, g_front_depth, g_finish, g_line_ends]
 
 GATE_IDS = dict(g_size='VG01', g_cab='VG02', g_windshield='VG03', g_attached='VG04', g_glass='VG05', g_interior='VG06', g_clean='VG07',
                 g_palette='VG08', g_legible='VG09', g_seated='VG10', g_details='VG11', g_props='VG12', g_lod='VG13', g_symmetry='VG14',
-                g_laid_on='VG15', g_crisp='VG18', g_lamps='VG19', g_front_depth='VG20', g_finish='VG21', g_line_ends='VG22',
-                g_badge_layer='VG23')
+                g_laid_on='VG15', g_crisp='VG18', g_lamps='VG19', g_front_depth='VG20', g_finish='VG21', g_line_ends='VG22')
 
 
 def run(glb, recipe, lod=None, only=None, stage='review'):

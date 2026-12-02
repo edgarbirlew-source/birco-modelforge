@@ -24,8 +24,8 @@ export function attachFaceRig(box, root, { stopAnims, onFace } = {}) {
   box.textContent = ''; box.hidden = true;
   if (!root) return null;
   const morphs = []; const rig = faceRigInfo(root); const eyes = findEyes(root, rig);
-  root.traverse(o => { if (o.morphTargetDictionary) morphs.push(o); });
-  const hasFace = morphs.some(m => m.morphTargetDictionary && 'jawOpen' in m.morphTargetDictionary);
+  root.traverse(o => { if (o.morphTargetDictionary && 'jawOpen' in o.morphTargetDictionary) morphs.push(o); });
+  if (!morphs.length) return null;
   const up = new THREE.Vector3(...(rig?.up || [0, 1, 0])).normalize(), right = new THREE.Vector3(...(rig?.right || [1, 0, 0])).normalize();
   const rest = {}; for (const k in eyes) rest[k] = eyes[k].userData?.rest ? new THREE.Quaternion(...eyes[k].userData.rest) : eyes[k].quaternion.clone();
   const gaze = { lookSide: 0, lookUp: 0 }; const inputs = {};
@@ -40,12 +40,12 @@ export function attachFaceRig(box, root, { stopAnims, onFace } = {}) {
   const reset = document.createElement('button'); reset.type = 'button'; reset.textContent = 'Reset face';
   const faceView = document.createElement('button'); faceView.type = 'button'; faceView.textContent = 'Face close-up';
   const btns = document.createElement('span'); btns.append(faceView, reset); head.append(btns); box.append(head);
-  const note = document.createElement('p'); note.className = 'note'; note.textContent = hasFace ? 'Moving a slider pauses the clip so the pose holds. Left and right are his left and right.' : 'This model has no face shapes yet. The same Face and voice controls are here; use Make it a character (Model row) to add talk, smile and blink. The original is kept.'; box.append(note);
+  const note = document.createElement('p'); note.className = 'note'; note.textContent = 'Moving a slider pauses the clip so the pose holds. Left and right are his left and right.'; box.append(note);
   const grid = document.createElement('div'); grid.className = 'face-grid'; box.append(grid);
   for (const [title, ctrls] of GROUPS) {
     const fs = document.createElement('fieldset'); const lg = document.createElement('legend'); lg.textContent = title; fs.append(lg);
     for (const [key, label, min = 0, max = 1] of ctrls) {
-      const isEye = key in gaze;
+      const isEye = key in gaze; if (!isEye && !morphs.some(m => key in m.morphTargetDictionary)) continue;
       const l = document.createElement('label'); const r = document.createElement('input');
       r.type = 'range'; r.min = min; r.max = max; r.step = isEye ? 1 : 0.01; r.value = 0; r.setAttribute('aria-label', label);
       r.oninput = () => { stopAnims?.(); const v = +r.value; if (isEye) { gaze[key] = v; setEyes(); } else setMorph(key, v); };

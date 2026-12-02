@@ -22,7 +22,7 @@ Examples:
 ## Cost
 
 - Material builds are GPU jobs (`model: material_sdxl`, `max_pod_s` 1800) and go through the same `prepare` cap check as model
-  builds: not started unless $0.50 of the $100 month is left (`GPU_CAP_USD`, `gpu_attempts.jsonl`). Expected cost per
+  builds: not started unless $0.50 of the $40 month is left (`GPU_CAP_USD`, `gpu_attempts.jsonl`). Expected cost per
   material is a few cents of pod time plus the one-time SDXL download on a fresh pod; it is an estimate until the first run.
 - The rig step and the map derivation run on the GitHub runner's CPU after the GPU build: no RunPod cost.
 

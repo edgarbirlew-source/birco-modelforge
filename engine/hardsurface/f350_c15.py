@@ -222,8 +222,8 @@ def main(src, dst, rep, params=None):
     # ---- grille -----------------------------------------------------------------------------------------------
     g = P.grille()
     names = dict(frame=('grille_0', 'trim'), insert=('grille_1', 'trim'), bar0=('grille_2', 'trim'), bar1=('grille_3', 'trim'),
-                 letters=('badge__script__grille_4', 'trim'), oval_rim=('badge__emblem__grille_5', 'chrome'),
-                 oval_face=('badge__emblem__grille_6', 'oval'), oval_script=('badge__script__grille_7', 'chrome'))
+                 letters=('grille_4', 'trim'), oval_rim=('grille_5', 'chrome'), oval_face=('grille_6', 'oval'),
+                 oval_script=('grille_7', 'chrome'))
     for k, (n, mk) in names.items(): put(parts, n, g[k], mat[mk])
     rows['grille'] = {n: k for k, (n, _) in names.items()} | dict(top_y=P.G['top'], half_width=P.G['half_w'], face_z=P.G['z_face'])
 
@@ -290,15 +290,15 @@ def main(src, dst, rep, params=None):
     for s_, sg in (('L', -1), ('R', 1)):
         on = panel_x(parts, sg)
         fy, fz = 0.8678, 0.5253                                             # G3 fender_badge_text_centre (two views)
-        put(parts, f'badge__script__badges_c15_fender_{s_}', P.side_text('F-350', 0.042, (fy, fz), on, side=sg), mat['chrome'])
+        put(parts, f'badges_c15_fender_{s_}', P.side_text('F-350', 0.042, (fy, fz), on, side=sg), mat['chrome'])
         py, pz = 0.5274, 0.8118                                             # G3 powerstroke_badge_centre (two views)
-        put(parts, f'badge__emblem__badges_c15_door_{s_}', P.round_badge((py, pz), on(py, pz), side=sg), mat['chrome'])
+        put(parts, f'badges_c15_door_{s_}', P.round_badge((py, pz), on(py, pz), side=sg), mat['chrome'])
     rows['badges'] = dict(fender_text='F-350', fender_centre_yz=[0.8678, 0.5253], door_disc_centre_yz=[0.5274, 0.8118],
                           source='G3 landmarks fender_badge_text_centre, powerstroke_badge_centre (two views)')
 
     geom.save(parts, scene, dst)
     log['added'] = sorted(n for n, p in parts.items() if p.mesh.metadata.get('source') == 'curve' and
-                          n.startswith(('hood_0', 'hood_scoop', 'hood_vent_', 'light_head_', 'wheel_', 'grille_', 'bumper_F', 'step_', 'flare_', 'lamp_mount_', 'badges_c15', 'badge__', 'arch_liner_F')))
+                          n.startswith(('hood_0', 'hood_scoop', 'hood_vent_', 'light_head_', 'wheel_', 'grille_', 'bumper_F', 'step_', 'flare_', 'lamp_mount_', 'badges_c15', 'arch_liner_F')))
     json.dump(dict(base=src, log=log), open(rep, 'w'), indent=1, default=float)
     print(json.dumps({k: v for k, v in log.items() if k != 'removed'}, default=float)[:2500])
 

@@ -1467,7 +1467,7 @@ def hood_boss429():
     sc, mo = quarter_scoops(y=-1.02, z=0.815, L=0.20, H=0.070, out_=0.028)
     out = {'hood_scoop': (hs, 'paint_body'), 'hood_scoop_mouths': (hm, 'mech_scoop_black'),
            'side_scoops': (sc, 'paint_body'), 'side_scoop_mouths': (mo, 'mech_scoop_black')}
-    if S.get('decal_boss'): out['badge__script__decal_boss429'] = (decal_text(**S['decal_boss']), 'paint_livery_white')
+    if S.get('decal_boss'): out['decal_boss429'] = (decal_text(**S['decal_boss']), 'paint_livery_white')
     if S.get('ducktail_h'): out['spoiler_ducktail'] = (ducktail(S['ducktail_h'], S['tail'] + S.get('ducktail_len', 0.14)), 'paint_body')
     return out
 
