@@ -1639,6 +1639,15 @@
    "glb": "/models/data/gt3rs_v6.glb"
   },
   {
+   "id": "gt3rs_v7",
+   "title": "911 GT3 RS (992) v7",
+   "note": "Porsche 911 GT3 RS (992, 2023) for Cross Country Chaos, its own new car. v7 fixes the v6 review (side windows taper up to the rear like a 911, light bar as a dark band with a red line, dark lamp rings instead of chrome, exhausts set into the black rear panel, diffuser flush under the tail, no corner spikes); like v6 it is the clean hand-built body with its sections refitted to the photo-built v5 body: nose rounder in plan and higher, front lid and fenders at the photo's heights, windscreen further forward, wider cabin, roof sloping to the tail like the side photo, softer rear hips. Size from Porsche's data sheet: 4.572 x 1.900 x 1.322 m, wheelbase 2.457 m, 275/35 R20 front and 335/30 R21 rear (sources in recon/gt3rs/SPECS.md). Parts: upright oval headlamps with four-point lights, front lid radiator exits, fender-top vents, three-opening black lower front with splitter, rear quarter intakes, arch exits, swan-neck rear wing, louvred engine lid, full-width light bar, two centre exhausts, centre-lock wheels, yellow calipers. No badges and no GT3 RS lettering. Plain red by default; pick any colour in the app.",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by gt3rs_v8 on 2026-12-02 after Edgar circled four spots on v7 (splitter plate under the nose, A-pillar kink, broken corner intakes, cartoon headlamps). Kept for rollback.",
+   "glb": "/models/data/gt3rs_v7.glb"
+  },
+  {
    "id": "cr2_trex_v2",
    "title": "T-rex (realistic) (v2)",
    "note": "Realistic Tyrannosaurus rex for the Dinosaur Jungle maps, replacing the kit-built T-rex. 12.3 m long: deep skull with brow ridges, glossy amber eyeballs, small two-fingered arms, heavy legs with three-toed clawed feet, long tail. Working mouth: rows of sharp teeth in both jaws, tongue, dark lip skin at the corners, dark inside sealed to the lips; the jaw opens on its own bone. Two-legged rig with Idle, Walk, Run, Sit, Lay, Eat, Browse and Roar.",
