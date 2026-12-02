@@ -13,8 +13,8 @@ L = 4.549
 
 
 def keys():
-    SPEC = dict(L=L, W=1.945, H=1.22, FA=1.03, RA=3.65, AZ=0.34, TYRE_R=0.34, ARCH_R=(0.385, 0.40), TRACK=(1.668, 1.62), tris=55000,
-                region_w={'grille_mesh': 0.18, 'underbody': 0.03, 'trim_black_satin': 0.2})
+    SPEC = dict(L=L, W=1.945, H=1.22, FA=1.03, RA=3.65, AZ=0.34, TYRE_R=0.34, ARCH_R=(0.385, 0.40), TRACK=(1.668, 1.62), tris=64000,
+                region_w={'grille_mesh': 0.32, 'underbody': 0.03, 'trim_black_satin': 0.2})
     K = dict(SPEC=SPEC)
     K['ZB'] = tab([[0.0, 0.20], [0.12, 0.14], [0.35, 0.12], [4.15, 0.12], [4.4, 0.14], [L, 0.16]])
     K['ZC'] = tab([[0.0, 0.30], [0.45, 0.50], [1.0, 0.58], [2.0, 0.60], [3.0, 0.66], [3.6, 0.70], [L, 0.70]])
@@ -28,9 +28,9 @@ def keys():
     K['ZD'] = tab([[0.0, 0.33], [0.08, 0.43], [0.21, 0.51], [0.43, 0.62], [0.65, 0.705], [0.87, 0.765], [1.09, 0.81], [1.25, 0.85],
                    [1.6, 0.88], [2.5, 0.90], [3.5, 0.95], [4.3, 0.95], [L, 0.93]])
     K['crown'] = 0.015; K['peak_y'] = 0.60
-    K['BULGE'] = dict(u=(0.02, 1.05), hw=0.20, h=0.03)
-    K['HW'] = tab([[0.0, 0.86], [0.3, 0.92], [0.7, 0.952], [1.2, 0.958], [1.6, 0.968], [2.0, 0.962], [2.5, 0.935], [2.85, 0.915],
-                   [3.15, 0.945], [3.45, 0.968], [4.0, 0.966], [4.3, 0.93], [L, 0.86]])
+    K['BULGE'] = dict(u=(0.02, 1.05), hw=(0.015, 0.26), h=0.03, e=0.04, ramp=0.15)   # V spine, narrow at the nose
+    K['HW'] = tab([[0.0, 0.86], [0.3, 0.92], [0.7, 0.952], [1.2, 0.958], [1.6, 0.968], [2.0, 0.962], [2.5, 0.94], [2.85, 0.93],
+                   [3.15, 0.95], [3.45, 0.968], [4.0, 0.966], [4.3, 0.93], [L, 0.86]])
     K['LEAN_UP'] = tab([[0.0, 0.05], [1.0, 0.06], [2.6, 0.08], [3.6, 0.07], [L, 0.06]])
     K['TUCK'] = tab([[0.0, 0.05], [1.0, 0.07], [2.4, 0.10], [3.4, 0.08], [L, 0.06]])
     # cabin: very raked windshield, short roof, the sail/engine cover running down to the tail
@@ -48,8 +48,10 @@ def keys():
     K['tail_u'] = lambda ay, z: (L - 0.06 * sstep((z - 0.86) / 0.14) - 0.03 * sstep((0.33 - z) / 0.2) - 0.28 * sstep((ay - 0.58) / 0.40) ** 1.5)
     K['pockets'] = [
         # big lower intake, narrower at the bottom: the body-colour blades either side run down and in to the splitter
-        dict(name='intake', at='nose', poly=[(-0.50, 0.15), (0.50, 0.15), (0.70, 0.30), (-0.70, 0.30)], depth=0.10, r=0.012, k=0.012, mat='grille_mesh'),
-        dict(name='corner_intake', at='nose', poly=[(0.62, 0.15), (0.90, 0.15), (0.91, 0.40), (0.87, 0.41)], depth=0.08, r=0.01, k=0.012, mat='grille_mesh'),
+        # one black lower face across the nose, rising at the corners under the lamps; the body-colour blades (parts) run
+        # diagonally across it from the outer top corners down and in to the splitter
+        dict(name='intake', at='nose', poly=[(-0.90, 0.15), (0.90, 0.15), (0.93, 0.43), (0.84, 0.44), (0.62, 0.33), (-0.62, 0.33), (-0.84, 0.44), (-0.93, 0.43)],
+             depth=0.10, r=0.012, k=0.010, mat='grille_mesh'),
         # tail: black band with the Y lamps across the top, hex grille below with the exhausts, big diffuser
         dict(name='tail_band', at='tail', poly=[(-0.84, 0.80), (-0.70, 0.74), (0.70, 0.74), (0.84, 0.80), (0.82, 0.86), (-0.82, 0.86)],
              depth=0.035, r=0.008, k=0.01, mat='trim_black_gloss'),
@@ -57,7 +59,7 @@ def keys():
         dict(name='corner_vent', at='tail', poly=[(0.56, 0.12), (0.92, 0.12), (0.92, 0.64)], depth=0.08, r=0.01, k=0.012, mat='grille_mesh'),
         dict(name='diffuser', at='tail', poly=[(-0.60, 0.10), (0.60, 0.10), (0.62, 0.37), (-0.62, 0.37)], depth=0.22, r=0.015, k=0.012, mat='carbon_gloss'),
         # big triangular side intake ahead of the rear wheel, and the louvred intake behind the side glass
-        dict(name='side_intake', at='side', poly=[(2.80, 0.42), (3.20, 0.30), (3.23, 0.66), (3.02, 0.60)], hw=1.0, depth=0.19, r=0.012, k=0.012, mat='grille_mesh'),
+        dict(name='side_intake', at='side', poly=[(2.70, 0.36), (3.22, 0.27), (3.25, 0.70), (3.00, 0.62)], hw=1.0, depth=0.26, r=0.012, k=0.012, mat='grille_mesh'),
         dict(name='quarter_intake', at='side', poly=[(3.06, 0.97), (3.36, 0.975), (3.34, 1.06), (3.10, 1.10)], hw=1.0, depth=0.30, r=0.01, k=0.01, mat='grille_mesh'),
     ]
     K['recess'] = []
@@ -65,8 +67,8 @@ def keys():
     # slim slanted head lamp on the nose corner, pressed in a little (outline as seen from the front)
     K['insets'] = [dict(name='lamp', mat='trim_black_gloss', poly=[(0.48, 0.47), (0.56, 0.455), (0.845, 0.595), (0.855, 0.655), (0.78, 0.66), (0.50, 0.52)],
                         r=0.004, depth=0.0, wall=0.010, u=(0.0, 0.7))]
-    K['top_cuts'] = [dict(name='hood_vent', mat='grille_mesh', poly=[(0.90, 0.09), (1.15, 0.09), (1.15, 0.50), (0.98, 0.46)], r=0.015, depth=0.04, zmin=0.75),
-                     dict(name='fender_louvre', mat='grille_mesh', c=(1.00, 0.69), h=(0.15, 0.055), r=0.015, depth=0.03, zmin=0.6),
+    K['top_cuts'] = [dict(name='hood_vent', mat='grille_mesh', poly=[(0.90, 0.09), (1.15, 0.09), (1.15, 0.50), (0.98, 0.46)], r=0.015, depth=0.08, zmin=0.75),
+                     dict(name='fender_louvre', mat='grille_mesh', c=(1.00, 0.69), h=(0.15, 0.055), r=0.012, depth=0.05, zmin=0.6),
                      dict(name='deck_louvre', mat='grille_mesh', c=(3.62, 0.27), h=(0.30, 0.16), r=0.02, depth=0.05, zmin=0.9, ref='cab')]
     K['glass'] = dict(ws_u=(1.25, 2.05), ws_z=0.89, ws_in=0.12, rw_u=(9.0, 9.1), rw_hw=(0.3, 0.3), rw_z=9.0,
                       side=[[[1.62, 0.865], [1.95, 1.06], [2.30, 1.11], [2.70, 1.115], [2.95, 1.06], [3.04, 0.99], [2.74, 0.935], [2.3, 0.895], [1.7, 0.865]]])

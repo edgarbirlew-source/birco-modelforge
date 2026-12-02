@@ -165,15 +165,25 @@ def wheel(name, pos, R, rr, width, style, side, mats=('rubber_tyre', 'rim_metal'
             vs = [bm.verts.new(p) for pr in pts for p in pr]
             for i in range(2): bm.faces.new((vs[2 * i], vs[2 * i + 1], vs[2 * i + 3], vs[2 * i + 2])).material_index = 5
     else:
-        n = {'five': 5, 'deep5': 5, 'forged10': 10, 'track': 5, 'rally': 5}.get(style, spokes)
-        dish_d = {'deep5': 0.11, 'five': 0.06, 'forged10': 0.05, 'track': 0.075, 'rally': 0.035}.get(style, 0.05)
-        lathe(bm, [(face - 0.03, rr - 0.02), (face - dish_d - 0.05, rr * 0.5), (-hw * 0.5, rr * 0.45)], 48, 5 if style == 'rally' else 1)     # inner barrel face
+        n = {'five': 5, 'deep5': 5, 'forged10': 10, 'track': 5, 'rally': 5, 'y10': 20}.get(style, spokes)
+        dish_d = {'deep5': 0.11, 'five': 0.06, 'forged10': 0.05, 'track': 0.075, 'rally': 0.035, 'y10': 0.045}.get(style, 0.05)
+        if style == 'y10':     # open barrel so the caliper shows through the spokes
+            lathe(bm, [(face - 0.03, rr - 0.02), (face - 0.06, rr - 0.03), (-hw * 0.6, rr - 0.03)], 48, 1)
+        else:
+            lathe(bm, [(face - 0.03, rr - 0.02), (face - dish_d - 0.05, rr * 0.5), (-hw * 0.5, rr * 0.45)], 48, 5 if style == 'rally' else 1)     # inner barrel face
         lathe(bm, [(-0.02, 0.0), (-0.02, 0.17), (0.005, 0.17), (0.005, 0.0)], 40, 3)                              # brake disc
         for k in range(n):
             a = 2 * math.pi * k / n; d = Vector((0, math.cos(a), math.sin(a))); t = Vector((0, -math.sin(a), math.cos(a)))
             sw0 = 0.036 if n == 5 else 0.018; sw1 = (0.05 if n == 5 else 0.022) * (1.25 if style == 'track' else 1.0)
             xo = face - 0.012; xi = face - dish_d
-            p = [Vector((xi, 0, 0)) + d * 0.075 - t * sw0, Vector((xi, 0, 0)) + d * 0.075 + t * sw0, Vector((xo, 0, 0)) + d * (rr - 0.02) + t * sw1, Vector((xo, 0, 0)) + d * (rr - 0.02) - t * sw1]
+            if style == 'y10':     # ten Y spokes: each pair shares a root at the hub and splits toward the rim
+                ai = 2 * math.pi * (k // 2) / 10; ao = ai + (0.14 if k % 2 else -0.14)
+                d = Vector((0, math.cos(ai), math.sin(ai))); t = Vector((0, -math.sin(ai), math.cos(ai)))
+                d2 = Vector((0, math.cos(ao), math.sin(ao))); t2 = Vector((0, -math.sin(ao), math.cos(ao)))
+                p = [Vector((xi, 0, 0)) + d * 0.075 - t * 0.011, Vector((xi, 0, 0)) + d * 0.075 + t * 0.011,
+                     Vector((xo, 0, 0)) + d2 * (rr - 0.02) + t2 * 0.010, Vector((xo, 0, 0)) + d2 * (rr - 0.02) - t2 * 0.010]
+            else:
+                p = [Vector((xi, 0, 0)) + d * 0.075 - t * sw0, Vector((xi, 0, 0)) + d * 0.075 + t * sw0, Vector((xo, 0, 0)) + d * (rr - 0.02) + t * sw1, Vector((xo, 0, 0)) + d * (rr - 0.02) - t * sw1]
             q = [v - Vector((0.035, 0, 0)) for v in p]; vs = [bm.verts.new(v) for v in p + q]
             for ix in [(0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)]: bm.faces.new([vs[i] for i in ix]).material_index = 1
         lathe(bm, [(face - dish_d - 0.02, 0.0), (face - dish_d - 0.02, 0.09), (face - dish_d + 0.012, 0.085), (face - dish_d + 0.018, 0.04), (face - dish_d + 0.022, 0.0)], 30, 1)
@@ -188,8 +198,12 @@ def wheel(name, pos, R, rr, width, style, side, mats=('rubber_tyre', 'rim_metal'
         for i, th in enumerate(np.linspace(math.radians(100), math.radians(160), 6)):
             pass
         bm2 = bm
-        pts = [(0.0, 0.15 * math.cos(th), 0.15 * math.sin(th)) for th in np.linspace(math.radians(110), math.radians(170), 7)]
-        tube(bm2, [Vector((-0.01, p[1], p[2])) for p in pts], 0.03, 8, 4)
+        if style == 'y10':     # big caliper close behind the spokes, so its colour reads through them
+            pts = [(0.0, 0.17 * math.cos(th), 0.17 * math.sin(th)) for th in np.linspace(math.radians(80), math.radians(190), 11)]
+            tube(bm2, [Vector((face - dish_d - 0.07, p[1], p[2])) for p in pts], 0.038, 8, 4)
+        else:
+            pts = [(0.0, 0.15 * math.cos(th), 0.15 * math.sin(th)) for th in np.linspace(math.radians(110), math.radians(170), 7)]
+            tube(bm2, [Vector((-0.01, p[1], p[2])) for p in pts], 0.03, 8, 4)
     if side < 0:
         for v in bm.verts: v.co.x = -v.co.x
         bmesh.ops.reverse_faces(bm, faces=bm.faces[:])

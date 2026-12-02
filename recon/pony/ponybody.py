@@ -43,7 +43,7 @@ def field(G, K):
     zd = K['ZD'](U)
     top = Z - (zd + K.get('crown', 0.012) * (1 - np.clip(AY / 0.8, 0, 1) ** 2) + (zs - zd) * sstep((AY - K.get('peak_y', 0.45)) / 0.3))
     if 'BULGE' in K:     # raised hood centre (power dome)
-        b = K['BULGE']; top = top - b['h'] * sstep((U - b['u'][0]) / 0.25) * (1 - sstep((U - b['u'][1]) / 0.08)) * (1 - sstep((AY - b['hw']) / 0.1))
+        top = top - _bulge(K, U, AY)
     hull = smax(side, top, K.get('k_shoulder', 0.022))
     hull = smax(hull, K['ZB'](U) - Z, 0.04)
     hull = smax(hull, K['nose_u'](AY, Z) - U, K.get('k_nose', 0.025))
@@ -67,7 +67,7 @@ def field(G, K):
         else:
             zt = zd + K.get('crown', 0.012) * (1 - np.clip(AY / 0.8, 0, 1) ** 2) + (zs - zd) * sstep((AY - K.get('peak_y', 0.45)) / 0.3)
             if 'BULGE' in K:
-                b = K['BULGE']; zt = zt + b['h'] * sstep((U - b['u'][0]) / 0.25) * (1 - sstep((U - b['u'][1]) / 0.08)) * (1 - sstep((AY - b['hw']) / 0.1))
+                zt = zt + _bulge(K, U, AY)
         F = ssub(F, np.maximum(d2, zt - tc['depth'] - Z), tc.get('k', 0.006))
     for ic in K.get('insets', []):       # shallow recess pressed into whatever surface lies in the outline (seen from the front)
         F = F + ic['depth'] * _inset_w(U, AY, Z, ic)
@@ -75,6 +75,14 @@ def field(G, K):
         d = np.sqrt((U - ua) ** 2 + (Z - S['AZ']) ** 2)
         F = ssub(F, np.maximum(d - R, K.get('well_y', 0.42) - AY), K.get('k_arch', 0.012))
     return F
+
+
+def _bulge(K, U, AY):
+    """raised hood centre: height h over u in b['u']; half width hw, or (hw at the nose, hw at the cowl) for a V-shaped
+    spine that narrows toward the nose; e = width of the edge (smaller = crisper crease)"""
+    b = K['BULGE']; hw = b['hw']
+    if isinstance(hw, (tuple, list)): hw = hw[0] + (hw[1] - hw[0]) * np.clip((U - b['u'][0]) / (b['u'][1] - b['u'][0]), 0, 1)
+    return b['h'] * sstep((U - b['u'][0]) / b.get('ramp', 0.25)) * (1 - sstep((U - b['u'][1]) / 0.08)) * (1 - sstep((AY - hw) / b.get('e', 0.1)))
 
 
 def _inset_w(U, AY, Z, ic):
@@ -185,7 +193,7 @@ def crease_levels(u, ay, z, K):
     zd = K['ZD'](u)
     top = z - (zd + K.get('crown', 0.012) * (1 - np.clip(ay / 0.8, 0, 1) ** 2) + (zs - zd) * sstep((ay - K.get('peak_y', 0.45)) / 0.3))
     if 'BULGE' in K:
-        b = K['BULGE']; top = top - b['h'] * sstep((u - b['u'][0]) / 0.25) * (1 - sstep((u - b['u'][1]) / 0.08)) * (1 - sstep((ay - b['hw']) / 0.1))
+        top = top - _bulge(K, u, ay)
     return [side - top, np.where(ay > 0.45, z - zc, 1.0)]
 
 
