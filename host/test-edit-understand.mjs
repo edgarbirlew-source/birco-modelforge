@@ -302,4 +302,8 @@ const SRC = glbOf([['cactus__lod0__plant', box(0)], ['cactus__lod1__plant', box(
 { const d = await readGLB(SRC), p = plan('smooth cactus__lod0__plant\nadd more detail to cactus__lod1__plant', d, null);
   assert.equal(p.steps.length, 2); assert.deepEqual(p.steps.map(s => s.op), ['smooth', 'detail']);
   console.log('ok one command per line stays one command'); }
+// 2026-12-01 live test #4: "smooth body__base__neck" smoothed body__base, body__base_1 and body__neck_smooth too (shared words)
+{ const d = await readGLB(SRC), p = plan('smooth cactus__lod0__plant', d, null);
+  assert.deepEqual(p.steps[0].parts.map(x => x.name), ['cactus__lod0__plant'], 'an exact part name picks that part only');
+  console.log('ok an exact part name picks only that part'); }
 console.log('edit-understand tests passed');

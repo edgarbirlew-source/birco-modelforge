@@ -50,6 +50,10 @@ function mentioned(clause, doc) { // the first such word is the subject: "the ta
 /* Find the parts a clause names. Returns {parts, words, unknown:[word]} */
 function partsIn(clause, doc) {
   const found = new Set(), words = [], unknown = [], byWord = [], live = doc.parts.filter(p => !p.removed);
+  // an exact part name as the AI readers write it ("smooth body__base__neck"): that part only, not every part sharing its words
+  const esc = n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const exact = live.filter(p => p.name.includes('_') && new RegExp('(^|[^A-Za-z0-9_])' + esc(p.name) + '(?![A-Za-z0-9_])').test(clause));
+  if (exact.length) return { parts: exact, words: [], unknown: [] };
   const tokens = p => p.name.toLowerCase().split(/[^a-z]+/).filter(Boolean);
   for (const m of clause.matchAll(WORD_RE)) {
     const w = m[1].toLowerCase().replace(/\s+/g, ' '); words.push(w);
