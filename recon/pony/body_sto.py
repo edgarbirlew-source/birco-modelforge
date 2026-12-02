@@ -22,7 +22,7 @@ def keys():
     # shoulder height (photo-traced side silhouette, recon/exotics/cars.py _sto_side): low wedge nose, belt dipping at the
     # door and sweeping up to the rear hips
     K['ZS'] = tab([[0.0, 0.33], [0.08, 0.44], [0.21, 0.53], [0.43, 0.65], [0.65, 0.73], [0.87, 0.79], [1.09, 0.83], [1.3, 0.845],
-                   [1.7, 0.84], [2.3, 0.87], [2.74, 0.91], [3.1, 0.95], [3.5, 0.975], [3.9, 0.975], [4.3, 0.95], [L, 0.92]])
+                   [1.7, 0.84], [2.3, 0.87], [2.74, 0.915], [3.1, 0.965], [3.5, 0.995], [3.9, 0.99], [4.3, 0.955], [L, 0.92]])
     # centre of the hood / tail deck (the hood is crowned, nearly level with the fender crowns)
     # hood centre sits a little below the fender crowns, with a raised centre spine (BULGE) running to the nose
     K['ZD'] = tab([[0.0, 0.33], [0.08, 0.43], [0.21, 0.51], [0.43, 0.62], [0.65, 0.705], [0.87, 0.765], [1.09, 0.81], [1.25, 0.85],
@@ -59,7 +59,7 @@ def keys():
         dict(name='corner_vent', at='tail', poly=[(0.56, 0.12), (0.92, 0.12), (0.92, 0.64)], depth=0.08, r=0.01, k=0.012, mat='grille_mesh'),
         dict(name='diffuser', at='tail', poly=[(-0.60, 0.10), (0.60, 0.10), (0.62, 0.37), (-0.62, 0.37)], depth=0.22, r=0.015, k=0.012, mat='carbon_gloss'),
         # big triangular side intake ahead of the rear wheel, and the louvred intake behind the side glass
-        dict(name='side_intake', at='side', poly=[(2.70, 0.36), (3.22, 0.27), (3.25, 0.70), (3.00, 0.62)], hw=1.0, depth=0.26, r=0.012, k=0.012, mat='grille_mesh'),
+        dict(name='side_intake', at='side', poly=[(2.70, 0.36), (3.22, 0.27), (3.25, 0.70), (3.00, 0.62)], hw=1.0, depth=0.26, r=0.03, k=0.02, mat='grille_mesh'),
         dict(name='quarter_intake', at='side', poly=[(3.06, 0.97), (3.36, 0.975), (3.34, 1.06), (3.10, 1.10)], hw=1.0, depth=0.30, r=0.01, k=0.01, mat='grille_mesh'),
     ]
     K['recess'] = []

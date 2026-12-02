@@ -103,12 +103,12 @@ def hexes(bm, C, poly, cell, at_tail, mi=0):
                   axis_pos=tuple(C.V(p[0] + s_ * 0.010, y, z)), axis='y', a0=math.pi / 6)
 
 
-def strip(bm, C, pts, mi, at_tail, off, hw=0.0045):
+def strip(bm, C, pts, mi, at_tail, off, hw=0.0045, sink=0.0):
     """lit strip on the face of a lamp recess along (ay, z) points (signed y)"""
     path = []
     for y, z in pts:
         p = C.surf((C.L + 0.3, y, z), (-1, 0, 0)) if at_tail else C.surf((-0.4, y, z), (1, 0, 0), 2.0)
-        if p is not None: path.append(C.V(p[0] + (off if at_tail else -off), y, z))
+        if p is not None: path.append(C.V(p[0] + (off if at_tail else -off) + (0 if at_tail else sink), y, z))
     if len(path) < 2: return
     if path[0].x > path[-1].x: path = path[::-1]
     sweep(bm, path, [(-hw, -0.004), (hw, -0.004), (hw, 0.004), (-hw, 0.004)], mi, up=Vector((0, 1, 0)))
@@ -134,8 +134,10 @@ def build(B):
     # head lamps: two lit strips in each slanted recess, an upper line and a lower one meeting it at the outer end
     bm = bmesh.new()
     for sx in (1, -1):
-        strip(bm, C, [(sx * y, z) for y, z in np.c_[np.linspace(0.53, 0.83, 9), np.linspace(0.512, 0.640, 9)]], 0, False, 0.0045)
-        strip(bm, C, [(sx * y, z) for y, z in np.c_[np.linspace(0.60, 0.82, 7), np.linspace(0.497, 0.603, 7)]], 0, False, 0.0045)
+        # Y signature lying on its side: a stem from the outer corner, forking into an upper and a lower arm inboard
+        strip(bm, C, [(sx * y, z) for y, z in np.c_[np.linspace(0.82, 0.68, 7), np.linspace(0.625, 0.555, 7)]], 0, False, 0.0045)
+        strip(bm, C, [(sx * y, z) for y, z in np.c_[np.linspace(0.68, 0.56, 6), np.linspace(0.555, 0.540, 6)]], 0, False, 0.0045)
+        strip(bm, C, [(sx * y, z) for y, z in np.c_[np.linspace(0.68, 0.615, 5), np.linspace(0.555, 0.497, 5)]], 0, False, 0.0045)
     obj('light_head', bm, ['led_drl'])
     # glossy smoked lens over each lamp recess, on the body surface as it is without the recess
     from .ponybody import Body
@@ -169,9 +171,6 @@ def build(B):
     # front intake: vertical carbon fins across the centre opening, and the body-colour blades running diagonally from
     # the outer top corners (under the lamps) down and in to the splitter, flush with the skin
     bm = bmesh.new()
-    for y in np.linspace(-0.52, 0.52, 9):
-        p = C.surf((-0.4, y, 0.24), (1, 0, 0), 2.0)
-        if p is not None: box(bm, V(p[0] - 0.045, y, 0.245), (0.045, 0.0035, 0.08), 1)
     for sx in (1, -1):
         a, b_ = np.array([0.88, 0.425]), np.array([0.42, 0.15]); d = (b_ - a) / np.linalg.norm(b_ - a); nrm = np.array([-d[1], d[0]])
         rings = []
@@ -195,9 +194,6 @@ def build(B):
         strip(bm, C, [(sx * y, z) for y, z in np.c_[np.linspace(0.46, 0.81, 9), np.linspace(0.800, 0.838, 9)]], 0, True, 0.006, 0.006)
         strip(bm, C, [(sx * y, z) for y, z in np.c_[np.linspace(0.46, 0.79, 9), np.linspace(0.796, 0.762, 9)]], 0, True, 0.006, 0.006)
     obj('light_tail', bm, ['led_tail'])
-    lb = bmesh.new()
-    for sx in (1, -1): lens_cover(lb, C, [(0.0, 0.74), (0.70, 0.74), (0.84, 0.80), (0.82, 0.86), (0.0, 0.86)], lambda ay, z: K['tail_u'](ay, z) - 0.004, sx, 0, step=0.02)
-    two_sided(lb); obj('lens_tail', lb, ['lens_red_smoke'])
     # two high round exhausts in the grille
     bm = bmesh.new()
     for sx in (1, -1):
@@ -230,18 +226,18 @@ def build(B):
     obj('splitter', bm, ['carbon_gloss'], sharp=50)
     # roof scoop at the back of the roof, running on as a thin fin down the engine cover
     bm = bmesh.new(); n = 10
-    us = np.linspace(2.50, 3.05, n)
+    us = np.linspace(2.28, 3.05, n)
     def scoop_sec(i):
-        t = i / (n - 1); w = 0.14 - 0.05 * t; h = 0.065 * (1 - t) ** 0.7 + 0.012
+        t = i / (n - 1); w = 0.15 - 0.08 * t; h = 0.085 - 0.035 * t ** 1.4
         return [(-w, -0.01), (-w, h * 0.85), (-w * 0.8, h), (w * 0.8, h), (w, h * 0.85), (w, -0.01)]
     path = [q for q in (top_pt(C, u, 0.0) for u in us)]
     path = [V(u, 0.0, z - 0.004) for u, z in zip(us, path)]
     sweep(bm, path[::-1], lambda i: scoop_sec(n - 1 - i), 0)
-    q = path[0]; box(bm, q + Vector((0, -0.004, 0.036)), (0.115, 0.004, 0.026), 1)        # dark mouth facing forward
-    fin = [(u, top_pt(C, u, 0.0)) for u in np.linspace(3.02, 4.36, 14)]
+    q = path[0]; box(bm, q + Vector((0, -0.004, 0.045)), (0.125, 0.004, 0.034), 1)        # dark mouth facing forward
+    fin = [(u, top_pt(C, u, 0.0)) for u in np.linspace(3.00, 4.40, 16)]
     fp = [V(u, 0.0, z - 0.004) for u, z in fin if z is not None]
-    hf = lambda i: 0.05 + 0.12 * (1 - i / (len(fp) - 1)) ** 1.2      # path runs tail to roof: tallest at the tail
-    sweep(bm, fp[::-1], lambda i: [(-0.0045, 0.0), (0.0045, 0.0), (0.0015, hf(i)), (-0.0015, hf(i))], 0)
+    hf = lambda i: 0.05 + 0.15 * (1 - i / (len(fp) - 1)) ** 1.1      # path runs tail to roof: tallest at the tail, meeting the scoop
+    sweep(bm, fp[::-1], lambda i: [(-0.006, -0.01), (0.006, -0.01), (0.002, hf(i)), (-0.002, hf(i))], 0)
     obj('roof_scoop', bm, ['paint_gloss', 'grille_mesh'], sharp=45)
     # louvres: hood vents, front fender tops, engine cover
     bm = bmesh.new()
@@ -254,13 +250,14 @@ def build(B):
     obj('louvres', bm, ['paint_gloss', 'carbon_gloss'], sharp=40)
     # factory wing on two posts
     bm = bmesh.new(); span = 0.90; uw = 4.30; zw = 1.19; c = 1.2
-    sec = [(-0.17 * c, 0.0), (-0.13 * c, 0.022 * c), (-0.05 * c, 0.03 * c), (0.06 * c, 0.022 * c), (0.17 * c, -0.035 * c), (0.165 * c, -0.042 * c),
-           (0.06 * c, -0.012 * c), (-0.06 * c, -0.012 * c), (-0.15 * c, -0.008 * c)]     # cambered profile, trailing edge kicked up
+    sec = [(-0.17 * c, 0.0), (-0.13 * c, 0.015 * c), (-0.05 * c, 0.021 * c), (0.06 * c, 0.014 * c), (0.17 * c, -0.035 * c), (0.166 * c, -0.040 * c),
+           (0.06 * c, -0.009 * c), (-0.06 * c, -0.008 * c), (-0.15 * c, -0.005 * c)]     # cambered profile, trailing edge kicked up
     sweep(bm, [V(uw, y, zw) for y in np.linspace(span, -span, 17)], sec, 0, up=Vector((0, 0, 1)))
     for sx in (1, -1):
         box(bm, V(uw + 0.02, sx * (span + 0.005), zw - 0.04), (0.005, 0.16, 0.06), 0)
         ub = 4.08; zb = top_pt(C, ub, sx * 0.28) or 0.99
-        path = [V(ub, sx * 0.28, zb - 0.01), V(ub + 0.05, sx * 0.30, zb + 0.07), V(uw - 0.02, sx * 0.34, zw - 0.02)]
+        path = [V(ub, sx * 0.28, zb - 0.01), V(ub + 0.08, sx * 0.30, zb + 0.08), V(uw + 0.17, sx * 0.33, zw - 0.02),
+                V(uw + 0.17, sx * 0.34, zw + 0.05), V(uw + 0.08, sx * 0.34, zw + 0.03)]
         if sx < 0: path = path[::-1]
         sweep(bm, path, [(-0.005, -0.032), (0.005, -0.032), (0.005, 0.032), (-0.005, 0.032)], 0, up=Vector((1, 0, 0)))
     obj('rear_wing', bm, ['carbon_gloss'], sharp=50)
