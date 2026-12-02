@@ -103,7 +103,7 @@ export class PartLooks {
       const ud = m.userData, key = ud.mfKey, pl = this.look.parts[key], areas = byPart[key] || [];
       if (this.compare) { if (ud.mfSplit) { m.geometry.setIndex(new THREE.BufferAttribute(ud.mfOrigIndex.slice(), 1)); m.geometry.clearGroups(); ud.mfSplit = null; ud.mfTriOrder = null; } ud.mfShown = ud.mfOrig; this.assign(m, ud.mfOrig); continue; }
       let base = ud.mfOrig;
-      if (pl && !isEmptyLook(pl)) { ud.mfOwn = ud.mfOwn || ud.mfOrig.clone(); paint(ud.mfOwn, ud.mfOrig, pl); base = ud.mfOwn; }
+      if (pl && !isEmptyLook(pl)) { ud.mfOwn = shownMat(ud, ud.mfOwn, pl); paint(ud.mfOwn, ud.mfOrig, pl); base = ud.mfOwn; }
       const sig = areas.map(a => a.id + ':' + a.tris.size).join('|');
       if (areas.length && ud.mfOrigIndex) {
         if (ud.mfSplit !== sig) { // rest first, then each area, as draw groups
@@ -113,7 +113,7 @@ export class PartLooks {
           m.geometry.setIndex(new THREE.BufferAttribute(idx, 1)); ud.mfTriOrder = order; ud.mfSplit = sig;
         }
         ud.mfAreaMats = ud.mfAreaMats || {};
-        const mats = [base, ...areas.map(a => { const mm = ud.mfAreaMats[a.id] = ud.mfAreaMats[a.id] || ud.mfOrig.clone(); paint(mm, ud.mfOrig, a.look); return mm; })];
+        const mats = [base, ...areas.map(a => { const mm = ud.mfAreaMats[a.id] = shownMat(ud, ud.mfAreaMats[a.id], a.look); paint(mm, ud.mfOrig, a.look); return mm; })];
         ud.mfShown = mats; this.assign(m, mats);
       } else {
         if (ud.mfSplit) { m.geometry.setIndex(new THREE.BufferAttribute(ud.mfOrigIndex.slice(), 1)); m.geometry.clearGroups(); ud.mfSplit = null; ud.mfTriOrder = null; }
@@ -359,8 +359,20 @@ export class PartLooks {
 
 function kindName(k) { return { glass: 'glass', wheel: 'wheel', mirror: 'mirror', lamp: 'lamp', chrome: 'trim', paint: 'body panel', skin: 'surface', part: 'part' }[k] || 'part'; }
 function baseOf(mat) {
-  if (!mat) return { color: [0.5, 0.5, 0.5], opacity: 1, metal: 0, rough: 0.5, hasMap: false, clearcoat: 0 };
-  return { color: mat.color ? [mat.color.r, mat.color.g, mat.color.b] : [1, 1, 1], opacity: mat.opacity ?? 1, metal: mat.metalness ?? 0, rough: mat.roughness ?? 0.5, hasMap: !!mat.map, clearcoat: mat.clearcoat ?? 0 };
+  if (!mat) return { color: [0.5, 0.5, 0.5], opacity: 1, metal: 0, rough: 0.5, hasMap: false, clearcoat: 0, clearcoatRoughness: 0 };
+  return { color: mat.color ? [mat.color.r, mat.color.g, mat.color.b] : [1, 1, 1], opacity: mat.opacity ?? 1, metal: mat.metalness ?? 0, rough: mat.roughness ?? 0.5, hasMap: !!mat.map, clearcoat: mat.clearcoat ?? 0, clearcoatRoughness: mat.clearcoatRoughness ?? 0 };
+}
+/* A clear coat is a physical-material property. MeshStandardMaterial drops it, which is why a wrap looked like flat paint. */
+function shownMat(ud, prev, look) {
+  const need = (FINISHES[look?.finish]?.clearcoat || 0) > 0 && ud.mfOrig?.isMeshStandardMaterial && !ud.mfOrig.isMeshPhysicalMaterial;
+  if (need) {
+    if (prev?.isMeshPhysicalMaterial) return prev;
+    const p = new THREE.MeshPhysicalMaterial();
+    THREE.MeshStandardMaterial.prototype.copy.call(p, ud.mfOrig);
+    return p;
+  }
+  if (prev && !(prev.isMeshPhysicalMaterial && !ud.mfOrig.isMeshPhysicalMaterial)) return prev;
+  return ud.mfOrig.clone();
 }
 /* Put a look onto a three.js material clone (orig stays untouched). */
 function paint(mat, orig, look) {
@@ -371,6 +383,8 @@ function paint(mat, orig, look) {
   const map = r.keepMap ? orig.map : null; if (mat.map !== map) { mat.map = map; mat.needsUpdate = true; }
   if ('metalnessMap' in mat) { const mm = r.metal > 0.5 && !look?.keepTexture ? null : orig.metalnessMap; if (mat.metalnessMap !== mm) { mat.metalnessMap = mm; mat.roughnessMap = mm ? orig.roughnessMap : null; mat.needsUpdate = true; } }
   if ('clearcoat' in mat) mat.clearcoat = r.clearcoat;
+  if ('clearcoatRoughness' in mat) mat.clearcoatRoughness = r.clearcoatRoughness;
+  if ('envMapIntensity' in mat) mat.envMapIntensity = 1; /* the natural-light preset supplies the reflections; do not scale them per part */
   const tr = r.transparent || orig.transparent; if (mat.transparent !== tr) { mat.transparent = tr; mat.needsUpdate = true; }
   mat.opacity = r.transparent ? r.opacity : orig.opacity; mat.depthWrite = r.transparent ? false : orig.depthWrite;
   if (r.transparent) mat.side = THREE.DoubleSide; else mat.side = orig.side;

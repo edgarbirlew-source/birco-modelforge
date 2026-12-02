@@ -134,7 +134,7 @@ def pack(d):
     return base64.b64encode(b.getvalue()).decode()
 
 
-def run(jid, d):
+def run(jid, d, cloud=None):
     out = os.path.join(d, 'out_gpu')
     import shutil; shutil.rmtree(out, ignore_errors=True)   # a previous attempt's files must not mix into this one
     os.makedirs(out, exist_ok=True)
@@ -150,7 +150,7 @@ def run(jid, d):
         env = {'JOB_TOKEN': token, 'HY_COMMIT': HY_COMMIT, 'MAX_POD_S': str(max_s), 'POD_PY_B64': code}
         t2 = job.get('model') == 'trellis2'
         body = {'name': 'modelforge-' + jid[:40], 'imageName': IMAGE, 'gpuTypeIds': GPUS_MVS if mvs else GPUS_LARGE if t2 else GPUS, 'gpuCount': 1,
-                'cloudType': os.environ.get('RUNPOD_CLOUD', 'COMMUNITY'), 'containerDiskInGb': 100 if t2 else 60, 'allowedCudaVersions': ['12.4', '12.5', '12.6', '12.7', '12.8', '12.9', '13.0'], 'volumeInGb': 0,
+                'cloudType': cloud or os.environ.get('RUNPOD_CLOUD', 'COMMUNITY'), 'containerDiskInGb': 100 if t2 else 60, 'allowedCudaVersions': ['12.4', '12.5', '12.6', '12.7', '12.8', '12.9', '13.0'], 'volumeInGb': 0,
                 'ports': ['8000/http'],
                 'env': env,
                 'dockerStartCmd': ['bash', '-c', 'echo "$POD_PY_B64" | base64 -d > /pod_job.py && python /pod_job.py']}
@@ -310,8 +310,26 @@ def main():
     # (Edgar 2026-11-29: "Can we not do multiples at one time?"). GPU_PARALLEL=1 goes back to one after another.
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(max_workers=max(1, int(os.environ.get('GPU_PARALLEL', '6')))) as ex:
-        for f in [ex.submit(run, jid, d) for jid, d in todo]:
+        for f in [ex.submit(run_once_more_on_bad_gpu, jid, d) for jid, d in todo]:
             f.result()
+
+
+BAD_GPU = ('BAD_GPU_MACHINE', 'CUDA unknown error')
+
+
+def run_once_more_on_bad_gpu(jid, d):
+    """A material job whose pod's GPU would not start is tried once more on the secure cloud (2026-11-30: a community
+    RTX 3090 failed with 'CUDA unknown error'). The failed try costs cents and stays in gpu_attempts.jsonl, so the monthly
+    cap still counts it. Other models keep one paid attempt per job."""
+    run(jid, d)
+    try:
+        job = json.load(open(os.path.join(d, 'job.json')))
+        meta = json.load(open(os.path.join(d, 'out_gpu', 'meta.json')))
+    except (OSError, ValueError):
+        return
+    if job.get('model') == 'material_sdxl' and meta.get('status') == 'failed' and any(k in (meta.get('error') or '') for k in BAD_GPU):
+        print(jid, 'GPU did not start on that machine; trying once more on the secure cloud', flush=True)
+        run(jid, d, cloud='SECURE')
 
 
 if __name__ == '__main__':

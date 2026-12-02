@@ -50,6 +50,10 @@ function mentioned(clause, doc) { // the first such word is the subject: "the ta
 /* Find the parts a clause names. Returns {parts, words, unknown:[word]} */
 function partsIn(clause, doc) {
   const found = new Set(), words = [], unknown = [], byWord = [], live = doc.parts.filter(p => !p.removed);
+  // an exact part name as the AI readers write it ("smooth body__base__neck"): that part only, not every part sharing its words
+  const esc = n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const exact = live.filter(p => p.name.includes('_') && new RegExp('(^|[^A-Za-z0-9_])' + esc(p.name) + '(?![A-Za-z0-9_])').test(clause));
+  if (exact.length) return { parts: exact, words: [], unknown: [] };
   const tokens = p => p.name.toLowerCase().split(/[^a-z]+/).filter(Boolean);
   for (const m of clause.matchAll(WORD_RE)) {
     const w = m[1].toLowerCase().replace(/\s+/g, ' '); words.push(w);
@@ -263,7 +267,7 @@ export function plan(text, doc, focus = null) {
   const F = focusParts(focus, doc);
   // "too X" means "make it the opposite of X"
   text = text.replace(/\b(?:is|are|looks?|seems?)?\s*too (small|little|short|narrow|thin|low|big|large|tall|high|wide|long|fat|thick|boxy|flat|square|bumpy|lumpy|rough|sharp)\b/gi, (m, w) => ({ small: ' should be bigger', little: ' should be bigger', short: ' should be longer', narrow: ' should be wider', thin: ' should be wider', low: ' should be raised up', big: ' should be smaller', large: ' should be smaller', tall: ' too tall', high: ' too high', wide: ' should be narrower', long: ' should be shorter in length', fat: ' should be narrower', thick: ' should be thinner', boxy: ' boxy', flat: ' too flat', square: ' boxy', bumpy: ' bumpy', lumpy: ' lumpy', rough: ' rough', sharp: ' too sharp' })[w.toLowerCase()]);
-  const clauses = text.replace(/\s+/g, ' ').split(/(?<=[.!?;\n])\s+|\s+(?:then|also|and then|plus)\s+|(?:,\s*(?:and\s+)?|\s+and\s+)(?=(?:make|paint|repaint|move|raise|lower|lift|drop|blend|smooth|chop|round|taper|slope|remove|delete|keep|leave|resize|scale|widen|narrow|shrink|close|fix|change|turn|attach|connect|square|straighten|don'?t|do not)\b)/i).map(s => s.trim()).filter(s => s.replace(/[^a-z]/gi, '').length > 2)
+  const clauses = text.replace(/[^\S\n]+/g, ' ').split(/\s*\n\s*|(?<=[.!?;])\s+|\s+(?:then|also|and then|plus)\s+|(?:,\s*(?:and\s+)?|\s+and\s+)(?=(?:make|paint|repaint|move|raise|lower|lift|drop|blend|smooth|chop|round|taper|slope|remove|delete|keep|leave|resize|scale|widen|narrow|shrink|close|fix|change|turn|attach|connect|square|straighten|don'?t|do not)\b)/i).map(s => s.trim()).filter(s => s.replace(/[^a-z]/gi, '').length > 2)
     // run-on speech: "windshield is not square side mirror is not attached" is two requests; split where a new part starts a new statement
     .flatMap(c => { const out = []; let rest = c, m;
       while ((m = rest.slice(1).match(SUBJECT_RE))) { const at = m.index + 1, a = rest.slice(0, at).trim(), b = rest.slice(at).trim(); if (acts0(a).some(k => k !== 'protect') && acts0(b).some(k => k !== 'protect')) { out.push(a); rest = b; } else break; }
@@ -500,9 +504,9 @@ function piecesSteps(list, doc, ctx, protect, done, notDone, cands) {
 /* Run instructions on a copy of the model bytes. Throws EditError for unreadable models. */
 /* ask: the owner picked a reader (Claude, Gemini or OpenAI) for this edit, so it is always asked, even when the word
    reader could do it alone, and its commands are used whenever they do at least as much. */
-export async function runEdit(source, text, { seamRepair, focus = null, understand = null, title = null, pictures = [], ask = false } = {}) {
+export async function runEdit(source, text, { seamRepair, focus = null, understand = null, title = null, pictures = [], ask = false, external = null } = {}) {
   let bytes = source, seamNote = null, interpreted = null;
-  const doc0 = await readGLB(Buffer.from(source));
+  const doc0 = await readGLB(Buffer.from(source), { external });
   let pre = plan(text, doc0, focus), cands0 = null;
   const stray0 = () => cands0 || (cands0 = strayCandidates(doc0));
   // the word reader left something undone, or could not tell which stray piece, or there are pictures to look at: the
@@ -515,7 +519,7 @@ export async function runEdit(source, text, { seamRepair, focus = null, understa
     else if (u) {
       interpreted = { by: u.by, understood: u.understood, commands: u.commands, rebuild: u.rebuild, used: false, original: text, pictures: pictures.length };
       if (u.commands.length) { const alt = plan(u.commands.join('\n'), doc0, focus);
-        if (alt.steps.length && (ask ? score(alt) >= score(pre) : score(alt) > score(pre))) { text = u.commands.join('\n'); pre = alt; interpreted.used = true; } }
+        if (alt.steps.length && (ask ? true : score(alt) > score(pre))) { text = u.commands.join('\n'); pre = alt; interpreted.used = true; } } // a picked reader (or the team's maker) runs its own commands: the plain word reader reads "grey shoes" as "paint everything grey"
     }
   }
   const withMeaning = r => interpreted ? { ...r, interpreted } : r;
@@ -524,7 +528,7 @@ export async function runEdit(source, text, { seamRepair, focus = null, understa
     try { const r = await seamRepair(bytes); bytes = r.bytes; seamNote = { ok: true, text: `open edges ${r.openBefore} → ${r.openAfter}, ${r.trianglesAdded} triangles added` }; }
     catch (e) { seamNote = { ok: false, text: String(e.message || e).slice(0, 220) }; }
   }
-  const doc = await readGLB(Buffer.from(bytes));
+  const doc = await readGLB(Buffer.from(bytes), { external });
   const { steps, skipped, protect, protectNames } = plan(text, doc, focus);
   const done = [], notDone = skipped.filter(s => !(interpreted?.rebuild && s.builder)).map(s => ({ step: 'Not done', text: s.text, reason: s.reason, ...(s.builder ? { builder: true, parts: s.parts || [] } : {}) }));
   if (interpreted?.rebuild) notDone.push({ step: 'Needs a rebuild', text: interpreted.original || text, reason: interpreted.rebuild, builder: true, rebuild: true, parts: [...new Set(skipped.flatMap(s => s.parts || []))] });
@@ -548,7 +552,7 @@ export async function runEdit(source, text, { seamRepair, focus = null, understa
     const blocked = s.parts.filter(p => protect.has(p));
     const parts = s.parts.filter(p => !protect.has(p) && !p.removed);
     if (!parts.length) { notDone.push({ step: LABEL[s.op], text: s.clause, reason: `You asked me to keep ${blocked.map(p => p.name).join(', ')} unchanged, so I left ${blocked.length > 1 ? 'them' : 'it'} alone.` }); continue; }
-    if (parts.some(p => p.skinned) && !['paint', 'remove', 'detail'].includes(s.op)) { notDone.push({ step: LABEL[s.op], text: s.clause, reason: 'This part is rigged for animation; reshaping rigged parts in the app is not available yet. Colour changes and more detail work.' }); continue; }
+    if (parts.some(p => p.skinned) && !['paint', 'remove', 'detail', 'smooth', 'blend', 'round'].includes(s.op)) { notDone.push({ step: LABEL[s.op], text: s.clause, reason: 'This part is rigged for animation; moving, resizing or reshaping rigged parts in the app is not available yet (it would pull the skin off the bones). Smoothing, blending, colour changes and more detail work.' }); continue; }
     let result = null;
     try {
       const geo = ['chop', 'taper', 'rake_rear', 'rake_front', 'round', 'blend', 'scale', 'move'].includes(s.op);

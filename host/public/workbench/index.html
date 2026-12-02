@@ -26,6 +26,23 @@ button.on{border-color:var(--accent);color:var(--accent)}button:disabled{opacity
 .parts{max-height:330px;overflow:auto;border:1px solid var(--line);border-radius:6px}
 .parts div{padding:4px 9px;font-size:.84rem;cursor:pointer;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
 .parts div.sel{background:var(--chip);color:var(--accent);font-weight:600}
+/* Standard Workbench menu (Edgar 2026-11-30): same rows, same items, same places for every model; items that do not apply are greyed */
+.wb-menu{display:grid;gap:6px}
+.wb-mrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.wb-ml{flex:none;width:52px;font-size:.7rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+#anims{display:contents}
+.wb-menu button:disabled,.wb-menu select:disabled{opacity:.38}
+.wb-paint{font-weight:600;border-color:var(--accent)}.wb-paint.on{background:var(--accent);color:#fff}
+@media (max-width:520px){.wb-ml{width:100%}.wb-menu button,.wb-menu select{min-height:40px}}
+.wbpaint{border:1px solid var(--accent);border-radius:6px;padding:10px;display:grid;gap:8px;background:var(--panel)}
+.wbpaint .wbp-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.wbpaint h3{margin:0;font-size:1rem}
+.wbpaint .wbp-step{margin:0;font-size:.78rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.wbpaint .wbp-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.wbpaint .wbp-sw{width:36px;height:36px;min-width:36px;padding:0;border-radius:50%;border:2px solid var(--line)}
+.wbpaint .wbp-sw.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.wbpaint input[type=color]{width:40px;height:38px;padding:0;border:0;background:none}
+.wbpaint .wbp-msg{margin:0;font-size:.84rem;color:var(--muted);min-height:1.2em}
+.wbpaint label{font-size:.84rem;display:flex;gap:6px;align-items:center}
 .edit label{display:grid;grid-template-columns:90px 1fr 54px;gap:6px;align-items:center;font-size:.84rem}
 .edit input[type=range]{width:100%}
 .note{color:var(--muted);font-size:.86rem;max-width:72ch}
@@ -38,8 +55,8 @@ figure{margin:0;display:grid;gap:6px}figure img{border-radius:6px;border:1px sol
 figcaption{font-size:.84rem;color:var(--muted)}
 .figs{display:grid;gap:18px}
 .status{font-size:.84rem;color:var(--muted);min-height:1.2em}
-.outfit{border:1px solid var(--line);border-radius:6px;padding:10px;display:grid;gap:8px;background:var(--panel)}.outfit-head{font-weight:600}.outfit-row{display:grid;gap:4px}.outfit-label{font-size:.82rem;font-weight:600;color:var(--muted)}.outfit-opts,.outfit-sw,.outfit-act{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.outfit-opts button.on{outline:2px solid var(--accent,#2f6fed);font-weight:600}.outfit .sw{width:28px;height:28px;min-width:28px;padding:0;border-radius:50%;border:2px solid var(--line)}.outfit .sw.on{border-color:var(--accent,#2f6fed);box-shadow:0 0 0 2px var(--accent,#2f6fed)}.outfit input[type=color]{width:34px;height:30px;padding:0;border:0;background:none}
-.face-rig{border:1px solid var(--line);border-radius:6px;padding:10px;display:grid;gap:8px;background:var(--panel)}.face-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}.face-rig fieldset{border:1px solid var(--line);border-radius:6px;margin:0;padding:6px 8px;display:grid;gap:4px;min-width:0;align-content:start}.face-rig legend{font-weight:600;font-size:.82rem}.face-rig label{display:grid;font-size:.8rem;color:var(--muted)}.face-rig input[type=range]{width:100%}
+.outfit{border:1px solid var(--line);border-radius:6px;padding:10px;display:grid;gap:8px;background:var(--panel)}.outfit-head{font-weight:600}.outfit-row{display:grid;gap:4px}.outfit-label{font-size:.82rem;font-weight:600;color:var(--muted)}.outfit-opts,.outfit-sw,.outfit-act{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.outfit-opts button.on{outline:2px solid var(--accent,#2f6fed);font-weight:600}.outfit .sw{width:28px;height:28px;min-width:28px;padding:0;border-radius:50%;border:2px solid var(--line)}.outfit .sw.on{border-color:var(--accent,#2f6fed);box-shadow:0 0 0 2px var(--accent,#2f6fed)}.outfit input[type=color]{width:34px;height:30px;padding:0;border:0;background:none}.outfit-emoji{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:4px 6px;line-height:1.1}.outfit-emoji .oe{font-size:1.6rem}.outfit-emoji .on2{font-size:.7rem}.wardrobe-text{flex:1 1 160px;min-width:140px;padding:6px}.wardrobe-note{font-size:.8rem;color:var(--muted)}.wardrobe-item{display:inline-flex;align-items:flex-start}.wardrobe-del{min-width:22px;padding:0 4px;margin-left:-4px;font-size:.8rem}
+.touchup{border:1px solid var(--line);border-radius:6px;padding:10px;display:grid;gap:8px;background:var(--panel)}.touchup .tu-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.touchup .tu-b{border-radius:6px;min-height:40px;padding:6px 10px}.touchup .tu-b.on{background:#e8590c;color:#fff;border-color:#e8590c}.touchup .tu-sw{display:inline-block;width:28px;height:28px;border-radius:6px;border:1px solid var(--line)}.touchup .tu-sub,.say-sub{opacity:.75;font-size:.9em}.touchup #tu-size{flex:1;min-width:120px}.touchup #tu-note{flex:1;min-width:140px;min-height:36px;border-radius:6px}.say-box{display:grid;gap:6px;border-bottom:1px solid var(--line);padding-bottom:8px}.say-row{display:flex;gap:6px}.say-row input{flex:1;min-height:40px;border-radius:6px;min-width:0}.say-row button{border-radius:6px;min-height:40px;background:#e8590c;color:#fff;border:1px solid #e8590c;padding:6px 12px}.say-voice{display:grid;gap:6px}.say-box .say-l{display:grid;gap:2px;font-size:.85rem;color:var(--muted)}.say-l select{min-height:40px;border-radius:6px;font:inherit}.say-l input[type=range]{width:100%;min-height:28px}.say-row2{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.say-b{border-radius:6px;min-height:40px;padding:6px 10px;border:1px solid var(--line);background:var(--panel);color:inherit;font:inherit}.say-b.on{background:#e8590c;color:#fff;border-color:#e8590c}.say-file{display:inline-flex;align-items:center;cursor:pointer;font-size:1rem}.say-new{border:1px solid var(--line);border-radius:6px;padding:6px 8px}.say-new summary{min-height:36px;display:flex;align-items:center;font-weight:600;cursor:pointer}.say-tabs{display:flex;gap:6px;margin:6px 0}.say-pane{display:grid;gap:8px}.say-pane input:not([type]),.say-pane textarea{min-height:40px;border-radius:6px;width:100%;box-sizing:border-box;font:inherit}.say-pane audio,.say-prev audio{width:100%}.say-box .say-consent{display:flex;gap:8px;align-items:flex-start;font-size:.85rem;color:inherit}.say-box .say-row2 label:not(.say-b){display:inline-flex;gap:6px;align-items:center;min-height:40px;font-size:.9rem;color:inherit;margin-right:10px}.say-box .say-row2 input[type=radio]{width:20px;height:20px}.say-consent input{min-width:22px;min-height:22px;margin-top:2px}.say-go2{border-radius:6px;min-height:44px;background:#e8590c;color:#fff;border:1px solid #e8590c;font:inherit;font-weight:600}.say-go2:disabled{opacity:.6}.say-previews{display:grid;gap:8px}.say-prev{display:grid;gap:4px;border:1px solid var(--line);border-radius:6px;padding:6px}.say-back{display:none}@media (max-width:820px){.say-box.say-sheet{position:fixed;inset:0;z-index:2000;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg,#fff);padding:10px 12px calc(24px + env(safe-area-inset-bottom));align-content:start;border:0}.say-box.say-sheet .say-back{display:block;position:sticky;top:-10px;z-index:1;min-height:44px;margin:-10px -12px 4px;padding:8px 12px;text-align:left;font:inherit;font-weight:600;border:0;border-bottom:1px solid var(--line);background:var(--panel,#f4f4f4);color:inherit}body.mf-voice-full{overflow:hidden}}.face-rig{border:1px solid var(--line);border-radius:6px;padding:10px;display:grid;gap:8px;background:var(--panel)}.face-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}.face-rig fieldset{border:1px solid var(--line);border-radius:6px;margin:0;padding:6px 8px;display:grid;gap:4px;min-width:0;align-content:start}.face-rig legend{font-weight:600;font-size:.82rem}.face-rig label{display:grid;font-size:.8rem;color:var(--muted)}.face-rig input[type=range]{width:100%}
 </style>
 
 <div class="wrap">
@@ -60,22 +77,48 @@ figcaption{font-size:.84rem;color:var(--muted)}
             <option value="gt40_g6">GT40 G6 (preview)</option>
           </optgroup>
         </select>
-        <a id="toviewer" hidden><button type="button">Paint, lights and views</button></a>
-        <button id="clay" class="on">Clay</button><button id="mats">Materials</button><button id="wire">Wireframe</button>
-        <button data-v="front34">3/4</button><button data-v="side">Side</button><button data-v="front">Front</button><button data-v="rear">Rear</button><button data-v="top">Top</button>
-        <button id="c7c10" hidden title="Switch between C14 and C15, same camera (C14 is in the archive)">C14 vs C15</button>
-        <select id="seamv" hidden aria-label="Seam close-up"><option value="">Seam close-up…</option></select>
-        <span id="anims" hidden role="group" aria-label="Animations" title="Animated animals: play each move"></span>
-        <button id="mfpaint-open" type="button" hidden title="Paint this animal: pick a part, tap a colour, colours fade into each other. The real colours stay the default.">🎨 Paint</button><button id="mfchar-open" type="button" hidden title="Turn this animal into a character: stand up, talk, wave, hats, glasses, bow tie, scarf, backpack. The animal itself is not changed.">🧸 Character</button>
-        <button id="rigit" type="button" hidden title="Add a skeleton and moves (people, four-legged animals, vehicle wheels and propellers). Runs on ModelForge for free and saves a new version; the original is kept.">Rig it</button><button id="rigflip" type="button" hidden title="The moves face the wrong way: rig again from the original with front and back swapped">Wrong way round?</button>
-        <button id="wbdel" type="button" class="mf-rm-btn" hidden title="Delete this model: it leaves the Models list and the Workbench and goes to Deleted models on the Archive page, where Restore brings it back. Nothing is erased.">Delete</button><button id="openfile" type="button" title="Open a .glb file from this device. It is not uploaded anywhere.">Open file</button><input id="openfile-in" type="file" accept=".glb,model/gltf-binary" hidden>
+      </div>
+      <!-- Standard Workbench menu (Edgar 2026-11-30): every model gets the same items in the same order and place.
+           An item that does not apply to this model is greyed out (disabled), never hidden or moved. -->
+      <div class="wb-menu" id="wb-menu" role="toolbar" aria-label="Workbench menu">
+        <div class="wb-mrow"><span class="wb-ml">Look</span>
+          <button type="button" data-light="studio" class="on" title="Studio: the plain grey room">Studio</button>
+          <button type="button" data-light="forest" title="Outdoor photo: forest slope (Poly Haven, CC0)">Forest</button>
+          <button type="button" data-light="bridge" title="Outdoor photo: bridge, sunny (Poly Haven, CC0)">Bridge</button>
+          <button type="button" data-light="sky" title="Physical day sky">Day sky</button>
+          <button type="button" data-light="sunset" title="The same sky at sunset">Sunset</button>
+          <button type="button" data-light="overcast" title="The same sky, overcast">Overcast</button>
+          <button id="wbpaint-open" type="button" class="wb-paint" title="Paint and colour: change the colour and finish of the whole model or of one part. The original colours are kept and come back with Reset.">🎨 Paint &amp; colour</button>
+          <button id="wbcloset" type="button" disabled title="People built in layers: change hair, top, bottoms, shoes and accessories">👕 Hair &amp; clothes</button>
+          <button id="mfchar-open" type="button" disabled title="Animals with a skeleton: turn this animal into a character (stand up, talk, wave, hats, glasses, bow tie, scarf, backpack). The animal itself is not changed. Greyed out for models that are not rigged animals.">🧸 Character</button>
+          <button id="clay" class="on">Clay</button><button id="mats">Materials</button><button id="wire">Wireframe</button>
+          <button id="badges" type="button" class="on" disabled title="Badges, emblems, logos, brand script and plate text. Shown here. A game export takes this layer off.">Badges</button>
+        </div>
+        <div class="wb-mrow"><span class="wb-ml">View</span>
+          <button data-v="front34">3/4</button><button data-v="side">Side</button><button data-v="front">Front</button><button data-v="rear">Rear</button><button data-v="top">Top</button>
+        </div>
+        <div class="wb-mrow"><span class="wb-ml">Moves</span>
+          <span id="anims" role="group" aria-label="Animations" title="Models with moves: play each move. Greyed out when this model has no moves (Rig it adds them)."></span>
+          <select id="moremoves" aria-label="More moves" title="Other moves this model has" disabled><option value="">More moves…</option></select>
+        </div>
+        <div class="wb-mrow"><span class="wb-ml">Model</span>
+          <button id="rigit" type="button" title="Add a skeleton and moves (people, four-legged animals, vehicle wheels and propellers). Runs on ModelForge for free and saves a new version; the original is kept.">Rig it</button><button id="rigflip" type="button" title="The moves face the wrong way: rig again from the original with front and back swapped">Wrong way round?</button><button id="standup" type="button" disabled title="Animal to character: stand a four-legged animal up on its back legs and rig it as a person (walks on two legs, waves, talks, wears the dress room). Free, no GPU; saves a new version and keeps the original.">🧍 Make it a character</button>
+          <button id="toviewer" type="button" title="Vehicles: open the vehicle viewer (paint, lights and views)">Vehicle viewer</button>
+          <button id="wbdel" type="button" class="mf-rm-btn" title="Delete this model: it leaves the Models list and the Workbench and goes to Deleted models on the Archive page, where Restore brings it back. Nothing is erased.">Delete</button><button id="wbmove" type="button" title="Move this model to another category or folder on the Models page">Move to…</button><button id="wbsave" type="button" title="Add this model to the ModelForge library (Models page) so it can be moved, rigged and given saved looks">Add to library</button><button id="openfile" type="button" title="Open a .glb file from this device. It is not uploaded anywhere.">Open file</button><input id="openfile-in" type="file" accept=".glb,model/gltf-binary" hidden>
+        </div>
+      </div>
+      <div class="row" id="truck-tools" hidden>
+        <button id="c7c10" title="Switch between C14 and C15, same camera (C14 is in the archive)">C14 vs C15</button>
+        <select id="seamv" aria-label="Seam close-up"><option value="">Seam close-up…</option></select>
       </div>
       <canvas id="view"></canvas>
       <div class="status" id="status" role="status">Loading…</div>
-      <div id="face-rig" class="face-rig" hidden></div>
-      <div id="outfit" class="outfit" hidden></div>
+      <div id="wbpaint" class="wbpaint" hidden></div>
       <div id="mfpaint" class="mfpaint" hidden></div>
       <div id="mfchar" class="outfit" hidden></div>
+      <div id="face-rig" class="face-rig" hidden></div>
+      <div id="touchup" class="touchup" hidden></div>
+      <div id="outfit" class="outfit" hidden></div>
       <div id="mfc-slot" class="mfc-panel" hidden></div>
       <button id="original-model" type="button" hidden>Show before</button>
     </div>
@@ -408,20 +451,57 @@ figcaption{font-size:.84rem;color:var(--muted)}
 </div>
 
 <style>.truck-reports{display:grid;gap:22px}select{max-width:100%}</style>
-<link rel="stylesheet" href="/mf-mobile.css?v=20261123"><script src="/mf-mobile.js?v=20261129g" defer></script><script src="/mf-shell.js?v=20261128" defer></script>
-<link rel="stylesheet" href="/mf-corrections.css?v=20261129v"><script src="/mf-corrections.js?v=20261129t"></script><script src="/mf-voice.js?v=20261129b" defer></script><script src="/mf-remove.js?v=20261128"></script>
+<link rel="stylesheet" href="/mf-mobile.css?v=20261123"><script src="/mf-mobile.js?v=20261130u" defer></script><script src="/mf-shell.js?v=20261128" defer></script>
+<link rel="stylesheet" href="/mf-corrections.css?v=20261129v"><script src="/mf-corrections.js?v=20261129t"></script><script src="/mf-voice.js?v=20261130a" defer></script><script src="/mf-remove.js?v=20261128"></script>
+<script src="/mf-dock.js?v=20261130a"></script>
+<script>/* Options float on the 3D view (Edgar 2026-11-30): the menu rows open in a tray over the view, the big panels open
+   under the view, which stays pinned on screen, so every change shows on the model while you pick it. */
+window.mfWhen(()=>{const v=document.getElementById('view');return v&&v.parentElement.classList.contains('mf-stage')&&v.parentElement;},stage=>{
+  const $=id=>document.getElementById(id),row=id=>$(id)?.closest('.wb-mrow')||null,vis=id=>{const e=$(id);return !!e&&!e.hidden&&!!e.childElementCount;};
+  const look=row('clay'),view=document.querySelector('[data-v]')?.closest('.wb-mrow'),moves=row('moremoves'),model=row('rigit');
+  let dock;
+  dock=window.__mfDock=window.mfDock({stage,pin:true,watch:document.querySelector('.wrap')||document.body,
+    left:[
+      {key:'paint',icon:'🎨',label:'Paint',title:'Paint and colour: the whole model or one part',onTap:()=>{const b=$('wbpaint-open');const was=!$('wbpaint').hidden;b.click();if(!was)setTimeout(()=>dock.reveal($('wbpaint')),120);},
+        state:()=>({disabled:$('wbpaint-open').disabled,on:!$('wbpaint').hidden})},
+      {key:'closet',icon:'👕',label:'Closet',onTap:()=>dock.reveal($('outfit')),
+        state:()=>({disabled:false,title:$('wbcloset').title||'Closet: hair, clothes and glasses'})},
+      {key:'moves',icon:'🏃',label:'Moves',content:moves,title:'Play the moves this model has'},
+      {key:'face',icon:'🙂',label:'Face',onTap:()=>dock.reveal($('face-rig')),title:'Face: talk, smile, blink',
+        state:()=>({disabled:false,title:'Face: talk, smile, blink'})},
+      {key:'touch',icon:'🩹',label:'Touch up',onTap:()=>dock.reveal($('touchup')),title:'Touch up: fix skin colour, smooth lumps, fill small holes (saved as a new version)',state:()=>({disabled:false})}],
+    right:[
+      {key:'look',icon:'◐',label:'Look',content:look,title:'Clay, materials, wireframe, and natural light'},
+      {key:'view',icon:'🎥',label:'View',content:view,title:'Camera: 3/4, side, front, rear, top'},
+      {key:'model',icon:'⚙',label:'Model',content:model,title:'Rig it, vehicle viewer, delete, open a file'},
+      {key:'fix',icon:'✏️',label:'Fix it',content:$('mfc-slot'),title:'Edit with instructions or report a problem',state:()=>({disabled:$('mfc-slot').hidden})},
+      {key:'parts',icon:'🧩',label:'Parts',onTap:()=>dock.reveal($('part-controls')),title:'Parts: pick, move, scale and change the look of one part'}]});
+  const m=$('wb-menu');if(m&&!m.querySelector('button'))m.hidden=true;
+  stage.parentElement.style.alignContent='start';   /* the column is as tall as the Parts column: keep the view its own height */
+  /* Hair & clothes: show the closet just under the pinned view (not behind it) */
+  const cb=$('wbcloset');if(cb)cb.onclick=()=>dock.reveal($('outfit'));
+});
+</script>
 <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { attachFaceRig, faceRigInfo, findEyes } from './face-rig.js';
+import { attachFaceRig, faceRigInfo, findEyes } from './face-rig.js?v=20261130p';
+import { createTouchup } from '/mf-touchup.js?v=20261130f';
+import { attachSay } from '/mf-say.js?v=20261130z';
+import { smoothClips, createBodyLife } from '/mf-motion.js?v=20261130a';
+import { relight, contactShadow } from '/mf-real.js?v=20261130a';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { PartLooks, stampKeys } from '/mf-parts.js?v=20261129s';
-import { OutfitPanel } from '/mf-layers.js?v=20261129';
+import { Sky } from 'three/addons/objects/Sky.js';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
+import { PRESETS, OUTDOOR, presetById, HDR_CAP, HDR_MAX_WIDTH } from '/mf-lights.mjs';
+import { PartLooks, stampKeys } from '/mf-parts.js?v=20261130a';
+import { kindOf } from '/mf-look.mjs';
+import { OutfitPanel } from '/mf-layers.js?v=20261201t';
 import { CreaturePaint } from '/mf-paint-ui.js?v=20261129b';
-import { CharacterPanel } from '/mf-character.js?v=20261130';
+import { CharacterPanel } from '/mf-character.js?v=20261202';
 // Hosted app: AI meshes ship without surface normals; without them most phone GPUs light every pixel black.
 function mfFixNormals(root){root.traverse(o=>{if(o.isMesh&&o.geometry&&!o.geometry.attributes.normal)o.geometry.computeVertexNormals();if(o.isMesh)for(const m of [].concat(o.material||[]))if(m.userData&&m.userData.mf_as_painted){m.toneMapped=false;m.needsUpdate=true;}});return root;}   /* mf_as_painted: photo paint already holds its light, show it as painted (Cohen, 2026-11-30) */
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
@@ -436,9 +516,56 @@ const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:
 R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;
 const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(35,16/9,0.05,200);const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;
 const css=getComputedStyle(document.documentElement);const setBg=()=>{scene.background=new THREE.Color(css.getPropertyValue('--view').trim()||'#f4f6f9')};setBg();
-scene.add(new THREE.HemisphereLight(0xffffff,0x444444,1.1));const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(5,8,-6);scene.add(sun);const fill=new THREE.DirectionalLight(0xffffff,0.7);fill.position.set(-6,3,5);scene.add(fill);
-const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
-const ground=new THREE.Mesh(new THREE.CircleGeometry(9,64),new THREE.MeshStandardMaterial({color:0x888888,roughness:1,transparent:true,opacity:.18}));ground.rotation.x=-Math.PI/2;scene.add(ground);
+const hemi=new THREE.HemisphereLight(0xffffff,0x444444,1.1);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(5,8,-6);scene.add(sun);
+const fill=new THREE.DirectionalLight(0xffffff,0.7);fill.position.set(-6,3,5);scene.add(fill);
+const pm=new THREE.PMREMGenerator(R);pm.compileEquirectangularShader();
+const envStudio=pm.fromScene(new RoomEnvironment(),0.04).texture;
+scene.environment=envStudio;
+const ground=new THREE.Mesh(new THREE.CircleGeometry(1,64),new THREE.MeshStandardMaterial({color:0x888888,roughness:1,transparent:true,opacity:.18}));ground.rotation.x=-Math.PI/2;scene.add(ground);
+/* Natural light (the vehicle viewer's outdoor photos and physical sky). Studio above is unchanged. */
+const sky=new Sky();sky.scale.setScalar(1000);sky.frustumCulled=false;
+const skyScene=new THREE.Scene();skyScene.add(sky);
+const skyGround=new THREE.Mesh(new THREE.CircleGeometry(400,64),new THREE.MeshStandardMaterial({color:0x8d8a84,roughness:0.95}));skyGround.rotation.x=-Math.PI/2;skyGround.position.y=-0.01;skyScene.add(skyGround);
+const skyHemi=new THREE.HemisphereLight(0xffffff,0x555555,1);skyScene.add(skyHemi);
+const HDRI=Object.create(null),SKYENV=Object.create(null);
+const rgbe=new RGBELoader().setDataType(THREE.FloatType);
+function hdriSun(t){const {data,width:w,height:h}=t.image;let best=-1,bi=0;for(let y=0;y<h/2;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4,l=data[i]*0.2126+data[i+1]*0.7152+data[i+2]*0.0722;if(l>best){best=l;bi=y*w+x;}}
+  const px=bi%w,py=Math.floor(bi/w),el=(0.5-(py+0.5)/h)*Math.PI,ph=((px+0.5)/w-0.5)*2*Math.PI;return new THREE.Vector3(Math.cos(el)*Math.cos(ph),Math.max(0.25,Math.sin(el)),Math.cos(el)*Math.sin(ph)).normalize();}
+/* A 2048-wide float photo used as the background goes black on some phone GPUs. The 2k file is kept;
+   the viewer samples it down to 1024 wide, which is the size the forest photo already is. */
+function fitHdri(t){const {data,width,height}=t.image,maxW=HDR_MAX_WIDTH,cap=HDR_CAP;for(let i=0;i<data.length;i+=4){if(data[i]>cap)data[i]=cap;if(data[i+1]>cap)data[i+1]=cap;if(data[i+2]>cap)data[i+2]=cap;}t.needsUpdate=true;t.mapping=THREE.EquirectangularReflectionMapping;if(width<=maxW)return t;
+  const s=width/maxW,w=maxW,h=height/s|0,out=new Float32Array(w*h*4);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const si=((y*s|0)*width+(x*s|0))*4,di=(y*w+x)*4;out[di]=data[si];out[di+1]=data[si+1];out[di+2]=data[si+2];out[di+3]=1;}
+  t.image={data:out,width:w,height:h};t.needsUpdate=true;return t;}
+let viewFar=200;
+function useFar(forSky){cam.far=forSky?Math.max(viewFar,3000):viewFar;cam.updateProjectionMatrix();}
+function poseSky(p){const u=sky.material.uniforms,k=p.sky;u.turbidity.value=k.turbidity;u.rayleigh.value=k.rayleigh;u.mieCoefficient.value=k.mieCoefficient;u.mieDirectionalG.value=k.mieDirectionalG;
+  const dir=new THREE.Vector3().setFromSphericalCoords(1,THREE.MathUtils.degToRad(k.phiDeg),THREE.MathUtils.degToRad(k.thetaDeg));u.sunPosition.value.copy(dir);
+  skyGround.material.color.set(k.envGround);skyHemi.color.set(k.envHemiSky);skyHemi.groundColor.set(k.envHemiGround);skyHemi.intensity=k.envHemiIntensity;return dir;}
+function markLight(id){document.querySelectorAll('[data-light]').forEach(b=>b.classList.toggle('on',b.dataset.light===id));}
+function studioGround(){const g=PRESETS[0].ground;ground.scale.setScalar(g.radius);ground.material.color.set(g.color);ground.material.roughness=g.roughness;ground.material.opacity=g.opacity;ground.material.transparent=g.opacity<1;ground.material.needsUpdate=true;}
+function outdoorGround(){const g=OUTDOOR.ground;ground.scale.setScalar(g.radius);ground.material.color.set(g.color);ground.material.roughness=g.roughness;ground.material.opacity=g.opacity;ground.material.transparent=false;ground.material.needsUpdate=true;}
+function applyStudio(){const s=PRESETS[0];hemi.color.set(s.hemi.sky);hemi.groundColor.set(s.hemi.ground);hemi.intensity=s.hemi.intensity;sun.color.set(s.sun.color);sun.intensity=s.sun.intensity;sun.position.set(...s.sun.position);fill.color.set(s.fill.color);fill.intensity=s.fill.intensity;fill.position.set(...s.fill.position);
+  scene.environment=envStudio;setBg();scene.backgroundBlurriness=0;R.toneMappingExposure=s.exposure;studioGround();markLight('studio');}
+function applyOutdoorLights(p,sunDir){hemi.intensity=OUTDOOR.hemiIntensity;fill.intensity=OUTDOOR.fillIntensity;sun.color.set(p.sunColor);sun.intensity=p.sunIntensity;if(sunDir)sun.position.copy(sunDir).multiplyScalar(12);R.toneMappingExposure=p.exposure;scene.backgroundBlurriness=OUTDOOR.backgroundBlurriness;outdoorGround();}
+function skyEnv(p){const dir=poseSky(p);if(SKYENV[p.id])return SKYENV[p.id];skyScene.add(sky);
+  const tex=pm.fromScene(skyScene,0,0.1,4000).texture;return SKYENV[p.id]={tex,sun:dir};}
+let lightPick=null,lightId='studio',lightSeq=0;
+function noteLight(p){const base=st.dataset.info||'';st.textContent=(base?base+' · ':'')+p.label;}
+async function applyLight(id){const seq=++lightSeq;const p=presetById(id);lightId=p.id;markLight(p.id);
+  if(p.kind==='studio'){skyScene.add(sky);useFar(false);applyStudio();noteLight(p);return p.id;}
+  if(p.kind==='hdri'){const prev=st.textContent;st.textContent='Loading '+p.label+' light…';
+    try{if(!HDRI[p.file]){const t=fitHdri(await rgbe.loadAsync('data/hdri/'+p.file+'.hdr'));HDRI[p.file]={tex:t,env:pm.fromEquirectangular(t).texture,sun:hdriSun(t)};}
+      if(seq!==lightSeq)return lightId;const h=HDRI[p.file];skyScene.add(sky);useFar(false);applyOutdoorLights(p,h.sun);scene.environment=h.env;scene.background=h.tex;noteLight(p);}
+    catch(e){if(seq!==lightSeq)return lightId;st.textContent=prev;st.textContent='Could not load '+p.label+' ('+e.message+'). Using the day sky.';return applyLight('sky');}
+    return p.id;}
+  const e=skyEnv(p);applyOutdoorLights(p,e.sun);scene.environment=e.tex;scene.add(sky);useFar(true);scene.background=null;noteLight(p);return p.id;}
+function lightFor(id){return lightPick||(String(id).startsWith('lib:')&&LIBM[id]?.category==='vehicles'?'forest':'studio');}
+document.querySelectorAll('[data-light]').forEach(b=>b.onclick=()=>{lightPick=b.dataset.light;applyLight(lightPick).catch(e=>{st.textContent='The light did not change: '+e.message;});});
+window.__mfLight={apply:id=>{lightPick=id;return applyLight(id);},id:()=>lightId,pick:()=>lightPick};
+window.__mfR=R;window.__mfScene=scene;window.__mfRoot=()=>root;
+applyStudio();
 const CLAY=new THREE.MeshStandardMaterial({color:0x9c968c,roughness:.62,metalness:0});const SEL=new THREE.MeshStandardMaterial({color:0xd07a3a,roughness:.5});
 function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
 new ResizeObserver(size).observe(cv);
@@ -464,8 +591,7 @@ const outfit=new OutfitPanel(document.getElementById('outfit'),{status:t=>{st.te
 window.__mfOutfit=outfit;
 /* Paint an animal (Edgar 2026-11-29, for his daughter): colour each body part, colours fade into each other, spots and
    stripes, saved looks reapply to any animal. The real colours stay the default; saved on the model as look.paint. */
-const paintBtn=document.getElementById('mfpaint-open');
-const paint=new CreaturePaint(document.getElementById('mfpaint'),{canvas:cv,camera:cam,button:paintBtn,status:t=>{st.textContent=t;},
+const paint=new CreaturePaint(document.getElementById('mfpaint'),{canvas:cv,camera:cam,status:t=>{st.textContent=t;},
   origMaterial:m=>m.userData.mat||m.material,
   wantMaterials:()=>{if(mode==='clay')setMode('mats');},
   snapshot:()=>{const c=document.createElement('canvas');c.width=176;c.height=132;const g=c.getContext('2d');const s=Math.min(cv.width/176,cv.height/132);const w=176*s,h=132*s;g.drawImage(cv,(cv.width-w)/2,(cv.height-h)/2,w,h,0,0,176,132);return c.toDataURL('image/jpeg',.7);},
@@ -475,8 +601,79 @@ const paint=new CreaturePaint(document.getElementById('mfpaint'),{canvas:cv,came
     const look={...(cur.look||{parts:{},regions:[]}),paint:p};
     const r=await fetch('/api/appearance',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-MF':'1'},body:JSON.stringify({source:a.source,modelId:a.id,sourceSha256:a.sha256,look,note:'Painted: '+(p.name||'look')})});
     const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j;}});
-paintBtn.onclick=()=>paint.toggle();
 window.__mfPaint=paint;
+/* Standard Paint & colour (Edgar 2026-11-30: "a paint and color option on absolutely every object ... a standard menu item").
+   Whole model: colour, finish, reset. One part: tap it (Parts and looks). Animals with a skeleton use the animal painter
+   (colour only, the skeleton and moves are never touched). Looks only: geometry is never changed; saves go to the look store. */
+const WBP_COLOURS=[['#c8102e','Red'],['#f4f4f2','White'],['#111316','Black'],['#a9adb3','Silver'],['#5a5f66','Grey'],['#1b3f8f','Blue'],['#1f6b3a','Green'],['#f2c200','Yellow'],['#e8590c','Orange'],['#ff6fb5','Pink'],['#7b3fa0','Purple'],['#6b4226','Brown']];
+const WBP_FINISH=[['','Original'],['gloss','Gloss'],['satin','Satin'],['matte','Matte'],['fur','Fur'],['skin','Skin'],['metallic','Metallic'],['wrap','Chrome wrap'],['chrome','Chrome']];
+const WBP_SKIP=/eye|iris|pupil|cornea|teeth|tooth|tongue|mouth|throat|gum|claw|nail|lens|glass|window|windscreen|windshield|tyre|tire|lamp|light|led\b|plate|grille|grill/i;
+const wbp={el:document.getElementById('wbpaint'),btn:document.getElementById('wbpaint-open'),open:false,keep:true,colour:null,finish:''};
+const wbpCreature=()=>paint.meshes.length>0;
+function wbpBody(){const ms=looks.meshes||[];const out=ms.filter(m=>{const u=m.userData,n=[u.mfNodeName,u.mfMatName,m.name,m.parent?.name].join(' ');return !WBP_SKIP.test(n)&&!['glass','wheel','lamp','mirror'].includes(kindOf(u.mfNodeName,u.mfMatName));});return out.length?out:ms;}
+function wbpSay(t){const m=wbp.el.querySelector('.wbp-msg');if(m)m.textContent=t;}
+function wbpWhole(fn){looks.mutate(()=>{for(const m of wbpBody()){const k=m.userData.mfKey;const l=looks.look.parts[k]=looks.look.parts[k]||{};fn(l,m);}looks.prune();});}
+function wbpColour(hex){
+  wbp.colour=hex;
+  if(wbp.layer&&wbpLayers().some(([L])=>L===wbp.layer)){outfit.paint(wbp.layer,hex);outfit.changed?.(wbp.layer);wbpRender();wbpSay(hex?'Only the '+wbp.layer+' changed. Pick another piece, or Whole model.':'Back to its own colour.');return;}
+  if(wbpCreature()){if(!paint.open){paint.toggle(true);document.body.classList.add('mfpaint-on');}paint.part='all';paint.setColor(hex);}
+  else wbpWhole(l=>{if(hex){l.color=hex;if(wbp.keep)l.keepTexture=true;else delete l.keepTexture;}else{delete l.color;delete l.keepTexture;}});
+  wbpRender();wbpSay(hex?'Whole model painted. Tap a part on the model to give that part its own colour.':'Whole model back to its original colour.');
+}
+function wbpFinish(f){
+  wbp.finish=f;
+  wbpWhole(l=>{delete l.finish;delete l.metal;delete l.gloss;if(f==='metallic'){l.finish='gloss';l.metal=0.6;}else if(f)l.finish=f;});
+  wbpRender();wbpSay(f?'Finish: '+WBP_FINISH.find(x=>x[0]===f)[1]+'.':'Original finish.');
+}
+function wbpReset(){
+  wbp.colour=null;wbp.finish='';
+  if(wbpCreature()){paint.part='all';if(paint.open)paint.setColor(null);}
+  looks.mutate(()=>{looks.look={parts:{},regions:[]};});looks.select(null);
+  wbpRender();wbpSay('Every part is back to its original colours. Undo brings your paint back.');
+}
+function wbpToggle(on=!wbp.open){
+  wbp.open=on;wbp.el.hidden=!on;wbp.btn.classList.toggle('on',on);wbp.btn.setAttribute('aria-pressed',String(on));
+  if(wbpCreature())paint.toggle(on);
+  document.body.classList.toggle('mfpaint-on',on);   /* phones: the 3D view stays on screen above the paint controls */
+  if(on){if(mode==='clay')setMode('mats');wbpRender();wbpSay(wbpCreature()?'Tap a colour to paint the whole animal, or use the animal painter below for each body part, fades, spots and stripes.':'Tap a colour to paint the whole model, or tap one part of the model to paint just that part.');}
+}
+/* layered people (Cohen talking, in layers): paint the hair, top, bottoms or shoes on their own, the same as the closet colours */
+function wbpLayers(){const N={hair:'Hair',top:'Top',bottoms:'Bottoms',shoes:'Shoes'};return Object.keys(N).filter(L=>outfit.options?.[L]?.length&&!document.getElementById('outfit').hidden).map(L=>[L,N[L]]);}
+function wbpRender(){
+  if(!wbp.open)return;const el=wbp.el,cr=wbpCreature(),ro=!looks.asset||!!looks.readOnly;
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+  el.innerHTML=`<div class="wbp-head"><h3>🎨 Paint &amp; colour</h3><button type="button" class="wbp-close">Close</button></div>
+<p class="wbp-step">Whole model colour</p>
+<div class="wbp-row">${WBP_COLOURS.map(([c,n])=>`<button type="button" class="wbp-sw${wbp.colour===c?' on':''}" data-c="${c}" style="background:${c}" title="${n}" aria-label="${n}"></button>`).join('')}<input type="color" class="wbp-custom" value="${wbp.colour||'#c8102e'}" title="Any colour" aria-label="Any colour"></div>
+<p class="wbp-step">Finish</p>
+<div class="wbp-row">${WBP_FINISH.map(([f,n])=>`<button type="button" data-f="${f}" class="${wbp.finish===f?'on':''}" title="${n}">${n}</button>`).join('')}</div>
+<label><input type="checkbox" class="wbp-keep"${wbp.keep?' checked':''}> Keep the surface detail under the new colour</label>
+${wbpLayers().length?`<p class="wbp-step">Paint one piece (pick it, then a colour above)</p>
+<div class="wbp-row">${wbpLayers().map(([L,n])=>`<button type="button" class="wbp-layer${wbp.layer===L?' on':''}" data-layer="${L}" aria-pressed="${wbp.layer===L}">${n}</button>`).join('')}<button type="button" class="wbp-layer${wbp.layer?'':' on'}" data-layer="">Whole model</button></div>`:''}
+<p class="wbp-step">One part</p>
+<div class="wbp-row"><button type="button" class="wbp-part">${cr?'Paint body parts, fades, spots':'Pick a part to paint'}</button><span class="note">${cr?'The animal painter is open below the 3D view.':'Or tap any part on the model.'}</span></div>
+<div class="wbp-row"><button type="button" class="wbp-undo">Undo</button><button type="button" class="wbp-reset">Reset to original colours</button><button type="button" class="wbp-save primary"${(cr?!paint.asset:ro)?' disabled title="This model is not a saved library model, so its colours can be tried here but not saved"':''}>Save colours</button></div>
+<p class="wbp-msg" role="status"></p>`;
+  const q=s=>el.querySelector(s);
+  el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>wbpColour(b.dataset.c));
+  const cu=q('.wbp-custom');cu.onchange=()=>wbpColour(cu.value);
+  el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>wbpFinish(b.dataset.f));
+  el.querySelectorAll('.wbp-layer').forEach(b=>b.onclick=()=>{wbp.layer=b.dataset.layer||null;wbpRender();wbpSay(wbp.layer?'Now tap a colour: only the '+b.textContent.toLowerCase()+' changes.':'Colours paint the whole model again.');});
+  q('.wbp-keep').onchange=e=>{wbp.keep=e.target.checked;if(wbp.colour)wbpColour(wbp.colour);};
+  q('.wbp-close').onclick=()=>wbpToggle(false);
+  q('.wbp-part').onclick=()=>{if(cr){paint.toggle(true);document.body.classList.add('mfpaint-on');document.getElementById('mfpaint').scrollIntoView({behavior:'smooth',block:'nearest'});return;}
+    wbpSay('Tap the part on the model, or pick it from All parts. Its colour, finish, see-through and shine open in Parts and looks.');
+    const d=looks.el?.querySelector('.mfp-list');if(d)d.open=true;looks.el?.scrollIntoView({behavior:'smooth',block:'start'});};
+  q('.wbp-undo').onclick=()=>{if(cr&&paint.open)paint.el.querySelector('.mfpt-big')?.click();else looks.el?.querySelector('.mfp-undo')?.click();};
+  q('.wbp-reset').onclick=wbpReset;
+  q('.wbp-save').onclick=async()=>{if(cr)await paint.saveModel();else await looks.save();wbpSay(cr?(paint.el.querySelector('.mfpt-msg')?.textContent||'Saved.'):(looks.el?.querySelector('.mfp-msg')?.textContent||'Saved.'));};
+}
+wbp.btn.onclick=()=>wbpToggle();
+/* Hair & clothes (closet, PR #347): always in the menu; greyed when this model is one piece with no swappable layers */
+const closetBtn=document.getElementById('wbcloset');
+function closetButton(){closetBtn.disabled=false;
+  closetBtn.title=!document.getElementById('outfit').hidden?'Dress room: change or add hair, top, bottoms, shoes and glasses, and recolour them':'Dress room: hair, clothes and glasses. If this model is not a person yet, Make it a character (Model row) stands it up so the clothes fit.';}
+const closetOpen=()=>document.getElementById('outfit').scrollIntoView({behavior:'smooth',block:'start'});closetBtn.onclick=closetOpen;
 /* Turn any animal into a character (Edgar 2026-11-30): stand up, talk, wave and dress-up pieces fitted to the animal's own
    bones. The animal's file is never changed; saved on the model as look.character (mf-character.js). */
 const charPanel=new CharacterPanel(document.getElementById('mfchar'),{button:document.getElementById('mfchar-open'),status:t=>{st.textContent=t;},
@@ -487,6 +684,7 @@ const charPanel=new CharacterPanel(document.getElementById('mfchar'),{button:doc
     const r=await fetch('/api/appearance',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-MF':'1'},body:JSON.stringify({source:a.source,modelId:a.id,sourceSha256:a.sha256,look,note:'Character'})});
     const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j;}});
 window.__mfChar=charPanel;
+window.__mfWbPaint={toggle:wbpToggle,colour:wbpColour,finish:wbpFinish,reset:wbpReset,state:wbp};
 /* Workbench lists every model in the library (/models/library.json) by the Models page's categories, plus the two
    workbench drafts. Archived models stay out. Library models load from /models/; drafts from this folder's data/. */
 const URLS=Object.create(null),LIB_IDS=Object.create(null),WARDROBE=Object.create(null),CLOSET=Object.create(null),LABELS={candidate_c15:'F-350 truck C15 (draft)',gt40_g6:'GT40 G6 (preview)'};
@@ -511,18 +709,21 @@ async function addLibrary(){
           GENERATED[requested]={id:j.id,title,category:cat};
           URLS[requested]='/api/gen/file?id='+encodeURIComponent(j.id)+'&f=model.glb';
           LABELS[requested]=title;
+          /* Edgar 2026-11-30 (Athletic Woman: no layers, Closet grey): a rigged build opens its rigged copy, so it has its moves, and the
+             dress room splits it into body, hair, top, bottoms and shoes (Paint one piece, Closet). The parts copy is unrigged: one tap away. */
+          if(j.rigged?.model&&/^\/api\/gen\/file\?/.test(j.rigged.model)){URLS[requested]=j.rigged.model;GENERATED[requested].title=LABELS[requested]=title+' (rigged)';}
           if(j.parts&&j.parts.model){ // split into named parts by the builder: open that, keep the one-piece build one tap away
             const pv=requested+'~parts';
             GENERATED[pv]={id:j.id+'~parts',title:title+' (in parts)',category:cat};URLS[pv]=j.parts.model;LABELS[pv]=GENERATED[pv].title;
-            GENERATED[requested].title=LABELS[requested]=title+' (one piece, as built)';
-            if(new URLSearchParams(location.search).get('piece')!=='1')PREFER_PARTS=pv;
+            if(!j.rigged?.model)GENERATED[requested].title=LABELS[requested]=title+' (one piece, as built)';
+            if(new URLSearchParams(location.search).get('piece')!=='1'&&!j.rigged?.model)PREFER_PARTS=pv;
           }
         }
       }
     } catch(e) {}
   }
   const up=new URLSearchParams(location.search).get('upload');   /* a .glb in the private Uploads store (sign-in required) */
-  if(/^[0-9TZ-]+_[A-Za-z0-9._-]+\.glb$/i.test(up||'')){const v='upload:'+up;URLS[v]='/api/uploads/file?name='+encodeURIComponent(up);LABELS[v]=up.replace(/^[0-9TZ-]+_/,'')+' (private upload)';GENERATED[v]={id:null,title:LABELS[v],category:'characters'};}
+  if(/^[0-9TZ-]+_[A-Za-z0-9._-]+\.glb$/i.test(up||'')){const v='upload:'+up;URLS[v]='/api/uploads/file?name='+encodeURIComponent(up);LABELS[v]=up.replace(/^[0-9TZ-]+_/,'')+' (private upload)';GENERATED[v]={id:up,source:'upload',title:LABELS[v],category:'characters'};}   /* uploads: Rig it, moves and saved looks work on them (Edgar 2026-11-30) */
   const cats=Array.isArray(d.categories)&&d.categories.length?d.categories:WB_CATS;
   sel.innerHTML='';
   for(const c of cats){
@@ -539,18 +740,26 @@ async function addLibrary(){
   if([...sel.options].some(o=>o.value===keep))sel.value=keep;
 }
 let mixer=null;const clock=new THREE.Clock();
-/* animated models (creatures: Idle, Walk, Run, Sit, Lay; flyers: Flap, Glide): one button per clip, plus Still */
+/* Moves (Edgar 2026-11-30: same menu on every model): Idle, Walk, Run, Sit, Lay and Still are always in the same place and
+   greyed out when the model has no such move; any other move this model has (Flap, Glide, Eat, ...) is under More moves. */
+const STD_MOVES=['Idle','Walk','Run','Sit','Lay'];
+const moreSel=document.getElementById('moremoves');
 function setAnims(clips){
-  const bar=document.getElementById('anims');bar.textContent='';
-  if(!clips.length){bar.hidden=true;window.__mfStopAnims=null;return;}
-  mixer=new THREE.AnimationMixer(root);let cur=null;
+  const bar=document.getElementById('anims');bar.textContent='';while(moreSel.options.length>1)moreSel.remove(1);moreSel.value='';window.__mfStopAnims=null;
+  window.__mfClips={raw:clips,T:THREE};clips=smoothClips(THREE,clips);window.__mfClips.smooth=clips;window.__mfLife=_life=clips.length?createBodyLife(THREE,root):null;   // smoother moves and a living body (mf-motion.js)
+  mixer=clips.length?new THREE.AnimationMixer(root):null;let cur=null;const btns=[];
   const play=(clip,btn)=>{const a=clip?mixer.clipAction(clip):null;if(cur&&cur!==a)cur.fadeOut(.25);
-    if(a){a.reset().fadeIn(.25).play();}else if(cur){cur.stop();mixer.stopAllAction();}
-    cur=a;for(const b of bar.children)b.classList.toggle('on',b===btn);};
-  for(const c of clips){const b=document.createElement('button');b.type='button';b.textContent=c.name;b.dataset.clip=c.name;b.onclick=()=>play(c,b);bar.appendChild(b);}
-  const still=document.createElement('button');still.type='button';still.textContent='Still';still.onclick=()=>play(null,still);bar.appendChild(still);
-  bar.hidden=false;window.__mfStopAnims=()=>play(null,still);
-  const first=clips.find(c=>/^idle$/i.test(c.name))||clips[0];play(first,[...bar.children].find(b=>b.dataset.clip===first.name));
+    if(a){a.reset().fadeIn(.4).play();}else if(cur){cur.stop();mixer.stopAllAction();}
+    cur=a;for(const b of btns)b.classList.toggle('on',b===btn);moreSel.value=clip&&!btn?clip.name:'';};
+  const used=new Set();
+  for(const name of STD_MOVES){const c=clips.find(x=>x.name.toLowerCase()===name.toLowerCase());const b=document.createElement('button');b.type='button';b.textContent=name;b.dataset.clip=c?c.name:'';
+    b.disabled=!c;b.title=c?'Play '+name:'This model has no '+name+' move';if(c){used.add(c);b.onclick=()=>play(c,b);}bar.appendChild(b);btns.push(b);}
+  const still=document.createElement('button');still.type='button';still.textContent='Still';still.disabled=!clips.length;still.title=clips.length?'Stop the move':'This model has no moves';still.onclick=()=>play(null,still);bar.appendChild(still);btns.push(still);
+  for(const c of clips)if(!used.has(c))moreSel.appendChild(new Option(c.name,c.name));
+  moreSel.disabled=moreSel.options.length<2;moreSel.onchange=()=>{const c=clips.find(x=>x.name===moreSel.value);if(c)play(c,null);};
+  if(!clips.length)return;
+  window.__mfStopAnims=()=>play(null,still);
+  const first=clips.find(c=>/^idle$/i.test(c.name))||clips[0];play(first,btns.find(b=>b.dataset.clip===first.name)||null);
 }
 const b64buf=t=>{const s=atob(t.trim());const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer;};
 const picker=document.getElementById('model'), backOriginal=document.getElementById('original-model');
@@ -560,9 +769,9 @@ function contextFor(id){
   const title=LABELS[id]||(id==='candidate_c14'?'F-350 truck C14 (archived draft)':id);
   document.title=title+' · ModelForge Workbench';
   document.getElementById('workbench-title').textContent=title+' · Workbench';
-  for(const name of ['truck-badges','truck-note','truck-reports','seamv'])document.getElementById(name).hidden=!truckOnly(id);
+  for(const name of ['truck-badges','truck-note','truck-reports','truck-tools'])document.getElementById(name).hidden=!truckOnly(id);
   if(!truckOnly(id)) document.getElementById('seamv').value='';
-  const tv=document.getElementById('toviewer');tv.hidden=!VIEWER[id];if(VIEWER[id])tv.href='/workbench/gt40.html?model='+encodeURIComponent(VIEWER[id]);
+  const tv=document.getElementById('toviewer');tv.disabled=!VIEWER[id];tv.dataset.href=VIEWER[id]?'/workbench/gt40.html?model='+encodeURIComponent(VIEWER[id]):'';tv.title=VIEWER[id]?'Open the vehicle viewer (paint, lights and views)':'Vehicles only: this model is not a vehicle';
   return title;
 }
 async function load(id,preview=null){
@@ -571,7 +780,7 @@ async function load(id,preview=null){
   window.mfSetAssetNavigation?.(LIB_IDS[id]||(gen?.id?id:''));
   activeId=null;activeAsset=null;window.mfCorrections?.set(null);looks.detach();outfit.detach();paint.detach();charPanel.detach();document.body.classList.remove('dressing');
   const partControls=document.getElementById('part-controls');partControls.inert=true;
-  backOriginal.hidden=true;
+  backOriginal.hidden=true;rigButtons(null,null);closetButton();document.getElementById('mf-twin')?.remove();
   st.textContent='Loading '+title+'…';
   if(root){scene.remove(root);root=null;}
   if(mixer){mixer.stopAllAction();mixer=null;}
@@ -585,10 +794,11 @@ async function load(id,preview=null){
       const bytes=await r.arrayBuffer();
       if(seq!==loadSeq)return false;
       const sha256=!preview&&modelId?await window.mfCorrections?.sourceSHA(bytes):null;
+      const fileSha=!preview&&!modelId&&/^upload:/.test(id)?await window.mfCorrections?.sourceSHA(bytes).catch(()=>null):null;   /* uploads: is this a file a library model is built from? */
       if(seq!==loadSeq)return false;
       const model=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(bytes,'');
       mfFixNormals(model.scene);stampKeys(model);   /* part keys before the clone below, so looks find the same parts again */
-      entry={model,sha256,origin:model.scene.position.clone()};if(!preview)cache[key]=entry;
+      entry={model,sha256,fileSha,origin:model.scene.position.clone()};if(!preview)cache[key]=entry;
     }
     if(seq!==loadSeq)return false;
     const parsed=entry.model;
@@ -600,17 +810,19 @@ async function load(id,preview=null){
   if(mixer){mixer.stopAllAction();mixer=null;}
   setAnims(parsed.animations||[]);
   const faceRig=attachFaceRig(document.getElementById('face-rig'),root,{stopAnims:()=>window.__mfStopAnims?.(),onFace:faceCloseup});
+  window.__mfSay?.stop();window.__mfSay=attachSay(document.getElementById('face-rig'),root,{THREE,clips:parsed.animations||[],getMixer:()=>mixer,stopAnims:()=>window.__mfStopAnims?.(),model:modelId?String(modelId):String(id)});   /* Say box always attached, even when the model has no face shapes */
   /* skinned models: pose the skeleton before measuring, otherwise the bounding box is taken from un-posed bone space and the camera frames only the legs */
   root.updateMatrixWorld(true);root.traverse(o=>{if(o.isSkinnedMesh){o.skeleton.update();o.computeBoundingBox?.();}});
-  const box=new THREE.Box3().setFromObject(root);const c=box.getCenter(new THREE.Vector3());root.position.set(-c.x,-box.min.y,-c.z);scene.add(root);window.__mfFollowReset?.();   /* the hips' resting spot, before any clip moves them */
-  parts=[];root.traverse(o=>{if(o.isMesh){o.userData.mat=o.userData.mat||o.material;o.userData.home=o.position.clone();o.userData.homeS=o.scale.clone();parts.push(o);}});
+  const box=new THREE.Box3().setFromObject(root);const c=box.getCenter(new THREE.Vector3());root.position.set(-c.x,-box.min.y,-c.z);scene.add(root);_real.shadow?.dispose();_real.light=null;_real.shadow=null;if(skinned){let b=0;root.traverse(o=>{if(o.isBone)b++;});if(b>8){root.updateMatrixWorld(true);_real.light=relight(THREE,root);_real.shadow=contactShadow(THREE,root,scene);window.__mfReal=_real;}}   /* a more real look: soft key light on photo colours + contact shadow (mf-real.js) */window.__mfFollowReset?.();   /* the hips' resting spot, before any clip moves them */
+  parts=[];root.traverse(o=>{if(o.isMesh){o.userData.mat=o.userData.mat||o.material;o.userData.home=o.position.clone();o.userData.homeS=o.scale.clone();parts.push(o);}});ensurePaintableBase(parts);
+  showBadges=true;applyBadges();
   const groups={};for(const p of parts){const k=groupName(p);(groups[k]=groups[k]||[]).push(p);}
   GROUPS=groups;buildList();applyMode();history=[];future=[];sel=null;showSel();
-  if(faceRig&&mode==='clay')setMode('mats');
+  if(mode==='clay')setMode('mats');   /* every model opens in its real materials, including untextured clay builds, so Paint and fur/skin finishes are available */
   let tris=0;for(const p of parts)tris+=(p.geometry.index?p.geometry.index.count:p.geometry.attributes.position.count)/3;
   st.textContent=`${title}${preview?' (edited copy)':''} · ${Object.keys(groups).length} parts · ${Math.round(tris).toLocaleString()} triangles`;
   /* small objects (e.g. a mug): scale the truck-sized camera presets to the model */
-  {const sz=box.getSize(new THREE.Vector3());const md=Math.max(sz.x,sz.y,sz.z),k=md>12?md/9:Math.min(1,md/6.5*2.5); /* scenery kits (rows of trees, rocks, signs) are wider than a truck: step the cameras back */if(Math.abs(k-FITK)>1e-3||!loadedOnce){FITK=k;cam.near=Math.max(0.0005,0.05*k);cam.far=Math.max(200,k*60);cam.updateProjectionMatrix();ctl.minDistance=0.02*k;view('front34');loadedOnce=true;}}
+  {const sz=box.getSize(new THREE.Vector3());const md=Math.max(sz.x,sz.y,sz.z),k=md>12?md/9:Math.min(1,md/6.5*2.5); /* scenery kits (rows of trees, rocks, signs) are wider than a truck: step the cameras back */if(Math.abs(k-FITK)>1e-3||!loadedOnce){FITK=k;cam.near=Math.max(0.0005,0.05*k);viewFar=cam.far=Math.max(200,k*60);cam.updateProjectionMatrix();ctl.minDistance=0.02*k;view('front34');loadedOnce=true;}}
   if(faceRig)faceCloseup(); /* after the camera presets above, which would otherwise reset the view */
   const _sv=document.getElementById('seamv');if(truckOnly(id)&&_sv&&_sv.value&&!preview)seamView(_sv.value);
   if((/^(mug_|teacup_|dress_|pink_)/.test(id)||id.startsWith('lib:'))&&mode==='clay')document.getElementById('mats').click(); /* objects open in their real materials */
@@ -618,17 +830,20 @@ async function load(id,preview=null){
     activeId=id;partControls.inert=!!preview;
     if(preview){backOriginal.hidden=false;st.textContent+=' · Original unchanged';}
     else if(modelId&&entry.sha256){
-      activeAsset={source:gen?'generated':'library',id:modelId,title,sha256:entry.sha256};
+      activeAsset={source:gen?.source||(gen?'generated':'library'),id:modelId,title,sha256:entry.sha256};
       window.mfCorrections?.set(activeAsset);
     } else if(modelId)st.textContent+=' · Correction unavailable: could not verify this model’s version.';
-    rigButtons(preview?null:activeAsset,parsed);
+    rigButtons(preview?null:activeAsset,parsed);moveButtons();
     looks.attach(root,null,preview?null:activeAsset,{readOnly:preview?'This is an edited copy that is not accepted yet, so looks cannot be saved on it. Accept it as a version first, or Show before.':activeAsset?'':'This draft is not a saved library model, so looks can be tried here but not saved.'});
     if(!preview){let saved=null,savedPaint=null,savedChar=null;const a=activeAsset;
       if(a){try{const r=await fetch('/api/appearance?source='+encodeURIComponent(a.source)+'&modelId='+encodeURIComponent(a.id),{credentials:'same-origin'});if(r.ok){const L=(await r.json()).look;saved=L?.outfit||null;savedPaint=L?.paint||null;savedChar=L?.character||null;}}catch(e){}}
-      if(seq===loadSeq)paint.attach(root,{entry:LIBM[id]||null,asset:a,saved:savedPaint,title});
+      if(seq===loadSeq){paint.attach(root,{entry:LIBM[id]||null,asset:a,saved:savedPaint,title});wbp.colour=null;wbp.finish='';wbp.layer=null;if(wbp.open)wbpToggle(true);}
       if(seq===loadSeq)charPanel.attach(root,{clips:parsed.animations||[],asset:a,saved:savedChar,title:LIBM[id]?.title||title});
-      if(seq===loadSeq){await outfit.attach(root,{wardrobeUrl:WARDROBE[id]||null,closetUrl:CLOSET[id]||null,loader:new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),asset:a,saved});
-        const dressing=!document.getElementById('outfit').hidden;document.body.classList.toggle('dressing',dressing);if(dressing){const hd=document.querySelector('.mf-shell-head');const hs=hd&&getComputedStyle(hd).position;document.body.style.setProperty('--mf-pin-top',(hs==='sticky'||hs==='fixed')?hd.getBoundingClientRect().height+'px':'0px');size();fitPerson(root);}}}
+      if(seq===loadSeq){await outfit.attach(root,{wardrobeUrl:WARDROBE[id]||null,closetUrl:CLOSET[id]||null,sharedUrl:'/models/closet/shared.closet.json',loader:new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),asset:a,saved});
+        closetButton();const dressing=!document.getElementById('outfit').hidden;document.body.classList.toggle('dressing',dressing);if(dressing){const hd=document.querySelector('.mf-shell-head');const hs=hd&&getComputedStyle(hd).position;document.body.style.setProperty('--mf-pin-top',(hs==='sticky'||hs==='fixed')?hd.getBoundingClientRect().height+'px':'0px');size();fitPerson(root);}}}
+    if(seq===loadSeq)await touchup.attach(root,preview?null:activeAsset);   /* Touch up: saved Fix skin / Smooth / Fill hole versions go back on */
+    if(seq===loadSeq)twinBanner(preview?null:id,entry);
+    if(seq===loadSeq){st.dataset.info=st.textContent;await applyLight(lightFor(id));}
     return true;
   }catch(e){
     if(seq===loadSeq){
@@ -641,17 +856,50 @@ async function load(id,preview=null){
 /* Rig it (2026-11-28): one tap sends the model to the ModelForge server, which adds a skeleton and moves and keeps the
    result as a new version (the original stays as version 0, see Edit with instructions > Versions). Free: no GPU. */
 const rigBtn=document.getElementById('rigit'),rigFlip=document.getElementById('rigflip');
+/* Edgar 2026-11-30: an upload of a file that a layered library model is built from (his cohen_full13_talk.glb) has no body
+   rig and no layers. Say so on the view and open the layered model (moves, closet, paint per piece) from the same buttons. */
+function twinFor(id,entry){
+  if(!id||LIB_IDS[id]||!/^upload:/.test(id))return null;const name=LABELS[id]||id;
+  for(const [v,m] of Object.entries(LIBM)){const s=m.same_as;if(!s)continue;
+    if((entry?.fileSha&&(s.sha256||[]).includes(entry.fileSha))||(s.names||[]).some(r=>new RegExp(r,'i').test(name)))return {v,m};}
+  return null;
+}
+function twinBanner(id,entry){
+  document.getElementById('mf-twin')?.remove();closetBtn.onclick=closetOpen;const t=twinFor(id,entry);if(!t)return;
+  const go=()=>{const u=new URL(location.href);u.searchParams.delete('upload');window.history.replaceState(null,'',u);picker.value=t.v;picker.dispatchEvent(new Event('change'));};
+  const cv=document.getElementById('view'),box=cv.parentElement;if(getComputedStyle(box).position==='static')box.style.position='relative';
+  const b=document.createElement('div');b.id='mf-twin';b.setAttribute('role','status');
+  b.style.cssText='position:absolute;left:50%;bottom:64px;transform:translateX(-50%);z-index:30;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 130px);background:#fff;border:2px solid #e8590c;border-radius:6px;padding:6px 10px;box-shadow:0 2px 10px #0003;font:600 13px system-ui';
+  const tx=document.createElement('span');tx.textContent='This is your original upload: white hands, open eye corners and the torn chin, one piece with a face rig only (no walk, run, sit or closet).';
+  const bt=document.createElement('button');bt.type='button';bt.id='mf-twin-open';bt.textContent='Open fixed '+(t.m.short||t.m.title);bt.style.cssText='background:#e8590c;color:#fff;border:0;border-radius:6px;padding:8px 12px;font:700 14px system-ui;min-height:38px';bt.onclick=go;
+  b.append(tx,bt);box.appendChild(b);
+  /* Rig it and Closet open the layered model instead of staying grey */
+  for(const btn of [rigBtn,closetBtn]){btn.disabled=false;btn.title='Open '+t.m.title+': the same Cohen with body moves, layers and the closet';btn.onclick=go;}
+  st.textContent+=' · Body moves, layers and the closet are on the library model '+t.m.title+' (Open layered '+(t.m.short||'')+' on the view).';
+}
 function rigButtons(asset,parsed){
   const made=parsed?.scene?.userData?.rig?.made==='Rig it'||(parsed?.scenes||[]).some(s=>s.userData?.rig?.made==='Rig it'), moves=(parsed?.animations||[]).length;
-  rigBtn.hidden=!asset||!!moves; rigBtn.disabled=false; rigFlip.hidden=!asset||!made||!['humanoid','quadruped'].includes(parsed?.scene?.userData?.rig?.type);
+  rigBtn.disabled=!asset||!!moves; rigBtn.title=!asset?'Rig it works on saved library models and ModelForge builds. A private upload or a file opened from this device has to be added to the library first.':moves?'This model already has moves (see the Moves row). Rig it again from Edit with instructions > Versions if they are wrong.':'Add a skeleton and moves (people, four-legged animals, vehicle wheels and propellers). Runs on ModelForge for free and saves a new version; the original is kept.'; rigFlip.disabled=!asset||!made||!['humanoid','quadruped'].includes(parsed?.scene?.userData?.rig?.type);   /* greyed, never hidden: the menu stays the same on every model */
   rigBtn.onclick=()=>rigRun(asset,'Rig it'); rigFlip.onclick=()=>rigRun(asset,'Rig it, front and back swapped');
+  /* Animal to character (item 3): any saved model can ask; the server says plainly if it is not a four-legged animal */
+  const sb=document.getElementById('standup');if(sb){const person=!!parsed&&(()=>{let h=false;parsed.scene?.traverse(o=>{if(o.isBone&&/^upperarm\./.test(o.name))h=true;});return h;})();
+    sb.disabled=!asset||person;sb.title=!asset?'Make it a character works on saved library models, builds and uploads.':person?'This model is already rigged as a person.':'Animal to character: stand a four-legged animal up on its back legs and rig it as a person (walks on two legs, waves, talks, wears the dress room). Free, no GPU; saves a new version and keeps the original.';
+    sb.onclick=()=>rigRun(asset,'Make it a character');}
 }
 async function rigRun(asset,words){
-  if(!asset)return;rigBtn.disabled=rigFlip.disabled=true;const was=st.textContent;st.textContent='Rigging '+asset.title+'… (runs on ModelForge, no cost; big models take up to a minute)';
-  const post=async(p,b)=>{const r=await fetch(p,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-MF':'1'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j;};
+  if(!asset)return;rigBtn.disabled=rigFlip.disabled=true;const was=st.textContent;st.textContent=(/character/i.test(words)?'Standing '+asset.title+' up as a character… ':'Rigging '+asset.title+'… ')+'(runs on ModelForge, no cost; big models take up to a minute)';
+  const post=async(p,b)=>{const r=await fetch(p,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-MF':'1'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));if(!r.ok){const err=new Error(j.error||('HTTP '+r.status));err.status=r.status;err.body=j;throw err;}return j;};
+  const adoptSha=sha=>{if(!sha)return asset.sha256;asset.sha256=sha;if(activeAsset&&activeAsset.source===asset.source&&activeAsset.id===asset.id)activeAsset.sha256=sha;return sha;};
+  const refreshSha=async()=>{const r=await fetch('/api/corrections?'+new URLSearchParams({source:asset.source,modelId:asset.id}),{credentials:'same-origin',cache:'no-store'});const j=await r.json().catch(()=>({}));return adoptSha(j.model?.sha256);};
+  const postRig=async()=>{let body={source:asset.source,modelId:asset.id,sourceSha256:asset.sha256,instructions:words,requestId:crypto.randomUUID()};
+    try{return await post('/api/corrections',body);}
+    catch(e){if(e.status!==409||!/version changed|source changed|changed since/i.test(e.message||''))throw e;
+      st.textContent='The model version updated. Trying Rig it again on the current file…';
+      if(e.body?.currentSha256)adoptSha(e.body.currentSha256);else await refreshSha();
+      return await post('/api/corrections',{...body,sourceSha256:asset.sha256,requestId:crypto.randomUUID()});}};
   try{
-    const j=await post('/api/corrections',{source:asset.source,modelId:asset.id,sourceSha256:asset.sha256,instructions:words,requestId:crypto.randomUUID()}),c=j.correction,rep=c?.report||{};
-    if(c?.state!=='preview_ready'){st.textContent='Not rigged: '+((rep.notDone||[]).map(d=>d.reason).join(' ')||'nothing was changed.');rigBtn.disabled=rigFlip.disabled=false;return;}
+    const j=await postRig(),c=j.correction,rep=c?.report||{};
+    if(c?.state!=='preview_ready'){st.textContent='Not rigged: '+((rep.notDone||[]).map(d=>d.reason).join(' ')||'nothing was changed.');rigBtn.disabled=false;return;}
     if(rep.gatesPassed===false){const bad=(rep.checks||[]).filter(x=>x.pass===false).map(x=>x.name).join(', ');st.textContent='Rigged copy failed a check ('+bad+'), so it was not saved. Nothing changed.';rigBtn.disabled=rigFlip.disabled=false;return;}
     const a=await post('/api/corrections/accept',{id:c.id});
     try{sessionStorage.setItem('mf.rigged',JSON.stringify({id:asset.id,v:a.version,text:(rep.done||[]).map(d=>d.result).join(' '),notes:(rep.checks||[]).filter(x=>x.pass===null).map(x=>x.detail)}));}catch(e){}
@@ -669,8 +917,38 @@ let GROUPS={},loadedOnce=false,FITK=1;
 function groupName(o){let n=o.name||'';let p=o;while(p&&p!==root){if(/^wheel_[FR][LR]$/.test(p.name))return p.name;p=p.parent;}
   n=n.replace(/_[0-9a-f]{6}$/,'').replace(/_\d+$/,'');return n||'part';}
 function buildList(){const el=document.getElementById('parts');el.innerHTML='';for(const k of Object.keys(GROUPS).sort()){const d=document.createElement('div');d.dataset.k=k;d.innerHTML=`<span>${k}</span><span class="mono">${GROUPS[k].length}</span>`;d.onclick=()=>pick(k);el.appendChild(d);}}
+/* Only truly bare meshes (no map, no vertex colours, no unlit/basic shader, no tint) get a paintable standard material.
+   Textured or coloured models keep their own materials. Converting Cohen's unlit + vertex-colour clothes to MeshStandard
+   and stamping a grain map washed him out to clay grey (#596 regression, Edgar 2026-11-30 8:56 PM). */
+function materialAlreadyPainted(m, mesh){
+  if(!m||m===CLAY)return true;
+  if(m.map||m.normalMap||m.roughnessMap||m.emissiveMap||m.aoMap||m.metalnessMap)return true;
+  if(m.vertexColors||mesh.geometry?.attributes?.color)return true;
+  if(m.isMeshBasicMaterial||m.userData?.gltfExtensions?.KHR_materials_unlit)return true;
+  if(m.color&&!(m.color.r>0.99&&m.color.g>0.99&&m.color.b>0.99))return true;
+  return false;
+}
+function ensurePaintableBase(meshes){
+  for(const p of meshes){
+    const src0=p.userData.mat&&p.userData.mat!==CLAY?p.userData.mat:p.material;
+    if(!src0||src0===CLAY)continue;
+    const list=Array.isArray(src0)?src0:[src0];
+    if(list.some(m=>materialAlreadyPainted(m,p))){if(!p.userData.mat||p.userData.mat===CLAY)p.userData.mat=src0;continue;}
+    const base=new THREE.MeshStandardMaterial({color:0xc4b6a6,roughness:0.7,metalness:0,name:'paintable'});
+    p.material=Array.isArray(src0)?list.map(m=>m?base.clone():m):base;
+    p.userData.mat=p.material;
+  }
+}
 function setMode(m){mode=m;document.getElementById('clay').classList.toggle('on',m==='clay');document.getElementById('mats').classList.toggle('on',m==='mats');applyMode();}
 function applyMode(){for(const p of parts){p.material=mode==='clay'?CLAY:p.userData.mat;}   /* the picked part glows (looks overlay), so its own look stays visible */scene.traverse(o=>{if(o.material&&'wireframe' in o.material)o.material.wireframe=wire;});}
+/* badge layer: badge__ nodes (emblems, logos, brand script, grille badges, plate text). On by default; a game export removes them. */
+let showBadges=true;
+function isBadgeName(name){const n=(name||'').toLowerCase();if(n.startsWith('badge__'))return true;if(/decal_boss|livery_star|plate_(text|char|letter|digit|glyph)|licen[cs]e_text/.test(n))return true;const t=n.split(/[^a-z0-9]+/);return t.includes('script')||t.includes('emblem')||t.includes('logo')||t.includes('crest')||t.includes('marque')||t.includes('badge')||t.includes('badges');}
+function isBadgeObj(o){let p=o;while(p&&p!==root){if(isBadgeName(p.name))return true;p=p.parent;}return false;}
+function applyBadges(){const btn=document.getElementById('badges');if(!btn)return;let n=0,f350=false;if(root)root.traverse(o=>{if(/badges_c15/i.test(o.name||''))f350=true;});if(root)root.traverse(o=>{const grille=f350&&/^grille_[4-7]$/i.test(o.name||'');if(o.isMesh&&(isBadgeObj(o)||grille)){n++;o.visible=showBadges;}});
+  btn.disabled=!n;btn.classList.toggle('on',!!n&&showBadges);btn.setAttribute('aria-pressed',String(!!n&&showBadges));
+  btn.title=n?(showBadges?'Badges on. Click to hide emblems, logos, brand script and plate text.':'Badges hidden. Click to show them. A game export leaves this layer off.'):'This model has no badge layer';}
+document.getElementById('badges').onclick=()=>{if(document.getElementById('badges').disabled)return;showBadges=!showBadges;applyBadges();};
 function pick(k){sel=sel===k?null:k;showSel();looks.selectMeshes(sel?GROUPS[sel]:[]);}
 const ex=document.getElementById('ex'),ey=document.getElementById('ey'),ez=document.getElementById('ez'),es=document.getElementById('es');
 function showSel(){document.querySelectorAll('#parts div').forEach(d=>d.classList.toggle('sel',d.dataset.k===sel));document.getElementById('selname').textContent=sel||'Pick a part';
@@ -705,7 +983,7 @@ const vehiclePage=Object.freeze({gt40_g6:'gt40_g6_lod0',gt40_g5_real:'gt40_g5_lo
 /* Delete button: library models and your builds; files opened from this device or Uploads have nothing to delete */
 function delKey(v){if(!v)return null;if(LIB_IDS[v])return{key:LIB_IDS[v],from:'library',m:LIBM[v]};const j=v.replace(/~parts$/,'');if(/^job-/.test(j)&&GENERATED[j])return{key:j,from:'build',m:null};const lv=VIEWER[v];if(lv&&/^lib:/.test(lv)&&!/^lib:/.test(v))return{key:lv.slice(4),from:'library',m:null};return null;}
 const wbdel=document.getElementById('wbdel');
-function delShow(){wbdel.hidden=!delKey(picker.value);}
+function delShow(){wbdel.disabled=!delKey(picker.value);}
 wbdel.onclick=async()=>{
   const v=picker.value,k=delKey(v);if(!k||!window.mfRemove)return;
   const title=(LABELS[v]||k.key).replace(/ \((one piece, as built|in parts)\)$/,'');
@@ -726,6 +1004,7 @@ picker.onchange=()=>{
   load(id);
 };
 const tg=(id,fn)=>document.getElementById(id).onclick=fn;
+tg('toviewer',()=>{const h=document.getElementById('toviewer').dataset.href;if(h)location.href=h;});
 tg('clay',()=>setMode('clay'));
 tg('mats',()=>setMode('mats'));
 tg('wire',()=>{wire=!wire;document.getElementById('wire').classList.toggle('on',wire);applyMode();});
@@ -752,16 +1031,52 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{setTim
    so the animal stays in view and can still be turned and zoomed (Edgar 2026-11-29). */
 const _fol=window.__mfFol={bone:null,last:new THREE.Vector3(),rest:new THREE.Vector3(),now:new THREE.Vector3(),d:new THREE.Vector3()};
 window.__mfFollowReset=()=>{_fol.bone=null;if(!root)return;root.traverse(o=>{if(!_fol.bone&&o.isBone&&/^(hips|body|pelvis|root)$/i.test(o.name))_fol.bone=o;});if(_fol.bone){root.updateMatrixWorld(true);_fol.bone.getWorldPosition(_fol.rest);_fol.last.copy(_fol.rest);}};
-(function loop(){requestAnimationFrame(loop);const dt=clock.getDelta();charPanel.before();if(mixer)mixer.update(dt);charPanel.after(dt);
+let _life=null;const _real={light:null,shadow:null};let _realN=0;
+(function loop(){requestAnimationFrame(loop);const dt=clock.getDelta();charPanel.before();if(mixer){if(_life)_life.pre();mixer.update(dt);if(_life)_life.post(clock.elapsedTime);}charPanel.after(dt);if(_real.shadow&&root){_real.shadow.update();if(++_realN%30===0)_real.light?.scan();}
   if(_fol.bone&&mixer){root.updateMatrixWorld(true);_fol.bone.getWorldPosition(_fol.now);_fol.d.subVectors(_fol.now,_fol.last).multiplyScalar(Math.min(1,dt*4));if(_fol.d.lengthSq()>1e-10){ctl.target.add(_fol.d);cam.position.add(_fol.d);_fol.last.add(_fol.d);}}
   ctl.update();R.render(scene,cam);})();
-window.__mfView={camera:cam,controls:ctl,baseAspect:16/9,reset:()=>view('front34')}; // hosted app: phone controls (mf-mobile.js)
+const touchup=window.__mfTouchup=createTouchup({THREE,el:document.getElementById('touchup'),camera:cam,canvas:cv,controls:ctl,reload:()=>load(picker.value)});
+window.__mfView={camera:cam,controls:ctl,scene,baseAspect:16/9,reset:()=>view('front34')}; // hosted app: phone controls (mf-mobile.js)
 function faceCloseup(){if(!root)return;root.updateMatrixWorld(true);const rig=faceRigInfo(root),e=Object.values(findEyes(root,rig)).map(o=>o.getWorldPosition(new THREE.Vector3()));if(!e.length)return;
   const up=new THREE.Vector3(...(rig?.up||[0,1,0])).normalize(),fwd=new THREE.Vector3(...(rig?.right||[1,0,0])).cross(up).normalize(); /* face looks along right x up */
   const m=e[0].clone().add(e[e.length-1]).multiplyScalar(.5).addScaledVector(up,-0.03);ctl.target.copy(m);cam.up.set(0,1,0);
   cam.position.copy(m).addScaledVector(fwd,0.55).addScaledVector(new THREE.Vector3().crossVectors(up,fwd),0.12).addScaledVector(up,0.02);ctl.update();}
 document.getElementById('openfile').onclick=()=>document.getElementById('openfile-in').click();
 document.getElementById('openfile-in').onchange=async e=>{const f=e.target.files[0];if(!f)return;const v='local:'+f.name;URLS[v]=URL.createObjectURL(f);LABELS[v]=f.name+' (this device only)';GENERATED[v]={id:null,title:LABELS[v],category:'characters'};await addLibrary();picker.value=v;load(v);};
+/* Move to… and Add to library (Edgar 2026-11-30: "He's in uploads, so I can't even get him in the model library yet, but I
+   need to move him"). Uses the Models page's /api/categories store (PR #540): the file, versions and decisions do not change. */
+const moveBtn=document.getElementById('wbmove'),saveBtn=document.getElementById('wbsave');
+function moveKeyOf(v){if(!v)return null;if(LIB_IDS[v])return LIB_IDS[v];const g=GENERATED[v];if(!g?.id)return null;return g.source==='upload'?'up-'+g.id:/^job-/.test(v)?v.replace(/~parts$/,''):null;}
+function moveButtons(){const v=picker.value,k=moveKeyOf(v),local=/^local:/.test(v||''),up=GENERATED[v]?.source==='upload';
+  moveBtn.disabled=!k;saveBtn.disabled=!(local||up);
+  saveBtn.title=local?'This file is only on this device: save it to ModelForge (Uploads) and put it in the library':up?'Put this upload in a library category on the Models page (it leaves Your uploads)':'Already a library model or build';}
+async function moveDialog(v,{title,def}={}){
+  const k=moveKeyOf(v);if(!k)return null;let moves={};try{const r=await fetch('/api/categories',{cache:'no-cache'});if(r.ok)moves=(await r.json()).moves||{};}catch(e){}
+  const folders=[...new Set(Object.values(moves).map(m=>m.to).filter(t=>t?.startsWith('folder:')).map(t=>t.slice(7)))].sort();
+  const d=document.createElement('dialog');d.className='wb-move';d.style.cssText='border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);max-width:min(94vw,440px);padding:14px';
+  const cur=moves[k]?.to||'';
+  d.innerHTML='<h3 style="margin:0 0 6px"></h3><p class="note" style="margin:0 0 8px">Pick a category or a folder. The file itself does not change.</p><select style="width:100%;min-height:42px"></select><input type="text" placeholder="…or type a new folder (a / makes a sub-folder)" style="width:100%;box-sizing:border-box;margin-top:8px;min-height:40px;font:inherit;padding:6px 8px;border-radius:6px;border:1px solid var(--line);background:var(--chip);color:var(--ink)"><p class="note wbm-msg" style="min-height:1.2em;margin:6px 0"></p><div class="row" style="justify-content:flex-end"><button type="button" class="wbm-x">Cancel</button><button type="button" class="wbm-go" style="border-color:var(--accent);color:var(--accent);font-weight:600">Move</button></div>';
+  d.querySelector('h3').textContent=(title||'Move to…')+' '+(LABELS[v]||'');
+  const sel=d.querySelector('select'),add=(val,txt,grp)=>{const o=document.createElement('option');o.value=val;o.textContent=txt;(grp||sel).appendChild(o);return o;};
+  const g1=document.createElement('optgroup');g1.label='Categories';sel.appendChild(g1);for(const c of WB_CATS)add(c.id,c.label,g1);add('creatures','Creatures',g1);
+  if(folders.length){const g2=document.createElement('optgroup');g2.label='Folders';sel.appendChild(g2);for(const f of folders)add('folder:'+f,f,g2);}
+  if(!/^up-/.test(k)||cur)add('auto','Back to its automatic category');
+  sel.value=cur||def||'characters';document.body.appendChild(d);d.showModal();
+  return await new Promise(done=>{const msg=d.querySelector('.wbm-msg');d.querySelector('.wbm-x').onclick=()=>{d.close();d.remove();done(null);};
+    d.querySelector('.wbm-go').onclick=async()=>{const typed=d.querySelector('input').value.trim(),to=typed?'folder:'+typed:sel.value;msg.textContent='Moving…';
+      try{const r=await fetch('/api/categories/move',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-MF':'1'},body:JSON.stringify({key:k,to,titles:{[k]:String(LABELS[v]||k).replace(/ \((private upload|this device only)\)$/,'').replace(/\.glb$/i,'')}})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));
+        d.close();d.remove();st.textContent='Moved to '+(to==='auto'?'its automatic category':typed||sel.selectedOptions[0]?.textContent||to)+'. It shows there on the Models page.';done(to);}catch(e){msg.textContent='Not moved: '+e.message;}};});
+}
+moveBtn.onclick=()=>moveDialog(picker.value);
+saveBtn.onclick=async()=>{const v=picker.value;
+  if(/^local:/.test(v)){saveBtn.disabled=true;st.textContent='Saving '+LABELS[v]+' to ModelForge…';
+    try{const blob=await (await fetch(URLS[v])).blob(),name=v.slice(6);const r=await fetch('/api/uploads',{method:'POST',credentials:'same-origin',headers:{'X-MF':'1','X-Filename':encodeURIComponent(name),'Content-Type':'model/gltf-binary'},body:blob});const j=await r.json().catch(()=>({}));if(!r.ok||!j.name)throw new Error(j.error||('HTTP '+r.status));
+      const nv='upload:'+j.name;URLS[nv]='/api/uploads/file?name='+encodeURIComponent(j.name);LABELS[nv]=name+' (private upload)';GENERATED[nv]={id:j.name,source:'upload',title:LABELS[nv],category:'characters'};
+      const o=document.createElement('option');o.value=nv;o.textContent=LABELS[nv];picker.appendChild(o);picker.value=nv;const url=new URL(location.href);url.searchParams.delete('model');url.searchParams.set('upload',j.name);history.replaceState(null,'',url);
+      await load(nv);moveButtons();await moveDialog(nv,{title:'Add to library:',def:'characters'});}
+    catch(e){st.textContent='Not saved: '+e.message;saveBtn.disabled=false;}return;}
+  await moveDialog(v,{title:'Add to library:',def:'characters'});};
+picker.addEventListener('change',()=>setTimeout(moveButtons,0));
 size();await addLibrary();
 const _up=new URLSearchParams(location.search).get('upload');
 const REPLACED={'lib:cohen_avatar_v3':'lib:cohen_avatar_v6','lib:cohen_avatar_v4':'lib:cohen_avatar_v6','lib:cohen_avatar_v5':'lib:cohen_avatar_v6'};   /* old links to an archived version open the newest one */
@@ -777,4 +1092,6 @@ else {
     picker.value=chosen||([...picker.options].some(o=>o.value==='candidate_c15')?'candidate_c15':[...picker.options].find(o=>!o.disabled)?.value||'');delShow();const reqView=new URLSearchParams(location.search).get('view');Promise.resolve(load(picker.value)).then(()=>{if(reqView&&['front34','side','front','rear','top'].includes(reqView))view(reqView);}); /* ?view=side etc. opens that view */
   }
 }
+if(new URLSearchParams(location.search).get('add')==='1'&&!saveBtn.disabled)saveBtn.click();   /* Uploads › Add to library */
+else moveButtons();
 </script>

@@ -682,8 +682,8 @@ if KIT:
         add('kit_livery_doors', build_livery_doors(), 'paint_livery_white', kit)
         add('kit_livery_roof', build_livery_roof(), 'paint_livery_white', kit)
         lt, gd, rg, tk = build_livery_marks()
-        add('kit_livery_lettering', lt, 'paint_livery_black', kit); add('kit_livery_star', gd, 'paint_livery_gold', kit)
-        add('kit_livery_star_ring', rg, 'paint_livery_black', kit); add('kit_livery_lettering_trunk', tk, 'paint_livery_white', kit)
+        add('kit_livery_lettering', lt, 'paint_livery_black', kit); add('badge__emblem__kit_livery_star', gd, 'paint_livery_gold', kit)
+        add('badge__emblem__kit_livery_star_ring', rg, 'paint_livery_black', kit); add('kit_livery_lettering_trunk', tk, 'paint_livery_white', kit)
 
 for nm, (x, y, z), side in (('wheel_front_l', S['wheel_front'], -1), ('wheel_front_r', S['wheel_front'], 1),
                              ('wheel_rear_l', S['wheel_rear'], -1), ('wheel_rear_r', S['wheel_rear'], 1)):

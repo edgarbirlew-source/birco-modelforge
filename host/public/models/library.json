@@ -380,6 +380,134 @@
    }
   },
   {
+   "id": "cohen_talk_v1",
+   "use": "viewer",
+   "short": "Cohen",
+   "same_as": {
+    "note": "Uploads of the file this model is built from (by sha256 or file name) show an Open layered Cohen button in the Workbench",
+    "sha256": [
+     "59c556f10cd7236fefa5e02871a4828fa870788408656317ed0eef54b24efc25"
+    ],
+    "names": [
+     "cohen_full13"
+    ]
+   },
+   "title": "Cohen (fixed: hands, eyes, chin) · layers, all moves, voice",
+   "date": "2026-11-30",
+   "glb": "data/cohen_talk_v1.glb",
+   "sha256": "1e733dd8c063d588c09325f1e03d8f61260f127f8b70dadf2bb5d336ebf94ce7",
+   "closet": "closet/cohen_talk_v1.closet.json",
+   "thumb": "img/cohen_talk_v1.jpg",
+   "photos": [
+    "img/cohen_talk_v1.jpg"
+   ],
+   "summary": "The approved talking Cohen (v7 face, ears13; blink, smile and the spoken line) on the 47-bone rig of Cohen in layers, so he also walks, runs, sits, cheers, points and does a back flip and a jump (new Flip and Jump moves under More moves). The head, eyes and mouth follow the head bone only, so his talking and ears are unchanged when he moves; Talk moves his mouth and Idle blinks. Touch-ups (Edgar 2026-11-30): his hands now match his face skin, the eye openings are closed behind the eyes (no see-through corners), and the torn neck patches under his chin are replaced by a smooth neck. Hair and headwear (Edgar 2026-11-30): the base is a bald Cohen with a clean scalp; his own hair is a separate Parts layer you can paint or hide, and the Closet hair picker swaps it for None (bald), a buzz cut, a knit beanie with a fold-up cuff, or a six-panel cap with a button and curved bill, all made on his bald head. Glasses and sunglasses are made for his face (rims, bridge, nose pads, clear or tinted lenses, arms to his ears). Closet also has hoodie or T-shirt, long-sleeve or tank, shorts or trousers, sneakers, high-tops or boots; every piece takes any colour. Hoodie (Edgar 2026-11-30 12:29): 36 holes closed, the neck kept inside the collar, shown from both sides, and a coarse lining inside so slits and the folds that open in Cheer show the hoodie's colour when painted. Fix it on this layered model says plainly that it cannot reshape it here and files the request for the builder. Legs and shoulder (Edgar 2026-11-30 9:37): the leg skin is smooth point colour (grey and pale photo patches filled from the skin around them) on a lightly smoothed surface, shown from both sides so the under-body no longer shows through; the shoulder weights are mirrored left to right and blended, so the right shoulder moves like the left.",
+   "source": "Body and face: owner-review/cohen-ears9/cohen_full13_talking.glb (PR #535). Rig, moves and closet pieces: cohen_layers_v1. Weights copied from cohen_layers_v1 by nearest point; Flip made by tools/build_cohen_talk.py.",
+   "checks": [
+    [
+     "498,572 triangles (under the 500,000 full-detail cap): the approved full13 talking body with Edgar's 2026-11-30 touch-ups (hands matched to his face skin, eye sockets closed, smooth neck, smooth leg skin with even thigh tone, shoulders' skin weights matched), a bald base head with his own hair as its own layer, and the hoodie's holes closed with a lining (round 4: even neck and nape, the collar's inside, an even hoodie for paint, the shorts' hem nearer his legs); 1.50 m tall, 47-bone rig of Cohen in layers. The GLB is about 12 MB: the original meshes, face shapes and texture are read from owner-review/cohen-ears9/cohen_full13_talking.glb (checked unchanged by sha256). Closet hair, hats and glasses are separate files under closet/cohen_talk_v1/",
+     true
+    ],
+    [
+     "Moves: cheer, idle, interact, point, run, sit, talk, walk and the new flip and jump; face clips blink, smile and talk_spoken_line kept",
+     true
+    ],
+    [
+     "Head, eyes and inside of the mouth follow the head bone only (talking and ears unchanged when he moves)",
+     true
+    ],
+    [
+     "Full-detail character (use: viewer; Edgar 2026-11-30 chose a separate, higher triangle limit for full-detail characters: 500,000, all other characters keep 300,000). About 41 MB to load on a phone; Bald is his own hair pushed onto the skull and painted skin, so the head stays a little rounder than a shaved head; hair pieces were made for the v4 head and are fitted to the v7 head in the browser",
+     null
+    ],
+    [
+     "Look review (Edgar)",
+     null
+    ],
+    [
+     "Game copy: not in any game",
+     null
+    ]
+   ],
+   "kind": "character",
+   "category": "people",
+   "rig": {
+    "armature": "cohen_avatar_rig",
+    "bones": [
+     "hips",
+     "spine",
+     "chest",
+     "neck",
+     "head",
+     "upperarm.L",
+     "forearm.L",
+     "hand.L",
+     "thumb1.L",
+     "thumb2.L",
+     "thumb3.L",
+     "index1.L",
+     "index2.L",
+     "index3.L",
+     "middle1.L",
+     "middle2.L",
+     "middle3.L",
+     "ring1.L",
+     "ring2.L",
+     "ring3.L",
+     "pinky1.L",
+     "pinky2.L",
+     "pinky3.L",
+     "upperarm.R",
+     "forearm.R",
+     "hand.R",
+     "thumb1.R",
+     "thumb2.R",
+     "thumb3.R",
+     "index1.R",
+     "index2.R",
+     "index3.R",
+     "middle1.R",
+     "middle2.R",
+     "middle3.R",
+     "ring1.R",
+     "ring2.R",
+     "ring3.R",
+     "pinky1.R",
+     "pinky2.R",
+     "pinky3.R",
+     "thigh.L",
+     "shin.L",
+     "foot.L",
+     "thigh.R",
+     "shin.R",
+     "foot.R"
+    ],
+    "clips": [
+     "cheer",
+     "idle",
+     "interact",
+     "point",
+     "run",
+     "sit",
+     "talk",
+     "walk",
+     "flip",
+     "jump"
+    ]
+   },
+   "layers": [
+    "body",
+    "hands",
+    "hair",
+    "top",
+    "bottoms",
+    "shoes",
+    "acc"
+   ]
+  },
+  {"id": "cohen_talk_v2", "use": "viewer", "short": "Cohen", "title": "Cohen v2 · new body (his head, clean kid body, tank top and shorts)", "date": "2026-12-01", "glb": "data/cohen_talk_v2.glb", "sha256": "4ba2f83a9c16f0fa9fa9d730fa5ca20d7a44b258bb75020a25b1dd2ea240fbc0", "closet": "closet/cohen_talk_v2.closet.json", "thumb": "img/cohen_talk_v2.jpg", "photos": ["img/cohen_talk_v2.jpg"], "summary": "Cohen with a rebuilt body (Edgar 2026-12-01 \"Yes, rebuild Cohen's body below the head\"): his scanned head and face (talking, blink, smile), eyes, mouth, own hair, hands, rig and all moves are kept from cohen_talk_v1; everything below his head is a clean kid base body (MakeHuman CC0 base mesh aged to 12 and slimmed, scaled to his rig, skinned with MakeHuman's own weights on his 47 bones), one even skin tone on arms, legs and torso, the neck fitted into his head's lower edge, with a fitted tank top and shorts made from the body itself. cohen_talk_v1 (the photo-scan body in his hoodie) is unchanged.", "source": "tools/build_cohen_talk.py with COHEN_V2=1 (tools/cohen_body_v2.py). Body: MakeHuman base.obj, caucasian-male-child/young and universal-male-*-averagemuscle-minweight targets, default_weights.mhw (makehumancommunity/makehuman, CC0, September 2020, Data Collection AB, Joel Palmius, Jonas Hauquier).", "kind": "character", "category": "people", "rig": {"armature": "cohen_avatar_rig", "bones": ["hips", "spine", "chest", "neck", "head", "upperarm.L", "forearm.L", "hand.L", "thumb1.L", "thumb2.L", "thumb3.L", "index1.L", "index2.L", "index3.L", "middle1.L", "middle2.L", "middle3.L", "ring1.L", "ring2.L", "ring3.L", "pinky1.L", "pinky2.L", "pinky3.L", "upperarm.R", "forearm.R", "hand.R", "thumb1.R", "thumb2.R", "thumb3.R", "index1.R", "index2.R", "index3.R", "middle1.R", "middle2.R", "middle3.R", "ring1.R", "ring2.R", "ring3.R", "pinky1.R", "pinky2.R", "pinky3.R", "thigh.L", "shin.L", "foot.L", "thigh.R", "shin.R", "foot.R"], "clips": ["cheer", "idle", "interact", "point", "run", "sit", "talk", "walk", "flip", "jump"]}, "layers": ["body", "hands", "hair", "top", "bottoms", "shoes", "acc"], "checks": [["352,118 triangles drawn (under the 500,000 full-detail cap): his scanned head, eyes, mouth, own hair and hands from cohen_talk_v1, a new MakeHuman kid body (34,385), the fitted tank top (9,724) and shorts (5,844), the sneakers", true], ["Moves: cheer, idle, interact, point, run, sit, talk, walk and the new flip and jump; face clips blink, smile and talk_spoken_line kept", true], ["Head, eyes and inside of the mouth follow the head bone only (talking and ears unchanged when he moves)", true], ["Below the neck is new: nothing of the scanned hoodie body is drawn; the head's torn bottom band (2,804 triangles under the jaw line and at the nape, not the face) is left out and its last 2.5 cm fades to the new neck's colour", true], ["Full-detail character (use: viewer; Edgar 2026-11-30 chose a separate, higher triangle limit for full-detail characters: 500,000, all other characters keep 300,000). About 41 MB to load on a phone; Bald is his own hair pushed onto the skull and painted skin, so the head stays a little rounder than a shaved head; hair pieces were made for the v4 head and are fitted to the v7 head in the browser", null], ["Look review (Edgar)", null], ["Game copy: not in any game", null]]},
+  {"id": "cohen_full13_talk_fixed", "fixed_copy_of": {"note": "A fixed copy of Edgar's upload cohen_full13_talk.glb (the upload itself stays the original); the upload shows a This file, fixed button on /models/", "names": ["cohen_full13_talk"], "sha256": ["dfe311e97adb3136487a670d74b8f62ec066333de0049143593131bb1d14af41"]}, "title": "cohen_full13_talk, fixed (your upload: hands, eyes, chin)", "date": "2026-11-30", "glb": "data/cohen_full13_talk_fixed.glb", "sha256": "e7ca4934d58ca7bdaa827034782448f68e3b0979ef480d4216f6c8a3b24c56a8", "thumb": "img/cohen_full13_talk_fixed.jpg", "photos": ["img/cohen_full13_talk_fixed.jpg"], "summary": "Your upload cohen_full13_talk.glb with the same three fixes as the layered Cohen: the hands (plain white, no colour at all) now have his face skin tone, each eye opening is closed with a recessed socket that follows blink, smile and talk, and the three torn neck patches under the chin are replaced by a smooth neck from the head's lower edge. It is still one piece with face clips only (blink, smile, talk_spoken_line); for walking, running, sitting, the closet, Say and Touch up open the fixed layered Cohen.", "source": "Made by tools/fix_cohen_upload.py from the upload (sha256 dfe311e9…, kept unchanged in Uploads). The picture is read from owner-review/cohen-ears9/cohen_full13_talking.glb (the same image, checked byte for byte).", "checks": [["175,966 triangles, 1.50 m, face clips blink, smile and talk_spoken_line kept; eye sockets carry all 28 face shapes", true], ["Hands: hand material given his face skin tone (was plain white)", true], ["Neck: top__neckskin, body__base__neck and body__base_1__neck left out, smooth neck added", true], ["One piece, no body rig and no layers (the upload as built); the layered Cohen has the moves and the closet", null], ["Look review (Edgar)", null], ["Game copy: not in any game", null]], "kind": "character", "category": "people"},
+  {
    "id": "cohen_avatar_v6",
    "title": "Cohen photo avatar (newest, v6)",
    "date": "2026-11-28",
@@ -1048,7 +1176,7 @@
    "title": "Police Interceptor",
    "date": "2026-11-26",
    "glb": "data/ccc_police_v5.glb",
-   "sha256": "567d5759ad30d2cd13688f22e91135f0b773b158e152ee2ba026db0c3fded5f7",
+   "sha256": "2682bc19d00aa456942b1e503074333bb16774f409af7c0a1368be3e7ee5e84d",
    "thumb": "img/ccc_police_v4.jpg",
    "photos": [
     "img/ccc_police_v4.jpg",
@@ -1456,7 +1584,7 @@
    "title": "Edgar's Dually",
    "date": "2026-11-28",
    "glb": "data/ccc_dually_game.glb",
-   "sha256": "a6d32f953ad463369fd8893f7a5a8ac7c9f6d1beecea68c437050886aafc19a1",
+   "sha256": "87627db153e62d11a8706bdb181c1385eb456984aa7874edb19a3d221c4c92f6",
    "thumb": "img/ccc_dually_game.jpg",
    "photos": [
     "img/ccc_dually_game.jpg",
@@ -3053,7 +3181,7 @@
     ]
    ],
    "kind": "scenery",
-   "category": "world",
+   "category": "trees",
    "date": "2026-11-27",
    "sha256": "c38951e41542f0cd4825589bb501eff28fa9f252d4310a9d1420ee493cc601d2"
   },
@@ -3957,7 +4085,7 @@
    "title": "Mercury Comet two-door v3.3 (year provisional)",
    "date": "2026-11-29",
    "glb": "data/comet63_v3_3.glb",
-   "sha256": "de50a308f6fcc11d6210ee9a406c7c547365fc977bd9ce54db96144b15e1aced",
+   "sha256": "ce97f83e20de7f5744c8d42a2d3cab839a35f35d053013f2c1d9931fbefa40ff",
    "thumb": "img/comet63_v3_3.jpg",
    "photos": [
     "img/comet63_v3_3_views.jpg",
@@ -4008,7 +4136,7 @@
    "title": "Mercury Comet two-door v3.4 review (year provisional)",
    "date": "2026-11-29",
    "glb": "data/comet63_v3_4.glb",
-   "sha256": "0ec73ae62f4eb4783c728b286cead2aaf5b2540716edc3b374d14f532fdb23b2",
+   "sha256": "22b142a6b1fe54a140e6e4bed8b23e27ac9f2f4d722620c882894f58261f15cc",
    "thumb": "img/comet63_v3_4.jpg",
    "photos": [
     "img/comet63_v3_4_views.jpg",
@@ -4104,7 +4232,7 @@
    "use": "viewer",
    "game_glb": "data/gt3rs_v7_game.glb"
   },
-  {"id": "ccc_police_v6", "title": "Police Interceptor v6 (trunk + bumper lines)", "date": "2026-11-29", "glb": "data/ccc_police_v6.glb", "sha256": "a85fd07ec45849458b3e6a052404a9d467a932c9dff050f6b8cf26c53e3fda84", "thumb": "img/ccc_police_v6.jpg", "photos": ["img/ccc_police_v6.jpg", "img/ccc_police_v6_rear_views.jpg", "img/ccc_police_v4_views.jpg", "img/ccc_police_v6_rear_before_after.jpg"], "summary": "Candidate (not in the game). Police Interceptor (ccc_police_v5) with real rear shut lines, Edgar 2026-11-29 (\"most of the vehicles are missing the trunk lines and the bumper lines on the back\"): deck-lid seam behind the back glass, down both sides and across above the black tail panel, plus the rear bumper fascia break round the tail at 56 cm. The old thin black tubes on the deck (invisible on black paint) were removed. Lines are grooves 5.5 mm wide and 12 mm deep cut into the paint shell with a near-black floor (material shut_gap), so they read as real gaps from any angle and on any paint colour. Everything else is the unchanged ccc_police_v5 file; ccc_police_v5 stays the approved version and the rollback. Front-view photo in this entry is of ccc_police_v5 (front unchanged).", "source": "tools/vehicles/rear_seams.py on data/ccc_police_v5.glb with spec tools/vehicles/rear_seams_specs/ccc_police_v5.json (paths are sections of the car's own paint shell, so the method works on any body). Report evidence/rear_seams/ccc_police_v5.json.", "checks": [["Only the rear changed: same nodes, wheels, materials (+ shut_gap) and extensions as ccc_police_v5", true], ["Paint shell faces added by the cuts: 5,118", true], ["Close-up self-check at rear 3/4, straight rear and high rear: clean grooves, no torn or dashed cuts", true], ["Release review 2026-11-29 (release-reviews branch, reviews/20261129T155635Z-rear-seams): Claude ready 7/10, Gemini fix first 6/10, OpenAI ready 9/10: release (2 of 3)", true], ["Owner look review", null], ["Game copy: not made; the game keeps ccc_police_v5 until Edgar approves this one", null]], "kind": "vehicle", "category": "vehicles"},
+  {"id": "ccc_police_v6", "title": "Police Interceptor v6 (trunk + bumper lines)", "date": "2026-11-29", "glb": "data/ccc_police_v6.glb", "sha256": "5e6327378016b143dbae805135509a3cd232ea8026f7ebc615cbb04e2827f1cd", "thumb": "img/ccc_police_v6.jpg", "photos": ["img/ccc_police_v6.jpg", "img/ccc_police_v6_rear_views.jpg", "img/ccc_police_v4_views.jpg", "img/ccc_police_v6_rear_before_after.jpg"], "summary": "Candidate (not in the game). Police Interceptor (ccc_police_v5) with real rear shut lines, Edgar 2026-11-29 (\"most of the vehicles are missing the trunk lines and the bumper lines on the back\"): deck-lid seam behind the back glass, down both sides and across above the black tail panel, plus the rear bumper fascia break round the tail at 56 cm. The old thin black tubes on the deck (invisible on black paint) were removed. Lines are grooves 5.5 mm wide and 12 mm deep cut into the paint shell with a near-black floor (material shut_gap), so they read as real gaps from any angle and on any paint colour. Everything else is the unchanged ccc_police_v5 file; ccc_police_v5 stays the approved version and the rollback. Front-view photo in this entry is of ccc_police_v5 (front unchanged).", "source": "tools/vehicles/rear_seams.py on data/ccc_police_v5.glb with spec tools/vehicles/rear_seams_specs/ccc_police_v5.json (paths are sections of the car's own paint shell, so the method works on any body). Report evidence/rear_seams/ccc_police_v5.json.", "checks": [["Only the rear changed: same nodes, wheels, materials (+ shut_gap) and extensions as ccc_police_v5", true], ["Paint shell faces added by the cuts: 5,118", true], ["Close-up self-check at rear 3/4, straight rear and high rear: clean grooves, no torn or dashed cuts", true], ["Release review 2026-11-29 (release-reviews branch, reviews/20261129T155635Z-rear-seams): Claude ready 7/10, Gemini fix first 6/10, OpenAI ready 9/10: release (2 of 3)", true], ["Owner look review", null], ["Game copy: not made; the game keeps ccc_police_v5 until Edgar approves this one", null]], "kind": "vehicle", "category": "vehicles"},
   {"id": "ccc_mopar_v4", "title": "'70 Muscle Coupe v4 (trunk + bumper lines)", "date": "2026-11-29", "glb": "data/ccc_mopar_v4.glb", "sha256": "ebb66ff9a460e2a5523cc7344b4aa1599964c17c192c5dd3b3adfae4c375ffb6", "thumb": "img/ccc_mopar_v4.jpg", "photos": ["img/ccc_mopar_v4.jpg", "img/ccc_mopar_v4_rear_views.jpg", "img/ccc_mopar_v2_views.jpg", "img/ccc_mopar_v4_rear_before_after.jpg"], "summary": "Candidate (not in the game). '70 Muscle Coupe (ccc_mopar_v3) with real rear shut lines, Edgar 2026-11-29 (\"most of the vehicles are missing the trunk lines and the bumper lines on the back\"): deck-lid seam cut as a real groove (it was a thin tube laid on the paint), plus the tail-panel break just above the chrome bumper. The old deck tubes were removed. Lines are grooves 5.5 mm wide and 12 mm deep cut into the paint shell with a near-black floor (material shut_gap), so they read as real gaps from any angle and on any paint colour. Everything else is the unchanged ccc_mopar_v3 file; ccc_mopar_v3 stays the approved version and the rollback. Front-view photo in this entry is of ccc_mopar_v3 (front unchanged).", "source": "tools/vehicles/rear_seams.py on data/ccc_mopar_v3.glb with spec tools/vehicles/rear_seams_specs/ccc_mopar_v3.json (paths are sections of the car's own paint shell, so the method works on any body). Report evidence/rear_seams/ccc_mopar_v3.json.", "checks": [["Only the rear changed: same nodes, wheels, materials (+ shut_gap) and extensions as ccc_mopar_v3", true], ["Paint shell faces added by the cuts: 6,473", true], ["Close-up self-check at rear 3/4, straight rear and high rear: clean grooves, no torn or dashed cuts", true], ["Release review 2026-11-29 (release-reviews branch, reviews/20261129T155635Z-rear-seams): Claude ready 8/10, Gemini ready 10/10, OpenAI ready 9/10: release (3 of 3)", true], ["Owner look review", null], ["Game copy: not made; the game keeps ccc_mopar_v3 until Edgar approves this one", null]], "kind": "vehicle", "category": "vehicles", "use": "viewer"},
   {"id": "ccc_fastback70_v3", "title": "'70 Fastback v3 (trunk + bumper lines)", "date": "2026-11-29", "glb": "data/ccc_fastback70_v3.glb", "sha256": "c3b3093dd165f70dde60a05fcfcd0c512263a4111dc4fc0493b337a3103de52b", "thumb": "img/ccc_fastback70_v3.jpg", "photos": ["img/ccc_fastback70_v3.jpg", "img/ccc_fastback70_v3_rear_views.jpg", "img/ccc_fastback70_v2_views.jpg", "img/ccc_fastback70_v3_rear_before_after.jpg"], "summary": "Candidate (not in the game). '70 Fastback (ccc_fastback70_v2) with real rear shut lines, Edgar 2026-11-29 (\"most of the vehicles are missing the trunk lines and the bumper lines on the back\"): deck-lid seam cut as a real groove (was a thin tube), plus the valance break under the chrome bumper. The old deck tubes were removed. Lines are grooves 5.5 mm wide and 12 mm deep cut into the paint shell with a near-black floor (material shut_gap), so they read as real gaps from any angle and on any paint colour. Everything else is the unchanged ccc_fastback70_v2 file; ccc_fastback70_v2 stays the approved version and the rollback. Front-view photo in this entry is of ccc_fastback70_v2 (front unchanged).", "source": "tools/vehicles/rear_seams.py on data/ccc_fastback70_v2.glb with spec tools/vehicles/rear_seams_specs/ccc_fastback70_v2.json (paths are sections of the car's own paint shell, so the method works on any body). Report evidence/rear_seams/ccc_fastback70_v2.json.", "checks": [["Only the rear changed: same nodes, wheels, materials (+ shut_gap) and extensions as ccc_fastback70_v2", true], ["Paint shell faces added by the cuts: 5,398", true], ["Close-up self-check at rear 3/4, straight rear and high rear: clean grooves, no torn or dashed cuts", true], ["Release review 2026-11-29 (release-reviews branch, reviews/20261129T160445Z-rear-seams-2): Claude ready 8/10, Gemini ready 9/10, OpenAI ready 9/10: release (3 of 3)", true], ["Owner look review", null], ["Game copy: not made; the game keeps ccc_fastback70_v2 until Edgar approves this one", null]], "kind": "vehicle", "category": "vehicles", "use": "viewer"}
  ],
@@ -4128,6 +4256,18 @@
   {
    "id": "buildings",
    "label": "Buildings"
+  },
+  {
+   "id": "building-materials",
+   "label": "Building materials"
+  },
+  {
+   "id": "trees",
+   "label": "Trees"
+  },
+  {
+   "id": "street-furniture",
+   "label": "Street furniture"
   },
   {
    "id": "objects",

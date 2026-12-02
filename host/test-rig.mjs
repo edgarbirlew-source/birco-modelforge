@@ -1,7 +1,7 @@
 // Rig it: a person, a four-legged animal, a car and a non-riggable model from the library, rigged and read back.
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { rigModel, isRigRequest, wantsFlip } from './rig.mjs';
+import { rigModel, isRigRequest, wantsFlip, standUp, isStandRequest } from './rig.mjs';
 import { readGLB } from './edit-engine.mjs';
 const lib = JSON.parse(readFileSync(new URL('./public/models/library.json', import.meta.url)));
 const file = id => readFileSync(new URL('./public/models/' + (lib.models.find(m => m.id === id)?.glb || 'data/' + id + '.glb'), import.meta.url)); // archived models keep their file
@@ -37,5 +37,17 @@ assert.notEqual(a.facing, b.facing);
   assert.deepEqual(q.clips, ['Idle', 'Walk', 'Run', 'Sit', 'Lay', 'Jog', 'Jump', 'Swim', 'Combat', 'Hit', 'Recovery']); assert.ok(q.checks.every(c => c.pass !== false)); assert.deepEqual(q.sockets, []);
   const forced = await rigModel(file('elk_v2'), { kind: 'scenery', as: 'quadruped' }); assert.equal(forced.type, 'quadruped', 'as overrides the kind');
   console.log('ok auto-rig extended: person', HX.length, 'clips + 2 hand sockets; four-legged', q.clips.length, 'clips');
+}
+{ // animal to character (Edgar 2026-11-30, item 3): stood up on its back legs and rigged as a person
+  assert.ok(isStandRequest('Make it a character') && isStandRequest('stand it up') && isStandRequest('animal to character') && !isStandRequest('Rig it') && !isRigRequest('Make it a character'));
+  for (const id of ['elk_v2', 'cr2_black_bear_v4']) {   // unrigged, and rigged with four-legged moves (those are replaced)
+    const r = await standUp(file(id), { title: id });
+    assert.equal(r.changed, true, id + ': ' + JSON.stringify(r.notDone)); assert.equal(r.type, 'humanoid');
+    assert.ok(r.checks.every(c => c.pass !== false), id + ': ' + JSON.stringify(r.checks.filter(c => c.pass === false)));
+    assert.ok(r.clips.includes('Walk') && r.clips.includes('Wave') && r.bones.includes('upperarm.L') && r.bones.includes('thigh.R'), id + ' person moves and bones');
+    const re = await readGLB(r.bytes); assert.equal(re.json.skins.length, 1);
+  }
+  const p = await standUp(file('cohen_avatar_v3'), {}); assert.equal(p.changed, false); assert.match(p.notDone[0].reason, /already stands upright/);
+  console.log('ok animal to character: elk and black bear stand up as people');
 }
 console.log('rig tests passed');

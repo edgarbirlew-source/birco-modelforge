@@ -128,7 +128,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 </div>
 <dialog id="dlg"><div id="dlgin"></div><div class="row" style="justify-content:flex-end"><button type="button" id="dlgx">Close</button></div></dialog>
 
-<link rel="stylesheet" href="/mf-mobile.css?v=20261123"><script src="/mf-mobile.js?v=20261129g" defer></script><script src="/mf-shell.js?v=20261129" defer></script>
+<link rel="stylesheet" href="/mf-mobile.css?v=20261123"><script src="/mf-mobile.js?v=20261130u" defer></script><script src="/mf-shell.js?v=20261129" defer></script>
 <script>/* report page errors to the server log and on screen, so a phone-only failure is never silent */(function () {
   var n = 0; function rep(m) { m = String(m).slice(0, 500); var l = document.getElementById('count');
     if (l && !window.__mfAnimalsReady) l.innerHTML = '<span class="bad">The page hit a problem: ' + m.replace(/[&<>"']/g, '') + '. It was reported, and a reload may fix it.</span>';
@@ -138,5 +138,19 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 })();</script>
 <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
 <script src="/mf-switcher.js?v=20261129"></script>
+<script src="/mf-dock.js?v=20261130a"></script>
+<script>/* Options float on the 3D view (Edgar 2026-11-30): the tool tabs are buttons on the viewer and each opens over the
+   view in a see-through tray, so the animal changes in sight while you pick. */
+window.mfWhen(()=>{const v=document.getElementById('view');return v&&v.querySelector('canvas')&&document.getElementById('tabs')&&v;},view=>{
+  const tabs=document.getElementById('tabs'),pane=k=>document.querySelector('.pane[data-p="'+k+'"]'),tab=k=>tabs.querySelector('[data-t="'+k+'"]');
+  const it=(key,icon,label,title)=>({key,icon,label,title,content:pane(key),onOpen:()=>tab(key)?.click()});
+  const dock=window.__mfDock=window.mfDock({stage:view,over:'#badge',watch:document.getElementById('viewcol'),
+    left:[it('moves','🏃','Moves','Play, pause, loop and speed of each move'),it('faces','🙂','Faces','Expressions'),it('look','◐','Look','Show, lighting and background'),it('tex','🖼','Textures','The texture maps')],
+    right:[it('stats','📊','Stats','Triangles, textures, rig and checks'),it('export','⬇','Export','Download files'),it('vers','🕘','Versions','Version history'),it('fix','✏️','Fix it','Ask for a fix to one part')]});
+  tabs.hidden=true;
+  /* tapping a part of the animal opens Fix it (animals.mjs): show it on the view too */
+  const fx=pane('fix');if(fx)new MutationObserver(()=>{if(!fx.hidden&&dock.open!=='fix')dock.show('fix');}).observe(fx,{attributes:true,attributeFilter:['hidden']});
+});
+</script>
 <script type="module" src="./animals.mjs?v=20261129c"></script>
 </body></html>

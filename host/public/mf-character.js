@@ -318,13 +318,13 @@ export class AnimalCharacter {
 /* ---------- the Workbench panel ---------- */
 export class CharacterPanel {
   constructor(el, { button, status, save, stopAnims } = {}) { this.el = el; this.btn = button; this.status = status || (() => {}); this.save = save; this.stopAnims = stopAnims; this.ch = null; this.open = false; }
-  detach() { this.ch?.dispose(); this.ch = null; this.open = false; if (this.el) { this.el.hidden = true; this.el.textContent = ''; } if (this.btn) this.btn.hidden = true; }
+  detach() { this.ch?.dispose(); this.ch = null; this.open = false; if (this.el) { this.el.hidden = true; this.el.textContent = ''; } if (this.btn) { this.btn.disabled = true; this.btn.classList.remove('on'); this.btn.onclick = null; } }
   attach(root, { clips = [], asset = null, saved = null, title = '' } = {}) {
     this.detach(); if (!canBeCharacter(root)) return false;
     this.ch = new AnimalCharacter(root); if (!this.ch.info) { this.ch = null; return false; }
     this.ch.learnJaw(clips); this.asset = asset; this.title = String(title || 'this animal').replace(/\s*\([^)]*\)/g, '').trim() || 'this animal';
     if (saved && !isDefault(saved)) { this.ch.apply(saved); this.status('Character look loaded: ' + describeCharacter(saved) + '.'); }
-    if (this.btn) { this.btn.hidden = false; this.btn.onclick = () => this.toggle(); }
+    if (this.btn) { this.btn.disabled = false; this.btn.onclick = () => this.toggle(); }
     this.render(); this.el.hidden = !this.open; return true;
   }
   toggle() { this.open = !this.open; this.el.hidden = !this.open; this.btn?.classList.toggle('on', this.open); if (this.open) this.el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }

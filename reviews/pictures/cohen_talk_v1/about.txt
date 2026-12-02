@@ -1,0 +1,5 @@
+A realistic 3D avatar of a slim 12-year-old boy (Cohen), made from a photo scan, used in a phone 3D viewer (not a game). This round judges his BASE BODY only: proportions for a slim kid about 1.55 m tall (head size, neck length and width, shoulder width, torso length, arm and leg thickness and length), with no stretched neck column, no torn shoulders and no blocky limbs. In his photos he stands upright in a loose grey Nike hoodie that ends at the hip, knee-length black shorts, low black crew socks and low black sneakers; slim arms and legs, narrow shoulders, a short neck mostly hidden by the hood.
+The pictures were taken live in the app's Workbench at phone size (412x915) on 2026-12-01 after round 9 (the scanned shoes, socks and waistband replaced by modelled low black sneakers, low black crew socks with a thin rolled cuff, and a closed elastic waistband, all skinned to his rig) in his default standing (Idle) pose:
+1) front, 3/4, side and back of the whole body;
+2) neck and shoulders, front and side;
+3) top row: the Cheer move (front, side and from below); bottom row: knee front and side, and the shoes and socks, in the standing pose.

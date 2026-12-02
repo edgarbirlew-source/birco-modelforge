@@ -13,7 +13,9 @@ export function candidateItem(candidate) {
 export function candidateBadge(item) {
   if (item.decision?.decision === 'approve') return ['Approved', 'ok'];
   if (item.decision?.decision === 'deny') return ['Denied', 'bad'];
-  return item.status === 'Fix First' ? ['Fix First', 'warn'] : ['Awaiting decision', 'warn'];
+  if (item.status === 'Fix First') return ['Fix First', 'warn'];
+  const flag = reviewFlag(item.review, item.sha256 || item.levels?.[0]?.sha256);
+  return [flag.tag, flag.cls];
 }
 
 // Render in a persistent, visible status region for the selected kit asset.
@@ -26,7 +28,9 @@ export function candidateDecisionFeedback(item) {
   const saved = item.decision?.at && item.decision.id === item.id &&
     item.decision.version === item.version && item.revision &&
     (!item.decision.revision || item.decision.revision === item.revision) && ['approve', 'deny'].includes(item.decision.decision);
-  return { text: state + (saved ? ' · saved' : '') + revision, tone };
+  const ai = reviewFlag(item.review, item.sha256 || item.levels?.[0]?.sha256);
+  if (!item.decision) return { text: ai.text + revision, tone: ai.tone };
+  return { text: state + (saved ? ' · saved' : '') + revision + ' · ' + ai.tag, tone };
 }
 
 async function parseResponse(response, fallback) {
@@ -75,3 +79,50 @@ export async function saveCandidateDecision(item, decision, request = globalThis
     throw new Error(unconfirmed);
   }
 }
+
+export function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+export function reviewFlag(review, sha256) {
+  if (!review) {
+    return { tag: 'Needs AI review', cls: 'warn', tone: 'warn', missing: true,
+      text: 'AI review has not run yet. The three APIs vote first; you are the final say.' };
+  }
+  if (review.sha256 && sha256 && review.sha256 !== sha256) {
+    return { tag: 'Needs new AI review', cls: 'warn', tone: 'warn', stale: true,
+      text: 'AI review is for an older file. Needs a new review.' };
+  }
+  const parts = (review.reviews || []).map(r => {
+    if (r.error) return `${r.by}: no answer (${r.error})`;
+    const score = r.score != null ? ` ${r.score}/10` : '';
+    return `${r.by}${score} ${r.verdict || '—'}`.trim();
+  });
+  const votes = `${review.ready_votes ?? 0} of 3`;
+  const passed = !!review.passed;
+  const majors = (review.reviews || []).flatMap(r => (r.problems || []).filter(p => p.severity === 'major')
+    .map(p => (p.part ? p.part + ': ' : '') + p.problem)).slice(0, 3);
+  const main = passed ? `Passed ${votes}. Ready for your final say.` : `${votes} ready. Fix first.`;
+  return {
+    tag: passed ? 'AI: ready for you' : 'AI: fix first',
+    cls: passed ? 'ok' : 'bad', tone: passed ? 'ok' : 'bad', passed,
+    text: [main, parts.join(' · '), !passed && majors.length ? 'Main issues: ' + majors.join(' | ') : '']
+      .filter(Boolean).join(' '),
+  };
+}
+
+export function reviewerShort(review) {
+  if (!review?.reviews?.length) return '';
+  return review.reviews.map(r => r.error ? `${r.by}: no answer (${r.error})` : `${r.by} ${r.score ?? '—'} ${r.verdict || ''}`.trim())
+    .join(' · ') + ` · ${review.ready_votes ?? 0} of 3`;
+}
+
+export function aiReviewHtml(item, { compact = false } = {}) {
+  const sha = item.sha256 || item.levels?.[0]?.sha256 || null;
+  const f = reviewFlag(item.review, sha);
+  const detail = compact ? reviewerShort(item.review) : f.text;
+  const rest = detail && detail !== f.tag ? ` — ${escapeHtml(detail)}` : '';
+  const state = f.missing ? 'missing' : f.stale ? 'stale' : f.passed ? 'passed' : 'failed';
+  return `<p class="ai-vote ${f.tone}" data-ai-review="${state}"><strong>${escapeHtml(f.tag)}</strong>${rest}</p>`;
+}
+

@@ -171,8 +171,11 @@
       // moves the model already has: "eat", "make it roar", "play walk", "stop"
       const mv = low.match(/^(?:(?:make|have|let) (?:it|him|her|them|the \w+) |play (?:the )?|show (?:me )?(?:it |the \w+ )?|start )?(\w+?)(?:ing)?(?: animation| move)?$/);
       if (mv) { const bar = $('anims'), want = mv[1].replace(/^(stop|freeze|still)$/, 'still');
-        const btn = bar && !bar.hidden ? [...bar.children].find(x => { const n = norm(x.textContent); return n === want || n === want + 'e' || n.replace(/e$/, '') === want || n === want.replace(/(.)\1$/, '$1'); }) : null;
-        if (btn) { btn.click(); return say(btn.textContent === 'Still' ? 'Stopped.' : 'Playing ' + btn.textContent + '.', [], 2500); } }
+        const same = x => { const n = norm(x.textContent); return n === want || n === want + 'e' || n.replace(/e$/, '') === want || n === want.replace(/(.)\1$/, '$1'); };
+        const btn = bar && !bar.hidden ? [...bar.children].filter(x => !x.disabled).find(same) : null;   // greyed moves are ones this model does not have
+        if (btn) { btn.click(); return say(btn.textContent === 'Still' ? 'Stopped.' : 'Playing ' + btn.textContent + '.', [], 2500); }
+        const more = $('moremoves'), opt = more && !more.disabled ? [...more.options].filter(o => o.value).find(same) : null;   // other moves (Flap, Glide, ...) sit under More moves
+        if (opt) { more.value = opt.value; more.dispatchEvent(new Event('change')); return say('Playing ' + opt.textContent + '.', [], 2500); } }
       if (/^(?:show (?:me )?)?(?:the )?(?:results|copies|edits)$/.test(low)) { window.mfCorrections?.results?.(); return hide(); }
       const open = low.match(/^(?:open|show(?: me)?|go to|load|switch to|pull up|bring up|find|jump to)\s+(.+)$/);
       if (open) {

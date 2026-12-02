@@ -43,6 +43,37 @@ async function rep(method, url, body, headers = {}) {
   return j;
 }
 
+
+export function publicReview(r) {
+  if (!r || typeof r !== 'object') return null;
+  const reviews = (Array.isArray(r.reviews) ? r.reviews : []).map(x => ({
+    by: String(x?.by || '').slice(0, 40),
+    model: x?.model ? String(x.model).slice(0, 80) : null,
+    verdict: x?.verdict === 'ready' || x?.verdict === 'fix first' ? x.verdict : null,
+    score: Number.isFinite(+x?.score) ? Math.max(1, Math.min(10, Math.round(+x.score))) : null,
+    error: x?.error ? String(x.error).slice(0, 200) : null,
+    looks_like: x?.looks_like ? String(x.looks_like).slice(0, 300) : undefined,
+    problems: Array.isArray(x?.problems) ? x.problems.slice(0, 8).map(p => ({
+      part: String(p?.part || '').slice(0, 80), problem: String(p?.problem || '').slice(0, 200),
+      severity: p?.severity === 'major' ? 'major' : 'minor',
+    })).filter(p => p.problem) : undefined,
+    summary: x?.summary ? String(x.summary).slice(0, 400) : undefined,
+  })).filter(x => x.by);
+  const answered = reviews.filter(x => !x.error && x.verdict);
+  const ready_votes = Number.isFinite(+r.ready_votes) ? Math.max(0, Math.min(3, Math.round(+r.ready_votes)))
+    : answered.filter(x => x.verdict === 'ready').length;
+  const all_answered = answered.length === 3;
+  const sha = typeof r.sha256 === 'string' && /^[0-9a-f]{64}$/.test(r.sha256) ? r.sha256
+    : (typeof r.glb_sha256 === 'string' && /^[0-9a-f]{64}$/.test(r.glb_sha256) ? r.glb_sha256 : null);
+  return {
+    at: typeof r.at === 'string' ? r.at.slice(0, 40) : null,
+    sha256: sha,
+    ready_votes, all_answered,
+    passed: all_answered && ready_votes >= 2,
+    reviews,
+  };
+}
+
 async function readJob(id) { return JSON.parse(await readFile(join(GEN_DIR, id, 'job.json'), 'utf8')); }
 async function saveJob(job) { const p = join(GEN_DIR, job.id, 'job.json'); await writeFile(p + '.tmp', JSON.stringify(job, null, 1)); await rename(p + '.tmp', p); }
 const publicJob = j => ({ id: j.id, name: j.name, kind: j.kind, status: j.status, created: j.created, finished: j.finished || null, error: j.error || null, est: j.est,
@@ -53,7 +84,8 @@ const publicJob = j => ({ id: j.id, name: j.name, kind: j.kind, status: j.status
   folder: j.folder || null, type: j.type || 'model', sha256: j.sha256 || null, decision: j.decision || null, rig: j.rig || null,
   rigged: j.rigged ? { ...j.rigged, model: j.rigged.file ? `/api/gen/file?id=${j.id}&f=${j.rigged.file}` : null } : null,
   material: j.material ? { ...j.material, files: (j.material.maps || []).map(f => ({ name: f, url: `/api/gen/file?id=${j.id}&f=${f}` })), json: j.files?.['material.json'] ? `/api/gen/file?id=${j.id}&f=material.json` : null } : null,
-  parts: j.parts?.file ? { model: `/api/gen/file?id=${j.id}&f=${j.parts.file}`, count: j.parts.count || null, names: j.parts.names || [], spec: j.parts.spec || [], subject: j.parts.subject || null } : null });
+  parts: j.parts?.file ? { model: `/api/gen/file?id=${j.id}&f=${j.parts.file}`, count: j.parts.count || null, names: j.parts.names || [], spec: j.parts.spec || [], subject: j.parts.subject || null } : null,
+  review: j.review ? publicReview(j.review) : null });
 
 const outputs = o => Array.isArray(o) ? o : typeof o === 'string' ? [o] : o && typeof o === 'object' ? Object.values(o).flat() : [];
 async function refresh(job) { // poll Replicate for a running job; download the GLB when it is done

@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { readGLB, sha } from './edit-engine.mjs';
 import { resolveLook, gltfWithLook, packTris, unpackTris, cleanLookDoc, cleanOutfit, finishOf, alikeKey, niceName, hexToLinear, linearToHex } from './public/mf-look.mjs';
+import { PRESETS, DAY_SKY, OUTDOOR, STUDIO, ENV_MAP_INTENSITY, TONE_MAPPING, HDR_CAP, HDR_MAX_WIDTH } from './public/mf-lights.mjs';
 
 process.env.MF_APPEARANCE_DIR = await mkdtemp(join(tmpdir(), 'mf-look-'));
 const { bakeLook, handleAppearance, carryLook } = await import('./appearance.mjs');
@@ -20,9 +21,30 @@ test('look model: finishes, colours, names, packing', () => {
   const base = { color: [0.5, 0.1, 0.1], opacity: 1, metal: 0, rough: 0.5, hasMap: true, clearcoat: 0 };
   const chrome = resolveLook(base, { finish: 'chrome' });
   assert.equal(chrome.metal, 1); assert.ok(chrome.rough < 0.1); assert.equal(chrome.keepMap, false);
+  const wrap = resolveLook(base, { finish: 'wrap', color: '#c8102e' });
+  assert.equal(wrap.metal, 0.65); assert.equal(wrap.rough, 0.05); assert.equal(wrap.clearcoat, 1); assert.equal(wrap.clearcoatRoughness, 0.02);
+  assert.equal(wrap.keepMap, false); assert.ok(wrap.color[0] > wrap.color[2], 'a chrome wrap keeps the chosen colour');
+  assert.equal(finishOf('give it a chrome wrap'), 'wrap');
+  const baked = gltfWithLook({ name: 'paint_body', pbrMetallicRoughness: { baseColorFactor: [0.62, 0.02, 0.015, 1], metallicFactor: 0.35, roughnessFactor: 0.14 } }, { finish: 'wrap' });
+  assert.equal(baked.pbrMetallicRoughness.metallicFactor, 0.65);
+  assert.equal(baked.pbrMetallicRoughness.roughnessFactor, 0.05);
+  assert.equal(baked.extensions.KHR_materials_clearcoat.clearcoatFactor, 1);
+  assert.equal(baked.extensions.KHR_materials_clearcoat.clearcoatRoughnessFactor, 0.02);
+  assert.ok(Math.abs(baked.pbrMetallicRoughness.baseColorFactor[0] - 0.62) < 1e-4, 'the wrap keeps the paint colour');
+  assert.equal(TONE_MAPPING, 'ACESFilmic'); assert.equal(ENV_MAP_INTENSITY, 1); assert.equal(HDR_CAP, 80); assert.equal(HDR_MAX_WIDTH, 1024);
+  assert.deepEqual(PRESETS.map(p => p.id), ['studio', 'forest', 'bridge', 'sky', 'sunset', 'overcast']);
+  assert.equal(STUDIO.exposure, 1); assert.equal(STUDIO.environment, 'RoomEnvironment'); assert.equal(STUDIO.pmremSigma, 0.04);
+  assert.equal(OUTDOOR.hdriExposure, 0.85); assert.equal(OUTDOOR.hdriSunIntensity, 2); assert.equal(OUTDOOR.skyExposure, 0.5); assert.equal(OUTDOOR.skySunIntensity, 2.4);
+  assert.equal(DAY_SKY.phiDeg, 40); assert.equal(DAY_SKY.thetaDeg, 140); assert.equal(DAY_SKY.turbidity, 4); assert.equal(DAY_SKY.rayleigh, 1.4);
+  const forest = PRESETS.find(p => p.id === 'forest'), bridge = PRESETS.find(p => p.id === 'bridge');
+  assert.equal(forest.file, 'forest_slope_1k'); assert.equal(bridge.file, 'san_giuseppe_bridge_2k');
+  assert.equal(forest.exposure, 0.85); assert.equal(forest.sunIntensity, 2); assert.equal(PRESETS.find(p => p.id === 'sky').exposure, 0.5);
   const glass = resolveLook(base, { opacity: 0.3 }); assert.ok(glass.transparent); assert.equal(glass.keepMap, true);
   assert.ok(resolveLook(base, { tint: 1 }).color[0] < 0.05);
   assert.equal(finishOf('make the mirror chrome instead of painted'), 'chrome');
+  assert.equal(finishOf('fur'), 'fur'); assert.equal(finishOf('a skin finish'), 'skin');
+  const fur = resolveLook(base, { finish: 'fur' }); assert.equal(fur.metal, 0); assert.ok(fur.rough >= 0.75);
+  const skin = resolveLook(base, { finish: 'skin' }); assert.equal(skin.metal, 0); assert.ok(skin.rough > 0.3 && skin.rough < 0.6); assert.ok(skin.clearcoat > 0);
   assert.equal(alikeKey('wheel_front_l'), alikeKey('wheel_rear_r'));
   assert.equal(niceName('wheel_front_l'), 'Wheel front left');
   const t = [5, 1, 900, 70000, 2, 3]; assert.deepEqual(unpackTris(packTris(t)), [...new Set(t)].sort((a, b) => a - b));
@@ -163,4 +185,48 @@ test('creature paint: body-part colours save as look.paint, survive a part-look 
   r = await call('POST', '/api/appearance', { source: 'library', modelId: id, sourceSha256: sha256, look: { parts: { [`n${body}.p0`]: { color: '#c08a70' } } } });
   r = await call('GET', `/api/appearance?source=library&modelId=${id}`); assert.equal(r.out.look.paint.regions.back, '#ff6fb5', 'a part-look save keeps the paint');
   r = await call('GET', `/api/appearance/options?source=library&modelId=${id}`); assert.ok(r.out.options.some(o => o.paint?.regions?.back === '#ff6fb5'), 'game options carry the paint');
+});
+
+test('closet: emoji on every piece and ready-made emoji outfits', async () => {
+  const { readFileSync } = await import('node:fs');
+  const l = readFileSync('public/mf-layers.js', 'utf8'), wb = readFileSync('public/workbench/index.html', 'utf8');
+  const outfits = l.match(/\{ e: '[^']+', name: '[^']+'/g) || [];
+  assert.ok(outfits.length >= 8, 'at least 8 ready-made outfits');
+  assert.ok(l.includes("b.textContent = emojiFor(L, o) + ' ' + o.label") && l.includes('export function emojiFor'), 'every piece button has an emoji');
+  assert.ok(l.includes('outfitsFor()') && l.includes('wear(p)') && l.includes('outfit-presets'), 'outfit row only offers outfits this model has the pieces for');
+  assert.ok(wb.includes('.outfit-emoji{') && wb.includes("/mf-layers.js?v=20261201t"), 'Workbench styles and loads the new closet');
+});
+
+test('wardrobe on command: a photo or words pick this model\'s pieces through the AI readers', async () => {
+  const { cleanRequest, cleanAnswer, dressFrom, SCHEMA } = await import('./wardrobe.mjs');
+  const options = { top: [{ id: 'photo', label: 'Grey hoodie' }, { id: 'tshirt', label: 'T-shirt' }], bottoms: [{ id: 'trousers', label: 'Long trousers' }], hair: [{ id: 'cap', label: 'Baseball cap' }] };
+  assert.match(cleanRequest({ options }).error, /photo/);
+  assert.match(cleanRequest({ options: {}, text: 'x' }).error, /no closet/);
+  assert.match(cleanRequest({ options, picture: { mime: 'image/gif', data: 'AAAA' } }).error, /JPEG/);
+  const r = cleanRequest({ options, picture: { mime: 'image/jpeg', data: 'AAAA' }, ai: 'auto' });
+  assert.ok(!r.error && r.picture && r.ai === 'auto');
+  const a = cleanAnswer({ understood: 'a red tee and jeans', layers: { top: 'tshirt', bottoms: 'trousers', hair: 'beanie', shoes: '' }, colors: { top: '#C03030', bottoms: 'blue', hair: '' } }, options, 'Claude');
+  assert.deepEqual(a.layers, { top: 'tshirt', bottoms: 'trousers' }, 'only offered ids');
+  assert.deepEqual(a.colors, { top: '#c03030' }, 'only real colours');
+  const seen = [];
+  const ask = { claude: async () => { seen.push('claude'); throw Object.assign(new Error('x'), { status: 529 }); }, gemini: async () => { seen.push('gemini'); throw Object.assign(new Error('x'), { status: 402 }); },
+    openai: async q => { seen.push('openai'); assert.ok(q.picture); return { understood: 'tee', layers: { top: 'tshirt' }, colors: { top: '#112233' } }; } };
+  const d = await dressFrom(r, ask);
+  assert.deepEqual(seen, ['claude', 'gemini', 'openai']); assert.equal(d.by, 'OpenAI'); assert.equal(d.layers.top, 'tshirt');
+  const one = await dressFrom({ ...r, ai: 'gemini' }, ask); assert.match(one.error, /Gemini: 402/, 'a picked reader that fails says why');
+  assert.deepEqual(SCHEMA.required, ['understood', 'layers', 'colors']);
+  const { readFileSync } = await import('node:fs');
+  const l = readFileSync('public/mf-layers.js', 'utf8'), srv = readFileSync('server.mjs', 'utf8');
+  assert.ok(l.includes("fetch('/api/wardrobe/dress'") && l.includes("'X-MF': '1'") && l.includes('photoForAI(f)') && l.includes("setAttribute('capture', 'environment')"), 'closet sends a phone photo');
+  assert.ok(l.includes('saveToWardrobe') && l.includes('My wardrobe'), 'My wardrobe keeps outfits');
+  assert.ok(srv.includes("handleWardrobe(req, res, url, { json })") && srv.includes("Sign in to use the wardrobe."), 'signed-in only');
+});
+
+test('hotfix: swapped tops and bottoms are paused until they truly replace the scanned clothes', async () => {
+  const { readFileSync } = await import('node:fs');
+  const l = readFileSync('public/mf-layers.js', 'utf8');
+  assert.ok(l.includes("export const SWAP_PAUSED = new Set(['top', 'bottoms'])") && l.includes('opts.filter(o => !swapPaused(L, o))') && l.includes('if (swapPaused(L, want))'), 'not offered, and saved outfits fall back to his own piece');
+  const presets = l.slice(l.indexOf('export const OUTFITS'), l.indexOf('];', l.indexOf('export const OUTFITS')));
+  assert.ok(!/top: '(tshirt|longsleeve)'|bottoms: 'trousers'/.test(presets), 'no outfit swaps a paused top or bottoms');
+  assert.ok(l.includes("export const SWAP_ALLOWED = new Set(['top:tank', 'bottoms:shorts'])") && presets.includes("name: 'Tank and shorts', layers: { top: 'tank', bottoms: 'shorts'"), 'the plain tank and shorts are offered (Edgar 2026-12-01)');
 });

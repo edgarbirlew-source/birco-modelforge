@@ -55,9 +55,19 @@ details.mfdet{border:1px solid var(--line);border-radius:6px;margin:4px 0 6px;ba
 details.mfdet>summary{cursor:pointer;padding:10px 12px;min-height:44px;font-weight:600;list-style-position:inside}
 details.mfdet>summary small{font-weight:400;color:var(--mute);margin-left:6px}
 details.mfdet .mfdet-body{padding:0 12px 10px;max-height:50vh;overflow:auto}
+/* Move to… (Edgar 2026-11-29): a Move button on every card, a sheet to pick the category or folder, and Select several */
+.mf-mv-mini{float:right;margin:-2px 0 0 6px;min-height:34px;padding:4px 10px!important;font-size:13px!important;border-color:var(--accent)!important;color:var(--accent)!important;background:transparent!important}
+.mf-mv label{display:block;margin:0 0 10px;font-weight:600}.mf-mv select,.mf-mv input{display:block;width:100%;min-height:44px;font:inherit;margin-top:4px}
+.mf-rm .mf-rm-row button.mf-mv-go{background:var(--accent);border-color:var(--accent);color:#fff}
+#selmode{min-height:44px}#selmode.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.item.picked{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent)}.item.picked b::before{content:'✓ ';color:var(--accent)}
+.ai-vote{margin:4px 0 0;font-size:12px;line-height:1.35;flex-basis:100%;color:var(--mute)}.ai-vote strong{margin-right:4px}.ai-vote.ok{color:var(--ok)}.ai-vote.bad{color:var(--bad)}.ai-vote.warn{color:var(--warn)}
+
+#selbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px max(12px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:var(--panel);border-top:2px solid var(--accent);font-weight:600}
+#selbar button{min-height:44px}
 </style></head><body>
 <div class="wrap">
-<div class="tophead"><h1>Models</h1><label class="topcat"><span>Category</span><select id="topcat" aria-label="Category"></select></label></div>
+<div class="tophead"><h1>Models</h1><label class="topcat"><span>Category</span><select id="topcat" aria-label="Category"></select></label><button type="button" id="selmode" aria-pressed="false">Select several</button></div>
 <p class="sub" hidden>Open a scene kit and choose an asset to preview or review. Each decision applies to that asset’s exact revision.</p>
 
 <div class="card">
@@ -71,6 +81,7 @@ details.mfdet .mfdet-body{padding:0 12px 10px;max-height:50vh;overflow:auto}
 <div class="card"><h2 id="libh">Library</h2><p class="note bad" id="candidate-error" role="status" hidden></p><div class="cats" id="cats" role="tablist" aria-label="Categories"></div><a id="animal-lib" href="/animals/" hidden>Open the full Animal library: every animal, built and planned, with moves, faces and fix requests ›</a><a id="people-review" href="/owner-review/cohen-ears9/" hidden>Cohen review: the newest full body and ear versions (private, not approved yet) ›</a><div class="list" id="lib"><span class="note">Loading…</span></div><a class="arch" id="archlink" href="?view=archive">Archive: old, rejected, unfinished and deleted models</a></div>
 <div class="card" id="delcard" hidden><h2>Deleted models</h2><p class="sub">Models you deleted. Nothing was erased: tap one to look at it, then Restore puts it back on the Models list and in the Workbench.</p><div class="list" id="dellist"></div></div>
 
+<div id="selbar" hidden role="region" aria-label="Selected models"><span id="selcount">0 selected</span><button type="button" class="primary" id="selmove" disabled>Move to…</button><button type="button" id="selcancel">Done</button></div>
 <div class="card" id="madecard"><h2>Your builds</h2><div class="list" id="made"><span class="note">Loading…</span></div></div>
 
 <div class="card" id="make">
@@ -80,7 +91,7 @@ details.mfdet .mfdet-body{padding:0 12px 10px;max-height:50vh;overflow:auto}
 </div>
 </div>
 
-<link rel="stylesheet" href="/mf-mobile.css?v=20261123"><script src="/mf-mobile.js?v=20261129g" defer></script><script src="/mf-shell.js?v=20261128" defer></script>
+<link rel="stylesheet" href="/mf-mobile.css?v=20261123"><script src="/mf-mobile.js?v=20261130u" defer></script><script src="/mf-shell.js?v=20261128" defer></script>
 <script>/* report page errors to the server log and on screen, so a phone-only failure is never silent */(function () {
   var n = 0; function rep(m) { m = String(m).slice(0, 500); var lib = document.getElementById('lib');
     if (lib && !window.__mfModelsReady) lib.innerHTML = '<span class="note bad">The page hit a problem: ' + m.replace(/[&<>"']/g, '') + '. It was reported, and a reload may fix it.</span>';
@@ -97,7 +108,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { candidateBadge, candidateItem, candidateDecisionFeedback, saveCandidateDecision } from './candidates.mjs?v=kit1';
+import { candidateBadge, candidateItem, candidateDecisionFeedback, saveCandidateDecision, aiReviewHtml, reviewFlag } from './candidates.mjs?v=review1';
 import { PartLooks } from '/mf-parts.js?v=20261129s';
 window.__mfStep = 'imports loaded';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
@@ -172,6 +183,7 @@ function playMove(g, name) {
 }
 let sel = null, selectionRequest = 0;
 const kitAssets = new Map(), kitLoads = new Map();
+const listEntry = item => item.collectionEntry || item.kit || item;
 function loadKit(url) {
   if (!kitLoads.has(url)) kitLoads.set(url, loadModel(url).catch(error => { kitLoads.delete(url); throw error; }));
   return kitLoads.get(url);
@@ -219,7 +231,7 @@ async function show(item) {
   const request = ++selectionRequest;
   const glb = item.kit?.glb || item.glb;
   const revisionHash = item.candidate ? item.levels.find(level => item.kit ? level.id === item.levelId : level.glb === glb).sha256 : null;
-  const src = !ARCHIVE && !item.candidate && !item.previewBase && glb ? (item.key.startsWith('job-') ? 'generated' : 'library') : null;
+  const src = !ARCHIVE && !item.candidate && !item.previewBase && !item.upload && glb ? (item.key.startsWith('job-') ? 'generated' : 'library') : null;
   window.mfCorrections?.set(null);
   const original = item.previewBase || item;
   if (!ARCHIVE) {
@@ -227,9 +239,10 @@ async function show(item) {
     history.replaceState(null,'',url);
     window.mfSetAssetNavigation?.(original.glb ? original.key : '');
   }
-  sel = item; document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === (item.kit?.key || item.key)));
+  sel = item; document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === listEntry(item).key));
   sw?.refresh();
   $('badge').textContent = item.title; renderDetails(item);
+  fixBanner(item);
   if(item.previewBase){
     const back=document.createElement('button');back.type='button';back.textContent='Show before';back.onclick=()=>show(item.previewBase);
     $('details').prepend(back);
@@ -258,6 +271,35 @@ async function show(item) {
     looks.attach(g.scene, g, asset, { readOnly: item.candidate ? 'Candidate export is view-only.' : ARCHIVE ? 'Archived models are view-only: you can try looks here, but they are not saved. Open a library model to save a look.' : item.previewBase ? 'This is an edited copy that is not accepted yet, so looks cannot be saved on it. Accept it as a version first, or Show before.' : '' });
   } catch (e) { if (request === selectionRequest) $('loading').textContent = e.message; }
 }
+/* Edgar 2026-11-30 ("Where is it fixed at because this is the same old file"): his upload cohen_full13_talk.glb is the
+   original, unfixed file. The fixes are in the library: the layered Cohen (same_as names the upload) and a fixed copy of
+   the upload itself (fixed_copy_of). Opening the upload says so on the view and opens either one with a tap. */
+function fixedFor(it) {
+  if (!it || !it.upload) return null;
+  const nm = String(it.upload).replace(/^[0-9TZ-]+_/, '').replace(/\.glb$/i, '').toLowerCase();
+  const hit = f => !!f && (f.names || []).some(n => nm.startsWith(String(n).toLowerCase()));
+  const main = LIB.find(m => hit(m.same_as)), copy = LIB.find(m => hit(m.fixed_copy_of));
+  return main || copy ? { main, copy } : null;
+}
+function fixBanner(it) {
+  document.getElementById('mf-fixed')?.remove(); document.getElementById('mf-fixed-row')?.remove();
+  const f = fixedFor(it); if (!f) return;
+  const open = m => { curCat = catOf(m); try { sessionStorage.setItem(CAT_KEY, curCat); } catch {} renderCats(); show(m); };
+  const mk = (m, label, main) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.dataset.fixed = main ? 'main' : 'copy';
+    b.style.cssText = main ? 'background:#e8590c;color:#fff;border:0;border-radius:6px;padding:9px 12px;font:700 14px system-ui;min-height:40px' : 'background:#fff;color:#e8590c;border:2px solid #e8590c;border-radius:6px;padding:7px 10px;font:700 13px system-ui;min-height:38px';
+    b.onclick = () => open(m); return b; };
+  const box = document.createElement('div'); box.id = 'mf-fixed'; box.setAttribute('role', 'status');
+  box.style.cssText = 'position:absolute;left:8px;right:8px;bottom:10px;z-index:5;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;background:#fff;border:2px solid #e8590c;border-radius:6px;padding:8px 10px;box-shadow:0 2px 10px #0003;font:600 13px system-ui;color:#222';
+  const tx = document.createElement('span'); tx.style.cssText = 'flex:1 1 100%;text-align:center';
+  tx.textContent = 'This is your original upload, not fixed: white hands, open eye corners, torn chin.';
+  box.append(tx);
+  if (f.main) box.append(mk(f.main, 'Open fixed ' + (f.main.short || f.main.title), true));
+  if (f.copy) box.append(mk(f.copy, 'This file, fixed', !f.main));
+  $('view').appendChild(box);
+  const row = box.cloneNode(true); row.id = 'mf-fixed-row'; row.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0;padding:8px 10px;border:2px solid #e8590c;border-radius:6px;font:600 13px system-ui';
+  row.querySelectorAll('button').forEach(b => { b.onclick = () => open(b.dataset.fixed === 'main' ? f.main : f.copy); });
+  $('details').prepend(row);
+}
 window.addEventListener('mf:show-preview',e=>{
   const {url,asset,who}=e.detail||{};
   // a second View (another reader's copy) replaces the copy on show instead of being ignored (Edgar 2026-11-29)
@@ -281,13 +323,15 @@ function renderDetails(it) {
     (it.files?.length ? `<b>Maps</b><ul class="checks">${it.files.map(f => `<li><a href="${esc(f.url)}" download="${esc(f.name)}">${esc(f.name)}</a></li>`).join('')}${it.materialJson ? `<li><a href="${esc(it.materialJson)}" download="material.json">material.json</a></li>` : ''}</ul>` : '') +
     (it.photos?.length ? `<div class="pics">${it.photos.map(p => `<img alt="" src="${esc(p)}">`).join('')}</div>` : '');
   const what = [it.summary || it.source ? 'notes' : '', nChecks ? `${nChecks} check${nChecks === 1 ? '' : 's'}${nFail ? `, ${nFail} failed` : ''}` : '', it.photos?.length ? 'photos' : ''].filter(Boolean).join(' · ');
-  const kitControls = it.kit ? '<div class="kit-controls"><label>Asset in kit <select id="kit-member">' +
-    it.kit.members.map(member => '<option value="' + esc(member.id) + '"' + (member === it ? ' selected' : '') + '>' + esc(member.title) + '</option>').join('') + '</select></label></div>' : '';
-  const voteControls = it.candidate || it.buildVote ? '<div class="candidate-actions"><button type="button" data-member-decision="approve" class="ok">Approve</button><button type="button" data-member-decision="deny" class="bad">Deny</button><p id="member-decision-status" class="kit-decision-status" role="status" aria-live="polite"></p></div>' : '';
+  const entry = listEntry(it);
+  const members = entry.collectionMembers || entry.members;
+  const kitControls = members ? '<div class="kit-controls"><label>Asset in kit <select id="kit-member">' +
+    members.map(member => '<option value="' + esc(member.id) + '"' + (member === it ? ' selected' : '') + '>' + esc(member.title) + '</option>').join('') + '</select></label></div>' : '';
+  const voteControls = it.candidate || it.buildVote ? '<div class="candidate-actions">' + aiReviewHtml(it) + '<button type="button" data-member-decision="approve" class="ok">Approve</button><button type="button" data-member-decision="deny" class="bad">Deny</button><p id="member-decision-status" class="kit-decision-status" role="status" aria-live="polite"></p></div>' : '';
   $('details').innerHTML = kitControls + `<h2 style="margin-top:12px">${esc(it.title)}</h2>` +
     voteControls + (inner ? `<details class="mfdet" id="mfdet"${detailsOpen() ? ' open' : ''}><summary>Details <small>${esc(what)}</small></summary><div class="mfdet-body">${inner}</div></details>` : '') +
     (it.candidate && it.levels.length > 1 ? `<label>Detail level <select id="candidate-lod">${it.levels.map(level => `<option value="${esc(level.id)}"${(it.kit ? level.id === it.levelId : level.glb === it.glb) ? ' selected' : ''}>LOD ${esc(level.id.slice(3))}</option>`).join('')}</select></label>` : '') +
-    (it.glb || it.rmKey ? `<div class="row">${it.glb ? `${it.wb && it.category === 'vehicles' ? `<a href="/workbench/gt40.html?model=lib:${encodeURIComponent(it.key)}"><button>Paint, lights and views</button></a>` : ''}${it.wb ? `<a href="/workbench/?model=lib:${encodeURIComponent(it.key)}"><button>Open in Workbench</button></a>` : ''}<a href="${esc(it.kit?.glb || it.glb)}" download="${esc(it.kit?.id || (it.candidate ? it.id + '-' + it.version + '-' + it.levels.find(level => level.glb === it.glb).id : it.key))}.glb"><button>${it.kit ? 'Download kit GLB' : 'Download GLB'}</button></a>` : ''}${it.rmKey && !it.previewBase ? (it.deleted ? '<button type="button" class="primary" id="restorebtn">Restore</button>' : '<button type="button" class="mf-rm-btn" id="delbtn">Delete</button>') : ''}</div>` : '') +
+    (it.glb || it.rmKey ? `<div class="row">${it.glb ? `${it.wb && it.category === 'vehicles' ? `<a href="/workbench/gt40.html?model=lib:${encodeURIComponent(it.key)}"><button>Paint, lights and views</button></a>` : ''}${it.wb ? `<a href="/workbench/?model=lib:${encodeURIComponent(it.key)}"><button>Open in Workbench</button></a>` : ''}${it.upload ? `<a href="/workbench/?upload=${encodeURIComponent(it.upload)}"><button>Open in Workbench</button></a>` : ''}<a href="${esc(it.kit?.glb || it.glb)}" download="${esc(it.kit?.id || (it.candidate ? it.id + '-' + it.version + '-' + it.levels.find(level => level.glb === it.glb).id : it.key))}.glb"><button>${it.kit ? 'Download kit GLB' : 'Download GLB'}</button></a>` : ''}${it.rmKey && !it.previewBase ? (it.deleted ? '<button type="button" class="primary" id="restorebtn">Restore</button>' : '<button type="button" class="mf-rm-btn" id="delbtn">Delete</button>') : ''}${movable(it) ? '<button type="button" id="movebtn">Move to…</button>' : ''}</div>` : '') +
     (it.deleted ? `<p class="note">Deleted ${esc(new Date(it.deleted.at).toLocaleString())}. Restore puts it back where it was.</p>` : '');
   const levelPicker = $('candidate-lod');
   if (levelPicker) levelPicker.onchange = () => {
@@ -296,7 +340,7 @@ function renderDetails(it) {
   };
   const memberPicker = $('kit-member');
   if (memberPicker) memberPicker.onchange = () => {
-    const member = it.kit.members.find(candidate => candidate.id === memberPicker.value);
+    const member = members.find(candidate => candidate.id === memberPicker.value);
     if (member) show(member);
   };
   $('details').querySelectorAll('[data-member-decision]').forEach(button => {
@@ -305,6 +349,7 @@ function renderDetails(it) {
   decisionUI(it);
   const det = $('mfdet'); if (det) det.addEventListener('toggle', () => { try { localStorage.setItem('mf.models.detailsOpen', det.open ? '1' : '0'); } catch {} });
   const del = $('delbtn'); if (del) del.onclick = () => deleteItem(it);
+  const mv = $('movebtn'); if (mv) mv.onclick = () => moveItems([it]);
   const res = $('restorebtn'); if (res) res.onclick = () => restoreItem(it, res);
 }
 // ---------- delete (moves to Deleted models on the Archive page) and restore ----------
@@ -313,7 +358,14 @@ async function deleteItem(it) {
   if (!ok) return;
   const wasLib = LIB.includes(it), pool = wasLib ? LIB : JOBS, i = pool.indexOf(it), same = pool.filter(x => catOf(x) === catOf(it)), j = same.indexOf(it);
   if (i >= 0) pool.splice(i, 1);
-  const rest = same.filter(x => x !== it), next = rest[Math.min(Math.max(j, 0), rest.length - 1)] || null; // the model that was next to it
+  const remainingKits = new Set();
+  for (const member of it.collectionMembers || []) {
+    delete member.collectionEntry;
+    if (member.kit) remainingKits.add(member.kit);
+  }
+  delete it.collectionMembers;
+  if (remainingKits.size) LIB.splice(i, 0, ...remainingKits);
+  const rest = same.filter(x => x !== it), next = remainingKits.values().next().value || rest[Math.min(Math.max(j, 0), rest.length - 1)] || null; // the model that was next to it
   if (ARCHIVE) { DELETED.unshift({ ...it, wb: false, tag: 'Deleted', tagCls: 'bad', deleted: window.mfRemove.list()[it.rmKey] || { at: new Date().toISOString() } }); renderDeleted(); }
   if (sel && sel !== it && sel.previewBase !== it) { renderCats(); return; } // deleted from its card while another model is open: keep that one
   sel = null; renderCats();
@@ -335,8 +387,98 @@ function renderDeleted() {
   card.hidden = false;
   $('dellist').innerHTML = DELETED.length ? DELETED.map(itemHtml).join('') : '<span class="note">Nothing deleted. The Delete button is under each model on the Models page.</span>';
   bindList($('dellist'), DELETED);
-  if (sel) document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === (sel.kit?.key || sel.key)));
+  if (sel) document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === listEntry(sel).key));
 }
+
+// ---------- Move to… (Edgar 2026-11-29: "a way to move models from one category to another", uploads too) ----------
+// The choice is kept per model on the server (/api/categories, on the Railway volume) and wins over the automatic
+// category. Library models, app builds and GLBs uploaded on the Uploads screen can move; review candidates and scene kits
+// keep their review place. Approve / Deny and the model files are not touched.
+let MOVES = {}, UPLOADS = [], SELMODE = false;
+const PICKED = new Set();
+const MOVE_KEY = /^(job-|up-)?[A-Za-z0-9][A-Za-z0-9_.~-]{0,199}$/;
+const movable = it => !!it && !ARCHIVE && !it.candidate && !it.members && !it.kit && !it.previewBase && !it.deleted && MOVE_KEY.test(it.key || '');
+function applyMove(it) {
+  if (!movable(it)) return it;
+  if (!('autoCat' in it)) { it.autoCat = it.category; it.autoFolder = it.folder || null; }
+  const m = MOVES[it.key]; it.moved = m || null;
+  if (m?.to?.startsWith('folder:')) { const f = m.to.slice(7); it.category = 'folder:' + f.split('/')[0]; it.folder = f; }
+  else if (m?.to) { it.category = m.to; it.folder = it.autoFolder && m.to === it.autoCat ? it.autoFolder : null; }
+  else { it.category = it.autoCat; it.folder = it.autoFolder; }
+  return it;
+}
+async function loadMoves() { try { const r = await fetch('/api/categories', { cache: 'no-cache' }); if (r.ok) MOVES = (await r.json()).moves || {}; } catch {} }
+async function loadUploads() { // 3D models uploaded on the Uploads screen (.glb): listed under Your uploads until moved
+  try {
+    const r = await fetch('/api/uploads', { cache: 'no-cache' }); if (!r.ok) return;
+    UPLOADS = (await r.json()).filter(u => /\.glb$/i.test(u.name || '')).map(u => applyMove({ key: 'up-' + u.name, upload: u.name, category: 'uploads', folder: null,
+      title: String(u.original || u.name).replace(/\.glb$/i, ''), sub: 'uploaded · ' + new Date(u.uploaded).toLocaleString(), tag: 'Uploaded', tagCls: 'warn',
+      glb: '/api/uploads/file?name=' + encodeURIComponent(u.name), summary: u.note || 'A 3D model you uploaded on the Uploads screen.', checks: [], photos: [] }));
+  } catch {}
+}
+function moveTargets() {
+  const all = [...LIB, ...JOBS].filter(x => !x.members);
+  const folders = [...new Set(all.map(x => x.folder).filter(Boolean).flatMap(f => f.split('/').map((_, i, a) => a.slice(0, i + 1).join('/'))))].sort((a, b) => a.localeCompare(b));
+  return { cats: CATS.filter(c => !c.id.startsWith('folder:')), folders };
+}
+function askMove(items) {
+  return new Promise(done => {
+    const { cats, folders } = moveTargets(), one = items.length === 1 ? items[0] : null;
+    const cur = one ? (one.folder ? 'folder:' + one.folder : catOf(one)) : '';
+    const opt = (v, l) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(l)}</option>`;
+    const back = document.createElement('div'); back.className = 'mf-rm-back'; back.setAttribute('role', 'dialog'); back.setAttribute('aria-modal', 'true'); back.setAttribute('aria-labelledby', 'mf-mv-h');
+    back.innerHTML = `<div class="mf-rm mf-mv"><h3 id="mf-mv-h">Move ${one ? '“' + esc(one.title) + '”' : items.length + ' models'}</h3>` +
+      `<p>Pick where ${one ? 'it goes' : 'they go'}. Only the place on the Models page changes: the file, its looks and any Approve or Deny stay as they are.</p>` +
+      `<label>Move to <select id="mv-to"><optgroup label="Categories">${cats.map(c => opt(c.id, c.label)).join('')}</optgroup>` +
+      (folders.length ? `<optgroup label="Folders">${folders.map(f => opt('folder:' + f, f.split('/').join(' / '))).join('')}</optgroup>` : '') +
+      `<option value="new">New folder…</option>${items.some(x => x.moved) ? '<option value="auto">Back to its automatic category</option>' : ''}</select></label>` +
+      `<label id="mv-newl" hidden>New folder (a / makes a sub-folder) <input type="text" id="mv-new" maxlength="300" placeholder="PDF 19 Architectural Specialty Interiors/Dental Operatory"></label>` +
+      `<p class="mf-rm-err" role="alert"></p><div class="mf-rm-row"><button type="button" class="mf-rm-no">Cancel</button><button type="button" class="mf-rm-go mf-mv-go">Move</button></div></div>`;
+    document.body.appendChild(back);
+    const to = back.querySelector('#mv-to'), nl = back.querySelector('#mv-newl'), ni = back.querySelector('#mv-new'), go = back.querySelector('.mf-mv-go'), no = back.querySelector('.mf-rm-no'), err = back.querySelector('.mf-rm-err');
+    if (!cur || ![...to.options].some(o => o.value === cur)) to.value = cats[0]?.id || 'new';
+    const key = e => { if (e.key === 'Escape') close(false); };
+    function close(v) { document.removeEventListener('keydown', key); back.remove(); done(v); }
+    document.addEventListener('keydown', key);
+    back.addEventListener('click', e => { if (e.target === back) close(false); });
+    to.onchange = () => { nl.hidden = to.value !== 'new'; if (!nl.hidden) ni.focus(); };
+    no.onclick = () => close(false);
+    go.onclick = async () => {
+      const place = to.value === 'new' ? (ni.value.trim() ? 'folder:' + ni.value.trim() : '') : to.value === 'auto' ? null : to.value;
+      if (place === '') { err.textContent = 'Type a folder name first.'; ni.focus(); return; }
+      go.disabled = no.disabled = true; go.textContent = 'Moving…'; err.textContent = '';
+      try {
+        const r = await fetch('/api/categories/move', { method: 'POST', cache: 'no-store', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-MF': '1' },
+          body: JSON.stringify({ keys: items.map(x => x.key), to: place, titles: Object.fromEntries(items.map(x => [x.key, x.title])) }) });
+        const d = await r.json().catch(() => ({})); if (r.status === 401) { location.href = '/login'; return; }
+        if (!r.ok || !d.ok) throw new Error(d.error || 'HTTP ' + r.status);
+        for (const [k, v] of Object.entries(d.moves || {})) { if (v) MOVES[k] = v; else delete MOVES[k]; }
+        close(true);
+      } catch (e) { err.textContent = 'Not moved: ' + e.message; go.disabled = no.disabled = false; go.textContent = 'Move'; }
+    };
+    to.focus();
+  });
+}
+async function moveItems(items) {
+  items = items.filter(movable); if (!items.length) return;
+  if (!(await askMove(items))) return;
+  items.forEach(applyMove);
+  curCat = catOf(items[0]); curSub = ''; try { sessionStorage.setItem(CAT_KEY, curCat); } catch {}
+  if (SELMODE) { PICKED.clear(); setSelMode(false); }
+  renderCats();
+  if (sel && items.includes(sel)) renderDetails(sel);
+  const n = items.length; $('badge').textContent = (n === 1 ? items[0].title : n + ' models') + ' moved to ' + (items[0].folder ? items[0].folder.split('/').join(' / ') : catLabel(curCat));
+}
+function setSelMode(on) { SELMODE = on; if (!on) PICKED.clear(); const b = $('selmode'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Selecting…' : 'Select several'; renderCats(); }
+function selBar() {
+  const bar = $('selbar'); bar.hidden = !SELMODE; if (!SELMODE) return;
+  const all = [...LIB, ...JOBS]; for (const k of [...PICKED]) if (!all.some(x => x.key === k)) PICKED.delete(k);
+  $('selcount').textContent = PICKED.size ? PICKED.size + ' selected' : 'Tap models to select them';
+  $('selmove').disabled = !PICKED.size;
+}
+$('selmode').onclick = () => setSelMode(!SELMODE);
+$('selcancel').onclick = () => setSelMode(false);
+$('selmove').onclick = () => { const all = [...LIB, ...JOBS]; moveItems([...PICKED].map(k => all.find(x => x.key === k)).filter(Boolean)); };
 
 // ---------- lists ----------
 let LIB = [], JOBS = [], QUOTE = null;
@@ -347,10 +489,11 @@ const itemHtml = it => {
   const [tag, tagCls] = it.candidate ? candidateBadge(it) : [it.tag, it.tagCls];
   const thumb = it.thumb ? `<img alt="" src="${esc(it.thumb)}">` : '<div class="ph">3D</div>';
   const remove = it.rmKey && !it.deleted ? `<button type="button" class="mf-rm-mini" data-del="1" aria-label="Delete ${esc(it.title)}">Delete</button>` : '';
-  const details = `<div>${remove}<b>${esc(it.title)}</b><small>${esc(it.sub)}</small>${tag ? `<span class="tag ${tagCls}">${esc(tag)}</span>` : ''}</div>`;
+  const move = movable(it) && !SELMODE ? `<button type="button" class="mf-mv-mini" data-move="1" aria-label="Move ${esc(it.title)} to another category">Move</button>` : '';
+  const details = `<div>${remove}${move}<b>${esc(it.title)}</b><small>${esc(it.sub)}</small>${tag ? `<span class="tag ${tagCls}">${esc(tag)}</span>` : ''}${(it.buildVote || it.candidate) ? aiReviewHtml(it, { compact: true }) : ''}</div>`;
   const button = (label, decision, tone) => `<button type="button" data-decision="${decision}" class="${tone}" aria-pressed="${it.decision?.decision === decision}"${it.saving ? ' disabled' : ''}>${label}</button>`;
   const actions = it.buildVote ? `<div class="candidate-actions">${button('Approve', 'approve', 'ok')}${button('Deny', 'deny', 'bad')}<p class="note" role="status"${it.saving || it.voteError ? '' : ' hidden'}>${esc(it.saving ? 'Saving…' : it.voteError)}</p></div>` : it.candidate ? `<div class="candidate-actions"><button type="button" data-preview>Preview</button>${button('Approve', 'approve', 'ok')}${button('Deny', 'deny', 'bad')}<p class="note" role="status"${it.saving || it.voteError ? '' : ' hidden'}>${esc(it.saving ? 'Saving…' : it.voteError)}</p></div>` : '';
-  return `<div class="item" data-key="${esc(it.key)}">${thumb}${details}${actions}</div>`;
+  return `<div class="item${SELMODE && PICKED.has(it.key) ? ' picked' : ''}" data-key="${esc(it.key)}"${SELMODE && movable(it) ? ` aria-pressed="${PICKED.has(it.key)}"` : ''}>${thumb}${details}${actions}</div>`;
 };
 async function decide(it, decision) {
   if (it.saving) return;
@@ -369,6 +512,8 @@ function bindList(el, items) {
     if (!it) return;
     const decision = event.target.closest('[data-decision]')?.dataset.decision;
     if (decision) { if (sel !== it) show(it); decide(it, decision); return; }
+    if (SELMODE) { if (movable(it)) { PICKED.has(it.key) ? PICKED.delete(it.key) : PICKED.add(it.key); renderCats(); } return; }
+    if (event.target.closest('[data-move]')) { moveItems([it]); return; }
     if (event.target.closest('[data-del]')) { deleteItem(it); return; }
     show(it);
     toViewer();
@@ -401,9 +546,10 @@ function jobItem(j) {
     it.flags = m.flags || null;
   }
   it.buildVote = !!j.sha256; it.sha256 = j.rigged?.sha256 || j.sha256 || null; it.decision = j.decision || null;
+  it.review = j.review || null;
   if (it.decision && it.decision.sha256 !== it.sha256) it.decision = null;
   if (it.decision) { it.tag = it.decision.decision === 'approve' ? 'Approved' : 'Denied'; it.tagCls = it.decision.decision === 'approve' ? 'ok' : 'bad'; }
-  else if (it.buildVote) { it.tag = 'Awaiting decision'; it.tagCls = 'warn'; }
+  else if (it.buildVote) { const flag = reviewFlag(it.review, it.sha256); it.tag = flag.tag; it.tagCls = flag.cls; }
   return it;
 }
 async function saveBuildDecision(it, decision) {
@@ -412,24 +558,31 @@ async function saveBuildDecision(it, decision) {
   if (d.decision.sha256 !== it.sha256 || d.decision.decision !== decision) throw new Error('The decision was sent, but I could not confirm it. Reload Models before retrying.');
   return d.decision;
 }
-const buildFeedback = it => it.saving ? { text: 'Saving decision…', tone: 'warn' } : it.voteError ? { text: it.voteError, tone: 'bad' } :
-  it.decision ? { text: (it.decision.decision === 'approve' ? 'Approved' : 'Denied') + ' · saved · ' + it.sha256.slice(0, 12), tone: it.decision.decision === 'approve' ? 'ok' : 'bad' } : { text: 'Awaiting decision · ' + (it.sha256 || '').slice(0, 12), tone: 'warn' };
+const buildFeedback = it => {
+  if (it.saving) return { text: 'Saving decision…', tone: 'warn' };
+  if (it.voteError) return { text: it.voteError, tone: 'bad' };
+  const ai = reviewFlag(it.review, it.sha256);
+  if (it.decision) return { text: (it.decision.decision === 'approve' ? 'Approved' : 'Denied') + ' · saved · ' + (it.sha256 || '').slice(0, 12) + ' · ' + ai.tag, tone: it.decision.decision === 'approve' ? 'ok' : 'bad' };
+  return { text: ai.text + (it.sha256 ? ' · ' + it.sha256.slice(0, 12) : ''), tone: ai.tone };
+};
 const ARCHIVE = new URLSearchParams(location.search).get('view') === 'archive';
 let CATS = [], curCat = null;
+if (ARCHIVE) $('selmode').hidden = true; // Move to… is for the live lists, not the Archive
 const catOf = it => it.category || 'objects';
 // real people (avatars of family, friends, the owner) go to People; cartoon/game characters stay in Characters
 const PEOPLE = /\b(avatars?|person|people|human|man|men|woman|women|kids?|boys?|girls?|teens?|teenagers?|child|children|sons?|daughters?|wife|husband|mom|mum|dad|father|mother|grandma|grandpa|baby|portrait|selfie|myself)\b/i;
 const jobCat = j => j.folder ? 'folder:' + j.folder.split('/')[0] : j.type === 'material' ? 'materials' : j.kind === 'character' && PEOPLE.test([j.name, j.instruction, j.purpose].filter(Boolean).join(' ')) ? 'people' : ({ character: 'characters', creature: 'creatures', vehicle: 'vehicles', object: 'objects', building: 'buildings', scenery: 'world' }[j.kind] || 'objects');
 // folder tops (from builds with a `category`) and Materials join the category list as soon as a build uses them
 function syncCats() {
-  for (const it of JOBS) { const id = catOf(it); if (!CATS.some(c => c.id === id) && (id.startsWith('folder:') || id === 'materials')) CATS.push({ id, label: id === 'materials' ? 'Materials' : id.slice(7), folder: id.startsWith('folder:') }); }
+  // also library models and uploads moved into a folder (Move to…), and Your uploads
+  for (const it of [...LIB, ...JOBS]) { const id = catOf(it); if (!CATS.some(c => c.id === id) && (id.startsWith('folder:') || id === 'materials' || id === 'uploads' || it.moved)) CATS.push({ id, label: id === 'materials' ? 'Materials' : id === 'uploads' ? 'Your uploads' : id.startsWith('folder:') ? id.slice(7) : id[0].toUpperCase() + id.slice(1), folder: id.startsWith('folder:') }); }
 }
 let curSub = '';
-function madeHtml(jobs) { // a folder category: grouped by the full folder path, with a filter by sub-folder
+function madeHtml(jobs, pid = 'subfold') { // a folder category: grouped by the full folder path, with a filter by sub-folder
   if (!curCat?.startsWith('folder:')) return jobs.map(itemHtml).join('');
   const paths = [...new Set(jobs.map(x => x.folder || ''))].sort((a, b) => a.localeCompare(b));
   if (curSub && !paths.includes(curSub)) curSub = '';
-  const pick = paths.length > 1 ? `<label class="fold-pick">Folder <select id="subfold"><option value="">All (${jobs.length})</option>${paths.map(p => `<option value="${esc(p)}"${p === curSub ? ' selected' : ''}>${esc(p.split('/').slice(1).join(' / ') || p)} (${jobs.filter(x => x.folder === p).length})</option>`).join('')}</select></label>` : '';
+  const pick = paths.length > 1 ? `<label class="fold-pick">Folder <select id="${pid}"><option value="">All (${jobs.length})</option>${paths.map(p => `<option value="${esc(p)}"${p === curSub ? ' selected' : ''}>${esc(p.split('/').slice(1).join(' / ') || p)} (${jobs.filter(x => x.folder === p).length})</option>`).join('')}</select></label>` : '';
   return pick + paths.filter(p => !curSub || p === curSub).map(p => `<h3 class="fold">${esc(p.split('/').join(' / '))}</h3>` + jobs.filter(x => (x.folder || '') === p).map(itemHtml).join('')).join('');
 }
 function renderCats() {
@@ -439,19 +592,20 @@ function renderCats() {
   if (!curCat || !CATS.some(c => c.id === curCat)) curCat = (CATS.find(c => n(c.id)) || CATS[0]).id;
   $('cats').innerHTML = CATS.map(c => `<button role="tab" aria-selected="${c.id === curCat}" class="${c.id === curCat ? 'on' : ''}" data-c="${esc(c.id)}">${esc(c.label)}<small>${n(c.id)}</small></button>`).join('');
   const list = LIB.filter(x => catOf(x) === curCat);
-  $('lib').innerHTML = list.length ? list.map(itemHtml).join('') : `<span class="note">${ARCHIVE ? 'Nothing archived here.' : 'Nothing in this category yet. Build one on the Uploads screen.'}</span>`;
-  bindList($('lib'), list);
+  $('lib').innerHTML = list.length ? madeHtml(list, 'subfold-lib') : `<span class="note">${ARCHIVE ? 'Nothing archived here.' : 'Nothing in this category yet. Build one on the Uploads screen.'}</span>`;
+  bindList($('lib'), list); { const sl = $('subfold-lib'); if (sl) sl.onchange = () => { curSub = sl.value; renderCats(); }; }
   if (!ARCHIVE) { const jobs = JOBS.filter(x => catOf(x) === curCat); $('made').innerHTML = jobs.length ? madeHtml(jobs) : `<span class="note">${JOBS.length ? 'Nothing made in this category yet.' : 'Nothing yet. Build one on the Uploads screen.'}</span>`; bindList($('made'), jobs); const sf = $('subfold'); if (sf) sf.onchange = () => { curSub = sf.value; renderCats(); }; }
-  if (sel) document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === (sel.kit?.key || sel.key)));
+  if (sel) document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === listEntry(sel).key));
   $('animal-lib').hidden = ARCHIVE || curCat !== 'creatures';
   $('people-review').hidden = ARCHIVE || curCat !== 'people';
+  selBar();
   $('topcat').innerHTML = CATS.map(c => `<option value="${esc(c.id)}"${c.id === curCat ? ' selected' : ''}>${esc(c.label)} (${n(c.id)})</option>`).join('');
   sw?.refresh();
 }
 $('cats').onclick = e => { const c = e.target.closest('button')?.dataset.c; if (!c) return; curCat = c; try { sessionStorage.setItem(CAT_KEY, c); } catch {} renderCats(); };
 // top category picker: same as the category buttons, and it opens the first model of that category right away
 $('topcat').onchange = e => { const c = e.target.value; if (!c) return; curCat = c; try { sessionStorage.setItem(CAT_KEY, c); } catch {} renderCats();
-  if (!sel || catOf(sel.kit || sel.previewBase || sel) !== c) { const f = (ARCHIVE ? LIB : [...LIB, ...JOBS.filter(x => x.glb)]).find(x => catOf(x) === c); if (f) show(f); } };
+  if (!sel || catOf(listEntry(sel.previewBase || sel)) !== c) { const f = (ARCHIVE ? LIB : [...LIB, ...JOBS.filter(x => x.glb)]).find(x => catOf(x) === c); if (f) show(f); } };
 async function loadLib() {
   const d = await getJSON('library.json'); CATS = Array.isArray(d.categories) && d.categories.length ? d.categories : DEFAULT_CATS;
   if (!CATS.some(c => c.id === 'people')) CATS.splice(Math.max(1, CATS.findIndex(c => c.id === 'characters') + 1), 0, { id: 'people', label: 'People' });
@@ -469,20 +623,28 @@ async function loadLib() {
     document.querySelector('h1').textContent = 'Archive'; $('libh').textContent = 'Archived models';
     document.querySelector('.sub').hidden = false; document.querySelector('.sub').innerHTML = 'Models you deleted (with Restore), then old, rejected and unfinished models taken out of the library. No file here was erased. <a href="/models/">Back to the library</a>';
     $('archlink').hidden = true; $('madecard').hidden = true; $('make').hidden = true;
-  } else { await window.mfRemove.load(); FINISHED = new Set(d.models.flatMap(m => String(m.source || '').match(/\b\d{8}T\d{6}Z-[0-9a-f]{6}\b/g) || [])); LIB = d.models.filter(m => !window.mfRemove.has(m.id)).map(m => ({ ...m, wb: true, key: m.id, rmKey: m.id, rmFrom: 'library', game: window.mfRemove.gameNote(m), sub: `${m.kind} · ${m.date}`, glb: m.glb, tag: !m.checks.every(c => c[1] !== false) ? 'Check failed' : m.use === 'preview' ? 'Draft' : 'Checks pass', tagCls: !m.checks.every(c => c[1] !== false) ? 'bad' : m.use === 'preview' ? 'warn' : 'ok' })); }
+  } else { await Promise.all([window.mfRemove.load(), loadMoves().then(loadUploads)]); FINISHED = new Set(d.models.flatMap(m => String(m.source || '').match(/\b\d{8}T\d{6}Z-[0-9a-f]{6}\b/g) || [])); LIB = d.models.filter(m => !window.mfRemove.has(m.id)).map(m => ({ ...m, wb: true, key: m.id, rmKey: m.id, rmFrom: 'library', game: window.mfRemove.gameNote(m), sub: `${m.kind} · ${m.date}`, glb: m.glb, tag: !m.checks.every(c => c[1] !== false) ? 'Check failed' : m.use === 'preview' ? 'Draft' : 'Checks pass', tagCls: !m.checks.every(c => c[1] !== false) ? 'bad' : m.use === 'preview' ? 'warn' : 'ok' })).map(applyMove); }
   if (!ARCHIVE) {
     try {
       const staged = await getJSON('/api/model-candidates');
       const assets = staged.candidates.map(candidateItem);
       const sceneKits = (staged.kits || []).map(kit => kitItem(kit, assets)).filter(Boolean);
-      LIB.unshift(...sceneKits, ...assets.filter(asset => !asset.kit));
+      const standaloneKits = sceneKits.filter(kit => {
+        const original = kit.collection && LIB.find(item => item.id === kit.collection);
+        if (!original) return true;
+        original.collectionMembers ??= [original];
+        original.collectionMembers.push(...kit.members);
+        for (const member of kit.members) member.collectionEntry = original;
+        return false;
+      });
+      LIB.unshift(...standaloneKits, ...assets.filter(asset => !asset.kit));
     } catch {
       $('candidate-error').hidden = false;
       $('candidate-error').textContent = 'Candidate review is unavailable. Reload Models to try again.';
     }
   }
-  const want = new URLSearchParams(location.search).get('m'), first = !ARCHIVE && want?.startsWith('job-') ? null : (kitAssets.get(want) || LIB.find(x => x.key === want) || LIB.find(x => !x.members) || LIB[0]);
-  if (first) curCat = catOf(first);
+  const want = new URLSearchParams(location.search).get('m'), first = !ARCHIVE && /^(job|up)-/.test(want || '') ? null : (kitAssets.get(want) || LIB.find(x => x.key === want) || LIB.find(x => !x.members) || LIB[0]);
+  if (first) curCat = catOf(listEntry(first));
   if (!want) { try { const c = sessionStorage.getItem(CAT_KEY); if (c && CATS.some(x => x.id === c)) curCat = c; } catch {} }
   renderCats(); if (first && (want || catOf(first) === curCat)) show(first);
   else if (!want) { const f = LIB.find(x => catOf(x) === curCat); if (f) show(f); }
@@ -499,7 +661,7 @@ const sw = window.mfSwitcher ? window.mfSwitcher({ mount: $('view'), key: ARCHIV
   items: () => { const order = id => { const i = CATS.findIndex(c => c.id === id); return i < 0 ? 99 : i; };
     return swAll().map((it, i) => ({ it, i })).sort((a, b) => order(catOf(a.it)) - order(catOf(b.it)) || a.i - b.i)
       .map(({ it }) => ({ v: swV(it), title: it.title, group: it.deleted ? 'Deleted' : catLabel(catOf(it)), thumb: it.thumb || null, sub: (it.deleted ? 'Deleted · ' : catLabel(catOf(it)) + ' · ') + (it.tag || '') })); },
-  current: () => sel ? swV(sel.previewBase || sel.kit || sel) : '',
+  current: () => sel ? swV(listEntry(sel.previewBase || sel)) : '',
   pick: v => { const it = swAll().find(x => swV(x) === v); if (!it) return; if (!it.deleted && catOf(it) !== curCat) { curCat = catOf(it); renderCats(); } show(it); },
   extra: g => !ARCHIVE && (!g || g === catLabel('creatures')) ? '<a class="mfsw-extra" href="/animals/">Open the full Animal library (built and planned animals) ›</a>' : '' }) : null;
 function toViewer() { const b = sw?.bar || $('view'), r = b.getBoundingClientRect(); if (r.top < 60 || r.top > innerHeight * 0.5) b.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
@@ -513,19 +675,19 @@ let pollT = null;
 async function loadJobs() {
   try {
     const r = await fetch('/api/gen/jobs'); if (r.status === 401) { location.href = '/login'; return; }
-    const d = await r.json(); QUOTE = d.quote; JOBS = d.jobs.filter(j => !window.mfRemove.has('job-' + j.id) && !FINISHED.has(j.id)).map(jobItem); spendLine();
+    const d = await r.json(); QUOTE = d.quote; JOBS = [...d.jobs.filter(j => !window.mfRemove.has('job-' + j.id) && !FINISHED.has(j.id)).flatMap(j => { try { return [applyMove(jobItem(j))]; } catch (e) { console.warn('build not listed', j?.id, e); return []; } }), ...UPLOADS]; spendLine(); // one odd build never hides the rest or Your uploads
     // a folder tab picked last time comes back once the builds that make it are loaded
     if (!new URLSearchParams(location.search).get('m') && !pollT) { syncCats(); try { const c = sessionStorage.getItem(CAT_KEY); if (c?.startsWith('folder:') && CATS.some(x => x.id === c)) curCat = c; } catch {} }
     renderCats();
     const wanted=new URLSearchParams(location.search).get('m');
-    if (!sel && wanted?.startsWith('job-')) {
+    if (!sel && /^(job|up)-/.test(wanted || '')) {
       const now=JOBS.find(x=>x.key===wanted);
       if (now) { curCat=catOf(now); renderCats(); show(now); }
       else $('badge').textContent='That generated model is unavailable.';
     }
     if (sel?.key?.startsWith('job-')) { const now = JOBS.find(x => x.key === sel.key); if (now && (now.glb !== sel.glb || now.tag !== sel.tag)) show(now); }
     clearTimeout(pollT); if (d.jobs.some(j => j.status === 'starting' || j.status === 'processing')) pollT = setTimeout(loadJobs, 8000); else if (d.jobs.some(j => j.status === 'queued' || j.status === 'building')) pollT = setTimeout(loadJobs, 30000);
-  } catch { $('made').innerHTML = '<span class="note">Could not load the list.</span>'; }
+  } catch { if (UPLOADS.length && !JOBS.length) { JOBS = [...UPLOADS]; syncCats(); renderCats(); } else $('made').innerHTML = '<span class="note">Could not load the list.</span>'; } // Your uploads still show when the builds list fails
 }
 
 function spendLine() {} // building moved to the Uploads screen

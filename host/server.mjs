@@ -10,15 +10,20 @@ import { fileURLToPath } from 'node:url';
 import { handleConnect } from './connect.mjs'; // BIRCO-APPLINK-HUB v1 + BIRCO-ASK v1
 import { handleGen } from './gen.mjs'; // on-screen image to 3D (AI 3D pipeline step 1)
 import { handleCorrections, versionFileFor, libraryIdForPath } from './corrections.mjs';
+import { handleWardrobe } from './wardrobe.mjs'; // closet: dress from a photo or words with ModelForge's AI readers
 import { handleAppearance } from './appearance.mjs';
+import { handleTouchup } from './touchup.mjs';
+import { handleSay } from './say.mjs';
 import { handleBuilds } from './builds.mjs'; // Uploads screen: type what to make, ModelForge starts the build itself
 import { handleSounds } from './sounds.mjs'; // car engine sounds made from the owner's videos
 import { handleSoundListen } from './sound-listen.mjs'; // Gemini listens to an engine clip and marks loops, blips and crackle
 import { handleAudiocom } from './audiocom.mjs'; // the owner's audio.com library, for the Sounds page
 import { handleModelCandidates } from './model-candidates.mjs';
+import { handleCategories } from './categories.mjs'; // Move to…: put a model in another category or folder (per-model choice, kept on the volume)
 import { handleRemoved } from './removed.mjs'; // Delete button: hide a model from the lists, restore from the Archive (files kept)
 import { handleFaceReview } from './face-review.mjs'; // Claude, Gemini and OpenAI review a person avatar's expressions (owner only)
 import { handleReleaseReview } from './release-review.mjs'; // Claude, Gemini and OpenAI review a model before it goes into the game
+import { report as storageReport } from './storage.mjs'; // /api/storage: free space and size per folder on the volume
 import { handleIssues } from './issues.mjs'; // problem reports with screenshots, tied to the model and view // per-part looks (tap a part: colour, finish, see-through, hide), saved apart from geometry
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), 'public');
@@ -164,9 +169,13 @@ async function serveFile(req, res, path, override = null) {
   } catch { send(res, 404, 'Not found'); }
 }
 
-http.createServer(async (req, res) => {
+const HTTP_SERVER = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x'), path = url.pathname;
   if (path === '/healthz') return send(res, 200, 'ok');
+  if (path === '/api/storage' && req.method === 'GET') { // owner only: how full the /data volume is, per folder
+    if (!PASSWORD || !authed(req)) return json(res, 401, { error: 'Sign in first.' });
+    try { return json(res, 200, await storageReport({ fresh: url.searchParams.has('fresh') })); } catch (e) { return json(res, 503, { error: 'Storage report unavailable.' }); }
+  }
   if (path.startsWith('/api/inbox/issues') || path === '/api/issues' || path.startsWith('/api/issues/')) { // problem reports: owner pages, plus the GitHub sync workflow
     if (!PASSWORD && !path.startsWith('/api/inbox/')) return send(res, 503, 'ModelForge is not configured yet (MF_PASSWORD missing).');
     try { return await handleIssues(req, res, url, { json, send, security, authed: r => !!PASSWORD && authed(r), inboxKeyOk: k => !!INBOX_KEY && !!k && same(sign('k:' + k), sign('k:' + INBOX_KEY)) }); }
@@ -182,7 +191,7 @@ http.createServer(async (req, res) => {
     catch (e) { console.error('sound listen route:', e.message); if (!res.headersSent) return json(res, 500, { error: 'Something went wrong.' }); return; }
   }
   if (path === '/api/inbox/release-review') { // release-review workflow (GitHub Actions identity): three AI reviews of a model
-    try { return await handleReleaseReview(req, res, url, { json }); }
+    try { return await handleReleaseReview(req, res, url, { json, send, buildEdit: id => versionFileFor(ROOT, 'generated', id) }); }
     catch (e) { console.error('release review route:', e.message); if (!res.headersSent) return json(res, 500, { error: 'Something went wrong.' }); return; }
   }
   if (path.startsWith('/api/inbox')) { // read-only access for Claude sessions with the inbox key
@@ -217,6 +226,9 @@ http.createServer(async (req, res) => {
     if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'bad request' }); // custom header blocks cross-site form posts
     if (path === '/api/uploads' && req.method === 'POST') return receiveUpload(req, res);
     if (path === '/api/uploads' && req.method === 'GET') return json(res, 200, await listUploads());
+    if (path === '/api/uploads/file' && req.method === 'GET' && !url.searchParams.has('original') && !url.searchParams.has('download')) { // an accepted edit (Rig it) replaces what the viewer gets, never the uploaded file
+      const v = await versionFileFor(ROOT, 'upload', url.searchParams.get('name') || ''); if (v) return serveFile(req, res, path, v);
+    }
     if (path === '/api/uploads/file' && (req.method === 'GET' || req.method === 'HEAD')) return sendUpload(req, res, url.searchParams.get('name'), url.searchParams.has('download'));
     if (path === '/api/uploads/delete' && req.method === 'POST') { const f = stored(url.searchParams.get('name')); if (!f) return json(res, 404, { error: 'not found' });
       await unlink(f).catch(() => {}); await unlink(f + '.meta.json').catch(() => {}); return json(res, 200, { ok: true }); }
@@ -241,6 +253,22 @@ http.createServer(async (req, res) => {
     if (!authed(req)) return json(res, 401, { error: 'Sign in to access model corrections.' });
     if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
     return handleCorrections(req, res, url, { json, send, root: ROOT });
+  }
+  if (path === '/api/say' || path === '/api/say/status' || path.startsWith('/api/voice/')) { // Workbench Say box + voices: our engine or ElevenLabs, all keys stay on the server
+    if (!authed(req)) return json(res, 401, { error: 'Sign in to use the voice.' });
+    if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
+    return handleSay(req, res, url, { json, send });
+  }
+  if (path === '/api/wardrobe' || path.startsWith('/api/wardrobe/')) { // Workbench closet: wear what is in a photo (or typed), picked by Claude/Gemini/OpenAI
+    if (!authed(req)) return json(res, 401, { error: 'Sign in to use the wardrobe.' });
+    if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
+    try { return await handleWardrobe(req, res, url, { json }); }
+    catch (e) { console.error('wardrobe route:', e.message); if (!res.headersSent) return json(res, 500, { error: 'Something went wrong.' }); return; }
+  }
+  if (path === '/api/touchup' || path.startsWith('/api/touchup/')) { // Workbench Touch up: Fix skin, Smooth, Fill hole, saved as new versions (originals kept)
+    if (!authed(req)) return json(res, 401, { error: 'Sign in to save touch-ups.' });
+    if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
+    return handleTouchup(req, res, url, { json, root: ROOT });
   }
   if (path === '/api/appearance' || path.startsWith('/api/appearance/')) {
     if (!authed(req)) return json(res, 401, { error: 'Sign in to save looks.' });
@@ -270,6 +298,11 @@ http.createServer(async (req, res) => {
     if (!authed(req)) return json(res, 401, { error: 'Sign in to delete or restore models.' });
     if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
     try { return await handleRemoved(req, res, url, { json }); } catch (e) { console.error('removed route:', e.message); if (!res.headersSent) return json(res, 500, { error: 'Something went wrong. Nothing was changed.' }); return; }
+  }
+  if (path === '/api/categories' || path.startsWith('/api/categories/')) { // Move to… on the Models page
+    if (!authed(req)) return json(res, 401, { error: 'Sign in to move models.' });
+    if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
+    try { return await handleCategories(req, res, url, { json }); } catch (e) { console.error('categories route:', e.message); if (!res.headersSent) return json(res, 500, { error: 'Something went wrong. Nothing was moved.' }); return; }
   }
   if (path.startsWith('/api/gen/')) { // image to 3D: sign-in required; POST also needs the app header (blocks cross-site posts)
     if (!authed(req)) return json(res, 401, { error: 'signed out' });
@@ -305,4 +338,5 @@ http.createServer(async (req, res) => {
   }
   return serveFile(req, res, path);
 }).listen(PORT, () => console.log(`ModelForge listening on ${PORT}`));
+HTTP_SERVER.requestTimeout = 20 * 60e3;   // a phone uploading a long video for a voice (up to 200 MB) needs more than Node's 5-minute default
 if (process.env.MF_KEYCHECK === '1') setTimeout(() => import('./references.mjs').then(m => m.keyCheck()).catch(() => {}), 3000); // one-off image key check, see references.mjs

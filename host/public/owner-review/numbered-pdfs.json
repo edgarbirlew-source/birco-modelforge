@@ -3,7 +3,7 @@
     {
       "id": "pdf-02-maples",
       "title": "Scene kit: maples",
-      "category": "world",
+      "category": "trees",
       "models": [
         {
           "id": "ls-tdec-red-maple",
@@ -60,12 +60,13 @@
           ]
         }
       ],
-      "spacing": 20
+      "spacing": 20,
+      "collection": "scn_trees"
     },
     {
       "id": "pdf-03-city",
       "title": "Scene kit: city buildings",
-      "category": "world",
+      "category": "buildings",
       "models": [
         {
           "id": "world-city-glazed-setback-skyscraper",
@@ -145,7 +146,7 @@
     {
       "id": "pdf-02-oaks",
       "title": "Scene kit: oaks",
-      "category": "world",
+      "category": "trees",
       "spacing": 35,
       "models": [
         {
@@ -238,12 +239,13 @@
             }
           ]
         }
-      ]
+      ],
+      "collection": "scn_trees"
     },
     {
       "id": "pdf-03-city-02",
       "title": "Scene kit: city storefronts and public buildings",
-      "category": "world",
+      "category": "buildings",
       "spacing": 72,
       "models": [
         {
@@ -359,7 +361,7 @@
     {
       "id": "pdf-02-deciduous-02",
       "title": "Scene kit: pin oak, bur oak and American elm",
-      "category": "world",
+      "category": "trees",
       "spacing": 34,
       "models": [
         {
@@ -416,12 +418,13 @@
             }
           ]
         }
-      ]
+      ],
+      "collection": "scn_trees"
     },
     {
       "id": "pdf-03-city-03",
       "title": "Scene kit: historic and modern city buildings",
-      "category": "world",
+      "category": "buildings",
       "spacing": 40,
       "models": [
         {
@@ -465,7 +468,7 @@
     {
       "id": "pdf-03-street-01",
       "title": "Scene kit: streetlight and traffic signal",
-      "category": "world",
+      "category": "street-furniture",
       "spacing": 12,
       "models": [
         {

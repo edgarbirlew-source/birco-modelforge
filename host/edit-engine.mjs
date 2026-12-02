@@ -38,12 +38,22 @@ function inv(m) {
 const xf = (m, p, i, o, w = 1) => { const x = p[i], y = p[i + 1], z = p[i + 2]; o[i] = m[0] * x + m[4] * y + m[8] * z + m[12] * w; o[i + 1] = m[1] * x + m[5] * y + m[9] * z + m[13] * w; o[i + 2] = m[2] * x + m[6] * y + m[10] * z + m[14] * w; };
 
 /* ---------- GLB read ---------- */
-export async function readGLB(src) {
+/* external: (uri, buffer) => Buffer|null. A layered model (Cohen) keeps some parts in a separate source file named by a
+   buffer uri. With a resolver the editor reads those parts too; writeGLB keeps them pointing at that file (unchanged
+   parts are not copied), so an edit of the body leaves the approved head file alone. */
+export async function readGLB(src, { external = null } = {}) {
   if (!Buffer.isBuffer(src) || src.length > MAX_BYTES || src.length < 28 || src.toString('ascii', 0, 4) !== 'glTF' || src.readUInt32LE(4) !== 2) fail('Edits need a GLB 2 file up to 40 MB.');
   const n = src.readUInt32LE(12); if (src.toString('ascii', 16, 20) !== 'JSON' || 20 + n > src.length) fail('The model file is damaged.');
   const json = JSON.parse(src.toString('utf8', 20, 20 + n));
   const binStart = 20 + n + 8, bin = src.length > binStart ? src.subarray(binStart, binStart + src.readUInt32LE(20 + n)) : Buffer.alloc(0);
-  if ((json.buffers || []).some((b, i) => b.uri && !(json.bufferViews || []).every(v => v.buffer !== i || v.extensions?.EXT_meshopt_compression))) fail('This model keeps data outside the GLB file.');
+  const ext = {};
+  for (const [i, b] of (json.buffers || []).entries()) {
+    if (!b.uri || (json.bufferViews || []).every(v => v.buffer !== i || v.extensions?.EXT_meshopt_compression)) continue;
+    const data = external ? await Promise.resolve(external(b.uri, b)).catch(() => null) : null;
+    if (!Buffer.isBuffer(data) || data.length < (b.byteLength || 0)) { const e = new EditError('This is a layered model built from a separate source file, so Fix it cannot change its shapes in the app.'); e.layered = true; throw e; }
+    ext[i] = data;
+  }
+  const extBuffers = (json.buffers || []).map((b, i) => ext[i] ? { ...b } : null);
   const views = [];
   for (const v of json.bufferViews || []) {
     const x = v.extensions?.EXT_meshopt_compression;
@@ -53,10 +63,11 @@ export async function readGLB(src) {
       MeshoptDecoder.decodeGltfBuffer(out, x.count, x.byteStride, bin.subarray(x.byteOffset || 0, (x.byteOffset || 0) + x.byteLength), x.mode, x.filter || 'NONE');
       if (x.mode === 'ATTRIBUTES') v.byteStride = x.byteStride;
       v._stride = x.byteStride; views.push(out); delete v.extensions.EXT_meshopt_compression; if (!Object.keys(v.extensions).length) delete v.extensions;
-    } else if (v.buffer === 0 || (json.buffers[v.buffer] && !json.buffers[v.buffer].uri)) views.push(bin.subarray(v.byteOffset || 0, (v.byteOffset || 0) + v.byteLength));
+    } else if (ext[v.buffer]) { v._ext = { buffer: v.buffer, byteOffset: v.byteOffset || 0 }; views.push(ext[v.buffer].subarray(v.byteOffset || 0, (v.byteOffset || 0) + v.byteLength)); }
+    else if (v.buffer === 0 || (json.buffers[v.buffer] && !json.buffers[v.buffer].uri)) views.push(bin.subarray(v.byteOffset || 0, (v.byteOffset || 0) + v.byteLength));
     else views.push(null); // meshopt fallback buffer, never referenced after decode
   }
-  const doc = { json, views, added: [] };
+  const doc = { json, views, added: [], extBuffers };
   for (const k of ['extensionsUsed', 'extensionsRequired']) if (json[k]) { json[k] = json[k].filter(e => e !== 'EXT_meshopt_compression'); if (!json[k].length) delete json[k]; }
   buildParts(doc);
   return doc;
@@ -692,15 +703,20 @@ export function writeGLB(doc) {
   // drop unreferenced views, pack the rest into one buffer
   const used = new Set(); for (const a of json.accessors || []) { if (a.bufferView != null) used.add(a.bufferView); if (a.sparse) { used.add(a.sparse.indices.bufferView); used.add(a.sparse.values.bufferView); } }
   for (const im of json.images || []) if (im.bufferView != null) used.add(im.bufferView);
-  const remap = new Map(), views = [], parts = []; let off = 0;
-  json.bufferViews.forEach((v, i) => { if (!used.has(i)) return; const data = doc.views[i]; if (!data) fail('The model refers to missing data.'); const pad = (4 - off % 4) % 4; if (pad) { parts.push(Buffer.alloc(pad)); off += pad; }
+  const remap = new Map(), views = [], parts = [], keptExt = []; let off = 0;
+  json.bufferViews.forEach((v, i) => { if (!used.has(i)) return; const data = doc.views[i]; if (!data) fail('The model refers to missing data.');
+    if (v._ext && doc.extBuffers?.[v._ext.buffer]) { // still in the layered model's source file: keep pointing at it
+      let k = keptExt.indexOf(v._ext.buffer); if (k < 0) { keptExt.push(v._ext.buffer); k = keptExt.length - 1; }
+      const nv = { buffer: 1 + k, byteOffset: v._ext.byteOffset, byteLength: data.length }; if (v.byteStride) nv.byteStride = v.byteStride; if (v.target) nv.target = v.target; if (v.name) nv.name = v.name;
+      remap.set(i, views.length); views.push(nv); return; }
+    const pad = (4 - off % 4) % 4; if (pad) { parts.push(Buffer.alloc(pad)); off += pad; }
     const nv = { buffer: 0, byteOffset: off, byteLength: data.length }; if (v.byteStride) nv.byteStride = v.byteStride; if (v.target) nv.target = v.target; if (v.name) nv.name = v.name;
     remap.set(i, views.length); views.push(nv); parts.push(data); off += data.length; });
   for (const a of json.accessors || []) { if (a.bufferView != null) a.bufferView = remap.get(a.bufferView); if (a.sparse) { a.sparse.indices.bufferView = remap.get(a.sparse.indices.bufferView); a.sparse.values.bufferView = remap.get(a.sparse.values.bufferView); } }
   for (const im of json.images || []) if (im.bufferView != null) im.bufferView = remap.get(im.bufferView);
   json.bufferViews = views;
   let bin = Buffer.concat(parts); if (bin.length % 4) bin = Buffer.concat([bin, Buffer.alloc(4 - bin.length % 4)]);
-  json.buffers = [{ byteLength: bin.length }];
+  json.buffers = [{ byteLength: bin.length }, ...keptExt.map(b => doc.extBuffers[b])];
   for (const v of views) delete v._stride;
   let js = Buffer.from(JSON.stringify(json)); if (js.length % 4) js = Buffer.concat([js, Buffer.alloc(4 - js.length % 4, 0x20)]);
   const h = Buffer.alloc(20); h.write('glTF'); h.writeUInt32LE(2, 4); h.writeUInt32LE(28 + js.length + bin.length, 8); h.writeUInt32LE(js.length, 12); h.write('JSON', 16);
