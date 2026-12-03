@@ -3780,32 +3780,32 @@
    "category": "creatures"
   },
   {
-   "id": "exo_sto_c8",
-   "title": "Huracán STO look (Viola) c8, FAILING review",
+   "id": "exo_sto_c9",
+   "title": "Huracán STO look (Viola) c9, FAILING review",
    "date": "2026-12-03",
-   "glb": "data/exo_sto_c8.glb",
-   "sha256": "facec93e9820a9c6575a83eeead515052f74772934e72a21218c0ac5dbdc5ad2",
-   "thumb": "img/exo_sto_c8_thumb.jpg",
+   "glb": "data/exo_sto_c9.glb",
+   "sha256": "f1456b34ac1fc7824262dd797958409a743897b55e40e5c522fc573fbc511e88",
+   "thumb": "img/exo_sto_c9_thumb.jpg",
    "photos": [
-    "img/exo_sto_c8_views.jpg"
+    "img/exo_sto_c9_views.jpg"
    ],
-   "summary": "Shown at Edgar's request (2026-12-02) although it has NOT passed review: private 3-API review of c8 pending (c7 scored Claude 5, Gemini 5, OpenAI 9 ready = 1 of 3, 2 needed). c8 (Edgar 2026-12-03, A pillars and tail lights): side glass front edge parallel to the windscreen so the A pillar is one even band, real recessed tail lamps (gunmetal housing, lit Y light guide, smoked red lens), tail band clear of the corner roll, rear door line ahead of the side intake. c7 (Edgar's twelve circled spots on c6): finer 6.5 mm body so window, deck and arch edges are clean lines, arch lip mouldings, black intake lips, roof snorkel flowing into the fin as one piece, hood vents outboard of the spine, tapered front blades, mirrors on the doors. From c6: real lamp units, the skin opened behind a clear lens onto a 7 cm housing with gunmetal walls, black back plate, two projector lenses in chrome cups and the Y light guide standing proud, gloss-black surround. Stock 2022 mid-engine track supercar (Huracán STO look, no badges) in Viola Pasifae at factory size 4549 x 1945 x 1220 mm, wheelbase 2620 mm, shaped from Edgar's eight reference photos. Wedge nose with Y-signature lamps, black lower front with body-colour blades and carbon splitter, V hood spine, hood vents and fender louvres, roof snorkel and fin, louvred engine cover, big side intake, black tail band with recessed Y tail lamps, hex grille with two exhausts, diffuser, swan-neck wing, ten Y-spoke black wheels with yellow calipers, rear deck-lid and bumper seams. Still failing: side silhouette reads older Lamborghini (long nose and cabin, high flat rear deck), snorkel and fin not one piece, V hood ridges, long windscreen glass over the cabin, fin running up into the wing, chunky lamp pods.",
-   "source": "Procedural sculpted-field build recon/pony/body_sto.py + parts_sto.py (python3 -m recon.pony.make_body sto / assemble sto, STEP 0.009) + tools/vehicles/rear_seams.py spec exo_sto_c8.json. No photo pixels, no textures. Look-alike with no logos or badges.",
+   "summary": "Shown at Edgar's request (2026-12-02) although it has NOT passed review: private 3-API review of c9 pending (c8 scored Claude 5, Gemini 4, OpenAI 5 = 0 of 3, 2 needed). c9 (Edgar 2026-12-03, hood vent close-up): hood vents no longer break through into the wheel wells, black floor, seven even blades wall to wall; even full-height slats in the intakes behind the side glass; rear corner vents kept on the rear face (clean paint edge behind the rear arch). c8 (Edgar 2026-12-03, A pillars and tail lights): side glass front edge parallel to the windscreen so the A pillar is one even band, real recessed tail lamps (gunmetal housing, lit Y light guide, smoked red lens), tail band clear of the corner roll, rear door line ahead of the side intake. c7 (Edgar's twelve circled spots on c6): finer 6.5 mm body so window, deck and arch edges are clean lines, arch lip mouldings, black intake lips, roof snorkel flowing into the fin as one piece, hood vents outboard of the spine, tapered front blades, mirrors on the doors. From c6: real lamp units, the skin opened behind a clear lens onto a 7 cm housing with gunmetal walls, black back plate, two projector lenses in chrome cups and the Y light guide standing proud, gloss-black surround. Stock 2022 mid-engine track supercar (Huracán STO look, no badges) in Viola Pasifae at factory size 4549 x 1945 x 1220 mm, wheelbase 2620 mm, shaped from Edgar's eight reference photos. Wedge nose with Y-signature lamps, black lower front with body-colour blades and carbon splitter, V hood spine, hood vents and fender louvres, roof snorkel and fin, louvred engine cover, big side intake, black tail band with recessed Y tail lamps, hex grille with two exhausts, diffuser, swan-neck wing, ten Y-spoke black wheels with yellow calipers, rear deck-lid and bumper seams. Still failing: side silhouette reads older Lamborghini (long nose and cabin, high flat rear deck), snorkel and fin not one piece, V hood ridges, long windscreen glass over the cabin, fin running up into the wing, chunky lamp pods.",
+   "source": "Procedural sculpted-field build recon/pony/body_sto.py + parts_sto.py (python3 -m recon.pony.make_body sto / assemble sto, STEP 0.009) + tools/vehicles/rear_seams.py spec exo_sto_c9.json. No photo pixels, no textures. Look-alike with no logos or badges.",
    "checks": [
     [
      "Size from published specs (R1)",
      true
     ],
     [
-     "Game export under 200,000 triangles (197,420)",
+     "Game export under 200,000 triangles (197,626)",
      true
     ],
     [
-     "Release review on c8 pending: needs 2 of 3 ready (c7 had 1: Claude 5, Gemini 5, OpenAI 9 ready)",
+     "Release review on c9 pending: needs 2 of 3 ready (c8 had 0: Claude 5, Gemini 4, OpenAI 5)",
      null
     ],
     [
-     "Owner look review on c8",
+     "Owner look review on c9",
      null
     ],
     [
@@ -3816,7 +3816,7 @@
    "kind": "vehicle",
    "category": "vehicles",
    "use": "viewer",
-   "game_glb": "data/exo_sto_c8.glb"
+   "game_glb": "data/exo_sto_c9.glb"
   },
   {
    "id": "exo_c8",

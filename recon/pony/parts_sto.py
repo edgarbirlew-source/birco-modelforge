@@ -68,7 +68,12 @@ def slats(bm, C, tc, n, mi, along='u', t=0.006, sink=0.004):
             for k in range(n):
                 u = uc - hu + (k + 0.5) * 2 * hu / n; pts = []
                 za, zb_ = top_pt(C, u, sx * (yc - hy - 0.02)), top_pt(C, u, sx * (yc + hy + 0.02))
-                for y in np.linspace(yc - hy + 0.012, yc + hy - 0.012, 7):
+                y0, y1 = yc - hy + 0.012, yc + hy - 0.012
+                if 'poly' in tc:          # c9: each blade spans the vent outline at its own u, wall to wall
+                    ys = np.linspace(0.0, 1.2, 241); ins = ys[poly2d(np.full_like(ys, u), ys, tc['poly']) < -0.010]
+                    if len(ins) < 2: continue
+                    y0, y1 = float(ins.min()), float(ins.max())
+                for y in np.linspace(y0, y1, 7):
                     t_ = (y - (yc - hy - 0.02)) / (2 * hy + 0.04)
                     zz = _ref_z(C, tc, u, y) if tc.get('ref') == 'hood' else (za + (zb_ - za) * t_ if (za is not None and zb_ is not None) else _ref_z(C, tc, u, y))
                     pts.append(C.V(u, sx * y, zz - sink - 0.012))
@@ -220,11 +225,15 @@ def build(B):
     # louvres: hood vents, front fender tops, engine cover
     bm = bmesh.new()
     slats(bm, C, tcs['fender_louvre'], 6, 0)
-    slats(bm, C, dict(c=(1.075, 0.43), h=(0.07, 0.12), ref='hood'), 5, 1, sink=0.03)      # blades down in the hood vents
+    slats(bm, C, dict(c=(1.025, 0.43), h=(0.115, 0.13), ref='hood', poly=tcs['hood_vent']['poly']), 7, 1, sink=0.012)   # blades across the whole hood vent
     slats(bm, C, tcs['deck_louvre'], 8, 0)
-    for sx in (1, -1):                       # vertical slats in the intake behind the side glass
-        for u in np.linspace(3.10, 3.32, 6):
-            box(bm, V(u, sx * 0.735, 1.025), (0.03, 0.004, 0.035), 1)
+    qp = np.asarray(pk['quarter_intake']['poly'], float)
+    for sx in (1, -1):                       # vertical slats in the intake behind the side glass, floor to roof of the opening (c9)
+        for u in np.linspace(3.10, 3.32, 7):
+            zs_ = np.linspace(0.9, 1.15, 251); ins = zs_[poly2d(np.full_like(zs_, u), zs_, qp) < -0.004]
+            if len(ins) < 2: continue
+            z0, z1 = float(ins.min()), min(float(ins.max()), 1.05)   # above ~1.05 the opening faces up (shoulder), no wall to stand in
+            box(bm, V(u, sx * 0.713, (z0 + z1) / 2), (0.026, 0.004, (z1 - z0) / 2), 1)
     obj('louvres', bm, ['paint_gloss', 'carbon_gloss'], sharp=40)
     # factory wing on two posts
     bm = bmesh.new(); span = 0.90; uw = 4.30; zw = 1.19; c = 1.2
@@ -404,6 +413,7 @@ def tail_lamps(C):
     obj('light_tail', hy, ['led_tail'], sharp=30)
     two_sided(bz); obj('tail_surround', bz, ['trim_black_gloss'], sharp=50)
     two_sided(lb); obj('lens_tail', lb, ['lens_red_smoke'])
+
 
 def arch_trims(C):
     """c7 (Edgar's close-ups: saw-tooth wheel-arch edges): a slim satin-black lip moulding along each arch edge, on the

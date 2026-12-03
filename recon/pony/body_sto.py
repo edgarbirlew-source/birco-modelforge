@@ -57,7 +57,8 @@ def keys():
         dict(name='tail_band', at='tail', poly=[(-0.80, 0.80), (-0.70, 0.745), (0.70, 0.745), (0.80, 0.80), (0.785, 0.86), (-0.785, 0.86)],
              depth=0.035, r=0.008, k=0.01, mat='trim_black_gloss'),
         dict(name='grille', at='tail', poly=[(-0.56, 0.40), (0.56, 0.40), (0.70, 0.70), (-0.70, 0.70)], depth=0.12, r=0.012, k=0.012, mat='grille_mesh'),
-        dict(name='corner_vent', at='tail', poly=[(0.56, 0.12), (0.92, 0.12), (0.92, 0.64)], depth=0.08, r=0.01, k=0.012, mat='grille_mesh'),
+        # c9: corner vents kept on the rear face (out at ay 0.92 the cut ran along the side wall and left a torn edge behind the rear arch)
+        dict(name='corner_vent', at='tail', poly=[(0.60, 0.18), (0.85, 0.18), (0.85, 0.58)], depth=0.08, r=0.01, k=0.012, mat='grille_mesh'),
         dict(name='diffuser', at='tail', poly=[(-0.60, 0.10), (0.60, 0.10), (0.62, 0.37), (-0.62, 0.37)], depth=0.22, r=0.015, k=0.012, mat='carbon_gloss'),
         # big triangular side intake ahead of the rear wheel, and the louvred intake behind the side glass
         dict(name='side_intake', at='side', poly=[(2.70, 0.36), (3.22, 0.27), (3.25, 0.70), (3.00, 0.62)], hw=1.0, depth=0.26, r=0.03, k=0.02, mat='grille_mesh', out=0.010),
@@ -68,7 +69,10 @@ def keys():
     # slim slanted head lamp on the nose corner, pressed in a little (outline as seen from the front)
     K['insets'] = [dict(name='lamp', mat='trim_black_gloss', poly=[(0.48, 0.47), (0.56, 0.455), (0.845, 0.595), (0.855, 0.655), (0.78, 0.66), (0.50, 0.52)],
                         r=0.004, depth=0.0, wall=0.010, u=(0.0, 0.7))]
-    K['top_cuts'] = [dict(name='hood_vent', mat='grille_mesh', poly=[(0.90, 0.30), (1.15, 0.30), (1.15, 0.56), (0.98, 0.53)], r=0.015, depth=0.08, zmin=0.75),
+    # c9 (Edgar's close-up of c8's hood vent: light-grey hole, purple floor, short blades): the vent was 8 cm deep and
+    # broke through into the front wheel well (the ground showed through), and its floor sat under zmin so it was painted
+    # purple. Now 4.5 cm deep (2 cm of skin left over the well) and black down to the floor
+    K['top_cuts'] = [dict(name='hood_vent', mat='grille_mesh', poly=[(0.93, 0.30), (1.15, 0.30), (1.15, 0.55), (0.93, 0.55)], r=0.015, depth=0.045, zmin=0.6),
                      dict(name='fender_louvre', mat='grille_mesh', c=(1.00, 0.69), h=(0.15, 0.055), r=0.012, depth=0.05, zmin=0.6),
                      dict(name='deck_louvre', mat='grille_mesh', c=(3.62, 0.27), h=(0.30, 0.16), r=0.02, depth=0.05, zmin=0.9, ref='cab')]
     # c8 (Edgar 2026-12-03: "you didn't touch the A pillars"): the side glass front edge now runs parallel to the
