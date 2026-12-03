@@ -1,0 +1,179 @@
+{
+ "id": "exo_sto_c8",
+ "title": "Huracán STO look (Viola) c8, FAILING review",
+ "at": "2026-12-03T02:35:01.992Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A clean, glossy Viola purple mid-engine track supercar that reads more like a modernised Countach/Diablo with a GT wing than a 2022 Huracán STO, because of its long, high, flat-decked profile and odd nose details.",
+   "problems": [
+    {
+     "part": "Overall side silhouette",
+     "problem": "The nose and cabin are long and the rear deck is high and dead flat out to a tall, square tail. The STO's short, steeply dropping cofango nose and tapering rear haunches are missing, so the car reads as an older Lamborghini.",
+     "severity": "major"
+    },
+    {
+     "part": "Roof snorkel and fin",
+     "problem": "From the front the snorkel is a small purple dome sitting on the roof like a beacon. From the side the 'fin' is a thin raised strip running along the deck into the wing. There is no single scoop sweeping into a tall shark fin, which is the STO's signature.",
+     "severity": "major"
+    },
+    {
+     "part": "Hood V spine",
+     "problem": "Two tube-like ridges converge into a beak at the nose tip. They look like stuck-on rails rather than the STO's soft central crease and vent area, and they dominate the front view.",
+     "severity": "major"
+    },
+    {
+     "part": "Headlamp pods",
+     "problem": "The headlamps are chunky hexagonal grey pods set into the corners, too tall and boxy. The STO has slim, swept lamps with a thin Y. The Y graphic is also very large and crude.",
+     "severity": "major"
+    },
+    {
+     "part": "Windscreen / roof glass",
+     "problem": "In the top view the dark glass runs from the windscreen far back over the cabin, reading as a glass roof. It needs a body-colour roof panel.",
+     "severity": "major"
+    },
+    {
+     "part": "Side glass",
+     "problem": "In the side view the side window shows a grey dotted mesh-like texture instead of clean tinted glass.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tail lamps and tail band",
+     "problem": "The tail lamps read as thin red slits at the outer corners of a large flat black band. The recessed Y lamp units described for c8 are barely visible at game distance. The wide hex grille and low twin exhausts also don't match the STO's high-mounted central exhausts.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear corner and side intake panels",
+     "problem": "The black side intake and the rear corner pieces are flat, angular slabs that look pasted on, with little depth or inner duct visible.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear wing",
+     "problem": "The wing is a thin flat plank with small endplates and sits high and detached. Its mounting looks spindly, and it lacks the STO's deeper profile and fin integration.",
+     "severity": "minor"
+    },
+    {
+     "part": "Front fascia",
+     "problem": "The front is blunt and tall, with a large black lower area and thin blades. The STO's low splitter-led wedge and big corner intakes read weakly.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The paint, wheels, calipers, mirrors and general surface cleanliness are good, with no floating parts or obvious holes. The model still fails as an STO look: the long, high, flat profile, the beacon-like snorkel with no proper fin, the beak-like hood ridges, the chunky lamp pods and the glass-roof cabin all need rework before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Crude custom wedge supercar reminiscent of an older Diablo/Murciélago kit car with an aftermarket GT wing, rather than a refined 2022 Huracán STO",
+   "problems": [
+    {
+     "part": "overall silhouette and proportions",
+     "problem": "The greenhouse is too flat and elongated, the beltline and door flanks are excessively slab-sided, and the rear deck sits too high and boxy, missing the cab-forward, low-slung wedge profile of the Huracán STO.",
+     "severity": "major"
+    },
+    {
+     "part": "headlights",
+     "problem": "Headlight assemblies feature heavy, protruding black bezels and simplistic internal geometry that look like low-poly sci-fi cutouts rather than the sleek, flush, recessed units of the STO.",
+     "severity": "major"
+    },
+    {
+     "part": "hood / front bonnet",
+     "problem": "Pinched central V-groove spine creates severe surface distortion and uneven light reflections, diverging sharply from the aerodynamic channeling of the STO cofango.",
+     "severity": "major"
+    },
+    {
+     "part": "roof scoop and shark fin",
+     "problem": "Roof scoop appears as a bulbous, disconnected lump rather than a seamless air intake integrated into the roofline, and the dorsal fin terminates abruptly into the wing mounting area.",
+     "severity": "major"
+    },
+    {
+     "part": "rear fascia and exhaust",
+     "problem": "The entire rear is a flat, vertical wall of generic hexagonal mesh with two plain circular exhaust pipes stuck in the lower corners, completely missing the STO's high-mounted central exhaust layout and sculpted rear bumper framing.",
+     "severity": "major"
+    },
+    {
+     "part": "side air intake",
+     "problem": "Side intake is reduced to an unrefined triangular cutout stuck into the lower quarter panel without proper duct depth, aerodynamic channeling, or blend into the sill.",
+     "severity": "major"
+    },
+    {
+     "part": "side window framing",
+     "problem": "The upper window line and black seal moulding display visible faceting and waviness along the roof arch.",
+     "severity": "minor"
+    },
+    {
+     "part": "rear wing",
+     "problem": "The rear wing aerofoil and endplates are blocky, flat primitives lacking the distinctive cambered profile and refined swan-neck supports of the STO.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This iteration (c8) continues to suffer from fundamental proportion and surfacing defects. The silhouette reads as an outdated, bulky wedge car rather than a modern Huracán STO, burdened by a blocky rear wall, pinched hood topology, crude headlight pods, and an awkward roof scoop. Substantial remodeling of the body flow, aero components, and light assemblies is required before game release."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This model reads as a generic, older Lamborghini-inspired supercar in purple, but it does not convincingly match the proportions or details of a 2022 Huracán STO.",
+   "problems": [
+    {
+     "part": "side silhouette",
+     "problem": "The side profile is too long in the nose and cabin, and the rear deck is high and flat, making it look more like an older Lamborghini than the compact, cab-forward Huracán STO.",
+     "severity": "major"
+    },
+    {
+     "part": "roof snorkel and fin",
+     "problem": "The snorkel and fin are not one continuous piece; the transition is disjointed and lacks the smooth, integrated flow of the real car.",
+     "severity": "major"
+    },
+    {
+     "part": "hood ridges",
+     "problem": "The V-shaped hood ridges are too pronounced and do not match the subtle, spine-focused design of the STO.",
+     "severity": "major"
+    },
+    {
+     "part": "windscreen and A pillar",
+     "problem": "The windscreen glass extends too far back over the cabin, and the A pillar is not a single even band; the side glass front edge is not parallel to the windscreen as required.",
+     "severity": "major"
+    },
+    {
+     "part": "tail lamps",
+     "problem": "Tail lamps are not properly recessed; the housing and Y light guide are not clearly defined, and the tail band overlaps the corner roll, which is incorrect.",
+     "severity": "major"
+    },
+    {
+     "part": "fin and wing",
+     "problem": "The fin runs up into the wing in a way that looks awkward and unrefined, not like the real STO's clean separation.",
+     "severity": "major"
+    },
+    {
+     "part": "lamp pods (front)",
+     "problem": "Front lamp pods are chunky and lack the detailed, layered look of the real STO's units with clear lens, gunmetal housing, and distinct Y light guide.",
+     "severity": "major"
+    },
+    {
+     "part": "surface quality",
+     "problem": "Some surfaces, especially around the rear and roof, appear slightly lumpy and not as crisp as expected for a high-end supercar model.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This model still has major silhouette and detail issues that prevent it from passing as a Huracán STO. The proportions, roof snorkel, lamp details, and tail treatment all need significant revision to match the intended design. Please address the silhouette, lamp construction, and surface transitions before release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "pictures": [
+  "exo_sto_c8_thumb.jpg",
+  "exo_sto_c8_views.jpg",
+  "extra 1_f34.jpg",
+  "extra 2_r34.jpg",
+  "extra 3_side.jpg",
+  "extra 4_front.jpg"
+ ]
+}
