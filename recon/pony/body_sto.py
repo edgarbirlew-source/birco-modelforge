@@ -52,8 +52,9 @@ def keys():
         # diagonally across it from the outer top corners down and in to the splitter
         dict(name='intake', at='nose', poly=[(-0.90, 0.15), (0.90, 0.15), (0.93, 0.43), (0.84, 0.44), (0.62, 0.33), (-0.62, 0.33), (-0.84, 0.44), (-0.93, 0.43)],
              depth=0.10, r=0.012, k=0.010, mat='grille_mesh'),
-        # tail: black band with the Y lamps across the top, hex grille below with the exhausts, big diffuser
-        dict(name='tail_band', at='tail', poly=[(-0.84, 0.80), (-0.70, 0.74), (0.70, 0.74), (0.84, 0.80), (0.82, 0.86), (-0.82, 0.86)],
+        # tail: black band with the Y lamps across the top (c8: band ends 4 cm further in, clear of the tight corner
+        # roll where its rim wrinkled), hex grille below with the exhausts, big diffuser
+        dict(name='tail_band', at='tail', poly=[(-0.80, 0.80), (-0.70, 0.745), (0.70, 0.745), (0.80, 0.80), (0.785, 0.86), (-0.785, 0.86)],
              depth=0.035, r=0.008, k=0.01, mat='trim_black_gloss'),
         dict(name='grille', at='tail', poly=[(-0.56, 0.40), (0.56, 0.40), (0.70, 0.70), (-0.70, 0.70)], depth=0.12, r=0.012, k=0.012, mat='grille_mesh'),
         dict(name='corner_vent', at='tail', poly=[(0.56, 0.12), (0.92, 0.12), (0.92, 0.64)], depth=0.08, r=0.01, k=0.012, mat='grille_mesh'),
@@ -70,8 +71,11 @@ def keys():
     K['top_cuts'] = [dict(name='hood_vent', mat='grille_mesh', poly=[(0.90, 0.30), (1.15, 0.30), (1.15, 0.56), (0.98, 0.53)], r=0.015, depth=0.08, zmin=0.75),
                      dict(name='fender_louvre', mat='grille_mesh', c=(1.00, 0.69), h=(0.15, 0.055), r=0.012, depth=0.05, zmin=0.6),
                      dict(name='deck_louvre', mat='grille_mesh', c=(3.62, 0.27), h=(0.30, 0.16), r=0.02, depth=0.05, zmin=0.9, ref='cab')]
+    # c8 (Edgar 2026-12-03: "you didn't touch the A pillars"): the side glass front edge now runs parallel to the
+    # windshield's side edge, 4.5 cm below it, from the belt to the roof, so the A pillar is one even band of paint (c7 had
+    # a paint wedge at its foot and a glass spike at its top where the two outlines crossed)
     K['glass'] = dict(ws_u=(1.25, 2.05), ws_z=0.89, ws_in=0.12, rw_u=(9.0, 9.1), rw_hw=(0.3, 0.3), rw_z=9.0,
-                      side=[[[1.62, 0.865], [1.95, 1.06], [2.30, 1.11], [2.70, 1.115], [2.95, 1.06], [3.04, 0.99], [2.74, 0.935], [2.3, 0.895], [1.7, 0.865]]])
+                      side=[[[1.42, 0.866], [1.55, 0.912], [1.70, 0.947], [1.85, 0.980], [2.0, 1.007], [2.2, 1.045], [2.45, 1.088], [2.70, 1.105], [2.95, 1.06], [3.04, 0.99], [2.74, 0.935], [2.3, 0.895], [1.7, 0.868], [1.5, 0.864]]])
     K['side_glass_ay'] = 0.60
     K['pillar_keep'] = False; K['exact_openings'] = True; K['open_out'] = 0.006; K['cab_to_tail'] = True; K['arch_exact'] = True
     K['paint_rules'] = []; K['late_rules'] = []; K['side_cuts'] = []
