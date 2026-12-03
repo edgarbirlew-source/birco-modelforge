@@ -136,7 +136,7 @@ def build(B):
         o = blib.PARTS.pop('wheel_' + a); o.name = 'wheel_' + b; o.data.name = 'wheel_' + b; blib.PARTS['wheel_' + b] = o
     cm.mirror_modern(C, 1.74, 0.84, 'paint_gloss')        # c7: arm on the door below the glass (was on the glass)
     arch_trims(C)
-    cm.side_lines(C, (1.50, 2.78), 0.26, 0.85, lean=0.0)
+    cm.side_lines(C, (1.50, 2.66), 0.26, 0.85, lean=0.0)   # c8: rear door line ahead of the side intake (it crossed it)
     cm.wipers(C, 1.36)
     head_lamps(C, K)
     # front and rear hex mesh
@@ -164,12 +164,7 @@ def build(B):
         for r in (rings[0], rings[-1][::-1]): bm.faces.new(r if sx > 0 else r[::-1]).material_index = 0
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
     obj('front_blades', bm, ['paint_gloss', 'carbon_gloss'], sharp=40)
-    # tail lamps: an arrow of two red strips pointing inward in the black band, a gloss-black cover over it
-    bm = bmesh.new()
-    for sx in (1, -1):
-        strip(bm, C, [(sx * y, z) for y, z in np.c_[np.linspace(0.46, 0.81, 9), np.linspace(0.800, 0.838, 9)]], 0, True, 0.006, 0.006)
-        strip(bm, C, [(sx * y, z) for y, z in np.c_[np.linspace(0.46, 0.79, 9), np.linspace(0.796, 0.762, 9)]], 0, True, 0.006, 0.006)
-    obj('light_tail', bm, ['led_tail'])
+    tail_lamps(C)
     # two high round exhausts in the grille
     bm = bmesh.new()
     for sx in (1, -1):
@@ -343,6 +338,72 @@ def head_lamps(C, K):
                 q = (r0[k], r0[k - 1], r1[k - 1], r1[k]); lb.faces.new(q if sx > 0 else q[::-1])
     two_sided(lb); obj('lens_head', lb, ['lens_head_glass'])
 
+
+
+def tail_lamps(C):
+    """c8 (Edgar 2026-12-03: "you didn't touch the tail lights"; c7 had two flat red strips lying on the band and
+    crossing at the tip): a real lamp unit each side of the black tail band. The band skin is opened inside a slim
+    hexagonal outline; behind it a 4.5 cm housing with gunmetal walls and a black back, a lit Y light guide (stem at the
+    inner tip forking into an upper and a lower arm) standing off the back, a gloss-black surround rolled into the opening
+    over the cut edge, and a smoked red lens flush with the band face"""
+    import bpy
+    L = C.L; D = 0.045
+    lp = np.array([(0.44, 0.803), (0.50, 0.783), (0.735, 0.785), (0.770, 0.805), (0.752, 0.840), (0.50, 0.826)])
+    def fu(ay, z):           # u of the band face at (ay, z)
+        p = C.surf((L + 0.3, float(ay), float(z)), (-1, 0, 0)); return float(p[0]) if p is not None else L - 0.04
+    ob = bpy.data.objects.get('body_trim_black_gloss')
+    if ob is not None:
+        # cut the band skin exactly along each edge of the outline (c8 first try dropped whole faces by centre and left
+        # saw teeth of band skin across the opening), then drop what lies inside
+        bm = bmesh.new(); bm.from_mesh(ob.data)
+        def near(f):
+            c = f.calc_center_median(); return L / 2 - c.y > L - 0.4 and 0.38 < abs(c.x) < 0.88 and 0.72 < c.z < 0.90
+        for sx in (1, -1):
+            for k in range(len(lp)):
+                (a1, z1), (a2, z2) = lp[k], lp[(k + 1) % len(lp)]
+                geom = [f for f in bm.faces if near(f) and f.calc_center_median().x * sx > 0]
+                geom = list({e for f in geom for e in f.edges}) + geom + list({v for f in geom for v in f.verts})
+                bmesh.ops.bisect_plane(bm, geom=geom, plane_co=Vector((sx * a1, 0.0, z1)),
+                                       plane_no=Vector((-(z2 - z1), 0.0, sx * (a2 - a1))).normalized())
+        kill = []
+        for f in bm.faces:
+            c = f.calc_center_median(); u, ay, z = L / 2 - c.y, abs(c.x), c.z
+            if u > L - 0.4 and poly2d(np.array([ay]), np.array([z]), lp)[0] < 0.0: kill.append(f)
+        bmesh.ops.delete(bm, geom=kill, context='FACES'); bm.to_mesh(ob.data); bm.free(); ob.data.update()
+    wall = _resample(_offset(lp, 0.006), 56); back = _resample(_offset(lp, 0.000), 56)
+    hw, hb, hy, bz, lb = (bmesh.new() for _ in range(5))
+    for sx in (1, -1):
+        r0 = [hw.verts.new(C.V(fu(y, z) - 0.002, sx * y, z)) for y, z in wall]
+        r1 = [hw.verts.new(C.V(fu(y, z) - D, sx * y, z)) for y, z in back]
+        for k in range(len(wall)):
+            q = (r0[k], r0[k - 1], r1[k - 1], r1[k]); hw.faces.new(q if sx < 0 else q[::-1])
+        cen = back.mean(0); vc = hb.verts.new(C.V(fu(*cen) - D, sx * cen[0], cen[1]))
+        rb = [hb.verts.new(C.V(fu(y, z) - D, sx * y, z)) for y, z in back]
+        for k in range(len(back)):
+            q = (vc, rb[k], rb[k - 1]); hb.faces.new(q if sx < 0 else q[::-1])
+        # Y light guide: short stem from the inner tip, forking into upper and lower arms that run out to the corners
+        for pts in (np.c_[np.linspace(0.465, 0.56, 4), np.full(4, 0.803)],
+                    np.c_[np.linspace(0.56, 0.742, 8), np.linspace(0.803, 0.826, 8)],
+                    np.c_[np.linspace(0.56, 0.728, 8), np.linspace(0.803, 0.793, 8)]):
+            path = [C.V(fu(y, z) - D + 0.016, sx * y, z) for y, z in pts]
+            sweep(hy, path, [(-0.004, -0.0035), (0.004, -0.0035), (0.004, 0.0035), (-0.004, 0.0035)], 0, up=Vector((0, 1, 0)))
+        # gloss-black surround on the band face round the opening, rolled into the housing over the cut edge
+        rows = [[bz.verts.new(C.V(fu(y, z) + dd, sx * y, z)) for y, z in _resample(_offset(lp, o), 56)]
+                for o, dd in ((0.010, 0.0012), (-0.003, 0.0014), (-0.001, -0.010))]
+        for a, b_ in zip(rows, rows[1:]):
+            for k in range(len(a)):
+                q = (a[k], a[k - 1], b_[k - 1], b_[k]); bz.faces.new(q if sx < 0 else q[::-1])
+        # smoked red lens flush with the band face
+        ring = _resample(lp, 40); c0 = lp.mean(0); rows = []
+        for a in np.linspace(1, 0, 4):
+            rows.append([lb.verts.new(C.V(fu(y, z) + 0.0008, sx * y, z)) for y, z in c0 + (ring - c0) * a])
+        for a, b_ in zip(rows, rows[1:]):
+            for k in range(len(a)):
+                q = (a[k], a[k - 1], b_[k - 1], b_[k]); lb.faces.new(q if sx < 0 else q[::-1])
+    two_sided(hw); obj('tail_housing', hw, ['lamp_gunmetal'], sharp=30); two_sided(hb); obj('tail_back', hb, ['trim_black_gloss'])
+    obj('light_tail', hy, ['led_tail'], sharp=30)
+    two_sided(bz); obj('tail_surround', bz, ['trim_black_gloss'], sharp=50)
+    two_sided(lb); obj('lens_tail', lb, ['lens_red_smoke'])
 
 def arch_trims(C):
     """c7 (Edgar's close-ups: saw-tooth wheel-arch edges): a slim satin-black lip moulding along each arch edge, on the
