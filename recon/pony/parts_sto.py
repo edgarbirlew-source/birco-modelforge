@@ -70,7 +70,7 @@ def slats(bm, C, tc, n, mi, along='u', t=0.006, sink=0.004):
                 za, zb_ = top_pt(C, u, sx * (yc - hy - 0.02)), top_pt(C, u, sx * (yc + hy + 0.02))
                 for y in np.linspace(yc - hy + 0.012, yc + hy - 0.012, 7):
                     t_ = (y - (yc - hy - 0.02)) / (2 * hy + 0.04)
-                    zz = za + (zb_ - za) * t_ if (za is not None and zb_ is not None) else _ref_z(C, tc, u, y)
+                    zz = _ref_z(C, tc, u, y) if tc.get('ref') == 'hood' else (za + (zb_ - za) * t_ if (za is not None and zb_ is not None) else _ref_z(C, tc, u, y))
                     pts.append(C.V(u, sx * y, zz - sink - 0.012))
                 if sx < 0: pts = pts[::-1]
                 sweep(bm, pts, [(-t, -0.012), (t, -0.012), (t, 0.012), (-t, 0.012)], mi, up=Vector((0, 0, 1)))
@@ -89,7 +89,11 @@ def _ref_z(C, tc, u, ay):
         wr = max(float(K['WR'](np.array([u]))[0]), 0.3); return float(K['ZR'](np.array([u]))[0]) - 0.05 * min(ay / wr, 1.2) ** 2.2
     zd, zs = float(K['ZD'](np.array([u]))[0]), float(K['ZS'](np.array([u]))[0])
     from .field import sstep
-    return zd + K.get('crown', 0.012) * (1 - min(ay / 0.8, 1) ** 2) + (zs - zd) * float(sstep(np.array([(ay - K.get('peak_y', 0.45)) / 0.3]))[0])
+    z = zd + K.get('crown', 0.012) * (1 - min(ay / 0.8, 1) ** 2) + (zs - zd) * float(sstep(np.array([(ay - K.get('peak_y', 0.45)) / 0.3]))[0])
+    if 'BULGE' in K:
+        from .ponybody import _bulge
+        z += float(_bulge(K, np.array([u]), np.array([ay]))[0])
+    return z
 
 
 def hexes(bm, C, poly, cell, at_tail, mi=0):
@@ -130,7 +134,8 @@ def build(B):
     cm.wheels(C, 0.254, (0.25, 0.31), 'y10', ('rubber_tyre', 'rim_metal', 'rim_polished', 'brake_disc', 'caliper', 'trim_black_satin'))
     for a, b in (('FL', 'front_l'), ('FR', 'front_r'), ('RL', 'rear_l'), ('RR', 'rear_r')):     # names the gates and the game both read
         o = blib.PARTS.pop('wheel_' + a); o.name = 'wheel_' + b; o.data.name = 'wheel_' + b; blib.PARTS['wheel_' + b] = o
-    cm.mirror_modern(C, 1.80, 0.90, 'paint_gloss')
+    cm.mirror_modern(C, 1.74, 0.84, 'paint_gloss')        # c7: arm on the door below the glass (was on the glass)
+    arch_trims(C)
     cm.side_lines(C, (1.50, 2.78), 0.26, 0.85, lean=0.0)
     cm.wipers(C, 1.36)
     head_lamps(C, K)
@@ -146,9 +151,9 @@ def build(B):
         a, b_ = np.array([0.88, 0.425]), np.array([0.42, 0.15]); d = (b_ - a) / np.linalg.norm(b_ - a); nrm = np.array([-d[1], d[0]])
         rings = []
         for t in np.linspace(0, 1, 12):
-            y, z = a + (b_ - a) * t; w = 0.026 - 0.008 * t
-            ring = []
-            for o, back in ((-w, 0.0), (w, 0.0), (w, 0.10), (-w, 0.10)):
+            y, z = a + (b_ - a) * t; w = max(0.026 * (1 - t) ** 0.6, 0.003); bk = 0.10 * min(1.0, (1 - t) / 0.25 + 0.15)
+            ring = []          # c7 (Edgar: blade end stuck out as a block): narrows and thins to a point at the splitter
+            for o, back in ((-w, 0.0), (w, 0.0), (w, bk), (-w, bk)):
                 yy, zz = np.array([y, z]) + nrm * o
                 u0 = float(K['nose_u'](np.array([abs(yy)]), np.array([zz]))[0]) - 0.004
                 ring.append(bm.verts.new(V(u0 + back, sx * yy, zz)))
@@ -196,26 +201,31 @@ def build(B):
         sweep(bm, path if sx < 0 else path[::-1], [(-0.02, -0.03), (0.045, -0.03), (0.05, -0.015), (0.0, 0.035), (-0.02, 0.035)], 0)
     obj('splitter', bm, ['carbon_gloss'], sharp=50)
     # roof scoop at the back of the roof, running on as a thin fin down the engine cover
-    bm = bmesh.new(); n = 10
-    us = np.linspace(2.28, 3.05, n)
-    def scoop_sec(i):
-        t = i / (n - 1); w = 0.15 - 0.10 * t ** 0.8; h = 0.085 - 0.035 * t ** 1.4
-        return [(-w, -0.01)] + [(-w * math.cos(a), h * math.sin(a) ** 0.7) for a in np.linspace(0.12, math.pi - 0.12, 11)] + [(w, -0.01)]
-    path = [q for q in (top_pt(C, u, 0.0) for u in us)]
-    path = [V(u, 0.0, z - 0.004) for u, z in zip(us, path)]
-    sweep(bm, path[::-1], lambda i: scoop_sec(n - 1 - i), 0)
+    # c7 (Edgar and the reviewers: the scoop stopped in a blunt end with a separate fin behind it): one sweep from the
+    # mouth to the tail whose section narrows from the rounded snorkel into the thin fin and rises toward the tail
+    bm = bmesh.new()
+    from .field import sstep
+    us = np.r_[np.linspace(2.28, 3.05, 12), np.linspace(3.09, 3.45, 10), np.linspace(3.52, 4.40, 12)]
+    def wh(u):
+        t = min((u - 2.28) / 0.77, 1.0); w = 0.15 - 0.10 * t ** 0.8; h = 0.085 - 0.035 * t ** 1.4
+        if u > 3.05:
+            k = float(sstep(np.array([(u - 3.05) / 0.40]))[0]); w = 0.05 + (0.006 - 0.05) * k
+            h = 0.05 + 0.15 * ((u - 3.05) / 1.35) ** 1.1
+        return w, h
+    def sec(u):
+        w, h = wh(u); sharp = min(max((u - 3.05) / 0.40, 0.0), 1.0)
+        return [(-w, -0.01)] + [(-w * math.cos(a), h * (math.sin(a) ** (0.7 + 2.3 * sharp))) for a in np.linspace(0.12, math.pi - 0.12, 11)] + [(w, -0.01)]
+    pts = [(u, top_pt(C, u, 0.0)) for u in us]; pts = [(u, z) for u, z in pts if z is not None]
+    path = [V(u, 0.0, z - 0.004) for u, z in pts]
+    sweep(bm, path[::-1], lambda i: sec(pts[len(pts) - 1 - i][0]), 0)
     q = path[0]; mo = [q + Vector((0.12 * math.cos(a), -0.006, 0.006 + 0.066 * math.sin(a) ** 0.7)) for a in np.linspace(0.18, math.pi - 0.18, 11)]
     mv = [bm.verts.new(v) for v in mo + [q + Vector((-0.11, -0.006, 0.006)), q + Vector((0.11, -0.006, 0.006))]]
     bm.faces.new(mv).material_index = 1        # dark rounded mouth facing forward
-    fin = [(u, top_pt(C, u, 0.0)) for u in np.linspace(3.00, 4.40, 16)]
-    fp = [V(u, 0.0, z - 0.004) for u, z in fin if z is not None]
-    hf = lambda i: 0.05 + 0.15 * (1 - i / (len(fp) - 1)) ** 1.1      # path runs tail to roof: tallest at the tail, meeting the scoop
-    sweep(bm, fp[::-1], lambda i: [(-0.006, -0.01), (0.006, -0.01), (0.002, hf(i)), (-0.002, hf(i))], 0)
     obj('roof_scoop', bm, ['paint_gloss', 'grille_mesh'], sharp=45)
     # louvres: hood vents, front fender tops, engine cover
     bm = bmesh.new()
     slats(bm, C, tcs['fender_louvre'], 6, 0)
-    slats(bm, C, dict(c=(1.075, 0.285), h=(0.07, 0.19)), 5, 1, sink=0.03)      # blades down in the hood vents
+    slats(bm, C, dict(c=(1.075, 0.43), h=(0.07, 0.12), ref='hood'), 5, 1, sink=0.03)      # blades down in the hood vents
     slats(bm, C, tcs['deck_louvre'], 8, 0)
     for sx in (1, -1):                       # vertical slats in the intake behind the side glass
         for u in np.linspace(3.10, 3.32, 6):
@@ -268,6 +278,13 @@ def head_lamps(C, K):
     B0 = Body({**K, 'insets': []})
     def fu(ay, z):         # u of the nose skin (as it is without the inset) at (ay, z)
         p = surface(B0.field, (-0.3, float(ay), float(z)), (1, 0, 0), 1.5); return float(p[0]) if p is not None else 0.0
+    def on_skin(ay, z, sx, off):   # point on the skin pushed off it along the skin normal (not along the car axis)
+        u = fu(ay, z); q = np.array([u, ay, z]); g = np.zeros(3); h = 0.0015
+        from .field import Pts
+        for a in range(3):
+            d = np.zeros(3); d[a] = h
+            g[a] = (B0.field(Pts(*(q + d)[:, None]))[0] - B0.field(Pts(*(q - d)[:, None]))[0]) / (2 * h)
+        q = q + off * g / max(np.linalg.norm(g), 1e-9); return C.V(q[0], sx * q[1], q[2])
     ic = K['insets'][0]; lp = np.asarray(ic['poly'], float); D = 0.07
     # 1. open the skin: drop the lamp-black faces inside the outline
     ob = bpy.data.objects.get('body_' + ic['mat'])
@@ -275,7 +292,7 @@ def head_lamps(C, K):
         bm = bmesh.new(); bm.from_mesh(ob.data); L = C.L; kill = []
         for f in bm.faces:
             c = f.calc_center_median(); u, ay, z = L / 2 - c.y, abs(c.x), c.z
-            if u < ic['u'][1] and poly2d(np.array([ay]), np.array([z]), lp)[0] < 0.004: kill.append(f)
+            if u < ic['u'][1] and poly2d(np.array([ay]), np.array([z]), lp)[0] < 0.0: kill.append(f)
         bmesh.ops.delete(bm, geom=kill, context='FACES'); bm.to_mesh(ob.data); bm.free(); ob.data.update()
     wall = _resample(_offset(lp, 0.012), 64); back = _resample(_offset(lp, 0.002), 64)
     hw, hb, hp, hy, hl = (bmesh.new() for _ in range(5))
@@ -307,9 +324,9 @@ def head_lamps(C, K):
     obj('lamp_projector', hp, ['lamp_chrome']); two_sided(hl); obj('lamp_projector_lens', hl, ['lamp_lens_dark'])
     obj('light_head', hy, ['led_drl'], sharp=30)
     # 5. gloss-black surround on the skin round the opening, rolled into the housing (hides the cut edge of the skin)
-    bz = bmesh.new(); o_ = _resample(_offset(lp, 0.016), 64); i_ = _resample(_offset(lp, -0.004), 64); d_ = _resample(_offset(lp, 0.0), 64)
+    bz = bmesh.new(); o_ = _resample(_offset(lp, 0.020), 64); i_ = _resample(_offset(lp, -0.011), 64); d_ = _resample(_offset(lp, -0.007), 64)
     for sx in (1, -1):
-        rows = [[bz.verts.new(C.V(fu(y, z) + dd, sx * y, z)) for y, z in R] for R, dd in ((o_, -0.0010), (i_, -0.0012), (d_, 0.014))]
+        rows = [[bz.verts.new(on_skin(y, z, sx, 0.0025) if dd < 0 else C.V(fu(y, z) + dd, sx * y, z)) for y, z in R] for R, dd in ((o_, -0.0010), (i_, -0.0012), (d_, 0.014))]
         for r0, r1 in zip(rows, rows[1:]):
             for k in range(len(r0)):
                 q = (r0[k], r0[k - 1], r1[k - 1], r1[k]); bz.faces.new(q if sx > 0 else q[::-1])
@@ -320,8 +337,29 @@ def head_lamps(C, K):
         rows = []
         for a in np.linspace(1, 0, 5):
             pts = cen + (ring - cen) * a
-            rows.append([lb.verts.new(C.V(fu(y, z) - 0.0015, sx * y, z)) for y, z in pts])
+            rows.append([lb.verts.new(on_skin(y, z, sx, 0.0015)) for y, z in pts])
         for r0, r1 in zip(rows, rows[1:]):
             for k in range(len(r0)):
                 q = (r0[k], r0[k - 1], r1[k - 1], r1[k]); lb.faces.new(q if sx > 0 else q[::-1])
     two_sided(lb); obj('lens_head', lb, ['lens_head_glass'])
+
+
+def arch_trims(C):
+    """c7 (Edgar's close-ups: saw-tooth wheel-arch edges): a slim satin-black lip moulding along each arch edge, on the
+    outer skin just outside the cut, so the arch reads as one clean curve"""
+    S = C.S; bm = bmesh.new()
+    for ua, R in ((S['FA'], S['ARCH_R'][0]), (S['RA'], S['ARCH_R'][1])):
+        for sx in (1, -1):
+            pts = []
+            for a in np.linspace(math.radians(-12), math.radians(192), 60):
+                u, z = ua + (R + 0.008) * math.cos(a), S['AZ'] + (R + 0.008) * math.sin(a)
+                if z < 0.12: continue
+                p = C.surf((u, sx * 1.3, z), (0, -sx, 0), 1.3)
+                if p is not None: pts.append(V3(C, p, sx))
+            if len(pts) > 3:
+                tube(bm, pts, 0.0085, 8, 0)
+    obj('arch_trim', bm, ['trim_black_satin'])
+
+
+def V3(C, p, sx):
+    return C.V(p[0], p[1] + sx * 0.002, p[2])
