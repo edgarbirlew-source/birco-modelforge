@@ -7,7 +7,12 @@ from .mesh import face_normals, taubin, smooth_borders, decimate_regions, split_
 car, out = sys.argv[1], sys.argv[2]; step = float(sys.argv[3]) if len(sys.argv) > 3 else 0.011
 M = importlib.import_module(f'recon.pony.body_{car}'); S = M.SPEC; t0 = time.time()
 G = Grid(S['L'], S['W'], S['H'], step=step)
-F = M.field(G).astype(np.float32)
+if os.environ.get('MF_SLAB'):       # 2026-12-03: field in slabs along the car, so fine steps fit in memory
+    F = np.empty(G.U.shape, np.float32); n_ = int(os.environ['MF_SLAB'])
+    for i0 in range(0, len(G.u), n_):
+        F[i0:i0 + n_] = M.field(Pts(G.U[i0:i0 + n_], G.Y[i0:i0 + n_], G.Z[i0:i0 + n_]))
+else:
+    F = M.field(G).astype(np.float32)
 v, f = G.mesh(F); print('mc', len(v), len(f), round(time.time() - t0, 1), 's')
 v = taubin(v, f, it=int(os.environ.get('MF_TAUBIN') or S.get('taubin', 6)))
 fixed = None

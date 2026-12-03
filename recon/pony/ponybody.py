@@ -155,7 +155,7 @@ def opening_levels(u, ay, z, K):
     for r in K.get('pockets', []):
         if not r.get('mat'): continue
         if r['at'] == 'side':
-            g = poly2d(u, z, r['poly']) - r.get('r', 0.0) + 0.002; g = np.where(ay < r['hw'] - r['depth'] - 0.05, 1.0, g)
+            g = poly2d(u, z, r['poly']) - r.get('r', 0.0) + 0.002 - r.get('out', 0.0); g = np.where(ay < r['hw'] - r['depth'] - 0.05, 1.0, g)
         else:
             # mf14 (Edgar's close-ups: ragged rims): the paint line sits open_out outside the opening on the smooth face,
             # so the rounded lip (too sharp for the grid, it came out saw-toothed) is all black surround, not a jagged edge
