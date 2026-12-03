@@ -3780,24 +3780,24 @@
    "category": "creatures"
   },
   {
-   "id": "exo_sto_c6",
-   "title": "Huracán STO look (Viola) c6, FAILING review",
+   "id": "exo_sto_c7",
+   "title": "Huracán STO look (Viola) c7, FAILING review",
    "date": "2026-12-02",
-   "glb": "data/exo_sto_c6.glb",
-   "sha256": "95534e656a719acbaefee16a67575e72a0dc0edd8696dc711ee58f4a81aac85e",
-   "thumb": "img/exo_sto_c6_thumb.jpg",
+   "glb": "data/exo_sto_c7.glb",
+   "sha256": "495bfcb57a388ba84d3483d175866d6e6aad7fedb2ae1e7e32579e3b66fe1cb5",
+   "thumb": "img/exo_sto_c7_thumb.jpg",
    "photos": [
-    "img/exo_sto_c6_views.jpg"
+    "img/exo_sto_c7_views.jpg"
    ],
-   "summary": "Shown at Edgar's request (2026-12-02) although it has NOT passed review: private 3-API scores Claude 5, Gemini 5, OpenAI 9 ready = 1 of 3 (2 needed). c6 (Edgar: c5 headlights looked like stickers): real lamp units, the skin opened behind a clear lens onto a 7 cm housing with gunmetal walls, black back plate, two projector lenses in chrome cups and the Y light guide standing proud, gloss-black surround. Stock 2022 mid-engine track supercar (Huracán STO look, no badges) in Viola Pasifae at factory size 4549 x 1945 x 1220 mm, wheelbase 2620 mm, shaped from Edgar's eight reference photos. Wedge nose with Y-signature lamps, black lower front with body-colour blades and carbon splitter, V hood spine, hood vents and fender louvres, roof snorkel and fin, louvred engine cover, big side intake, black tail band with red arrow lamps, hex grille with two exhausts, diffuser, swan-neck wing, ten Y-spoke black wheels with yellow calipers, rear deck-lid and bumper seams. Still failing: side silhouette reads older Lamborghini (long nose and cabin, high flat rear deck), snorkel and fin not one piece, jagged rear-corner and side-intake edges, floating front blades.",
-   "source": "Procedural sculpted-field build recon/pony/body_sto.py + parts_sto.py (python3 -m recon.pony.make_body sto / assemble sto, STEP 0.009) + tools/vehicles/rear_seams.py spec exo_sto_c6.json. No photo pixels, no textures. Look-alike with no logos or badges.",
+   "summary": "Shown at Edgar's request (2026-12-02) although it has NOT passed review: private 3-API scores Claude 5, Gemini 5, OpenAI 9 ready = 1 of 3 (2 needed). c7 (Edgar's twelve circled spots on c6): finer 6.5 mm body so window, deck and arch edges are clean lines, arch lip mouldings, black intake lips, roof snorkel flowing into the fin as one piece, hood vents outboard of the spine, tapered front blades, mirrors on the doors. From c6: real lamp units, the skin opened behind a clear lens onto a 7 cm housing with gunmetal walls, black back plate, two projector lenses in chrome cups and the Y light guide standing proud, gloss-black surround. Stock 2022 mid-engine track supercar (Huracán STO look, no badges) in Viola Pasifae at factory size 4549 x 1945 x 1220 mm, wheelbase 2620 mm, shaped from Edgar's eight reference photos. Wedge nose with Y-signature lamps, black lower front with body-colour blades and carbon splitter, V hood spine, hood vents and fender louvres, roof snorkel and fin, louvred engine cover, big side intake, black tail band with red arrow lamps, hex grille with two exhausts, diffuser, swan-neck wing, ten Y-spoke black wheels with yellow calipers, rear deck-lid and bumper seams. Still failing: side silhouette reads older Lamborghini (long nose and cabin, high flat rear deck), snorkel and fin not one piece, V hood ridges, long windscreen glass over the cabin, fin running up into the wing, chunky lamp pods.",
+   "source": "Procedural sculpted-field build recon/pony/body_sto.py + parts_sto.py (python3 -m recon.pony.make_body sto / assemble sto, STEP 0.009) + tools/vehicles/rear_seams.py spec exo_sto_c7.json. No photo pixels, no textures. Look-alike with no logos or badges.",
    "checks": [
     [
      "Size from published specs (R1)",
      true
     ],
     [
-     "Game export under 200,000 triangles (149,768)",
+     "Game export under 200,000 triangles (194,399)",
      true
     ],
     [
@@ -3805,7 +3805,7 @@
      null
     ],
     [
-     "Owner look review on c6",
+     "Owner look review on c7",
      null
     ],
     [
@@ -3816,7 +3816,7 @@
    "kind": "vehicle",
    "category": "vehicles",
    "use": "viewer",
-   "game_glb": "data/exo_sto_c6.glb"
+   "game_glb": "data/exo_sto_c7.glb"
   },
   {
    "id": "exo_c8",
