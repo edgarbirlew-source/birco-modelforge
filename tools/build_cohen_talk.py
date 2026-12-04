@@ -1170,9 +1170,13 @@ if os.environ.get('COHEN_V2'):
     import sys; sys.path.insert(0, os.path.dirname(__file__)); import cohen_body_v2 as _V2
     _r = _V2.run(J=J, B=B, acc=acc, add=add, nF=len(F['nodes']), NECK=NECK, HAIR_NODE=HAIR_NODE, HEAD_NODE=HEAD_NODE, ji=ji, accs=accs, view=view)
     NECK = _r['NECK']; OUT_ID = 'cohen_talk_v2'
+elif os.environ.get('COHEN_V3'):   # v3 (Edgar 2026-12-04): the whole base person, his head surface laid over its fitted head
+    import sys; sys.path.insert(0, os.path.dirname(__file__)); import cohen_body_v3 as _V3
+    _r = _V3.run(J=J, B=B, acc=acc, add=add, nF=len(F['nodes']), NECK=NECK, HAIR_NODE=HAIR_NODE, HEAD_NODE=HEAD_NODE, ji=ji, accs=accs, view=view)
+    NECK = _r['NECK']; OUT_ID = 'cohen_talk_v3'
 # --- layers for the Workbench closet ---
 LAY = {'hair': ('hair', 'own', 'His own hair'), 'top': ('top', 'photo', 'Grey hoodie'), 'bottoms': ('bottoms', 'photo', 'Black shorts'), 'shoes': ('shoes', 'photo', 'Black sneakers'), 'hands': ('hands', 'base', 'Hands'), 'body': ('body', 'base', 'Body')}
-if OUT_ID == 'cohen_talk_v2': LAY.update({'top': ('top', 'tank', 'Tank top'), 'bottoms': ('bottoms', 'shorts', 'Shorts'), 'shoes': ('shoes', 'sneakers', 'Black sneakers')})
+if OUT_ID in ('cohen_talk_v2', 'cohen_talk_v3'): LAY.update({'top': ('top', 'tank', 'Tank top'), 'bottoms': ('bottoms', 'shorts', 'Shorts'), 'shoes': ('shoes', 'sneakers', 'Black sneakers')})
 groups = {}; roots = []
 for i in [x for x in J['scenes'][0]['nodes'] if J['nodes'][x].get('name') != 'body__base'] + [NECK, HAIR_NODE]:
     nmn = J['nodes'][i].get('name', ''); k = nmn.split('__')[0]
