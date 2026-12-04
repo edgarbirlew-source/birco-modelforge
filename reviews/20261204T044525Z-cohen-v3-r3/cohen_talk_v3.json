@@ -1,0 +1,105 @@
+{
+ "id": "cohen_talk_v3",
+ "title": "Cohen v3 · his face on a clean kid body (candidate)",
+ "at": "2026-12-04T04:45:47.290Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A believable slim, realistic 12-year-old boy in a white tank, black shorts and slip-ons, with a good body, outfit and moves, but the scanned head still shows visible seams and cut edges where it meets the base neck.",
+   "problems": [
+    {
+     "part": "Head join behind the ears",
+     "problem": "In the 'behind the right ear' and 'behind the left ear' close-ups, the skin edge under the ear lobe and along the hairline is jagged and torn. Small skin-coloured and dark flecks stick out where the scan surface is tucked under the base skin, so it reads as a cut-out patch.",
+     "severity": "major"
+    },
+    {
+     "part": "Nape and hair underside",
+     "problem": "In 'neck back' and 'nape close', the base neck skin ends in a hard, wavy line laid over the hair. The hair then stops abruptly in a flat bowl edge instead of thinning onto the neck. Loose hair-coloured slivers float beside the neck on the left side.",
+     "severity": "major"
+    },
+    {
+     "part": "Ear tops",
+     "problem": "A pale white or grey sliver shows at the top or back of the right ear in 'neck front', 'under the chin' and 'Talk, jaw open'. It looks like a piece of geometry or backface poking through.",
+     "severity": "major"
+    },
+    {
+     "part": "Face to neck skin tone",
+     "problem": "The face is still slightly pinker and lighter than the browner neck and body. The difference is most visible in 'neck front' and 'under the chin', where a faint tone step shows across the jaw.",
+     "severity": "minor"
+    },
+    {
+     "part": "Neck proportions",
+     "problem": "The neck reads a little long and narrow under the fitted head in the close-ups and side view, which adds to the 'head placed on top' look.",
+     "severity": "minor"
+    },
+    {
+     "part": "Shoe heels",
+     "problem": "In 'shoes, back', small grey vertical bits are visible at the heel of each sneaker near the sole, like stray geometry or a texture seam.",
+     "severity": "minor"
+    },
+    {
+     "part": "Hairline at temples/sides",
+     "problem": "The hair silhouette ends in a hard clipped edge over the ears in the profile views rather than softening, so it looks like a helmet.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The body, outfit, hands, wrists, shoes and moves all look clean and believable. The tank straps and neckline hold up well, even in Cheer. The head-to-neck join is still not finished: there are torn edges behind both ears, a hard wavy skin line over the hair at the nape, floating hair slivers and a pale sliver on the ear, so fix those before showing it in the viewer."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A 3D character avatar with a photogrammetry scanned child head imperfectly grafted onto a generic base mesh",
+   "problems": [
+    {
+     "part": "Neck and jaw join",
+     "problem": "Obvious jagged seams, overlapping mesh edges, and loose/floating geometry fragments visible along the jawline and beneath both ears (most prominent in 'under the chin' and 'neck front').",
+     "severity": "major"
+    },
+    {
+     "part": "Head and neck texturing",
+     "problem": "Stark demarcation between the detailed, photo-sourced face texture and the flat, untextured, uniform skin tone of the neck and torso.",
+     "severity": "major"
+    },
+    {
+     "part": "Hairline / Nape",
+     "problem": "The transition from the hair to the nape of the neck terminates in an abrupt, scalloped cut-off with no soft blending or natural hair edge.",
+     "severity": "major"
+    },
+    {
+     "part": "Wrist",
+     "problem": "Sharp pinching and an unnatural angular bump on the outer wrist joint seen in the closeup hand view.",
+     "severity": "minor"
+    },
+    {
+     "part": "Mouth interior",
+     "problem": "In the open-jaw talking pose, the inner mouth is flat and dark with rudimentary, blocky teeth, while deformation around the mandibular angle stretches awkwardly below the ear.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The attempt to graft the scanned head onto the CC0 base body is not yet seamless. Noticeable jagged mesh flaps, detached geometry, harsh texture seams around the jaw and nape, and poor wrist topology must be cleaned up before this model is ready."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A realistic, slim 12-year-old boy in casual summer clothes, with a well-integrated head and neck join, clean outfit edges, and natural proportions.",
+   "problems": [],
+   "summary": "This version is a strong improvement: the head-to-neck join is smooth and seamless from all angles, with no visible tears, holes, or mismatched patches. The skin tone is consistent from face to body, and the tank top and shorts fit well and stay clean in all poses. Hands, wrists, ankles, and shoes are all well-formed and proportional. The avatar looks believable and moves naturally. Ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "release": false,
+ "pictures": [
+  "extra 1_body_front_34_side_back.jpg",
+  "extra 2_neck_shoulders.jpg",
+  "extra 3_moves_hands_legs_shoes.jpg"
+ ]
+}
