@@ -37,6 +37,7 @@ button[disabled]{opacity:.5}
 <div id="chosen"></div>
 <label for="note" class="lbl">What should ModelForge make?</label>
 <textarea id="note" placeholder="e.g. make a buffalo for the forest maps, or with no photos: make a 1969 Boss 429 Mustang. Leave empty to only store the files."></textarea>
+<label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input id="store" type="checkbox"> Only store these with the note (reference photos, no build)</label>
 <label for="faces" class="lbl">Detail (triangles)</label>
 <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap"><select id="faces" style="font-size:15px;padding:8px;border-radius:6px">
 <option value="50000">Game, light: 50,000</option><option value="100000">Game car limit: 100,000</option><option value="150000" selected>Standard: 150,000</option><option value="300000">High: 300,000</option><option value="400000">Maximum: 400,000</option><option value="custom">Type a number…</option></select>
@@ -55,8 +56,9 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const size = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
 let files = [], ticked = new Set(), GPU = null, INSTANT = false;
 const isPhoto = n => /\.(jpe?g|png|webp)$/i.test(n);
+const storeOnly = () => $('store').checked;   // 2026-12-04: reference photos (e.g. note "comet source") are kept with their note and never start a build
 function label() {
-  const want = $('note').value.trim();
+  const want = storeOnly() ? '' : $('note').value.trim();
   if (files.length) $('go').textContent = want ? 'Upload and build' : 'Upload';
   else $('go').textContent = ticked.size ? `Build from ${ticked.size} ticked photo${ticked.size > 1 ? 's' : ''}` : want && WORDS ? 'Build from my words' : 'Upload';
   $('go').disabled = !(files.length || (ticked.size && want) || (want && WORDS));
@@ -64,7 +66,7 @@ function label() {
 $('faces').onchange = () => { $('facesN').hidden = $('faces').value !== 'custom'; if (!$('facesN').hidden) $('facesN').focus(); };
 let planT = null;
 async function plan() {
-  const want = $('note').value.trim(); label();
+  const want = storeOnly() ? '' : $('note').value.trim(); label();
   if (!want) { $('plan').hidden = true; return; }
   clearTimeout(planT); planT = setTimeout(async () => {
     try { const r = await (await fetch('/api/builds/read?text=' + encodeURIComponent(want))).json();
@@ -79,7 +81,7 @@ async function plan() {
   }, 250);
 }
 let WORDS = false;
-$('note').oninput = plan;
+$('note').oninput = plan; $('store').onchange = plan;
 $('file').onchange = e => { files = [...e.target.files]; $('chosen').textContent = files.length ? files.map(f => f.name + ' (' + size(f.size) + ')').join(', ') : ''; label(); };
 function put(f, note, onp) { return new Promise((ok, bad) => { const x = new XMLHttpRequest(); x.open('POST', '/api/uploads');
   x.setRequestHeader('X-MF', '1'); x.setRequestHeader('X-Filename', encodeURIComponent(f.name)); x.setRequestHeader('X-Note', encodeURIComponent(note));
@@ -94,11 +96,11 @@ async function startBuild(want, names) {
 }
 $('go').onclick = async () => {
   $('go').disabled = true; $('msg').style.color = ''; let done = 0; const names = [];
-  const want = $('note').value.trim();
+  const note = $('note').value.trim(), want = storeOnly() ? '' : note;
   try {
     if (files.length) { $('bar').hidden = false;
       for (const [i, f] of files.entries()) { $('msg').textContent = 'Uploading ' + (i + 1) + ' of ' + files.length + ': ' + f.name;
-        const r = await put(f, want, p => $('bar').firstChild.style.width = Math.round(((i + p) / files.length) * 100) + '%'); done++; if (r.name) names.push(r.name); } }
+        const r = await put(f, note, p => $('bar').firstChild.style.width = Math.round(((i + p) / files.length) * 100) + '%'); done++; if (r.name) names.push(r.name); } }
     else names.push(...ticked);
     if (want && !names.length && WORDS) {
       $('msg').textContent = 'Starting the build from your words…';
@@ -109,8 +111,8 @@ $('go').onclick = async () => {
       const job = await startBuild(want, names.filter(isPhoto));
       $('msg').style.color = 'var(--ok)'; $('msg').textContent = (done ? 'Uploaded ' + done + ' file' + (done > 1 ? 's' : '') + '. ' : '') + `Build started: ${job.name}. ${job.step || ''} Follow it under Builds below.`;
     } else if (want) { $('msg').style.color = 'var(--bad)'; $('msg').textContent = (done ? 'Uploaded ' + done + ' file' + (done > 1 ? 's' : '') + ', but n' : 'N') + 'o build started: a build needs at least one photo (JPEG, PNG or WebP).'; }
-    else { $('msg').style.color = 'var(--ok)'; $('msg').textContent = 'Uploaded ' + done + ' file' + (done > 1 ? 's' : '') + '. To have ModelForge build from them, tick them below and type what to make.'; }
-    files = []; $('file').value = ''; $('chosen').textContent = ''; $('note').value = ''; ticked.clear(); $('plan').hidden = true;
+    else { $('msg').style.color = 'var(--ok)'; $('msg').textContent = 'Uploaded ' + done + ' file' + (done > 1 ? 's' : '') + (storeOnly() && note ? ' with the note "' + note + '" (stored only, no build).' : '. To have ModelForge build from them, tick them below and type what to make.'); }
+    files = []; $('file').value = ''; $('chosen').textContent = ''; $('note').value = ''; $('store').checked = false; ticked.clear(); $('plan').hidden = true;
   } catch (e) { $('msg').style.color = 'var(--bad)'; $('msg').textContent = (done ? 'Uploaded ' + done + ' file(s), then stopped: ' : 'Stopped: ') + e.message; }
   $('bar').hidden = true; $('bar').firstChild.style.width = '0'; label(); load(); loadBuilds();
 };
