@@ -18,6 +18,32 @@
 - Cohen v2 (`lib:cohen_talk_v2`): his scanned head on a MakeHuman CC0 kid body, tank top and shorts, 17-bone rig, voice v_ab5e6c6c6d. Live glb sha 4ba2f83a (r17). v1 (sha 1e733dd8) is untouched.
 - In-app voice creation (Say), and Workbench parity tools for every model.
 
+## Comet + three-reviewer gate (work order 2026-12-04, Edgar)
+- Gate (PR #657): Approve on Models, builds and kits now needs a **passed** three-reviewer gate for that exact file (sha256).
+  - Anthropic, OpenAI and Gemini must all return a valid structured review.
+  - All three get the same labelled source photos plus renders of the file, including neutral-white shape views.
+  - Any major finding gives **Needs correction**.
+  - A missing reviewer, an error, a text-only answer, missing photos, renders or hash, or a missing reference gives **Review incomplete**.
+  - No 2-of-3 vote. A pass never carries to a new file.
+  - Code: `host/review-gate.mjs`. Store: `/data/review-gate/<id>.json`.
+  - Not changed: the edit engine's auto-save vote in `host/corrections.mjs` still uses 2-of-3. It is out of scope and still open.
+- v3.2 audit:
+  - All three reviewers got only 3 pictures: two v3.2 renders and a stale v3.1 colour sheet. They had no owner photos, no clay views and no hash.
+  - Results: Claude 6 (fix first, 1 major), Gemini 5 (fix first, 3 majors), OpenAI 9 (ready, no findings).
+  - Nothing was blocked, because the review was advisory only.
+- Comet v3.6 candidate (`pending.json` id `comet63_v3_6`, file `data/comet63_v3_6.glb`, sha 7cc4ecf7…):
+  - Built with `recon/comet/comet_g1.py` from Edgar's photos. Year provisional. v3.2 and every older file are unchanged.
+  - Rear: one-assembly tail band, bumper tight under it, plate on the bumper.
+  - Cabin: longer roof, upright rear post.
+  - Front: four-section two-row grille, lamp pods, bowed bumper.
+  - Master 301,449 tris. The game copy (98,855) passes all sedan gates. Not in the game.
+- Known left on v3.6:
+  - The windshield pillar foot still curves into the cowl (an S line) instead of meeting it straight.
+  - The raised trunk corners were tried and reverted because they made a 44-degree fold. They are not done.
+- Blocked:
+  - The review needs Edgar's 9 parking-lot photos in ModelForge Uploads with the note `comet source` (`reviews/pictures/comet63_v3_6/sources.json`).
+  - The photos are never committed. Without them the gate correctly reports Review incomplete.
+
 ## Active bugs / open issues
 - From about 3:04 PM to 10:00 PM ET on 2026-12-01, the full `/data` volume (5 GB) made every write fail. The volume is now 25 GB with about 19.7 GB free.
 - Because of the full disk, these PDF 19 pieces were never built: Bank item 2 and the Bank kit, plus Factory, Church, Theater and Residential Specialty Rooms (2 items and a kit each). The Bank vault door attempt 9b7905 was cancelled at the stop.

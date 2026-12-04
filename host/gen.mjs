@@ -3,6 +3,7 @@
 // screen, and the server starts the Replicate run. The result GLB lands in the model list on /models/.
 // Spend guard: every run is written to the ledger BEFORE it is sent; a run that would pass the cap is refused.
 // Nothing runs without REPLICATE_API_TOKEN on the service, and nothing runs without the on-screen confirm.
+import { decide } from './review-gate.mjs';
 import { randomBytes } from 'node:crypto';
 import { readFile, writeFile, mkdir, readdir, stat, rename } from 'node:fs/promises';
 import { createReadStream, createWriteStream } from 'node:fs';
@@ -53,9 +54,9 @@ export function publicReview(r) {
     score: Number.isFinite(+x?.score) ? Math.max(1, Math.min(10, Math.round(+x.score))) : null,
     error: x?.error ? String(x.error).slice(0, 200) : null,
     looks_like: x?.looks_like ? String(x.looks_like).slice(0, 300) : undefined,
-    problems: Array.isArray(x?.problems) ? x.problems.slice(0, 8).map(p => ({
-      part: String(p?.part || '').slice(0, 80), problem: String(p?.problem || '').slice(0, 200),
-      severity: p?.severity === 'major' ? 'major' : 'minor',
+    problems: Array.isArray(x?.problems) ? [...x.problems].sort((a, b) => (b?.severity === 'major') - (a?.severity === 'major')).slice(0, 12).map(p => ({
+      view: p?.view ? String(p.view).slice(0, 80) : undefined, part: String(p?.part || '').slice(0, 80), problem: String(p?.problem || '').slice(0, 200),
+      evidence: p?.evidence ? String(p.evidence).slice(0, 120) : undefined, severity: p?.severity === 'major' ? 'major' : 'minor',
     })).filter(p => p.problem) : undefined,
     summary: x?.summary ? String(x.summary).slice(0, 400) : undefined,
   })).filter(x => x.by);
@@ -65,11 +66,19 @@ export function publicReview(r) {
   const all_answered = answered.length === 3;
   const sha = typeof r.sha256 === 'string' && /^[0-9a-f]{64}$/.test(r.sha256) ? r.sha256
     : (typeof r.glb_sha256 === 'string' && /^[0-9a-f]{64}$/.test(r.glb_sha256) ? r.glb_sha256 : null);
+  // Edgar 2026-12-04: a gate, not a 2-of-3 vote (review-gate.mjs). Records without source photos and renders are incomplete.
+  for (const x of reviews) { const src = (Array.isArray(r.reviews) ? r.reviews : []).find(y => String(y?.by || '') === x.by);
+    x.missing_references = Array.isArray(src?.missing_references) ? src.missing_references.map(s => String(s).slice(0, 200)).slice(0, 10) : []; }
+  const gate = decide(reviews.map(x => ({ ...x, error: x.error || (x.verdict ? null : 'no structured answer') })),
+    { sha256: sha, sources: Array.isArray(r.inputs?.sources) ? r.inputs.sources.length : 0, renders: Array.isArray(r.inputs?.renders) ? r.inputs.renders.length : 0 });
   return {
     at: typeof r.at === 'string' ? r.at.slice(0, 40) : null,
     sha256: sha,
     ready_votes, all_answered,
-    passed: all_answered && ready_votes >= 2,
+    inputs: { sources: (Array.isArray(r.inputs?.sources) ? r.inputs.sources : []).slice(0, 12).map(x => String(x).slice(0, 100)),
+      renders: (Array.isArray(r.inputs?.renders) ? r.inputs.renders : []).slice(0, 12).map(x => String(x).slice(0, 100)) },
+    status: gate.status, reasons: gate.reasons.slice(0, 8),
+    passed: gate.passed,
     reviews,
   };
 }

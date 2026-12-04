@@ -1,0 +1,21 @@
+{
+ "sha256": "7cc4ecf7171914ee6c9416fb1af8cca0adab0fbe6e69fccca95c61b06fc49229",
+ "files": [
+  {
+   "file": "detail_tail_close.render.jpg",
+   "label": "close-up: tail band and rear bumper, straight on"
+  },
+  {
+   "file": "detail_rear_corner.render.jpg",
+   "label": "close-up: right rear corner, lamps, deck lid and quarter"
+  },
+  {
+   "file": "detail_windshield_foot.render.jpg",
+   "label": "close-up: right windshield pillar foot, cowl and fender"
+  },
+  {
+   "file": "detail_nose_close.render.jpg",
+   "label": "close-up: grille, headlamp pods and front bumper"
+  }
+ ]
+}

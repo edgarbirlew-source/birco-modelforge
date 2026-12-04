@@ -11,6 +11,7 @@ import { readFile, writeFile, mkdir, readdir, mkdtemp, rm } from 'node:fs/promis
 import { existsSync } from 'node:fs';
 import { join, extname, basename, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { createTokenSource, shouldRetryAuth } from './oidc_app_token.mjs';
 
@@ -39,7 +40,7 @@ export async function picturesFor(entry) {
   // before/after sheets are left out: they show the old version too
   const files = [...new Set([entry.thumb, ...(entry.photos || [])].filter(f => f && !/before_after/.test(f)))].map(f => ({ path: join(MODELS, f), label: basename(f) }));
   const extra = join(ROOT, 'reviews/pictures', entry.id);
-  if (existsSync(extra)) for (const f of (await readdir(extra)).sort()) if (MIME[extname(f).toLowerCase()]) files.push({ path: join(extra, f), label: 'extra ' + f });
+  if (existsSync(extra)) for (const f of (await readdir(extra)).sort()) if (MIME[extname(f).toLowerCase()] && !f.includes('.render.')) files.push({ path: join(extra, f), label: 'extra ' + f });
   const pics = [];
   for (const f of files.slice(0, 6)) {
     if (!existsSync(f.path)) continue;
@@ -65,7 +66,8 @@ if (existsSync(workOrders)) {
 
 async function prepareCandidate(entry, work) {
   const manifest = join(work, 'model.json');
-  await writeFile(manifest, JSON.stringify({ models: [{ id: entry.id, glb: entry.glb, sha256: entry.sha256, kind: entry.kind }] }));
+  const glb = entry.glb.startsWith('/') ? entry.glb : join(MODELS, entry.glb);
+  await writeFile(manifest, JSON.stringify({ models: [{ id: entry.id, glb, sha256: entry.sha256, kind: entry.kind }] }));
   const run = spawnSync('python3', [join(ROOT, 'tools/perceptifx/gate.py'), '--library', manifest, '--ids', entry.id,
     '--out', work, '--width', '768'], { stdio: 'inherit' });
   const rawGate = await readFile(join(work, 'gate.json'), 'utf8').catch(error => {
@@ -87,13 +89,44 @@ async function prepareCandidate(entry, work) {
   if (run.status !== 0) entry.technical_failed = true;
   const renders = gate.results[0].qc.renders;
   const pictures = [];
+  // 2026-12-04: the four standard views, in the model's own look and in neutral white (shape without paint reflections)
   for (const angle of ['three_quarter', 'front', 'side_left', 'rear']) {
-    const file = renders.find(f => f === entry.id + '_look_' + angle + '.png' || f === entry.id + '_white_' + angle + '.png');
-    if (!file) throw new Error('Missing rendered view ' + angle);
-    const bytes = await readFile(join(work, entry.id, file));
-    pictures.push({ mime: 'image/png', data: bytes.toString('base64'), label: angle.replaceAll('_', ' ') });
+    const look = renders.find(f => f === entry.id + '_look_' + angle + '.png') || renders.find(f => new RegExp('^' + entry.id + '_(?!white_)[a-z]+_' + angle + '\\.png$').test(f));
+    const white = renders.find(f => f === entry.id + '_white_' + angle + '.png');
+    if (!look && !white) throw new Error('Missing rendered view ' + angle);
+    for (const [file, how] of [[look, 'as painted'], [white, 'neutral white, shape check']]) {
+      if (!file || (file === look && file === white)) continue;
+      const bytes = await readFile(join(work, entry.id, file));
+      pictures.push({ mime: 'image/png', data: bytes.toString('base64'), label: angle.replaceAll('_', ' ') + ', ' + how });
+    }
   }
   return pictures;
+}
+
+/* Detail close-ups rendered from the candidate (reviews/pictures/<id>/renders.json: { sha256, files: [{ file, label }] }).
+   Used only when they were made from exactly this file; otherwise they are left out and the run says so. */
+async function detailRenders(id, sha256) {
+  const dir = join(ROOT, 'reviews/pictures', id), man = join(dir, 'renders.json');
+  if (!existsSync(man)) return { pics: [], note: null };
+  const m = JSON.parse(await readFile(man, 'utf8'));
+  if (m.sha256 !== sha256) return { pics: [], note: 'detail renders were for another file and were left out' };
+  const pics = [];
+  for (const f of (m.files || []).slice(0, 4)) {
+    const path = join(dir, basename(String(f.file || '')));
+    if (!MIME[extname(path).toLowerCase()] || !existsSync(path)) continue;
+    pics.push({ mime: MIME[extname(path).toLowerCase()], data: (await readFile(path)).toString('base64'), label: 'detail: ' + String(f.label || basename(path)).slice(0, 60) });
+  }
+  return { pics, note: null };
+}
+/* The owner's labelled source photos stay on the ModelForge volume; only their upload names and labels are in the repo. */
+async function sourceList(id) {
+  const f = join(ROOT, 'reviews/pictures', id, 'sources.json');
+  if (!existsSync(f)) return [];
+  return (JSON.parse(await readFile(f, 'utf8')).photos || []).slice(0, 12).map(p => ({ name: String(p.upload || ''), label: String(p.label || '').slice(0, 80) }));
+}
+async function sourceTag(id) {
+  const f = join(ROOT, 'reviews/pictures', id, 'sources.json');
+  return existsSync(f) ? JSON.parse(await readFile(f, 'utf8')).tag || null : null;
 }
 
 const buildId = /^job-([0-9]{8}T[0-9]{6}Z-[a-f0-9]{6})$/;
@@ -122,15 +155,21 @@ for (const id of ids) {
   const liveBuild = !entry && buildId.test(id);
   if (!entry && !liveBuild) { console.log(`${id}: model ID not found`); failed++; rows.push(`| ${id} | model ID not found | | | |`); continue; }
   const candidate = liveBuild || entry.workOrder;
+  const fromFile = candidate || (entry.glb && existsSync(join(MODELS, entry.glb)));   // 2026-12-04: renders always come from the file itself
   let pictures;
   let work;
   try {
-    if (candidate) {
+    if (fromFile) {
       work = await mkdtemp(join(tmpdir(), 'mf-review-'));
       if (liveBuild) {
         entry = await fetchBuild(id, work);
       }
+      const file = entry.glb.startsWith('/') ? entry.glb : join(MODELS, entry.glb);
+      const actual = createHash('sha256').update(await readFile(file)).digest('hex');
+      if (entry.sha256 && entry.sha256 !== actual) throw new Error('the file does not match its recorded hash');
+      entry.sha256 = actual;
       pictures = await prepareCandidate(entry, work);
+      const extra = await detailRenders(id, actual); pictures.push(...extra.pics); entry.detailNote = extra.note;
     } else pictures = await picturesFor(entry);
     if (!pictures.length) throw new Error('No review pictures found');
   } catch (error) {
@@ -148,7 +187,9 @@ for (const id of ids) {
   }
   const note = join(ROOT, 'reviews/pictures', id, 'about.txt');
   const about = (entry.summary || '') + (existsSync(note) ? '\n\n' + (await readFile(note, 'utf8')).trim() : '');
-  const body = JSON.stringify({ id, title: entry.title, about, pictures, target: candidate ? 'library' : 'game' });
+  const source_uploads = await sourceList(id);
+  const source_tag = await sourceTag(id);
+  const body = JSON.stringify({ id, title: entry.title, about, pictures: pictures.slice(0, 12), source_uploads, source_tag, sha256: fromFile ? entry.sha256 : null, target: candidate ? 'library' : 'game' });
   const post = token => fetch(APP + '/api/inbox/release-review', { method: 'POST', signal: AbortSignal.timeout(300_000), headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body });
   let r = await post(await freshToken());
   if (shouldRetryAuth(r.status)) r = await post(await freshToken({ force: true }));
@@ -160,14 +201,18 @@ for (const id of ids) {
   await writeFile(join(out, id + '.json'), JSON.stringify(rev, null, 1) + '\n');
   const cell = x => x.error ? `no answer (${x.error})` : `${x.verdict}, ${x.score}/10`;
   const by = n => rev.reviews.find(x => x.by === n) || { error: 'missing' };
-  const votes = rev.reviews.filter(x => !x.error && x.verdict === 'ready').length;   // Edgar 2026-11-29: a vote, 2 of 3 "ready" releases the car
+  // Edgar 2026-12-04: a gate, not a vote. Any major finding, missing reviewer, missing photo or reference blocks.
+  const gate = rev.gate || { status: 'review incomplete', reasons: ['the app did not return a gate result'] };
+  if (entry.detailNote) gate.reasons = [...(gate.reasons || []), entry.detailNote];
   const tech = entry.technical_failed ? ' (technical gate failed; visual review still ran)' : '';
-  rows.push(`| ${entry.title} | ${cell(by('Claude'))} | ${cell(by('Gemini'))} | ${cell(by('OpenAI'))} | ${votes >= 2 ? `${candidate ? 'visual review passed' : 'release'} (${votes} of 3 ready)` : rev.all_answered ? `fix first (${votes} of 3 ready)` : `incomplete (${votes} ready so far)`}${tech} |`);
-  details.push(`### ${entry.title} (\`${id}\`)\n\nPictures: ${rev.pictures.join(', ')}\n\n` + rev.reviews.map(x => x.error ? `**${x.by}**: no answer (${x.error})` :
-    `**${x.by}** (${x.model}): ${x.verdict}, ${x.score}/10. ${x.summary}\n` + x.problems.map(p => `- ${p.severity}: ${p.part ? p.part + ': ' : ''}${p.problem}`).join('\n')).join('\n\n'));
+  rows.push(`| ${entry.title} | ${cell(by('Claude'))} | ${cell(by('Gemini'))} | ${cell(by('OpenAI'))} | **${gate.status}**${tech} |`);
+  details.push(`### ${entry.title} (\`${id}\`)\n\nFile sha256: ${rev.sha256 || 'none'}\n\nGate: **${gate.status}**${gate.reasons?.length ? ' (' + gate.reasons.join('; ') + ')' : ''}\n\n` +
+    `Source photos sent: ${(rev.inputs?.sources || []).join(', ') || 'none'}\n\nRenders sent: ${(rev.inputs?.renders || rev.pictures).join(', ')}\n\n` + rev.reviews.map(x => x.error ? `**${x.by}**: no answer (${x.error})` :
+    `**${x.by}** (${x.model}): ${x.verdict}, ${x.score}/10. ${x.summary}\n` + x.problems.map(p => `- ${p.severity}: ${p.view ? '[' + p.view + '] ' : ''}${p.part ? p.part + ': ' : ''}${p.problem}${p.evidence ? ' (evidence: ' + p.evidence + ')' : ''}`).join('\n') +
+    (x.missing_references?.length ? '\n- missing reference: ' + x.missing_references.join('; ') : '')).join('\n\n'));
   if (!rev.all_answered) failed++;
   console.log(`${id}: ` + rev.reviews.map(x => `${x.by} ${x.error ? 'no answer' : x.verdict + ' ' + x.score}`).join(', '));
 }
-const md = `# Release review: Claude, Gemini and OpenAI\n\n${new Date().toISOString()}\n\n| Model | Claude | Gemini | OpenAI | Result (2 of 3 ready = release) |\n|---|---|---|---|---|\n${rows.join('\n')}\n\n${details.join('\n\n')}\n`;
+const md = `# Release review: Claude, Gemini and OpenAI\n\n${new Date().toISOString()}\n\n| Model | Claude | Gemini | OpenAI | Gate (any major finding or missing reviewer blocks) |\n|---|---|---|---|---|\n${rows.join('\n')}\n\n${details.join('\n\n')}\n`;
 await writeFile(join(out, 'summary.md'), md);
 if (failed) { console.log(`${failed} model(s) ${prepare ? 'could not be prepared' : 'without three answers'}`); process.exitCode = 1; }

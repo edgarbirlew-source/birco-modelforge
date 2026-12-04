@@ -85,36 +85,38 @@ export function escapeHtml(s) {
 }
 
 export function reviewFlag(review, sha256) {
-  if (!review) {
-    return { tag: 'Needs AI review', cls: 'warn', tone: 'warn', missing: true,
-      text: 'AI review has not run yet. The three APIs vote first; you are the final say.' };
+  // 2026-12-04: a gate, not a vote. Only a passed review of exactly this file puts it in the approval queue.
+  if (!review || (review.status === 'review incomplete' && /not reviewed yet/.test((review.reasons || []).join(' ')))) {
+    return { tag: 'Review incomplete', cls: 'warn', tone: 'warn', missing: true, passed: false,
+      text: 'The three-reviewer check has not run on this file yet. It reaches your approval queue only after it passes.' };
   }
-  if (review.sha256 && sha256 && review.sha256 !== sha256) {
-    return { tag: 'Needs new AI review', cls: 'warn', tone: 'warn', stale: true,
-      text: 'AI review is for an older file. Needs a new review.' };
+  if (review.stale || (review.sha256 && sha256 && review.sha256 !== sha256)) {
+    return { tag: 'Review incomplete', cls: 'warn', tone: 'warn', stale: true, passed: false,
+      text: 'The review was for an older file. This file needs its own review.' };
   }
   const parts = (review.reviews || []).map(r => {
     if (r.error) return `${r.by}: no answer (${r.error})`;
     const score = r.score != null ? ` ${r.score}/10` : '';
     return `${r.by}${score} ${r.verdict || '—'}`.trim();
   });
-  const votes = `${review.ready_votes ?? 0} of 3`;
-  const passed = !!review.passed;
-  const majors = (review.reviews || []).flatMap(r => (r.problems || []).filter(p => p.severity === 'major')
-    .map(p => (p.part ? p.part + ': ' : '') + p.problem)).slice(0, 3);
-  const main = passed ? `Passed ${votes}. Ready for your final say.` : `${votes} ready. Fix first.`;
+  const status = review.status || 'review incomplete';   // an old vote record without a gate status is not a pass
+  const passed = status === 'passed' && !!review.passed;
+  const majors = (review.majors?.length ? review.majors : (review.reviews || []).flatMap(r => (r.problems || []).filter(p => p.severity === 'major').map(p => ({ ...p, by: r.by }))))
+    .map(p => `${p.by ? p.by + ' — ' : ''}${p.view ? p.view + ': ' : ''}${p.part ? p.part + ': ' : ''}${p.problem}`).slice(0, 3);
+  const tag = passed ? 'AI: ready for you' : status === 'needs correction' ? 'Needs correction' : 'Review incomplete';
+  const main = passed ? 'Passed: all three reviewers answered with no major finding. Ready for your final say.'
+    : status === 'needs correction' ? 'A reviewer found a major problem.' : 'The review is not complete.';
+  const why = !passed && status !== 'needs correction' && review.reasons?.length ? 'Why: ' + review.reasons.slice(0, 3).join(' | ') : '';
   return {
-    tag: passed ? 'AI: ready for you' : 'AI: fix first',
-    cls: passed ? 'ok' : 'bad', tone: passed ? 'ok' : 'bad', passed,
-    text: [main, parts.join(' · '), !passed && majors.length ? 'Main issues: ' + majors.join(' | ') : '']
-      .filter(Boolean).join(' '),
+    tag, cls: passed ? 'ok' : status === 'needs correction' ? 'bad' : 'warn', tone: passed ? 'ok' : status === 'needs correction' ? 'bad' : 'warn', passed,
+    text: [main, parts.join(' · '), !passed && majors.length ? 'Main issues: ' + majors.join(' | ') : '', why].filter(Boolean).join(' '),
   };
 }
 
 export function reviewerShort(review) {
   if (!review?.reviews?.length) return '';
   return review.reviews.map(r => r.error ? `${r.by}: no answer (${r.error})` : `${r.by} ${r.score ?? '—'} ${r.verdict || ''}`.trim())
-    .join(' · ') + ` · ${review.ready_votes ?? 0} of 3`;
+    .join(' · ');
 }
 
 export function aiReviewHtml(item, { compact = false } = {}) {

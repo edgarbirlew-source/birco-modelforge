@@ -9,12 +9,13 @@
 //      inside the $100/month GPU cap). It reports progress (building) and posts the finished GLB back.
 //      If MF_GITHUB_TOKEN is set on the server the workflow is started at once; otherwise its hourly run picks it up.
 //   3. The result is saved as model.glb in the job: Models page "Made" list and /workbench/?model=job-<id>.
+import { approvable } from './review-gate.mjs';
 import { randomBytes, createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir, readdir, stat, rename, copyFile, unlink } from 'node:fs/promises';
 import { createReadStream, createWriteStream } from 'node:fs';
 import { pipeline } from 'node:stream/promises';
 import { join, extname } from 'node:path';
-import { GEN_DIR, ID, readJob, saveJob, publicJob } from './gen.mjs';
+import { GEN_DIR, ID, readJob, saveJob, publicJob, publicReview } from './gen.mjs';
 import { verifyActionsToken } from './issues.mjs';
 import { uprightPhoto } from './photo-prep.mjs';
 import { drawReferences, canDraw, REF_COST_PER_VIEW } from './references.mjs';
@@ -534,6 +535,7 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
     if (job.route !== 'gpu' || job.status !== 'succeeded') return json(res, 409, { error: 'Only a finished build can be approved or denied.' });
     const hash = job.rigged?.sha256 || job.sha256 || null;
     if (!hash || b.sha256 !== hash) return json(res, 409, { error: 'This build changed since the page loaded. Reload Models before deciding.' });
+    if (b.decision === 'approve') { const a = approvable(publicReview(job.review), hash); if (!a.ok) return json(res, 409, { error: a.error, gate: a.status }); }   // 2026-12-04 gate
     job.decision = { decision: b.decision, at: now(), sha256: hash, file: job.rigged?.sha256 ? 'model_rigged.glb' : 'model.glb' };
     (job.log ||= []).push({ at: now(), text: (b.decision === 'approve' ? 'Approved' : 'Denied') + ' by the owner' });
     await saveJob(job); return json(res, 200, { ok: true, decision: job.decision });

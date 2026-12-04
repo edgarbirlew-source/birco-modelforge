@@ -83,7 +83,7 @@ test('signed-in candidate reviews persist on storage and bind to exact revisions
   async function start() {
     child = spawn(process.execPath, ['server.mjs'], {
       cwd: new URL('.', import.meta.url),
-      env: { ...process.env, PORT: String(port), MF_PASSWORD: password, MF_CANDIDATE_DECISIONS_DIR: storage },
+      env: { ...process.env, PORT: String(port), MF_PASSWORD: password, MF_CANDIDATE_DECISIONS_DIR: storage, MF_REVIEW_GATE_DIR: join(storage, 'gate') },
     });
     child.stderr.on('data', chunk => { stderr = (stderr + chunk).slice(-4000); });
     await Promise.race([
@@ -174,6 +174,23 @@ test('signed-in candidate reviews persist on storage and bind to exact revisions
     });
     assert.equal((await vote('approve', tennis.revision, {})).status, 403);
     assert.equal((await vote('approve', 'a'.repeat(64))).status, 409);
+    // 2026-12-04 gate: not reviewed, needs correction, incomplete or stale = not in the approval queue; Deny stays open
+    assert.equal(tennis.review.status, 'review incomplete');
+    let refused = await vote('approve'); assert.equal(refused.status, 409); assert.equal((await refused.json()).gate, 'review incomplete');
+    const sha = tennis.levels[0].sha256, gateFile = join(storage, 'gate', model + '.json');
+    await mkdir(join(storage, 'gate'), { recursive: true });
+    const gate = (status, sha256 = sha) => writeFile(gateFile, JSON.stringify({ id: model, sha256, status, passed: status === 'passed', reasons: [], majors: [],
+      reviews: ['Claude', 'Gemini', 'OpenAI'].map(by => ({ by, verdict: status === 'passed' ? 'ready' : 'fix first', score: 7, problems: [] })) }));
+    await gate('needs correction');
+    refused = await vote('approve'); assert.equal(refused.status, 409); assert.equal((await refused.json()).gate, 'needs correction');
+    assert.equal((await candidates()).find(item => item.id === model).review.status, 'needs correction');
+    await gate('review incomplete');
+    assert.equal((await vote('approve')).status, 409);
+    await gate('passed', 'c'.repeat(64));
+    assert.equal((await vote('approve')).status, 409, 'a pass for an older file does not count');
+    assert.equal((await candidates()).find(item => item.id === model).review.stale, true);
+    await gate('passed');
+    assert.equal((await candidates()).find(item => item.id === model).review.status, 'passed');
     assert.equal((await vote('approve')).status, 200);
     assert.equal((await candidates()).find(item => item.id === model).decision.decision, 'approve');
     assert.equal((await vote('deny')).status, 200);

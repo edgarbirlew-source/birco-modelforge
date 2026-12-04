@@ -13,9 +13,9 @@ VIEWS = {
     'side_low': (75, 2, 0.6), 'thumb': (38, 10, 1.3), 'ref_l': (-32, 7, 0.62), 'ref_r': (42, 4, 0.62), 'deck_l': (248, 15, 0.40),
     # v3.4 (Edgar 2026-11-29): close-ups of the four lower glass corners (windshield left/right, back glass left/right)
     'ws_l': (-50, 22, 0.13), 'ws_r': (50, 22, 0.13), 'bl_l': (-130, 24, 0.13), 'bl_r': (130, 24, 0.13),
-    'ws_rz': (50, 22, 0.06), 'nose_close': (0, 6, 0.30), 'tail_close': (180, 8, 0.30),
+    'ws_rz': (50, 22, 0.06), 'ws_r2': (60, 30, 0.09), 'bl_r2': (120, 30, 0.09), 'ws_l2': (-60, 30, 0.09), 'bl_l2': (-120, 30, 0.09), 'ws_lz': (-50, 22, 0.06), 'bl_rz': (130, 24, 0.06), 'bl_lz': (-130, 24, 0.06), 'deck_r': (150, 35, 0.22), 'lid_r': (140, 45, 0.12), 'lid_l': (-140, 45, 0.12), 'lidc_r': (135, 35, 0.22), 'lidc_l': (-135, 35, 0.22), 'nose_close': (0, 6, 0.30), 'tail_close': (180, 8, 0.30),
 }
-GLASS_CORNERS = {'ws_rz': (1, 'f'), 'ws_l': (-1, 'f'), 'ws_r': (1, 'f'), 'bl_l': (-1, 'b'), 'bl_r': (1, 'b')}
+GLASS_CORNERS = {'lid_r': (1, 'b'), 'lid_l': (-1, 'b'), 'ws_rz': (1, 'f'), 'ws_r2': (1, 'f'), 'bl_r2': (1, 'b'), 'ws_l2': (-1, 'f'), 'bl_l2': (-1, 'b'), 'ws_lz': (-1, 'f'), 'bl_rz': (1, 'b'), 'bl_lz': (-1, 'b'), 'ws_l': (-1, 'f'), 'ws_r': (1, 'f'), 'bl_l': (-1, 'b'), 'bl_r': (1, 'b')}
 pick = ([a[8:] for a in A if a.startswith('--views=')] or ['front34,side,rear34,front,rear,top,front_close,rear_close'])[0].split(',')
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -82,6 +82,18 @@ try: sc.cycles.use_denoising = True
 except Exception: pass
 sc.render.resolution_x = SZ; sc.render.resolution_y = int(SZ * 0.62); sc.render.film_transparent = False
 sc.view_settings.view_transform = 'Standard'
+if '--zebra' in A:                     # v3.5: zebra test - mirror paint under a striped sky shows every shading kink, like the phone viewer
+    wn = w.node_tree; tc = wn.nodes.new('ShaderNodeTexCoord'); wv = wn.nodes.new('ShaderNodeTexWave')
+    wv.wave_type = 'BANDS'; wv.bands_direction = 'Z'; wv.inputs['Scale'].default_value = 6; wv.inputs['Distortion'].default_value = 0
+    wn.links.new(tc.outputs['Generated'], wv.inputs['Vector']); wn.links.new(wv.outputs['Fac'], bg.inputs['Color']); bg.inputs['Strength'].default_value = 1.0
+    for o in sc.objects:
+        for ms in getattr(o, 'material_slots', []):
+            m = ms.material
+            if m and m.name.startswith(('paint_body', 'clay')) and m.node_tree.nodes.get('Principled BSDF'):
+                pb = m.node_tree.nodes['Principled BSDF']
+                for l in list(m.node_tree.links):
+                    if l.to_socket == pb.inputs['Base Color']: m.node_tree.links.remove(l)
+                pb.inputs['Base Color'].default_value = (0.6, 0.6, 0.6, 1); pb.inputs['Metallic'].default_value = 1.0; pb.inputs['Roughness'].default_value = 0.02
 cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam
 cam.data.lens = 50
 from PIL import Image
@@ -106,6 +118,11 @@ for name in pick:
         G = G[(G[:, 1] > c[1]) if end == 'f' else (G[:, 1] < c[1])]
         G = G[G[:, 2] < G[:, 2].min() + 0.06]
         k = np.argmax(G[:, 0] * sx); tgt = G[k].copy()
+        a, e = math.radians(az), math.radians(el); d = np.array([math.sin(a) * math.cos(e), math.cos(a) * math.cos(e), math.sin(e)])
+    if name.startswith('lid_'): tgt[1] -= 0.10                     # trunk lid front corner, just behind the back glass
+    if name.startswith('lidc_'):                                     # trunk lid rear corner by the quarter
+        sx = 1 if name.endswith('_r') else -1; Q = P[(np.abs(P[:, 0] - sx * 0.6) < 0.03) & (np.abs(P[:, 1] - lo[1] - 0.3) < 0.05)]
+        tgt = np.array([sx * 0.6, lo[1] + 0.3, Q[:, 2].max() if len(Q) else lo[2] + 0.85])
         a, e = math.radians(az), math.radians(el); d = np.array([math.sin(a) * math.cos(e), math.cos(a) * math.cos(e), math.sin(e)])
     if name == 'nose_close': tgt = np.array([c[0], hi[1], lo[2] + 0.55])
     if name == 'tail_close': tgt = np.array([c[0], lo[1], lo[2] + 0.65])

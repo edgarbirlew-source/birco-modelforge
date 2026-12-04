@@ -17,33 +17,71 @@ test('requests: a library id and real pictures only', () => {
   assert.match(checkRequest({ id: '../x', pictures: [{ mime: 'image/png', data: PNG }] }).error, /library id/);
   assert.match(checkRequest({ id: 'ccc_hot_dog', pictures: [] }).error, /picture/);
   assert.match(checkRequest({ id: 'ccc_hot_dog', pictures: [{ mime: 'image/svg+xml', data: PNG }] }).error, /JPEG/);
-  const r = checkRequest({ id: 'ccc_hot_dog', title: 'Hot Dog Car v3', pictures: Array(9).fill({ mime: 'image/png', data: PNG, label: 'front' }) });
-  assert.equal(r.pics.length, 6); assert.equal(r.title, 'Hot Dog Car v3');
+  const r = checkRequest({ id: 'ccc_hot_dog', title: 'Hot Dog Car v3', pictures: Array(15).fill({ mime: 'image/png', data: PNG, label: 'front' }),
+    sources: Array(3).fill({ mime: 'image/png', data: PNG, label: 'rear photo' }), sha256: 'a'.repeat(64),
+    source_uploads: [{ name: '2026-11-29T05-00-00-000Z_comet_rear.jpg', label: 'rear' }, { name: '../etc/passwd' }] });
+  assert.equal(r.pics.length, 12); assert.equal(r.sources.length, 3); assert.equal(r.title, 'Hot Dog Car v3'); assert.equal(r.sha256, 'a'.repeat(64));
+  assert.deepEqual(r.source_uploads.map(s => s.name), ['2026-11-29T05-00-00-000Z_comet_rear.jpg'], 'only volume upload names');
+});
+
+// Edgar 2026-12-04: three-provider review is a gate. These are the proofs he asked for.
+const answer = (by, o = {}) => async (user, pics) => ({ by, model: 'm-' + by, verdict: 'ready', score: 8, looks_like: 'x', problems: [], missing_references: [], summary: 's', ...o });
+const clean3 = { claude: answer('Claude'), gemini: answer('Gemini'), openai: answer('OpenAI') };
+const SHA = 'b'.repeat(64);
+const full = () => checkRequest({ id: 'comet63_v3_6', title: 'Comet', sha256: SHA, pictures: [{ mime: 'image/png', data: PNG, label: 'rear, clay' }],
+  sources: [{ mime: 'image/png', data: PNG, label: 'parking lot, rear' }] });
+
+test('gate: three valid reviews with no major finding pass, and every reviewer sees the same labelled photos and renders', async () => {
+  const seen = {};
+  const spy = by => async (user, pics, system) => { seen[by] = { user, labels: pics.map(p => p.label), system }; return answer(by)(); };
+  const r = await reviewModel(full(), { claude: spy('Claude'), gemini: spy('Gemini'), openai: spy('OpenAI') });
+  assert.equal(r.gate.status, 'passed'); assert.ok(r.gate.passed); assert.ok(r.release);
+  assert.deepEqual(seen.Claude.labels, ['SOURCE PHOTO 1: parking lot, rear', 'RENDER 1: rear, clay']);
+  assert.deepEqual(seen.Gemini.labels, seen.Claude.labels); assert.deepEqual(seen.OpenAI.labels, seen.Claude.labels);
+  assert.match(seen.Claude.system, /SOURCE PHOTOS of the real subject/); assert.match(seen.Claude.user, /bbbbbbbbbbbb/);
+  assert.deepEqual(r.inputs, { sources: ['SOURCE PHOTO 1: parking lot, rear'], renders: ['RENDER 1: rear, clay'] });
+});
+
+test('gate: one major finding blocks even when the other two say ready (no majority vote)', async () => {
+  const r = await reviewModel(full(), { ...clean3, gemini: answer('Gemini', { verdict: 'fix first', problems: [{ view: 'RENDER 1', part: 'taillights', problem: 'flat inserts, not one assembly', evidence: 'SOURCE PHOTO 1', severity: 'major' }] }) });
+  assert.equal(r.ready_votes, 2); assert.equal(r.gate.status, 'needs correction'); assert.equal(r.gate.passed, false); assert.equal(r.release, false);
+  assert.equal(r.gate.majors[0].by, 'Gemini'); assert.equal(r.gate.majors[0].evidence, 'SOURCE PHOTO 1');
+  // a reviewer that says "ready" but lists a major finding is not ready
+  const r2 = await reviewModel(full(), { ...clean3, openai: answer('OpenAI', { problems: [{ view: 'v', part: 'p', problem: 'roof too round', evidence: 'e', severity: 'major' }] }) });
+  assert.equal(r2.reviews[2].verdict, 'fix first'); assert.equal(r2.gate.status, 'needs correction');
+});
+
+test('gate: a provider failure, a text-only answer or a missing reference means review incomplete', async () => {
+  let r = await reviewModel(full(), { ...clean3, openai: async () => { throw Object.assign(new Error('x'), { status: 500 }); } });
+  assert.equal(r.gate.status, 'review incomplete'); assert.equal(r.gate.passed, false); assert.match(r.gate.reasons.join(), /OpenAI: unavailable/);
+  r = await reviewModel(full(), { ...clean3, claude: async () => ({ by: 'Claude', error: 'HTTP 401' }) });
+  assert.equal(r.gate.status, 'review incomplete'); assert.match(r.gate.reasons.join(), /Anthropic: unavailable \(HTTP 401\)/);
+  r = await reviewModel(full(), { ...clean3, gemini: async () => 'Looks great to me!' });
+  assert.equal(r.reviews[1].error, 'no structured answer'); assert.equal(r.gate.status, 'review incomplete');
+  r = await reviewModel(full(), { ...clean3, gemini: answer('Gemini', { verdict: undefined }) });
+  assert.equal(r.gate.status, 'review incomplete', 'an answer without a verdict is no answer');
+  r = await reviewModel(full(), { ...clean3, claude: answer('Claude', { missing_references: ['a straight side photo'] }) });
+  assert.equal(r.gate.status, 'review incomplete'); assert.match(r.gate.reasons.join(), /missing reference: a straight side photo/);
+});
+
+test('gate: no source photos or no file hash is never a pass', async () => {
+  let r = await reviewModel(checkRequest({ id: 'x1', sha256: SHA, pictures: [{ mime: 'image/png', data: PNG }] }), clean3);
+  assert.equal(r.ready_votes, 3); assert.equal(r.gate.status, 'review incomplete'); assert.match(r.gate.reasons.join(), /no source photos/);
+  r = await reviewModel(checkRequest({ id: 'x1', pictures: [{ mime: 'image/png', data: PNG }], sources: [{ mime: 'image/png', data: PNG }] }), clean3);
+  assert.equal(r.gate.status, 'review incomplete'); assert.match(r.gate.reasons.join(), /no file hash/);
 });
 
 test('library candidates get asset-specific visual review without a game release decision', async () => {
-  const req = checkRequest({ id: 'ls-tdec-sugar-maple', target: 'library', title: 'Sugar maple',
-    pictures: [{ mime: 'image/png', data: PNG }] });
+  const req = checkRequest({ id: 'ls-tdec-sugar-maple', target: 'library', title: 'Sugar maple', sha256: SHA,
+    pictures: [{ mime: 'image/png', data: PNG }], sources: [{ mime: 'image/png', data: PNG }] });
   const fake = by => async (user, _pics, system) => {
     assert.match(user, /ModelForge library candidate/);
     assert.match(system, /ModelForge asset library/);
-    return { by, verdict: 'ready' };
+    return answer(by)();
   };
   const r = await reviewModel(req, { claude: fake('Claude'), gemini: fake('Gemini'), openai: fake('OpenAI') });
-  assert.equal(r.ready_votes, 3);
+  assert.equal(r.ready_votes, 3); assert.equal(r.gate.status, 'passed');
   assert.equal(r.release, false);
-});
-
-test('all three are asked; ready only when all three answer ready with no major problem', async () => {
-  const seen = [];
-  const fake = (by, o) => async (user, pics) => { seen.push(by); assert.match(user, /Hot Dog/); assert.equal(pics.length, 1); return { by, model: 'm', verdict: 'ready', score: 8, looks_like: '', summary: 's', problems: [], ...o }; };
-  const req = checkRequest({ id: 'ccc_hot_dog', title: 'Hot Dog Car v3', pictures: [{ mime: 'image/png', data: PNG }] });
-  let r = await reviewModel(req, { claude: fake('Claude'), gemini: fake('Gemini'), openai: fake('OpenAI') });
-  assert.deepEqual(seen.sort(), ['Claude', 'Gemini', 'OpenAI']); assert.ok(r.all_answered && r.all_ready && r.release); assert.equal(r.ready_votes, 3);
-  r = await reviewModel(req, { claude: fake('Claude'), gemini: fake('Gemini', { verdict: 'fix first' }), openai: fake('OpenAI') });
-  assert.ok(r.all_answered && !r.all_ready); assert.equal(r.ready_votes, 2); assert.ok(r.release, 'two of three ready releases (Edgar 2026-11-29)');
-  r = await reviewModel(req, { claude: fake('Claude'), gemini: async () => { throw Object.assign(new Error('x'), { status: 500 }); }, openai: fake('OpenAI') });
-  assert.ok(!r.all_answered && !r.all_ready); assert.equal(r.reviews[1].by, 'Gemini'); assert.equal(r.reviews[1].error, '500');
 });
 
 test('sign-in: only the release-review workflow with its own audience', async () => {
@@ -149,13 +187,15 @@ test('a 3-API vote on a finished job- build is saved on the job for the Models p
   assert.equal(r.status, 200, JSON.stringify(r.data));
   assert.equal(r.data.ready_votes, 2);
   assert.equal(r.data.release, false, 'library-target jobs do not set release');
+  assert.equal(r.data.gate.status, 'review incomplete', 'no source photos were sent');
   const { readJob, publicJob } = await import('./gen.mjs');
   const job = await readJob(id);
-  assert.equal(job.review.passed, true);
+  assert.equal(job.review.passed, false, '2 of 3 ready no longer passes (Edgar 2026-12-04)');
+  assert.equal(job.review.status, 'review incomplete');
   assert.equal(job.review.ready_votes, 2);
   assert.equal(job.review.sha256, sha256);
   assert.equal(job.review.reviews[0].by, 'Claude');
-  assert.equal(publicJob(job).review.passed, true);
+  assert.equal(publicJob(job).review.passed, false);
   assert.equal(publicJob(job).review.reviews.length, 3);
 });
 
@@ -196,4 +236,36 @@ test('record mode saves an existing vote without calling the three APIs', async 
   assert.equal(job.review.reviews[0].problems[0].part, 'tongue');
   const missing = await handleReleaseReview({ method: 'POST', headers: { authorization: 'Bearer test-token' }, [Symbol.asyncIterator]: async function* () { yield Buffer.from(JSON.stringify({ record: true, id: 'job-20261130T159999Z-ffffff', reviews: [] })); } }, null, url, deps);
   assert.equal(missing.status, 404);
+});
+
+test('gate: source photos come from the owner uploads by note tag, the result is stored against the file hash', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'mf-gate-'));
+  process.env.MF_REVIEW_GATE_DIR = dir;
+  const { readGate, approvable } = await import('./review-gate.mjs');
+  const png = Buffer.from(PNG, 'base64');
+  const uploads = [
+    { name: '2026-11-29T05-00-00-000Z_19356.jpg', original: '19356.jpg', note: 'comet source', type: 'image/jpeg' },
+    { name: '2026-11-29T05-00-01-000Z_19349.jpg', original: '19349.jpg', note: 'Comet source rear', type: 'image/jpeg' },
+    { name: '2026-11-29T05-00-02-000Z_other.jpg', original: 'other.jpg', note: 'hot rod', type: 'image/jpeg' },
+  ];
+  const seen = [];
+  const spy = by => async (user, pics) => { seen.push(pics.map(p => p.label)); return answer(by)(); };
+  const deps = { json: (_res, status, data) => ({ status, data }), send: () => null, buildEdit: async () => null,
+    verifyToken: async t => t === 'tok', listUploads: async () => uploads, readUpload: async name => { if (!uploads.some(u => u.name === name)) throw new Error('none'); return png; },
+    ask: { claude: spy('Claude'), gemini: spy('Gemini'), openai: spy('OpenAI') } };
+  const post = body => handleReleaseReview({ method: 'POST', headers: { authorization: 'Bearer tok' }, [Symbol.asyncIterator]: async function* () { yield Buffer.from(JSON.stringify(body)); } }, null, new URL('http://t/api/inbox/release-review'), deps);
+  let r = await post({ id: 'comet63_v3_6', title: 'Comet', sha256: SHA, source_tag: 'comet source', pictures: [{ mime: 'image/png', data: PNG, label: 'rear, neutral white' }] });
+  assert.equal(r.status, 200);
+  assert.equal(r.data.gate.status, 'passed', JSON.stringify(r.data.gate));
+  assert.deepEqual(seen[0], ['SOURCE PHOTO 1: Comet source rear (19349.jpg)', 'SOURCE PHOTO 2: comet source (19356.jpg)', 'RENDER 1: rear, neutral white']);
+  let g = await readGate('comet63_v3_6'); assert.equal(g.status, 'passed'); assert.equal(g.sha256, SHA);
+  assert.ok(approvable(g, SHA).ok); assert.equal(approvable(g, 'd'.repeat(64)).ok, false, 'a new file needs a new review');
+  // the tag finds nothing: incomplete, and the stored result replaces the old pass
+  r = await post({ id: 'comet63_v3_6', title: 'Comet', sha256: SHA, source_tag: 'gt40 source', pictures: [{ mime: 'image/png', data: PNG }] });
+  assert.equal(r.data.gate.status, 'review incomplete'); assert.match(r.data.gate.reasons.join(), /no uploads with the note "gt40 source"/);
+  g = await readGate('comet63_v3_6'); assert.equal(g.status, 'review incomplete'); assert.equal(approvable(g, SHA).ok, false);
+  // a named upload that is not there is reported, never skipped silently
+  r = await post({ id: 'comet63_v3_6', sha256: SHA, source_uploads: [{ name: '2026-11-29T05-00-09-000Z_gone.jpg', label: 'front' }], sources: [{ mime: 'image/png', data: PNG }], pictures: [{ mime: 'image/png', data: PNG }] });
+  assert.equal(r.data.gate.status, 'review incomplete'); assert.match(r.data.gate.reasons.join(), /source photos not found: front/);
+  await rm(dir, { recursive: true, force: true });
 });
