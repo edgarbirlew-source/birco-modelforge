@@ -4,6 +4,7 @@ import { join } from 'node:path';
 
 import { packStaticKit } from './candidate-kit-pack.mjs';
 import { buildKitCatalog, createBuildKit, decideBuildMember } from './build-kits.mjs';
+import { readGate, gateFor, approvable } from './review-gate.mjs';
 
 const route = '/api/model-candidates';
 const batchKits = [
@@ -174,6 +175,8 @@ export async function handleModelCandidates(req, res, url, { json, serveFile, ro
   const { seeded } = fixed, kits = [...fixed.kits, ...builtKits];
   if (url.pathname === route && req.method === 'GET') {
     const decisions = await loadDecisions();
+    // 2026-12-04: the three-reviewer gate result for each candidate's exact file (stale or missing = review incomplete)
+    const gates = new Map(await Promise.all(staged.filter(m => !m.build).map(async m => [m.id, gateFor(await readGate(m.id), m.levels[0]?.sha256)])));
     return json(res, 200, { kits: kits.map(kit => ({
       ...kit,
       glb: route + '/kit?' + new URLSearchParams({ id: kit.id }),
@@ -181,6 +184,7 @@ export async function handleModelCandidates(req, res, url, { json, serveFile, ro
       ...model,
       levels: model.levels.map(({ path, file, ...level }) => level),
       decision: model.build ? model.decision : decisions[model.revision] ?? seeded.get(model.revision) ?? null,
+      ...(model.build ? {} : { review: gates.get(model.id) }),
     })) });
   }
   if (url.pathname === route + '/build-kit' && req.method === 'POST') { // the signed-in owner makes a kit from finished builds
@@ -209,6 +213,7 @@ export async function handleModelCandidates(req, res, url, { json, serveFile, ro
     const model = staged.find(item => item.id === body.id && item.revision === body.revision);
     if (!model) return json(res, 409, { error: 'The candidate changed. Reload Models before deciding.' });
     if (model.build) { const [code, out] = await decideBuildMember(model, body.decision); return json(res, code, out); }
+    if (body.decision === 'approve') { const a = approvable(await readGate(model.id), model.levels[0]?.sha256); if (!a.ok) return json(res, 409, { error: a.error, gate: a.status }); }
     const entry = await serialized(async () => {
       const decisions = await loadDecisions();
       if (decisions[model.revision]?.decision === body.decision) return decisions[model.revision];

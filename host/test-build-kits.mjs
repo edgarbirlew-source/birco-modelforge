@@ -88,8 +88,14 @@ test('Approve / Deny on a kit asset is the build’s own decision, bound to its 
   let list = (await call('GET', '/api/model-candidates')).body;
   const a = list.candidates.find(c => c.id === memberId(A));
   assert.equal((await call('POST', '/api/model-candidates/decision', { id: a.id, revision: a.revision, decision: 'approve' })).status, 403, 'needs the Models screen header');
+  // 2026-12-04 gate: no passed three-reviewer check on this file yet, so Approve is refused
+  const no = await call('POST', '/api/model-candidates/decision', { id: a.id, revision: a.revision, decision: 'approve' }, { 'x-mf': '1' });
+  assert.equal(no.status, 409); assert.equal(no.body.gate, 'review incomplete');
+  { const j0 = await readJob(A), ok = by => ({ by, model: 'm', verdict: 'ready', score: 8, problems: [], missing_references: [], summary: 's' });
+    await writeFile(join(process.env.MF_GEN_DIR, A, 'job.json'), JSON.stringify({ ...j0, review: { sha256: j0.sha256, at: '2026-12-04T00:00:00.000Z',
+      inputs: { sources: ['SOURCE PHOTO 1: front'], renders: ['RENDER 1: front'] }, reviews: ['Claude', 'Gemini', 'OpenAI'].map(ok) } })); }
   const r = await call('POST', '/api/model-candidates/decision', { id: a.id, revision: a.revision, decision: 'approve' }, { 'x-mf': '1' });
-  assert.equal(r.status, 200); assert.equal(r.body.decision.decision, 'approve'); assert.equal(r.body.decision.id, a.id); assert.equal(r.body.decision.version, 'v1');
+  assert.equal(r.status, 200, JSON.stringify(r.body)); assert.equal(r.body.decision.decision, 'approve'); assert.equal(r.body.decision.id, a.id); assert.equal(r.body.decision.version, 'v1');
   const j = await readJob(A); assert.equal(j.decision.decision, 'approve'); assert.equal(j.decision.sha256, j.sha256);
   list = (await call('GET', '/api/model-candidates')).body;
   assert.deepEqual(list.candidates.find(c => c.id === a.id).decision, { decision: 'approve', id: a.id, version: 'v1', at: j.decision.at });

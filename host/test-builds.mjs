@@ -305,6 +305,13 @@ try {
   assert.ok(Buffer.from(await (await fetch(base + rj.rigged.model, { headers: { cookie } })).arrayBuffer()).equals(rglb), 'rigged copy served');
   assert.ok(Buffer.from(await (await fetch(base + rj.model, { headers: { cookie } })).arrayBuffer()).equals(glb), 'build as made unchanged');
   res = await fetch(base + '/api/builds/decision', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify({ id, decision: 'approve', sha256: rj.sha256 }) }); assert.equal(res.status, 409, 'must decide on the rigged file shown');
+  // 2026-12-04 gate: no passed three-reviewer check on this file, so Approve is refused (Deny stays open)
+  res = await fetch(base + '/api/builds/decision', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify({ id, decision: 'approve', sha256: rj.rigged.sha256 }) });
+  assert.equal(res.status, 409, 'not reviewed: not in the approval queue'); assert.equal((await res.json()).gate, 'review incomplete');
+  { const jf = join(tmp, 'gen', id, 'job.json'), job = JSON.parse(readFileSync(jf, 'utf8'));
+    const ok = by => ({ by, model: 'm', verdict: 'ready', score: 8, problems: [], missing_references: [], summary: 's' });
+    job.review = { sha256: rj.rigged.sha256, at: new Date().toISOString(), inputs: { sources: ['front photo'], renders: ['front'] }, reviews: ['Claude', 'Gemini', 'OpenAI'].map(ok) };
+    writeFileSync(jf, JSON.stringify(job)); }
   res = await fetch(base + '/api/builds/decision', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify({ id, decision: 'approve', sha256: rj.rigged.sha256 }) });
   assert.equal((await res.json()).decision.file, 'model_rigged.glb');
   // category and rig flow from the workflow inputs into the build the builder collects

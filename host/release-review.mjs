@@ -10,17 +10,23 @@ import { GEN_DIR, ID, readJob, saveJob, publicReview } from './gen.mjs';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
+import { strictAnswer, decide, saveGate } from './review-gate.mjs';
 
 export const AUDIENCE = 'modelforge-release-review';
-const MAX_PICTURES = 6, MAX_BYTES = 4 * 1024 * 1024;
+const MAX_PICTURES = 12, MAX_SOURCES = 12, MAX_BYTES = 4 * 1024 * 1024;   // 2026-12-04: renders and source photos
 const MIMES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
-const SCHEMA = { type: 'object', additionalProperties: false, required: ['verdict', 'score', 'looks_like', 'problems', 'summary'], properties: {
+const SCHEMA = { type: 'object', additionalProperties: false, required: ['verdict', 'score', 'looks_like', 'problems', 'missing_references', 'summary'], properties: {
+  missing_references: { type: 'array', items: { type: 'string' }, description: 'Views or details of the real subject you would need to judge the model but were not given. Empty if none.' },
   verdict: { type: 'string', enum: ['ready', 'fix first'], description: '"ready" if no major defect is visible for the intended use; "fix first" otherwise.' },
   score: { type: 'integer', description: 'Overall visible quality for the intended use, 1 (broken) to 10 (excellent).' },
   looks_like: { type: 'string', description: 'One sentence: what the model reads as, and how well it matches what it is meant to be.' },
-  problems: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['part', 'problem', 'severity'], properties: {
-    part: { type: 'string' }, problem: { type: 'string' }, severity: { type: 'string', enum: ['major', 'minor'] } } },
+  problems: { type: 'array', items: { type: 'object', additionalProperties: false, properties: {
+    view: { type: 'string', description: 'Which attached picture shows it (its number and label).' },
+    part: { type: 'string' }, problem: { type: 'string' },
+    evidence: { type: 'string', description: 'Which source photo shows how it should look (its number and label), or "none".' },
+    severity: { type: 'string', enum: ['major', 'minor'] } },
+    required: ['view', 'part', 'problem', 'evidence', 'severity'] },
     description: 'Visible defects: floating or loose pieces, holes, gaps, parts in the wrong place or at the wrong size, lumpy or faceted surfaces, z-fighting, stretched or wrong colours, missing parts. Empty if none.' },
   summary: { type: 'string', description: 'Two or three plain sentences for the owner.' },
 } };
@@ -36,13 +42,14 @@ const LIBRARY_SYSTEM = 'You are a strict 3D art reviewer for the ModelForge asse
   'Give the location of each defect. Do not infer physical dimensions, rig quality, or topology that cannot be judged from the pictures. ' +
   'Say "ready" only if there is no major visible problem.';
 
-const clean = (o, by, model) => {
-  const sev = s => (s === 'major' ? 'major' : 'minor');
-  const problems = (Array.isArray(o?.problems) ? o.problems : []).slice(0, 20).map(p => ({ part: String(p?.part || '').slice(0, 80), problem: String(p?.problem || '').slice(0, 300), severity: sev(p?.severity) })).filter(p => p.problem);
-  const score = Math.max(1, Math.min(10, Math.round(Number(o?.score) || 0) || 1));
-  const verdict = o?.verdict === 'ready' && !problems.some(p => p.severity === 'major') ? 'ready' : 'fix first';
-  return { by, model, verdict, score, looks_like: String(o?.looks_like || '').slice(0, 300), problems, summary: String(o?.summary || '').slice(0, 800) };
-};
+// 2026-12-04: when labelled source photos of the real subject come with the renders, the review is a match check
+const SOURCE_RULES = ' SOURCE PHOTOS of the real subject are attached first and are the truth; the RENDERS that follow are made from the candidate 3D file. ' +
+  'Compare the renders with the source photos view by view: overall proportions, cabin and roof shape, pillar angles, panel lines, lamps, grille, bumpers, trim and how parts meet. ' +
+  'Report every visible mismatch with the render it shows in (view), the source photo that shows the real shape (evidence) and a severity: major when the part reads clearly different ' +
+  'from the real subject or is broken, minor when it is a small detail. Do not excuse a mismatch with paint, reflections or polygon count. ' +
+  'If you need a view or detail of the real subject that is not among the source photos to judge part of the model, list it in missing_references. ' +
+  'Say "ready" only if there is no major mismatch and nothing you needed is missing.';
+const clean = (o, by, model) => strictAnswer(o, by, model);
 const why = async (r, name) => {
   let m = '', code = '';
   try { const j = await r.json(); m = j?.error?.message || j?.error?.status || ''; code = j?.error?.code || j?.error?.type || ''; } catch {}
@@ -70,14 +77,15 @@ async function askClaude(user, pics, system = SYSTEM) {
     output_config: { effort: 'medium', format: { type: 'json_schema', schema: SCHEMA } }, system,
     messages: [{ role: 'user', content: [...pics.map(p => ({ type: 'image', source: { type: 'base64', media_type: p.mime, data: p.data } })), { type: 'text', text: user }] }] }, { timeout: 170_000 });
   if (r.stop_reason === 'refusal') return { by: 'Claude', error: 'declined' };
-  return clean(JSON.parse(r.content.find(b => b.type === 'text').text), 'Claude', r.model || model);
+  let o; try { o = JSON.parse(r.content.find(b => b.type === 'text')?.text); } catch { return { by: 'Claude', model: r.model || model, error: 'text-only answer' }; }
+  return clean(o, 'Claude', r.model || model);
 }
 async function askGemini(user, pics, system = SYSTEM) {
   const key = process.env.GEMINI_API_KEY; if (!key) return { by: 'Gemini', error: 'GEMINI_API_KEY is not set' };
   const base = (process.env.MF_GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com').replace(/\/$/, '');
   const call = model => fetch(`${base}/v1beta/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', signal: AbortSignal.timeout(170_000), headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
     body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: [{ role: 'user', parts: [...pics.map(p => ({ inline_data: { mime_type: p.mime, data: p.data } })),
-      { text: user + '\n\nAnswer with one JSON object with the keys verdict ("ready" or "fix first"), score (1-10), looks_like, problems (list of {part, problem, severity "major"|"minor"}) and summary.' }] }],
+      { text: user + '\n\nAnswer with one JSON object with the keys verdict ("ready" or "fix first"), score (1-10), looks_like, problems (list of {view, part, problem, evidence, severity "major"|"minor"}), missing_references (list of strings) and summary.' }] }],
       generationConfig: { responseMimeType: 'application/json', temperature: 0.2 } }) });
   let model = geminiPick || process.env.MF_REVIEW_GEMINI_MODEL || process.env.MF_GEMINI_MODEL || 'gemini-2.5-flash', r = await call(model);
   if (r.status === 404 && !geminiPick) {
@@ -86,7 +94,8 @@ async function askGemini(user, pics, system = SYSTEM) {
   if (r.status === 429 || r.status === 503) { await pause(20_000); r = await call(model); }
   if (!r.ok) return why(r, 'Gemini');
   const j = await r.json(), t = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
-  return clean(jsonOf(t), 'Gemini', model);
+  let o; try { o = jsonOf(t); } catch { return { by: 'Gemini', model, error: 'text-only answer' }; }
+  return clean(o, 'Gemini', model);
 }
 async function askOpenAI(user, pics, system = SYSTEM) {
   const key = process.env.OPENAI_API_KEY; if (!key) return { by: 'OpenAI', error: 'OPENAI_API_KEY is not set' };
@@ -100,31 +109,48 @@ async function askOpenAI(user, pics, system = SYSTEM) {
     await pause(20_000 * (i + 1)); r = await call();
   }
   if (!r.ok) return why(r, 'OpenAI');
-  const j = await r.json(); return clean(jsonOf(j.choices?.[0]?.message?.content), 'OpenAI', model);
+  const j = await r.json();
+  let o; try { o = jsonOf(j.choices?.[0]?.message?.content); } catch { return { by: 'OpenAI', model, error: 'text-only answer' }; }
+  return clean(o, 'OpenAI', model);
 }
 export const ASK = { claude: askClaude, gemini: askGemini, openai: askOpenAI };
 
 export function checkRequest(b) {
   const id = String(b?.id || '').trim();
   if (!/^[A-Za-z0-9_.-]{1,80}$/.test(id)) return { error: 'id must be a library id' };
-  const pics = (Array.isArray(b?.pictures) ? b.pictures : []).slice(0, MAX_PICTURES).map(p => ({ mime: String(p?.mime || ''), data: String(p?.data || ''), label: String(p?.label || '').slice(0, 80) }));
+  const take = (list, n) => (Array.isArray(list) ? list : []).slice(0, n).map(p => ({ mime: String(p?.mime || ''), data: String(p?.data || ''), label: String(p?.label || '').slice(0, 80) }));
+  const pics = take(b?.pictures, MAX_PICTURES), sources = take(b?.sources, MAX_SOURCES);
   if (!pics.length) return { error: 'at least one picture is needed' };
-  for (const p of pics) { if (!MIMES.has(p.mime) || !/^[A-Za-z0-9+/=]+$/.test(p.data) || p.data.length * 0.75 > MAX_BYTES) return { error: 'pictures must be JPEG, PNG or WebP, base64, 4 MB or less each' }; }
-  return { id, title: String(b?.title || id).slice(0, 120), about: String(b?.about || '').slice(0, 3000), pics,
+  for (const p of [...pics, ...sources]) { if (!MIMES.has(p.mime) || !/^[A-Za-z0-9+/=]+$/.test(p.data) || p.data.length * 0.75 > MAX_BYTES) return { error: 'pictures must be JPEG, PNG or WebP, base64, 4 MB or less each' }; }
+  // source photos kept on the volume (owner uploads, never in the repo): named here, read by the server
+  const source_uploads = (Array.isArray(b?.source_uploads) ? b.source_uploads : []).slice(0, MAX_SOURCES)
+    .map(s => ({ name: String(s?.name || ''), label: String(s?.label || '').slice(0, 80) })).filter(s => /^[0-9TZ-]+_[A-Za-z0-9._-]+$/.test(s.name) && !s.name.endsWith('.meta.json'));
+  const sha256 = /^[0-9a-f]{64}$/.test(String(b?.sha256 || '')) ? b.sha256 : null;
+  // or a tag the owner wrote in the upload note (e.g. "comet source"): every photo uploaded with that note is a source photo
+  const source_tag = /^[A-Za-z0-9 _-]{3,40}$/.test(String(b?.source_tag || '')) ? String(b.source_tag).trim() : null;
+  return { id, title: String(b?.title || id).slice(0, 120), about: String(b?.about || '').slice(0, 3000), pics, sources, source_uploads, source_tag, sha256,
     target: b?.target === 'library' ? 'library' : 'game' };
 }
 
-export async function reviewModel({ id, title, about, pics, target }, ask = ASK) {
+export async function reviewModel({ id, title, about, pics, sources = [], sha256 = null, target }, ask = ASK) {
   const library = target === 'library';
-  const user = `Model: ${title} (library id ${id})\nWhat it is meant to be:\n${about || '(no description)'}\n\n` +
-    `${pics.length} picture${pics.length > 1 ? 's' : ''} attached: ${pics.map((p, i) => `${i + 1}. ${p.label || 'render'}`).join('; ')}.\n` +
+  // every reviewer gets the same pictures in the same order: the source photos first, then the renders of the file
+  const all = [...sources.map((p, i) => ({ ...p, label: `SOURCE PHOTO ${i + 1}: ${p.label || 'photo'}` })),
+    ...pics.map((p, i) => ({ ...p, label: `RENDER ${i + 1}: ${p.label || 'render'}` }))];
+  const user = `Model: ${title} (library id ${id})${sha256 ? `, file sha256 ${sha256.slice(0, 12)}` : ''}\nWhat it is meant to be:\n${about || '(no description)'}\n\n` +
+    `${all.length} picture${all.length > 1 ? 's' : ''} attached, in this order: ${all.map((p, i) => `${i + 1}. ${p.label}`).join('; ')}.\n` +
+    (sources.length ? 'Compare the renders with the source photos. ' : 'No source photos of the real subject were sent. ') +
     (library ? 'Review the visible quality of this ModelForge library candidate.' : 'Review it for release into the game.');
+  const system = (library ? LIBRARY_SYSTEM : SYSTEM) + (sources.length ? SOURCE_RULES : '');
   const names = ['claude', 'gemini', 'openai'];
-  const out = await Promise.all(names.map(n => ask[n](user, pics, library ? LIBRARY_SYSTEM : SYSTEM).catch(e => ({ by: { claude: 'Claude', gemini: 'Gemini', openai: 'OpenAI' }[n], error: String(e?.status || e?.name || 'error').slice(0, 60) }))));
+  const out = await Promise.all(names.map(n => ask[n](user, all, system).then(r => r?.error ? r : strictAnswer(r, r?.by || { claude: 'Claude', gemini: 'Gemini', openai: 'OpenAI' }[n], r?.model))
+    .catch(e => ({ by: { claude: 'Claude', gemini: 'Gemini', openai: 'OpenAI' }[n], error: String(e?.status || e?.name || 'error').slice(0, 60) }))));
   const answered = out.filter(r => !r.error);
-  return { id, title, at: new Date().toISOString(), reviews: out, all_answered: answered.length === 3, all_ready: answered.length === 3 && answered.every(r => r.verdict === 'ready'),
-    // Edgar 2026-11-29: a vote. Two of the three reviewers saying ready releases the car.
-    ready_votes: answered.filter(r => r.verdict === 'ready').length, release: !library && answered.filter(r => r.verdict === 'ready').length >= 2 };
+  // Edgar 2026-12-04: a gate, not a vote. Any major finding or missing reviewer/reference keeps the model back.
+  const gate = decide(out, { sha256, sources: sources.length, renders: pics.length });
+  return { id, title, at: new Date().toISOString(), sha256, inputs: { sources: all.slice(0, sources.length).map(p => p.label), renders: all.slice(sources.length).map(p => p.label) },
+    reviews: out, all_answered: answered.length === 3, all_ready: answered.length === 3 && answered.every(r => r.verdict === 'ready'),
+    ready_votes: answered.filter(r => r.verdict === 'ready').length, gate, release: !library && gate.passed };
 }
 
 
@@ -204,8 +230,24 @@ export async function handleReleaseReview(req, res, url, opts) {
     return json(res, 200, { ok: true, review: saved });
   }
   const r = checkRequest(b); if (r.error) return json(res, 400, r);
-  console.log(`release review: ${r.id}, ${r.pics.length} picture(s)`);
+  const missingSources = [];
+  if (r.source_tag && opts.listUploads) {
+    const tag = r.source_tag.toLowerCase();
+    const found = (await opts.listUploads().catch(() => [])).filter(u => /^image\/(jpeg|png|webp)$/.test(u.type || '') || /\.(jpe?g|png|webp)$/i.test(u.name))
+      .filter(u => String(u.note || '').toLowerCase().includes(tag)).sort((a, b) => String(a.original).localeCompare(String(b.original)));
+    for (const u of found) if (!r.source_uploads.some(s => s.name === u.name)) r.source_uploads.push({ name: u.name, label: `${String(u.note).slice(0, 50)} (${String(u.original).slice(0, 28)})` });
+    if (!found.length) missingSources.push(`no uploads with the note "${r.source_tag}"`);
+  }
+  for (const s of r.source_uploads) {          // owner's source photos from the volume; a missing one is reported, never skipped silently
+    const bytes = opts.readUpload ? await opts.readUpload(s.name).catch(() => null) : null;
+    const mime = /\.png$/i.test(s.name) ? 'image/png' : /\.webp$/i.test(s.name) ? 'image/webp' : 'image/jpeg';
+    if (!bytes || bytes.length > MAX_BYTES || r.sources.length >= MAX_SOURCES) { missingSources.push(s.label || s.name); continue; }
+    r.sources.push({ mime, data: bytes.toString('base64'), label: s.label || 'photo' });
+  }
+  console.log(`release review: ${r.id}, ${r.sources.length} source photo(s), ${r.pics.length} render(s)`);
   const result = await reviewModel(r, opts.ask);
+  if (missingSources.length) { result.gate.reasons.push('source photos not found: ' + missingSources.join(', ')); if (result.gate.status === 'passed') { result.gate.status = 'review incomplete'; result.gate.passed = false; result.release = false; } }
+  if (r.sha256) { try { await saveGate(r.id, result); } catch (e) { console.log('release review: could not save gate result: ' + String(e?.message || e).slice(0, 200)); } }
   try { await recordBuildReview(r.id, result); } catch (e) { console.log('release review: could not save vote on the build: ' + String(e?.message || e).slice(0, 200)); }
   return json(res, 200, result);
 }

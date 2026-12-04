@@ -191,7 +191,7 @@ const HTTP_SERVER = http.createServer(async (req, res) => {
     catch (e) { console.error('sound listen route:', e.message); if (!res.headersSent) return json(res, 500, { error: 'Something went wrong.' }); return; }
   }
   if (path === '/api/inbox/release-review') { // release-review workflow (GitHub Actions identity): three AI reviews of a model
-    try { return await handleReleaseReview(req, res, url, { json, send, buildEdit: id => versionFileFor(ROOT, 'generated', id) }); }
+    try { return await handleReleaseReview(req, res, url, { json, send, buildEdit: id => versionFileFor(ROOT, 'generated', id), readUpload: name => { const f = stored(name); return f ? readFile(f) : Promise.reject(new Error('bad name')); }, listUploads }); }
     catch (e) { console.error('release review route:', e.message); if (!res.headersSent) return json(res, 500, { error: 'Something went wrong.' }); return; }
   }
   if (path.startsWith('/api/inbox')) { // read-only access for Claude sessions with the inbox key

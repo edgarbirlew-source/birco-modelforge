@@ -8,6 +8,7 @@
 // "PDF 19 Architectural Specialty Interiors/Dental Operatory".
 // Kits are made by the app-builds workflow input `kit` (POST /api/inbox/builds/kit) or by the signed-in owner
 // (POST /api/model-candidates/build-kit). The list is kept on the Railway volume beside the builds.
+import { approvable } from './review-gate.mjs';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir, rename, stat } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -111,6 +112,7 @@ export async function decideBuildMember(candidate, decision) {
   if (m.error || m.hash !== candidate.levels[0].sha256) return [409, { error: 'The build changed. Reload Models before deciding.' }];
   if (m.job.rigged?.sha256) return [409, { error: 'This build has a rigged copy; approve or deny it on its own card.' }];
   const job = m.job;
+  if (decision === 'approve') { const a = approvable(publicReview(job.review), m.hash); if (!a.ok) return [409, { error: a.error, gate: a.status }]; }   // 2026-12-04 gate
   if (job.decision?.decision !== decision || job.decision?.sha256 !== m.hash) {
     job.decision = { decision, at: now(), sha256: m.hash, file: 'model.glb' };
     (job.log ||= []).push({ at: now(), text: (decision === 'approve' ? 'Approved' : 'Denied') + ' by the owner (scene kit)' });
