@@ -209,6 +209,9 @@ def fit_head(P, T, W, names, BW, HP, HI, TG, cxz):
     P = P - N0 * (TUCKM * sstep(-0.003, 0.004, s_mh))[:, None]
     # his face shapes (jaw open, smile, talking) carried onto the base skin round the jaw and neck
     fm = (1 - sstep(float(os.environ.get('V3_MD0', '0.006')), float(os.environ.get('V3_MD1', '0.025')), dS)) * sstep(0.3, 0.8, b)
+    # r2 (reviewers: 'tank neckline torn in Talk'): only near his kept surface and well above the collarbones, so the skin
+    # under the tank straps never moves with his jaw (it pushed through the straps when he talked)
+    fm = fm * sstep(-0.03, 0.0, s_head[jS]) * sstep(float(os.environ.get('V3_MDY0', '1.225')), float(os.environ.get('V3_MDY0', '1.225')) + 0.03, P[:, 1])
     MD = np.zeros((len(P), 3 * len(TG)))
     for k, tg in enumerate(TG): MD[:, 3 * k:3 * k + 3] = tg[jS] * fm[:, None]
     # the base head's skin follows his head bone fully where it lies under or beside his surface
@@ -467,7 +470,7 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
         _ratio = np.median(at(P[_nk], rcol), 0) / np.maximum(np.median(C[_nk], 0), 1e-4); _ratio = np.clip(_ratio, 0.8, 1.35) ** float(os.environ.get('V2_MATCHPOW', '0.6'))
         print('v2 skin: body scaled %s to match the scan at the neck' % np.round(_ratio, 3).tolist()); C = C * _ratio[None, :]
     wn = (sstep(at(P, ry) - float(os.environ.get('V2_NECKBLEND', '0.14')), at(P, ry) - 0.005, P[:, 1]) * (rr(P) < 0.11))[:, None]
-    _sat = float(os.environ.get('V2_BODYSAT', '1.10')); _lit = float(os.environ.get('V2_BODYLIGHT', '1.07'))
+    _sat = float(os.environ.get('V2_BODYSAT', '1.0')); _lit = float(os.environ.get('V2_BODYLIGHT', '1.16'))
     _Lm = C.mean(1, keepdims=True); C = (_Lm + (C - _Lm) * _sat) * _lit   # reviewers: body greyer and darker than his face
     _hb2 = float(os.environ.get('V2_HEADBAND', '1'))
     if _hb2 > 0: wn = wn * 0   # (r17: the head's bottom band takes the body's colour instead, 10b, so the neck keeps the body's own)
@@ -526,7 +529,10 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
         # a folded hem along every edge: 1.2 cm, raised 1.5 mm, a shade darker, with a stitch line
         hem_ = 1 - sstep(0.006, 0.014, Gq) if hem else np.zeros(len(Q0))
         hem_ = hem_ * (Q0[:, 1] < 0.85)   # straps, armholes and neckline: a clean cut edge (a darker band there showed the mesh's steps)
-        Q = Q0 + Nq / np.maximum(np.linalg.norm(Nq, axis=1, keepdims=True), 1e-9) * (off(Q0) + 0.0015 * hem_)[:, None]
+        # r2 (reviewers: 'torn neckline / ragged straps'): straps, neckline and armholes lie down onto the skin at their edges
+        # (6 mm out there showed a gap with the skin cutting through it at grazing angles)
+        tp_ = np.where(Q0[:, 1] > 0.85, float(os.environ.get('V3_EDGEOFF', '0.3')) + (1 - float(os.environ.get('V3_EDGEOFF', '0.3'))) * sstep(0.0, 0.012, Gq), 1.0)
+        Q = Q0 + Nq / np.maximum(np.linalg.norm(Nq, axis=1, keepdims=True), 1e-9) * (off(Q0) * tp_ + 0.0015 * hem_)[:, None]
         Ng = vnormals(Q, Tq)
         shd2 = 0.80 + 0.26 * np.clip(Ng @ Lt, 0, 1) + 0.06 * np.clip(Ng[:, 1], -1, 1)
         stitch_ = np.zeros(len(Q0))   # (a printed stitch line came out dotted at this mesh size)
@@ -547,7 +553,11 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
     s_node = garment(g_short, lambda X: 0.006 + 0.016 * sstep(0.66, 0.47, X[:, 1]), 'bottoms__shorts', sh_col, 0.9)
     kw.setdefault('extra_nodes', []).extend([t_node, s_node])
     # his skin under them never shows: left out (away from their edges), so it cannot poke through when he bends
-    hid = (g_tank > float(os.environ.get('V2_TANKHIDE', '0.004'))) | (g_short > 0.012)
+    # (r2: over the shoulders the skin stays under the straps: the edge of the hole left under them showed through as notches)
+    hid = (g_tank > np.where(P[:, 1] > float(os.environ.get('V3_STRAPKEEPY', '1.05')), 0.03, float(os.environ.get('V2_TANKHIDE', '0.002')))) | (g_short > 0.012)
+    # r2: and right up to the tank's edges his skin sits 2.5 mm further in, so it never pushes through a strap or the neckline
+    # when he moves (the reviewers saw torn, ragged strap edges)
+    P = P - N * (float(os.environ.get('V3_UNDERIN', '0.0025')) * sstep(-0.002, 0.005, g_tank) * (P[:, 1] > 0.85))[:, None]
     # low sneakers, not boots: the black crew socks end 1 cm above the shoe collar (were 5 cm), so his ankles show
     SOCK = float(os.environ.get('V2_SOCKTOP', '0.092'))
     for i_, nd_ in enumerate(nodes):
@@ -557,7 +567,7 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
             if J['materials'][pq['material']]['name'] == 'sneaker_upper' and 'NORMAL' in pq['attributes']:
                 # v3: the shoe's upper sits a little outside the sock everywhere (it dipped under it in spots: grey patches)
                 Up_ = acc(J, B, pq['attributes']['POSITION']).astype(np.float64); Un_ = acc(J, B, pq['attributes']['NORMAL']).astype(np.float64)
-                Up_ += Un_ / np.maximum(np.linalg.norm(Un_, axis=1, keepdims=True), 1e-9) * float(os.environ.get('V3_UPPEROUT', '0.0022'))
+                Up_ += Un_ / np.maximum(np.linalg.norm(Un_, axis=1, keepdims=True), 1e-9) * float(os.environ.get('V3_UPPEROUT', '0.004'))
                 pq['attributes']['POSITION'] = add(Up_.astype(np.float32), 'VEC3', 5126, minmax=True, target=34962)
             if J['materials'][pq['material']]['name'] != 'crew_sock': continue
             Sp = acc(J, B, pq['attributes']['POSITION']).astype(np.float64)
@@ -573,6 +583,19 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
             else:
                 Iq = acc(J, B, pq['indices']).reshape(-1, 3).astype(np.int64)
                 pq['indices'] = add(Iq[~(Sp[Iq][:, :, 1].max(1) > SOCK)].reshape(-1, 1).astype(np.uint32), 'SCALAR', 5125, target=34963)
+    # r2 (reviewers: 'the shoes read as bulky platform clogs'): a white rubber sole, as on a kid's everyday sneaker, so the
+    # shoe reads as a low sneaker (black upper, white sole) rather than one dark block
+    _sc = [float(v) for v in os.environ.get('V3_SOLECOL', '0.62,0.62,0.60').split(',')]
+    for m_ in J['materials']:
+        if m_.get('name') == 'sneaker_sole': m_['pbrMetallicRoughness']['baseColorFactor'] = _sc + [1]
+    if os.environ.get('V3_NOSOCK', '1') == '1':   # r2: no-show socks (the black crew sock stood out over the instep in flaps and
+        # its cut top was ragged): the ankle goes straight into the shoe collar
+        for nd_ in nodes:
+            if nd_.get('name', '').startswith('shoes__') and 'mesh' in nd_:
+                m__ = J['meshes'][nd_['mesh']]; m__['primitives'] = [pq for pq in m__['primitives'] if J['materials'][pq['material']]['name'] != 'crew_sock']
+        for i_ in range(len(nodes)):
+            nd_ = nodes[i_]
+            if nd_.get('name', '').startswith('shoes__') and 'mesh' in nd_ and not J['meshes'][nd_['mesh']]['primitives']: nd_.pop('mesh'); nd_.pop('skin', None)
     # and his feet stay inside the sneakers: the bare kid foot (longer than the scanned one) is left out below the sock tops
     SP = np.vstack([acc(J, B, pq['attributes']['POSITION'])[np.unique(acc(J, B, pq['indices']))] for i_, nd_ in enumerate(nodes) if nd_.get('name', '').startswith('shoes__') and 'mesh' in nd_
                     for pq in J['meshes'][nd_['mesh']]['primitives']]).astype(np.float64)
@@ -581,6 +604,14 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
         sp_ = SP[SP[:, 0] * sgn > 0]; top_ = np.percentile(sp_[:, 1], 99.5) - 0.01
         gf_ = np.where(P[:, 0] * sgn > 0, P[:, 1] - top_, gf_) if sgn == 1 else np.where(P[:, 0] * sgn > 0, P[:, 1] - top_, gf_)
         print('v2 feet: side %+d kept inside the shoe below y %.3f' % (sgn, top_))
+    # r2: below the ankle only the leg itself goes into the shoe; the top of the foot (which lay over the low upper in flat
+    # skin flaps) is left out, along a smooth line
+    _ar = float(os.environ.get('V3_ANKLER', '0.06')); _ay = float(os.environ.get('V3_ANKLEY', '0.095'))
+    for sgn in (1, -1):
+        sd_ = P[:, 0] * sgn > 0; ak_ = sd_ & (P[:, 1] > 0.10) & (P[:, 1] < 0.13)
+        if ak_.sum() > 10:
+            c_ = np.median(P[ak_][:, [0, 2]], 0); dh_ = np.hypot(P[:, 0] - c_[0], P[:, 2] - c_[1])
+            gf_ = np.where(sd_, np.minimum(gf_, np.maximum(P[:, 1] - _ay, _ar - dh_)), gf_)
     T = T[~hid[T].all(1)]
     # v3: the leg ends along one smooth ring inside each shoe (triangle-by-triangle left a ragged edge above the sock)
     n0_ = len(P); P, T, (N, C, W, MD) = clip(P, T, gf_, [N, C, W, MD], keep=True)
@@ -614,11 +645,15 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
     for S in ('L', 'R'):
         hw_ = BW['hand.' + S]; el_ = BW['forearm.' + S]; ax_ = hw_ - el_; L_ = np.linalg.norm(ax_); ax_ /= L_
         sd_ = np.sign(HPp[:, 0]) == (1 if S == 'L' else -1); th_ = (HPp - el_) @ ax_; rad_ = HPp - el_ - np.outer(th_, ax_)
-        sc_ = 1 - float(os.environ.get('V2_CUFFTUCK', '0.15')) * (1 - sstep(L_ - WT, L_ - WT + 0.012, th_))
+        sc_ = 1 - float(os.environ.get('V2_CUFFTUCK', '0.22')) * (1 - sstep(L_ - WT, L_ - WT + 0.012, th_))
         HPn[sd_] = (el_ + np.outer(th_, ax_) + rad_ * sc_[:, None])[sd_]
     hq['attributes']['POSITION'] = add(HPn.astype(np.float32), 'VEC3', 5126, minmax=True, target=34962)
-    hq['indices'] = add(HIq[~cut_[HIq].any(1)].reshape(-1, 1).astype(np.uint32), 'SCALAR', 5125, target=34963)
-    print('v2 wrists: %d hand-cuff triangles left out' % int(cut_[HIq].any(1).sum()))
+    # r2 (reviewers: 'a jagged skin flap or spike at the wrist'): the cuff is cut along one smooth ring (9-r2 below), not
+    # triangle by triangle
+    gcuff_ = np.ones(len(HPp))
+    for S in ('L', 'R'):
+        hw_ = BW['hand.' + S]; el_ = BW['forearm.' + S]; ax_ = hw_ - el_; L_ = np.linalg.norm(ax_); ax_ /= L_
+        sd_ = np.sign(HPp[:, 0]) == (1 if S == 'L' else -1); gcuff_ = np.where(sd_, (HPp - el_) @ ax_ - (L_ - WT), gcuff_)
     def seam_cut(pr, Pv, g, islands=0, label='', low=None):
         """cut primitive pr along g = 0 (keep g >= 0): whole triangles keep the original data (indices only change), the
         triangles the line crosses are re-made in a small extra primitive with colours, weights and all face shapes"""
@@ -651,6 +686,7 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
         return sp
     cutl = at(HP, cutb)
     cutl = at(HP, cutb)
+    J['meshes'][hn_['mesh']]['primitives'].append(seam_cut(hq, HPn, gcuff_, label='wrist cuff'))
     # --- 9b (v2's trim of the torn bottom edge and its colour fades) is not needed in v3: that band is cut away in 9d-v3 ---
     # --- 9c. the nape hairline: the hair's lowest 1.8 cm at the back fades into his nape skin, stray bits below it go ---
     hn2 = nodes[HAIR_NODE]; hp2 = J['meshes'][hn2['mesh']]['primitives'][0]
@@ -700,6 +736,50 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
         HCa[_ix, :3] = HCa[_ix, :3] * (1 - _wd[:, None]) + _med * _wd[:, None]
         hp[0]['attributes']['COLOR_0'] = add(HCa, ca['type'], 5126)
         print('v3 head: %d dark/pale specks behind the ears and at the nape evened out' % int((_wd > 0.3).sum()))
+    # r2 (reviewers: 'lighter patch with a hard, jagged boundary from the ear down the jaw'): the photo-paint edges on his
+    # lower cheeks, in front of the ears and along the jaw are evened out: the colour between ~3 mm and ~1.5 cm across is
+    # replaced by a smooth one (his fine skin detail stays, the hard patch edges go)
+    _fe = float(os.environ.get('V3_FACEEVEN', '1.0'))
+    if _fe > 0:
+        _A, _dg = _adj(HI, len(HP)); _a = np.abs(th(HP)); _hy = HP[:, 1]
+        _z = (sstep(0.35, 0.6, _a) * (1 - sstep(float(os.environ.get('V3_FE_A1', '1.22')), float(os.environ.get('V3_FE_A1', '1.22')) + 0.15, _a))
+              * (1 - sstep(float(os.environ.get('V3_FE_Y1', '1.39')), float(os.environ.get('V3_FE_Y1', '1.39')) + 0.02, _hy)))
+        _z = np.maximum(_z, (1 - sstep(float(os.environ.get('V3_FE_S0', '0.03')), float(os.environ.get('V3_FE_S1', '0.06')), KS['s_head'])) * (1 - sstep(1.39, 1.41, _hy)))   # and all round the jaw edge band
+        _z *= _fe
+        if os.environ.get('V3_DBGZONE'): HCa[:, :3] = HCa[:, :3] * (1 - _z[:, None]) + np.array([0, 0.8, 0]) * _z[:, None]
+        else:
+            _c = HCa[:, :3].astype(np.float64); _cs = _c.copy()
+            for _ in range(int(os.environ.get('V3_FE_SMALL', '4'))): _cs = 0.5 * _cs + 0.5 * (_A @ _cs) / _dg[:, None]
+            _cb = _cs.copy()
+            for _ in range(int(os.environ.get('V3_FE_BIG', '200'))): _cb = 0.5 * _cb + 0.5 * (_A @ _cb) / _dg[:, None]
+            _det = np.clip(_c / np.maximum(_cs, 1e-4), 0.9, 1.1)
+            HCa[:, :3] = (_c * (1 - _z[:, None]) + (_cb * _det) * _z[:, None]).astype(np.float32)
+        hp[0]['attributes']['COLOR_0'] = add(HCa, ca['type'], 5126)
+        print('v3 head: photo-paint edges evened out on the lower cheeks and jaw (%d points)' % int((_z > 0.5).sum()))
+        # the hair layer's skin-painted sideburn fringe (in front of the ears) lies over that skin: where it is skin, not hair,
+        # it takes the evened skin colour under it, so its jagged edge no longer shows
+        _lit_ = HCa[:, :3].mean(1) > float(os.environ.get('V3_SB_SKINL', '0.07')); _kh = cKDTree(HP[_lit_]); _HCl = HCa[_lit_]; _nsk = 0   # (skin only: not the eye sockets, ear holes or the scan's shadows)
+        for _pr in J['meshes'][nodes[HAIR_NODE]['mesh']]['primitives']:
+            _Pv = acc(J, B, _pr['attributes']['POSITION']).astype(np.float64); _ca = J['accessors'][_pr['attributes']['COLOR_0']]
+            _Cv = acc(J, B, _pr['attributes']['COLOR_0']).astype(np.float32).copy(); _c3 = _Cv[:, :3].astype(np.float64)
+            _gb = _c3[:, 1] / np.maximum(_c3[:, 2], 1e-4); _lm = _c3.mean(1)
+            _sk = np.clip((1.335 - _gb) / 0.05, 0, 1) * np.clip((_lm - 0.045) / 0.03, 0, 1)
+            _nn = cKDTree(_Pv).query(_Pv, k=12)[1]; _sk = _sk[_nn].mean(1)
+            _ws = np.clip(_sk * 1.6 - 0.2, 0, 1) * (1 - sstep(1.40, 1.425, _Pv[:, 1])) * (1 - sstep(1.65, 1.85, np.abs(th(_Pv))))
+            # in front of the ears below the temples it is skin unless it is dark (his hair there is darker than his skin)
+            _zs = (1 - sstep(float(os.environ.get('V3_SB_Y', '1.385')), float(os.environ.get('V3_SB_Y', '1.385')) + 0.015, _Pv[:, 1])) * (1 - sstep(1.40, 1.55, np.abs(th(_Pv))))
+            _ws = np.maximum(_ws, _zs * np.clip((_lm - float(os.environ.get('V3_SB_L', '0.055'))) / 0.025, 0, 1))
+            # well below the temple it is all skin; the weight is smoothed so the sideburn ends softly, not in dark specks
+            _ws = np.maximum(_ws, _zs * (1 - sstep(float(os.environ.get('V3_SB_Y0', '1.365')), float(os.environ.get('V3_SB_Y0', '1.365')) + 0.012, _Pv[:, 1])))
+            _nn2 = cKDTree(_Pv).query(_Pv, k=24)[1]
+            for _ in range(3): _ws = _ws[_nn2].mean(1)
+            _zm = _zs > 0.5
+            if _zm.any(): print('v3 hair sideburn zone: %d points, g/b %s, lum %s' % (int(_zm.sum()), np.round(np.percentile(_gb[_zm], [10, 50, 90]), 3).tolist(), np.round(np.percentile(_lm[_zm], [10, 50, 90]), 3).tolist()))
+            # the skin under it: the median of the nearest head points (a few under the hair are the scan's black shadow)
+            _hn = np.median(_HCl[_kh.query(_Pv, k=24)[1], :3], 1)
+            _Cv[:, :3] = (_c3 * (1 - _ws[:, None]) + _hn * _ws[:, None]).astype(np.float32)
+            _pr['attributes']['COLOR_0'] = add(_Cv, _ca['type'], 5126); _nsk += int((_ws > 0.5).sum())
+        print('v3 hair: %d skin-painted sideburn points take the evened skin under them' % _nsk)
     hp[0]['attributes']['POSITION'] = add(HPt.astype(np.float32), 'VEC3', 5126, minmax=True, target=34962)
     J['meshes'][hn['mesh']]['primitives'].append(seam_cut(hp[0], HPt, KS['s_head'], islands=int(os.environ.get('V2_HEADISLAND', '400')), label='v3 head', low=None))
     # --- 9e. posture (reviewers: 'tech neck'): his head, hair, eyes and mouth and the top of the new neck sit a little further
@@ -719,6 +799,15 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
         # leans back smoothly with it (no ledge where the neck would otherwise come out behind his head)
         wnh = W[:, names.index('neck')] + W[:, names.index('head')]
         P[:, 2] -= hb_ * np.clip(1 - wnh, 0, 1) * sstep(at(P, ry) - 0.10, at(P, ry) - 0.02, P[:, 1]) * (1 - sstep(0.07, 0.09, rr(P)))   # the neck only (not the tank's shoulders)
+        # r2: the tank moves with the skin under it there (its strap tops by the neck were left behind: the skin came through
+        # them in saw-tooth notches)
+        _ni, _hi = names.index('neck'), names.index('head')
+        for _nd in [n_ for n_ in nodes if n_.get('name') == 'top__tank' and 'mesh' in n_]:
+            for _pr in J['meshes'][_nd['mesh']]['primitives']:
+                _Q = acc(J, B, _pr['attributes']['POSITION']).astype(np.float64); _jt = acc(J, B, _pr['attributes']['JOINTS_0']).astype(np.int64)
+                _wt = acc(J, B, _pr['attributes']['WEIGHTS_0']).astype(np.float64); _wnh = (_wt * ((_jt == _ni) | (_jt == _hi))).sum(1)
+                _Q[:, 2] -= hb_ * np.clip(1 - _wnh, 0, 1) * sstep(at(_Q, ry) - 0.10, at(_Q, ry) - 0.02, _Q[:, 1]) * (1 - sstep(0.07, 0.09, rr(_Q)))
+                _pr['attributes']['POSITION'] = add(_Q.astype(np.float32), 'VEC3', 5126, minmax=True, target=34962)
     np_ = float(os.environ.get('V2_NECKPITCH', '3'))
     if np_:   # 9f. his neck bone tipped back a few degrees (chest to head), his head turned forward by part of it, so the neck
         # stands up over the shoulders and his face stays level (rest pose and every move alike)
@@ -818,13 +907,13 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
         _ksk = cKDTree(HP)
         def _band(Pv):   # v3: his surface's last 1.4 cm before the crease takes the base skin's colour (the join is one skin)
             sv = KS['s_head'][_ksk.query(Pv)[1]]
-            return (1 - sstep(float(os.environ.get('V3_BAND0', '0.001')), float(os.environ.get('V3_BAND1', '0.024')), sv)) * _hb2
+            return (1 - sstep(float(os.environ.get('V3_BAND0', '0.008')), float(os.environ.get('V3_BAND1', '0.045')), sv)) * _hb2
         _hps = J['meshes'][hn['mesh']]['primitives']; _np_ = 0
         for _pr in ([_hps[0], _hps[-1]] if len(_hps) > 1 else [_hps[0]]):
             Pv = acc(J, B, _pr['attributes']['POSITION']).astype(np.float64); ca_ = J['accessors'][_pr['attributes']['COLOR_0']]
             Cv = acc(J, B, _pr['attributes']['COLOR_0']).astype(np.float32).copy(); w_ = _band(Pv)
-            d_, j_ = _kb.query(Pv, k=4); wq = 1 / np.maximum(d_, 1e-4); wq /= wq.sum(1, keepdims=True)
-            tgt = (_bodyC[j_] * wq[..., None]).sum(1)
+            # r2: a smooth average of the body skin round it (4 nearest points left pale blobs on the neck sides)
+            d_, j_ = _kb.query(Pv, k=int(os.environ.get('V3_BANDK', '48'))); tgt = np.median(_bodyC[j_], 1)
             Cv[:, :3] = Cv[:, :3] * (1 - w_[:, None]) + tgt * w_[:, None]; _pr['attributes']['COLOR_0'] = add(Cv, ca_['type'], 5126); _np_ += int((w_ > 0.5).sum())
         print('v2 neck: head\'s bottom band painted with the body skin at %d points (soft fade above)' % _np_)
     # 10-v3. the base skin round his jaw, neck and nape carries his face shapes: it is its own node (body__kidhead) with the
