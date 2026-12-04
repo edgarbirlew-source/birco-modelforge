@@ -732,6 +732,43 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
         if _ec > 0:   # under the ears a flap of the hair scan (skin-painted) hung down onto the neck: cut it at the ear line too
             _mr = (at(RP2, cutb) > at(RP2, _cutpre) + 0.003) & (rr(RP2) < 0.12)
             gh2 = np.where(_mr, np.minimum(gh2, RP2[:, 1] - at(RP2, cutb) - float(os.environ.get('V2_HAIRSIDECUT', '0.008'))), gh2)
+        _tr = float(os.environ.get('V3_HAIRTRIM', '0.003'))
+        if _tr > 0:   # r4 (reviewers: 'the hair ends in a wavy, scalloped edge with slivers hanging down the neck'): the hair at the
+            # sides and back is trimmed along one smooth line just above its own ragged bottom edge (an even, cut hairline)
+            _e = np.sort(np.vstack([RI2[:, [0, 1]], RI2[:, [1, 2]], RI2[:, [2, 0]]]), 1); _ue, _uc = np.unique(_e, axis=0, return_counts=True)
+            _bv = np.unique(_ue[_uc == 1]); _bv = _bv[(RP2[_bv, 1] < float(os.environ.get('V3_TRIMTOP', '1.40'))) & (np.abs(a2[_bv]) > 1.2)]
+            _nb = 72; _bk = ((a2[_bv] + np.pi) / (2 * np.pi) * _nb).astype(int) % _nb; _yb = np.full(_nb, np.nan)
+            for k_ in range(_nb):
+                m_ = _bk == k_
+                if m_.sum() >= 2: _yb[k_] = np.percentile(RP2[_bv[m_], 1], float(os.environ.get('V3_TRIMPCT', '90')))
+            _ac = np.abs(-np.pi + (np.arange(_nb) + 0.5) * 2 * np.pi / _nb)
+            _yb[_ac < np.radians(float(os.environ.get('V3_TRIMEARA', '100')))] = np.nan   # the ear tops (the hair's edge round the ears) are not its bottom
+            _okt = np.isfinite(_yb); _xs = np.arange(_nb)
+            if _okt.sum() > 8:
+                _yb = np.interp(_xs, _xs[_okt], _yb[_okt], period=_nb)
+                _ead = float(os.environ.get('V3_TRIMEAR', '1'))
+                if _ead > 0:   # behind the ears the hair scan's bottom is skin-painted (pale, ragged): the line there follows the
+                    # bottom of the real (hair-coloured) hair instead
+                    _lm2 = RC2[:, :3].mean(1); _gb2 = RC2[:, 1] / np.maximum(RC2[:, 2], 1e-4)
+                    _isk = (_gb2 < float(os.environ.get('V3_TRIM_GB', '1.335'))) & (_lm2 > float(os.environ.get('V3_TRIM_L', '0.05')))
+                    _hh = ~_isk & (RP2[:, 1] < 1.43) & (np.abs(a2) > 1.2); _hk = ((a2[_hh] + np.pi) / (2 * np.pi) * _nb).astype(int) % _nb
+                    for k_ in range(_nb):
+                        ac_ = abs(-np.pi + (k_ + 0.5) * 2 * np.pi / _nb)
+                        if 1.45 < ac_ < 2.4 and (_hk == k_).sum() > 30:
+                            _yb[k_] = max(_yb[k_], np.percentile(RP2[_hh][_hk == k_, 1], float(os.environ.get('V3_TRIM_DPCT', '3'))))
+                _w = int(os.environ.get('V3_TRIMWIN', '3')); _env = np.max(np.stack([np.roll(_yb, s_) for s_ in range(-_w, _w + 1)]), 0)
+                for _ in range(int(os.environ.get('V3_TRIMSMOOTH', '6'))): _env = 0.5 * _env + 0.25 * (np.roll(_env, 1) + np.roll(_env, -1))
+                if os.environ.get('V3_HAIRDIAG'): print('v3 hair bottom (deg: raw/env):', [(int(np.degrees(-np.pi + (k_ + 0.5) * 2 * np.pi / _nb)), round(float(_yb[k_]), 3), round(float(_env[k_]), 3)) for k_ in range(_nb) if _okt[k_]])
+                _yc = np.interp((a2 + np.pi) / (2 * np.pi) * _nb - 0.5, _xs, _env, period=_nb) + _tr
+                # behind the ears the line rises smoothly from the nape to just under the ear lobe (no step where it meets the ear)
+                _e0, _e1 = np.radians(float(os.environ.get('V3_TRIME0', '84'))), np.radians(float(os.environ.get('V3_TRIME1', '115')))
+                _y1 = np.interp((np.sign(a2) * _e1 + np.pi) / (2 * np.pi) * _nb - 0.5, _xs, _env, period=_nb) + _tr
+                _ty = sstep(_e0, _e1, np.abs(a2)); _ye = float(os.environ.get('V3_TRIMEARY', '1.335')) * (1 - _ty) + _y1 * _ty
+                _yc = np.where(np.abs(a2) < _e1, _ye, _yc)
+                _wt = sstep(np.radians(float(os.environ.get('V3_TRIMA0', '78'))), np.radians(float(os.environ.get('V3_TRIMA1', '86'))), np.abs(a2))
+                _gt = RP2[:, 1] - _yc + float(os.environ.get('V3_TRIMDIP', '0.004')) * np.exp(-((np.pi - np.abs(a2)) / 0.35) ** 2)
+                gh2 = np.where(_wt > 0, _wt * _gt + (1 - _wt) * gh2, gh2)   # replaces v2's binned cut there (it was the wavy line)
+                print('v3 hair trim: bottom edge evened at the sides and back, line %.3f..%.3f' % (_env[_okt].min(), _env[_okt].max()))
         hseam = seam_cut(hp2, RP2, gh2, islands=int(os.environ.get('V2_HAIRISLAND', '600')), label='nape hair', low=RP2[:, 1] < bys + 0.03)
         J['meshes'][hn2['mesh']]['primitives'].append(hseam)
         print('v2 nape: hair bottom %.3f..%.3f' % (bot.min(), bot.max()))
@@ -855,6 +892,34 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
             return n_
         n1 = tip(nk_, -np_); n2 = tip(hd_, np_ * float(os.environ.get('V2_HEADCOUNTER', '0.5')))
         print('v2 posture: neck tipped back %.1f deg, head forward %.1f deg (rest + %d/%d moves)' % (np_, np_ * float(os.environ.get('V2_HEADCOUNTER', '0.5')), n1, n2))
+    # r4 (reviewers, 3 rounds: 'the nape skin climbs into the hair as a wavy cut-out', 'hard wavy skin line over the hair'):
+    # the base head's back stood outside his hair shell, so the skin came through the hair along a wavy line. Where the base
+    # skin at the sides and back is outside (or within V3_UNDERHAIR of) his hair, it goes under the hair: the push is found on
+    # the points under the hair and spread smoothly over the skin round them (no dents), so the hair's own cut edge is the hairline
+    _uh = float(os.environ.get('V3_UNDERHAIR', '0'))
+    if _uh > 0:
+        _hb = float(os.environ.get('V2_HEADBACK', '0.018')); _wnh = W[:, names.index('neck')] + W[:, names.index('head')]
+        _Pp = P.copy(); _Pp[:, 2] -= _hb * np.clip(_wnh, 0, 1)   # roughly where the rest pose puts the skin (the neck bone moved back)
+        _hpr3 = J['meshes'][nodes[HAIR_NODE]['mesh']]['primitives']
+        _H = np.vstack([acc(J, B, q_['attributes']['POSITION']) for q_ in _hpr3]).astype(np.float64); _H[:, 2] -= _hb
+        _Hc = np.vstack([acc(J, B, q_['attributes']['COLOR_0'])[:, :3] for q_ in _hpr3]).astype(np.float64)
+        _H = _H[(np.abs(th(_H)) > 1.0) & (_Hc.mean(1) > 0.0)]
+        _rm = 0.07; _kq2 = cKDTree(np.c_[th(_H) * _rm, _H[:, 1]])
+        _q = np.c_[th(_Pp) * _rm, _Pp[:, 1]]; _dd, _jj = _kq2.query(_q, k=12)
+        _rH = rr(_H)[np.minimum(_jj, len(_H) - 1)]; _rH = np.where(_dd < 0.004, _rH, np.nan)
+        _Rh = np.nanmax(_rH, 1); _cov = np.isfinite(_Rh) & (np.abs(th(_Pp)) > 1.1) & (rr(_Pp) < 0.12) & (_Pp[:, 1] > 1.2)
+        _over = np.where(_cov, rr(_Pp) - (_Rh - _uh), 0.0); _over = np.clip(_over, 0, float(os.environ.get('V3_UNDERMAX', '0.03')))
+        _kn = _cov & (_over > 0)
+        print('v3 under hair: %d skin points outside his hair (by up to %.1f mm, median %.1f mm)' % (int(_kn.sum()), _over.max() * 1000, np.median(_over[_kn]) * 1000 if _kn.any() else 0))
+        # smooth spread: fixed where measured (covered by hair), free elsewhere near it, zero far away
+        _Ad3, _dd3 = _adj(T, len(P)); _u = _over.copy(); _free = ~_cov & (_Pp[:, 1] > 1.15)
+        for _ in range(int(os.environ.get('V3_UNDERDIFF', '60'))):
+            _un = (_Ad3 @ _u) / _dd3; _u = np.where(_kn, np.maximum(_over, _un), np.where(_free | _cov, _un, 0.0))
+        for _ in range(3): _u = 0.5 * _u + 0.5 * (_Ad3 @ _u) / _dd3
+        _rad = np.c_[P[:, 0] - cxz[0], np.zeros(len(P)), P[:, 2] - cxz[1] + _hb * np.clip(_wnh, 0, 1)]
+        _rad /= np.maximum(np.linalg.norm(_rad, axis=1, keepdims=True), 1e-9)
+        P = P - _rad * _u[:, None]; N = vnormals(P, T)
+        print('v3 under hair: base skin moved in by up to %.1f mm at %d points' % (_u.max() * 1000, int((_u > 0.0005).sum())))
     # --- 10. the new body node; the scanned body, hoodie, shorts and neck patches leave the scene ---
     J['materials'].append({'name': 'kid_skin', 'doubleSided': False, 'pbrMetallicRoughness': {'baseColorFactor': [1, 1, 1, 1], 'metallicFactor': 0.0, 'roughnessFactor': 1.0},
                            'extensions': {'KHR_materials_unlit': {}}, 'extras': {'mf_as_painted': True, 'mf_touchup': 'Cohen v2: MakeHuman (CC0) kid base body, his skin tone (Edgar 2026-12-01)'}})
@@ -930,13 +995,38 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
             sv = KS['s_head'][_ksk.query(Pv)[1]]
             return (1 - sstep(float(os.environ.get('V3_BAND0', '0.016')), float(os.environ.get('V3_BAND1', '0.05')), sv)) * _hb2
         _hps = J['meshes'][hn['mesh']]['primitives']; _np_ = 0
-        for _pr in ([_hps[0], _hps[-1]] if len(_hps) > 1 else [_hps[0]]):
+        for _ip, _pr in enumerate(_hps):
+            if 'COLOR_0' not in _pr['attributes']: continue
             Pv = acc(J, B, _pr['attributes']['POSITION']).astype(np.float64); ca_ = J['accessors'][_pr['attributes']['COLOR_0']]
-            Cv = acc(J, B, _pr['attributes']['COLOR_0']).astype(np.float32).copy(); w_ = _band(Pv)
+            Cv = acc(J, B, _pr['attributes']['COLOR_0']).astype(np.float32).copy()
+            w_ = _band(Pv) if _ip in (0, len(_hps) - 1) else np.zeros(len(Pv))
+            _be = float(os.environ.get('V3_BEHINDEAR', '1'))
+            if _be > 0:   # r4 (reviewers: 'pale, torn patches behind both ears'): his scalp skin behind the ears, where it lies on the
+                # base head (not the ear itself, which stands off it), takes the base skin's colour too
+                _db = _kb.query(Pv)[0]; _ab = np.abs(th(Pv))
+                _zb = sstep(1.45, 1.6, _ab) * (1 - sstep(2.5, 2.7, _ab)) * sstep(1.30, 1.32, Pv[:, 1]) * (1 - sstep(1.41, 1.43, Pv[:, 1]))
+                w_ = np.maximum(w_, _be * _zb * (1 - sstep(float(os.environ.get('V3_BE_D0', '0.012')), float(os.environ.get('V3_BE_D1', '0.022')), _db)))
             # r2: a smooth average of the body skin round it (4 nearest points left pale blobs on the neck sides)
             d_, j_ = _kb.query(Pv, k=int(os.environ.get('V3_BANDK', '48'))); tgt = np.median(_bodyC[j_], 1)
+            if os.environ.get('V3_DBGBE'): tgt = np.tile([0.0, 0.9, 0.0], (len(Pv), 1))
             Cv[:, :3] = Cv[:, :3] * (1 - w_[:, None]) + tgt * w_[:, None]; _pr['attributes']['COLOR_0'] = add(Cv, ca_['type'], 5126); _np_ += int((w_ > 0.5).sum())
         print('v2 neck: head\'s bottom band painted with the body skin at %d points (soft fade above)' % _np_)
+        if float(os.environ.get('V3_BEHINDEAR', '1')) > 0:   # r4: the hair layer's skin-painted bits beside the backs of the ears
+            # (pale, ragged) take the same body skin colour, so they read as the skin under them
+            _nh_ = 0
+            for _pr in J['meshes'][nodes[HAIR_NODE]['mesh']]['primitives']:
+                if 'COLOR_0' not in _pr['attributes']: continue
+                Pv = acc(J, B, _pr['attributes']['POSITION']).astype(np.float64); ca_ = J['accessors'][_pr['attributes']['COLOR_0']]
+                Cv = acc(J, B, _pr['attributes']['COLOR_0']).astype(np.float32).copy(); _ab = np.abs(th(Pv))
+                _lm = Cv[:, :3].mean(1); _gb = Cv[:, 1] / np.maximum(Cv[:, 2], 1e-4)
+                _sk = np.clip((_lm - float(os.environ.get('V3_BEH_L', '0.045'))) / 0.02, 0, 1) * np.clip((float(os.environ.get('V3_BEH_GB', '1.40')) - _gb) / 0.05, 0, 1)
+                _zh = sstep(1.35, 1.45, _ab) * (1 - sstep(2.2, 2.4, _ab)) * (1 - sstep(1.395, 1.415, Pv[:, 1]))
+                w_ = _sk * _zh
+                if (w_ > 0.01).any():
+                    d_, j_ = _kb.query(Pv, k=int(os.environ.get('V3_BANDK', '48'))); tgt = np.median(_bodyC[j_], 1)
+                    if os.environ.get('V3_DBGBE'): tgt = np.tile([0.9, 0.0, 0.9], (len(Pv), 1))
+                    Cv[:, :3] = Cv[:, :3] * (1 - w_[:, None]) + tgt * w_[:, None]; _pr['attributes']['COLOR_0'] = add(Cv, ca_['type'], 5126); _nh_ += int((w_ > 0.5).sum())
+            print('v3 hair: %d skin-painted points beside the backs of the ears take the body skin' % _nh_)
     # r3 (reviewers: 'the nape skin climbs into the hair as a flat cut-out', 'ragged hair edges behind the ears'): a soft,
     # tapered hairline. Skin within ~2 cm of his hair at the sides and back takes a little of the hair's colour, most at the
     # hair's edge, so the hair fades into the skin instead of ending at a hard line

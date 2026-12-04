@@ -1,4 +1,4 @@
-The pictures are renders of the actual GLB (three.js, plain studio light, his default standing pose Idle unless a move is named), taken 2026-12-04 (round 3):
+The pictures are renders of the actual GLB (three.js, plain studio light, his default standing pose Idle unless a move is named), taken 2026-12-04 (round 4):
 1) front, 3/4, side and back of the whole body;
 2) torso, neck front and back, head profiles right and left, under the chin, behind each ear and the nape close up (the join between his scanned head and the base body is the thing to judge here);
 3) the Cheer move (front and side), Sit, Run, Talk with the jaw open, the shoulder in Cheer, a hand, legs and shorts, and the shoes from the front and back.
