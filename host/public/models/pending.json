@@ -135,6 +135,47 @@
    "kind": "vehicle",
    "category": "vehicles",
    "use": "viewer"
+  },
+  {
+   "id": "comet63_v3_6",
+   "title": "Mercury Comet v3.6 (rear band, cabin, front from Edgar's photos)",
+   "date": "2026-12-04",
+   "glb": "data/comet63_v3_6.glb",
+   "sha256": "7cc4ecf7171914ee6c9416fb1af8cca0adab0fbe6e69fccca95c61b06fc49229",
+   "thumb": "img/comet63_v3_6.jpg",
+   "photos": [
+    "img/comet63_v3_6.jpg",
+    "img/comet63_v3_6_views.jpg",
+    "img/comet63_v3_6_clay.jpg",
+    "img/comet63_v3_6_before_after.jpg"
+   ],
+   "summary": "Candidate (not in the game). New revision of the Comet (year provisional), built with recon/comet/comet_g1.py from Edgar's parking-lot photos (2026-12-04 work order). v3.2 and every older file are kept unchanged. Rear: the tail band is one assembly, a single chrome surround corner to corner round a dark housing, with a red lens field and three chrome-tubed round lamps each side, two fine-mesh grille panels per side and a ribbed centre panel split by chrome posts; the rear bumper sits tight under it and wraps the quarters, and the plate is on the bumper's lower face. Cabin: longer flat roof and a more upright, broader rear post (side photo); window trim no longer dragged onto the fender. Front: four-section, two-row grille between the lamps, a chrome pod round each pair of headlamps, a bowed front bumper with curved ends. Master file 301,449 triangles; game copy (not exported to the game) 98,855.",
+   "source": "recon/comet/comet_g1.py --qbody=2.0 --qring=1.4, then recon/comet/rear_seams_comet.py --step=0.008 with tools/vehicles/rear_seams_specs/comet63_v1.json. Game-copy check: --q=0.28 --qbody=0.55, --step=0.016.",
+   "checks": [
+    [
+     "Game copy (98,855 triangles): size, outline, profile, smooth, paint, triangles, overlap and orphan checks all PASS",
+     true
+    ],
+    [
+     "Master file 301,449 triangles (the 300,000 minimum); the overlap/orphan check on the master ran out of memory here and is not claimed",
+     null
+    ],
+    [
+     "Three-reviewer gate (Anthropic, OpenAI, Gemini) on this exact file with Edgar's photos and these renders",
+     null
+    ],
+    [
+     "Owner look review",
+     null
+    ],
+    [
+     "Game copy: not exported; the game keeps its current Comet until Edgar approves",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "viewer"
   }
  ]
 }

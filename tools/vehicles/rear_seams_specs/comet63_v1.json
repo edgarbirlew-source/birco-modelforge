@@ -1,8 +1,8 @@
 {
- "_doc": "Mercury Comet (comet63_v1, v3.3). Lid: front edge behind the back glass (y=-1.50 in the build frame), sides at the deck shut-line width 0.70, rear edge under the deck lip over the lamp band. Bumper: the body/bumper break on the paint just above the chrome rear blade (top 0.58), wrapping 40 cm along the quarters. Run through recon/comet/rear_seams_comet.py (coarser path step + boolean-sliver cleanup so the game copy stays under 100k). v3.4: bumper break raised to 0.688 m because the rear bumper now sits up under the lamp band (photo 19356).",
+ "_doc": "Mercury Comet (comet63_v1, v3.3). Lid: front edge behind the back glass (y=-1.50 in the build frame), sides at the deck shut-line width 0.70, rear edge under the deck lip over the lamp band. Bumper: the body/bumper break on the paint just above the chrome rear blade (top 0.58), wrapping 40 cm along the quarters. Run through recon/comet/rear_seams_comet.py (coarser path step + boolean-sliver cleanup so the game copy stays under 100k). v3.4: bumper break raised to 0.688 m because the rear bumper now sits up under the lamp band (photo 19356). v3.5: lid front edge moved back to v0 1.47 so the groove clears the back-glass reveal at the corners (Edgar 2026-11-29: break in the line by the back glass).",
  "paint": "paint_body",
  "lid": {
-  "v0": 1.406,
+  "v0": 1.47,
   "w": 0.7,
   "z_rear": 0.845,
   "r": 0.06

@@ -40,7 +40,7 @@ export async function picturesFor(entry) {
   // before/after sheets are left out: they show the old version too
   const files = [...new Set([entry.thumb, ...(entry.photos || [])].filter(f => f && !/before_after/.test(f)))].map(f => ({ path: join(MODELS, f), label: basename(f) }));
   const extra = join(ROOT, 'reviews/pictures', entry.id);
-  if (existsSync(extra)) for (const f of (await readdir(extra)).sort()) if (MIME[extname(f).toLowerCase()]) files.push({ path: join(extra, f), label: 'extra ' + f });
+  if (existsSync(extra)) for (const f of (await readdir(extra)).sort()) if (MIME[extname(f).toLowerCase()] && !f.includes('.render.')) files.push({ path: join(extra, f), label: 'extra ' + f });
   const pics = [];
   for (const f of files.slice(0, 6)) {
     if (!existsSync(f.path)) continue;
