@@ -1,0 +1,145 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Import a phone scan · ModelForge</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="theme-color" content="#0F2437">
+<style>
+:root{--bg:var(--mf-bg,#e9edf2);--panel:var(--mf-surface,#fff);--ink:var(--mf-ink,#0f1d2e);--mute:var(--mf-muted,#566579);--line:var(--mf-line,#d3dae4);--accent:var(--mf-accent,#e8590c);--ok:#1d7a4c;--bad:#c42b2b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:var(--mf-bg,#0a131e);--panel:var(--mf-surface,#111d2b);--ink:var(--mf-ink,#e3eaf3);--mute:var(--mf-muted,#93a3b8);--line:var(--mf-line,#253850);--accent:var(--mf-accent,#ff7a2e);--ok:#4cc38a;--bad:#ff6b6b}}
+:root[data-theme="dark"]{--bg:var(--mf-bg,#0a131e);--panel:var(--mf-surface,#111d2b);--ink:var(--mf-ink,#e3eaf3);--mute:var(--mf-muted,#93a3b8);--line:var(--mf-line,#253850);--accent:var(--mf-accent,#ff7a2e);--ok:#4cc38a;--bad:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 40px}
+h1{font-size:22px;margin:4px 0}.sub{color:var(--mute);margin:0 0 14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:14px}
+.pick{display:block;border:2px dashed var(--line);border-radius:6px;padding:22px 12px;text-align:center;cursor:pointer;font-weight:600}
+.pick small{display:block;font-weight:400;color:var(--mute)}
+button,select,input[type=text]{font:inherit;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 12px}
+button{cursor:pointer}button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;width:100%;margin-top:12px}
+button[disabled]{opacity:.5}
+#view{width:100%;height:min(58vh,520px);border-radius:6px;background:#1b2838;display:block;touch-action:none}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.facts div{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px}.facts b{display:block;font-size:17px}.facts small{color:var(--mute)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.lbl{display:block;margin-top:12px;font-weight:600}
+input[type=text]{width:100%}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:0;background:var(--accent)}
+#msg{margin-top:8px;font-size:14px}.warn{color:var(--accent)}.bad{color:var(--bad)}.good{color:var(--ok)}
+details{margin-top:8px}summary{cursor:pointer;color:var(--mute)}
+a.go{display:block;background:var(--accent);color:#fff;font-weight:600;text-align:center;margin-top:10px;padding:12px;border-radius:6px;text-decoration:none}
+</style>
+<script type="importmap">{"imports":{"three":"/vendor/three-r187/build/three.module.js","three/addons/":"/vendor/three-r187/addons/"}}</script>
+</head><body>
+<div class="wrap">
+<h1>Import a phone scan</h1>
+<p class="sub">Bring in a lidar or photo scan from your phone (Polycam, Scaniverse, Apple Object Capture, 3d Scanner App, KIRI and others). The scan sets the true size and overall shape; ModelForge stands it up, puts it on the floor and opens it in the Workbench, where clean parts are built on top of it. Files stay private on the ModelForge server.</p>
+<div class="card">
+<label class="pick">Choose a scan<small>GLB, OBJ (with its MTL and pictures), PLY, USDZ, or a ZIP of them, up to 200 MB</small><input id="file" type="file" multiple hidden accept=".glb,.gltf,.bin,.obj,.mtl,.ply,.usdz,.usdc,.usda,.zip,.jpg,.jpeg,.png,.webp"></label>
+<div id="msg"></div><div class="bar" hidden id="bar"><i></i></div>
+<details><summary>Which export works best?</summary><p class="sub" style="margin:6px 0 0">For a car, a building or anything big, scan with the lidar (LiDAR or Space mode) and export <b>GLB</b> or <b>USDZ</b>: both keep the colours and the true size in metres. OBJ works too if you pick the OBJ, MTL and pictures together, or the ZIP the app makes. PLY is fine for meshes and point clouds. A raw point cloud (LAS, E57) is not read yet.</p></details>
+</div>
+<div class="card" id="step2" hidden>
+<canvas id="view"></canvas>
+<div class="facts" id="facts"></div>
+<div id="hint" class="sub" style="margin:8px 0 0;font-size:14px"></div>
+<div class="row"><button id="upBtn" type="button">Stand it up another way</button><button id="turnBtn" type="button">Turn 90°</button>
+<label>Size in the file: <select id="units"><option value="auto">Auto</option><option value="m">metres</option><option value="cm">centimetres</option><option value="mm">millimetres</option><option value="in">inches</option><option value="ft">feet</option></select></label></div>
+<label class="lbl" for="detail">Detail (triangles kept)</label>
+<select id="detail"><option value="0">Keep everything</option><option value="1000000">1,000,000</option><option value="500000">500,000</option><option value="300000" selected>300,000</option><option value="150000">150,000</option><option value="100000">100,000 (game car limit)</option><option value="50000">50,000</option></select>
+<label class="lbl" for="subject">What is it?</label>
+<input id="subject" type="text" maxlength="120" placeholder="e.g. my F-350, the barn by the creek, a boulder">
+<label class="lbl" for="licence">Whose scan is it?</label>
+<select id="licence"><option value="own" selected>My own scan (BIRCO owns it)</option><option value="permission">Someone else's scan, used with their permission</option><option value="cc0">Public domain (CC0)</option><option value="cc-by">Creative Commons Attribution</option><option value="other">Other licence</option></select>
+<input id="licnote" type="text" maxlength="300" placeholder="Who made it, where it came from, the link (for anything that is not your own scan)" style="margin-top:6px">
+<label class="row" style="margin-top:10px"><input id="people" type="checkbox"> This scan shows a person (kept private, never sent to the game)</label>
+<button class="primary" id="go" type="button">Import and open in the Workbench</button>
+<div id="done"></div>
+</div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { readScan, arrange, simplify, tidyMaterials, toGLB, sha256, UPS, UP_WORDS } from './scan-import.mjs';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const say = (t, cls = '') => { $('msg').className = cls; $('msg').textContent = t; };
+let SCAN = null, FILES = [], LAY = null, up = 'y', turn = 'auto', renderer, scene, camera, controls, holder;
+
+function view() {
+  if (renderer) return;
+  renderer = new THREE.WebGLRenderer({ canvas: $('view'), antialias: true }); renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+  scene = new THREE.Scene(); scene.background = new THREE.Color(0x1b2838);
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 0.6)); const sun = new THREE.DirectionalLight(0xffffff, 1.2); sun.position.set(3, 6, 4); scene.add(sun);
+  camera = new THREE.PerspectiveCamera(40, 1, 0.01, 2000); controls = new OrbitControls(camera, $('view')); controls.enableDamping = true;
+  holder = new THREE.Group(); scene.add(holder);
+  const loop = () => { const c = $('view'), w = c.clientWidth, h = c.clientHeight; if (c.width !== Math.round(w * renderer.getPixelRatio())) { renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); } controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop); };
+  loop();
+}
+function units() { return $('units').value === 'auto' ? SCAN.defaults.units : $('units').value; }
+function lay(frame = true) {
+  LAY = arrange(SCAN, { units: units(), up, turn });
+  holder.clear(); holder.add(LAY.object);
+  const d = LAY.dims_m, big = Math.max(d.x, d.y, d.z) || 1;
+  const grid = new THREE.GridHelper(Math.max(2, Math.ceil(big * 1.6)), Math.max(2, Math.ceil(big * 1.6)), 0x6f8297, 0x34465b); holder.add(grid);   // 1 m squares
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 1.8, 8), new THREE.MeshBasicMaterial({ color: 0xff7a2e })); pole.position.set(d.x / 2 + 0.4, 0.9, 0); holder.add(pole);   // a 1.8 m person-height pole for scale
+  if (frame) { camera.position.set(big * 1.3, big * 0.8, big * 1.6); controls.target.set(0, d.y / 2, 0); camera.near = big / 500; camera.far = big * 50; camera.updateProjectionMatrix(); }
+  const what = SCAN.pointCloud ? `${SCAN.points.toLocaleString()} points` : `${SCAN.triangles.toLocaleString()} triangles`;
+  $('facts').innerHTML = [[`${d.z} m`, 'long'], [`${d.x} m`, 'wide'], [`${d.y} m`, 'tall'], [what, SCAN.format.toUpperCase() + (SCAN.sourceApp !== 'unknown' ? ' from ' + SCAN.sourceApp : '')]]
+    .map(([a, b]) => `<div><b>${esc(a)}</b><small>${esc(b)}</small></div>`).join('');
+  const odd = big > 60 ? 'That is very big for a phone scan: if it should be smaller, change "Size in the file".' : big < 0.05 ? 'That is very small: if it should be bigger, change "Size in the file".' : '';
+  $('hint').innerHTML = `Upright: ${esc(UP_WORDS[up])}${$('units').value === 'auto' && SCAN.defaults.units !== 'm' ? ` · read as ${SCAN.defaults.units === 'mm' ? 'millimetres' : SCAN.defaults.units}` : ''}. The orange pole is 1.8 m, the grid squares are 1 m. If it lies on its side, tap <b>Stand it up another way</b>. ${esc(odd)} ${SCAN.note ? '<br><span class="warn">' + esc(SCAN.note) + '</span>' : ''}`;
+}
+$('file').onchange = async e => {
+  FILES = [...e.target.files]; if (!FILES.length) return;
+  const big = FILES.find(f => f.size > 200 * 1048576);
+  say('Reading ' + FILES.map(f => f.name).join(', ') + '…'); $('step2').hidden = true; $('done').innerHTML = '';
+  try {
+    SCAN = await readScan(FILES); up = SCAN.defaults.up; turn = 'auto';
+    view(); $('step2').hidden = false; lay();
+    $('subject').value = $('subject').value || SCAN.main.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').slice(0, 120);
+    $('detail').value = SCAN.triangles > 300000 ? '300000' : '0';
+    say(`Opened ${SCAN.main}.` + (big ? ' The original file is over 200 MB, so only the converted model is kept.' : ''), 'good');
+  } catch (err) { console.error(err); say(err.message || String(err), 'bad'); }
+};
+$('upBtn').onclick = () => { up = UPS[(UPS.indexOf(up) + 1) % UPS.length]; turn = 'auto'; lay(); };
+$('turnBtn').onclick = () => { turn = (LAY.turn + 90) % 360; lay(false); };
+$('units').onchange = () => lay();
+
+function put(blob, name, headers, onp) { return new Promise((ok, bad) => { const x = new XMLHttpRequest(); x.open('POST', '/api/uploads');
+  x.setRequestHeader('X-MF', '1'); x.setRequestHeader('X-Filename', encodeURIComponent(name));
+  for (const [k, v] of Object.entries(headers)) x.setRequestHeader(k, v);
+  x.upload.onprogress = e => e.lengthComputable && onp(e.loaded / e.total);
+  x.onload = () => { let r = {}; try { r = JSON.parse(x.responseText); } catch {} x.status === 200 ? ok(r) : x.status === 401 ? (location.href = '/login') : bad(new Error(r.error || ('error ' + x.status))); };
+  x.onerror = () => bad(new Error('network error')); x.send(blob); }); }
+const slug = s => (String(s).normalize('NFKD').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '').toLowerCase() || 'scan').slice(0, 60);
+
+$('go').onclick = async () => {
+  $('go').disabled = true; $('bar').hidden = false; const bar = p => $('bar').firstChild.style.width = Math.round(p * 100) + '%';
+  try {
+    const target = +$('detail').value;
+    say('Thinning to the detail you picked…'); bar(0.05);
+    const s = await simplify(SCAN.root, target); tidyMaterials(SCAN.root); lay(false);
+    say('Writing the model…'); bar(0.15);
+    const glb = await toGLB(LAY.object);
+    if (glb.byteLength > 199 * 1048576) throw new Error('The model is over 200 MB. Pick less detail and try again.');
+    const subject = $('subject').value.trim(), name = slug(subject) + '_scan.glb';
+    const originals = [], keep = FILES.filter(f => f.size <= 200 * 1048576);
+    const mainFile = FILES.find(f => f.name === SCAN.main) || FILES[0];
+    const origSha = mainFile && mainFile.size <= 200 * 1048576 ? await sha256(await mainFile.arrayBuffer()) : null;
+    for (const [i, f] of keep.entries()) { say(`Keeping the original file ${i + 1} of ${keep.length}: ${f.name}`);
+      const r = await put(f, f.name, { 'X-Note': encodeURIComponent('Original scan file for ' + (subject || name)), 'X-Scan-Source': name }, p => bar(0.2 + 0.5 * (i + p) / keep.length)); if (r.name) originals.push(r.name); }
+    const st = { triangles: 0, points: 0, vertices: 0 }; LAY.object.traverse(o => { if (!o.geometry) return; const n = o.geometry.getAttribute('position').count; if (o.isPoints) st.points += n; else if (o.isMesh) { st.vertices += n; st.triangles += (o.geometry.index ? o.geometry.index.count : n) / 3; } });
+    const record = { format: SCAN.format, source_app: SCAN.sourceApp, original_name: FILES.map(f => f.name).join(', ').slice(0, 160), original_uploads: originals, original_sha256: origSha,
+      units: units(), units_auto: $('units').value === 'auto', scale: LAY.scale, up, turn_deg: LAY.turn, dims_m: LAY.dims_m,
+      triangles: Math.round(st.triangles), points: st.points, vertices: st.vertices, triangles_in_file: SCAN.trianglesInFile, simplified: s.changed,
+      textured: SCAN.textured, vertex_colours: SCAN.vertexColours, point_cloud: SCAN.pointCloud,
+      licence: $('licence').value, licence_note: $('licnote').value.trim(), subject, people: $('people').checked };
+    say('Sending the model…');
+    const r = await put(new Blob([glb], { type: 'model/gltf-binary' }), name, { 'Content-Type': 'model/gltf-binary', 'X-Scan': encodeURIComponent(JSON.stringify(record)) }, p => bar(0.7 + 0.3 * p));
+    bar(1); say('Imported. Opening it in the Workbench…', 'good');
+    const wb = '/workbench/?upload=' + encodeURIComponent(r.name);
+    $('done').innerHTML = `<a class="go" href="${wb}">Open in the Workbench</a><p class="sub" style="margin-top:8px">Saved as ${esc(r.name)} with its scan record (size, source app, licence${originals.length ? ', and the original file' + (originals.length > 1 ? 's' : '') : ''}). It is listed on the Models page under Your uploads.</p>`;
+    setTimeout(() => { location.href = wb; }, 1500);
+  } catch (err) { console.error(err); say('Stopped: ' + (err.message || err), 'bad'); $('go').disabled = false; }
+  $('bar').hidden = true;
+};
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+</script><script src="/mf-shell.js?v=20261128" defer></script></body></html>
