@@ -21,13 +21,16 @@ def _grid_faces(nu, nv, closed_v):
     return np.array(F, np.int64)
 
 
-def build(sole_pts, upper_pts):
+def build(sole_pts, upper_pts, ankle=None):
     """sole_pts, upper_pts: old shoe points of ONE foot. Returns (upper P, F, C), (sole P, F, C)."""
     xz = sole_pts[:, [0, 2]]; mu = xz.mean(0); U, S, Vt = np.linalg.svd(xz - mu, full_matrices=False)
     fwd = Vt[0] if Vt[0][1] > 0 else -Vt[0]; side = np.array([fwd[1], -fwd[0]])
     s_ = (xz - mu) @ fwd; w_ = (xz - mu) @ side
-    s0, s1 = s_.min(), s_.max(); L = s1 - s0
-    nb = 24; edges = np.linspace(s0, s1, nb + 1); cen = 0.5 * (edges[1:] + edges[:-1])
+    s0, s1 = s_.min(), s_.max()
+    if ankle is not None:   # round 12: the heel reaches behind his ankle, so the sock goes into the shoe, not behind it
+        sa = (np.asarray(ankle)[[0, 2]] - mu) @ fwd; s0 = min(s0, sa - float(env('SNK_HEEL_BACK', '0.05')))
+    L = s1 - s0
+    nb = 24; edges = np.linspace(s_.min(), s1, nb + 1); cen = 0.5 * (edges[1:] + edges[:-1])
     wl = np.array([np.percentile(-w_[(s_ >= a) & (s_ <= b)], 97) if ((s_ >= a) & (s_ <= b)).sum() > 3 else np.nan for a, b in zip(edges[:-1], edges[1:])])
     wr = np.array([np.percentile(w_[(s_ >= a) & (s_ <= b)], 97) if ((s_ >= a) & (s_ <= b)).sum() > 3 else np.nan for a, b in zip(edges[:-1], edges[1:])])
     ok = ~np.isnan(wl) & ~np.isnan(wr)

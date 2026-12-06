@@ -284,8 +284,11 @@ def new_sneakers():
     from cohen_sneaker_v3 import build as build_shoe
     pu, ps_ = g.prim('shoes__photo_1'), g.prim('shoes__photo_2'); PU0, _ = geo(pu); PS0, _ = geo(ps_)
     out = {'u': [], 's': []}
+    KPa = g.get(g.prim('body__kid')['attributes']['POSITION'])
     for sd in (1, -1):
-        (A1, B1, C1), (A2, B2, C2) = build_shoe(PS0[np.sign(PS0[:, 0]) == sd], PU0[np.sign(PU0[:, 0]) == sd])
+        ak = (np.sign(KPa[:, 0]) == sd) & (KPa[:, 1] > 0.13) & (KPa[:, 1] < 0.17) & (np.abs(KPa[:, 0]) < 0.25)
+        ankle = np.median(KPa[ak], 0) if ak.sum() > 5 else None
+        (A1, B1, C1), (A2, B2, C2) = build_shoe(PS0[np.sign(PS0[:, 0]) == sd], PU0[np.sign(PU0[:, 0]) == sd], ankle)
         out['u'].append((A1, B1, C1)); out['s'].append((A2, B2, C2))
     for pr_, key, P0 in ((pu, 'u', PU0), (ps_, 's', PS0)):
         A = pr_['attributes']; JT = g.raw(A['JOINTS_0']); WT = g.raw(A['WEIGHTS_0']); wn = g.J['accessors'][A['WEIGHTS_0']].get('normalized', False)
@@ -376,6 +379,8 @@ if env('SOCKS', '1') == '1':
         for t in ys:
             yy = np.full(NA, top - 0.025 + t * (H + 0.025)); ym = max(yy.mean(), KP[legm, 1].min() + 0.008)
             rr = np.minimum(rad_at(KP[legm], ym - 0.006, ym + 0.006) + 0.0028, r_ref * 1.04)   # fits the leg and runs down inside the shoe
+            if env('SOCK_TUBE', '1') == '1':   # round 12: no flare over the heel below; above the shoe it always covers the leg (ragged top)
+                rr = np.minimum(rr, r_ref + 0.002 * (1 - t)) if t < 0.4 else rad_at(KP[legm], ym - 0.008, ym + 0.008) + 0.0035
             rings.append(np.stack([cx + rr * np.cos(ang), yy, cz + rr * np.sin(ang)], 1))
         rl_top = np.linalg.norm(rings[-1][:, [0, 2]] - [cx, cz], axis=1) - 0.0028
         rings.append(np.stack([cx + (rl_top + 0.0005) * np.cos(ang), rings[-1][:, 1] + 0.002, cz + (rl_top + 0.0005) * np.sin(ang)], 1))   # rolled cuff edge
@@ -466,12 +471,16 @@ if env('NEW_HAIR', '1') == '1':
     FB = FB[:0]   # (his neck is another mesh: hair laid over both split at the join; the nape gets a painted fade instead)
     FK = FK[:0]   # (the base head under his adds only hidden scalp: left out, under 500k triangles)
     PU = np.vstack([PH, PK, PB]); FU = np.vstack([FH, FK + len(PH), FB + len(PH) + len(PK)])
-    Q, TQ, CQ, srcq, skq, rep_h = build_hair(PU, FU, _clip); print('new hair', rep_h, len(TQ), 'triangles')
+    Q, TQ, CQ, srcq, skq, rep_h = build_hair(PU, FU, _clip); fadeq = rep_h.pop('fade'); print('new hair', rep_h, len(TQ), 'triangles')
     def cat(a, b): return np.vstack([a, b.astype(a.dtype)])
     JTh = cat(cat(g.raw(HA['JOINTS_0']), g.raw(KA_['JOINTS_0'])), g.raw(BA_['JOINTS_0']))
     wn_h = g.J['accessors'][HA['WEIGHTS_0']].get('normalized', False)
     WTh = np.vstack([g.get(HA['WEIGHTS_0']), g.get(KA_['WEIGHTS_0']), g.get(BA_['WEIGHTS_0'])]).astype(np.float32)
     hps = prims('hair__own'); hp0 = hps[0]; at = hp0['attributes']
+    if fadeq is not None and float(env('HAIR_FADE', '0.55')) > 0:   # round 12: tapered sides and back show scalp skin through the hair
+        neck_ = (PB[:, 1] > 1.26) & (PB[:, 1] < 1.30); skin_ = np.median(g.get(BA_['COLOR_0'])[:, :3][neck_], 0) * SG_pre * 0.2 + lin([150, 116, 70]) * 0.8   # = the nape fade's colour just below the edge
+        rng_f = np.random.default_rng(5); nzf = (0.9 + 0.2 * rng_f.random(len(CQ)))[:, None]
+        CQ = CQ * (1 - fadeq[:, None]) + skin_ * nzf * fadeq[:, None]
     at['POSITION'] = g.add(Q.astype(np.float32)); at['COLOR_0'] = g.add(np.clip(CQ, 0, 1).astype(np.float32))
     at['JOINTS_0'] = g.add(JTh[srcq]); at['WEIGHTS_0'] = g.add(WTh[srcq])
     for k_ in [k_ for k_ in at if k_ not in ('POSITION', 'COLOR_0', 'JOINTS_0', 'WEIGHTS_0')]: del at[k_]
@@ -482,7 +491,7 @@ if env('NEW_HAIR', '1') == '1':
     cH = np.array(rep_h['centre']); edge_ = Q[skq]
     aze = np.degrees(np.arctan2(edge_[:, 0] - cH[0], edge_[:, 2] - cH[2])); bins = np.arange(-180, 181, 6)
     ylow = np.array([edge_[np.abs(((aze - b + 180) % 360) - 180) < 4, 1].min() if (np.abs(((aze - b + 180) % 360) - 180) < 4).any() else np.nan for b in bins])
-    ok_ = ~np.isnan(ylow); FADE = float(env('NAPE_FADE', '0.022')); hair_lo = lin([150, 116, 70])
+    ok_ = ~np.isnan(ylow); FADE = float(env('NAPE_FADE', '0.035')); hair_lo = lin([150, 116, 70])
     for nm_ in ('head__v7_ears13_talk', 'body__kidhead', 'body__kid'):
         for q_ in prims(nm_)[:1]:
             Pq = g.get(q_['attributes']['POSITION']); Cq = g.get(q_['attributes']['COLOR_0'])[:, :3].astype(np.float64)
@@ -501,6 +510,26 @@ for nm in ('head__v7_ears13_talk', 'body__kid', 'body__kidhead', 'hands__base', 
     for q in ps_:
         wm = np.array([float(v) for v in env('BODY_WARM', '1,1,1').split(',')]) if nm in ('body__kid', 'body__kidhead', 'body__neck_smooth') else 1   # round 9: body a touch less grey-mauve than the face
         if 'COLOR_0' in q['attributes']: q['attributes']['COLOR_0'] = g.add(np.clip(g.get(q['attributes']['COLOR_0'])[:, :3] * SG * wm, 0, 1).astype(np.float32))
+
+# 6b. round 12 (reviewers r9-r11: head too big for the body, neck long): the head shrinks a little toward the neck and sits
+# lower. One smooth field of position moves every mesh the same way, so the jaw, nape, collar and hair joins stay closed.
+def head_fit(s, drop, y0, y1, pz):
+    def field(P):
+        x, y = np.abs(P[:, 0]), P[:, 1]
+        wx = sstep(0.12, 0.075, x); w = sstep(y0, y1, y) * (wx + (1 - wx) * sstep(y1, y1 + 0.03, y))
+        k = 1 - w * (1 - s); piv = np.array([0, y1, pz])
+        Q = piv + (P - piv) * k[:, None]; Q[:, 1] -= w * drop; return Q, k
+    n_ = 0
+    for m in g.J['meshes']:
+        for pr in m['primitives']:
+            A = pr['attributes']; P = g.get(A['POSITION']).astype(float); Q, k = field(P)
+            if np.all(k == 1): continue
+            A['POSITION'] = g.add(Q.astype(np.float32)); n_ += 1
+            if 'targets' in pr:
+                pr['targets'] = [{'POSITION': g.add((g.raw(tt['POSITION']).astype(float) * k[:, None]).astype(np.float32), sparse=True)} for tt in pr['targets']]
+    print('head fit: scale %.3f, drop %.3f m (%d primitives)' % (s, drop, n_))
+if env('HEAD_FIT', '1') == '1':
+    head_fit(float(env('HEAD_S', '0.95')), float(env('HEAD_DROP', '0.010')), float(env('HEAD_Y0', '1.245')), float(env('HEAD_Y1', '1.305')), float(env('HEAD_PZ', '-0.02')))
 
 # 7. the Idle pose (arms at his sides) becomes the rest pose: reviewers and the viewer's still shots see him standing
 # naturally, not in the A-pose the rig was built in. Every move sets the bones absolutely, so the moves are unchanged.
