@@ -218,6 +218,14 @@ try {
   d = await res.json(); assert.equal(res.status, 200, JSON.stringify(d)); assert.equal(d.job.images.length, 1, 'only photos are kept'); assert.equal(d.job.faces, 400000); assert.equal(d.job.size.height_m, 1.5);
   const ups = await (await fetch(base + '/api/uploads', { headers: { cookie } })).json();
   assert.ok((ups.files || ups.uploads || ups).some?.(u => u.note === 'Cohen' && u.original === 'c1.jpg'), 'shows on the Uploads screen');
+  // a builder can reuse the photos kept with an earlier build (Uploads copies gone): match "build:<id>[:n,n]"
+  const kid = d.job.id;
+  res = await fetch(base + '/api/inbox/builds/create' + K, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ instruction: 'make a boy, 1.5 m tall', match: 'build:' + kid }) });
+  d = await res.json(); assert.equal(res.status, 200, JSON.stringify(d)); assert.equal(d.job.images.length, 1, 'kept photos of the earlier build are reused');
+  res = await fetch(base + '/api/inbox/builds/create' + K, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ instruction: 'make a boy', match: 'build:' + kid + ':7' }) });
+  assert.equal(res.status, 400, 'a pick with no such photo is refused');
+  res = await fetch(base + '/api/inbox/builds/create' + K, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ instruction: 'make a boy', match: 'build:../etc' }) });
+  assert.equal(res.status, 400, 'bad ids are refused');
   console.log('ok retry and builder-queued builds');
   // words alone through the app: shows at once as preparing, then queued with the drawn views
   d = await (await fetch(base + '/api/builds/read?text=' + encodeURIComponent('make a 1969 Boss 429 Mustang'), { headers: { cookie } })).json();
