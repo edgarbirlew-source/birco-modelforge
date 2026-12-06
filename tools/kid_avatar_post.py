@@ -78,7 +78,9 @@ if os.environ.get('WEIGHTS', 'geo') == 'geo':
     ARMK = [k for k, nm in enumerate(joints) if nm.split('.')[0] in ('upperarm', 'forearm')]
     TORK = [k for k, nm in enumerate(joints) if nm in ('hips', 'spine', 'chest')]
     zone = (SD[:, ARMK].min(1) < 0.08) & (P[:, 1] < jp[joints.index('upperarm.L'), 1] - 0.05) & (P[:, 1] > jp[joints.index('hips'), 1])
-    for k in TORK: GD[zone & ~cloth, k] = np.inf
+    # bare skin below the armpit is always arm (the jersey covers the torso there): no skin flap stays behind
+    zskin = ~cloth & (SD[:, ARMK].min(1) < 0.12) & (np.abs(P[:, 0]) > float(os.environ.get('PIT_X', '0.10'))) & (P[:, 1] < jp[joints.index('upperarm.L'), 1] - float(os.environ.get('PIT_SKIN', '0.02'))) & (P[:, 1] > jp[joints.index('hips'), 1])
+    for k in TORK: GD[(zone & ~cloth) | zskin, k] = np.inf
     for k in ARMK: GD[zone & cloth, k] = np.inf
     SIG = float(os.environ.get('GEO_SIGMA', '0.02'))
     gm = GD.min(1, keepdims=True); ok = np.isfinite(gm[:, 0])
@@ -123,6 +125,9 @@ if os.environ.get('WEIGHTS', 'geo') == 'geo':
     # the jersey and shorts keep the image-to-3D shading blotches (a mottled stripe down the side): even them out
     CI = int(os.environ.get('CLOTH_SMOOTH', '40'))
     if CI:
+        core = cloth.copy()   # the jersey's soft edge band stays as painted: smoothing it by a hard colour test made teeth
+        for _ in range(4): core = core & (np.asarray(W @ (~core).astype(float)).ravel() == 0)
+        cloth = core
         Wc = W.multiply(cloth[:, None]).multiply(cloth[None, :]).tocsr(); dc = np.maximum(np.asarray(Wc.sum(1)).ravel(), 1)
         Cc = acc(J, B, bp['attributes']['COLOR_0']).astype(np.float64)
         for _ in range(CI): Cs = (Wc @ Cc) / dc[:, None]; Cc[cloth] = 0.5 * Cc[cloth] + 0.5 * Cs[cloth]

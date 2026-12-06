@@ -27,7 +27,7 @@ HP = acc(H, Hb, hp['attributes']['POSITION']).astype(np.float64); HC = acc(H, Hb
 HI = acc(H, Hb, hp['indices']).reshape(-1, 3).astype(np.int64)
 HT = [acc(H, Hb, t['POSITION']).astype(np.float64) for t in hp.get('targets', [])]
 tnames = H['meshes'][H['nodes'][hn]['mesh']].get('extras', {}).get('targetNames', [])
-HP2, einfo = ear_flare(HP, HI, EAR_GAIN, smooth=int(os.environ.get('EAR_SMOOTH', '8'))) if EAR_GAIN > 0 else (HP, [])
+HP2, einfo = ear_flare(HP, HI, EAR_GAIN, smooth=int(os.environ.get('EAR_SMOOTH', '20'))) if EAR_GAIN > 0 else (HP, [])
 print('ears', einfo)
 # scan spikes (a horn of hair at the back of the crown): points standing far off the local surface outside the ears go back
 Tq = cKDTree(HP2[::5]); far = np.zeros(len(HP2), bool); Sm = HP2.copy()
@@ -146,12 +146,19 @@ for _ in range(2):
 # shoes: one clean colour (the shoes' median) carrying only their smoothed shading
 lum = BC.mean(1)
 for _ in range(8): lum = 0.5 * lum + 0.5 * (W @ lum) / deg
-if shoe.any(): med = np.median(BC[shoe], 0); BC[shoe] = med * np.clip(lum[shoe] / np.median(lum[shoe]), 0.8, 1.15)[:, None]
+if shoe.any():
+    med = np.median(BC[shoe], 0) if os.environ.get('SHOE_WHITE', '1') != '1' else np.array([0.93, 0.93, 0.92])
+    BC[shoe] = np.clip(med * np.clip(lum[shoe] / np.median(lum[shoe]), 0.9, 1.06)[:, None], 0, 1)
+    # the build's soles carry stud-like bumps: smooth the shoes' shape (Taubin, shoe points only, open edges kept)
+    ws_ = shoe.astype(float)
+    for _ in range(int(os.environ.get('SHOE_SMOOTH', '25'))):
+        for lam in (0.5, -0.53): BP = BP + (lam * ws_)[:, None] * ((W @ BP) / deg[:, None] - BP)
 # soft edge between skin and cloth (no saw teeth): both sides blend over about one ring
 sf = skin.astype(float)
-for _ in range(2): sf = 0.5 * sf + 0.5 * (W @ sf) / deg
+for _ in range(int(os.environ.get('EDGE_SMOOTH', '20'))): sf = 0.5 * sf + 0.5 * (W @ sf) / deg
+sf = np.clip((sf - 0.3) / 0.4, 0, 1); sf = sf * sf * (3 - 2 * sf)   # one smooth contour instead of per-point teeth
 SKINC = BC.copy(); CLOTHC = BC.copy()
-for _ in range(3):
+for _ in range(14):
     for kind, arr in ((skin, SKINC), (~skin, CLOTHC)):
         Wk = W.multiply(kind[None, :]).tocsr(); dk = np.asarray(Wk.sum(1)).ravel(); m_ = ~kind & (dk > 0); arr[m_] = (Wk @ arr)[m_] / dk[m_][:, None]
 BLEND = (sf, SKINC, CLOTHC)
@@ -164,7 +171,8 @@ hc = np.array([hP[ring_h][:, 0].mean(), 0, hP[ring_h][:, 2].mean()])
 BP += np.array([hc[0] - bc[0], 0, hc[2] - FWD - bc[2]])
 print('body scale', round(s, 4), 'height to cut', round(BODY_CUT * s, 3))
 # cut the stump cap
-keepb = (BP[BI][:, :, 1] <= BODY_CUT * s + 1e-6).all(1)
+DROP = float(os.environ.get('CUT_DROP', '0.015'))   # cut the body's neck lower: the loft then has room to widen gently
+keepb = (BP[BI][:, :, 1] <= BODY_CUT * s - DROP + 1e-6).all(1)
 used = np.unique(BI[keepb]); rb = -np.ones(len(BP), np.int64); rb[used] = np.arange(len(used))
 bI = rb[BI[keepb]]; bP = BP[used]; bC = BC[used]; bskin = skin[used]
 ring_b = max(boundary_loops(bI)[:4], key=lambda L: bP[L][:, 1].mean())
@@ -174,15 +182,21 @@ hcheek = (hP[:, 2] > 0.06) & (hP[:, 1] > 1.33) & (hP[:, 1] < 1.37) & (np.abs(hP[
 MIX = float(os.environ.get('SKIN_MIX', '0.8')); target = (1 - MIX) * hC[hskin].mean(0) + MIX * hC[hcheek].mean(0)
 bl = lin(bC); near = bskin & (bP[:, 1] > BODY_CUT * s - 0.12)
 gain = target / bl[near].mean(0); print('skin gain', gain.round(3), 'target', target.round(3))
-bl[bskin] = bl[bskin] * gain
 sfb, SK, CLc = (x[used] for x in BLEND); SKl = lin(SK) * gain; CLl = lin(CLc)
+if os.environ.get('SKIN_HUE', '1') == '1':
+    # the build's body skin is a greyer, mauve brown than his face: take his face colour itself and keep only the body's
+    # own soft shading (lightness relative to its median), so arms, legs and neck read as the same boy
+    target = target * np.array([float(x) for x in os.environ.get('SKIN_TINT', '1.12,1.05,1.03').split(',')])   # his face reads lighter and pinker than its own mean
+    lum_ = bl.mean(1); sh_ = np.clip(lum_ / np.median(lum_[near]), 0.82, 1.12)
+    bl[bskin] = target * sh_[bskin, None]; lk_ = SKl.mean(1); SKl = target * np.clip(lk_ / np.median(lk_[near]), 0.82, 1.12)[:, None]
+else: bl[bskin] = bl[bskin] * gain
 J = os.environ.get('JERSEY')
 if J:   # basketball kit: top and shorts in one team colour, keeping the cloth's shading (shoes stay)
     jc = lin(np.array([float(x) for x in J.split(',')]) / 255); up = bP[:, 1] > 0.16 * s
     cloth = ~bskin & up; ref = np.median(bl[cloth].mean(1))
     bl[cloth] = np.clip(jc[None] * (bl[cloth].mean(1) / ref)[:, None], 0, 1)
     CLl[up] = np.clip(jc[None] * (CLl[up].mean(1) / ref)[:, None], 0, 1)
-edge_ = (sfb > 0.02) & (sfb < 0.98); bl[edge_] = (sfb[edge_, None] * SKl[edge_] + (1 - sfb[edge_, None]) * CLl[edge_])
+edge_ = ((sfb > 0.02) & (sfb < 0.98)) | ((sfb >= 0.98) & ~bskin) | ((sfb <= 0.02) & bskin); edge_ &= bP[:, 1] > 0.16 * s; bl[edge_] = (sfb[edge_, None] * SKl[edge_] + (1 - sfb[edge_, None]) * CLl[edge_])
 bC_lin = bl
 # ---------------- neck loft ----------------
 N, R = 160, 14
@@ -201,6 +215,13 @@ for r in range(R + 1):
 # one more row tucked into each piece (5 mm along its surface, 1.5 mm inside) so no crack can show at either edge
 def inset(ring, ctr, d): v = ring - ctr; v[:, 1] = 0; return ring - d * v / np.maximum(np.linalg.norm(v, axis=1), 1e-9)[:, None]
 rows = [inset(RB - tb * 0.006, ctr_b, 0.0015)] + rows + [inset(RH + thd * 0.006, ctr_h, 0.0015)]; R += 2
+# relax the loft's inner rows: rings matched by angle round two different centres twist a little, which lit views show
+# as diagonal streaks; the first and last three rows stay where they meet the body and the head
+RR = np.array(rows); wr = np.sin(np.pi * np.clip((np.arange(len(rows)) - 1) / (len(rows) - 3), 0, 1)) ** 2   # 0 at the joins
+for _ in range(int(os.environ.get('LOFT_RELAX', '12'))):
+    nbm = 0.25 * (np.roll(RR, 1, 1) + np.roll(RR, -1, 1) + np.roll(RR, 1, 0) + np.roll(RR, -1, 0))
+    RR = RR + (0.5 * wr)[:, None, None] * (nbm - RR)
+rows = list(RR)
 LP = np.concatenate(rows)
 def ringcol(T, PP, CC, ring, ok):
     out = np.zeros((len(ring), 3))
