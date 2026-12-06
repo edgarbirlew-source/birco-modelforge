@@ -182,17 +182,17 @@
    "title": "Cohen v3 · basketball player (his face, new clean body)",
    "date": "2026-12-06",
    "glb": "data/cohen_player_v3.glb",
-   "sha256": "ac025324f8318f53d7c7a2ed3102d6a521f6a7b61d35a8becf093976c80b8df3",
+   "sha256": "19fb298c330ca10126dc10d54a58fbc00474178c0f0cfe541606b98f8961bee7",
    "thumb": "img/cohen_player_v3.jpg",
    "photos": [
     "img/cohen_player_v3.jpg",
     "img/cohen_player_v3_views.jpg"
    ],
-   "summary": "Candidate (not shown in the app or any game yet). Round 7 (Edgar 2026-12-06: new clean body and rework hair): Cohen's approved v7 head and face (blink, smile, spoken line) on a clean MakeHuman CC0 kid body (12-year-old proportions, real shoulders, arms at his sides in Idle) fitted under his head, so the jaw, neck and nape join is one smooth surface. His scanned ears are replaced by clean CC0 ears set closer to the head, and the crumpled scan bits round the ears are gone from the hair layer. Hair lifted to the golden blond of his photos; skin of face, neck, body and hands lifted together toward his daylight photos. Round 8: the hair's lower edge over the ears and at the nape is one smooth line, the hair colour evened and lifted, white crew socks over the ankle joins and sweatbands over the wrist joins, and the Idle pose (arms at his sides) is the rest pose. Red basketball jersey with white trim, red shorts with white side stripes and hem, white sneakers with lace panel and red heel tab. One self-contained file. cohen_talk_v1 and v2 are unchanged.",
+   "summary": "Candidate (not shown in the app or any game yet). Round 7 (Edgar 2026-12-06: new clean body and rework hair): Cohen's approved v7 head and face (blink, smile, spoken line) on a clean MakeHuman CC0 kid body (12-year-old proportions, real shoulders, arms at his sides in Idle) fitted under his head, so the jaw, neck and nape join is one smooth surface. His scanned ears are replaced by clean CC0 ears set closer to the head, and the crumpled scan bits round the ears are gone from the hair layer. Hair lifted to the golden blond of his photos; skin of face, neck, body and hands lifted together toward his daylight photos. Round 8: the hair's lower edge over the ears and at the nape is one smooth line, the hair colour evened and lifted, white crew socks over the ankle joins and sweatbands over the wrist joins, and the Idle pose (arms at his sides) is the rest pose. Round 9: fuller arms and squarer shoulders on the same CC0 base, the skin round the new ears refilled from his face skin (no flat patch, no seam in front of the ear), crown lumps smoothed, the hair's dark scan streaks evened, and the kit trim cut crisply along its line. Red basketball jersey with white trim, red shorts with white side stripes and hem, white sneakers with lace panel and red heel tab. One self-contained file. cohen_talk_v1 and v2 are unchanged.",
    "source": "COHEN_V3=1 MESHOPT=0 MH_DIR=<MakeHuman CC0 base.obj, macrodetail targets, default_weights.mhw> tools/build_cohen_talk.py (tools/cohen_body_v3.py) then EAR_OBJ=<MakeHuman CC0 base.obj> tools/cohen_player_v3.py (tools/glb_edit.py, tools/kid_avatar_lib.ear_transplant).",
    "checks": [
     [
-     "484,923 triangles (under the 500,000 full-detail character limit); Perceptifx: clean mesh, no doubled body parts",
+     "492,124 triangles (under the 500,000 full-detail character limit); Perceptifx: clean mesh, no doubled body parts",
      true
     ],
     [
