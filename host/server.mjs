@@ -127,7 +127,7 @@ async function listUploads() {
   const out = [];
   for (const n of names) { if (n.endsWith('.meta.json') || n.endsWith('.part')) continue;
     let meta = {}; try { meta = JSON.parse(await readFile(join(UPLOAD_DIR, n + '.meta.json'), 'utf8')); } catch {}
-    try { const st = await stat(join(UPLOAD_DIR, n)); out.push({ name: n, original: meta.original || n, note: meta.note || '', type: meta.type || '', size: st.size, uploaded: meta.uploaded || st.mtime.toISOString(), ...(meta.sha256 ? { sha256: meta.sha256 } : {}), ...(meta.scan ? { scan: meta.scan } : {}), ...(meta.scan_source_for ? { scan_source_for: meta.scan_source_for } : {}) }); } catch {} }
+    try { const st = await stat(join(UPLOAD_DIR, n)); out.push({ name: n, original: meta.original || n, note: meta.note || '', type: meta.type || '', size: st.size, uploaded: meta.uploaded || st.mtime.toISOString(), ...(meta.sha256 ? { sha256: meta.sha256 } : {}), ...(meta.scan ? { scan: meta.scan } : {}), ...(meta.scan_source_for ? { scan_source_for: meta.scan_source_for } : {}), ...(meta.private ? { private: true } : {}), ...(meta.capture ? { capture: meta.capture } : {}) }); } catch {} }
   return out.sort((a, b) => b.uploaded.localeCompare(a.uploaded));
 }
 async function receiveUpload(req, res) {
@@ -142,12 +142,16 @@ async function receiveUpload(req, res) {
   if (scan && !/\.glb$/i.test(original)) scan = null;
   const scanSourceFor = /^[A-Za-z0-9._ -]{1,120}$/.test(req.headers['x-scan-source'] || '') ? String(req.headers['x-scan-source']) : null;   // an original scan file kept beside its GLB
   if (scan) note = note || scanSummary(scan);
+  const isPrivate = req.headers['x-private'] === '1' || !!scan?.people;   // a person (Capture page, a scan flagged as a person): never sent to the AI reviewers
+  let capture = null; try { const c = JSON.parse(decodeURIComponent(req.headers['x-capture'] || '') || 'null');   // Capture page: where the phone was for this frame
+    if (c && /^[A-Za-z0-9-]{6,40}$/.test(c.session || '')) capture = { session: c.session, i: Number.isInteger(c.i) ? c.i : null, heading: c.heading != null && Number.isFinite(+c.heading) ? Math.round(+c.heading * 10) / 10 : null,
+      pitch: c.pitch != null && Number.isFinite(+c.pitch) ? Math.round(+c.pitch * 10) / 10 : null, sharp: c.sharp != null && Number.isFinite(+c.sharp) ? Math.round(+c.sharp) : null, view: ['front', 'left', 'back', 'right', 'other'].includes(c.view) ? c.view : null }; } catch {}
   const hash = createHash('sha256');
   let got = 0; req.on('data', c => { got += c.length; hash.update(c); if (got > MAX_UPLOAD) req.destroy(); });
   try { await pipeline(req, createWriteStream(dest + '.part')); await rename(dest + '.part', dest); }
   catch { await unlink(dest + '.part').catch(() => {}); return json(res, 400, { error: 'upload interrupted' }); }
   const sha256 = hash.digest('hex');
-  await writeFile(dest + '.meta.json', JSON.stringify({ original, note, type: String(req.headers['content-type'] || ''), uploaded: new Date().toISOString(), sha256, ...(scan ? { scan } : {}), ...(scanSourceFor ? { scan_source_for: scanSourceFor } : {}) }));
+  await writeFile(dest + '.meta.json', JSON.stringify({ original, note, type: String(req.headers['content-type'] || ''), uploaded: new Date().toISOString(), sha256, ...(scan ? { scan } : {}), ...(scanSourceFor ? { scan_source_for: scanSourceFor } : {}), ...(isPrivate || capture ? { private: true } : {}), ...(capture ? { capture } : {}) }));
   if (scan) return json(res, 200, { ok: true, name, sha256, scan });
   json(res, 200, { ok: true, name, sha256 });
 }

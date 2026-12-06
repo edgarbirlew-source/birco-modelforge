@@ -97,7 +97,7 @@ async function poll() {
     for (const p of b.photos) await writeFile(join(d, `photo_${p.n}.${p.ext}`), Buffer.from(await (await app(p.url)).arrayBuffer()));
   }
   await writeFile(join(WORK, 'builds.json'), JSON.stringify(take, null, 1));
-  console.log(take.length + ' queued build(s): ' + take.map(b => `${b.name} (${b.id})`).join(', '));
+  console.log(take.length + ' queued build(s): ' + take.map(b => b.private ? `private build (${b.id})` : `${b.name} (${b.id})`).join(', '));   // Actions logs are public
   out('count', take.length);
 }
 
@@ -121,7 +121,7 @@ async function prepare() {
     for (const dir of [join(GJ, 'jobs', name), join(RUN, name)]) {
       await mkdir(dir, { recursive: true });
       if (dir === join(RUN, name)) for (const f of photos) await cp(join(WORK, b.id, f), join(dir, f));
-      await writeFile(join(dir, 'job.json'), JSON.stringify(job, null, 1));
+      await writeFile(join(dir, 'job.json'), JSON.stringify(dir === join(RUN, name) ? job : keptJob(job), null, 1));
     }
     await status(b.id, { status: 'building', step: b.type === 'material' ? `Making the ${b.material?.res || '2k'} material on the GPU: a seamless base colour first, then the normal, roughness, metallic, AO and height maps. Usually 10 to 20 minutes.` : job.views
       ? `Building on the GPU from the ${Object.keys(job.views).join(', ')} views together: cutting the subject out of each photo, making the shape, then painting it. Usually 15 to 40 minutes.`
@@ -142,8 +142,16 @@ export function gpuJob(b, name) {
   const mv = Object.keys(views).length >= 2, faces = Math.min(+b.faces || 150000, 400000);
   return { id: name, model: mv ? 'hunyuan3d_2mv' : 'hunyuan3d_2', images: photos, ...(mv ? { views } : {}), device: 'gpu', texture: true, gpu_attempt: 1,
     gpu_max_faces: faces, ...(faces >= 300000 ? { gpu_octree_resolution: 512 } : {}), seed: 1234,
-    source: `ModelForge app build ${b.id}: owner's instruction "${b.instruction}". Owner-uploaded photos; ` +
-      (mv ? `built from the ${Object.keys(views).join(', ')} views together.` : 'the first is the input.'), app_build: b };
+    source: b.private ? `Private ModelForge capture build ${b.id}; ` + (mv ? `built from the ${Object.keys(views).join(', ')} views together.` : 'the first photo is the input.')
+      : `ModelForge app build ${b.id}: owner's instruction "${b.instruction}". Owner-uploaded photos; ` + (mv ? `built from the ${Object.keys(views).join(', ')} views together.` : 'the first is the input.'),
+    app_build: b.private ? { id: b.id, private: true, kind: b.kind, size: b.size || null } : b };
+}
+
+// The copy of job.json kept on the public mf-gen-jobs branch. A private build (a person scanned with the Capture page,
+// e.g. the owner's children, 2026-12-06) keeps only what the spend check needs: no instruction, no name, no photo list.
+export function keptJob(job) {
+  if (!job.app_build?.private) return job;
+  return { id: job.id, model: job.model, device: job.device, gpu_attempt: job.gpu_attempt, private: true, source: 'Private ModelForge capture build (details kept in the app only).' };
 }
 
 // A PDF 17 material master: one seamless base colour on the GPU (engine/gen3d/gpu/pod_material.py, SDXL base 1.0 with
@@ -186,7 +194,9 @@ export function scaleGlb(buf, size) {
 // One build's GPU result to the app. src = this run's job folder (finish) or the copy kept on mf-gen-jobs (resend).
 async function finishOne(b, name, src) {
   const keep = join(GJ, 'jobs', name);
-  if (resolve(src) !== resolve(keep)) for (const f of ['out_gpu', 'gpu_attempts.jsonl']) if (existsSync(join(src, f))) await cp(join(src, f), join(keep, f), { recursive: true });
+  // a private build keeps only its cost record on the public branch: the model (a person's likeness) goes to the app only
+  if (b.private) { await mkdir(join(keep, 'out_gpu'), { recursive: true }); for (const f of ['out_gpu/meta.json', 'gpu_attempts.jsonl']) if (existsSync(join(src, f)) && resolve(src) !== resolve(keep)) await cp(join(src, f), join(keep, f)); }
+  else if (resolve(src) !== resolve(keep)) for (const f of ['out_gpu', 'gpu_attempts.jsonl']) if (existsSync(join(src, f))) await cp(join(src, f), join(keep, f), { recursive: true });
   let meta = {}; try { meta = JSON.parse(await readFile(join(src, 'out_gpu', 'meta.json'), 'utf8')); } catch {}
   const cost = meta.cost_usd_estimate ?? null;
   if (b.type === 'material') return finishMaterial(b, name, src, meta, cost);
@@ -197,8 +207,7 @@ async function finishOne(b, name, src) {
   }
   let glb = await readFile(file), scaled = 0;
   if (b.size?.length_m || b.size?.height_m) { const r = scaleGlb(glb, b.size); if (r) { glb = r.glb; scaled = 1; console.log(b.id, 'scaled by ' + r.by + ' x' + r.scale.toFixed(3), 'size m', r.size.map(v => v.toFixed(2)).join(' x '), r.lying ? 'WARNING: wider than tall' : ''); } }
-  await mkdir(join(keep, 'out_gpu'), { recursive: true });
-  await writeFile(join(keep, 'out_gpu', 'app_model.glb'), glb);
+  if (!b.private) { await mkdir(join(keep, 'out_gpu'), { recursive: true }); await writeFile(join(keep, 'out_gpu', 'app_model.glb'), glb); }
   await app(`/api/inbox/builds/result?id=${encodeURIComponent(b.id)}&scaled=${scaled}${cost != null ? '&cost=' + cost : ''}`, { method: 'POST', headers: { 'Content-Type': 'model/gltf-binary' }, body: glb });
   console.log(b.id, 'model sent to the app', glb.length, 'bytes', textured(file) ? '(textured)' : '(shape only)');
   if (b.rig) await rigBuild(b, name, glb).catch(e => console.log(b.id, 'auto-rig failed:', e.message));
@@ -211,7 +220,7 @@ async function finish() {
     const name = jobName(b), src = join(RUN, name);
     if (!existsSync(join(src, 'job.json'))) continue; // not started (cap) and already reported
     // One build that cannot reach the app must not stop the others; its result stays on mf-gen-jobs for `resend`.
-    try { if (await finishOne(b, name, src)) succeeded.push(b.id); }
+    try { if (await finishOne(b, name, src) && !b.private) succeeded.push(b.id); }   // private builds are never sent to the three-API review
     catch (e) { lost++; console.log(b.id, 'NOT SENT (kept on mf-gen-jobs; re-send free with the workflow input resend=' + b.id + '):', e.message); }
   }
   await writeFile(join(WORK, 'succeeded-ids.json'), JSON.stringify(succeeded, null, 1));
@@ -253,7 +262,7 @@ export async function rigBuild(b, name, glb) {
     await app(`/api/inbox/builds/meta?id=${encodeURIComponent(b.id)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ rigged: { notDone: why.length ? why : ['Rig it made no change.'] } }) });
     return null;
   }
-  const keep = join(GJ, 'jobs', name, 'out_gpu'); await mkdir(keep, { recursive: true }); await writeFile(join(keep, 'app_model_rigged.glb'), r.bytes);
+  if (!b.private) { const keep = join(GJ, 'jobs', name, 'out_gpu'); await mkdir(keep, { recursive: true }); await writeFile(join(keep, 'app_model_rigged.glb'), r.bytes); }
   await app(`/api/inbox/builds/file?id=${encodeURIComponent(b.id)}&f=model_rigged.glb`, { method: 'POST', headers: { 'Content-Type': 'model/gltf-binary' }, body: r.bytes });
   await app(`/api/inbox/builds/meta?id=${encodeURIComponent(b.id)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ rigged: { type: r.type, clips: r.clips, bones: r.bones?.length || null, sockets: r.sockets || [], root_motion: r.root_motion || null, checks: r.checks.filter(c => c.name !== 'Note') } }) });

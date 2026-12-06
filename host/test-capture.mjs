@@ -1,0 +1,58 @@
+// Capture page (Samsung / any phone, 2026-12-06; first use: the owner's children): the orbit maths, and that a private
+// capture build never sends its photos to Claude, keeps its views from the phone's compass, never goes to the three-API
+// review and leaves nothing but a cost record on the public mf-gen-jobs branch.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import jpeg from 'jpeg-js';
+import { aim, rel, gap, sharpness, coverage, wanted, pickViews } from './public/capture/capture-core.mjs';
+import { gpuJob, keptJob } from '../tools/app_builds.mjs';
+
+test('orbit maths: phone aim, angle round the subject, coverage, auto shutter, view picking', () => {
+  const north = aim(0, 90, 0); assert.ok(Math.abs(north.heading) < 1e-6 && Math.abs(north.pitch) < 1e-6, 'upright phone looks level, north');
+  const east = aim(270, 90, 0); assert.ok(Math.abs(east.heading - 90) < 1e-6, 'turning right (clockwise) adds 90');
+  assert.ok(Math.abs(aim(0, 45, 0).pitch + 45) < 1e-6, 'tilted down 45');
+  assert.equal(rel(10, 350), 20); assert.equal(gap(350, 10), 20);
+  const blur = new Float32Array(100 * 100).fill(128), sharp = blur.map((_, i) => ((i % 100) + Math.floor(i / 100)) % 2 ? 255 : 0);
+  assert.ok(sharpness(sharp, 100, 100) > 1000 * sharpness(blur, 100, 100) + 1000);
+  const frames = Array.from({ length: 36 }, (_, i) => ({ rel: i * 10, pitch: 0, sharp: 100 + i }));
+  assert.equal(coverage(frames).level, 1); assert.equal(coverage(frames).high, 0);
+  assert.equal(wanted(frames, 5, 0, 10), false); assert.equal(wanted(frames, 5, -40, 10), true, 'the high ring is still empty');
+  assert.deepEqual(pickViews(frames), { front: 35, right: 11, back: 20, left: 29 }, 'sharpest frame within 25 deg of each view');
+  assert.deepEqual(Object.keys(pickViews([{ pitch: 0 }, { pitch: 0 }, { pitch: 0 }, { pitch: 0 }])).sort(), ['back', 'front', 'left', 'right'], 'no compass: spread evenly');
+});
+
+test('private capture build: no photo to Claude, compass views, private everywhere downstream', async () => {
+  const up = mkdtempSync(join(tmpdir(), 'mf-cap-up-')), gen = mkdtempSync(join(tmpdir(), 'mf-cap-gen-'));
+  process.env.MF_UPLOAD_DIR = up; process.env.MF_GEN_DIR = gen; delete process.env.MF_GITHUB_TOKEN;
+  const seen = [];
+  const fake = http.createServer(async (req, res) => { let b = ''; for await (const c of req) b += c; seen.push(JSON.parse(b));
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ id: 'msg_1', type: 'message', role: 'assistant', model: 'claude-opus-5-5', stop_reason: 'end_turn', usage: { input_tokens: 1, output_tokens: 1 },
+      content: [{ type: 'text', text: JSON.stringify({ name: 'Girl, 9', kind: 'character', purpose: '', length_m: 0, height_m: 1.33, size_basis: 'typical 9-year-old', best_photo: 0, photo_reason: '', photos: [], summary: 'avatar' }) }] })); });
+  await new Promise(r => fake.listen(0, '127.0.0.1', r));
+  process.env.ANTHROPIC_API_KEY = 'test-key'; process.env.ANTHROPIC_BASE_URL = `http://127.0.0.1:${fake.address().port}`;
+  try {
+    const { createBuild } = await import('./builds.mjs');
+    const img = jpeg.encode({ width: 8, height: 8, data: Buffer.alloc(8 * 8 * 4, 200) }, 90).data, names = [];
+    for (let i = 0; i < 4; i++) { const n = `2026-12-06T20-00-0${i}-000Z_cap-20261206200000-ab12_00${i}.jpg`; writeFileSync(join(up, n), img);
+      writeFileSync(join(up, n + '.meta.json'), JSON.stringify({ original: n, type: 'image/jpeg', private: true, capture: { session: 'cap-20261206200000-ab12', i } })); names.push(n); }
+    let [code, out] = await createBuild({ instruction: 'make a full-body avatar of my daughter, 9 years old', uploads: names, labels: ['front', 'right', 'back', 'left'], private: true, faces: 300000, rig: 'humanoid', capture: { session: 'cap-20261206200000-ab12', frames: 40 } });
+    assert.equal(code, 200, JSON.stringify(out));
+    const job = JSON.parse(readFileSync(join(gen, out.job.id, 'job.json'), 'utf8'));
+    assert.equal(job.private, true); assert.deepEqual(Object.keys(job.views).sort(), ['back', 'front', 'left', 'right']); assert.equal(job.capture.frames, 40);
+    assert.ok(seen.length >= 1 && seen.every(c => !JSON.stringify(c.messages).includes('"image"')), 'Claude only saw the typed words, never a photo');
+    // a private photo ticked on the Uploads screen keeps the build private even without the flag
+    [code, out] = await createBuild({ instruction: 'make my daughter', uploads: names.slice(0, 1) });
+    assert.equal(code, 200); assert.equal(JSON.parse(readFileSync(join(gen, out.job.id, 'job.json'), 'utf8')).private, true);
+    assert.ok(seen.every(c => !JSON.stringify(c.messages).includes('"image"')));
+    // the builder: no names or words in the public copy, no review, no model kept on mf-gen-jobs
+    const b = { id: job.id, name: job.name, instruction: job.instruction, private: true, kind: 'character', views: job.views, photos: job.inputs.map(x => ({ n: x.n, ext: x.ext })), faces: 300000 };
+    const g = gpuJob(b, 'app_x_a1'), k = keptJob(g);
+    assert.equal(g.model, 'hunyuan3d_2mv'); assert.ok(!JSON.stringify(g).includes('daughter'), 'GPU job carries no words'); assert.ok(!JSON.stringify(k).includes('daughter') && !k.images && !k.views, 'kept copy: no photos list, no words');
+    assert.equal(keptJob(gpuJob({ ...b, private: false }, 'n')).app_build.instruction, job.instruction, 'ordinary builds keep everything as before');
+  } finally { fake.close(); delete process.env.ANTHROPIC_API_KEY; delete process.env.ANTHROPIC_BASE_URL; }
+});

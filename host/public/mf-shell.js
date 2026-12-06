@@ -13,6 +13,7 @@
     { href: '/models/', label: 'Models', icon: '◆' },
     { href: '/workbench/', label: 'Workbench', icon: '▦' },
     { href: '/uploads/', label: 'Uploads', icon: '⇧' },
+    { href: '/capture/', label: 'Capture', icon: '◎' },
     { href: '/sounds/', label: 'Sounds', icon: '♪' },
     { href: '/status/', label: 'Status', icon: '✓' }
   ];

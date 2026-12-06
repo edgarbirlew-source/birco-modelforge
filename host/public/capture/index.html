@@ -1,0 +1,173 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Capture · ModelForge</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="theme-color" content="#0F2437">
+<style>
+:root{--bg:var(--mf-bg,#e9edf2);--panel:var(--mf-surface,#fff);--ink:var(--mf-ink,#0f1d2e);--mute:var(--mf-muted,#566579);--line:var(--mf-line,#d3dae4);--accent:var(--mf-accent,#e8590c);--ok:#1d7a4c;--bad:#c42b2b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:var(--mf-bg,#0a131e);--panel:var(--mf-surface,#111d2b);--ink:var(--mf-ink,#e3eaf3);--mute:var(--mf-muted,#93a3b8);--line:var(--mf-line,#253850);--accent:var(--mf-accent,#ff7a2e);--ok:#4cc38a;--bad:#ff6b6b}}
+:root[data-theme="dark"]{--bg:var(--mf-bg,#0a131e);--panel:var(--mf-surface,#111d2b);--ink:var(--mf-ink,#e3eaf3);--mute:var(--mf-muted,#93a3b8);--line:var(--mf-line,#253850);--accent:var(--mf-accent,#ff7a2e);--ok:#4cc38a;--bad:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:12px max(12px,env(safe-area-inset-left,0px)) 40px}
+h1{font-size:22px;margin:4px 0}.sub{color:var(--mute);margin:0 0 12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:12px}
+button,select,input[type=text]{font:inherit;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px}
+button{cursor:pointer}button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button[disabled]{opacity:.5}input[type=text]{width:100%}
+.lbl{display:block;margin-top:10px;font-weight:600}
+.cam{position:relative;background:#000;border-radius:6px;overflow:hidden;aspect-ratio:3/4;max-height:70vh;margin:0 auto}
+.cam video{width:100%;height:100%;object-fit:cover;display:block}
+.cam canvas#ring{position:absolute;right:8px;top:8px;width:116px;height:116px}
+.cam .hud{position:absolute;left:8px;top:8px;right:132px;color:#fff;font-size:13px;text-shadow:0 1px 2px #000}
+.cam .tip{position:absolute;left:0;right:0;bottom:84px;text-align:center;color:#fff;font-weight:600;text-shadow:0 1px 3px #000;padding:0 10px}
+.cam .bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;justify-content:center;align-items:center;padding:12px;background:linear-gradient(transparent,#0009)}
+.cam .bar .shutter{width:64px;height:64px;border-radius:50%!important;border:4px solid #fff;background:var(--accent);padding:0;flex:none}
+.cam .bar button:not(.shutter){background:#0008;color:#fff;border-color:#fff6;font-size:13px;padding:8px 10px}
+.cam .bar button.on{background:var(--accent);border-color:var(--accent)}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .15s}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.strip{display:flex;gap:4px;overflow-x:auto;margin-top:8px}.strip img{height:54px;border-radius:4px;flex:none}
+#msg{font-size:14px;margin-top:8px}.good{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--accent)}
+ol{margin:6px 0 0;padding-left:20px}li{margin:2px 0}
+a.go{display:block;background:var(--accent);color:#fff;font-weight:600;text-align:center;margin-top:10px;padding:12px;border-radius:6px;text-decoration:none}
+</style></head><body>
+<div class="wrap">
+<h1>Capture</h1>
+<p class="sub">Walk around a person or a thing with your phone. ModelForge takes the photos for you as you go, keeps only sharp ones, then builds the 3D model on its own GPU builder. Photos stay private on the ModelForge server; they are never sent to Claude, Gemini or OpenAI.</p>
+
+<div class="card" id="setup">
+<label class="lbl" for="mode" style="margin-top:0">What are you capturing?</label>
+<select id="mode"><option value="person">A person (avatar)</option><option value="object">An object</option><option value="vehicle">A vehicle</option><option value="scene">A place or scenery</option></select>
+<label class="lbl" for="subject">Who or what is it?</label>
+<input id="subject" type="text" maxlength="160" placeholder="e.g. my daughter, 9 years old">
+<div id="tips" class="sub" style="margin:10px 0 0"></div>
+<div class="row"><button class="primary" id="start" type="button">Start the camera</button></div>
+</div>
+
+<div class="card" id="shoot" hidden>
+<div class="cam" id="cam"><video id="video" playsinline muted autoplay></video><canvas id="ring" width="232" height="232"></canvas>
+<div class="hud" id="hud"></div><div class="tip" id="tip"></div><div class="flash" id="flash"></div>
+<div class="bar"><button id="lock" type="button">Lock focus and light</button><button class="shutter" id="snap" type="button" aria-label="Take a photo"></button><button id="auto" type="button" class="on">Auto</button></div></div>
+<div class="strip" id="strip"></div>
+<div id="msg"></div>
+<div class="row"><button class="primary" id="build" type="button" disabled>Build the 3D model</button><button id="again" type="button">Start over</button></div>
+<small class="sub" id="note" style="display:block;margin-top:6px"></small>
+<div id="done"></div>
+</div>
+</div>
+<script type="module">
+import { aim, rel, gap, sharpness, greyOf, differ, coverage, wanted, pickViews, ringOf } from './capture-core.mjs';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const MODES = {
+  person: { step: 10, target: 48, tips: ['Even light (shade or indoors by a window), no flash. A plain background helps.', 'They stand still with arms a little away from the body and look straight ahead. Keep the whole body in the picture, head to feet.', 'Start in front of them. Walk slowly all the way round at chest height, then once more holding the phone up high and pointing down a little.', 'ModelForge takes a photo every 10 degrees by itself. It takes about a minute; they must not turn or move.'] },
+  object: { step: 10, target: 48, tips: ['Put it on a table with a patterned cloth or newspaper under it. Even light, no flash.', 'Walk round once at its height and once from above. Never move the object.'] },
+  vehicle: { step: 8, target: 60, tips: ['Overcast light is best; avoid strong reflections. Stand 2 to 3 m away so the whole vehicle fits.', 'Start at the front. Walk all the way round, then once more holding the phone high.'] },
+  scene: { step: 8, target: 60, tips: ['Stand in one place and turn slowly, then move a step and repeat; or walk round the outside.', 'Overlap each photo by most of the last one.'] },
+};
+let stream, track, frames = [], session, base = null, last = null, steadyAt = 0, orient = null, auto = true, busy = false, uploads = [], upq = Promise.resolve(), lastThumb = null, compass = false;
+const say = (t, c = '') => { $('msg').className = c; $('msg').textContent = t; };
+function tips() { const m = MODES[$('mode').value]; $('tips').innerHTML = '<ol>' + m.tips.map(t => '<li>' + esc(t) + '</li>').join('') + '</ol>'; $('subject').placeholder = { person: 'e.g. my daughter, 9 years old', object: 'e.g. a hay bale', vehicle: 'e.g. my 2004 F-350', scene: 'e.g. the barn by the creek' }[$('mode').value]; }
+$('mode').onchange = tips; tips();
+
+window.addEventListener('deviceorientation', e => { const a = aim(e.alpha, e.beta, e.gamma); if (a) { orient = a; compass = true; } });
+window.addEventListener('devicemotion', e => { const r = e.rotationRate; if (r && Math.hypot(r.alpha || 0, r.beta || 0, r.gamma || 0) > 30) steadyAt = performance.now(); });
+
+$('start').onclick = async () => {
+  try {
+    const DOE = window.DeviceOrientationEvent; if (typeof DOE?.requestPermission === 'function') await DOE.requestPermission().catch(() => {});
+    stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 3840 }, height: { ideal: 2160 } } });
+    track = stream.getVideoTracks()[0]; $('video').srcObject = stream; await $('video').play();
+    session = 'cap-' + new Date().toISOString().replace(/[^0-9]/g, '').slice(0, 14) + '-' + Math.random().toString(36).slice(2, 6);
+    frames = []; uploads = []; base = null; $('strip').innerHTML = ''; $('done').innerHTML = '';
+    $('setup').hidden = true; $('shoot').hidden = false;
+    const s = track.getSettings(); $('note').textContent = `Camera ${s.width}x${s.height}. ` + (compass ? '' : 'Waiting for the compass…');
+    requestAnimationFrame(loop);
+  } catch (e) { alert('The camera did not start: ' + (e.message || e) + '. Allow camera access for ModelForge and try again.'); }
+};
+$('again').onclick = () => { stream?.getTracks().forEach(t => t.stop()); $('shoot').hidden = true; $('setup').hidden = false; };
+$('auto').onclick = () => { auto = !auto; $('auto').classList.toggle('on', auto); };
+$('lock').onclick = async () => {   // hold focus, exposure and white balance where the phone allows it (Android Chrome does on most phones)
+  const caps = track.getCapabilities?.() || {}, s = track.getSettings(), got = [];
+  const tryC = async (name, c) => { try { await track.applyConstraints({ advanced: [c] }); got.push(name); } catch {} };
+  if ((caps.focusMode || []).includes('manual') && s.focusDistance != null) await tryC('focus', { focusMode: 'manual', focusDistance: s.focusDistance });
+  else if ((caps.focusMode || []).includes('single-shot')) await tryC('focus', { focusMode: 'single-shot' });
+  if ((caps.exposureMode || []).includes('manual') && s.exposureTime != null) await tryC('light', { exposureMode: 'manual', exposureTime: s.exposureTime, ...(s.iso ? { iso: s.iso } : {}) });
+  if ((caps.whiteBalanceMode || []).includes('manual') && s.colorTemperature) await tryC('colour', { whiteBalanceMode: 'manual', colorTemperature: s.colorTemperature });
+  $('lock').classList.toggle('on', got.length > 0); $('lock').textContent = got.length ? 'Locked: ' + got.join(', ') : 'This phone does not lock';
+};
+
+const small = document.createElement('canvas'), sctx = small.getContext('2d', { willReadFrequently: true });
+function measure(src, w, h) {   // sharpness on a 480-px copy, plus a 24x18 thumbnail for repeat checks
+  const sw = 480, sh = Math.round(480 * h / w); small.width = sw; small.height = sh; sctx.drawImage(src, 0, 0, sw, sh);
+  const g = greyOf(sctx.getImageData(0, 0, sw, sh).data, sw, sh), sharp = sharpness(g, sw, sh);
+  small.width = 24; small.height = 18; sctx.drawImage(src, 0, 0, 24, 18); const t = greyOf(sctx.getImageData(0, 0, 24, 18).data, 24, 18);
+  return { sharp, thumb: t };
+}
+function ring() {
+  const c = $('ring').getContext('2d'), W = 232, cx = W / 2, cov = coverage(frames);
+  c.clearRect(0, 0, W, W); c.fillStyle = '#0007'; c.beginPath(); c.arc(cx, cx, cx, 0, 7); c.fill();
+  [[0, 100, 22], [1, 66, 18]].forEach(([r, rad, wd]) => cov.rings[r].forEach((n, i) => { c.strokeStyle = n ? '#4cc38a' : '#ffffff33'; c.lineWidth = wd; c.beginPath(); c.arc(cx, cx, rad, (i * 10 - 90) * Math.PI / 180, ((i + 1) * 10 - 91) * Math.PI / 180); c.stroke(); }));
+  if (base != null && orient) { const a = (rel(orient.heading, base) - 90) * Math.PI / 180; c.fillStyle = '#ff7a2e'; c.beginPath(); c.arc(cx + 100 * Math.cos(a), cx + 100 * Math.sin(a), 12, 0, 7); c.fill(); }
+  c.fillStyle = '#fff'; c.font = 'bold 26px sans-serif'; c.textAlign = 'center'; c.fillText(frames.length, cx, cx + 9);
+  return cov;
+}
+async function take(why) {
+  if (busy) return; busy = true;
+  try {
+    const v = $('video'), w = v.videoWidth, h = v.videoHeight; if (!w) return;
+    const full = document.createElement('canvas'); full.width = w; full.height = h; full.getContext('2d').drawImage(v, 0, 0, w, h);
+    const m = measure(full, w, h);
+    const med = frames.length ? frames.map(f => f.sharp).sort((a, b) => a - b)[Math.floor(frames.length / 2)] : 0;
+    if (why === 'auto' && med && m.sharp < med * 0.55) { $('tip').textContent = 'Blurry: hold still a moment'; return; }
+    if (lastThumb && differ(m.thumb, lastThumb) < 2.5 && why === 'auto') return;   // the same picture again
+    lastThumb = m.thumb;
+    if (base == null) base = orient ? orient.heading : 0;
+    const f = { i: frames.length, rel: compass && orient ? rel(orient.heading, base) : NaN, pitch: orient ? orient.pitch : 0, sharp: m.sharp, w, h };
+    const blob = await new Promise(ok => full.toBlob(ok, 'image/jpeg', 0.92));
+    frames.push(f); $('flash').style.opacity = .5; setTimeout(() => $('flash').style.opacity = 0, 120);
+    const img = new Image(); img.src = URL.createObjectURL(blob); $('strip').prepend(img);
+    const name = `${session}_${String(f.i).padStart(3, '0')}.jpg`;
+    upq = upq.then(() => put(blob, name, f)).then(r => { f.upload = r.name; }).catch(e => { f.error = e.message; say('A photo did not upload: ' + e.message, 'bad'); });
+  } finally { busy = false; }
+}
+function put(blob, name, f) { return new Promise((ok, bad) => { const x = new XMLHttpRequest(); x.open('POST', '/api/uploads');
+  x.setRequestHeader('X-MF', '1'); x.setRequestHeader('X-Private', '1'); x.setRequestHeader('X-Filename', encodeURIComponent(name)); x.setRequestHeader('Content-Type', 'image/jpeg');
+  x.setRequestHeader('X-Note', encodeURIComponent(`Capture ${session} (private): ${$('subject').value.trim()}`.slice(0, 300)));
+  x.setRequestHeader('X-Capture', encodeURIComponent(JSON.stringify({ session, i: f.i, heading: Number.isFinite(f.rel) ? f.rel : null, pitch: f.pitch, sharp: f.sharp })));
+  x.onload = () => { let r = {}; try { r = JSON.parse(x.responseText); } catch {} x.status === 200 ? ok(r) : x.status === 401 ? (location.href = '/login') : bad(new Error(r.error || 'error ' + x.status)); };
+  x.onerror = () => bad(new Error('network error')); x.send(blob); }); }
+
+function loop() {
+  if ($('shoot').hidden) return;
+  const m = MODES[$('mode').value], cov = ring();
+  const r = orient && base != null ? rel(orient.heading, base) : null;
+  $('hud').innerHTML = `${frames.length} photos · round ${Math.round(cov.level * 100)}%, from above ${Math.round(cov.high * 100)}%` + (orient ? ` · ${orient.pitch > 0 ? 'up' : 'down'} ${Math.abs(Math.round(orient.pitch))}°` : ' · no compass on this device: walk round at an even pace, one photo every 1.5 s');
+  if (!frames.length) $('tip').textContent = 'Stand in front, then tap the orange button to start';
+  else if (cov.level < 0.9) $('tip').textContent = 'Walk slowly round at chest height';
+  else if (cov.high < 0.6) $('tip').textContent = 'Now go round again holding the phone higher, pointing down a little';
+  else $('tip').textContent = 'That is enough. Tap Build the 3D model';
+  if (auto && frames.length && orient && compass && performance.now() - steadyAt > 250 && wanted(frames, r, orient.pitch, m.step)) take('auto');
+  if (auto && frames.length && !compass && performance.now() - (loop.t || 0) > 1500) { loop.t = performance.now(); take('auto'); }   // no compass (desktop): one every 1.5 s
+  $('build').disabled = frames.length < 4;
+  requestAnimationFrame(loop);
+}
+$('snap').onclick = () => take('tap');
+
+$('build').onclick = async () => {
+  $('build').disabled = true; say('Finishing the uploads…');
+  await upq;
+  const ok = frames.filter(f => f.upload), views = pickViews(ok);
+  const names = [], labels = [];
+  for (const [view, i] of Object.entries(views)) { names.push(ok[i].upload); labels.push(view); }
+  if (names.length < 2) { say('Not enough of the way round yet: walk all the way round so ModelForge has the front, both sides and the back.', 'bad'); $('build').disabled = false; return; }
+  const mode = $('mode').value, subject = $('subject').value.trim() || { person: 'a person', object: 'an object', vehicle: 'a vehicle', scene: 'a scene' }[mode];
+  const instruction = (mode === 'person' ? 'make a full-body avatar of ' : 'make ') + subject;
+  try {
+    const r = await fetch('/api/builds', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-MF': '1' }, body: JSON.stringify({ instruction, uploads: names, labels, private: true, faces: 300000,
+      category: mode === 'person' ? 'People' : undefined, rig: mode === 'person' ? 'humanoid' : undefined, capture: { session, frames: ok.length } }) });
+    const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || 'could not start the build');
+    say(`Build started from the ${labels.join(', ')} views (${ok.length} photos kept). It usually takes 15 to 40 minutes.`, 'good');
+    $('done').innerHTML = `<a class="go" href="/uploads/">Follow it under Builds</a><p class="sub" style="margin-top:6px">When it is ready it opens at <a href="/workbench/?model=job-${encodeURIComponent(d.job.id)}">the Workbench</a>. All ${ok.length} photos are kept privately for a finer photogrammetry build later.</p>`;
+    stream?.getTracks().forEach(t => t.stop());
+  } catch (e) { say('Stopped: ' + e.message, 'bad'); $('build').disabled = false; }
+};
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+</script><script src="/mf-shell.js?v=20261128" defer></script></body></html>
