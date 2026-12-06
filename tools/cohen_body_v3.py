@@ -39,6 +39,10 @@ def kid_mesh(age=12.0, slim=0.35):
     for nm, w in [('caucasian-male-child.target', c), ('caucasian-male-young.target', y),
                   ('universal-male-child-averagemuscle-minweight.target', c * slim), ('universal-male-young-averagemuscle-minweight.target', y * slim)]:
         i, d = _target(nm); V[i] += w * d
+    mus = float(os.environ.get('V2_MUSCLE', '0'))   # v3 round 9: fuller arms/shoulders (reviewers: thin arms, narrow shoulders)
+    if mus:
+        for nm, w in [('universal-male-child-maxmuscle-averageweight.target', c * mus), ('universal-male-young-maxmuscle-averageweight.target', y * mus)]:
+            i, d = _target(nm); V[i] += w * d
     return V, G
 
 def jpos(V, G, n): return V[np.unique(sum(G['joint-' + n], []))].mean(0)
@@ -271,6 +275,11 @@ def run(J, B, acc, add, nF, NECK, HAIR_NODE, HEAD_NODE, ji, **kw):
     src = np.array(src); dst = np.array(dst)
     rbf = RBFInterpolator(src, dst - src, kernel='thin_plate_spline', smoothing=0.0)
     P = P + rbf(P)
+    trap = float(os.environ.get('V3_TRAP', '0'))   # round 9: the slope from neck to shoulder lifted (reviewers: sloped shoulders, long neck)
+    if trap:
+        ys = sh_c[1]; ax = np.abs(P[:, 0] - sh_c[0])
+        def _ss(a, b, x): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
+        P[:, 1] += trap * _ss(0.03, 0.075, ax) * _ss(0.21, 0.13, ax) * _ss(ys - 0.10, ys - 0.02, P[:, 1]) * _ss(ys + 0.10, ys + 0.035, P[:, 1])
     # --- 3. weights: MakeHuman's own, onto his bones ---
     W = np.zeros((len(V), len(names)))
     mw = json.load(open(os.path.join(MH_DIR, 'default_weights.mhw')))['weights']

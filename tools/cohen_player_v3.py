@@ -5,6 +5,7 @@ cohen_talk_v3.glb, unpacked). This step dresses him as a basketball player and f
   - red jersey with white trim, red shorts with white side stripes and hem, white sneakers with laces and a red heel tab
   - his hair lifted to the golden blond of his photos
   - one self-contained GLB (no file outside it), packed with meshopt.
+Round 9 input: COHEN_V3=1 MESHOPT=0 V2_SLIM=0 V2_MUSCLE=0.6 V3_TRAP=0.03 (fuller arms, squarer shoulders).
 Run: python3 tools/cohen_player_v3.py <cohen_talk_v3 unpacked.glb> <out.glb>   (EAR_OBJ = MakeHuman base.obj)"""
 import os, sys, subprocess, numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
@@ -121,6 +122,46 @@ if EAR_OBJ:
             hp['indices'] = g.add(K.reshape(-1).astype(np.uint32))
 
 
+    # round 9: the skin round each new ear was one flat colour with a hard edge and a seam in front of the ear (all three
+    # reviewers). Fill it from the face skin around it (harmonic fill on the head mesh: no edge, no seam) and give it the
+    # face's fine mottling so it is not a flat decal.
+    if env('EAR_BLEND', '1') == '1':
+        Fh = F2; Wh, dh = adj(Fh, len(P2)); Ch = C2[:, :3].astype(np.float64).copy()
+        _, nb_ = cKDTree(P2).query(P2, 12); var_ = Ch[nb_].std(1).sum(1)
+        # neighbours in space, not along the mesh: the face paint and the ear patch meet at a seam with split points
+        ri = np.repeat(np.arange(len(P2)), 11); ci = nb_[:, 1:].ravel()
+        Wh = sp.csr_matrix((np.ones(len(ri)), (ri, ci)), shape=(len(P2), len(P2))); Wh = ((Wh + Wh.T) > 0).astype(float); dh = np.asarray(Wh.sum(1)).ravel()
+        Lh = Ch.mean(1); front = (np.abs(P2[:, 0]) < 0.04) & (P2[:, 2] > 0.05)
+        Lmed = np.median(Lh[front]); zone = np.zeros(len(P2), bool)
+        for r in rep:
+            cy, cz = r['centre_yz']
+            sd_ = (np.sign(P2[:, 0]) == r['side']) & (np.abs(P2[:, 0]) > float(env('EAR_BLEND_X', '0.045')))
+            inz = sd_ & (P2[:, 1] > cy - float(env('EAR_BLEND_DN', '0.075'))) & (P2[:, 1] < cy + float(env('EAR_BLEND_UP', '0.06'))) & (np.abs(P2[:, 2] - cz) < 0.075)
+            zone |= inz & ((var_ < float(env('EAR_BLEND_VAR', '0.0035'))) | (Lh < 0.8 * Lmed) | (np.arange(len(P2)) >= n0))
+        # the zone grows one ring so the old hard edge itself is refilled
+        for _ in range(int(env('EAR_BLEND_GROW', '6'))): zone = zone | (((Wh @ zone.astype(float)) > 0) & (np.abs(P2[:, 0]) > 0.04))
+        X = Ch.copy()
+        for _ in range(int(env('EAR_BLEND_ITERS', '600'))): X[zone] = ((Wh @ X) / dh[:, None])[zone]
+        # fine mottling like the photo skin (low-pass noise on the mesh), strongest inside the zone
+        rng = np.random.default_rng(9); nz = rng.normal(0, 1, len(P2))
+        for _ in range(int(env('EAR_BLEND_NSM', '12'))): nz = 0.5 * nz + 0.5 * (Wh @ nz) / dh
+        nz = nz / max(nz[zone].std(), 1e-6) * float(env('EAR_BLEND_NOISE', '0.035'))
+        dep = zone.astype(float)
+        for _ in range(8): dep = np.where(zone, 0.5 * dep + 0.5 * (Wh @ dep) / dh, 0)
+        X = np.where(zone[:, None], X * (1 + (nz * np.clip(dep * 2, 0, 1))[:, None]), Ch)
+        # the ear itself keeps its painted shading (its detail over its own smooth colour) on the new base colour
+        Cs_ = Ch.copy()
+        for _ in range(40): Cs_ = 0.5 * Cs_ + 0.5 * (Wh @ Cs_) / dh[:, None]
+        er = np.zeros(len(P2))
+        for r in rep:
+            cy, cz = r['centre_yz']; d = np.hypot(P2[:, 1] - cy, P2[:, 2] - cz)
+            er = np.maximum(er, ((np.sign(P2[:, 0]) == r['side']) & (np.abs(P2[:, 0]) > 0.055)) * sstep(float(env('EAR_KEEP_R', '0.034')), 0.026, d))
+        det = np.clip(Ch / np.maximum(Cs_, 1e-4), 0.4, 1.6)
+        X = X * (1 - er[:, None]) + X * det * er[:, None]
+        C2 = np.c_[X, C2[:, 3:]] if C2.shape[1] > 3 else X
+        A['COLOR_0'] = g.add(np.clip(C2, 0, 1).astype(np.float32)); print('ears: skin round the ears refilled from the face,', int(zone.sum()), 'points')
+
+
 def prims(name): return g.J['meshes'][g.J['nodes'][g.node(name)]['mesh']]['primitives']
 def geo(pr):
     P = g.get(pr['attributes']['POSITION']); F = g.get(pr['indices']).reshape(-1, 3).astype(np.int64); return P, F
@@ -149,6 +190,23 @@ def subdivide(name, levels=1):
         NF = np.concatenate([np.stack([F[:, 0], m01, m20], 1), np.stack([m01, F[:, 1], m12], 1), np.stack([m20, m12, F[:, 2]], 1), np.stack([m01, m12, m20], 1)])
         pr['indices'] = g.add(NF.reshape(-1).astype(np.uint32))
 for nm, lv in zip(('top__tank', 'bottoms__shorts'), env('CLOTH_SUBDIV', '2,1').split(',')): subdivide(nm, int(lv))   # (under 500k triangles in all)
+def crisp(name, gv, labels=()):
+    """round 9 (reviewers: fuzzy trim): split the garment along gv = 0 with the cut points doubled, so a colour can change
+    exactly on that line instead of across a triangle. Returns positions, faces, colours, labels and side (gv >= 0)."""
+    pr = g.prim(name); A = pr['attributes']; P, F = geo(pr); N = g.get(A['NORMAL']); C0 = g.get(A['COLOR_0'])[:, :3]
+    gv = np.where(gv == 0, 1e-7, gv); n0 = len(P); L = [np.asarray(l, float)[:, None] for l in labels]
+    from cohen_body_v3 import clip
+    Pa, Fa, Aa = clip(P, F, gv, [N, C0] + L, keep=True); Pb, Fb, Ab = clip(P, F, -gv, [N, C0] + L, keep=True)
+    nA = len(Pa); Fb = np.where(Fb >= n0, Fb - n0 + nA, Fb)
+    Pm = np.vstack([Pa, Pb[n0:]]); Am = [np.vstack([a, b[n0:]]) for a, b in zip(Aa, Ab)]; Fm = np.vstack([Fa, Fb])
+    side = np.r_[gv >= 0, np.ones(nA - n0, bool), np.zeros(len(Pb) - n0, bool)]
+    nn = cKDTree(P).query(Pm[n0:])[1]; JT = g.raw(A['JOINTS_0']); WT = g.raw(A['WEIGHTS_0'])
+    Nm = Am[0] / np.maximum(np.linalg.norm(Am[0], axis=1, keepdims=True), 1e-9)
+    A['POSITION'] = g.add(Pm.astype(np.float32)); A['NORMAL'] = g.add(Nm.astype(np.float32)); A['COLOR_0'] = g.add(Am[1].astype(np.float32))
+    A['JOINTS_0'] = g.add(np.vstack([JT, JT[nn]])); A['WEIGHTS_0'] = g.add(np.vstack([WT, WT[nn]]), normalized=g.J['accessors'][A['WEIGHTS_0']].get('normalized', False))
+    for k in [k for k in A if k.startswith('TEXCOORD')]: del A[k]
+    pr['indices'] = g.add(Fm.reshape(-1).astype(np.uint32))
+    return Pm, Fm, Am[1], [a[:, 0] for a in Am[2:]], side
 RED = lin([int(v) for v in env('JERSEY', '140,22,32').split(',')]); WHITE = lin([236, 236, 232]); TRIM = float(env('TRIM_W', '0.011'))
 
 # 2. jersey: red with white trim round the neck and arm holes (the tank's own shading kept)
@@ -156,9 +214,14 @@ pr = g.prim('top__tank'); P, F = geo(pr); C0 = g.get(pr['attributes']['COLOR_0']
 shade = np.clip(C0.mean(1) / np.median(C0.mean(1)), 0.8, 1.12)[:, None]
 bd = loops(F); top_b = bd[P[bd, 1] > 1.0]
 dtrim = cKDTree(P[top_b]).query(P)[0]
-t = sstep(TRIM, TRIM - 0.0012, dtrim)[:, None]
-C = (RED * (1 - t) + WHITE * t) * shade
-setc('top__tank', soften(C, F, dtrim < TRIM + 0.004, 1))
+if env('CRISP', '1') == '1':
+    P, F, C0, _, side = crisp('top__tank', dtrim - TRIM)
+    shade = np.clip(C0.mean(1) / np.median(C0.mean(1)), 0.8, 1.12)[:, None]
+    setc('top__tank', np.where(side[:, None], RED, WHITE) * shade)
+else:
+    t = sstep(TRIM, TRIM - 0.0012, dtrim)[:, None]
+    C = (RED * (1 - t) + WHITE * t) * shade
+    setc('top__tank', soften(C, F, dtrim < TRIM + 0.004, 1))
 
 # 3. shorts: red, white stripe down each outer side and a white hem
 pr = g.prim('bottoms__shorts'); P, F = geo(pr); C0 = g.get(pr['attributes']['COLOR_0'])
@@ -172,10 +235,26 @@ for sd in (1, -1):
     cx, cz = np.median(P[m, 0]), np.median(P[m, 2])
     side = (np.sign(P[:, 0]) == sd) & (P[:, 1] < 0.70)
     stripe = np.maximum(stripe, side * sstep(0.017, 0.012, np.abs(P[:, 2] - cz)) * sstep(0.0, 0.02, (P[:, 0] - cx) * sd))
-t = np.maximum(sstep(TRIM + 0.003, TRIM, dh), stripe)[:, None]
-C = (RED * (1 - t) + WHITE * t) * shade
-waist = P[:, 1] > P[:, 1].max() - 0.03; C[waist] *= 0.8
-setc('bottoms__shorts', soften(C, F, (dh < TRIM + 0.006) | (stripe > 0.02) | (np.abs(P[:, 1] - (P[:, 1].max() - 0.03)) < 0.006)))
+if env('CRISP', '1') == '1':
+    ymax = P[:, 1].max()
+    P, F, C0, _, s1 = crisp('bottoms__shorts', dh - (TRIM + 0.0015))
+    sf = np.full(len(P), 1.0)   # the stripe: positive outside it
+    for sd in (1, -1):
+        m = (np.sign(P[:, 0]) == sd) & (P[:, 1] < 0.62)
+        if not m.any(): continue
+        cx, cz = np.median(P[m, 0]), np.median(P[m, 2]); side_ = (np.sign(P[:, 0]) == sd) & (P[:, 1] < 0.70) & ((P[:, 0] - cx) * sd > 0.0)
+        sf = np.where(side_, np.minimum(sf, np.abs(P[:, 2] - cz) - 0.0145), sf)
+    P, F, C0, (l1,), s2 = crisp('bottoms__shorts', sf, [s1.astype(float)])
+    shade = np.clip(C0.mean(1) / np.median(C0.mean(1)), 0.85, 1.1)[:, None]
+    white = (l1 < 0.5) | ~s2
+    C = np.where(white[:, None], WHITE, RED) * shade
+    waist = P[:, 1] > ymax - 0.03; C[waist & ~white] *= 0.8
+    setc('bottoms__shorts', C)
+else:
+    t = np.maximum(sstep(TRIM + 0.003, TRIM, dh), stripe)[:, None]
+    C = (RED * (1 - t) + WHITE * t) * shade
+    waist = P[:, 1] > P[:, 1].max() - 0.03; C[waist] *= 0.8
+    setc('bottoms__shorts', soften(C, F, (dh < TRIM + 0.006) | (stripe > 0.02) | (np.abs(P[:, 1] - (P[:, 1].max() - 0.03)) < 0.006)))
 
 # 4. sneakers: white leather upper, grey lace panel, red heel tab, dark collar lining; light sole
 mats = g.J['materials']
@@ -306,8 +385,22 @@ for hp in prims('hair__own'):
         Fh = g.get(hp['indices']).reshape(-1, 3).astype(np.int64); Wq, dq = adj(Fh, len(Hc)); L0 = Hc.mean(1); Ls = L0.copy()
         for _ in range(int(env('HAIR_EVEN_ITERS', '300'))): Ls = 0.5 * Ls + 0.5 * (Wq @ Ls) / dq
         hairish = Hc[:, 1] / np.maximum(Hc[:, 0], 1e-4) >= 0.55
-        tgt = np.median(Ls[hairish]); k_ = np.clip(tgt / np.maximum(Ls, 1e-4), 0.7, 1.8) ** float(env('HAIR_EVEN_POW', '0.8'))
+        tgt = np.median(Ls[hairish]); k_ = np.clip(tgt / np.maximum(Ls, 1e-4), 0.7, 1.8) ** float(env('HAIR_EVEN_POW', '1.0'))
         Hc = np.where(hairish[:, None], Hc * k_[:, None], Hc)
+    if len(Hc) > 1000 and float(env('HAIR_CONTRAST', '0.5')) < 1:   # round 9: the dark scan streaks read as muddy; even them out
+        hairish = Hc[:, 1] / np.maximum(Hc[:, 0], 1e-4) >= 0.55; L1 = Hc.mean(1); Lm = np.median(L1[hairish])
+        kc = (Lm + (L1 - Lm) * float(env('HAIR_CONTRAST', '0.5'))) / np.maximum(L1, 1e-4)
+        Hc = np.where(hairish[:, None], Hc * kc[:, None], Hc)
+    if len(Hc) > 1000 and env('HAIR_SHAPE', '1') == '1':   # round 9: crown lumps smoothed, and a little more volume (not a tight cap)
+        Ph = g.get(hp['attributes']['POSITION']).astype(np.float64); Fh = g.get(hp['indices']).reshape(-1, 3).astype(np.int64)
+        Wq, dq = adj(Fh, len(Ph)); bnd = np.zeros(len(Ph)); bnd[loops(Fh)] = 1
+        inner = 1 - bnd
+        for _ in range(int(env('HAIR_EDGE_FADE', '25'))): inner = np.where(bnd > 0, 0, 0.5 * inner + 0.5 * (Wq @ inner) / dq)
+        inner = np.clip(inner / max(np.percentile(inner, 60), 1e-6), 0, 1)
+        top = sstep(1.44, 1.48, Ph[:, 1]) * inner; Q = Ph.copy()
+        for _ in range(int(env('HAIR_CROWN_ITERS', '20'))): Q = Q + (0.5 * top)[:, None] * ((Wq @ Q) / dq[:, None] - Q)
+        Nh = vnorm(Q, Fh); Q = Q + Nh * (float(env('HAIR_PUFF', '0')) * inner)[:, None]
+        hp['attributes']['POSITION'] = g.add(Q.astype(np.float32))
     Hn = Hc * HG; Hn = Hn / (1 + 0.35 * np.maximum(Hn.max(1, keepdims=True) - 0.6, 0))
     Hn = np.clip(Hn, 0, 1) ** float(env('HAIR_GAMMA', '0.8'))   # lift the dark strands (reviewers: muddy brown at the back and left)
     # skin-painted points of the hair layer (fringe edge, round the ears) take the skin lift, not the hair one
@@ -323,7 +416,8 @@ for nm in ('head__v7_ears13_talk', 'body__kid', 'body__kidhead', 'hands__base', 
     try: ps_ = prims(nm)
     except StopIteration: continue
     for q in ps_:
-        if 'COLOR_0' in q['attributes']: q['attributes']['COLOR_0'] = g.add(np.clip(g.get(q['attributes']['COLOR_0'])[:, :3] * SG, 0, 1).astype(np.float32))
+        wm = np.array([float(v) for v in env('BODY_WARM', '1,1,1').split(',')]) if nm in ('body__kid', 'body__kidhead', 'body__neck_smooth') else 1   # round 9: body a touch less grey-mauve than the face
+        if 'COLOR_0' in q['attributes']: q['attributes']['COLOR_0'] = g.add(np.clip(g.get(q['attributes']['COLOR_0'])[:, :3] * SG * wm, 0, 1).astype(np.float32))
 
 # 7. the Idle pose (arms at his sides) becomes the rest pose: reviewers and the viewer's still shots see him standing
 # naturally, not in the A-pose the rig was built in. Every move sets the bones absolutely, so the moves are unchanged.
