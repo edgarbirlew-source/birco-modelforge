@@ -54,9 +54,9 @@ def build_hair(P, F, clip):
     KY = [float(v) for v in env('HL_Y', '0.005,0.007,0.005,-0.004,-0.012,-0.015,-0.034,-0.058,-0.078,-0.086,-0.089').split(',')]
     def field(X):
         azs = np.degrees(np.arctan2(X[:, 0] - c[0], X[:, 2] - c[2])); az = np.abs(azs)
-        yh = c[1] + np.interp(az, KA, KY)
+        yh = c[1] + np.interp(az, KA, KY) - float(env('HL_SWEEP', '0.008')) * sstep(-15, 25, azs) * sstep(70, 35, azs)   # the fringe swept lower to one side
         # clumped tips along the edge: long over the forehead (fringe), short over the ears, medium at the nape
-        amp = np.interp(az, [0, 35, 55, 80, 110, 140, 180], [float(env('HL_TIP_F', '0.010')), 0.009, 0.004, 0.003, 0.003, 0.005, 0.006])
+        amp = np.interp(az, [0, 35, 55, 80, 110, 140, 180], [float(env('HL_TIP_F', '0.006')), 0.005, 0.003, 0.002, 0.002, 0.003, 0.004])
         ph = np.radians(azs) * float(env('HL_TIP_N', '52'))
         tip = amp * (np.maximum(np.sin(ph), 0) ** 2 * 0.7 + np.maximum(np.sin(ph * 0.53 + 1.3), 0) ** 3 * 0.3)
         return X[:, 1] - (yh - tip), az
@@ -79,7 +79,7 @@ def build_hair(P, F, clip):
     e = cKDTree(Pc[bv]).query(Pc)[0]
     # thickness: fuller on top, thin over the ears, tapering to the edge
     y = Pc[:, 1]
-    T0 = (float(env('HAIR_T_SIDE', '0.010')) + float(env('HAIR_T_TOP', '0.016')) * sstep(c[1] + 0.03, c[1] + 0.085, y)
+    T0 = (float(env('HAIR_T_SIDE', '0.010')) + float(env('HAIR_T_TOP', '0.011')) * sstep(c[1] + 0.03, c[1] + 0.085, y)
           + float(env('HAIR_T_BACK', '0.006')) * sstep(110, 160, AZc) * sstep(c[1] - 0.09, c[1] - 0.02, y)
           + float(env('HAIR_T_FRONT', '0.006')) * sstep(50, 15, AZc))
     TE = float(env('HAIR_T_EDGE', '0.0015'))
@@ -96,7 +96,7 @@ def build_hair(P, F, clip):
         return kn[i0 % nk] * (1 - w) + kn[(i0 + 1) % nk] * w
     psi_c, pol_c = frame(Pc); psi_w = psi_c + 0.18 * np.sin(5 * pol_c + 0.7)
     clump = periodic(int(env('HAIR_CLUMPS', '70')), psi_w)
-    Th = Th + float(env('HAIR_RELIEF', '0.0025')) * clump * sstep(0.004, 0.02, e) * sstep(0.25, 0.6, pol_c)
+    Th = Th + float(env('HAIR_RELIEF', '0.001')) * clump * sstep(0.004, 0.02, e) * sstep(0.25, 0.6, pol_c)
     Q = Pc + Nc * Th[:, None]
     # smooth the hair's outer surface (no lumps), its edge held
     Wq, dq = _adj(Tc, len(Q)); hold = np.zeros(len(Q), bool); hold[bv] = True
@@ -113,12 +113,12 @@ def build_hair(P, F, clip):
     psi, pol = frame(np.r_[Pc, Pc[bv]]); s = np.zeros(len(Qall)); wsum = 0
     for n_, w_ in ((41, 0.7), (73, 1.0), (113, 0.8), (167, 0.6), (241, 0.45)):
         ph_ = rng.uniform(0, 2 * np.pi); wob = rng.uniform(0.6, 1.4)
-        s += w_ * np.sin(n_ * psi + ph_ + wob * float(env('HAIR_WAVE', '0.8')) * np.sin(3 * pol + ph_)); wsum += w_
+        s += w_ * np.sin(n_ * psi + ph_ + wob * float(env('HAIR_WAVE', '0.4')) * np.sin(3 * pol + ph_)); wsum += w_
     s /= wsum
-    s = 0.75 * s + float(env('HAIR_CLUMP_TONE', '0.22')) * np.r_[clump, clump[bv]] + 0.12 * periodic(31, psi + 0.3 * np.sin(3 * pol))
+    s = 0.75 * s + float(env('HAIR_CLUMP_TONE', '0.14')) * np.r_[clump, clump[bv]] + 0.12 * periodic(31, psi + 0.3 * np.sin(3 * pol))
     lo = lin([int(v) for v in env('HAIR_LO', '124,94,56').split(',')]); mid = lin([int(v) for v in env('HAIR_MID', '190,158,106').split(',')])
     hi = lin([int(v) for v in env('HAIR_HI', '228,206,160').split(',')])
-    v = 0.5 + 0.5 * np.clip(s * 1.6, -1, 1)                      # strand light and dark
+    v = 0.5 + 0.5 * np.clip(s * float(env('HAIR_STRAND', '1.0')), -1, 1)                      # strand light and dark
     v = v * 0.75 + 0.25 * sstep(c[1] + 0.02, c[1] + 0.085, Qall[:, 1])   # lighter on top (sun-lifted)
     v = v * (float(env('HAIR_LOWDARK', '0.62')) + (1 - float(env('HAIR_LOWDARK', '0.62'))) * sstep(c[1] - 0.07, c[1] + 0.05, Qall[:, 1]))   # darker underneath and low at the back
     v = np.clip(v, 0, 1)[:, None]
