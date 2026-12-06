@@ -116,9 +116,11 @@ async function prepare() {
   for (const b of list) {
     if (spent + RESERVE > CAP) { await status(b.id, { status: 'failed', error: `Not started: the GPU builder has used $${spent.toFixed(2)} of its $${CAP} monthly cap. Nothing was charged.` }); continue; }
     const name = jobName(b), job = gpuJob(b, name), photos = job.images;
+    // Photos go only to this run's folder, never to the mf-gen-jobs copy: the repository is public and owners' photos
+    // (people, children) must never be committed (AGENTS.md privacy rule, 2026-12-06). The kept copy holds job.json.
     for (const dir of [join(GJ, 'jobs', name), join(RUN, name)]) {
       await mkdir(dir, { recursive: true });
-      for (const f of photos) await cp(join(WORK, b.id, f), join(dir, f));
+      if (dir === join(RUN, name)) for (const f of photos) await cp(join(WORK, b.id, f), join(dir, f));
       await writeFile(join(dir, 'job.json'), JSON.stringify(job, null, 1));
     }
     await status(b.id, { status: 'building', step: b.type === 'material' ? `Making the ${b.material?.res || '2k'} material on the GPU: a seamless base colour first, then the normal, roughness, metallic, AO and height maps. Usually 10 to 20 minutes.` : job.views
