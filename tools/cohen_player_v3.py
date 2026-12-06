@@ -452,7 +452,7 @@ for hp in prims('hair__own'):
     Hn = np.clip(Hn, 0, 1) ** float(env('HAIR_GAMMA', '0.8'))   # lift the dark strands (reviewers: muddy brown at the back and left)
     # skin-painted points of the hair layer (fringe edge, round the ears) take the skin lift, not the hair one
     gr = Hc[:, 1] / np.maximum(Hc[:, 0], 1e-4); hw = sstep(0.55, 0.61, gr)[:, None]
-    Hn = Hn * hw + Hc * np.array([float(v) for v in env('SKIN_GAIN', '1.3,1.32,1.3').split(',')]) * (1 - hw)
+    Hn = Hn * hw + Hc * np.array([float(v) for v in env('SKIN_GAIN', '2.0,2.15,2.05').split(',')]) * (1 - hw)
     hp['attributes']['COLOR_0'] = g.add(np.clip(Hn, 0, 1).astype(np.float32))
 
 mats[prims('hair__own')[0]['material']]['doubleSided'] = True   # the inside of the fringe shows hair, not a see-through gap
@@ -460,7 +460,7 @@ mats[prims('hair__own')[0]['material']]['doubleSided'] = True   # the inside of 
 # 5b. round 10: a clean modelled hair layer replaces his scanned hair shell (reviewers rounds 1-9: muddy, lumpy helmet,
 # ragged edge and a patch round the ears). Same node, skin and material; its points follow the head's skin and morphs.
 if env('NEW_HAIR', '1') == '1':
-    SG_pre = np.array([float(v) for v in env('SKIN_GAIN', '1.3,1.32,1.3').split(',')])
+    SG_pre = np.array([float(v) for v in env('SKIN_GAIN', '2.0,2.15,2.05').split(',')])
     from cohen_hair_v3 import build_hair
     from cohen_body_v3 import clip as _clip
     hpr = g.prim('head__v7_ears13_talk'); HA = hpr['attributes']
@@ -503,7 +503,7 @@ if env('NEW_HAIR', '1') == '1':
             q_['attributes']['COLOR_0'] = g.add(np.clip(Cn, 0, 1).astype(np.float32))
 
 # 6. skin: one lift for head, neck, body and hands toward his daylight photos (face and body keep matching)
-SG = np.array([float(v) for v in env('SKIN_GAIN', '1.3,1.32,1.3').split(',')])
+SG = np.array([float(v) for v in env('SKIN_GAIN', '2.0,2.15,2.05').split(',')])
 for nm in ('head__v7_ears13_talk', 'body__kid', 'body__kidhead', 'hands__base', 'body__neck_smooth'):
     try: ps_ = prims(nm)
     except StopIteration: continue
