@@ -4,7 +4,7 @@
    the game, what is wrong with it and how it scores. Nothing is decided here; the three answers are reported per vehicle.
    Reached by .github/workflows/release-review.yml with its GitHub Actions identity (audience modelforge-release-review),
    so no secret leaves Railway. Keys are sent only in their own provider's request header and never logged. */
-import { client } from './builds.mjs';
+import { client, buildPhotos } from './builds.mjs';
 import { verifyActionsToken } from './issues.mjs';
 import { GEN_DIR, ID, readJob, saveJob, publicReview } from './gen.mjs';
 import { readFile } from 'node:fs/promises';
@@ -128,7 +128,10 @@ export function checkRequest(b) {
   const sha256 = /^[0-9a-f]{64}$/.test(String(b?.sha256 || '')) ? b.sha256 : null;
   // or a tag the owner wrote in the upload note (e.g. "comet source"): every photo uploaded with that note is a source photo
   const source_tag = /^[A-Za-z0-9 _-]{3,40}$/.test(String(b?.source_tag || '')) ? String(b.source_tag).trim() : null;
-  return { id, title: String(b?.title || id).slice(0, 120), about: String(b?.about || '').slice(0, 3000), pics, sources, source_uploads, source_tag, sha256,
+  // or the photos kept with an earlier build ("<build id>" or "<build id>:0,1,8"), when the uploads themselves are gone
+  const sb = String(b?.source_build || '').trim().match(/^([0-9]{8}T[0-9]{6}Z-[a-f0-9]{6})(?::([\d,]+))?$/);
+  const source_build = sb ? { id: sb[1], pick: sb[2] || null } : null;
+  return { id, title: String(b?.title || id).slice(0, 120), about: String(b?.about || '').slice(0, 3000), pics, sources, source_uploads, source_tag, source_build, sha256,
     target: b?.target === 'library' ? 'library' : 'game' };
 }
 
@@ -243,6 +246,15 @@ export async function handleReleaseReview(req, res, url, opts) {
     const mime = /\.png$/i.test(s.name) ? 'image/png' : /\.webp$/i.test(s.name) ? 'image/webp' : 'image/jpeg';
     if (!bytes || bytes.length > MAX_BYTES || r.sources.length >= MAX_SOURCES) { missingSources.push(s.label || s.name); continue; }
     r.sources.push({ mime, data: bytes.toString('base64'), label: s.label || 'photo' });
+  }
+  if (r.source_build) {
+    const kept = await (opts.buildPhotos || buildPhotos)(r.source_build.id, r.source_build.pick).catch(() => []);
+    if (!kept.length) missingSources.push(`no photos kept with build ${r.source_build.id}`);
+    for (const k of kept) {
+      const bytes = await readFile(k.file).catch(() => null);
+      if (!bytes || bytes.length > MAX_BYTES || r.sources.length >= MAX_SOURCES) { missingSources.push(`build ${r.source_build.id} ${k.name}`); continue; }
+      r.sources.push({ mime: k.ext === 'png' ? 'image/png' : k.ext === 'webp' ? 'image/webp' : 'image/jpeg', data: bytes.toString('base64'), label: `owner photo ${k.name.replace(/\..*$/, '').replace('input_', '')} (kept with build ${r.source_build.id})` });
+    }
   }
   console.log(`release review: ${r.id}, ${r.sources.length} source photo(s), ${r.pics.length} render(s)`);
   const result = await reviewModel(r, opts.ask);

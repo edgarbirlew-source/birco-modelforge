@@ -176,6 +176,53 @@
    "kind": "vehicle",
    "category": "vehicles",
    "use": "viewer"
+  },
+  {
+   "id": "cohen_player_v3",
+   "title": "Cohen v3 \u00b7 basketball player (his face, new clean body)",
+   "date": "2026-12-06",
+   "glb": "data/cohen_player_v3.glb",
+   "sha256": "4b24c549995720cb994e6a0c8f5853d444cc2526be09705f8565629d86c59582",
+   "thumb": "img/cohen_player_v3.jpg",
+   "photos": [
+    "img/cohen_player_v3.jpg",
+    "img/cohen_player_v3_views.jpg"
+   ],
+   "summary": "Candidate (not shown in the app or any game yet). Cohen's approved v7 head and face (blink, smile, spoken line) on a new clean kid body made by ModelForge's own pipeline (Hunyuan3D-2 build 20261206T042506Z-6b7fa4 from Edgar's headless body sheet), in a red basketball jersey and shorts with white sneakers. New smooth neck from the body into the head under the jaw and at the nape, body skin matched to the face, the hair fading into the nape, ears pushed out from the skull. Rigged with Rig it (17 bones, 16 moves) and new skin weights so raised arms stay clean. Body base is reusable for other kids. cohen_talk_v1 and v2 are unchanged.",
+   "source": "tools/kid_avatar_v3.py (JERSEY=140,22,32) on the build's app_model.glb and owner-review/cohen-ears9/cohen_full13_talking.glb, tools/kid_avatar_rig.mjs (host/rig.mjs), tools/kid_avatar_post.py (GEO_SIGMA=0.015 WEIGHT_SMOOTH=4).",
+   "checks": [
+    [
+     "480,447 triangles (under the 500,000 full-detail character limit); Perceptifx: clean mesh, no doubled body parts",
+     true
+    ],
+    [
+     "Moves: Idle, Walk, Run, Wave, Cheer, Point, Talk, Sit, Jog, Crouch, Jump, Climb, Swim, Combat, Hit, Recovery; face clips face_blink, face_smile, face_talk_spoken_line",
+     true
+    ],
+    [
+     "Full-detail character (use: viewer), about 32 MB",
+     null
+    ],
+    [
+     "Three-reviewer gate (Claude, Gemini, OpenAI) on this exact file with Cohen's photos and these renders",
+     null
+    ],
+    [
+     "Owner look review",
+     null
+    ],
+    [
+     "Game copy: not in any game",
+     null
+    ]
+   ],
+   "kind": "character",
+   "category": "people",
+   "use": "viewer",
+   "layers": [
+    "body",
+    "head"
+   ]
   }
  ]
 }

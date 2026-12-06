@@ -124,6 +124,10 @@ async function sourceList(id) {
   if (!existsSync(f)) return [];
   return (JSON.parse(await readFile(f, 'utf8')).photos || []).slice(0, 12).map(p => ({ name: String(p.upload || ''), label: String(p.label || '').slice(0, 80) }));
 }
+async function sourceBuild(id) {
+  const f = join(ROOT, 'reviews/pictures', id, 'sources.json');
+  return existsSync(f) ? JSON.parse(await readFile(f, 'utf8')).build || null : null;
+}
 async function sourceTag(id) {
   const f = join(ROOT, 'reviews/pictures', id, 'sources.json');
   return existsSync(f) ? JSON.parse(await readFile(f, 'utf8')).tag || null : null;
@@ -188,8 +192,8 @@ for (const id of ids) {
   const note = join(ROOT, 'reviews/pictures', id, 'about.txt');
   const about = (entry.summary || '') + (existsSync(note) ? '\n\n' + (await readFile(note, 'utf8')).trim() : '');
   const source_uploads = await sourceList(id);
-  const source_tag = await sourceTag(id);
-  const body = JSON.stringify({ id, title: entry.title, about, pictures: pictures.slice(0, 12), source_uploads, source_tag, sha256: fromFile ? entry.sha256 : null, target: candidate ? 'library' : 'game' });
+  const source_tag = await sourceTag(id), source_build = await sourceBuild(id);
+  const body = JSON.stringify({ id, title: entry.title, about, pictures: pictures.slice(0, 12), source_uploads, source_tag, source_build, sha256: fromFile ? entry.sha256 : null, target: candidate ? 'library' : 'game' });
   const post = token => fetch(APP + '/api/inbox/release-review', { method: 'POST', signal: AbortSignal.timeout(300_000), headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body });
   let r = await post(await freshToken());
   if (shouldRetryAuth(r.status)) r = await post(await freshToken({ force: true }));

@@ -267,5 +267,15 @@ test('gate: source photos come from the owner uploads by note tag, the result is
   // a named upload that is not there is reported, never skipped silently
   r = await post({ id: 'comet63_v3_6', sha256: SHA, source_uploads: [{ name: '2026-11-29T05-00-09-000Z_gone.jpg', label: 'front' }], sources: [{ mime: 'image/png', data: PNG }], pictures: [{ mime: 'image/png', data: PNG }] });
   assert.equal(r.data.gate.status, 'review incomplete'); assert.match(r.data.gate.reasons.join(), /source photos not found: front/);
+  // photos kept with an earlier build (Cohen's uploads are gone; his build keeps input_N): read from the volume
+  await writeFile(join(dir, 'input_0.jpg'), png); await writeFile(join(dir, 'input_9.jpg'), png);
+  deps.buildPhotos = async (id, pick) => id === '20261128T043857Z-956b19' ? [0, 9].filter(n => !pick || pick.split(',').includes(String(n))).map(n => ({ file: join(dir, `input_${n}.jpg`), ext: 'jpg', name: `input_${n}.jpg` })) : [];
+  seen.length = 0;
+  r = await post({ id: 'cohen_player_v3', title: 'Cohen', sha256: SHA, source_build: '20261128T043857Z-956b19:0,9', pictures: [{ mime: 'image/png', data: PNG, label: 'front' }] });
+  assert.equal(r.data.gate.status, 'passed', JSON.stringify(r.data.gate));
+  assert.deepEqual(seen[0], ['SOURCE PHOTO 1: owner photo 0 (kept with build 20261128T043857Z-956b19)', 'SOURCE PHOTO 2: owner photo 9 (kept with build 20261128T043857Z-956b19)', 'RENDER 1: front']);
+  r = await post({ id: 'cohen_player_v3', sha256: SHA, source_build: '20261128T000000Z-000000', pictures: [{ mime: 'image/png', data: PNG }] });
+  assert.equal(r.data.gate.status, 'review incomplete'); assert.match(r.data.gate.reasons.join(), /no photos kept with build/);
+  assert.equal(checkRequest({ id: 'x', pictures: [{ mime: 'image/png', data: PNG }], source_build: '../../etc' }).source_build, null);
   await rm(dir, { recursive: true, force: true });
 });

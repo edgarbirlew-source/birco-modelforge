@@ -1,0 +1,21 @@
+{
+ "sha256": "4b24c549995720cb994e6a0c8f5853d444cc2526be09705f8565629d86c59582",
+ "files": [
+  {
+   "file": "detail_earL.render.jpg",
+   "label": "close-up: his left ear and the hair above it, side on"
+  },
+  {
+   "file": "detail_earR.render.jpg",
+   "label": "close-up: his right ear, jaw and the neck join, side on"
+  },
+  {
+   "file": "detail_nape.render.jpg",
+   "label": "close-up: back of the head, nape hairline and neck join"
+  },
+  {
+   "file": "detail_cheer.render.jpg",
+   "label": "move: Cheer, both arms raised (shoulders and armpits)"
+  }
+ ]
+}
