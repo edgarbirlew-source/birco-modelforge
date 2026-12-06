@@ -144,8 +144,8 @@ def build_hair(P, F, clip):
         s += w_ * np.sin(n_ * psi + ph_ + wob * float(env('HAIR_WAVE', '0.2')) * np.sin(3 * pol + ph_)); wsum += w_
     s /= wsum
     s = 0.75 * s + float(env('HAIR_CLUMP_TONE', '0.12')) * np.r_[clump, clump[bv], clump[bv][:nl // 2], clump[bv][:nl // 2]][:len(Qall)] + 0.12 * periodic(31, psi + 0.3 * np.sin(3 * pol))
-    lo = lin([int(v) for v in env('HAIR_LO', '124,94,56').split(',')]); mid = lin([int(v) for v in env('HAIR_MID', '198,158,90').split(',')])
-    hi = lin([int(v) for v in env('HAIR_HI', '230,198,130').split(',')])
+    lo = lin([int(v) for v in env('HAIR_LO', '110,82,50').split(',')]); mid = lin([int(v) for v in env('HAIR_MID', '176,140,88').split(',')])
+    hi = lin([int(v) for v in env('HAIR_HI', '214,184,128').split(',')])
     v = 0.5 + 0.5 * np.clip(s * float(env('HAIR_STRAND', '0.25')), -1, 1)                      # strand light and dark
     v = v * 0.75 + 0.25 * sstep(c[1] + 0.02, c[1] + 0.085, Qall[:, 1])   # lighter on top (sun-lifted)
     v = v * (float(env('HAIR_LOWDARK', '0.62')) + (1 - float(env('HAIR_LOWDARK', '0.62'))) * sstep(c[1] - 0.07, c[1] + 0.05, Qall[:, 1]))   # darker underneath and low at the back
@@ -170,12 +170,12 @@ def build_hair(P, F, clip):
         wsel = 0.4 + sstep(c[1] - 0.02, c[1] + 0.07, Q[cand, 1]) + 0.6 * sstep(60, 20, AZc[cand]); wsel /= wsel.sum()
         starts = rl.choice(cand, nL, replace=False, p=wsel)
         NSEG = int(env('LOCK_SEG', '9')); LP, LT, LC, LS = [], [], [], []; off = len(Qall)
-        lo_ = lin([int(v) for v in env('HAIR_LO', '124,94,56').split(',')]); hi_ = lin([int(v) for v in env('HAIR_HI', '230,198,130').split(',')])
-        mid_ = lin([int(v) for v in env('HAIR_MID', '198,158,90').split(',')])
+        lo_ = lin([int(v) for v in env('HAIR_LO', '110,82,50').split(',')]); hi_ = lin([int(v) for v in env('HAIR_HI', '214,184,128').split(',')])
+        mid_ = lin([int(v) for v in env('HAIR_MID', '176,140,88').split(',')])
         for li, s0 in enumerate(starts):
             p0 = Q[s0]; azd = AZc[s0]
-            Ltot = rl.uniform(0.032, 0.055) * (1 + 0.35 * sstep(c[1] + 0.0, c[1] + 0.07, p0[1])) * float(env('LOCK_LEN', '0.85'))
-            wid = rl.uniform(0.006, 0.011) * float(env('LOCK_W', '1.15')); lift = rl.uniform(0.0012, 0.004)
+            Ltot = rl.uniform(0.032, 0.055) * (1 + 0.35 * sstep(c[1] + 0.0, c[1] + 0.07, p0[1])) * float(env('LOCK_LEN', '0.85')) * (1 - float(env('LOCK_SIDE', '0.4')) * sstep(c[1] + 0.04, c[1] - 0.04, p0[1]))   # round 15: shorter low on the sides and back (a taper, not a shelf)
+            wid = rl.uniform(0.006, 0.011) * float(env('LOCK_W', '1.15')); lift = rl.uniform(0.0012, 0.004) * (1 - 0.5 * sstep(c[1] + 0.03, c[1] - 0.04, p0[1]))
             pts = [p0 + Ns[s0] * lift]; free = False; d = None; st = Ltot / NSEG; nrm = [Ns[s0]]
             for kk in range(NSEG):
                 q = pts[-1]; i_ = tq.query(q)[1]; n_ = Ns[i_]
