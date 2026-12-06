@@ -64,7 +64,7 @@ def build_hair(P, F, clip):
     # the scalp near and above the hairline, split finer (the head's scalp is coarse) so the edge and strands are crisp
     Ts = F[(f0[F] > -0.02).any(1)]; ids = np.unique(Ts); rm = -np.ones(len(P), np.int64); rm[ids] = np.arange(len(ids))
     X = P[ids]; NX = N[ids]; Ts = rm[Ts]
-    for _ in range(int(env('HAIR_SUBDIV', '2'))):
+    for _ in range(int(env('HAIR_SUBDIV', '1'))):
         e = np.sort(np.concatenate([Ts[:, [0, 1]], Ts[:, [1, 2]], Ts[:, [2, 0]]]), 1); u, inv = np.unique(e, axis=0, return_inverse=True); inv = inv.ravel()
         mid = len(X) + inv.reshape(3, -1).T
         X = np.vstack([X, 0.5 * (X[u[:, 0]] + X[u[:, 1]])]); NX = np.vstack([NX, 0.5 * (NX[u[:, 0]] + NX[u[:, 1]])])
@@ -114,7 +114,7 @@ def build_hair(P, F, clip):
     # round 13 (reviewers r12: "swim cap", his hair is full and shaggy with a long side-swept fringe): the hair's edge
     # hangs past the hairline as a lip of chunky locks, standing off the head, longer over the forehead and to one side
     nl = 0; lipw = np.zeros(0)
-    if float(env('HAIR_LIP', '1')) > 0:
+    if float(env('HAIR_LIP', '0')) > 0:
         azb = np.degrees(np.arctan2(Q[bv, 0] - c[0], Q[bv, 2] - c[2])); ab = np.abs(azb)
         L = np.interp(ab, [0, 40, 70, 95, 130, 180], [float(env('LIP_F', '0.010')), 0.010, 0.009, float(env('LIP_S', '0.009')), 0.010, float(env('LIP_B', '0.011'))])
         L = L * (1 + float(env('LIP_SWEEP', '0.3')) * sstep(-10, 30, azb) * sstep(80, 30, azb))   # longer to one side over the brow
@@ -144,8 +144,8 @@ def build_hair(P, F, clip):
         s += w_ * np.sin(n_ * psi + ph_ + wob * float(env('HAIR_WAVE', '0.2')) * np.sin(3 * pol + ph_)); wsum += w_
     s /= wsum
     s = 0.75 * s + float(env('HAIR_CLUMP_TONE', '0.12')) * np.r_[clump, clump[bv], clump[bv][:nl // 2], clump[bv][:nl // 2]][:len(Qall)] + 0.12 * periodic(31, psi + 0.3 * np.sin(3 * pol))
-    lo = lin([int(v) for v in env('HAIR_LO', '124,94,56').split(',')]); mid = lin([int(v) for v in env('HAIR_MID', '205,170,105').split(',')])
-    hi = lin([int(v) for v in env('HAIR_HI', '238,214,158').split(',')])
+    lo = lin([int(v) for v in env('HAIR_LO', '124,94,56').split(',')]); mid = lin([int(v) for v in env('HAIR_MID', '198,158,90').split(',')])
+    hi = lin([int(v) for v in env('HAIR_HI', '230,198,130').split(',')])
     v = 0.5 + 0.5 * np.clip(s * float(env('HAIR_STRAND', '0.25')), -1, 1)                      # strand light and dark
     v = v * 0.75 + 0.25 * sstep(c[1] + 0.02, c[1] + 0.085, Qall[:, 1])   # lighter on top (sun-lifted)
     v = v * (float(env('HAIR_LOWDARK', '0.62')) + (1 - float(env('HAIR_LOWDARK', '0.62'))) * sstep(c[1] - 0.07, c[1] + 0.05, Qall[:, 1]))   # darker underneath and low at the back
@@ -156,4 +156,58 @@ def build_hair(P, F, clip):
     fw = float(env('HAIR_FADE_W', '0.03')); fa = float(env('HAIR_FADE', '0'))
     fade = fa * (1 - sstep(0.0, fw, e)) ** 1.5 * side; fade = np.r_[fade, fade[bv], np.zeros(nl)]
     if nl: C[len(C) - nl:] = C[len(C) - nl:] * (1 + 0.12 * lipw[:, None])   # sun-lit tips
+    # round 14 (reviewers r10-r13: every shell reads as a helmet or cap): layered lock cards over the shell, the way game
+    # hair is built. Each lock starts on the shell, runs along it away from the crown (the fringe swept to one side),
+    # leaves the hairline under gravity, and tapers to a tip: darker at the root, sun-lit at the tip.
+    if int(env('HAIR_LOCKS', '2000')) > 0:
+        rl = np.random.default_rng(int(env('LOCK_SEED', '14')))
+        Ns = _vnorm(Q, Tc)
+        for _ in range(4): Ns = 0.5 * Ns + 0.5 * (Wq @ Ns) / dq[:, None]
+        Ns /= np.maximum(np.linalg.norm(Ns, axis=1, keepdims=True), 1e-12)
+        tq = cKDTree(Q); crown = c + R * k; side_ = float(env('LOCK_SWEEP', '0.8'))
+        cand = np.flatnonzero(e > 0.006); nL = int(env('HAIR_LOCKS', '2000'))
+        # more locks on top and at the front, so the crown has lift and the fringe is layered
+        wsel = 0.4 + sstep(c[1] - 0.02, c[1] + 0.07, Q[cand, 1]) + 0.6 * sstep(60, 20, AZc[cand]); wsel /= wsel.sum()
+        starts = rl.choice(cand, nL, replace=False, p=wsel)
+        NSEG = int(env('LOCK_SEG', '9')); LP, LT, LC, LS = [], [], [], []; off = len(Qall)
+        lo_ = lin([int(v) for v in env('HAIR_LO', '124,94,56').split(',')]); hi_ = lin([int(v) for v in env('HAIR_HI', '230,198,130').split(',')])
+        mid_ = lin([int(v) for v in env('HAIR_MID', '198,158,90').split(',')])
+        for li, s0 in enumerate(starts):
+            p0 = Q[s0]; azd = AZc[s0]
+            Ltot = rl.uniform(0.032, 0.055) * (1 + 0.35 * sstep(c[1] + 0.0, c[1] + 0.07, p0[1])) * float(env('LOCK_LEN', '0.85'))
+            wid = rl.uniform(0.006, 0.011) * float(env('LOCK_W', '1.15')); lift = rl.uniform(0.0012, 0.004)
+            pts = [p0 + Ns[s0] * lift]; free = False; d = None; st = Ltot / NSEG; nrm = [Ns[s0]]
+            for kk in range(NSEG):
+                q = pts[-1]; i_ = tq.query(q)[1]; n_ = Ns[i_]
+                away = q - crown; away -= n_ * (away @ n_); away /= max(np.linalg.norm(away), 1e-9)
+                sw = np.cross(n_, [0, 1.0, 0]); sw /= max(np.linalg.norm(sw), 1e-9)
+                fr = sstep(70, 15, AZc[i_]) * side_
+                dd = away + fr * sw * 0.9 + np.array([0, -0.35, 0]) * sstep(c[1] + 0.03, c[1] - 0.05, q[1])
+                if d is not None: dd = 0.55 * dd / max(np.linalg.norm(dd), 1e-9) + 0.45 * d
+                if free or e[i_] < 0.002:
+                    free = True; st = st * float(env('LOCK_FREE_ST', '0.45')); dd = 0.6 * dd / max(np.linalg.norm(dd), 1e-9) + np.array([0, -0.55, 0]) + 0.25 * n_
+                d = dd / max(np.linalg.norm(dd), 1e-9)
+                nq = q + d * st
+                if not free:
+                    j_ = tq.query(nq)[1]; nq = Q[j_] + Ns[j_] * (lift + 0.0015 * (kk + 1) / NSEG) + (nq - Q[j_]) - Ns[j_] * ((nq - Q[j_]) @ Ns[j_])
+                    n_ = Ns[j_]
+                pts.append(nq); nrm.append(n_)
+            pts = np.array(pts); nrm = np.array(nrm); t_ = np.linspace(0, 1, len(pts))
+            tg = np.gradient(pts, axis=0); tg /= np.maximum(np.linalg.norm(tg, axis=1, keepdims=True), 1e-9)
+            bi = np.cross(tg, nrm); bi /= np.maximum(np.linalg.norm(bi, axis=1, keepdims=True), 1e-9)
+            hw = 0.5 * wid * np.clip(1 - t_ ** float(env('LOCK_TAPER', '2.5')), float(env('LOCK_TIPW', '0.2')), 1) * (0.7 + 0.3 * sstep(0, 0.15, t_))
+            rows = [pts - bi * hw[:, None], pts + nrm * (0.0009 * hw / max(hw.max(), 1e-9))[:, None], pts + bi * hw[:, None]]
+            V = np.stack(rows, 1).reshape(-1, 3); nr = len(pts)
+            idx = lambda i, j: off + i * 3 + j
+            for i in range(nr - 1):
+                for j in range(2):
+                    LT.append([idx(i, j), idx(i + 1, j), idx(i + 1, j + 1)]); LT.append([idx(i, j), idx(i + 1, j + 1), idx(i, j + 1)])
+            tone = rl.uniform(-0.08, 0.08); tt = np.repeat(t_, 3)
+            v_ = np.clip(float(env('LOCK_ROOT', '0.42')) + (1 - float(env('LOCK_ROOT', '0.42'))) * 0.85 * tt ** 0.7 + tone + 0.15 * sstep(c[1], c[1] + 0.08, V[:, 1]), 0, 1)[:, None]
+            Cl = np.where(v_ < 0.5, lo_ + (mid_ - lo_) * (v_ / 0.5), mid_ + (hi_ - mid_) * ((v_ - 0.5) / 0.5))
+            LP.append(V); LC.append(Cl); LS.append(np.full(len(V), src[s0])); off += len(V)
+        nlk = sum(len(v) for v in LP)
+        Qall = np.vstack([Qall] + LP); Tall = np.vstack([Tall, np.array(LT)]); C = np.vstack([C] + LC); srcall = np.r_[srcall, np.concatenate(LS)]
+        skirt = np.r_[skirt, np.zeros(nlk, bool)]; fade = np.r_[fade, np.zeros(nlk)]
+        C[:m] = C[:m] * float(env('SHELL_DARK', '0.78'))   # the shell under the locks reads as shade and roots
     return Qall, Tall, C, srcall, skirt, dict(centre=c.round(4).tolist(), radius=round(R, 4), cap_points=int(m), edge_points=int(len(bv)), fade=fade)
