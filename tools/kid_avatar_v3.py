@@ -41,6 +41,13 @@ if spike.any():
     wy = np.clip((HP2[:, 1] - float(os.environ.get('SPIKE_Y0', '1.425'))) / 0.03, 0, 1)
     w = (np.clip((dev - 0.004) / 0.006, 0, 1) * wy)[:, None]; HP2 = HP2 * (1 - w) + Sm * w
 print('spike points pulled in', int(spike.sum()))
+CS = float(os.environ.get('CROWN_SMOOTH', '0.7'))
+if CS > 0:   # round 3: reviewers saw lumps on the crown; the top of the hair is evened toward its 2 cm mean surface
+    for _ in range(2):
+        Tq = cKDTree(HP2[::5]); Sm = HP2.copy()
+        for i in cand: Sm[i] = HP2[::5][Tq.query_ball_point(HP2[i], 0.02)].mean(0)
+        # (a 2 cm mean on the dome shrinks it under 1 mm: fine)
+        wc = (CS * np.clip((HP2[:, 1] - 1.44) / 0.03, 0, 1))[:, None]; HP2 = HP2 * (1 - wc) + Sm * wc
 # dark specks on the head's neck skin (below the ears, not hair): take the neighbours' colour
 import scipy.sparse as sp
 eh = np.concatenate([HI[:, [0, 1]], HI[:, [1, 2]], HI[:, [2, 0]]]); eh = np.concatenate([eh, eh[:, ::-1]])
@@ -187,6 +194,8 @@ if os.environ.get('SKIN_HUE', '1') == '1':
     # the build's body skin is a greyer, mauve brown than his face: take his face colour itself and keep only the body's
     # own soft shading (lightness relative to its median), so arms, legs and neck read as the same boy
     target = target * np.array([float(x) for x in os.environ.get('SKIN_TINT', '1.12,1.05,1.03').split(',')])   # his face reads lighter and pinker than its own mean
+    if os.environ.get('SKIN_SRGB', '158,120,108'):   # round 3: all three reviewers saw browner body skin; explicit pale pink skin
+        target = lin(np.array([float(x) for x in os.environ.get('SKIN_SRGB', '158,120,108').split(',')]) / 255)
     lum_ = bl.mean(1); sh_ = np.clip(lum_ / np.median(lum_[near]), 0.82, 1.12)
     bl[bskin] = target * sh_[bskin, None]; lk_ = SKl.mean(1); SKl = target * np.clip(lk_ / np.median(lk_[near]), 0.82, 1.12)[:, None]
 else: bl[bskin] = bl[bskin] * gain
@@ -278,6 +287,11 @@ def mesh(name, P, I, C, targets=None, tn=None, extras=None):
     G['meshes'].append(m); G['nodes'].append({'name': name, 'mesh': len(G['meshes']) - 1, **({'extras': extras} if extras else {})}); G['scenes'][0]['nodes'].append(len(G['nodes']) - 1)
 mesh('body__kidbase', bP, bI, bC_lin, extras={'mf_layer': 'body'})
 mesh('body__neck', LP, LI, LC, extras={'mf_layer': 'body'})
+EAR_OBJ = os.environ.get('EAR_OBJ')   # MakeHuman CC0 base.obj: clean ears in place of his scanned ones
+if EAR_OBJ:
+    from kid_avatar_lib import ear_transplant
+    n0 = len(hP); hP, hI, hC, erep = ear_transplant(hP, hI, hC, EAR_OBJ); print('ears', erep)
+    hT = [np.vstack([t, np.zeros((len(hP) - n0, 3))]) for t in hT]
 mesh('head__cohen_v7', hP, hI, hC, hT, tnames, extras={'mf_layer': 'head'})
 for nm in ('eyes__v7', 'mouth__inside'):
     k = node(nm); p = H['meshes'][H['nodes'][k]['mesh']]['primitives'][0]

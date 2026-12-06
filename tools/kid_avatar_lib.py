@@ -1,3 +1,4 @@
+import os
 """Kid avatar v3 helpers (issue #663): reusable for every kid avatar (Cohen now; Sawyer, Emerie later).
 A kid = an approved head (vertex-painted, with face morphs) + the shared kid body base (a ModelForge build) joined by a
 lofted neck, recoloured so head and body skin match, then rigged with Rig it. numpy only."""
@@ -136,3 +137,145 @@ def decimate(P, F, attrs, target_faces, max_pass=12):
         used = np.unique(F); r = -np.ones(len(P), np.int64); r[used] = np.arange(len(used))
         F = r[F]; P = P[used]; attrs = [x[used] for x in attrs]
     return P, F, attrs
+
+
+def load_obj(path):
+    """Positions and triangles of the 'body' group of a Wavefront OBJ (quads split in two)."""
+    V, F, g = [], [], None
+    for l in open(path):
+        if l.startswith('v '): V.append([float(x) for x in l.split()[1:4]])
+        elif l.startswith('g '): g = l.split()[1]
+        elif l.startswith('f ') and g == 'body':
+            f = [int(x.split('/')[0]) - 1 for x in l.split()[1:]]
+            F += [[f[0], f[k], f[k + 1]] for k in range(1, len(f) - 1)]
+    return np.array(V), np.array(F, np.int64)
+
+
+def ear_transplant(P, F, C, obj_path, box=(0.05, 1.325, 1.40, -0.06, 0.05), dens_r=0.002, dens_min=150, sink=0.0015):
+    """Scanned ears are crumpled scan noise that smoothing can't fix. Each of his ear flaps is pressed back onto the
+    skull and a clean CC0 ear (MakeHuman base mesh, mirrored for the right side) is set in its place: same height,
+    depth, centre and stand-off as his ear, its root sunk under his skin, painted in his own ear colour with the
+    ear's shape as soft shading. Returns new P, F, C (ears appended) and a report."""
+    from scipy.spatial import cKDTree
+    V, MF = load_obj(obj_path)
+    if os.environ.get('EAR_DUMP'): np.savez(os.environ['EAR_DUMP'], P=P, F=F, C=C)
+    used = np.unique(MF); top = V[used, 1].max()
+    # MakeHuman left ear (x > 0): stand-off from a smoothed head, in MakeHuman units
+    # the MakeHuman ear is a dense cluster (neighbour gap < 3.5 cm) at y 6.75-7.45, z 0.25-0.75; head side x ~0.66
+    reg = np.zeros(len(V), bool); reg[used] = (V[used, 0] > 0.45) & (V[used, 1] > 6.70) & (V[used, 1] < 7.50) & (V[used, 2] > 0.20) & (V[used, 2] < 0.80)
+    gap = np.full(len(V), 9.0); gap[used] = cKDTree(V[used]).query(V[used], 2)[0][:, 1]
+    flap_m = reg & (gap < 0.035) & (V[:, 0] > 0.66)
+    sd_m = np.clip(V[:, 0] - 0.66, 0, None) * reg
+    # flap plus two rings of root
+    keep = flap_m.copy()
+    for _ in range(2):
+        f_ = keep[MF].any(1) & reg[MF].all(1); keep[np.unique(MF[f_])] = True
+    ef = MF[keep[MF].all(1)]; ev = np.unique(ef); r = -np.ones(len(V), np.int64); r[ev] = np.arange(len(ev))
+    EP = V[ev]; EF = r[ef]; esd = sd_m[ev]; eflap = flap_m[ev]
+    T = cKDTree(P); cnt = np.array([len(x) for x in T.query_ball_point(P, dens_r)])
+    xm, y0, y1, z0, z1 = box; ER = float(os.environ.get('EAR_DISC_R', 0.032))
+    P = P.copy(); C = C.copy(); F = F.copy(); rep = []; n0 = len(P); add_P, add_F, add_C = [], [], []
+    import scipy.sparse as sp
+    for side in (1, -1):
+        zone = (np.sign(P[:, 0]) == side) & (np.abs(P[:, 0]) > xm) & (P[:, 1] > y0) & (P[:, 1] < y1) & (P[:, 2] > z0) & (P[:, 2] < z1) & (cnt >= dens_min)
+        if zone.sum() < 200: continue
+        cy, cz = P[zone, 1].mean(), P[zone, 2].mean()
+        # his ear = the disc of the head side round the dense scan patch; the skull under it = a quadric fitted to the ring
+        # just outside the disc (side, 3.2-5.5 cm from the ear centre)
+        sidev = (np.sign(P[:, 0]) == side) & (np.abs(P[:, 0]) > 0.035)
+        rr = np.hypot(P[:, 1] - cy, P[:, 2] - cz)
+        ring = sidev & (rr > ER) & (rr < ER + 0.023)
+        # the ring's outermost layer only (hair overhang and folds sit further out or in): keep points near the ring's median shell
+        Y, Z = P[ring, 1] - cy, P[ring, 2] - cz; A_ = np.stack([np.ones_like(Y), Y, Z, Y * Y, Y * Z, Z * Z], 1)
+        coef = np.linalg.lstsq(A_, P[ring, 0], rcond=None)[0]
+        for _ in range(2):   # trim outliers (hair standing off the skull) and refit
+            res = P[ring, 0] - A_ @ coef; ok = np.abs(res) < 2.5 * np.median(np.abs(res)) + 1e-4
+            coef = np.linalg.lstsq(A_[ok], P[ring, 0][ok], rcond=None)[0]
+        def skull(y, z):
+            Y, Z = y - cy, z - cz; return np.stack([np.ones_like(Y), Y, Z, Y * Y, Y * Z, Z * Z], -1) @ coef
+        res0 = P[:, 0] - skull(P[:, 1], P[:, 2])
+        disc = sidev & (rr < ER + 0.008)
+        di = np.where(disc)[0]
+        w = np.clip((ER + 0.008 - rr[di]) / 0.012, 0, 1); w = w * w * (3 - 2 * w)
+        sx = skull(P[di, 1], P[di, 2]) - side * 0.001
+        # pressed only inward: a point already inside the skull surface stays
+        inward = side * (P[di, 0] - sx) > 0
+        P[di, 0] = np.where(inward, P[di, 0] * (1 - w) + sx * w, P[di, 0])
+        # untangle the pressed folds (uniform Laplacian in y,z only over the disc)
+        mv = np.zeros(len(P), bool); mv[di[w > 0.05]] = True
+        fz = F[mv[F].any(1)]; e = np.vstack([fz[:, [0, 1]], fz[:, [1, 2]], fz[:, [2, 0]]]); e = np.vstack([e, e[:, ::-1]])
+        A = sp.csr_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(len(P), len(P))); A.data[:] = 1
+        deg = np.asarray(A.sum(1)).ravel(); wl = np.zeros(len(P)); wl[di] = w; wl[~mv] = 0
+        for _ in range(int(os.environ.get('EAR_ZONE_SMOOTH', 30))):
+            P = P + 0.6 * wl[:, None] * ((A @ P) / np.maximum(deg, 1)[:, None] - P)
+            P[di, 0] = np.where(wl[di] > 0.5, skull(P[di, 1], P[di, 2]) - side * 0.001, P[di, 0])
+        # membrane: the disc's stand-off from the quadric is solved as a harmonic patch fixed to the surface round it,
+        # so the pressed skin meets the head with no step
+        inner = np.zeros(len(P), bool); inner[di[rr[di] < ER + 0.004]] = True
+        fz = F[inner[F].any(1)]; e = np.vstack([fz[:, [0, 1]], fz[:, [1, 2]], fz[:, [2, 0]]]); e = np.vstack([e, e[:, ::-1]])
+        e = e[inner[e[:, 0]]]
+        ii = np.where(inner)[0]; loc = -np.ones(len(P), np.int64); loc[ii] = np.arange(len(ii))
+        res_all = P[:, 0] - skull(P[:, 1], P[:, 2])
+        rows_, cols_ = loc[e[:, 0]], e[:, 1]
+        Lm = sp.csr_matrix((np.ones(len(e)), (rows_, np.where(inner[cols_], loc[cols_], 0))), shape=(len(ii), len(ii)))
+        Lm = sp.csr_matrix((np.where(inner[cols_], 1.0, 0.0), (rows_, np.where(inner[cols_], loc[cols_], 0))), shape=(len(ii), len(ii)))
+        dg = np.bincount(rows_, minlength=len(ii)).astype(float)
+        bnd = np.bincount(rows_, weights=np.where(inner[cols_], 0.0, res_all[cols_]), minlength=len(ii))
+        from scipy.sparse.linalg import spsolve
+        Msys = sp.diags(dg + 1e-9) - Lm
+        r_in = spsolve(Msys.tocsc(), bnd)
+        P[ii, 0] = skull(P[ii, 1], P[ii, 2]) + r_in
+        if os.environ.get('EAR_DBG'):
+            r2 = side * (P[:, 0] - skull(P[:, 1], P[:, 2])); r0 = side * res0
+            for b_ in np.arange(0.0, 0.06, 0.004):
+                m_ = sidev & (rr >= b_) & (rr < b_ + 0.004); print(side, round(b_, 3), int(m_.sum()), np.percentile(r0[m_], [10, 50, 90]).round(4), np.percentile(r2[m_], [10, 50, 90]).round(4))
+        # ear colour: his own ear's lit colour (upper half of the disc's brightness)
+        dc = C[di[rr[di] < ER]]; col = np.median(dc[dc.mean(1) > np.percentile(dc.mean(1), 50)], 0)
+        rs = C[ring & (P[:, 1] < cy)]; col = 0.5 * col + 0.5 * np.median(rs, 0)   # halfway to the cheek and neck skin round it
+        # the old ear's paint is gone with its shape: each disc point takes the colour of the head round it at its own angle
+        # (hair above, cheek and neck skin below), feathered into the disc edge
+        ang = np.arctan2(P[:, 1] - cy, P[:, 2] - cz); nb_ = 36; bins = ((ang + np.pi) / (2 * np.pi) * nb_).astype(int) % nb_
+        band = sidev & (rr > ER + 0.006) & (rr < ER + 0.016)
+        bc = np.array([np.median(C[band & (bins == k)], 0) if (band & (bins == k)).sum() > 5 else np.median(C[band], 0) for k in range(nb_)])
+        bc = (bc + np.roll(bc, 1, 0) + np.roll(bc, -1, 0)) / 3
+        t_ = ((ang[di] + np.pi) / (2 * np.pi) * nb_ - 0.5); k0 = np.floor(t_).astype(int) % nb_; fr = (t_ - np.floor(t_))[:, None]
+        tc = bc[k0] * (1 - fr) + bc[(k0 + 1) % nb_] * fr
+        wc_ = np.clip((ER + 0.008 - rr[di]) / 0.010, 0, 1)[:, None]
+        C[di] = C[di] * (1 - wc_) + tc * wc_
+        # the v7 paint of his ear reaches further back than its shape: repaint a second disc 1.5 cm behind, same angle rule
+        PB = float(os.environ.get('EAR_PAINT_BACK', 0.015)); rp = np.hypot(P[:, 1] - cy, P[:, 2] - (cz - PB))
+        pi_ = np.where(sidev & (rp < ER + 0.004) & (rr >= ER + 0.004))[0]
+        if len(pi_):
+            t_ = ((ang[pi_] + np.pi) / (2 * np.pi) * nb_ - 0.5); k0 = np.floor(t_).astype(int) % nb_; fr = (t_ - np.floor(t_))[:, None]
+            band2 = sidev & (rr > ER + 0.006) & (rp > ER + 0.006) & (rp < ER + 0.016)
+            ang2 = np.arctan2(P[:, 1] - cy, P[:, 2] - (cz - PB)); bins2 = ((ang2 + np.pi) / (2 * np.pi) * nb_).astype(int) % nb_
+            bc2 = np.array([np.median(C[band2 & (bins2 == k)], 0) if (band2 & (bins2 == k)).sum() > 5 else bc[k] for k in range(nb_)])
+            t2 = ((ang2[pi_] + np.pi) / (2 * np.pi) * nb_ - 0.5); k2 = np.floor(t2).astype(int) % nb_; f2 = (t2 - np.floor(t2))[:, None]
+            tc2 = bc2[k2] * (1 - f2) + bc2[(k2 + 1) % nb_] * f2
+            w2 = np.clip((ER + 0.004 - rp[pi_]) / 0.010, 0, 1)[:, None]; C[pi_] = C[pi_] * (1 - w2) + tc2 * w2
+        hgt = float(os.environ.get('EAR_H', 0.05))
+        mf = EP[eflap]; s = hgt / np.ptp(mf[:, 1])
+        Q = (EP - mf.mean(0)) * s; Q[:, 1] += cy + float(os.environ.get('EAR_DY', -0.004)); Q[:, 2] += cz + float(os.environ.get('EAR_DZ', -0.012))
+        root_x = np.percentile(Q[~eflap, 0], 50)
+        Q[:, 0] = side * (Q[:, 0] - root_x)
+        Q[:, 0] *= float(os.environ.get('EAR_OUT', 0.8))   # a boy's ear lies a little closer to the head than the base's
+        Q[:, 0] += skull(Q[:, 1], Q[:, 2]) - side * sink   # root follows the skull's curve, sunk under the skin
+        # the bowl of the ear (concha) must not dip under his skin (it showed as a hole)
+        sk_ = skull(Q[:, 1], Q[:, 2]); dip = side * (Q[:, 0] - sk_) < 0.0008
+        Q[eflap & dip, 0] = sk_[eflap & dip] + side * 0.0008
+        # root rings lie under the skin (a root piece stood up as a tab above the ear)
+        Q[~eflap, 0] = sk_[~eflap] - side * 0.002
+        QF = EF if side == 1 else EF[:, ::-1]
+        # baked cavity shading (the head's photo paint carries its own shading; a plain ear looks like a flat cut-out):
+        # concave points (folds, bowl) darker, ridges lighter
+        en = np.zeros_like(EP); fnm = np.cross(EP[EF[:, 1]] - EP[EF[:, 0]], EP[EF[:, 2]] - EP[EF[:, 0]])
+        for c_ in range(3): np.add.at(en, EF[:, c_], fnm)
+        en /= np.maximum(np.linalg.norm(en, axis=1, keepdims=True), 1e-12)
+        Te = cKDTree(EP); cav = np.array([((EP[nb].mean(0) - EP[i]) @ en[i]) for i, nb in enumerate(Te.query_ball_point(EP, 0.12))])
+        cav = np.clip(cav / (np.percentile(np.abs(cav), 95) + 1e-9), -1, 1)
+        shade = 1.0 - 0.38 * np.clip(cav, 0, 1) + 0.10 * np.clip(-cav, 0, 1)
+        QC = np.clip(col[None] * shade[:, None], 0, 1)
+        add_F.append(QF + n0 + sum(len(x) for x in add_P)); add_P.append(Q); add_C.append(QC)
+        rep.append({'side': side, 'centre_yz': [round(float(cy), 3), round(float(cz), 3)], 'pressed': int((w > 0.5).sum()), 'scale': round(float(s), 4), 'new_points': len(Q)})
+    if add_P: P = np.vstack([P] + add_P); F = np.vstack([F] + add_F); C = np.vstack([C] + add_C)
+    return P, F, C, rep
