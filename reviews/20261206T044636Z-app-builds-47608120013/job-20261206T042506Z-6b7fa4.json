@@ -1,0 +1,243 @@
+{
+ "id": "job-20261206T042506Z-6b7fa4",
+ "title": "Kid Body Base",
+ "at": "2026-12-06T04:47:26.053Z",
+ "sha256": "1f12aff8f787775620bf5f63909391769715a04062ead0171121e75f63eaa252",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A headless adult-proportioned, muscular male mannequin in a navy-blue tank top, dark shorts and grey sneakers; it does not read as a roughly 1.5 m kid body, and the texture is covered in speckle and blotch artifacts.",
+   "problems": [
+    {
+     "view": "Picture 2 (labelled RENDER 2 front; shows a side profile) and Picture 4 (labelle",
+     "part": "Entire surface: skin, tank top, shorts, sneakers",
+     "problem": "Dense salt-and-pepper speckling of white, dark and skin-coloured dots covers the whole model from the side. The texture bake or projection is noisy and unusable as a clean base texture.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "Picture 1 (RENDER 1 three quarter) and Picture 3 (labelled RENDER 3 side left; s",
+     "part": "Side seams of tank top and shorts, hands, left sneaker",
+     "problem": "Skin-coloured and dark blotches are smeared down the right side of the shirt and shorts, across the knuckles, and over the left sneaker and ankle. Colour from neighbouring parts is bleeding onto the wrong surfaces.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "Picture 3 (front) and Picture 1 (three quarter)",
+     "part": "Overall body proportions",
+     "problem": "The body has an adult male build: broad muscular shoulders, defined biceps and forearm veins, long adult limbs and small adult-scale hands relative to the torso. It does not read as a boy, which defeats its use as a kid avatar base.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "Picture 3 (front)",
+     "part": "Tank top colour",
+     "problem": "The tank top is a clearly blue navy, not the grey called for in the brief.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "Picture 3 (front) and Picture 1 (three quarter)",
+     "part": "Knees and lower legs",
+     "problem": "The model's left knee has a lumpy, irregular bump. Picture 1 also shows a faint purple-grey ghost shape floating behind and between the knees, and there are streaky vertical ridges on the right shin.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "Picture 1 (three quarter) and Picture 3 (front)",
+     "part": "Hands",
+     "problem": "The fingers are fused and mitten-like with blobby, poorly defined knuckles. This reads poorly for a reusable base body.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "Picture 1 (three quarter)",
+     "part": "Armholes and neckline of tank top",
+     "problem": "The edges where the shirt meets skin are fuzzy and smeared rather than clean hems, especially at the right armhole.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "All pictures",
+     "part": "Render set",
+     "problem": "The labels do not match the content. The picture labelled front is a side view, the one labelled side left is the front, and the one labelled rear is another side view. No back view was supplied.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [
+    "An actual rear view (the picture labelled RENDER 4 'rear' is a second side profile, so the back of the model is never shown)",
+    "Reference or art direction for the intended child proportions and art style (Cohen / Sawyer / Emerie)",
+    "Colour swatches for the intended grey tank top, dark grey shorts and grey sneakers"
+   ],
+   "summary": "This model is not ready. It reads as a muscular adult man rather than a 1.5 m kid, and the texture is covered in speckle noise and colour bleeding on the shirt, shorts, hands and shoes. The top should also be grey rather than navy, the knee lump and fused fingers need cleanup, and a real rear render is needed for review."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A headless stylized male youth figure wearing athletic attire.",
+   "problems": [
+    {
+     "view": "side left, rear",
+     "part": "entire body",
+     "problem": "Severe point-cloud stippling and texture noise artifacts across the surface",
+     "evidence": "Heavy pixelated speckling covers arms, torso, legs, and shoes in profile views",
+     "severity": "major"
+    },
+    {
+     "view": "rear",
+     "part": "camera angle",
+     "problem": "Incorrect view provided",
+     "evidence": "Fourth image displays a side profile rather than the requested back view",
+     "severity": "minor"
+    },
+    {
+     "view": "all",
+     "part": "footwear",
+     "problem": "Low geometric definition and indistinct form",
+     "evidence": "Sneakers appear blobby with poor tread definition and heavy speckling",
+     "severity": "minor"
+    },
+    {
+     "view": "three quarter, front",
+     "part": "neck",
+     "problem": "Unrefined stump termination",
+     "evidence": "Abrupt planar cutoff with noticeable boundary artifacts",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "Asset exhibits extensive baking or point-cloud noise on lateral surfaces and is missing a proper rear render. Surface textures require cleanup before integration."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A stylized, headless boy's body in athletic wear, but with significant texture and surface issues.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter",
+     "part": "neck stump, arms, shorts, shoes",
+     "problem": "Heavy visible texture artifacts and noise, especially around the neck stump, arms, shorts, and shoes. These appear as black speckles and patchy areas, breaking the clean look expected for a reusable base.",
+     "evidence": "RENDER 1: three quarter",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 2: front",
+     "part": "arms, hands, legs, shoes",
+     "problem": "Persistent speckling and patchiness on the skin and shoes, which is visually distracting and reduces asset quality.",
+     "evidence": "RENDER 2: front",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3: side left",
+     "part": "entire body",
+     "problem": "Texture noise and speckling are present throughout the model, especially visible on the arms and legs.",
+     "evidence": "RENDER 3: side left",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 4: rear",
+     "part": "entire body",
+     "problem": "Rear view also shows the same speckling and patchiness, confirming it is a model-wide issue.",
+     "evidence": "RENDER 4: rear",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model's proportions and pose are appropriate for a kid base, but there are major texture and surface noise issues throughout the body, clothing, and shoes. These artifacts must be cleaned up for the asset to be usable as a library base. Please address the speckling and patchiness before resubmitting."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "Picture 2 (labelled RENDER 2 front; shows a side profile) and Picture 4 (labelle",
+    "part": "Entire surface: skin, tank top, shorts, sneakers",
+    "problem": "Dense salt-and-pepper speckling of white, dark and skin-coloured dots covers the whole model from the side. The texture bake or projection is noisy and unusable as a clean base texture.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "Picture 1 (RENDER 1 three quarter) and Picture 3 (labelled RENDER 3 side left; s",
+    "part": "Side seams of tank top and shorts, hands, left sneaker",
+    "problem": "Skin-coloured and dark blotches are smeared down the right side of the shirt and shorts, across the knuckles, and over the left sneaker and ankle. Colour from neighbouring parts is bleeding onto the wrong surfaces.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "Picture 3 (front) and Picture 1 (three quarter)",
+    "part": "Overall body proportions",
+    "problem": "The body has an adult male build: broad muscular shoulders, defined biceps and forearm veins, long adult limbs and small adult-scale hands relative to the torso. It does not read as a boy, which defeats its use as a kid avatar base.",
+    "evidence": "none"
+   },
+   {
+    "by": "Gemini",
+    "view": "side left, rear",
+    "part": "entire body",
+    "problem": "Severe point-cloud stippling and texture noise artifacts across the surface",
+    "evidence": "Heavy pixelated speckling covers arms, torso, legs, and shoes in profile views"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter",
+    "part": "neck stump, arms, shorts, shoes",
+    "problem": "Heavy visible texture artifacts and noise, especially around the neck stump, arms, shorts, and shoes. These appear as black speckles and patchy areas, breaking the clean look expected for a reusable base.",
+    "evidence": "RENDER 1: three quarter"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 2: front",
+    "part": "arms, hands, legs, shoes",
+    "problem": "Persistent speckling and patchiness on the skin and shoes, which is visually distracting and reduces asset quality.",
+    "evidence": "RENDER 2: front"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 3: side left",
+    "part": "entire body",
+    "problem": "Texture noise and speckling are present throughout the model, especially visible on the arms and legs.",
+    "evidence": "RENDER 3: side left"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 4: rear",
+    "part": "entire body",
+    "problem": "Rear view also shows the same speckling and patchiness, confirming it is a model-wide issue.",
+    "evidence": "RENDER 4: rear"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject",
+   "Anthropic: missing reference: An actual rear view (the picture labelled RENDER 4 'rear' is a second side profile, so the back of the model is never shown); Reference or art direction for the intended child proportions and art style (Cohen / Sawyer / Emerie); Colour swatches for the intended grey tank top, dark grey shorts and grey sneakers"
+  ]
+ },
+ "release": false,
+ "glb_sha256": "1f12aff8f787775620bf5f63909391769715a04062ead0171121e75f63eaa252",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
