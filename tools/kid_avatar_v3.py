@@ -37,7 +37,9 @@ for i in cand:
 dev = np.linalg.norm(HP2 - Sm, axis=1); r = np.linalg.norm((HP2 - np.array([0, 1.37, 0]))[:, [0, 2]], axis=1)
 spike = (HP2[:, 1] > 1.40) & (dev > float(os.environ.get('SPIKE', '0.006')))
 if spike.any():
-    w = np.clip((dev - 0.004) / 0.006, 0, 1)[:, None] * (HP2[:, 1] > 1.40)[:, None]; HP2 = HP2 * (1 - w) + Sm * w
+    # only on the crown: lower down, the hair's own overhang above the ears stands off the skull and must stay
+    wy = np.clip((HP2[:, 1] - float(os.environ.get('SPIKE_Y0', '1.425'))) / 0.03, 0, 1)
+    w = (np.clip((dev - 0.004) / 0.006, 0, 1) * wy)[:, None]; HP2 = HP2 * (1 - w) + Sm * w
 print('spike points pulled in', int(spike.sum()))
 # dark specks on the head's neck skin (below the ears, not hair): take the neighbours' colour
 import scipy.sparse as sp
