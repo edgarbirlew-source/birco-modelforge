@@ -49,6 +49,8 @@ class Model:
         self.nrm = rd('nrm.f32', np.float32).reshape(-1, 3).astype(np.float64)
         self.uv = rd('uv.f32', np.float32).reshape(-1, 2).astype(np.float64)
         self.idx = rd('idx.u32', np.uint32).reshape(-1, 3).astype(np.int64)
+        cf = os.path.join(flat_dir, 'col.f32')   # vertex colours (sRGB), when the model carries them
+        self.col = np.fromfile(cf, np.float32).reshape(-1, 3).astype(np.float64) if os.path.exists(cf) else None
         self.materials = self.meta['materials']
         tri_mat = np.zeros(len(self.idx), np.int32)
         tri_part = np.zeros(len(self.idx), np.int32)  # 0 body/other, 1 wheel
@@ -134,7 +136,9 @@ def _orient(model):
     p = model.pos
     ext = p.max(0) - p.min(0)
     R = np.eye(3)
-    if ext[2] > ext[0]:  # length along Z: rotate so it lies along X
+    # a rigged person faces +Z (glTF) whatever its arm span: 'front' must show the face, not the side
+    person = {'hips', 'head'} <= set(getattr(model, 'joints', None) or [])
+    if ext[2] > ext[0] or person:  # length along Z: rotate so it lies along X
         R = np.array([[0, 0, 1], [0, 1, 0], [-1, 0, 0]], float)
     # the 'front' view looks at the +X end; tail lights mark the rear, so turn the model if they sit at +X
     tail = [i for i, m in enumerate(model.materials) if 'tail' in (m.get('name') or '').lower()
@@ -177,6 +181,7 @@ def sample_surface(model, n_points, seed=0):
     nrm[bad] = fn[bad]
     nrm /= np.linalg.norm(nrm, axis=1, keepdims=True) + 1e-12
     uv = (model.uv[ids] * bary[..., None]).sum(1)
+    model._pt_col = (model.col[ids] * bary[..., None]).sum(1) if getattr(model, 'col', None) is not None else None
     return tri, pos, nrm, uv, area.sum()
 
 
@@ -286,6 +291,9 @@ def shade_points(model, tri, nrm, uv, paint_rgb=None):
                 if paint_rgb is not None:
                     c = np.tile(np.asarray(paint_rgb, float) / 255.0, (sel.sum(), 1))
         col[sel] = c
+    vc = getattr(model, '_pt_col', None)
+    if vc is not None and len(vc) == n:
+        col = col * vc
     return col, pw, mats
 
 
@@ -823,6 +831,11 @@ def run(flat_dir, kind, model_id, out_dir, rules_path=DEFAULT_RULES, width=1024,
         ctx['renders'][pname or 'look'] = rs
     if kind == 'vehicle' and has_paint:
         ctx['renders'].setdefault('white', ctx['renders'].get('white'))
+    # Edgar 2026-12-06: reviewers also get neutral-white shape views; painted (vertex-colour) people get them here
+    if kind != 'vehicle' and model.col is not None:
+        wpts = dict(pts, col=np.ones_like(pts['col']))
+        for v in ('three_quarter', 'front', 'side_left', 'rear'):
+            fn = f"{model_id}_white_{v}.png"; to_image(render(model, v, width, wpts)).save(os.path.join(out_dir, fn), optimize=True); images.append(fn)
     rows = []
     for rule in rules:
         fn = CHECKS.get(rule['check']['id'])
