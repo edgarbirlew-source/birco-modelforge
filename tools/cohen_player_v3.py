@@ -3,7 +3,7 @@ Input: the clean MakeHuman CC0 kid build with his approved v7 head (COHEN_V3=1 M
 cohen_talk_v3.glb, unpacked). This step dresses him as a basketball player and finishes the head:
   - clean CC0 ears (tools/kid_avatar_lib.ear_transplant) in place of his crumpled scanned ears
   - red jersey with white trim, red shorts with white side stripes and hem, white sneakers with laces and a red heel tab
-  - his hair lifted to the golden blond of his photos
+  - his hair lifted to the golden blond of his photos (round 10: replaced by a modelled hair layer, tools/cohen_hair_v3.py)
   - one self-contained GLB (no file outside it), packed with meshopt.
 Round 9 input: COHEN_V3=1 MESHOPT=0 V2_SLIM=0 V2_MUSCLE=0.6 V3_TRAP=0.03 (fuller arms, squarer shoulders).
 Run: python3 tools/cohen_player_v3.py <cohen_talk_v3 unpacked.glb> <out.glb>   (EAR_OBJ = MakeHuman base.obj)"""
@@ -189,7 +189,7 @@ def subdivide(name, levels=1):
         m01, m12, m20 = inv[:, 0], inv[:, 1], inv[:, 2]
         NF = np.concatenate([np.stack([F[:, 0], m01, m20], 1), np.stack([m01, F[:, 1], m12], 1), np.stack([m20, m12, F[:, 2]], 1), np.stack([m01, m12, m20], 1)])
         pr['indices'] = g.add(NF.reshape(-1).astype(np.uint32))
-for nm, lv in zip(('top__tank', 'bottoms__shorts'), env('CLOTH_SUBDIV', '2,1').split(',')): subdivide(nm, int(lv))   # (under 500k triangles in all)
+for nm, lv in zip(('top__tank', 'bottoms__shorts'), env('CLOTH_SUBDIV', '1,0').split(',')): subdivide(nm, int(lv))   # (under 500k triangles in all)
 def crisp(name, gv, labels=()):
     """round 9 (reviewers: fuzzy trim): split the garment along gv = 0 with the cut points doubled, so a colour can change
     exactly on that line instead of across a triangle. Returns positions, faces, colours, labels and side (gv >= 0)."""
@@ -215,7 +215,9 @@ shade = np.clip(C0.mean(1) / np.median(C0.mean(1)), 0.8, 1.12)[:, None]
 bd = loops(F); top_b = bd[P[bd, 1] > 1.0]
 dtrim = cKDTree(P[top_b]).query(P)[0]
 if env('CRISP', '1') == '1':
-    P, F, C0, _, side = crisp('top__tank', dtrim - TRIM)
+    Wt_, dt_ = adj(F, len(P)); ds_ = dtrim.copy()
+    for _ in range(int(env('TRIM_SMOOTH', '0'))): ds_ = 0.5 * ds_ + 0.5 * (Wt_ @ ds_) / dt_   # (a coarse mesh: the line follows a smoothed distance)
+    P, F, C0, _, side = crisp('top__tank', ds_ - TRIM)
     shade = np.clip(C0.mean(1) / np.median(C0.mean(1)), 0.8, 1.12)[:, None]
     setc('top__tank', np.where(side[:, None], RED, WHITE) * shade)
 else:
@@ -409,6 +411,47 @@ for hp in prims('hair__own'):
     hp['attributes']['COLOR_0'] = g.add(np.clip(Hn, 0, 1).astype(np.float32))
 
 mats[prims('hair__own')[0]['material']]['doubleSided'] = True   # the inside of the fringe shows hair, not a see-through gap
+
+# 5b. round 10: a clean modelled hair layer replaces his scanned hair shell (reviewers rounds 1-9: muddy, lumpy helmet,
+# ragged edge and a patch round the ears). Same node, skin and material; its points follow the head's skin and morphs.
+if env('NEW_HAIR', '1') == '1':
+    SG_pre = np.array([float(v) for v in env('SKIN_GAIN', '1.3,1.32,1.3').split(',')])
+    from cohen_hair_v3 import build_hair
+    from cohen_body_v3 import clip as _clip
+    hpr = g.prim('head__v7_ears13_talk'); HA = hpr['attributes']
+    PH = g.get(HA['POSITION']).astype(np.float64); FH = g.get(hpr['indices']).reshape(-1, 3).astype(np.int64)
+    # with the base kid head below his (the nape): the hair can reach down to the neck
+    kpr = g.prim('body__kidhead'); KA_ = kpr['attributes']; PK = g.get(KA_['POSITION']).astype(np.float64); FK = g.get(kpr['indices']).reshape(-1, 3).astype(np.int64)
+    bpr = g.prim('body__kid'); BA_ = bpr['attributes']; PB = g.get(BA_['POSITION']).astype(np.float64); FB = g.get(bpr['indices']).reshape(-1, 3).astype(np.int64)
+    FB = FB[:0]   # (his neck is another mesh: hair laid over both split at the join; the nape gets a painted fade instead)
+    FK = FK[:0]   # (the base head under his adds only hidden scalp: left out, under 500k triangles)
+    PU = np.vstack([PH, PK, PB]); FU = np.vstack([FH, FK + len(PH), FB + len(PH) + len(PK)])
+    Q, TQ, CQ, srcq, skq, rep_h = build_hair(PU, FU, _clip); print('new hair', rep_h, len(TQ), 'triangles')
+    def cat(a, b): return np.vstack([a, b.astype(a.dtype)])
+    JTh = cat(cat(g.raw(HA['JOINTS_0']), g.raw(KA_['JOINTS_0'])), g.raw(BA_['JOINTS_0']))
+    wn_h = g.J['accessors'][HA['WEIGHTS_0']].get('normalized', False)
+    WTh = np.vstack([g.get(HA['WEIGHTS_0']), g.get(KA_['WEIGHTS_0']), g.get(BA_['WEIGHTS_0'])]).astype(np.float32)
+    hps = prims('hair__own'); hp0 = hps[0]; at = hp0['attributes']
+    at['POSITION'] = g.add(Q.astype(np.float32)); at['COLOR_0'] = g.add(np.clip(CQ, 0, 1).astype(np.float32))
+    at['JOINTS_0'] = g.add(JTh[srcq]); at['WEIGHTS_0'] = g.add(WTh[srcq])
+    for k_ in [k_ for k_ in at if k_ not in ('POSITION', 'COLOR_0', 'JOINTS_0', 'WEIGHTS_0')]: del at[k_]
+    hp0['indices'] = g.add(TQ.reshape(-1).astype(np.uint32))
+    hp0['targets'] = [{'POSITION': g.add(np.vstack([g.get(t['POSITION']), g.get(tk['POSITION']), np.zeros((len(PB), 3))]).astype(np.float32)[srcq], sparse=True)} for t, tk in zip(hpr['targets'], kpr['targets'])]
+    g.J['meshes'][g.J['nodes'][g.node('hair__own')]['mesh']]['primitives'] = [hp0]
+    # a short fade below the hair at the back and behind the ears (a boy's tapered cut, not a hard edge on bare skin)
+    cH = np.array(rep_h['centre']); edge_ = Q[skq]
+    aze = np.degrees(np.arctan2(edge_[:, 0] - cH[0], edge_[:, 2] - cH[2])); bins = np.arange(-180, 181, 6)
+    ylow = np.array([edge_[np.abs(((aze - b + 180) % 360) - 180) < 4, 1].min() if (np.abs(((aze - b + 180) % 360) - 180) < 4).any() else np.nan for b in bins])
+    ok_ = ~np.isnan(ylow); FADE = float(env('NAPE_FADE', '0.022')); hair_lo = lin([150, 116, 70])
+    for nm_ in ('head__v7_ears13_talk', 'body__kidhead', 'body__kid'):
+        for q_ in prims(nm_)[:1]:
+            Pq = g.get(q_['attributes']['POSITION']); Cq = g.get(q_['attributes']['COLOR_0'])[:, :3].astype(np.float64)
+            azq = np.degrees(np.arctan2(Pq[:, 0] - cH[0], Pq[:, 2] - cH[2])); yl = np.interp(azq, bins[ok_], ylow[ok_], period=360)
+            back = sstep(95, 125, np.abs(azq)) * (np.hypot(Pq[:, 0] - cH[0], Pq[:, 2] - cH[2]) > 0.03)
+            w_ = back * sstep(yl - FADE, yl + 0.002, Pq[:, 1]) * (Pq[:, 1] < yl + 0.01)
+            rng_ = np.random.default_rng(3); nz_ = 0.85 + 0.3 * rng_.random(len(Pq))
+            Cn = Cq * (1 - 0.8 * w_[:, None]) + hair_lo / SG_pre * nz_[:, None] * 0.8 * w_[:, None]
+            q_['attributes']['COLOR_0'] = g.add(np.clip(Cn, 0, 1).astype(np.float32))
 
 # 6. skin: one lift for head, neck, body and hands toward his daylight photos (face and body keep matching)
 SG = np.array([float(v) for v in env('SKIN_GAIN', '1.3,1.32,1.3').split(',')])
