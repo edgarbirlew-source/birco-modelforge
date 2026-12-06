@@ -64,7 +64,7 @@ def ring_by_angle(P, loop, n, centre):
     A = np.concatenate([ang - 2 * np.pi, ang, ang + 2 * np.pi]); QQ = np.concatenate([Q, Q, Q])
     return np.stack([np.interp(t, A, QQ[:, k]) for k in range(3)], 1)
 
-def ear_flare(P, F, gain=1.2, dens_r=0.002, dens_min=150, box=(0.05, 1.325, 1.40, -0.06, 0.05), feather=0.006, radius=0.03, base=0.002):
+def ear_flare(P, F, gain=1.2, dens_r=0.002, dens_min=150, box=(0.05, 1.325, 1.40, -0.06, 0.05), feather=0.006, radius=0.03, base=0.002, smooth=0):
     """Flat scanned ears: the refined ear zones are the dense parts of the head mesh. Inside each zone (feathered), the
     sideways part of how far the surface stands off a heavily smoothed copy of the head (the ear flap) is scaled up by
     1 + gain, so the ear rim stands further out while its root, the face and the hair stay where they are."""
@@ -84,6 +84,19 @@ def ear_flare(P, F, gain=1.2, dens_r=0.002, dens_min=150, box=(0.05, 1.325, 1.40
         stand = np.clip(side * (P[:, 0] - S[:, 0]) - base, 0, None)
         out[:, 0] += side * gain * w * stand
         info.append({'side': side, 'zone': int(zone.sum()), 'max_out_mm': round(float(1000 * np.max(gain * w * stand)), 1)})
+        wall = w if side == 1 else np.maximum(wall, w)
+    if smooth and info:
+        # the scanned ear surface is crumpled (noise of the scan): Taubin smoothing inside the ear zones only, on the
+        # welded surface so split points move together and nothing cracks
+        _, wid = np.unique(np.round(out / 5e-5).astype(np.int64), axis=0, return_inverse=True); wid = wid.ravel()
+        nW = wid.max() + 1; Q = np.zeros((nW, 3)); np.add.at(Q, wid, out); Q /= np.bincount(wid, minlength=nW)[:, None]
+        ww = np.zeros(nW); np.maximum.at(ww, wid, wall)
+        G = wid[F]; e = np.concatenate([G[:, [0, 1]], G[:, [1, 2]], G[:, [2, 0]]]); e = e[e[:, 0] != e[:, 1]]; e = np.concatenate([e, e[:, ::-1]])
+        import scipy.sparse as sp
+        A = sp.csr_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(nW, nW)); A.data[:] = 1; dg = np.maximum(np.asarray(A.sum(1)).ravel(), 1)
+        for _ in range(int(smooth)):
+            for lam in (0.5, -0.53): Q = Q + (lam * ww)[:, None] * ((A @ Q) / dg[:, None] - Q)
+        out = Q[wid]
     return out, info
 
 

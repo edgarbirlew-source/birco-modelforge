@@ -315,6 +315,8 @@ def render(model, view, width, pts, paint_rgb=None, R=None):
     span_x = np.ptp(corners @ right) * 1.06
     span_y = np.ptp(corners @ up2) * 1.06
     height = max(8, int(round(width * span_y / span_x)))
+    if height > 2 * width:   # a standing person seen from the side: keep the picture under 2x the width (AI image limits)
+        width = max(8, int(round(width * 2 * width / height))); height = int(round(width * span_y / span_x))
     px = ((xs / span_x + 0.5) * width).astype(int)
     py = ((0.5 - ys / span_y) * height).astype(int)
     ok = (px >= 0) & (px < width) & (py >= 0) & (py < height)
@@ -323,6 +325,8 @@ def render(model, view, width, pts, paint_rgb=None, R=None):
     L = -d + up2 * 0.6 - right * 0.4
     L /= np.linalg.norm(L)
     n, diff, spec = shade_maps(model, tri, n, uv, L, -d)
+    if pts.get('unlit') is not None:   # unlit (KHR_materials_unlit) parts show their colour as the app draws them
+        diff = np.where(pts['unlit'], 1.0, diff); spec = np.where(pts['unlit'], 0.0, spec)
     facing = np.abs(n @ d)
     rgb = np.clip(col * diff[:, None] + spec[:, None], 0, 1)
     flat = py * width + px
@@ -420,7 +424,8 @@ def _fill_holes(out, passes=2):
 def prepare_points(model, n_points, paint_rgb=None, seed=0):
     tri, pos, nrm, uv, area = sample_surface(model, n_points, seed)
     col, pw, mats = shade_points(model, tri, nrm, uv, paint_rgb)
-    return dict(tri=tri, pos=pos, nrm=nrm, uv=uv, col=col, pw=pw, mats=mats, area=area)
+    unlit = np.array([bool(m.get('unlit')) for m in model.materials] + [False])[mats] if any(m.get('unlit') for m in model.materials) else None
+    return dict(tri=tri, pos=pos, nrm=nrm, uv=uv, col=col, pw=pw, mats=mats, area=area, unlit=unlit)
 
 
 def to_image(r, bg=(236, 238, 242)):
@@ -833,7 +838,7 @@ def run(flat_dir, kind, model_id, out_dir, rules_path=DEFAULT_RULES, width=1024,
         ctx['renders'].setdefault('white', ctx['renders'].get('white'))
     # Edgar 2026-12-06: reviewers also get neutral-white shape views; painted (vertex-colour) people get them here
     if kind != 'vehicle' and model.col is not None:
-        wpts = dict(pts, col=np.ones_like(pts['col']))
+        wpts = dict(pts, col=np.ones_like(pts['col']), unlit=None)   # shape views always lit
         for v in ('three_quarter', 'front', 'side_left', 'rear'):
             fn = f"{model_id}_white_{v}.png"; to_image(render(model, v, width, wpts)).save(os.path.join(out_dir, fn), optimize=True); images.append(fn)
     rows = []
