@@ -477,7 +477,7 @@ if env('NEW_HAIR', '1') == '1':
     wn_h = g.J['accessors'][HA['WEIGHTS_0']].get('normalized', False)
     WTh = np.vstack([g.get(HA['WEIGHTS_0']), g.get(KA_['WEIGHTS_0']), g.get(BA_['WEIGHTS_0'])]).astype(np.float32)
     hps = prims('hair__own'); hp0 = hps[0]; at = hp0['attributes']
-    if fadeq is not None and float(env('HAIR_FADE', '0.55')) > 0:   # round 12: tapered sides and back show scalp skin through the hair
+    if fadeq is not None and float(env('HAIR_FADE', '0')) > 0:   # round 12: tapered sides and back show scalp skin through the hair
         neck_ = (PB[:, 1] > 1.26) & (PB[:, 1] < 1.30); skin_ = np.median(g.get(BA_['COLOR_0'])[:, :3][neck_], 0) * SG_pre * 0.2 + lin([150, 116, 70]) * 0.8   # = the nape fade's colour just below the edge
         rng_f = np.random.default_rng(5); nzf = (0.9 + 0.2 * rng_f.random(len(CQ)))[:, None]
         CQ = CQ * (1 - fadeq[:, None]) + skin_ * nzf * fadeq[:, None]

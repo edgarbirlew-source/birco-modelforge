@@ -79,9 +79,9 @@ def build_hair(P, F, clip):
     e = cKDTree(Pc[bv]).query(Pc)[0]
     # thickness: fuller on top, thin over the ears, tapering to the edge
     y = Pc[:, 1]
-    T0 = (float(env('HAIR_T_SIDE', '0.0035')) + float(env('HAIR_T_TOP', '0.0065')) * sstep(c[1] + 0.03, c[1] + 0.085, y)
-          + float(env('HAIR_T_BACK', '0.0025')) * sstep(110, 160, AZc) * sstep(c[1] - 0.09, c[1] - 0.02, y)
-          + float(env('HAIR_T_FRONT', '0.0035')) * sstep(50, 15, AZc))
+    T0 = (float(env('HAIR_T_SIDE', '0.007')) + float(env('HAIR_T_TOP', '0.011')) * sstep(c[1] + 0.03, c[1] + 0.085, y)
+          + float(env('HAIR_T_BACK', '0.005')) * sstep(110, 160, AZc) * sstep(c[1] - 0.09, c[1] - 0.02, y)
+          + float(env('HAIR_T_FRONT', '0.007')) * sstep(50, 15, AZc))
     TE = float(env('HAIR_T_EDGE', '0.0008'))
     # round 12: a tapered cut at the sides and back (reviewers r9-r11: "bowl", "helmet"): thinner over a wider band there
     side = sstep(55, 95, AZc); tap = float(env('HAIR_TAPER', '0.03')) + float(env('HAIR_TAPER_SIDE', '0.025')) * side
@@ -97,12 +97,12 @@ def build_hair(P, F, clip):
         kn = rng.normal(0, 1, nk); t = (psi % (2 * np.pi)) / (2 * np.pi) * nk; i0 = np.floor(t).astype(int); w = t - i0; w = w * w * (3 - 2 * w)
         return kn[i0 % nk] * (1 - w) + kn[(i0 + 1) % nk] * w
     psi_c, pol_c = frame(Pc); psi_w = psi_c + 0.18 * np.sin(5 * pol_c + 0.7)
-    clump = periodic(int(env('HAIR_CLUMPS', '70')), psi_w)
-    Th = Th + float(env('HAIR_RELIEF', '0.0003')) * clump * sstep(0.004, 0.02, e) * sstep(0.25, 0.6, pol_c)
+    clump = periodic(int(env('HAIR_CLUMPS', '26')), psi_w)
+    Th = Th + float(env('HAIR_RELIEF', '0.005')) * (0.5 + 0.5 * np.clip(clump, -1, 1)) * sstep(0.004, 0.02, e) * sstep(0.25, 0.6, pol_c)
     Q = Pc + Nc * Th[:, None]
     # smooth the hair's outer surface (no lumps), its edge held
     Wq, dq = _adj(Tc, len(Q)); hold = np.zeros(len(Q), bool); hold[bv] = True
-    for _ in range(int(env('HAIR_SSMOOTH', '60'))):
+    for _ in range(int(env('HAIR_SSMOOTH', '30'))):
         Qn = 0.5 * Q + 0.5 * (Wq @ Q) / dq[:, None]; Q = np.where(hold[:, None], Q, Qn)
     # the skirt: the edge closed down to the scalp
     m = len(Q); rim = {v: i for i, v in enumerate(bv)}
@@ -111,22 +111,49 @@ def build_hair(P, F, clip):
     Ts = np.concatenate([np.stack([a_, b_, rb], 1), np.stack([a_, rb, ra], 1)])
     Qall = np.vstack([Q, Qs]); Tall = np.vstack([Tc, Ts]); srcall = np.r_[src, src[bv]]
     skirt = np.r_[np.zeros(m, bool), np.ones(len(bv), bool)]
+    # round 13 (reviewers r12: "swim cap", his hair is full and shaggy with a long side-swept fringe): the hair's edge
+    # hangs past the hairline as a lip of chunky locks, standing off the head, longer over the forehead and to one side
+    nl = 0; lipw = np.zeros(0)
+    if float(env('HAIR_LIP', '1')) > 0:
+        azb = np.degrees(np.arctan2(Q[bv, 0] - c[0], Q[bv, 2] - c[2])); ab = np.abs(azb)
+        L = np.interp(ab, [0, 40, 70, 95, 130, 180], [float(env('LIP_F', '0.010')), 0.010, 0.009, float(env('LIP_S', '0.009')), 0.010, float(env('LIP_B', '0.011'))])
+        L = L * (1 + float(env('LIP_SWEEP', '0.3')) * sstep(-10, 30, azb) * sstep(80, 30, azb))   # longer to one side over the brow
+        lk = np.radians(azb) * float(env('LIP_LOCKS', '13'))
+        L = L * (0.62 + 0.38 * (0.6 * (0.5 + 0.5 * np.sin(lk)) ** 1.5 + 0.4 * (0.5 + 0.5 * np.sin(lk * 1.71 + 2.0)) ** 2))
+        out = float(env('LIP_OUT', '0.45'))
+        dn = np.c_[np.zeros(len(bv)), -np.ones(len(bv)), np.zeros(len(bv))] * (1 - out) + Nc[bv] * out
+        # follow the scalp's slope: on the forehead the lip runs down the face, never into it
+        dn = dn / np.linalg.norm(dn, axis=1, keepdims=True)
+        rows = [Q[bv] + dn * (L * t)[:, None] + Nc[bv] * (0.0025 * np.sin(np.pi * t) * (L / 0.012))[:, None] for t in (0.5, 1.0)]
+        # the lock ends run as smooth curves along the rim (the clipped edge itself zig-zags)
+        Ar = sp.coo_matrix((np.ones(2 * len(be)), (np.r_[[rim[v] for v in a_], [rim[v] for v in b_]], np.r_[[rim[v] for v in b_], [rim[v] for v in a_]])), shape=(len(bv), len(bv))).tocsr()
+        dr = np.maximum(np.asarray(Ar.sum(1)).ravel(), 1)
+        for k_ in range(2):
+            for _ in range(int(env('LIP_SMOOTH', '12'))): rows[k_] = 0.5 * rows[k_] + 0.5 * (Ar @ rows[k_]) / dr[:, None]
+        base = len(Qall); i1 = base + np.arange(len(bv)); i2 = base + len(bv) + np.arange(len(bv))
+        ra_ = np.array([rim[v] for v in a_]); rb_ = np.array([rim[v] for v in b_])
+        T1 = np.concatenate([np.stack([a_, i1[ra_], b_], 1), np.stack([b_, i1[ra_], i1[rb_]], 1),
+                             np.stack([i1[ra_], i2[ra_], i1[rb_]], 1), np.stack([i1[rb_], i2[ra_], i2[rb_]], 1)])
+        Qall = np.vstack([Qall] + rows); Tall = np.vstack([Tall, T1]); srcall = np.r_[srcall, src[bv], src[bv]]
+        skirt = np.r_[skirt, np.zeros(2 * len(bv), bool)]; nl = 2 * len(bv)
+        lipw = np.r_[np.full(len(bv), 0.5), np.ones(len(bv))]
     # colour: golden blond strands running from the crown
-    psi, pol = frame(np.r_[Pc, Pc[bv]]); s = np.zeros(len(Qall)); wsum = 0
+    psi, pol = frame(np.r_[Pc, Pc[bv]] if not nl else np.r_[Pc, Pc[bv], Pc[bv], Pc[bv]]); s = np.zeros(len(Qall)); wsum = 0
     for n_, w_ in ((41, 0.7), (73, 1.0), (113, 0.8), (167, 0.6), (241, 0.45)):
         ph_ = rng.uniform(0, 2 * np.pi); wob = rng.uniform(0.6, 1.4)
         s += w_ * np.sin(n_ * psi + ph_ + wob * float(env('HAIR_WAVE', '0.2')) * np.sin(3 * pol + ph_)); wsum += w_
     s /= wsum
-    s = 0.75 * s + float(env('HAIR_CLUMP_TONE', '0.06')) * np.r_[clump, clump[bv]] + 0.12 * periodic(31, psi + 0.3 * np.sin(3 * pol))
-    lo = lin([int(v) for v in env('HAIR_LO', '124,94,56').split(',')]); mid = lin([int(v) for v in env('HAIR_MID', '190,158,106').split(',')])
-    hi = lin([int(v) for v in env('HAIR_HI', '228,206,160').split(',')])
-    v = 0.5 + 0.5 * np.clip(s * float(env('HAIR_STRAND', '0.22')), -1, 1)                      # strand light and dark
+    s = 0.75 * s + float(env('HAIR_CLUMP_TONE', '0.12')) * np.r_[clump, clump[bv], clump[bv][:nl // 2], clump[bv][:nl // 2]][:len(Qall)] + 0.12 * periodic(31, psi + 0.3 * np.sin(3 * pol))
+    lo = lin([int(v) for v in env('HAIR_LO', '124,94,56').split(',')]); mid = lin([int(v) for v in env('HAIR_MID', '205,170,105').split(',')])
+    hi = lin([int(v) for v in env('HAIR_HI', '238,214,158').split(',')])
+    v = 0.5 + 0.5 * np.clip(s * float(env('HAIR_STRAND', '0.25')), -1, 1)                      # strand light and dark
     v = v * 0.75 + 0.25 * sstep(c[1] + 0.02, c[1] + 0.085, Qall[:, 1])   # lighter on top (sun-lifted)
     v = v * (float(env('HAIR_LOWDARK', '0.62')) + (1 - float(env('HAIR_LOWDARK', '0.62'))) * sstep(c[1] - 0.07, c[1] + 0.05, Qall[:, 1]))   # darker underneath and low at the back
     v = np.clip(v, 0, 1)[:, None]
     C = np.where(v < 0.5, lo + (mid - lo) * (v / 0.5), mid + (hi - mid) * ((v - 0.5) / 0.5))
     C[skirt] = lo * 1.1
     # round 12: the taper shows the scalp through it: the caller blends toward skin by this weight
-    fw = float(env('HAIR_FADE_W', '0.03')); fa = float(env('HAIR_FADE', '0.55'))
-    fade = fa * (1 - sstep(0.0, fw, e)) ** 1.5 * side; fade = np.r_[fade, fade[bv]]
+    fw = float(env('HAIR_FADE_W', '0.03')); fa = float(env('HAIR_FADE', '0'))
+    fade = fa * (1 - sstep(0.0, fw, e)) ** 1.5 * side; fade = np.r_[fade, fade[bv], np.zeros(nl)]
+    if nl: C[len(C) - nl:] = C[len(C) - nl:] * (1 + 0.12 * lipw[:, None])   # sun-lit tips
     return Qall, Tall, C, srcall, skirt, dict(centre=c.round(4).tolist(), radius=round(R, 4), cap_points=int(m), edge_points=int(len(bv)), fade=fade)
