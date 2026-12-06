@@ -72,7 +72,7 @@ window.addEventListener('devicemotion', e => { const r = e.rotationRate; if (r &
 
 $('start').onclick = async () => {
   try {
-    if (typeof DeviceOrientationEvent?.requestPermission === 'function') await DeviceOrientationEvent.requestPermission().catch(() => {});
+    const DOE = window.DeviceOrientationEvent; if (typeof DOE?.requestPermission === 'function') await DOE.requestPermission().catch(() => {});
     stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 3840 }, height: { ideal: 2160 } } });
     track = stream.getVideoTracks()[0]; $('video').srcObject = stream; await $('video').play();
     session = 'cap-' + new Date().toISOString().replace(/[^0-9]/g, '').slice(0, 14) + '-' + Math.random().toString(36).slice(2, 6);
