@@ -2,7 +2,7 @@
 
 ## State
 - 2026-12-06 work order (issue #663): COHEN ONLY. Everything else stays paused. GPU cap $100, hard stop $95.
-- Cohen v3 candidate `cohen_player_v3` (pending.json, sha 83409fc6…): his approved v7 head on a new clean kid body from the app's own build (20261206T042506Z-6b7fa4), red jersey and shorts, new neck loft, Rig it + geodesic weights. Tools: `tools/kid_avatar_{v3.py,lib.py,rig.mjs,post.py}`. Pass bar: 8+/10 from each of Claude, Gemini, OpenAI plus Perceptifx. Source photos: photos kept with build 20261128T043857Z-956b19 (`source_build` in sources.json).
+- Cohen v3 candidate `cohen_player_v3` (pending.json, sha a72121b4…): his approved v7 head on a new clean kid body from the app's own build (20261206T042506Z-6b7fa4), red jersey and shorts, new neck loft, Rig it + geodesic weights. Tools: `tools/kid_avatar_{v3.py,lib.py,rig.mjs,post.py}`. Pass bar: 8+/10 from each of Claude, Gemini, OpenAI plus Perceptifx. Source photos: photos kept with build 20261128T043857Z-956b19 (`source_build` in sources.json).
 - v1 and v2 are unchanged. Cohen's 15 older photos are still in the public mf-gen-jobs branch history from 2026-11-28 (new builds no longer copy photos there, PR #664).
 
 ## Complete
