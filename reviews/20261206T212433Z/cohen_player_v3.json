@@ -1,0 +1,357 @@
+{
+ "id": "cohen_player_v3",
+ "title": "Cohen v3 · basketball player (his face, new clean body)",
+ "at": "2026-12-06T21:25:33.184Z",
+ "sha256": "0231e538c249d2c48ea8bf5d3eb049616f75b52507b9d5dc4de73641105c9b39",
+ "inputs": {
+  "sources": [
+   "SOURCE PHOTO 1: owner photo 0 (kept with build 20261128T043857Z-956b19)",
+   "SOURCE PHOTO 2: owner photo 1 (kept with build 20261128T043857Z-956b19)",
+   "SOURCE PHOTO 3: owner photo 2 (kept with build 20261128T043857Z-956b19)",
+   "SOURCE PHOTO 4: owner photo 3 (kept with build 20261128T043857Z-956b19)",
+   "SOURCE PHOTO 5: owner photo 4 (kept with build 20261128T043857Z-956b19)",
+   "SOURCE PHOTO 6: owner photo 5 (kept with build 20261128T043857Z-956b19)",
+   "SOURCE PHOTO 7: owner photo 6 (kept with build 20261128T043857Z-956b19)",
+   "SOURCE PHOTO 8: owner photo 7 (kept with build 20261128T043857Z-956b19)",
+   "SOURCE PHOTO 9: owner photo 8 (kept with build 20261128T043857Z-956b19)",
+   "SOURCE PHOTO 10: owner photo 9 (kept with build 20261128T043857Z-956b19)",
+   "SOURCE PHOTO 11: owner photo 10 (kept with build 20261128T043857Z-956b19)",
+   "SOURCE PHOTO 12: owner photo 11 (kept with build 20261128T043857Z-956b19)"
+  ],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: three quarter, neutral white, shape check",
+   "RENDER 3: front, as painted",
+   "RENDER 4: front, neutral white, shape check",
+   "RENDER 5: side left, as painted",
+   "RENDER 6: side left, neutral white, shape check",
+   "RENDER 7: rear, as painted",
+   "RENDER 8: rear, neutral white, shape check",
+   "RENDER 9: detail: close-up: his left ear and the hair above it, side on",
+   "RENDER 10: detail: close-up: his right ear, jaw and the neck join, side on",
+   "RENDER 11: detail: close-up: back of the head, nape hairline and neck join",
+   "RENDER 12: detail: move: Cheer, both arms raised (shoulders and armpits)"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A realistic blond figure in a red basketball kit, but it reads as an older, tanned, muscular person with a yellow bowl-cut helmet rather than slim, fair, 12-year-old Cohen with his swept dirty-blond hair.",
+   "problems": [
+    {
+     "view": "13. RENDER 1, 15. RENDER 3, 21–23. RENDERS 9–11",
+     "part": "Hair shape",
+     "problem": "The hair is a rounded bowl/mushroom cap with a blunt, level edge all round, closest to a pudding-bowl cut. His hair is longer and lifted on top, swept back and to one side, with a fringe falling forward over one brow and a tapered, darker back and sides. The side-swept fringe and the extra length on top are not there.",
+     "evidence": "7. SOURCE PHOTO 7, 6. SOURCE PHOTO 6, 4. SOURCE PHOTO 4",
+     "severity": "major"
+    },
+    {
+     "view": "21. RENDER 9, 22. RENDER 10, 23. RENDER 11",
+     "part": "Hair colour and locks",
+     "problem": "The hair is one flat saturated butter-yellow with no darker roots or sun-lit tips, despite the brief. The locks read as flat jagged cards with stepped, torn-looking ends, and they stick out like straw at the back.",
+     "evidence": "7. SOURCE PHOTO 7, 3. SOURCE PHOTO 3",
+     "severity": "major"
+    },
+    {
+     "view": "13. RENDER 1, 15. RENDER 3, 19. RENDER 7, 22. RENDER 10",
+     "part": "Skin tone",
+     "problem": "The skin across face, neck, body and limbs is a muddy greyish mauve-brown, much darker and duller than his fair, pinkish skin.",
+     "evidence": "5. SOURCE PHOTO 5, 1. SOURCE PHOTO 1",
+     "severity": "major"
+    },
+    {
+     "view": "21. RENDER 9, 22. RENDER 10",
+     "part": "Face and neck",
+     "problem": "The neck is long and thin with a wrinkled, sagging texture, and the face has a blotchy cheek patch in front of the ear. In profile the head reads as an elderly person, not a 12-year-old.",
+     "evidence": "8. SOURCE PHOTO 8, 9. SOURCE PHOTO 9",
+     "severity": "major"
+    },
+    {
+     "view": "14. RENDER 2, 16. RENDER 4, 18. RENDER 6, 20. RENDER 8",
+     "part": "Hair shell edge round the ears, jaw and nape",
+     "problem": "There are still crumpled, ragged scan fragments along the sideburns, around the ears, under the jaw and in a band across the nape. These are the scan bits that were reported as removed.",
+     "evidence": "7. SOURCE PHOTO 7",
+     "severity": "major"
+    },
+    {
+     "view": "15. RENDER 3, 16. RENDER 4, 19. RENDER 7",
+     "part": "Body build",
+     "problem": "The shoulders, deltoids and arms are broad and muscular, like an adult athlete. Cohen is a slim, narrow-shouldered boy with thin arms.",
+     "evidence": "1. SOURCE PHOTO 1, 12. SOURCE PHOTO 12",
+     "severity": "major"
+    },
+    {
+     "view": "14. RENDER 2, 16. RENDER 4, 20. RENDER 8",
+     "part": "Jersey and shorts fit",
+     "problem": "The kit is skin-tight. The pecs and navel show through the jersey, the crotch shape shows through the front of the shorts, and the buttock cleft shows at the back. The looser, flared kit described in the brief is not there.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "16. RENDER 4, 20. RENDER 8",
+     "part": "Jersey hem and sweatbands",
+     "problem": "The jersey hem and the sweatband edges are ragged and torn-looking instead of clean cut edges.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "15. RENDER 3, 16. RENDER 4, 19. RENDER 7",
+     "part": "Sneakers",
+     "problem": "The sneakers are boxy and oversized, with an odd notch or tab at the toe front. The red heel tab reads as a red spike. Lace detail is barely readable.",
+     "evidence": "10. SOURCE PHOTO 10",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [
+    "A daylight close-up of his face and bare forearm to set the target skin tone (all photos are indoor, warm-lit)"
+   ],
+   "summary": "The model is clean and correctly assembled as a basketball avatar. However, the hair is a flat yellow bowl cut instead of his swept dirty-blond style, the skin is muddy and too dark, and the neck and profile read as elderly. Scan fragments remain around the ears and nape, the body is adult-muscular, and the kit clings so tightly that anatomy shows through; all of these need fixing before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A low-poly stylized character with a severe bowl cut/mushroom cut in a basketball uniform",
+   "problems": [
+    {
+     "view": "RENDER 5, RENDER 9, RENDER 10, RENDER 11",
+     "part": "hair cut / hairstyle silhouette",
+     "problem": "The hair is modeled as a rigid, thick mushroom/bowl cut with a severe, blunt horizontal undercut shelf over a shaved lower scalp. The real subject has a soft, layered taper at the sides and nape without any harsh undercut or shelf.",
+     "evidence": "SOURCE PHOTO 4, SOURCE PHOTO 8, SOURCE PHOTO 9, SOURCE PHOTO 10",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1, RENDER 3, RENDER 11",
+     "part": "hair texture and color",
+     "problem": "Hair is a bright, flat straw-yellow with painted-on spiky thatch strokes, lacking the natural dirty blonde / ash-golden depth, soft strand flow, and crown swirl seen in the real subject.",
+     "evidence": "SOURCE PHOTO 1, SOURCE PHOTO 3, SOURCE PHOTO 4, SOURCE PHOTO 6",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1, RENDER 3, RENDER 9, RENDER 10",
+     "part": "skin tone and face lighting",
+     "problem": "The skin tone of the face and neck is muddy, dark, and greyish-brown, failing to capture the fair complexion with pink undertones seen in the photos.",
+     "evidence": "SOURCE PHOTO 1, SOURCE PHOTO 5, SOURCE PHOTO 6",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 9, RENDER 10",
+     "part": "ears",
+     "problem": "The replacement ears are flat, low on anatomy, and look stamped into the head mesh with minimal depth or cartilage definition.",
+     "evidence": "SOURCE PHOTO 8, SOURCE PHOTO 9",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 1, RENDER 2, RENDER 4, RENDER 5",
+     "part": "basketball shoes",
+     "problem": "The sneakers are overly blocky and wedge-shaped with rudimentary geometry, looking more like rigid boots than modern sneakers.",
+     "evidence": "SOURCE PHOTO 1, SOURCE PHOTO 2, SOURCE PHOTO 8",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "Fix first. The model does not accurately represent Cohen. The hair is the most critical issue: rather than a natural, softly layered taper and side-swept fringe, it is modeled as an aggressive bowl cut with a hard undercut shelf at the sides and nape, textured in an unnatural straw-yellow thatch. Additionally, the skin tone is excessively dark and muddy compared to his actual fair complexion, and the ears and shoes remain unconvincing."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "The model reads as a stylized, slim 12-year-old boy with a bowl-cut blond hairstyle, wearing a basketball kit, but with notable mismatches in hair, body proportions, and clothing fit compared to the real Cohen.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "hair",
+     "problem": "The hair is too voluminous, chunky, and stylized compared to the real subject’s finer, flatter, and more natural hair. The locks are exaggerated and the overall silhouette is much rounder and bulkier than the real boy's hair.",
+     "evidence": "SOURCE PHOTO 1: owner photo 0; SOURCE PHOTO 7: owner photo 6; SOURCE PHOTO 8: owner photo 7",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3: front, as painted",
+     "part": "shoulders/arms",
+     "problem": "The shoulders are too broad and square, and the arms are too thick and muscular for a slim 12-year-old boy. The real subject has narrower, more sloping shoulders and slimmer arms.",
+     "evidence": "SOURCE PHOTO 1: owner photo 0; SOURCE PHOTO 7: owner photo 6",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 5: side left, as painted",
+     "part": "torso/waist",
+     "problem": "The torso is too thick and the waist too wide, lacking the slimness and subtle curve seen in the real subject. The jersey also flares out unnaturally at the back.",
+     "evidence": "SOURCE PHOTO 9: owner photo 8; SOURCE PHOTO 10: owner photo 9",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 7: rear, as painted",
+     "part": "hair nape and back",
+     "problem": "The hair at the nape is too full and sits too low, with a chunky, helmet-like appearance, rather than the real subject’s more tapered, natural hairline.",
+     "evidence": "SOURCE PHOTO 4: owner photo 3; SOURCE PHOTO 12: owner photo 11",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 9: detail: close-up: his left ear and the hair above it, side on",
+     "part": "hair/ear join",
+     "problem": "The hair sits too far off the head and the transition above the ear is not as tight or natural as in the real subject. The ear shape is generic and lacks the subtlety of the real ear.",
+     "evidence": "SOURCE PHOTO 3: owner photo 2 (partial), but a direct side reference is missing",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 3: front, as painted",
+     "part": "face",
+     "problem": "The face is generally accurate to the approved v7 head, but the skin tone is slightly too dark and uniform compared to the lighter, more varied tone in the photos.",
+     "evidence": "SOURCE PHOTO 1: owner photo 0; SOURCE PHOTO 7: owner photo 6",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "kit fit (jersey/shorts)",
+     "problem": "The jersey and shorts are too stiff and flare out unnaturally, lacking the natural drape and fit of the real clothing.",
+     "evidence": "SOURCE PHOTO 1: owner photo 0; SOURCE PHOTO 7: owner photo 6",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 5: side left, as painted",
+     "part": "neck",
+     "problem": "The neck is too thick and short, making the head look slightly sunken compared to the real subject’s longer, slimmer neck.",
+     "evidence": "SOURCE PHOTO 8: owner photo 7; SOURCE PHOTO 10: owner photo 9",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [
+    "Clear side view of the real subject's ear and hairline above the ear (for ear and hair join accuracy)",
+    "Close-up of the real subject's nape and hairline from behind (for nape hairline accuracy)",
+    "Clear front view of the real subject's hair texture and chunkiness"
+   ],
+   "summary": "The model is a recognizable stylized version of Cohen, but the hair is too bulky and stylized, the body is too broad and muscular, and the clothing fit is unnatural. The head and face are close, but the skin tone and neck thickness need adjustment. The hair/ear join and nape need more reference for accuracy. Please revise the hair volume and texture, slim the body and neck, and improve the kit fit before release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "13. RENDER 1, 15. RENDER 3, 21–23. RENDERS 9–11",
+    "part": "Hair shape",
+    "problem": "The hair is a rounded bowl/mushroom cap with a blunt, level edge all round, closest to a pudding-bowl cut. His hair is longer and lifted on top, swept back and to one side, with a fringe falling forward over one brow and a tapered, darker back and sides. The side-swept fringe and the extra length on top are not there.",
+    "evidence": "7. SOURCE PHOTO 7, 6. SOURCE PHOTO 6, 4. SOURCE PHOTO 4"
+   },
+   {
+    "by": "Claude",
+    "view": "21. RENDER 9, 22. RENDER 10, 23. RENDER 11",
+    "part": "Hair colour and locks",
+    "problem": "The hair is one flat saturated butter-yellow with no darker roots or sun-lit tips, despite the brief. The locks read as flat jagged cards with stepped, torn-looking ends, and they stick out like straw at the back.",
+    "evidence": "7. SOURCE PHOTO 7, 3. SOURCE PHOTO 3"
+   },
+   {
+    "by": "Claude",
+    "view": "13. RENDER 1, 15. RENDER 3, 19. RENDER 7, 22. RENDER 10",
+    "part": "Skin tone",
+    "problem": "The skin across face, neck, body and limbs is a muddy greyish mauve-brown, much darker and duller than his fair, pinkish skin.",
+    "evidence": "5. SOURCE PHOTO 5, 1. SOURCE PHOTO 1"
+   },
+   {
+    "by": "Claude",
+    "view": "21. RENDER 9, 22. RENDER 10",
+    "part": "Face and neck",
+    "problem": "The neck is long and thin with a wrinkled, sagging texture, and the face has a blotchy cheek patch in front of the ear. In profile the head reads as an elderly person, not a 12-year-old.",
+    "evidence": "8. SOURCE PHOTO 8, 9. SOURCE PHOTO 9"
+   },
+   {
+    "by": "Claude",
+    "view": "14. RENDER 2, 16. RENDER 4, 18. RENDER 6, 20. RENDER 8",
+    "part": "Hair shell edge round the ears, jaw and nape",
+    "problem": "There are still crumpled, ragged scan fragments along the sideburns, around the ears, under the jaw and in a band across the nape. These are the scan bits that were reported as removed.",
+    "evidence": "7. SOURCE PHOTO 7"
+   },
+   {
+    "by": "Claude",
+    "view": "15. RENDER 3, 16. RENDER 4, 19. RENDER 7",
+    "part": "Body build",
+    "problem": "The shoulders, deltoids and arms are broad and muscular, like an adult athlete. Cohen is a slim, narrow-shouldered boy with thin arms.",
+    "evidence": "1. SOURCE PHOTO 1, 12. SOURCE PHOTO 12"
+   },
+   {
+    "by": "Claude",
+    "view": "14. RENDER 2, 16. RENDER 4, 20. RENDER 8",
+    "part": "Jersey and shorts fit",
+    "problem": "The kit is skin-tight. The pecs and navel show through the jersey, the crotch shape shows through the front of the shorts, and the buttock cleft shows at the back. The looser, flared kit described in the brief is not there.",
+    "evidence": "none"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 5, RENDER 9, RENDER 10, RENDER 11",
+    "part": "hair cut / hairstyle silhouette",
+    "problem": "The hair is modeled as a rigid, thick mushroom/bowl cut with a severe, blunt horizontal undercut shelf over a shaved lower scalp. The real subject has a soft, layered taper at the sides and nape without any harsh undercut or shelf.",
+    "evidence": "SOURCE PHOTO 4, SOURCE PHOTO 8, SOURCE PHOTO 9, SOURCE PHOTO 10"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 1, RENDER 3, RENDER 11",
+    "part": "hair texture and color",
+    "problem": "Hair is a bright, flat straw-yellow with painted-on spiky thatch strokes, lacking the natural dirty blonde / ash-golden depth, soft strand flow, and crown swirl seen in the real subject.",
+    "evidence": "SOURCE PHOTO 1, SOURCE PHOTO 3, SOURCE PHOTO 4, SOURCE PHOTO 6"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 1, RENDER 3, RENDER 9, RENDER 10",
+    "part": "skin tone and face lighting",
+    "problem": "The skin tone of the face and neck is muddy, dark, and greyish-brown, failing to capture the fair complexion with pink undertones seen in the photos.",
+    "evidence": "SOURCE PHOTO 1, SOURCE PHOTO 5, SOURCE PHOTO 6"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "hair",
+    "problem": "The hair is too voluminous, chunky, and stylized compared to the real subject’s finer, flatter, and more natural hair. The locks are exaggerated and the overall silhouette is much rounder and bulkier than the real boy's hair.",
+    "evidence": "SOURCE PHOTO 1: owner photo 0; SOURCE PHOTO 7: owner photo 6; SOURCE PHOTO 8: owner photo 7"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 3: front, as painted",
+    "part": "shoulders/arms",
+    "problem": "The shoulders are too broad and square, and the arms are too thick and muscular for a slim 12-year-old boy. The real subject has narrower, more sloping shoulders and slimmer arms.",
+    "evidence": "SOURCE PHOTO 1: owner photo 0; SOURCE PHOTO 7: owner photo 6"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 5: side left, as painted",
+    "part": "torso/waist",
+    "problem": "The torso is too thick and the waist too wide, lacking the slimness and subtle curve seen in the real subject. The jersey also flares out unnaturally at the back.",
+    "evidence": "SOURCE PHOTO 9: owner photo 8; SOURCE PHOTO 10: owner photo 9"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 7: rear, as painted",
+    "part": "hair nape and back",
+    "problem": "The hair at the nape is too full and sits too low, with a chunky, helmet-like appearance, rather than the real subject’s more tapered, natural hairline.",
+    "evidence": "SOURCE PHOTO 4: owner photo 3; SOURCE PHOTO 12: owner photo 11"
+   }
+  ],
+  "reasons": [
+   "Anthropic: missing reference: A daylight close-up of his face and bare forearm to set the target skin tone (all photos are indoor, warm-lit)",
+   "OpenAI: missing reference: Clear side view of the real subject's ear and hairline above the ear (for ear and hair join accuracy); Close-up of the real subject's nape and hairline from behind (for nape hairline accuracy); Clear front view of the real subject's hair texture and chunkiness"
+  ]
+ },
+ "release": false,
+ "pictures": [
+  "three quarter, as painted",
+  "three quarter, neutral white, shape check",
+  "front, as painted",
+  "front, neutral white, shape check",
+  "side left, as painted",
+  "side left, neutral white, shape check",
+  "rear, as painted",
+  "rear, neutral white, shape check",
+  "detail: close-up: his left ear and the hair above it, side on",
+  "detail: close-up: his right ear, jaw and the neck join, side on",
+  "detail: close-up: back of the head, nape hairline and neck join",
+  "detail: move: Cheer, both arms raised (shoulders and armpits)"
+ ]
+}
