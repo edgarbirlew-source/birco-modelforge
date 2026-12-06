@@ -189,6 +189,26 @@ def subdivide(name, levels=1):
         m01, m12, m20 = inv[:, 0], inv[:, 1], inv[:, 2]
         NF = np.concatenate([np.stack([F[:, 0], m01, m20], 1), np.stack([m01, F[:, 1], m12], 1), np.stack([m20, m12, F[:, 2]], 1), np.stack([m01, m12, m20], 1)])
         pr['indices'] = g.add(NF.reshape(-1).astype(np.uint32))
+# round 11 (reviewers: kit shrink-wrapped, navel/pecs/groin show through, no drape): the garments are smoothed (Taubin, so they
+# do not shrink), then stand off the body a little, more toward the hems (a loose basketball cut)
+def vnorm(P, F):
+    N = np.zeros_like(P); fn = np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]])
+    for k in range(3): np.add.at(N, F[:, k], fn)
+    return N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
+def loosen(name, lift, flare, hem_y, flare_h, up):
+    pr = g.prim(name); A = pr['attributes']; P, F = geo(pr); n = len(P)
+    W, d = adj(F, n); bd = np.zeros(n, bool); bd[loops(F)] = True; Q = P.copy()
+    for _ in range(int(env('KIT_SMOOTH', '25'))):
+        for lam in (0.5, -0.53):
+            L = (W @ Q) / d[:, None] - Q; Q = np.where(bd[:, None], Q, Q + lam * L)
+    N = vnorm(Q, F)
+    t = sstep(hem_y + flare_h * up, hem_y, Q[:, 1]) if up else np.zeros(n)
+    Q = Q + N * (lift + flare * t)[:, None]
+    A['POSITION'] = g.add(Q.astype(np.float32)); A['NORMAL'] = g.add(vnorm(Q, F).astype(np.float32))
+if env('KIT_LOOSE', '1') == '1':
+    Pt, _ = geo(g.prim('top__tank')); Ps, _ = geo(g.prim('bottoms__shorts'))
+    loosen('top__tank', float(env('KIT_LIFT', '0.004')), float(env('KIT_FLARE_TOP', '0.012')), Pt[:, 1].min(), 0.18, 1)
+    loosen('bottoms__shorts', float(env('KIT_LIFT', '0.004')), float(env('KIT_FLARE_SHORTS', '0.010')), Ps[:, 1].min(), 0.16, 1)
 for nm, lv in zip(('top__tank', 'bottoms__shorts'), env('CLOTH_SUBDIV', '1,0').split(',')): subdivide(nm, int(lv))   # (under 500k triangles in all)
 def crisp(name, gv, labels=()):
     """round 9 (reviewers: fuzzy trim): split the garment along gv = 0 with the cut points doubled, so a colour can change
@@ -260,8 +280,27 @@ else:
 
 # 4. sneakers: white leather upper, grey lace panel, red heel tab, dark collar lining; light sole
 mats = g.J['materials']
+def new_sneakers():
+    from cohen_sneaker_v3 import build as build_shoe
+    pu, ps_ = g.prim('shoes__photo_1'), g.prim('shoes__photo_2'); PU0, _ = geo(pu); PS0, _ = geo(ps_)
+    out = {'u': [], 's': []}
+    for sd in (1, -1):
+        (A1, B1, C1), (A2, B2, C2) = build_shoe(PS0[np.sign(PS0[:, 0]) == sd], PU0[np.sign(PU0[:, 0]) == sd])
+        out['u'].append((A1, B1, C1)); out['s'].append((A2, B2, C2))
+    for pr_, key, P0 in ((pu, 'u', PU0), (ps_, 's', PS0)):
+        A = pr_['attributes']; JT = g.raw(A['JOINTS_0']); WT = g.raw(A['WEIGHTS_0']); wn = g.J['accessors'][A['WEIGHTS_0']].get('normalized', False)
+        Ps, Fs, Cs, o = [], [], [], 0
+        for P_, F_, C_ in out[key]: Ps.append(P_); Fs.append(F_ + o); Cs.append(C_); o += len(P_)
+        P_ = np.vstack(Ps); F_ = np.vstack(Fs); C_ = np.vstack(Cs); nn = cKDTree(P0).query(P_)[1]
+        A['POSITION'] = g.add(P_.astype(np.float32)); A['NORMAL'] = g.add(vnorm(P_, F_).astype(np.float32)); A['COLOR_0'] = g.add(C_.astype(np.float32))
+        A['JOINTS_0'] = g.add(JT[nn]); A['WEIGHTS_0'] = g.add(WT[nn], normalized=wn)
+        for k in [k for k in A if k.startswith('TEXCOORD')]: del A[k]
+        pr_['indices'] = g.add(F_.reshape(-1).astype(np.uint32))
+        mats[pr_['material']]['pbrMetallicRoughness']['baseColorFactor'] = [1, 1, 1, 1]
+        mats[pr_['material']]['pbrMetallicRoughness'].pop('baseColorTexture', None)
+    print('sneakers: modelled', sum(len(x[1]) for x in out['u'] + out['s']), 'triangles')
 pr = g.prim('shoes__photo_1'); P, F = geo(pr); C = np.tile(lin([232, 232, 228]), (len(P), 1))
-for sd in (1, -1):
+for sd in (1, -1) if env('SNEAKER_NEW', '1') != '1' else ():
     m = np.sign(P[:, 0]) == sd
     y0, hg = P[m, 1].min(), np.ptp(P[m, 1]); zb, zf = P[m, 2].min(), P[m, 2].max(); xm = np.median(P[m, 0]); xw = np.ptp(P[m, 0])
     h = (P[:, 1] - y0) / hg; zt = (P[:, 2] - zb) / (zf - zb)
@@ -272,17 +311,15 @@ for sd in (1, -1):
     C[lace] = lin([150, 152, 158]); C[heel] = RED; C[collar] = lin([40, 40, 44]); C[toe] = lin([210, 210, 206])
     for k in range(5):   # lace lines across the panel
         C[lace & (np.abs(zt - (0.50 + 0.065 * k)) < 0.010)] = lin([245, 245, 245])
-pr['attributes']['COLOR_0'] = g.add(soften(C, F, np.ones(len(P), bool), 1).astype(np.float32))
-mats[pr['material']]['pbrMetallicRoughness']['baseColorFactor'] = [1, 1, 1, 1]; mats[pr['material']]['pbrMetallicRoughness']['roughnessFactor'] = 0.5
-ps = g.prim('shoes__photo_2'); mats[ps['material']]['pbrMetallicRoughness']['baseColorFactor'] = [0.80, 0.80, 0.78, 1]
+if env('SNEAKER_NEW', '1') == '1': new_sneakers()
+else:
+    pr['attributes']['COLOR_0'] = g.add(soften(C, F, np.ones(len(P), bool), 1).astype(np.float32))
+    mats[pr['material']]['pbrMetallicRoughness']['baseColorFactor'] = [1, 1, 1, 1]; mats[pr['material']]['pbrMetallicRoughness']['roughnessFactor'] = 0.5
+    ps = g.prim('shoes__photo_2'); mats[ps['material']]['pbrMetallicRoughness']['baseColorFactor'] = [0.80, 0.80, 0.78, 1]
 for k_, n_ in ((71, 'White sneakers'), (72, 'Red basketball jersey'), (73, 'Red basketball shorts')):
     if g.J['nodes'][k_].get('extras'): g.J['nodes'][k_]['extras']['mf_label'] = n_
 
 # 4b. socks and wristbands (round 8: reviewers saw gaps at the ankles and ragged wrist joins): real tubes over each join
-def vnorm(P, F):
-    N = np.zeros_like(P); fn = np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]])
-    for k in range(3): np.add.at(N, F[:, k], fn)
-    return N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
 def skin_src():
     Ps, Js, Ws = [], [], []
     for nm in ('body__kid', 'hands__base', 'shoes__photo_1'):
@@ -350,6 +387,9 @@ if env('SOCKS', '1') == '1':
     kq = g.prim('body__kid'); KC = g.get(kq['attributes']['COLOR_0']); KPp = g.get(kq['attributes']['POSITION'])
     foot = (KPp[:, 1] < float(env('SOCK_PAINT_Y', '0.12'))) & (np.abs(KPp[:, 0]) < 0.25)
     KC = KC.copy(); KC[foot] = lin([238, 238, 234]) / 1.3; kq['attributes']['COLOR_0'] = g.add(KC.astype(np.float32))
+    if env('SNEAKER_NEW', '1') == '1':   # round 11: the foot inside the modelled shoe goes (it poked through the instep as white flakes)
+        KF_ = g.get(kq['indices']).reshape(-1, 3).astype(np.int64); ycut = SHP[:, 1].max() - float(env('FOOT_CUT_DY', '0.012'))
+        kq['indices'] = g.add(KF_[~(KPp[KF_, 1] < ycut).all(1)].reshape(-1).astype(np.uint32))
 if env('WRISTBANDS', '1') == '1':
     KP, KF = geo(g.prim('body__kid')); HPp = g.get(g.prim('hands__base')['attributes']['POSITION']); parts = []
     bd = loops(KF)

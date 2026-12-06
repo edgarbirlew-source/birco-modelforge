@@ -1,8 +1,8 @@
-# STATUS.md: ModelForge snapshot (2026-12-06, 1:20 PM ET)
+# STATUS.md: ModelForge snapshot (2026-12-06, 3:30 PM ET)
 
 ## State
 - 2026-12-06 work order (issue #663): COHEN ONLY. Everything else stays paused. GPU cap $100, hard stop $95.
-- Cohen v3 candidate `cohen_player_v3` (pending.json, sha 8ff6c36b…, round 10 (r7 base: new clean body; r9 fuller arms, ear skin blend, crisp trim; r10 modelled golden hair, tools/cohen_hair_v3.py)): approved v7 head with CC0 ears on the clean MakeHuman CC0 kid body (`COHEN_V3=1 MESHOPT=0 tools/build_cohen_talk.py`, then `tools/cohen_player_v3.py`: ears, red jersey/shorts, white sneakers, golden hair, skin lift, one self-contained file). Pass bar: 8+/10 from each of Claude, Gemini, OpenAI plus Perceptifx. Source photos: build 20261128T043857Z-956b19 (`source_build` in sources.json).
+- Cohen v3 candidate `cohen_player_v3` (pending.json, sha f33fca47…, round 11 (r11 looser kit, modelled sneakers, softer hair; r7 base: new clean body; r9 fuller arms, ear skin blend, crisp trim; r10 modelled golden hair, tools/cohen_hair_v3.py)): approved v7 head with CC0 ears on the clean MakeHuman CC0 kid body (`COHEN_V3=1 MESHOPT=0 tools/build_cohen_talk.py`, then `tools/cohen_player_v3.py`: ears, red jersey/shorts, white sneakers, golden hair, skin lift, one self-contained file). Pass bar: 8+/10 from each of Claude, Gemini, OpenAI plus Perceptifx. Source photos: build 20261128T043857Z-956b19 (`source_build` in sources.json).
 - v1 and v2 are unchanged. Cohen's 15 older photos are still in the public mf-gen-jobs branch history from 2026-11-28 (new builds no longer copy photos there, PR #664).
 
 ## Complete
@@ -49,5 +49,5 @@
 - PDF split: GROK works downward (19, 18, 17, 15) and Codex/KATHY works upward. PDF 16 is skipped. PDF 18 phase 2 (faces/visemes, snakes, primates, dolphin) is idle.
 
 ## Next tasks
-1. Cohen v3: run the three-reviewer gate, fix what they find, repeat until all three score 8+. Scores: r1 -/2/5, r2 4/3/6, r3 5/4/6, r4 4/-/6, r5 5/4/6, r6 4/5/6, r7 3/3/5, r8 4/3/6, r9 4/3/6 (Claude/Gemini/OpenAI).
+1. Cohen v3: run the three-reviewer gate, fix what they find, repeat until all three score 8+. Scores: r1 -/2/5, r2 4/3/6, r3 5/4/6, r4 4/-/6, r5 5/4/6, r6 4/5/6, r7 3/3/5, r8 4/3/6, r9 4/3/6, r10 4/3/6 (Claude/Gemini/OpenAI). Bar (Edgar 2026-12-06 19:41Z): send to Edgar once 2 of 3 give 7+.
 2. Everything else (PDF 15/17/19, Comet) only after Edgar says resume.
