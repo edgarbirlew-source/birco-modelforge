@@ -16,7 +16,7 @@ CUT_Y = float(os.environ.get('CUT_Y', '1.272'))       # head neck cut (head fram
 BODY_CUT = float(os.environ.get('BODY_CUT', '1.455'))  # body neck cut before scaling (below the stump cap)
 GAP = float(os.environ.get('GAP', '0.015'))             # loft height
 FWD = float(os.environ.get('FWD', '0.008'))            # head ring sits this far forward of the body ring
-EAR_GAIN = float(os.environ.get('EAR_GAIN', '1.2'))
+EAR_GAIN = float(os.environ.get('EAR_GAIN', '0.8'))
 lin = lambda c: np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
 
 # ---------------- head ----------------
@@ -27,7 +27,7 @@ HP = acc(H, Hb, hp['attributes']['POSITION']).astype(np.float64); HC = acc(H, Hb
 HI = acc(H, Hb, hp['indices']).reshape(-1, 3).astype(np.int64)
 HT = [acc(H, Hb, t['POSITION']).astype(np.float64) for t in hp.get('targets', [])]
 tnames = H['meshes'][H['nodes'][hn]['mesh']].get('extras', {}).get('targetNames', [])
-HP2, einfo = ear_flare(HP, HI, EAR_GAIN) if EAR_GAIN > 0 else (HP, [])
+HP2, einfo = ear_flare(HP, HI, EAR_GAIN, smooth=int(os.environ.get('EAR_SMOOTH', '8'))) if EAR_GAIN > 0 else (HP, [])
 print('ears', einfo)
 # scan spikes (a horn of hair at the back of the crown): points standing far off the local surface outside the ears go back
 Tq = cKDTree(HP2[::5]); far = np.zeros(len(HP2), bool); Sm = HP2.copy()

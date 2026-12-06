@@ -40,6 +40,7 @@ const matOut = mats.map((m, i) => {
            mrImage: texFile(m.getMetallicRoughnessTexture ? m.getMetallicRoughnessTexture() : null),
            metallic: m.getMetallicFactor(), roughness: m.getRoughnessFactor(), alphaMode: m.getAlphaMode(),
            transmission: trans && trans.getTransmissionFactor ? trans.getTransmissionFactor() : 0,
+           unlit: !!(m.getExtension && m.getExtension('KHR_materials_unlit')),
            extras: m.getExtras() || {} };
 });
 

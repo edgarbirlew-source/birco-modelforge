@@ -130,6 +130,15 @@ if os.environ.get('WEIGHTS', 'geo') == 'geo':
 ITER = int(os.environ.get('WEIGHT_SMOOTH', '10'))
 for _ in range(ITER): D = 0.5 * D + 0.5 * (W @ D) / deg[:, None]
 put(bp, D)
+# a slim 12-year-old: arms drawn in toward their bones (the image-to-3D body came out with a grown-up's arms)
+SLIM = float(os.environ.get('ARM_SLIM', '0.88'))
+if SLIM < 1 and 'seg' in globals():
+    off = np.zeros_like(P)
+    for k, nm in enumerate(joints):
+        if nm.split('.')[0] not in ('upperarm', 'forearm'): continue
+        a_, b_ = seg[k]; ab = b_ - a_; t = np.clip(((P - a_) @ ab) / (ab @ ab), 0, 1); Q = a_ + t[:, None] * ab
+        off += D[:, k:k + 1] * (P - Q)
+    P = P - (1 - SLIM) * off; bp['attributes']['POSITION'] = add(P, 'VEC3', 5126, True)
 # head pieces: head bone only
 for nm in ('head__cohen_v7', 'eyes__v7', 'mouth__inside'):
     p = prim(nm); n = J['accessors'][p['attributes']['POSITION']]['count']; Dh = np.zeros((n, NB)); Dh[:, HEADB] = 1; put(p, Dh)
@@ -150,6 +159,36 @@ for an in H.get('animations', []):
         smp.append({'input': add(inp, 'SCALAR', 5126, True), 'output': add(out, 'SCALAR', 5126), 'interpolation': s.get('interpolation', 'LINEAR')})
         ch.append({'sampler': len(smp) - 1, 'target': {'node': target_of[c['target']['node']], 'path': c['target']['path']}})
     if ch: J['animations'].append({'name': 'face_' + an['name'], 'samplers': smp, 'channels': ch})
+# smooth normals for every piece, shared where pieces meet (body, neck, head): lit views show no facets or seams
+NM = ('body__kidbase', 'body__neck', 'head__cohen_v7', 'eyes__v7', 'mouth__inside')
+allP, allN, spans = [], [], []
+for nm in NM:
+    p_ = prim(nm); Pp = acc(J, B, p_['attributes']['POSITION']).astype(np.float64); Ip = acc(J, B, p_['indices']).reshape(-1, 3).astype(np.int64)
+    fn = np.cross(Pp[Ip[:, 1]] - Pp[Ip[:, 0]], Pp[Ip[:, 2]] - Pp[Ip[:, 0]]); Np = np.zeros_like(Pp)
+    for c in range(3): np.add.at(Np, Ip[:, c], fn)
+    spans.append((nm, len(allP) and sum(len(x) for x in allP), len(Pp))); allP.append(Pp); allN.append(Np)
+AP = np.vstack(allP); AN = np.vstack(allN)
+_, inv = np.unique(np.round(AP / 0.0002).astype(np.int64), axis=0, return_inverse=True); inv = inv.ravel()
+SN = np.zeros((inv.max() + 1, 3)); np.add.at(SN, inv, AN); AN = SN[inv]
+# the neck loft's first and last rows are tucked inside the body and head: they must not tilt the visible rows' normals;
+# its edge rows take the body's and the head's own normals so the joins shade as one surface
+NR = len(allP[1]) // 160
+lrow = np.arange(len(allP[1])) // 160
+nb_ = allN[0] / np.maximum(np.linalg.norm(allN[0], axis=1, keepdims=True), 1e-12); nh_ = allN[2] / np.maximum(np.linalg.norm(allN[2], axis=1, keepdims=True), 1e-12)
+lp = prim('body__neck'); LI = acc(J, B, lp['indices']).reshape(-1, 3).astype(np.int64)
+vis = ~np.isin(lrow[LI], [0, NR - 1]).any(1)
+fn = np.cross(allP[1][LI[vis, 1]] - allP[1][LI[vis, 0]], allP[1][LI[vis, 2]] - allP[1][LI[vis, 0]]); LN = np.zeros_like(allP[1])
+for c in range(3): np.add.at(LN, LI[vis, c], fn)
+LN /= np.maximum(np.linalg.norm(LN, axis=1, keepdims=True), 1e-12)
+_, ib_ = cKDTree(allP[0]).query(allP[1]); _, ih_ = cKDTree(allP[2]).query(allP[1])
+for r_, (src, wgt_) in {0: (nb_, 1), 1: (nb_, 1), 2: (nb_, 0.5), NR - 3: (nh_, 0.5), NR - 2: (nh_, 1), NR - 1: (nh_, 1)}.items():
+    m_ = lrow == r_; idx_ = ib_[m_] if src is nb_ else ih_[m_]; LN[m_] = (1 - wgt_) * LN[m_] + wgt_ * src[idx_]
+off_ = 0
+for i, nm in enumerate(NM):
+    n = len(allP[i]); Nn = AN[off_:off_ + n] if i < 3 else allN[i]; off_ += n
+    if nm == 'body__neck': Nn = LN
+    Nn = Nn / np.maximum(np.linalg.norm(Nn, axis=1, keepdims=True), 1e-12)
+    prim(nm)['attributes']['NORMAL'] = add(Nn, 'VEC3', 5126)
 # drop the replaced data: keep only accessors and buffer views still in use, packed into a new buffer
 used = set()
 for m in J['meshes']:
