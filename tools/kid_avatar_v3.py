@@ -178,11 +178,18 @@ hc = np.array([hP[ring_h][:, 0].mean(), 0, hP[ring_h][:, 2].mean()])
 BP += np.array([hc[0] - bc[0], 0, hc[2] - FWD - bc[2]])
 print('body scale', round(s, 4), 'height to cut', round(BODY_CUT * s, 3))
 # cut the stump cap
-DROP = float(os.environ.get('CUT_DROP', '0.015'))   # cut the body's neck lower: the loft then has room to widen gently
+DROP = float(os.environ.get('CUT_DROP', '0.03'))   # cut the body's neck lower: the loft then has room to widen gently
 keepb = (BP[BI][:, :, 1] <= BODY_CUT * s - DROP + 1e-6).all(1)
 used = np.unique(BI[keepb]); rb = -np.ones(len(BP), np.int64); rb[used] = np.arange(len(used))
 bI = rb[BI[keepb]]; bP = BP[used]; bC = BC[used]; bskin = skin[used]
 ring_b = max(boundary_loops(bI)[:4], key=lambda L: bP[L][:, 1].mean())
+# the cut leaves the ring's points at uneven heights (triangles under the cut): a zigzag that showed as a ragged jersey
+# edge where the cut crosses the collar at the back. The ring's points go onto the cut height, and the row under them
+# half-way, so the collar ends on a clean line
+_yt = bP[ring_b, 1].max(); _rb = np.array(ring_b)
+_nb = np.unique(bI[np.isin(bI, _rb).any(1)]); _nb = _nb[~np.isin(_nb, _rb)]
+bP[_nb, 1] = 0.5 * bP[_nb, 1] + 0.5 * np.minimum(bP[_nb, 1] + (_yt - bP[_rb, 1]).mean(), _yt - 0.002)
+bP[_rb, 1] = _yt
 # skin match: body skin gets the head's skin level (linear gain per channel, from the neck/cheek skin of the head)
 hskin = (hP[:, 1] > CUT_Y) & (hP[:, 1] < CUT_Y + 0.03) & (hC[:, 0] > hC[:, 2] * 1.4)
 hcheek = (hP[:, 2] > 0.06) & (hP[:, 1] > 1.33) & (hP[:, 1] < 1.37) & (np.abs(hP[:, 0]) > 0.03)
@@ -230,6 +237,14 @@ RR = np.array(rows); wr = np.sin(np.pi * np.clip((np.arange(len(rows)) - 1) / (l
 for _ in range(int(os.environ.get('LOFT_RELAX', '12'))):
     nbm = 0.25 * (np.roll(RR, 1, 1) + np.roll(RR, -1, 1) + np.roll(RR, 1, 0) + np.roll(RR, -1, 0))
     RR = RR + (0.5 * wr)[:, None, None] * (nbm - RR)
+# straighten the neck's side profile (the Hermite rows made an S that lit views showed as bands across the neck):
+# vertical-only smoothing of the inner rows; then a gentle waist so the neck reads slimmer than the jaw
+for _ in range(int(os.environ.get('LOFT_VSMOOTH', '40'))):
+    RR[1:-1] = RR[1:-1] + (0.5 * wr[1:-1])[:, None, None] * (0.5 * (RR[:-2] + RR[2:]) - RR[1:-1])
+WAIST = float(os.environ.get('NECK_WAIST', '0.07'))
+if WAIST > 0:
+    tt = np.clip((np.arange(len(RR)) - 1) / (len(RR) - 3), 0, 1); f = 1 - WAIST * np.sin(np.pi * tt) ** 1.5
+    cc = RR.mean(1, keepdims=True); RR = cc + (RR - cc) * np.stack([f, np.ones_like(f), 0.5 + 0.5 * f], 1)[:, None, :]
 rows = list(RR)
 LP = np.concatenate(rows)
 def ringcol(T, PP, CC, ring, ok):

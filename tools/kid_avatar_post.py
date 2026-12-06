@@ -93,6 +93,8 @@ if os.environ.get('WEIGHTS', 'geo') == 'geo':
     TORB = [k for k, nm in enumerate(joints) if nm in ('hips', 'spine', 'chest')]
     aw = D[:, ARMB].sum(1); tw = D[:, TORB].sum(1); ycut = jp[joints.index('upperarm.L'), 1] - float(os.environ.get('PIT_DROP', '0.07'))
     fa = aw[I] > 0.5; ft = tw[I] > 0.5; web = fa.any(1) & ft.any(1) & (P[I][:, :, 1].max(1) < ycut)
+    if os.environ.get('FUSED_CUT', '1') == '0': web[:] = False
+    if os.environ.get('WEB_DBG') and web.any(): wc_ = P[I[web]].mean(1); print('web at', np.round(np.percentile(wc_, [0, 50, 100], 0), 3).tolist(), 'ycut', round(float(ycut), 3))
     if web.any():
         Iold = I; I = I[~web]; bp['indices'] = add(I.astype(np.uint32).ravel(), 'SCALAR', 5125)
         print('cut fused arm-side faces', int(web.sum()))
@@ -119,6 +121,7 @@ if os.environ.get('WEIGHTS', 'geo') == 'geo':
             P = np.vstack([P, newP]); C = np.vstack([C, newC]); D = np.vstack([D, newD]); I = np.vstack([I, np.array(newF)])
             bp['attributes']['POSITION'] = add(P, 'VEC3', 5126, True); bp['attributes']['COLOR_0'] = add(C.astype(np.float32), 'VEC%d' % Cn, 5126)
             bp['indices'] = add(I.astype(np.uint32).ravel(), 'SCALAR', 5125); print('caps', len(newP), 'faces', len(newF))
+            cloth = np.concatenate([cloth, np.zeros(len(P) - len(cloth), bool)])   # cap centres are not cloth
         e = np.concatenate([I[:, [0, 1]], I[:, [1, 2]], I[:, [2, 0]]]); e = np.concatenate([e, e[:, ::-1]])
         W = sp.csr_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(len(P), len(P))); W.data[:] = 1
         deg = np.maximum(np.asarray(W.sum(1)).ravel(), 1)
