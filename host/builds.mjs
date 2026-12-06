@@ -239,11 +239,11 @@ async function intake(id, dir, instruction, use, { from, labels } = {}) {
   }
   return { r, inputs, images, views: r.by === 'Claude' || labels ? pickViews(perNew) : null };
 }
-export async function createBuild({ instruction, uploads, faces, category, rig, material }) {
+export async function createBuild({ instruction, uploads, faces, category, rig, material, files }) {
   if (materialOf(material, instruction)) return createMaterial({ instruction, material, category });
   if (!readInstruction(instruction).instruction) return [400, { error: 'Type what ModelForge should make, for example "make a buffalo for the forest maps".' }];
   const names = (Array.isArray(uploads) ? uploads : []).map(String).filter(Boolean);
-  const photos = [];
+  const photos = Array.isArray(files) ? files.slice() : []; // photos kept with an earlier build (see buildPhotos)
   for (const n of names) { const f = storedUpload(n); const ext = f && PHOTO[extname(n).toLowerCase()]; if (!f || !ext) continue;
     try { await stat(f); photos.push({ file: f, ext, name: n }); } catch {} }
   if (!photos.length) {
@@ -337,6 +337,15 @@ export async function createFromImages({ images, kind, name, prompt }) {
 /* A rebuild asked for in Edit with instructions (2026-11-28): the same photos as an earlier photo-built model go back to
    the GPU builder with the owner's words, at twice the face count so finer shapes can come through. The new model
    appears beside the old one; nothing is replaced. Returns the public job, or null when the model has no photos kept. */
+// The photos kept with an earlier build (input_N.jpg|png|webp), in photo order; `pick` = "0,1,8" keeps only those numbers.
+export async function buildPhotos(genId, pick) {
+  if (!ID.test(genId || '')) return [];
+  const want = pick ? new Set(String(pick).split(/[\s,]+/).filter(Boolean).map(Number)) : null;
+  const num = n => +n.match(/^input_(\d+)/)[1];
+  return (await readdir(join(GEN_DIR, genId)).catch(() => [])).filter(n => /^input_\d+\.(jpg|png|webp)$/.test(n)).filter(n => !want || want.has(num(n)))
+    .sort((a, b) => num(a) - num(b)).slice(0, MAX_PHOTOS).map(n => ({ file: join(GEN_DIR, genId, n), ext: n.split('.').pop(), name: n }));
+}
+
 export async function rebuildFrom(genId, { instruction, brief }) {
   if (!ID.test(genId || '')) return null;
   let old; try { old = await readJob(genId); } catch { return null; }
@@ -436,6 +445,11 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
           names.push(n);
         }
       }
+      // match "build:<earlier build id>" (optionally ":0,1,8") reuses the photos kept with that build (GEN_DIR/<id>/input_N),
+      // for owners' photos whose Uploads copies are gone; photos never leave the volume.
+      const from = /^build:([\w-]+)(?::([\d,\s]+))?$/i.exec(String(b.match || '').trim());
+      if (from) { const files = await buildPhotos(from[1], from[2]); if (!files.length) return json(res, 400, { error: 'no kept photos for build ' + JSON.stringify(from[1]) });
+        const [code, out] = await createBuild({ instruction: b.instruction, files, faces: b.faces, category: b.category, rig: b.rig, material: b.material }); return json(res, code, out); }
       if (b.match) { const re = String(b.match).toLowerCase(); let all = []; try { all = await readdir(UPLOAD_DIR); } catch {}
         const hits = [];
         for (const n of all.sort()) { if (n.endsWith('.meta.json') || n.endsWith('.part')) continue;
