@@ -1,0 +1,347 @@
+{
+ "id": "cohen_player_v3",
+ "title": "Cohen v3 · basketball player (his face, new clean body)",
+ "at": "2026-12-06T07:22:08.341Z",
+ "sha256": "51b60710965ed1c790a101908ff2d19ab1f7de1e66dd16f4092b9cc0e47b8c9d",
+ "inputs": {
+  "sources": [
+   "SOURCE PHOTO 1: owner photo 0 (kept with build 20261128T043857Z-956b19)",
+   "SOURCE PHOTO 2: owner photo 1 (kept with build 20261128T043857Z-956b19)",
+   "SOURCE PHOTO 3: owner photo 2 (kept with build 20261128T043857Z-956b19)",
+   "SOURCE PHOTO 4: owner photo 3 (kept with build 20261128T043857Z-956b19)",
+   "SOURCE PHOTO 5: owner photo 4 (kept with build 20261128T043857Z-956b19)",
+   "SOURCE PHOTO 6: owner photo 5 (kept with build 20261128T043857Z-956b19)",
+   "SOURCE PHOTO 7: owner photo 6 (kept with build 20261128T043857Z-956b19)",
+   "SOURCE PHOTO 8: owner photo 7 (kept with build 20261128T043857Z-956b19)",
+   "SOURCE PHOTO 9: owner photo 8 (kept with build 20261128T043857Z-956b19)",
+   "SOURCE PHOTO 10: owner photo 9 (kept with build 20261128T043857Z-956b19)",
+   "SOURCE PHOTO 11: owner photo 10 (kept with build 20261128T043857Z-956b19)",
+   "SOURCE PHOTO 12: owner photo 11 (kept with build 20261128T043857Z-956b19)"
+  ],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: three quarter, neutral white, shape check",
+   "RENDER 3: front, as painted",
+   "RENDER 4: front, neutral white, shape check",
+   "RENDER 5: side left, as painted",
+   "RENDER 6: side left, neutral white, shape check",
+   "RENDER 7: rear, as painted",
+   "RENDER 8: rear, neutral white, shape check",
+   "RENDER 9: detail: close-up: his left ear and the hair above it, side on",
+   "RENDER 10: detail: close-up: his right ear, jaw and the neck join, side on",
+   "RENDER 11: detail: close-up: back of the head, nape hairline and neck join",
+   "RENDER 12: detail: move: Cheer, both arms raised (shoulders and armpits)"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A recognisable realistic Cohen head on a slim kid body in a red tank, red shorts and white sneakers; the face reads as him, but the new ears, the sneakers and the skin colour of the new body are not release quality.",
+   "problems": [
+    {
+     "view": "21. RENDER 9 (left ear close-up)",
+     "part": "Left ear",
+     "problem": "The replacement ear reads as a flat cut-out pasted on the side of the head, with a hard edge. A pink ghost outline of the old scanned ear shows behind it, and a jagged triangular skin sliver hangs below the lobe.",
+     "evidence": "5. SOURCE PHOTO 5 (front, ears visible); 7. SOURCE PHOTO 7 (side, ear)",
+     "severity": "major"
+    },
+    {
+     "view": "22. RENDER 10 (right ear close-up)",
+     "part": "Right ear",
+     "problem": "Same defect as the left ear: a flat decal-like ear with a visible pink halo of the old pressed-in ear behind and above it. It does not blend into the head.",
+     "evidence": "7. SOURCE PHOTO 7 (side view of ear and hair)",
+     "severity": "major"
+    },
+    {
+     "view": "23. RENDER 11 (nape close-up)",
+     "part": "Ears from behind / back of head",
+     "problem": "From the rear the ears show as thin flat wedges sticking out of the head with no back volume, and there is a small white gap or fleck beside the right ear.",
+     "evidence": "4. SOURCE PHOTO 4 (top-down rear of head and ears)",
+     "severity": "major"
+    },
+    {
+     "view": "13. RENDER 1, 15. RENDER 3, 19. RENDER 7",
+     "part": "Sneakers",
+     "problem": "The sneakers are blurry white fuzzy blobs with no laces, sole line or panel detail, and they look unfinished. The white shape renders (14. RENDER 2, 20. RENDER 8) show lumpy toe and tongue bumps.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "15. RENDER 3, 17. RENDER 5",
+     "part": "Body skin tone",
+     "problem": "The arms, legs and neck are a muddy greyish pink-brown, clearly darker and duller than his very fair skin in the photos. The face is pinker and lighter than the neck, so the match is not clean.",
+     "evidence": "1. SOURCE PHOTO 1 (front, legs and hands); 2. SOURCE PHOTO 2 (rear, legs)",
+     "severity": "major"
+    },
+    {
+     "view": "15. RENDER 3, 13. RENDER 1",
+     "part": "Hair colour",
+     "problem": "The hair reads as a dull mid-brown. In the photos it is bright blond on top, with the darker tone only underneath at the sides and nape.",
+     "evidence": "7. SOURCE PHOTO 7 (hair close); 1. SOURCE PHOTO 1",
+     "severity": "minor"
+    },
+    {
+     "view": "23. RENDER 11, 22. RENDER 10",
+     "part": "Jersey neckline and armholes",
+     "problem": "The red jersey edge at the neck and armholes is a ragged, serrated texture boundary instead of a clean trim or binding.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "15. RENDER 3, 19. RENDER 7",
+     "part": "Jersey hem / shorts waistband",
+     "problem": "In the painted renders the jersey fades into the shorts with a soft colour gradient. There is no hem or waistband line, although the white renders show a hem.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "16. RENDER 4, 20. RENDER 8",
+     "part": "Neck join and upper arms",
+     "problem": "The white shape renders show a step or ridge under the jaw, crumpled seam lines at the nape, and rough noisy patches on the inner upper arms near the armpits.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "24. RENDER 12 (Cheer)",
+     "part": "Shoulders/armpits when raised",
+     "problem": "The upper arms thin and stretch at the shoulder, and a small red jersey fleck shows at the viewer-right armpit.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The face and overall slim build read as Cohen, and the rig holds up reasonably in the Cheer pose. However, the new ears look like flat stickers with ghost outlines of the old ears behind them, the sneakers are unfinished fuzzy blobs, and the body skin is too dark and muddy for his fair complexion. Fix the ears, the shoes and the skin match, then tidy the jersey edges, before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Cohen (stylized 3D avatar in basketball uniform)",
+   "problems": [
+    {
+     "view": "RENDER 12",
+     "part": "armpits / shoulders",
+     "problem": "Severe skinning pinching and webbing under both armpits when arms are raised, creating sharp unnatural creasing and texture distortion",
+     "evidence": "SOURCE PHOTO 1",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 9 and RENDER 10",
+     "part": "ears and temple/jaw transition",
+     "problem": "Dark halo smudges and blurry projection artifacts surround the replaced ear meshes, and the ear bases meet the skull abruptly without proper blending",
+     "evidence": "SOURCE PHOTO 7 and SOURCE PHOTO 8",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1, RENDER 3, RENDER 7, RENDER 11",
+     "part": "jersey collar and armholes",
+     "problem": "Jersey borders have jagged, pixelated, feathered edges painted flatly onto the skin rather than clean hem lines or distinct modeled clothing edges",
+     "evidence": "SOURCE PHOTO 1",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 11",
+     "part": "hair crown and nape",
+     "problem": "Hair texture at the crown and back is smudged and low resolution, featuring discolored pale patches unlike Cohen's voluminous blonde hair",
+     "evidence": "SOURCE PHOTO 3 and SOURCE PHOTO 4",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 6 and RENDER 10",
+     "part": "cranium / rear head contour",
+     "problem": "The back of the skull is flattened and faceted, lacking the smooth round volume of the real subject's head shape",
+     "evidence": "SOURCE PHOTO 8 and SOURCE PHOTO 9",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model cannot be approved due to broken deformation weights in the shoulder/armpit rig during movement, muddy texture artifacts around the replaced ears, and heavily degraded hair textures on the top and rear of the head."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "The model reads as a stylized, slim 12-year-old boy with Cohen's approved head and face, in a basketball uniform, but has several anatomical and integration mismatches with the real subject.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "neck and jaw join",
+     "problem": "The neck appears too long and thin, and the join under the jaw is unnaturally sharp and pinched compared to the real boy's smooth, natural transition.",
+     "evidence": "SOURCE PHOTO 7: owner photo 6 (front, head slightly down) and SOURCE PHOTO 8: owner photo 7 (side, head turned) show a much smoother, thicker neck-to-jaw transition.",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3: front, as painted",
+     "part": "shoulders and upper torso",
+     "problem": "The shoulders are too narrow and slope sharply down, making the upper torso look less athletic and more fragile than the real subject, whose shoulders are broader and more squared.",
+     "evidence": "SOURCE PHOTO 1: owner photo 0 (front, arms relaxed) and SOURCE PHOTO 6: owner photo 5 (front, arms relaxed) show broader, more squared shoulders.",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 5: side left, as painted",
+     "part": "chest and upper arm",
+     "problem": "The chest is too flat and the upper arm is too thin, lacking the slight muscularity and natural fullness seen in the real subject.",
+     "evidence": "SOURCE PHOTO 8: owner photo 7 (side view) and SOURCE PHOTO 9: owner photo 8 (side view) show a fuller chest and upper arm.",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 7: rear, as painted",
+     "part": "neck and nape join",
+     "problem": "The neck join at the nape is too abrupt and the hair fade is not well blended, creating an artificial look. The real subject's hair blends more naturally into the nape.",
+     "evidence": "SOURCE PHOTO 4: owner photo 3 (rear, head down) and SOURCE PHOTO 5: owner photo 4 (rear, head down) show a smoother, more natural hair-to-neck transition.",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 9: detail: close-up: his left ear and the hair above it, side on",
+     "part": "ear shape and integration",
+     "problem": "The ear is cleanly modeled but appears slightly too small and set too far back compared to the real subject's ear placement.",
+     "evidence": "SOURCE PHOTO 8: owner photo 7 (side view) and SOURCE PHOTO 9: owner photo 8 (side view) suggest the ear should be a bit larger and more centered relative to the jaw and eye.",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 12: detail: move: Cheer, both arms raised",
+     "part": "shoulder/armpit deformation",
+     "problem": "The armpit area is clean, but the shoulder joint looks unnaturally sharp and disconnected from the torso, lacking the smooth muscle flow seen in the real subject when arms are raised.",
+     "evidence": "No direct source photo with arms raised, but general anatomy from SOURCE PHOTO 1: owner photo 0 and SOURCE PHOTO 6: owner photo 5 suggest a smoother transition.",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 3: front, as painted",
+     "part": "hands",
+     "problem": "The hands are slightly too large and lack the slender, youthful proportions of a 12-year-old.",
+     "evidence": "SOURCE PHOTO 1: owner photo 0 (front view, hands visible) shows smaller, more delicate hands.",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "skin tone match (neck/body to face)",
+     "problem": "The neck and body skin tone is slightly darker and less saturated than the face, causing a visible mismatch.",
+     "evidence": "SOURCE PHOTO 1: owner photo 0 and SOURCE PHOTO 6: owner photo 5 show a more even skin tone from face to neck/body.",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [
+    "Close-up of both ears from the side at eye level (to confirm ear placement and size)",
+    "Close-up of the nape/hairline from directly behind at neck level (for hair fade and neck join)",
+    "Clear side view of the jaw/neck transition without hoodie obscuring"
+   ],
+   "summary": "The model captures the general likeness and proportions of Cohen, but the neck is too long and thin, and the transition under the jaw and at the nape is too sharp and artificial. The shoulders are too narrow and slope too much, making the upper body look less athletic than the real subject. The chest and arms are too thin, and the ear placement is slightly off. The skin tone match between face and body needs refinement. Please address these anatomical and integration issues before release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "21. RENDER 9 (left ear close-up)",
+    "part": "Left ear",
+    "problem": "The replacement ear reads as a flat cut-out pasted on the side of the head, with a hard edge. A pink ghost outline of the old scanned ear shows behind it, and a jagged triangular skin sliver hangs below the lobe.",
+    "evidence": "5. SOURCE PHOTO 5 (front, ears visible); 7. SOURCE PHOTO 7 (side, ear)"
+   },
+   {
+    "by": "Claude",
+    "view": "22. RENDER 10 (right ear close-up)",
+    "part": "Right ear",
+    "problem": "Same defect as the left ear: a flat decal-like ear with a visible pink halo of the old pressed-in ear behind and above it. It does not blend into the head.",
+    "evidence": "7. SOURCE PHOTO 7 (side view of ear and hair)"
+   },
+   {
+    "by": "Claude",
+    "view": "23. RENDER 11 (nape close-up)",
+    "part": "Ears from behind / back of head",
+    "problem": "From the rear the ears show as thin flat wedges sticking out of the head with no back volume, and there is a small white gap or fleck beside the right ear.",
+    "evidence": "4. SOURCE PHOTO 4 (top-down rear of head and ears)"
+   },
+   {
+    "by": "Claude",
+    "view": "13. RENDER 1, 15. RENDER 3, 19. RENDER 7",
+    "part": "Sneakers",
+    "problem": "The sneakers are blurry white fuzzy blobs with no laces, sole line or panel detail, and they look unfinished. The white shape renders (14. RENDER 2, 20. RENDER 8) show lumpy toe and tongue bumps.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "15. RENDER 3, 17. RENDER 5",
+    "part": "Body skin tone",
+    "problem": "The arms, legs and neck are a muddy greyish pink-brown, clearly darker and duller than his very fair skin in the photos. The face is pinker and lighter than the neck, so the match is not clean.",
+    "evidence": "1. SOURCE PHOTO 1 (front, legs and hands); 2. SOURCE PHOTO 2 (rear, legs)"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 12",
+    "part": "armpits / shoulders",
+    "problem": "Severe skinning pinching and webbing under both armpits when arms are raised, creating sharp unnatural creasing and texture distortion",
+    "evidence": "SOURCE PHOTO 1"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 9 and RENDER 10",
+    "part": "ears and temple/jaw transition",
+    "problem": "Dark halo smudges and blurry projection artifacts surround the replaced ear meshes, and the ear bases meet the skull abruptly without proper blending",
+    "evidence": "SOURCE PHOTO 7 and SOURCE PHOTO 8"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 11",
+    "part": "hair crown and nape",
+    "problem": "Hair texture at the crown and back is smudged and low resolution, featuring discolored pale patches unlike Cohen's voluminous blonde hair",
+    "evidence": "SOURCE PHOTO 3 and SOURCE PHOTO 4"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "neck and jaw join",
+    "problem": "The neck appears too long and thin, and the join under the jaw is unnaturally sharp and pinched compared to the real boy's smooth, natural transition.",
+    "evidence": "SOURCE PHOTO 7: owner photo 6 (front, head slightly down) and SOURCE PHOTO 8: owner photo 7 (side, head turned) show a much smoother, thicker neck-to-jaw transition."
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 3: front, as painted",
+    "part": "shoulders and upper torso",
+    "problem": "The shoulders are too narrow and slope sharply down, making the upper torso look less athletic and more fragile than the real subject, whose shoulders are broader and more squared.",
+    "evidence": "SOURCE PHOTO 1: owner photo 0 (front, arms relaxed) and SOURCE PHOTO 6: owner photo 5 (front, arms relaxed) show broader, more squared shoulders."
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 5: side left, as painted",
+    "part": "chest and upper arm",
+    "problem": "The chest is too flat and the upper arm is too thin, lacking the slight muscularity and natural fullness seen in the real subject.",
+    "evidence": "SOURCE PHOTO 8: owner photo 7 (side view) and SOURCE PHOTO 9: owner photo 8 (side view) show a fuller chest and upper arm."
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 7: rear, as painted",
+    "part": "neck and nape join",
+    "problem": "The neck join at the nape is too abrupt and the hair fade is not well blended, creating an artificial look. The real subject's hair blends more naturally into the nape.",
+    "evidence": "SOURCE PHOTO 4: owner photo 3 (rear, head down) and SOURCE PHOTO 5: owner photo 4 (rear, head down) show a smoother, more natural hair-to-neck transition."
+   }
+  ],
+  "reasons": [
+   "OpenAI: missing reference: Close-up of both ears from the side at eye level (to confirm ear placement and size); Close-up of the nape/hairline from directly behind at neck level (for hair fade and neck join); Clear side view of the jaw/neck transition without hoodie obscuring"
+  ]
+ },
+ "release": false,
+ "pictures": [
+  "three quarter, as painted",
+  "three quarter, neutral white, shape check",
+  "front, as painted",
+  "front, neutral white, shape check",
+  "side left, as painted",
+  "side left, neutral white, shape check",
+  "rear, as painted",
+  "rear, neutral white, shape check",
+  "detail: close-up: his left ear and the hair above it, side on",
+  "detail: close-up: his right ear, jaw and the neck join, side on",
+  "detail: close-up: back of the head, nape hairline and neck join",
+  "detail: move: Cheer, both arms raised (shoulders and armpits)"
+ ]
+}

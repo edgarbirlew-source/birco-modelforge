@@ -1,0 +1,83 @@
+{
+ "rules_version": "model-rules 2026-11-30.3",
+ "results": [
+  {
+   "id": "cohen_player_v3",
+   "blocking": true,
+   "glb": "cohen_player_v3.glb",
+   "qc": {
+    "qc_version": "model-qc 1.0",
+    "rules_version": "model-rules 2026-11-30.3",
+    "model_id": "cohen_player_v3",
+    "kind": "character",
+    "source": "cohen_player_v3.glb",
+    "verdict": "UNVERIFIED",
+    "rows": [
+     {
+      "rule": "PFX-M01",
+      "check": "mesh_integrity",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "Clean mesh",
+      "expected": "clean mesh: finite, textured parts have UVs, no zero-area or stretched triangles, triangle budget kept",
+      "actual": "481,743 triangles, 0.18% zero-area, 0.000% stretched, size 0.50, 1.50, 0.23 m"
+     },
+     {
+      "rule": "PFX-M06",
+      "check": "texture_blotch",
+      "verdict": "UNVERIFIED",
+      "severity": "block",
+      "title": "No smeared or blotchy textures",
+      "expected": "texture measured",
+      "actual": "no textured material"
+     },
+     {
+      "rule": "PFX-M07",
+      "check": "ai_look_review",
+      "verdict": "UNVERIFIED",
+      "severity": "warn",
+      "title": "Overall look is game quality (AI look review)",
+      "expected": "AI look review",
+      "actual": "done by the Claude and OpenAI reviewers on these renders"
+     },
+     {
+      "rule": "PFX-M08",
+      "check": "ai_look_review",
+      "verdict": "UNVERIFIED",
+      "severity": "warn",
+      "title": "Character heads keep their shape",
+      "expected": "AI look review",
+      "actual": "done by the Claude and OpenAI reviewers on these renders"
+     },
+     {
+      "rule": "PFX-M10",
+      "check": "no_doubled_parts",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "No doubled body parts",
+      "expected": "every one-sided body part (tail, head, ...) exists once, not as a left and a right copy",
+      "actual": "each one-sided part is built once (4 checked: hips, spine, neck, head)"
+     }
+    ],
+    "metrics": {},
+    "renders": [
+     "cohen_player_v3_look_side_left.png",
+     "cohen_player_v3_look_side_left_fold.png",
+     "cohen_player_v3_look_side_right.png",
+     "cohen_player_v3_look_front.png",
+     "cohen_player_v3_look_rear.png",
+     "cohen_player_v3_look_top.png",
+     "cohen_player_v3_look_three_quarter.png",
+     "cohen_player_v3_look_three_quarter_fold.png",
+     "cohen_player_v3_white_three_quarter.png",
+     "cohen_player_v3_white_front.png",
+     "cohen_player_v3_white_side_left.png",
+     "cohen_player_v3_white_rear.png"
+    ],
+    "evidence": [],
+    "seconds": 19.4,
+    "glb_sha256": "51b60710965ed1c790a101908ff2d19ab1f7de1e66dd16f4092b9cc0e47b8c9d"
+   }
+  }
+ ]
+}
