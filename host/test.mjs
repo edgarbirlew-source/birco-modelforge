@@ -228,7 +228,7 @@ try {
     for (const m of veh) { const r2 = await fetch(base + new URL(m.glb, 'http://x/models/').pathname, { headers: { cookie } }); ok(r2.ok && r2.headers.get('content-type') === 'model/gltf-binary', 'vehicle file served after sign-in: ' + m.glb); }
     // vehicle viewer (old GT40 page): no own tab, lists every library vehicle, paint colour and shine, colour/clay/wireframe
     const tabs2 = (await loadScript('public/mf-shell.js')).__mfShellModel.TABS;
-    ok(!tabs2.some(t => /gt40/i.test(t.href + t.label)) && tabs2.length === 5 && !tabs2.some(t => t.href === '/animals/'), 'bottom bar: no GT40 tab and no Animals tab (Models, Workbench, Uploads, Sounds, Status)');
+    ok(!tabs2.some(t => /gt40/i.test(t.href + t.label)) && tabs2.length === 6 && tabs2.some(t => t.href === '/capture/') && !tabs2.some(t => t.href === '/animals/'), 'bottom bar: no GT40 tab and no Animals tab (Models, Workbench, Uploads, Capture, Sounds, Status)');
     { const sm = (await loadScript('public/mf-shell.js')).__mfShellModel; ok(sm.activeHref('/animals/') === '/models/', 'Animal library page counts as Models in the bar');
       const mp = await (await fetch(base + '/models/', { headers: { cookie } })).text(); ok(mp.includes('id="animal-lib"') && mp.includes('href="/animals/"'), 'Models page links the Animal library (Animals tab removed)'); }
     { const mp = await (await fetch(base + '/models/', { headers: { cookie } })).text(); ok(mp.includes('id="people-review" href="/owner-review/cohen-ears9/"') && mp.includes("$('people-review').hidden = ARCHIVE || curCat !== 'people'"), 'Models > People links the private Cohen review page (Edgar 2026-11-30: reach it from ModelForge)'); }

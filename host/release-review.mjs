@@ -199,6 +199,7 @@ async function sendBuildForReview(res, url, { json, send, buildEdit }) {
     throw error;
   });
   if (!job || job.status !== 'succeeded' || !job.model) return json(res, 404, { error: 'Finished build not found' });
+  if (job.private) return json(res, 403, { error: 'Private capture build: never sent to the three AI reviewers without the owner' });   // 2026-12-06, children's scans
   const rigged = job.rigged?.file === 'model_rigged.glb';
   const file = rigged ? 'model_rigged.glb' : 'model.glb';
   const edit = rigged ? null : await buildEdit(id);
@@ -237,16 +238,18 @@ export async function handleReleaseReview(req, res, url, opts) {
   if (r.source_tag && opts.listUploads) {
     const tag = r.source_tag.toLowerCase();
     const found = (await opts.listUploads().catch(() => [])).filter(u => /^image\/(jpeg|png|webp)$/.test(u.type || '') || /\.(jpe?g|png|webp)$/i.test(u.name))
-      .filter(u => String(u.note || '').toLowerCase().includes(tag)).sort((a, b) => String(a.original).localeCompare(String(b.original)));
+      .filter(u => !u.private && String(u.note || '').toLowerCase().includes(tag)).sort((a, b) => String(a.original).localeCompare(String(b.original)));
     for (const u of found) if (!r.source_uploads.some(s => s.name === u.name)) r.source_uploads.push({ name: u.name, label: `${String(u.note).slice(0, 50)} (${String(u.original).slice(0, 28)})` });
     if (!found.length) missingSources.push(`no uploads with the note "${r.source_tag}"`);
   }
+  const privateUploads = new Set(opts.listUploads ? (await opts.listUploads().catch(() => [])).filter(u => u.private).map(u => u.name) : []);
   for (const s of r.source_uploads) {          // owner's source photos from the volume; a missing one is reported, never skipped silently
     const bytes = opts.readUpload ? await opts.readUpload(s.name).catch(() => null) : null;
     const mime = /\.png$/i.test(s.name) ? 'image/png' : /\.webp$/i.test(s.name) ? 'image/webp' : 'image/jpeg';
-    if (!bytes || bytes.length > MAX_BYTES || r.sources.length >= MAX_SOURCES) { missingSources.push(s.label || s.name); continue; }
+    if (privateUploads.has(s.name) || !bytes || bytes.length > MAX_BYTES || r.sources.length >= MAX_SOURCES) { missingSources.push(s.label || s.name); continue; }
     r.sources.push({ mime, data: bytes.toString('base64'), label: s.label || 'photo' });
   }
+  if (r.source_build && (await readJob(r.source_build.id).catch(() => null))?.private) return json(res, 403, { error: 'Private capture build: its photos are never sent to the reviewers' });
   if (r.source_build) {
     const kept = await (opts.buildPhotos || buildPhotos)(r.source_build.id, r.source_build.pick).catch(() => []);
     if (!kept.length) missingSources.push(`no photos kept with build ${r.source_build.id}`);

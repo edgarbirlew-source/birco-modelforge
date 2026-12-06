@@ -216,7 +216,7 @@ export function pickViews(per) {
   return Object.keys(v).length >= 2 ? v : null;
 }
 const padBox = b => { const w = b[2] - b[0], h = b[3] - b[1], m = 0.08; return [b[0] - w * m, b[1] - h * m, b[2] + w * m, b[3] + h * m]; };
-async function intake(id, dir, instruction, use, { from, labels } = {}) {
+async function intake(id, dir, instruction, use, { from, labels, privateBuild } = {}) {
   const src = [];
   for (const [i, p] of use.entries()) {
     const up = await uprightPhoto(await readFile(p.file), PHOTO_SIDE).catch(() => ({ changed: false }));
@@ -224,8 +224,11 @@ async function intake(id, dir, instruction, use, { from, labels } = {}) {
     if (up.changed) await writeFile(f, up.buf); else await copyFile(p.file, f);
     src.push({ file: f, ext, name: p.name });
   }
-  const r = await understand(instruction, src);
-  const per = r.photos || src.map((_, i) => ({ view: labels?.[i] || 'other', whole: true, box: null })); // drawn views keep the view they were drawn as when Claude is not there to check
+  // A private capture (people, the owner's children, 2026-12-06): the photos never go to Claude; the Capture page labelled
+  // the views itself from the phone's compass, and Claude only reads the typed words (name, kind, typical height).
+  const r = await understand(instruction, privateBuild ? [] : src);
+  if (privateBuild) delete r.photos, r.best_photo = 0;
+  const per = (!privateBuild && r.photos) || src.map((_, i) => ({ view: labels?.[i] || 'other', whole: true, box: null })); // drawn views keep the view they were drawn as when Claude is not there to check
   const order = [r.best_photo > 0 ? r.best_photo : 0, ...src.map((_, i) => i).filter(i => i !== (r.best_photo > 0 ? r.best_photo : 0))];
   const inputs = [], images = [], perNew = [];
   for (const [n, i] of order.entries()) {
@@ -237,24 +240,29 @@ async function intake(id, dir, instruction, use, { from, labels } = {}) {
     inputs.push({ n, ext, view: q.view || null, ...(s.name ? { upload: s.name } : {}), ...(from ? { from } : {}) });
     images.push(`/api/gen/file?id=${id}&f=input_${n}.${ext}`); perNew.push(q);
   }
-  return { r, inputs, images, views: r.by === 'Claude' || labels ? pickViews(perNew) : null };
+  return { r, inputs, images, views: (r.by === 'Claude' && !privateBuild) || labels ? pickViews(perNew) : null };
 }
-export async function createBuild({ instruction, uploads, faces, category, rig, material, files }) {
+const LABELS = ['front', 'left', 'back', 'right', 'other'];
+export async function createBuild({ instruction, uploads, faces, category, rig, material, files, labels, private: privateBuild, capture }) {
   if (materialOf(material, instruction)) return createMaterial({ instruction, material, category });
   if (!readInstruction(instruction).instruction) return [400, { error: 'Type what ModelForge should make, for example "make a buffalo for the forest maps".' }];
   const names = (Array.isArray(uploads) ? uploads : []).map(String).filter(Boolean);
   const photos = Array.isArray(files) ? files.slice() : []; // photos kept with an earlier build (see buildPhotos)
   for (const n of names) { const f = storedUpload(n); const ext = f && PHOTO[extname(n).toLowerCase()]; if (!f || !ext) continue;
-    try { await stat(f); photos.push({ file: f, ext, name: n }); } catch {} }
+    try { await stat(f); photos.push({ file: f, ext, name: n }); } catch { continue; }
+    try { if (JSON.parse(await readFile(f + '.meta.json', 'utf8')).private) privateBuild = true; } catch {} }   // a private photo (Capture page) keeps the whole build private
   if (!photos.length) {
     if (!names.length && canDraw()) return createFromWords({ instruction, faces, category, rig });
     return [400, { error: 'Pick at least one photo (JPEG, PNG or WebP) to build from.' }];
   }
   const use = photos.slice(0, MAX_PHOTOS);
   const id = newId(), dir = join(GEN_DIR, id); await mkdir(dir, { recursive: true });
-  const { r, inputs, images, views } = await intake(id, dir, instruction, use);
+  const lab = Array.isArray(labels) && labels.length ? labels.slice(0, use.length).map(v => LABELS.includes(v) ? v : 'other') : null;
+  const { r, inputs, images, views } = await intake(id, dir, instruction, use, { labels: lab, privateBuild: !!privateBuild });
   const started = await dispatch();
   const job = { id, route: 'gpu', engine: 'Hunyuan3D-2 on the ModelForge GPU', name: r.name, kind: r.kind, purpose: r.purpose, instruction: r.instruction, size: r.size,
+    ...(privateBuild ? { private: true } : {}),
+    ...(capture && /^cap-[\w-]{4,40}$/.test(capture.session || '') ? { capture: { session: capture.session, frames: Number.isInteger(capture.frames) ? capture.frames : null } } : {}),
     understood_by: r.by, summary: r.summary || null, photo_reason: r.photo_reason || null, faces: facesOf(faces, instruction), views,
     folder: folderOf(category), rig: rigOf(rig),
     status: 'queued', step: nextRunNote(started), created: now(), attempt: 1, images, inputs,
@@ -349,6 +357,7 @@ export async function buildPhotos(genId, pick) {
 export async function rebuildFrom(genId, { instruction, brief }) {
   if (!ID.test(genId || '')) return null;
   let old; try { old = await readJob(genId); } catch { return null; }
+  if (old.private) return null;   // a private capture is never re-read by Claude; it is rebuilt from the Capture page
   const files = (await readdir(join(GEN_DIR, genId)).catch(() => [])).filter(n => /^input_\d+\.(jpg|png|webp)$/.test(n)).sort().slice(0, MAX_PHOTOS);
   if (!files.length) return null;
   const id = newId(), dir = join(GEN_DIR, id); await mkdir(dir, { recursive: true });
@@ -376,7 +385,7 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
     if (p === '/api/inbox/builds' && req.method === 'GET') {
       const all = await gpuJobs();
       return json(res, 200, { builds: all.filter(j => j.status === 'queued').map(j => ({ id: j.id, name: j.name, kind: j.kind, purpose: j.purpose, instruction: j.instruction,
-        size: j.size, faces: j.faces || null, views: j.views || null, attempt: j.attempt || 1, type: j.type || 'model', material: j.material || null, rig: j.rig || null, folder: j.folder || null, photos: (j.inputs || []).map(x => ({ n: x.n, ext: x.ext, url: `/api/inbox/builds/photo?id=${j.id}&n=${x.n}` })) })) });
+        size: j.size, faces: j.faces || null, views: j.views || null, attempt: j.attempt || 1, type: j.type || 'model', private: !!j.private, material: j.material || null, rig: j.rig || null, folder: j.folder || null, photos: (j.inputs || []).map(x => ({ n: x.n, ext: x.ext, url: `/api/inbox/builds/photo?id=${j.id}&n=${x.n}` })) })) });
     }
     if (p === '/api/inbox/builds/photo' && req.method === 'GET') {
       const id = url.searchParams.get('id') || '', n = +url.searchParams.get('n');
@@ -398,7 +407,7 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
     // sends the split copy back as model_parts.glb. model.glb, the build as made, is never replaced.
     if (p === '/api/inbox/builds/unsplit' && req.method === 'GET') {
       const want = (url.searchParams.get('ids') || '').split(',').map(x => x.trim().replace(/^job-/, '')).filter(x => ID.test(x));
-      const all = (await gpuJobs()).filter(j => j.status === 'succeeded' && j.model && (want.length ? want.includes(j.id) : !j.parts && j.finished > new Date(Date.now() - 864e5).toISOString()));
+      const all = (await gpuJobs()).filter(j => j.status === 'succeeded' && j.model && !j.private && (want.length ? want.includes(j.id) : !j.parts && j.finished > new Date(Date.now() - 864e5).toISOString()));
       return json(res, 200, { builds: all.slice(0, 4).map(j => ({ id: j.id, name: j.name, kind: j.kind, instruction: j.instruction, model: `/api/inbox/builds/model?id=${j.id}`,
         decision: j.decision?.decision || null, rigged: j.rigged?.file ? (j.rigged.clips || []) : null, folder: j.folder || null })) });
     }
