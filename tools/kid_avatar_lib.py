@@ -225,6 +225,13 @@ def ear_transplant(P, F, C, obj_path, box=(0.05, 1.325, 1.40, -0.06, 0.05), dens
         Msys = sp.diags(dg + 1e-9) - Lm
         r_in = spsolve(Msys.tocsc(), bnd)
         P[ii, 0] = skull(P[ii, 1], P[ii, 2]) + r_in
+        # soften the disc's rim (a ridge showed as a ring round the new ear): Laplacian over a 2 cm band across the rim
+        bw = np.zeros(len(P)); RC, RW = ER + 0.008, 0.008; bnd_ = sidev & (np.abs(rr - RC) < RW)
+        bw[bnd_] = 0.5 * (1 + np.cos(np.pi * np.clip(np.abs(rr[bnd_] - RC) / RW, 0, 1)))
+        fb = F[bnd_[F].any(1)]; eb = np.vstack([fb[:, [0, 1]], fb[:, [1, 2]], fb[:, [2, 0]]]); eb = np.vstack([eb, eb[:, ::-1]])
+        Ab = sp.csr_matrix((np.ones(len(eb)), (eb[:, 0], eb[:, 1])), shape=(len(P), len(P))); Ab.data[:] = 1; db = np.maximum(np.asarray(Ab.sum(1)).ravel(), 1)
+        for _ in range(int(os.environ.get('EAR_RIM_SMOOTH', 25))):
+            P = P + 0.5 * bw[:, None] * ((Ab @ P) / db[:, None] - P)
         if os.environ.get('EAR_DBG'):
             r2 = side * (P[:, 0] - skull(P[:, 1], P[:, 2])); r0 = side * res0
             for b_ in np.arange(0.0, 0.06, 0.004):
@@ -253,19 +260,29 @@ def ear_transplant(P, F, C, obj_path, box=(0.05, 1.325, 1.40, -0.06, 0.05), dens
             t2 = ((ang2[pi_] + np.pi) / (2 * np.pi) * nb_ - 0.5); k2 = np.floor(t2).astype(int) % nb_; f2 = (t2 - np.floor(t2))[:, None]
             tc2 = bc2[k2] * (1 - f2) + bc2[(k2 + 1) % nb_] * f2
             w2 = np.clip((ER + 0.004 - rp[pi_]) / 0.010, 0, 1)[:, None]; C[pi_] = C[pi_] * (1 - w2) + tc2 * w2
-        hgt = float(os.environ.get('EAR_H', 0.05))
+        hgt = float(os.environ.get('EAR_H', 0.047))
         mf = EP[eflap]; s = hgt / np.ptp(mf[:, 1])
-        Q = (EP - mf.mean(0)) * s; Q[:, 1] += cy + float(os.environ.get('EAR_DY', -0.004)); Q[:, 2] += cz + float(os.environ.get('EAR_DZ', -0.012))
+        Q = (EP - mf.mean(0)) * s; Q[:, 1] += cy + float(os.environ.get('EAR_DY', -0.008)); Q[:, 2] += cz + float(os.environ.get('EAR_DZ', -0.012))
         root_x = np.percentile(Q[~eflap, 0], 50)
         Q[:, 0] = side * (Q[:, 0] - root_x)
         Q[:, 0] *= float(os.environ.get('EAR_OUT', 0.8))   # a boy's ear lies a little closer to the head than the base's
         Q[:, 0] += skull(Q[:, 1], Q[:, 2]) - side * sink   # root follows the skull's curve, sunk under the skin
         # the bowl of the ear (concha) must not dip under his skin (it showed as a hole)
-        sk_ = skull(Q[:, 1], Q[:, 2]); dip = side * (Q[:, 0] - sk_) < 0.0008
-        Q[eflap & dip, 0] = sk_[eflap & dip] + side * 0.0008
+        sk_ = skull(Q[:, 1], Q[:, 2])
+        # the real skin there (after the rim smoothing) can stand above the quadric: measure it under each ear point
+        hs = np.where(sidev & (rr < ER + 0.02))[0]; Tyz = cKDTree(P[hs][:, 1:])
+        nbl = Tyz.query_ball_point(Q[:, 1:], 0.003)
+        surf = np.array([side * np.max(side * P[hs[n_], 0]) if len(n_) else sk_[i] for i, n_ in enumerate(nbl)])
+        sh_ = np.percentile(np.clip(0.0008 - side * (Q[eflap, 0] - surf[eflap]), 0, None), 85); Q[:, 0] += side * sh_   # one shift for the whole ear (per-point pushes made it rough)
         # root rings lie under the skin (a root piece stood up as a tab above the ear)
-        Q[~eflap, 0] = sk_[~eflap] - side * 0.002
-        QF = EF if side == 1 else EF[:, ::-1]
+        rx = surf - side * 0.0025
+        import scipy.sparse as sp2
+        ee = np.vstack([EF[:, [0, 1]], EF[:, [1, 2]], EF[:, [2, 0]]]); ee = np.vstack([ee, ee[:, ::-1]])
+        Ae = sp2.csr_matrix((np.ones(len(ee)), (ee[:, 0], ee[:, 1])), shape=(len(Q), len(Q))); Ae.data[:] = 1; de = np.maximum(np.asarray(Ae.sum(1)).ravel(), 1)
+        for _ in range(15): rx = 0.5 * rx + 0.5 * (Ae @ rx) / de
+        Q[~eflap, 0] = rx[~eflap]
+        EF1 = EF[eflap[EF].any(1)]   # one ring of root only: the outer root ring hung below the lobe as a flap
+        QF = EF1 if side == 1 else EF1[:, ::-1]
         # baked cavity shading (the head's photo paint carries its own shading; a plain ear looks like a flat cut-out):
         # concave points (folds, bowl) darker, ridges lighter
         en = np.zeros_like(EP); fnm = np.cross(EP[EF[:, 1]] - EP[EF[:, 0]], EP[EF[:, 2]] - EP[EF[:, 0]])
