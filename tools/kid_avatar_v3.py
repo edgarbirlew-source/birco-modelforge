@@ -160,6 +160,19 @@ if shoe.any():
     ws_ = shoe.astype(float)
     for _ in range(int(os.environ.get('SHOE_SMOOTH', '25'))):
         for lam in (0.5, -0.53): BP = BP + (lam * ws_)[:, None] * ((W @ BP) / deg[:, None] - BP)
+    # round 5: reviewers saw the white shoes as blobs: a grey rubber sole with a dark line along its top edge, and a
+    # grey lace panel on the top of the forefoot, give them the usual sneaker read
+    if os.environ.get('SHOE_DETAIL', '1') == '1':
+        for sd_ in (1, -1):
+            m_ = shoe & (np.sign(BP[:, 0]) == sd_)
+            if not m_.any(): continue
+            y0_ = BP[m_, 1].min(); hgt_ = np.ptp(BP[m_, 1]); zf_ = BP[m_, 2].max(); zb_ = BP[m_, 2].min(); ln_ = zf_ - zb_
+            h_ = (BP[:, 1] - y0_) / max(hgt_, 1e-6); zt_ = (BP[:, 2] - zb_) / max(ln_, 1e-6)
+            sole = m_ & (h_ < 0.24); line = m_ & (h_ >= 0.24) & (h_ < 0.29)
+            lace = m_ & (h_ > 0.40) & (h_ < 0.72) & (zt_ > 0.58) & (zt_ < 0.92) & (np.abs(BP[:, 0] - np.median(BP[m_, 0])) < 0.25 * np.ptp(BP[m_, 0]))
+            BC[sole] = np.array([0.74, 0.74, 0.72]); BC[line] = np.array([0.35, 0.35, 0.36]); BC[lace] = np.array([0.55, 0.56, 0.58])
+        Ws_ = W.multiply(shoe[None, :]).tocsr(); ds_ = np.maximum(np.asarray(Ws_.sum(1)).ravel(), 1)
+        for _ in range(3): BC[shoe] = (0.5 * BC + 0.5 * (Ws_ @ BC) / ds_[:, None])[shoe]   # soften the painted lines' saw teeth
 # soft edge between skin and cloth (no saw teeth): both sides blend over about one ring
 sf = skin.astype(float)
 for _ in range(int(os.environ.get('EDGE_SMOOTH', '20'))): sf = 0.5 * sf + 0.5 * (W @ sf) / deg
@@ -201,8 +214,8 @@ if os.environ.get('SKIN_HUE', '1') == '1':
     # the build's body skin is a greyer, mauve brown than his face: take his face colour itself and keep only the body's
     # own soft shading (lightness relative to its median), so arms, legs and neck read as the same boy
     target = target * np.array([float(x) for x in os.environ.get('SKIN_TINT', '1.12,1.05,1.03').split(',')])   # his face reads lighter and pinker than its own mean
-    if os.environ.get('SKIN_SRGB', '158,120,108'):   # round 3: all three reviewers saw browner body skin; explicit pale pink skin
-        target = lin(np.array([float(x) for x in os.environ.get('SKIN_SRGB', '158,120,108').split(',')]) / 255)
+    if os.environ.get('SKIN_SRGB', '168,131,111'):   # round 3: all three reviewers saw browner body skin; explicit pale pink skin
+        target = lin(np.array([float(x) for x in os.environ.get('SKIN_SRGB', '168,131,111').split(',')]) / 255)
     lum_ = bl.mean(1); sh_ = np.clip(lum_ / np.median(lum_[near]), 0.82, 1.12)
     bl[bskin] = target * sh_[bskin, None]; lk_ = SKl.mean(1); SKl = target * np.clip(lk_ / np.median(lk_[near]), 0.82, 1.12)[:, None]
 else: bl[bskin] = bl[bskin] * gain
