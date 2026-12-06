@@ -179,28 +179,28 @@
   },
   {
    "id": "cohen_player_v3",
-   "title": "Cohen v3 \u00b7 basketball player (his face, new clean body)",
+   "title": "Cohen v3 · basketball player (his face, new clean body)",
    "date": "2026-12-06",
    "glb": "data/cohen_player_v3.glb",
-   "sha256": "1745802a398f12329b4a0e272f7349bc2acb25179983e5f657decbb6576cd192",
+   "sha256": "298300d88b08872640bcadbc83490c126f640f44ff9336447a6d2f0d47ace896",
    "thumb": "img/cohen_player_v3.jpg",
    "photos": [
     "img/cohen_player_v3.jpg",
     "img/cohen_player_v3_views.jpg"
    ],
-   "summary": "Candidate (not shown in the app or any game yet). Cohen's approved v7 head and face (blink, smile, spoken line) on a new clean kid body made by ModelForge's own pipeline (Hunyuan3D-2 build 20261206T042506Z-6b7fa4 from Edgar's headless body sheet), in a red basketball jersey and shorts with white sneakers (grey sole and lace panel). New smooth neck from the body into the head under the jaw and at the nape, body skin matched to the face, the hair fading into the nape, his scanned ears replaced by clean CC0 ears (MakeHuman base mesh) set where his ears are, the old ear shape pressed into the head and repainted. Rigged with Rig it (17 bones, 16 moves) and new skin weights so raised arms stay clean. Body base is reusable for other kids. cohen_talk_v1 and v2 are unchanged.",
-   "source": "tools/kid_avatar_v3.py (JERSEY=140,22,32 EAR_GAIN=0 LOFT_RELAX=20 NECK_WAIST=0 EAR_OBJ=MakeHuman CC0 makehuman/data/3dobjs/base.obj) on the build's app_model.glb and owner-review/cohen-ears9/cohen_full13_talking.glb, tools/kid_avatar_rig.mjs (host/rig.mjs) with the skeleton of the CUT_DROP=0.015 rig copied in by tools/kid_rig_skeleton.py, tools/kid_avatar_post.py (GEO_SIGMA=0.015 WEIGHT_SMOOTH=4).",
+   "summary": "Candidate (not shown in the app or any game yet). Round 7 (Edgar 2026-12-06: new clean body and rework hair): Cohen's approved v7 head and face (blink, smile, spoken line) on a clean MakeHuman CC0 kid body (12-year-old proportions, real shoulders, arms at his sides in Idle) fitted under his head, so the jaw, neck and nape join is one smooth surface. His scanned ears are replaced by clean CC0 ears set closer to the head, and the crumpled scan bits round the ears are gone from the hair layer. Hair lifted to the golden blond of his photos; skin of face, neck, body and hands lifted together toward his daylight photos. Red basketball jersey with white trim, red shorts with white side stripes and hem, modelled white sneakers with lace panel and red heel tab. One self-contained file. cohen_talk_v1 and v2 are unchanged.",
+   "source": "COHEN_V3=1 MESHOPT=0 MH_DIR=<MakeHuman CC0 base.obj, macrodetail targets, default_weights.mhw> tools/build_cohen_talk.py (tools/cohen_body_v3.py) then EAR_OBJ=<MakeHuman CC0 base.obj> tools/cohen_player_v3.py (tools/glb_edit.py, tools/kid_avatar_lib.ear_transplant).",
    "checks": [
     [
-     "481,743 triangles (under the 500,000 full-detail character limit); Perceptifx: clean mesh, no doubled body parts",
+     "482,419 triangles (under the 500,000 full-detail character limit); Perceptifx: clean mesh, no doubled body parts",
      true
     ],
     [
-     "Moves: Idle, Walk, Run, Wave, Cheer, Point, Talk, Sit, Jog, Crouch, Jump, Climb, Swim, Combat, Hit, Recovery; face clips face_blink, face_smile, face_talk_spoken_line",
+     "Moves: idle, walk, run, jump, flip, sit, cheer, point, interact, talk; face clips blink, smile, talk_spoken_line",
      true
     ],
     [
-     "Full-detail character (use: viewer), about 32 MB",
+     "Full-detail character (use: viewer), about 26 MB",
      null
     ],
     [
@@ -221,7 +221,12 @@
    "use": "viewer",
    "layers": [
     "body",
-    "head"
+    "hands",
+    "head",
+    "hair",
+    "top",
+    "bottoms",
+    "shoes"
    ]
   }
  ]

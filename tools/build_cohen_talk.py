@@ -1209,5 +1209,6 @@ with open(out, 'wb') as f:
 print('wrote', out, os.path.getsize(out) // 1024, 'KB')
 # pack the rig, weights and moves with meshopt (needs `npm i meshoptimizer`; MESHOPT_FROM=<folder with node_modules>)
 import subprocess
-subprocess.run(['node', os.path.join(os.path.dirname(__file__), 'meshopt_views.mjs'), out, out], check=True)
+if os.environ.get('MESHOPT', '1') == '1':   # MESHOPT=0: leave it unpacked for a later step (tools/cohen_player_v3.py)
+    subprocess.run(['node', os.path.join(os.path.dirname(__file__), 'meshopt_views.mjs'), out, out], check=True)
 print('packed', os.path.getsize(out) // 1024, 'KB')
