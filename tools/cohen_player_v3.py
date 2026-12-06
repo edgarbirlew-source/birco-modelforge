@@ -67,43 +67,58 @@ if EAR_OBJ:
                 gone |= sd_ & (d < ER) & (skin | (HP[:, 1] < cy - 0.005))
                 # skin-painted hair points beside the ear and cheek (they stood out as flaps from the front)
                 gone |= sd_ & skin & (HP[:, 1] < cy + float(env('EAR_SKIN_UP', '0.02'))) & (np.abs(HP[:, 2] - cz) < float(env('EAR_SKIN_DZ', '0.06')))
-            if env('HAIR_EDGE_SMOOTH', '0') == '1':   # one smooth hair line over each ear instead of a ragged colour edge
-                th = np.degrees(np.arctan2(np.abs(HP[:, 0]), HP[:, 2] - float(env('HEAD_ZC', '0.0'))))
-                new = np.zeros(len(HP), bool); fill = np.zeros(len(HP), bool)
+            if env('HAIR_LINE', '0') == '1':   # round 8: one drawn hairline arcing over each ear (reviewers: jagged cut-out patches)
+                # angle round the head: 0 front, 90 side, 180 back; the line in metres above the ear centre per angle
+                KT = [float(v) for v in env('HAIR_LINE_TH', '35,48,60,72,86,100,114,128,140').split(',')]
+                KY = [float(v) for v in env('HAIR_LINE_DY', '-9,0.034,0.030,0.028,0.027,0.022,0.012,0.000,-9').split(',')]
+                gf = np.ones(len(HP)); fill = np.zeros(len(HP), bool); inl = np.zeros(len(HP), bool); TH = np.zeros(len(HP))
                 for r in rep:
-                    cy, cz = r['centre_yz']; sd_ = (np.sign(HP[:, 0]) == r['side']) & (np.abs(HP[:, 0]) > 0.04)
-                    th_e = np.degrees(np.arctan2(0.075, cz - float(env('HEAD_ZC', '0.0'))))
-                    bins = np.arange(40, 181, 2); line = np.full(len(bins), np.nan)
-                    for k, b0 in enumerate(bins):
-                        m = sd_ & (th >= b0 - 1.5) & (th < b0 + 1.5) & (HP[:, 1] < cy + 0.07)
-                        if m.sum() < 20: continue
-                        ys = np.arange(HP[m, 1].max(), HP[m, 1].min() - 0.003, -0.003); had = False
-                        for y_ in ys:   # walk down until the hair stops being continuous
-                            sl = m & (HP[:, 1] <= y_) & (HP[:, 1] > y_ - 0.003)
-                            if sl.sum() < 3: continue
-                            fr = 1 - skin[sl].mean()
-                            if fr > 0.6: had = True
-                            elif had and fr < float(env('HAIR_FRAC', '0.45')): line[k] = y_; break
-                        if np.isfinite(line[k]) and abs(b0 - th_e) < float(env('EAR_TH_SPAN', '14')):
-                            line[k] = max(line[k], cy + float(env('EAR_TOP', '0.022')))   # the hair stops above his ear
-                    ok = np.isfinite(line)
-                    if ok.sum() < 3: continue
-                    lo, hi = np.where(ok)[0][[0, -1]]; li = np.interp(np.arange(len(bins)), np.where(ok)[0], line[ok])
-                    for _ in range(int(env('HAIR_EDGE_PASSES', '6'))): li = np.convolve(np.pad(li, 3, mode='edge'), np.ones(7) / 7, 'valid')
-                    li[:lo] = -9; li[hi + 1:] = -9
-                    lv = np.interp(th, bins, li, left=-9, right=-9)
-                    new |= sd_ & (HP[:, 1] < lv); fill |= sd_ & (lv > 0) & (HP[:, 1] >= lv) & skin
-                gone = new
-                # skin points left inside the hair take the hair colour round them (no bald holes in the hair)
-                Wh, dh_ = adj(HF, len(HP)); hairm = ~skin & ~gone; HCn = HC.copy(); HCn[~hairm] = 0; wt = hairm.astype(float)
-                for _ in range(40):
-                    s_ = (Wh @ HCn) / np.maximum((Wh @ wt)[:, None], 1e-6); have = (Wh @ wt) > 0
-                    upd = fill & have; HCn[upd] = s_[upd]; wt = np.where(upd, 1.0, wt)
-                HC = np.where(fill[:, None] & (wt[:, None] > 0), HCn, HC); hp['attributes']['COLOR_0'] = g.add(HC.astype(np.float32))
-                print('hair: smooth line over the ears;', int(fill.sum()), 'skin points in the hair recoloured')
+                    cy, cz = r['centre_yz']; sl_ = np.abs(P2[:, 1] - cy) < 0.01; zc = 0.5 * (P2[sl_, 2].max() + P2[sl_, 2].min())
+                    sd_ = (np.sign(HP[:, 0]) == r['side']) & (np.abs(HP[:, 0]) > 0.035)
+                    th = np.degrees(np.arctan2(np.abs(HP[:, 0]), HP[:, 2] - zc)); TH = np.where(sd_, th * r['side'], TH)
+                    ky = np.array([cy + v if v > -1 else -9 for v in KY]); lv = np.interp(th, KT, ky)
+                    on = sd_ & (th > KT[0]) & (th < KT[-1]) & (lv > 0)
+                    gf = np.where(on, HP[:, 1] - lv, gf); inl |= on
+                    fill |= on & (HP[:, 1] >= lv) & (HP[:, 1] < cy + 0.07) & (skin | gone)
+                gf = np.where(gone & ~inl, -1.0, gf)
+                # skin points kept above the line take the colour of the hair straight above them (strands run down)
+                ref = ~skin & ~gone & ~fill & inl
+                if ref.any() and fill.any():
+                    Q = np.c_[TH * 0.0013, HP[:, 1]]; idx = cKDTree(Q[ref]).query(Q[fill] + np.array([0, float(env('HAIR_FILL_UP', '0.03'))]))[1]
+                    HC = HC.copy(); HC[fill] = HC[ref][idx]
+                # cut exactly along the line (no saw teeth from whole triangles)
+                from cohen_body_v3 import clip
+                TG = [g.raw(t['POSITION']).astype(np.float32) for t in hp.get('targets', [])]
+                n0h = len(HP); P3, F3, A3 = clip(HP, HF.astype(np.int64), gf, [HC] + TG, keep=True)
+                JT = g.raw(hp['attributes']['JOINTS_0']); WT = g.raw(hp['attributes']['WEIGHTS_0'])
+                nn_ = cKDTree(HP).query(P3[n0h:])[1] if len(P3) > n0h else np.zeros(0, int)
+                hp['attributes']['POSITION'] = g.add(P3.astype(np.float32)); hp['attributes']['COLOR_0'] = g.add(A3[0].astype(np.float32))
+                hp['attributes']['JOINTS_0'] = g.add(np.vstack([JT, JT[nn_]])); hp['attributes']['WEIGHTS_0'] = g.add(np.vstack([WT, WT[nn_]]), normalized=g.J['accessors'][hp['attributes']['WEIGHTS_0']].get('normalized', False))
+                if TG: hp['targets'] = [{'POSITION': g.add(A3[1 + k].astype(np.float32), sparse=True)} for k in range(len(TG))]
+                hp['indices'] = g.add(F3.reshape(-1).astype(np.uint32))
+                print('hair', pi, 'cut along a drawn hairline over the ears;', int(fill.sum()), 'skin points under it take the hair colour')
+                continue
             keep = ~gone[HF].any(1)
             print('hair', pi, 'ear-zone triangles removed', int((~keep).sum()), 'of', len(HF))
-            hp['indices'] = g.add(HF[keep].reshape(-1).astype(np.uint32))
+            # drop small loose bits, then smooth the new lower edge of the hair along itself (no saw teeth)
+            from kid_avatar_lib import components
+            K = HF[keep]; lab = components(len(HP), K); u_, c_ = np.unique(lab[np.unique(K)], return_counts=True)
+            big = set(u_[c_ >= min(int(env('HAIR_MIN_PIECE', '200')), c_.max())]) if len(c_) else set(); K = K[np.isin(lab[K[:, 0]], list(big))]
+            NE = int(env('HAIR_EDGE_ITERS', '60'))
+            if NE:
+                e = np.sort(np.concatenate([K[:, [0, 1]], K[:, [1, 2]], K[:, [2, 0]]]), 1); ue, ce = np.unique(e, axis=0, return_counts=True); be = ue[ce == 1]
+                side = HP[:, 1] < 1.43   # sides and nape
+                be = be[side[be].all(1)]
+                if len(be):
+                    nb = sp.csr_matrix((np.ones(2 * len(be)), (np.r_[be[:, 0], be[:, 1]], np.r_[be[:, 1], be[:, 0]])), shape=(len(HP), len(HP)))
+                    dg = np.asarray(nb.sum(1)).ravel(); bv = dg == 2; HP2 = HP.copy()
+                    for _ in range(NE): HP2[bv] = 0.5 * HP2[bv] + 0.5 * ((nb @ HP2)[bv] / 2)
+                    # the ring next to the edge follows half way so no triangle folds
+                    Wk, dk = adj(K, len(HP)); d1 = bv | (((Wk @ bv.astype(float)) > 0) & ~bv)
+                    mv = HP2 - HP; mv1 = (Wk @ mv) / dk[:, None]
+                    HP3 = np.where(bv[:, None], HP2, np.where(d1[:, None], HP + 0.5 * mv1, HP))
+                    hp['attributes']['POSITION'] = g.add(HP3.astype(np.float32)); print('hair', pi, 'edge points smoothed', int(bv.sum()))
+            hp['indices'] = g.add(K.reshape(-1).astype(np.uint32))
 
 
 def prims(name): return g.J['meshes'][g.J['nodes'][g.node(name)]['mesh']]['primitives']
@@ -141,9 +156,9 @@ pr = g.prim('top__tank'); P, F = geo(pr); C0 = g.get(pr['attributes']['COLOR_0']
 shade = np.clip(C0.mean(1) / np.median(C0.mean(1)), 0.8, 1.12)[:, None]
 bd = loops(F); top_b = bd[P[bd, 1] > 1.0]
 dtrim = cKDTree(P[top_b]).query(P)[0]
-t = sstep(TRIM, TRIM - 0.002, dtrim)[:, None]
+t = sstep(TRIM, TRIM - 0.0012, dtrim)[:, None]
 C = (RED * (1 - t) + WHITE * t) * shade
-setc('top__tank', soften(C, F, dtrim < TRIM + 0.004))
+setc('top__tank', soften(C, F, dtrim < TRIM + 0.004, 1))
 
 # 3. shorts: red, white stripe down each outer side and a white hem
 pr = g.prim('bottoms__shorts'); P, F = geo(pr); C0 = g.get(pr['attributes']['COLOR_0'])
@@ -182,10 +197,119 @@ ps = g.prim('shoes__photo_2'); mats[ps['material']]['pbrMetallicRoughness']['bas
 for k_, n_ in ((71, 'White sneakers'), (72, 'Red basketball jersey'), (73, 'Red basketball shorts')):
     if g.J['nodes'][k_].get('extras'): g.J['nodes'][k_]['extras']['mf_label'] = n_
 
+# 4b. socks and wristbands (round 8: reviewers saw gaps at the ankles and ragged wrist joins): real tubes over each join
+def vnorm(P, F):
+    N = np.zeros_like(P); fn = np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]])
+    for k in range(3): np.add.at(N, F[:, k], fn)
+    return N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
+def skin_src():
+    Ps, Js, Ws = [], [], []
+    for nm in ('body__kid', 'hands__base', 'shoes__photo_1'):
+        q = g.prim(nm); Ps.append(g.get(q['attributes']['POSITION'])); Js.append(g.raw(q['attributes']['JOINTS_0']).astype(np.uint8)); Ws.append(g.get(q['attributes']['WEIGHTS_0']).astype(np.float32))
+    return np.vstack(Ps), np.vstack(Js), np.vstack(Ws)
+SP, SJ, SW = skin_src(); STree = cKDTree(SP)
+def band_mesh(R, col):
+    """R: rings (nr, na, 3) -> closed-round triangle strip"""
+    nr, na, _ = R.shape; P = R.reshape(-1, 3); F = []
+    for i in range(nr - 1):
+        for j in range(na):
+            a, b, c, d = i * na + j, i * na + (j + 1) % na, (i + 1) * na + j, (i + 1) * na + (j + 1) % na
+            F += [[a, c, b], [b, c, d]]
+    return P, np.array(F, np.int64), np.broadcast_to(col, (len(P), 3)).copy() if np.ndim(col) == 1 else col
+def add_node(name, parts, parent, label):
+    P = np.vstack([p[0] for p in parts]); F = []; o = 0
+    for p in parts: F.append(p[1] + o); o += len(p[0])
+    F = np.vstack(F); C = np.vstack([p[2] for p in parts]); N = vnorm(P, F)
+    if np.mean(np.sum(N * (P - P.mean(0)), 1)) < 0: pass
+    nn = STree.query(P)[1]
+    mat = {'name': name, 'doubleSided': True, 'pbrMetallicRoughness': {'baseColorFactor': [1, 1, 1, 1], 'metallicFactor': 0.0, 'roughnessFactor': 0.9}}
+    g.J['materials'].append(mat)
+    prim = {'attributes': {'POSITION': g.add(P.astype(np.float32)), 'NORMAL': g.add(N.astype(np.float32)), 'COLOR_0': g.add(C.astype(np.float32)),
+            'JOINTS_0': g.add(SJ[nn]), 'WEIGHTS_0': g.add(SW[nn])}, 'indices': g.add(F.reshape(-1).astype(np.uint32)), 'material': len(g.J['materials']) - 1}
+    g.J['meshes'].append({'name': name, 'primitives': [prim]})
+    g.J['nodes'].append({'name': name, 'mesh': len(g.J['meshes']) - 1, 'skin': 0}); g.J['nodes'][parent].setdefault('children', []).append(len(g.J['nodes']) - 1)
+    print(name, len(P), 'points', len(F), 'triangles')
+NA = 48; ang = np.linspace(0, 2 * np.pi, NA, endpoint=False)
+if env('SOCKS', '1') == '1':
+    KP = g.get(g.prim('body__kid')['attributes']['POSITION']); SHP, SHF = geo(g.prim('shoes__photo_1')); parts = []
+    for sd in (1, -1):
+        ms = np.sign(SHP[:, 0]) == sd; top = SHP[ms, 1].max()
+        leg = (np.sign(KP[:, 0]) == sd) & (KP[:, 1] > top) & (KP[:, 1] < top + 0.08) & (np.abs(KP[:, 0]) < 0.2)
+        cx, cz = np.median(KP[leg, 0]), np.median(KP[leg, 2])
+        def rad_at(Q, y0, y1):
+            m = (Q[:, 1] > y0) & (Q[:, 1] < y1); a = np.arctan2(Q[m, 2] - cz, Q[m, 0] - cx); r = np.hypot(Q[m, 0] - cx, Q[m, 2] - cz)
+            out = np.zeros(NA)
+            for k, a0 in enumerate(ang):
+                d = np.abs(np.angle(np.exp(1j * (a - a0)))); w = d < 0.25
+                out[k] = r[w].max() if w.any() else np.nan
+            ok = np.isfinite(out); return np.interp(np.arange(NA), np.where(ok)[0], out[ok], period=NA)
+        legm = (np.sign(KP[:, 0]) == sd) & (np.abs(KP[:, 0] - cx) < 0.08) & (np.abs(KP[:, 2] - cz) < 0.08)
+        # collar: shoe opening radius and height per angle
+        nt = ms & (SHP[:, 1] > top - 0.014) & (np.hypot(SHP[:, 0] - cx, SHP[:, 2] - cz) < 0.07)
+        a_b = np.arctan2(SHP[nt, 2] - cz, SHP[nt, 0] - cx); r_b = np.hypot(SHP[nt, 0] - cx, SHP[nt, 2] - cz); y_b = SHP[nt, 1]
+        rc = np.zeros(NA); yc = np.zeros(NA)
+        for k, a0 in enumerate(ang):   # the collar's inner lip (smallest radius) and its height, per angle
+            w = np.abs(np.angle(np.exp(1j * (a_b - a0)))) < 0.2
+            rc[k] = r_b[w].min() if w.any() else np.nan; yc[k] = y_b[w].max() if w.any() else np.nan
+        for arr in (rc, yc):
+            ok = np.isfinite(arr); arr[:] = np.interp(np.arange(NA), np.where(ok)[0], arr[ok], period=NA)
+        H = float(env('SOCK_H', '0.055')); rings = []; ys = np.linspace(0, 1, 7)
+        r_ref = rad_at(KP[legm], top + 0.02, top + 0.032) + 0.0028   # the ankle above the shoe: the sock never gets wider than this
+        for t in ys:
+            yy = np.full(NA, top - 0.025 + t * (H + 0.025)); ym = max(yy.mean(), KP[legm, 1].min() + 0.008)
+            rr = np.minimum(rad_at(KP[legm], ym - 0.006, ym + 0.006) + 0.0028, r_ref * 1.04)   # fits the leg and runs down inside the shoe
+            rings.append(np.stack([cx + rr * np.cos(ang), yy, cz + rr * np.sin(ang)], 1))
+        rl_top = np.linalg.norm(rings[-1][:, [0, 2]] - [cx, cz], axis=1) - 0.0028
+        rings.append(np.stack([cx + (rl_top + 0.0005) * np.cos(ang), rings[-1][:, 1] + 0.002, cz + (rl_top + 0.0005) * np.sin(ang)], 1))   # rolled cuff edge
+        R = np.array(rings); Cs = np.tile(lin([238, 238, 234]), (R.shape[0], NA, 1))
+        Cs[-3:] = lin([226, 226, 222])[None, None]; Cs[-3:, ::3] = lin([214, 214, 210])   # ribbed cuff
+        parts.append(band_mesh(R, Cs.reshape(-1, 3)))
+    add_node('shoes__socks', parts, 71, 'Socks')
+    # the foot skin under the sock (it shows at the instep between sock and shoe) is painted sock white
+    kq = g.prim('body__kid'); KC = g.get(kq['attributes']['COLOR_0']); KPp = g.get(kq['attributes']['POSITION'])
+    foot = (KPp[:, 1] < float(env('SOCK_PAINT_Y', '0.12'))) & (np.abs(KPp[:, 0]) < 0.25)
+    KC = KC.copy(); KC[foot] = lin([238, 238, 234]) / 1.3; kq['attributes']['COLOR_0'] = g.add(KC.astype(np.float32))
+if env('WRISTBANDS', '1') == '1':
+    KP, KF = geo(g.prim('body__kid')); HPp = g.get(g.prim('hands__base')['attributes']['POSITION']); parts = []
+    bd = loops(KF)
+    for sd in (1, -1):
+        wb = bd[(np.sign(KP[bd, 0]) == sd) & (np.abs(KP[bd, 0]) > 0.36) & (KP[bd, 1] > 0.6) & (KP[bd, 1] < 1.0)]
+        if len(wb) < 6: continue
+        c0 = KP[wb].mean(0); up = (np.sign(KP[:, 0]) == sd) & (np.linalg.norm(KP - c0, axis=1) > 0.06) & (np.linalg.norm(KP - c0, axis=1) < 0.09) & (KP[:, 1] > c0[1])
+        ax = c0 - KP[up].mean(0); ax /= np.linalg.norm(ax)   # points toward the hand
+        u = np.cross(ax, [0, 0, 1.0]); u /= np.linalg.norm(u); v = np.cross(ax, u)
+        Q = np.vstack([KP[(np.sign(KP[:, 0]) == sd)], HPp[np.sign(HPp[:, 0]) == sd]]); D = Q - c0; tq = D @ ax; aq = np.arctan2(D @ v, D @ u); rq = np.linalg.norm(D - np.outer(tq, ax), axis=1)
+        rings = []; T = np.linspace(-float(env('WB_UP', '0.045')), float(env('WB_DOWN', '0.006')), 8)
+        for t in T:
+            m = np.abs(tq - t) < 0.005; rr = np.zeros(NA)
+            for k, a0 in enumerate(ang):
+                w = m & (np.abs(np.angle(np.exp(1j * (aq - a0)))) < 0.3) & (rq < 0.05)
+                rr[k] = rq[w].max() if w.any() else np.nan
+            ok = np.isfinite(rr); rr = np.interp(np.arange(NA), np.where(ok)[0], rr[ok], period=NA)
+            rings.append(rr)
+        RR = np.maximum.accumulate(np.array(rings)[::-1], 0)[::-1] * 0 + np.array(rings)
+        rmax = RR.max(0) + 0.003   # one smooth band just over the thickest point (covers the step)
+        R = []
+        for i, t in enumerate(T):
+            e = 1 if 0 < i < len(T) - 1 else 0.4
+            rr = (np.minimum(rmax, RR[i] + 0.006) if env('WB_TIGHT', '1') == '1' else rmax) * e + (RR[i] + 0.0006) * (1 - e)
+            R.append(c0 + t * ax + np.outer(rr * np.cos(ang), u) + np.outer(rr * np.sin(ang), v))
+        R = np.array(R); Cw = np.tile(lin([236, 236, 232]), (R.shape[0], NA, 1)); Cw[3:5] = RED
+        parts.append(band_mesh(R, Cw.reshape(-1, 3)))
+    if parts: add_node('top__wristbands', parts, 72, 'Wristbands')
+
 # 5. hair: golden blond (his photos), the strand shading kept
 HG = np.array([float(v) for v in env('HAIR_GAIN', '1.9,1.75,1.25').split(',')])
 for hp in prims('hair__own'):
-    Hc = g.get(hp['attributes']['COLOR_0']); Hn = Hc * HG; Hn = Hn / (1 + 0.35 * np.maximum(Hn.max(1, keepdims=True) - 0.6, 0))
+    Hc = g.get(hp['attributes']['COLOR_0'])
+    if env('HAIR_EVEN', '1') == '1' and len(Hc) > 1000:   # the scan's light falls off to his left and back: take the slow brightness change out
+        Fh = g.get(hp['indices']).reshape(-1, 3).astype(np.int64); Wq, dq = adj(Fh, len(Hc)); L0 = Hc.mean(1); Ls = L0.copy()
+        for _ in range(int(env('HAIR_EVEN_ITERS', '300'))): Ls = 0.5 * Ls + 0.5 * (Wq @ Ls) / dq
+        hairish = Hc[:, 1] / np.maximum(Hc[:, 0], 1e-4) >= 0.55
+        tgt = np.median(Ls[hairish]); k_ = np.clip(tgt / np.maximum(Ls, 1e-4), 0.7, 1.8) ** float(env('HAIR_EVEN_POW', '0.8'))
+        Hc = np.where(hairish[:, None], Hc * k_[:, None], Hc)
+    Hn = Hc * HG; Hn = Hn / (1 + 0.35 * np.maximum(Hn.max(1, keepdims=True) - 0.6, 0))
+    Hn = np.clip(Hn, 0, 1) ** float(env('HAIR_GAMMA', '0.8'))   # lift the dark strands (reviewers: muddy brown at the back and left)
     # skin-painted points of the hair layer (fringe edge, round the ears) take the skin lift, not the hair one
     gr = Hc[:, 1] / np.maximum(Hc[:, 0], 1e-4); hw = sstep(0.55, 0.61, gr)[:, None]
     Hn = Hn * hw + Hc * np.array([float(v) for v in env('SKIN_GAIN', '1.3,1.32,1.3').split(',')]) * (1 - hw)
@@ -200,6 +324,59 @@ for nm in ('head__v7_ears13_talk', 'body__kid', 'body__kidhead', 'hands__base', 
     except StopIteration: continue
     for q in ps_:
         if 'COLOR_0' in q['attributes']: q['attributes']['COLOR_0'] = g.add(np.clip(g.get(q['attributes']['COLOR_0'])[:, :3] * SG, 0, 1).astype(np.float32))
+
+# 7. the Idle pose (arms at his sides) becomes the rest pose: reviewers and the viewer's still shots see him standing
+# naturally, not in the A-pose the rig was built in. Every move sets the bones absolutely, so the moves are unchanged.
+def bake_pose(clip, t):
+    J = g.J; N = len(J['nodes'])
+    def q2m(q):
+        x, y, z, w = q; return np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)], [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)], [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
+    TRS = [{'translation': np.array(n.get('translation', [0, 0, 0]), float), 'rotation': np.array(n.get('rotation', [0, 0, 0, 1]), float), 'scale': np.array(n.get('scale', [1, 1, 1]), float)} for n in J['nodes']]
+    an = next(a for a in J['animations'] if a['name'] == clip)
+    for ch in an['channels']:
+        pth = ch['target']['path']
+        if pth not in ('translation', 'rotation', 'scale'): continue
+        smp = an['samplers'][ch['sampler']]; T = g.get(smp['input']).ravel(); V = g.get(smp['output']).astype(float)
+        k = int(np.clip(np.searchsorted(T, t) - 1, 0, len(T) - 1)); k2 = min(k + 1, len(T) - 1)
+        f = 0 if smp.get('interpolation') == 'STEP' or k2 == k else float(np.clip((t - T[k]) / (T[k2] - T[k]), 0, 1))
+        a_, b_ = V[k], V[k2]
+        if pth == 'rotation':
+            if np.dot(a_, b_) < 0: b_ = -b_
+            v = a_ * (1 - f) + b_ * f; v /= np.linalg.norm(v)
+        else: v = a_ * (1 - f) + b_ * f
+        TRS[ch['target']['node']][pth] = v
+    def local(i):
+        n = J['nodes'][i]
+        if 'matrix' in n: return np.array(n['matrix'], float).reshape(4, 4).T
+        M = np.eye(4); M[:3, :3] = q2m(TRS[i]['rotation']) * TRS[i]['scale']; M[:3, 3] = TRS[i]['translation']; return M
+    par = {c: i for i, n in enumerate(J['nodes']) for c in n.get('children', [])}
+    Wc = {}
+    def world(i):
+        if i not in Wc: Wc[i] = (world(par[i]) if i in par else np.eye(4)) @ local(i)
+        return Wc[i]
+    sk = J['skins'][0]; joints = sk['joints']; IBM = g.get(sk['inverseBindMatrices']).reshape(-1, 4, 4).transpose(0, 2, 1)
+    S = np.array([world(j) @ IBM[k] for k, j in enumerate(joints)])
+    done = set()
+    for n in J['nodes']:
+        if 'mesh' not in n or n.get('skin') != 0 or n['mesh'] in done: continue
+        done.add(n['mesh'])
+        for pr in J['meshes'][n['mesh']]['primitives']:
+            A = pr['attributes']; P = g.get(A['POSITION']).astype(float); Jt = g.raw(A['JOINTS_0']).astype(int); Wt = g.get(A['WEIGHTS_0']).astype(float)
+            Wt = Wt / np.maximum(Wt.sum(1, keepdims=True), 1e-9)
+            M = np.einsum('vk,vkij->vij', Wt, S[Jt])
+            A['POSITION'] = g.add((np.einsum('vij,vj->vi', M[:, :3, :3], P) + M[:, :3, 3]).astype(np.float32))
+            if 'NORMAL' in A:
+                Nn = np.einsum('vij,vj->vi', M[:, :3, :3], g.get(A['NORMAL']).astype(float)); A['NORMAL'] = g.add((Nn / np.maximum(np.linalg.norm(Nn, axis=1, keepdims=True), 1e-9)).astype(np.float32))
+            if 'targets' in pr:
+                pr['targets'] = [{'POSITION': g.add(np.einsum('vij,vj->vi', M[:, :3, :3], g.raw(tt['POSITION']).astype(float)).astype(np.float32), sparse=True)} for tt in pr['targets']]
+    newI = np.array([np.linalg.inv(world(j)) for j in joints]).transpose(0, 2, 1).reshape(-1, 16).astype(np.float32)
+    sk['inverseBindMatrices'] = g.add(newI)
+    for j in set(joints) | {p_ for j in joints for p_ in [par.get(j)] if p_ is not None}:
+        n = J['nodes'][j]
+        if 'matrix' in n: continue
+        n['translation'] = TRS[j]['translation'].tolist(); n['rotation'] = TRS[j]['rotation'].tolist(); n['scale'] = TRS[j]['scale'].tolist()
+    print('rest pose = %s at %.2f s (%d skinned meshes)' % (clip, t, len(done)))
+if env('BAKE_POSE', 'idle') != 'none': bake_pose(env('BAKE_POSE', 'idle'), float(env('BAKE_T', '0.5')))
 
 g.write(out + '.raw.glb') if env('KEEP_RAW', '0') == '1' else None
 g.write(out)
