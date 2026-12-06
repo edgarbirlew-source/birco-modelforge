@@ -24,6 +24,7 @@ import { handleRemoved } from './removed.mjs'; // Delete button: hide a model fr
 import { handleFaceReview } from './face-review.mjs'; // Claude, Gemini and OpenAI review a person avatar's expressions (owner only)
 import { handleReleaseReview } from './release-review.mjs'; // Claude, Gemini and OpenAI review a model before it goes into the game
 import { report as storageReport } from './storage.mjs'; // /api/storage: free space and size per folder on the volume
+import { cleanScanRecord, scanSummary } from './scans.mjs'; // phone scan import (/scan/): the page sends a scan record with the GLB
 import { handleIssues } from './issues.mjs'; // problem reports with screenshots, tied to the model and view // per-part looks (tap a part: colour, finish, see-through, hide), saved apart from geometry
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), 'public');
@@ -126,7 +127,7 @@ async function listUploads() {
   const out = [];
   for (const n of names) { if (n.endsWith('.meta.json') || n.endsWith('.part')) continue;
     let meta = {}; try { meta = JSON.parse(await readFile(join(UPLOAD_DIR, n + '.meta.json'), 'utf8')); } catch {}
-    try { const st = await stat(join(UPLOAD_DIR, n)); out.push({ name: n, original: meta.original || n, note: meta.note || '', type: meta.type || '', size: st.size, uploaded: meta.uploaded || st.mtime.toISOString() }); } catch {} }
+    try { const st = await stat(join(UPLOAD_DIR, n)); out.push({ name: n, original: meta.original || n, note: meta.note || '', type: meta.type || '', size: st.size, uploaded: meta.uploaded || st.mtime.toISOString(), ...(meta.sha256 ? { sha256: meta.sha256 } : {}), ...(meta.scan ? { scan: meta.scan } : {}), ...(meta.scan_source_for ? { scan_source_for: meta.scan_source_for } : {}) }); } catch {} }
   return out.sort((a, b) => b.uploaded.localeCompare(a.uploaded));
 }
 async function receiveUpload(req, res) {
@@ -137,11 +138,18 @@ async function receiveUpload(req, res) {
   let note = ''; try { note = decodeURIComponent(req.headers['x-note'] || '').slice(0, 2000); } catch {}
   try { await mkdir(UPLOAD_DIR, { recursive: true }); } catch { return json(res, 503, { error: 'storage is not attached yet' }); }
   const name = new Date().toISOString().replace(/[:.]/g, '-') + '_' + safeName(original), dest = join(UPLOAD_DIR, name);
-  let got = 0; req.on('data', c => { got += c.length; if (got > MAX_UPLOAD) req.destroy(); });
+  let scan = null; try { scan = cleanScanRecord(decodeURIComponent(req.headers['x-scan'] || '')); } catch {}   // /scan/: the record of a converted phone scan
+  if (scan && !/\.glb$/i.test(original)) scan = null;
+  const scanSourceFor = /^[A-Za-z0-9._ -]{1,120}$/.test(req.headers['x-scan-source'] || '') ? String(req.headers['x-scan-source']) : null;   // an original scan file kept beside its GLB
+  if (scan) note = note || scanSummary(scan);
+  const hash = createHash('sha256');
+  let got = 0; req.on('data', c => { got += c.length; hash.update(c); if (got > MAX_UPLOAD) req.destroy(); });
   try { await pipeline(req, createWriteStream(dest + '.part')); await rename(dest + '.part', dest); }
   catch { await unlink(dest + '.part').catch(() => {}); return json(res, 400, { error: 'upload interrupted' }); }
-  await writeFile(dest + '.meta.json', JSON.stringify({ original, note, type: String(req.headers['content-type'] || ''), uploaded: new Date().toISOString() }));
-  json(res, 200, { ok: true, name });
+  const sha256 = hash.digest('hex');
+  await writeFile(dest + '.meta.json', JSON.stringify({ original, note, type: String(req.headers['content-type'] || ''), uploaded: new Date().toISOString(), sha256, ...(scan ? { scan } : {}), ...(scanSourceFor ? { scan_source_for: scanSourceFor } : {}) }));
+  if (scan) return json(res, 200, { ok: true, name, sha256, scan });
+  json(res, 200, { ok: true, name, sha256 });
 }
 async function sendUpload(req, res, name, download) {
   const file = stored(name); if (!file) return send(res, 404, 'Not found');
