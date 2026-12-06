@@ -1,0 +1,94 @@
+{
+ "job": {
+  "id": "app_20261206T042506Z-6b7fa4_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.jpg",
+   "photo_1.jpg",
+   "photo_2.jpg"
+  ],
+  "views": {
+   "front": "photo_0.jpg",
+   "back": "photo_2.jpg",
+   "right": "photo_1.jpg"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261206T042506Z-6b7fa4: owner's instruction \"Make Kid body base v1: a reusable headless boy body (no head, neck stump only), about 1.5 m tall, in a grey tank top, dark grey shorts and grey sneakers, arms slightly away from the body, from the front, right side and back views. Base body for kid avatars (Cohen, later Sawyer and Emerie).\". Owner-uploaded photos; built from the front, back, right views together.",
+  "app_build": {
+   "id": "20261206T042506Z-6b7fa4",
+   "name": "Kid Body Base",
+   "kind": "character",
+   "purpose": "Reusable headless base body for kid avatars (Cohen, later Sawyer and Emerie)",
+   "instruction": "Make Kid body base v1: a reusable headless boy body (no head, neck stump only), about 1.5 m tall, in a grey tank top, dark grey shorts and grey sneakers, arms slightly away from the body, from the front, right side and back views. Base body for kid avatars (Cohen, later Sawyer and Emerie).",
+   "size": {
+    "height_m": 1.5,
+    "length_m": null,
+    "basis": "boy body, owner said about 1.5 m tall, not measured"
+   },
+   "faces": 300000,
+   "views": {
+    "front": 0,
+    "back": 2,
+    "right": 1
+   },
+   "attempt": 1,
+   "type": "model",
+   "material": null,
+   "rig": "humanoid",
+   "folder": "People",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "jpg",
+     "url": "/api/inbox/builds/photo?id=20261206T042506Z-6b7fa4&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "jpg",
+     "url": "/api/inbox/builds/photo?id=20261206T042506Z-6b7fa4&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "jpg",
+     "url": "/api/inbox/builds/photo?id=20261206T042506Z-6b7fa4&n=2"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":12.5243911068}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":12.5243911068}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":12.5243911068,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "xz6xth0l0g9o3u",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "usd_per_hour": 0.22,
+ "job_uploaded_s": 32.0,
+ "device": "NVIDIA GeForce RTX 3090",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 64.0,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 116.1,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 248555,
+  "faces": 497106,
+  "watertight": true,
+  "components": 1
+ },
+ "reduced_faces": 300000,
+ "texture_s": 206.9,
+ "texture_from": "front view",
+ "pod_total_s": 772.0,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 820.3,
+ "cost_usd_estimate": 0.0501,
+ "finished_utc": "2026-12-06T04:45:10Z"
+}

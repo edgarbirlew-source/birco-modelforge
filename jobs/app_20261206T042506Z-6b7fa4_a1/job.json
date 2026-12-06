@@ -1,0 +1,61 @@
+{
+ "id": "app_20261206T042506Z-6b7fa4_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.jpg",
+  "photo_1.jpg",
+  "photo_2.jpg"
+ ],
+ "views": {
+  "front": "photo_0.jpg",
+  "back": "photo_2.jpg",
+  "right": "photo_1.jpg"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261206T042506Z-6b7fa4: owner's instruction \"Make Kid body base v1: a reusable headless boy body (no head, neck stump only), about 1.5 m tall, in a grey tank top, dark grey shorts and grey sneakers, arms slightly away from the body, from the front, right side and back views. Base body for kid avatars (Cohen, later Sawyer and Emerie).\". Owner-uploaded photos; built from the front, back, right views together.",
+ "app_build": {
+  "id": "20261206T042506Z-6b7fa4",
+  "name": "Kid Body Base",
+  "kind": "character",
+  "purpose": "Reusable headless base body for kid avatars (Cohen, later Sawyer and Emerie)",
+  "instruction": "Make Kid body base v1: a reusable headless boy body (no head, neck stump only), about 1.5 m tall, in a grey tank top, dark grey shorts and grey sneakers, arms slightly away from the body, from the front, right side and back views. Base body for kid avatars (Cohen, later Sawyer and Emerie).",
+  "size": {
+   "height_m": 1.5,
+   "length_m": null,
+   "basis": "boy body, owner said about 1.5 m tall, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 0,
+   "back": 2,
+   "right": 1
+  },
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": "humanoid",
+  "folder": "People",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261206T042506Z-6b7fa4&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261206T042506Z-6b7fa4&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261206T042506Z-6b7fa4&n=2"
+   }
+  ]
+ }
+}
