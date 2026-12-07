@@ -109,7 +109,7 @@ for sd, side in ((1, 'L'), (-1, 'R')):
     top = ax < ax.min() + 0.008; rk = np.linalg.norm(h_[top] - np.outer(ax[top], do), axis=1).mean()
     q = P - nh; aq = q @ dn; sl = np.abs(aq + cl) < 0.006; rq = np.linalg.norm(q - np.outer(aq, dn), axis=1)
     rb_ = np.median(rq[sl & (rq < 0.05)]) * (float(env('SLIM_ARM', '0.84')) + 0.05)
-    sh = float(np.clip(rb_ / rk, 0.8, 1.25)); HAND[side] = (o, nh, R, sh, dn, cl, hs)
+    sh = float(env('HAND_SIZE', '0')) or float(np.clip(rb_ / rk, 0.8, 1.25)); HAND[side] = (o, nh, R, sh, dn, cl, hs)
     print('hand', side, 'cuff %.3f, wrist radius %.3f vs %.3f, size %.2f' % (cl, rb_, rk, sh))
 for n in ng:   # fingers follow their hand, turned and sized with it
     if n not in newpos and n not in ('neck', 'head'):
@@ -159,7 +159,7 @@ d_rest = np.min([chain(['hips', 'spine', 'chest', 'neck']), chain(['thigh.L', 's
 cls = np.zeros(nw, int)
 for si, side in ((1, 'L'), (2, 'R')):
     da = chain(['upperarm.' + side, 'forearm.' + side, 'hand.' + side], 0.15 * k)
-    cls[(da < d_rest * float(env('ARM_CLASS', '1.0'))) & ((Pw0[:, 1] < pb['upperarm.' + side][1] - 0.03) | (da < 0.05))] = si
+    cls[(da < d_rest * float(env('ARM_CLASS', '1.0'))) & (da < float(env('ARM_R', '0.048')) * k) & ((Pw0[:, 1] < pb['upperarm.' + side][1] - 0.03) | (da < 0.05))] = si   # only points within an arm's thickness of its bone
 for si, side in ((1, 'L'), (2, 'R')):
     o = cls != si
     for n in ('upperarm.', 'forearm.', 'hand.'):
@@ -171,13 +171,35 @@ for si, side in ((1, 'L'), (2, 'R')):
     tot = Ww[lo][:, arm_j].sum(1, keepdims=True)
     Wa = np.zeros_like(Ww[lo]); Wa[:, arm_j] = Ww[lo][:, arm_j] / np.maximum(tot, 1e-9)
     Wa[(tot[:, 0] < 1e-6), nb.index('forearm.' + side)] = 1; Ww[lo] = Wa
+# arm weights rebuilt along the arm's own bones (the build's hand weight ran half way up the forearm, so the forearm
+# bent in its middle): upper arm, then forearm from the elbow, then hand from the wrist, short blends at both joints
+for si, side in ((1, 'L'), (2, 'R')):
+    A_, E_, H_w = pb['upperarm.' + side], pb['forearm.' + side], pb['hand.' + side]
+    L1 = np.linalg.norm(E_ - A_); L2 = np.linalg.norm(H_w - E_)
+    def proj(a, b_):
+        d = b_ - a; t = np.clip(((Pw0 - a) @ d) / (d @ d), 0, 1); return t, np.linalg.norm(Pw0 - (a + t[:, None] * d), axis=1)
+    t1, d1 = proj(A_, E_); t2, d2 = proj(E_, H_w + (H_w - E_) / L2 * 0.12)
+    u = np.where(d1 < d2, t1 * L1, L1 + t2 * (L2 + 0.12))
+    m_ = (cls == si) & (u > float(env('ARM_W_FROM', '0.05')))
+    be = float(env('ELBOW_BLEND', '0.025')); bw = float(env('WRIST_BLEND', '0.012'))
+    wf = sst(L1 - be, L1 + be, u); wh = sst(L1 + L2 - bw, L1 + L2 + bw, u)
+    Wn = np.zeros((nw, len(nb)))
+    Wn[:, nb.index('upperarm.' + side)] = 1 - wf; Wn[:, nb.index('forearm.' + side)] = wf * (1 - wh); Wn[:, nb.index('hand.' + side)] = wh
+    Ww[m_] = Wn[m_]
+# the shoulder cap: points round the shoulder joint go from chest to upper arm along the arm (the tank's strap and
+# armhole lifted away as a flap when only some of them followed the arm)
+for side in ('L', 'R'):
+    A_ = pb['upperarm.' + side]; du = pb['forearm.' + side] - A_; du /= np.linalg.norm(du)
+    R_ = (np.linalg.norm(Pw0 - A_, axis=1) < float(env('SHOULDER_R', '0.11'))) & ((cls == (1 if side == 'L' else 2)) | (Pw0[:, 1] > A_[1])) & (np.sign(Pw0[:, 0] - off[0]) == np.sign(A_[0] - off[0]))
+    u = (Pw0 - A_) @ du; wua = sst(-0.015, 0.07, u)
+    Ww[R_] = 0; Ww[R_, nb.index('upperarm.' + side)] = wua[R_]; Ww[R_, nb.index('chest')] = 1 - wua[R_]
 armpit = min(pb['upperarm.L'][1], pb['upperarm.R'][1]) - float(env('ARMPIT_DN', '0.10'))
 cf = cls[Fw]; bridge = (cf.min(1) != cf.max(1)) & (Pw0[Fw][:, :, 1].max(1) < armpit)
 FB = F[bridge]; FBside = cf[bridge].max(1); F = F[~bridge]; Fw = Fw[~bridge]; print('arm/torso bridge triangles split', int(bridge.sum()))
 e = np.vstack([Fw[:, [0, 1]], Fw[:, [1, 2]], Fw[:, [2, 0]]]); e = e[e[:, 0] != e[:, 1]]
 Aw = sp.coo_matrix((np.ones(2 * len(e)), (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), shape=(nw, nw)).tocsr(); Aw.data[:] = 1
 dw = np.maximum(np.asarray(Aw.sum(1)).ravel(), 1)
-for _ in range(int(env('WEIGHT_SMOOTH', '8'))):
+for _ in range(int(env('WEIGHT_SMOOTH', '3'))):
     Ww = Ww + 0.5 * lap(Ww)
 
 # 4. a boy's build: arms, legs and torso slimmed round their bones (blended by the weights: no steps)
@@ -302,6 +324,7 @@ for _ in range(60):
 VCw = V2
 for _ in range(int(env('PAINT_SOFT', '1'))): VCw = VCw + 0.3 * lap(VCw)
 COL = VCw[inv]
+if env('DBG_CLS', ''): COL = np.array([[0.1, 0.1, 0.8], [0.8, 0.1, 0.1], [0.1, 0.8, 0.1]])[cls[inv]] * (0.4 + 0.6 * Wd[:, nb.index('upperarm.L')][:, None])
 
 # 8. the new body in his file, on his skeleton. The arms touched the torso in the build: the skin where they touch is
 # kept twice, once on the torso and once on the arm, so nothing opens up when an arm moves
@@ -332,9 +355,14 @@ for si, side in ((1, 'L'), (2, 'R')):
         ch = HPn[rh_m].mean(0); cb_ = P[rb_m].mean(0)
         rhh = np.linalg.norm((HPn[rh_m] - ch) - np.outer((HPn[rh_m] - ch) @ dn, dn), axis=1).mean()
         rbb = np.linalg.norm((P[rb_m] - cb_) - np.outer((P[rb_m] - cb_) @ dn, dn), axis=1).mean()
-        f = float(np.clip(float(env('HAND_FIT', '0.94')) * rbb / rhh, 0.8, 1.3)); sv = cb_ - ch; sv -= (sv @ dn) * dn
+        f = float(np.clip(float(env('HAND_FIT', '0.94')) * rbb / rhh, 0.8, float(env('HAND_GROW', '1.0')))); sv = cb_ - ch; sv -= (sv @ dn) * dn
         HPn[hs] = ch + (HPn[hs] - ch) * f + sv; print('hand', side, 'fit: size x%.2f, moved %.1f mm' % (f, 1000 * np.linalg.norm(sv)))
-    beyond = (((P - nh) @ dn) > -(cl * sh - float(env('HAND_OVER', '0.045')))) & (clsv == si)
+        q = f * rhh / (float(env('HAND_FIT', '0.94')) * rbb)   # the arm narrows into his (boy-sized) wrist
+        if q < 1:
+            arm = clsv == si; a_ = (P[arm] - nh) @ dn; c_ = cb_ + np.outer(a_ - ((cb_ - nh) @ dn), dn)
+            sc = 1 - (1 - q) * sst(Lv - float(env('WRIST_TAPER', '0.08')), Lv + 0.005, a_)
+            P[arm] = c_ + (P[arm] - c_) * sc[:, None]; print('arm', side, 'narrowed to x%.2f at the wrist' % q)
+    beyond = (((P - nh) @ dn) > -(cl * sh - float(env('HAND_OVER', '0.045')))) & ((clsv == si) | ((np.linalg.norm((P - nh) - np.outer((P - nh) @ dn, dn), axis=1) < float(env('HAND_CUT_R', '0.11')) * k) & (lab2[inv] == 0)))   # the build's own mitten hand (skin), not the shorts beside it
     Fall[0] = Fall[0][~beyond[Fall[0]].any(1)]
     if len(Fall) > 1: Fall[1] = Fall[1][~beyond[FB].any(1)]; FB = FB[~beyond[FB].any(1)]
 hq['attributes']['POSITION'] = g.add(HPn.astype(np.float32))
