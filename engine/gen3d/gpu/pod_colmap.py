@@ -156,6 +156,13 @@ def run(job, meta):
         def free():
             torch.cuda.empty_cache()
     img_dir = JD + '/img'; mask_dir = JD + '/mask'; W = ROOT + '/work'; os.makedirs(W, exist_ok=True)
+    fuse_masks = mask_dir
+    if job.get('capture_mode'):
+        # Capture page fine build: features on the whole photo (the room helps the solve), fusion only on the subject
+        import capture_mesh
+        status('cutting the subject out of each photo')
+        capture_mesh.make_masks(img_dir, mask_dir, JD + '/fmask', job.get('mode', 'person'), log)
+        fuse_masks = JD + '/fmask'
     names = sorted(f for f in os.listdir(img_dir) if f.endswith('.jpg'))
     hold = set(n if n.endswith('.jpg') else n + '.jpg' for n in job.get('holdout', []))
     meta['photos'] = len(names); meta['holdout'] = sorted(hold)
@@ -165,7 +172,7 @@ def run(job, meta):
         best_dir = JD + '/sparse'
         reg = sorted(i.name for i in pycolmap.Reconstruction(best_dir).images.values())
         meta['cameras'] = 'given by the job'; meta['registered'] = reg; meta['not_registered'] = sorted(set(names) - set(reg))
-        return dense(job, meta, np, cv2, pycolmap, names, hold, img_dir, mask_dir, W, best_dir, reg)
+        return dense(job, meta, np, cv2, pycolmap, names, hold, img_dir, fuse_masks, W, best_dir, reg)
 
     # ---- 1. features: SuperPoint on the object (mask dilated), at job['sp_long_side'] px ----
     status('features on %d photos' % len(names))
@@ -235,7 +242,7 @@ def run(job, meta):
         tf.add(db_path, arcname='db.db')
     reg = sorted(i.name for i in rec.images.values())
     meta['registered'] = reg; meta['not_registered'] = sorted(set(names) - set(reg))
-    return dense(job, meta, np, cv2, pycolmap, names, hold, img_dir, mask_dir, W, best_dir, reg)
+    return dense(job, meta, np, cv2, pycolmap, names, hold, img_dir, fuse_masks, W, best_dir, reg)
 
 
 def dense(job, meta, np, cv2, pycolmap, names, hold, img_dir, mask_dir, W, best_dir, reg):
@@ -307,7 +314,8 @@ def dense(job, meta, np, cv2, pycolmap, names, hold, img_dir, mask_dir, W, best_
     fo.max_reproj_error = float(job.get('fuse_reproj_px', 4.0)); fo.max_depth_error = float(job.get('fuse_depth_err', 0.02))
     fo.max_normal_error = float(job.get('fuse_normal_deg', 25)); fo.max_image_size = -1; fo.cache_size = 48
     fused = {}
-    for tag, use in (('build', [n for n in reg if n not in hold]), ('all', reg)):
+    cap = job.get('capture_mode')
+    for tag, use in ((('build', [n for n in reg if n not in hold]),) if not cap else ()) + (('all', reg),):
         status('fusing %s (%d photos)' % (tag, len(use)))
         t = time.time()
         open(dn + '/stereo/fusion.cfg', 'w').write('\n'.join(use) + '\n')
@@ -315,10 +323,21 @@ def dense(job, meta, np, cv2, pycolmap, names, hold, img_dir, mask_dir, W, best_
         fr = pycolmap.stereo_fusion(ply, dn, input_type='geometric', options=fo, output_type='ply')
         if not os.path.exists(ply):
             log('fusion wrote no PLY; exporting its points instead (no normals)'); fr.export_PLY(ply)
-        n0 = save_points(ply, OUT + '/fused_%s.npz' % tag, int(job.get('max_points', 4_000_000)))
+        if cap:   # a private capture: the points stay on the pod, only the finished model comes back
+            v = read_ply(ply); n0 = len(v)
+        else:
+            n0 = save_points(ply, OUT + '/fused_%s.npz' % tag, int(job.get('max_points', 4_000_000)))
         fused[tag] = {'photos': len(use), 'points': int(n0), 's': round(time.time() - t, 1)}
         log('fused %s: %d points' % (tag, n0))
     meta['fused'] = fused
+    if cap:
+        import capture_mesh
+        status('making the surface (%d points)' % fused['all']['points'])
+        P = np.stack([v['x'], v['y'], v['z']], 1).astype(np.float64)
+        N = np.stack([v['nx'], v['ny'], v['nz']], 1).astype(np.float64) if 'nx' in v.dtype.names else np.zeros_like(P)
+        C = np.stack([v['red'], v['green'], v['blue']], 1).astype(np.uint8)
+        capture_mesh.finish(urec, (P, N, C), job, meta, OUT + '/mesh.glb', log, img_dir=dn + '/images')
+        return
     # the filtered depth maps themselves, cropped to each photo's cut-out box, float16, so fusion can be redone off the pod
     status('packing depth maps')
     def read_map(path):
@@ -363,6 +382,8 @@ def main():
         os.makedirs(JD, exist_ok=True)
         tarfile.open(ROOT + '/job.tgz', mode='r:gz').extractall(JD)
         job = json.load(open(JD + '/job.json'))
+        if job.get('capture_mode'):
+            sys.path.insert(0, JD)   # capture_mesh.py travels inside the job archive
         status('installing pycolmap-cuda12 + LightGlue')
         if LOCAL:
             run(job, meta); status('local test finished', 'done'); return
@@ -372,6 +393,10 @@ def main():
         sh('python -c "import torch,torchvision;print(\'torch==\'+torch.__version__.split(\'+\')[0]);print(\'torchvision==\'+torchvision.__version__.split(\'+\')[0])" > /tmp/pins.txt; cat /tmp/pins.txt')
         sh('pip install -q -c /tmp/pins.txt "pycolmap-cuda12==4.2.1" "kornia==0.7.3" "opencv-python-headless==4.10.0.84"')
         sh('pip install -q --no-deps git+https://github.com/cvg/LightGlue.git')
+        if job.get('capture_mode'):   # surface making: open3d (needs EGL/gomp; same recipe as pod_2dgs.py)
+            sh('DEBIAN_FRONTEND=noninteractive apt-get install -y -qq libegl1 libgomp1 libusb-1.0-0 libx11-6 > /dev/null')
+            sh('echo "numpy<2" >> /tmp/pins.txt; pip install -q --ignore-installed blinker; pip install -q -c /tmp/pins.txt open3d')
+            sh('python -c "import open3d, torchvision; print(open3d.__version__)"')
         sh('python -c "import pycolmap, torch, lightglue, cv2; print(pycolmap.__version__, pycolmap.has_cuda, torch.__version__, torch.cuda.is_available())"')
         run(job, meta)
         meta['pod_total_s'] = round(time.time() - T0, 1)

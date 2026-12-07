@@ -100,6 +100,8 @@ def pack_raw(d):
             for f in sorted(os.listdir(os.path.join(d, sub))):
                 tf.add(os.path.join(d, sub, f), arcname=sub + '/' + f)
         tf.add(os.path.join(d, 'job.json'), arcname='job.json')
+        if json.load(open(os.path.join(d, 'job.json'))).get('capture_mode'):   # Capture page fine build: the surface step
+            tf.add(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'capture_mesh.py'), arcname='capture_mesh.py')
     return b.getvalue()
 
 

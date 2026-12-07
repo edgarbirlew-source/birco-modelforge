@@ -36,3 +36,23 @@ Edgar 2026-12-06: his phone is a Samsung Galaxy (no lidar), so ModelForge captur
 
 ## Next
 - Photogrammetry from all the frames (COLMAP + SuperPoint/LightGlue on the GPU, as in the pink slide test) for true shape, with a printable marker sheet for true scale.
+
+## Fine build (every photo) and the size sheet (2026-12-07)
+
+Edgar: "build a finer version that uses every photo (true photogrammetry) plus a printable marker sheet for exact size."
+
+- **Size sheet**: `/capture/marker.html` (made by `tools/make_marker_sheet.py`). Sheet A has ArUco DICT_4X4_50 ids 0-3,
+  sheet B ids 4-7; four 70 mm squares on a 180 x 250 mm area (fits Letter and A4). Print at 100%, lay it flat on the
+  floor beside the subject. Sheet B is for cars and big things (other side).
+- **Capture page**: "Fine build (every photo)" sends every capture photo (12 to 200) with `fine: true`, the mode and
+  the photo taken facing the subject. `host/builds.mjs createFineBuild` copies them at full size (stood upright only),
+  reads only the typed words with Claude (never a photo), and queues a private job of type `photogrammetry`.
+- **GPU**: `tools/app_builds.mjs fineJob` makes a `colmap_mvs` job with `capture_mode` (photos in `img/`, $3 reserve
+  against the monthly cap). `pod_colmap.py` cuts a person out of each photo (DeepLabV3) for fusion only, matches every
+  pair (SuperPoint + LightGlue), solves the cameras, PatchMatch depth at 2000 px, fuses, then `capture_mesh.py`:
+  finds the sheets, triangulates their corners and fits them to the printed layout (true size, floor, up), crops to the
+  subject, Poisson surface, trims, reduces to the triangle count, writes `mesh.glb` (metres, Y up, front +Z, on y = 0,
+  photo colours as unlit vertex colours). No sheet: up from the phone, size from the typical height/length (app).
+- **Privacy**: the fused points, depth maps and photos never leave the pod/runner; mf-gen-jobs keeps only the cost record.
+- Test: `python3 tests/capture/test_capture_mesh.py` (synthetic orbit + sheet: size within 0.5%, front and floor).
+- Next: texture bake from the photos instead of vertex colours.
