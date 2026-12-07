@@ -116,12 +116,24 @@ if env('HAIR_EDGE', '1') == '1':
         skin_n = np.median(KD_[(KPa[:, 1] > 1.26) & (KPa[:, 1] < 1.30)], 0)   # his neck skin
         db_, _ = _KDT(HRP[bv]).query(HRP)
         wf_ = (1 - sst(0.0, float(env('HAIR_FADE_W', '0.014')), db_)) * (HRP[:, 1] < float(env('HAIR_EDGE_Y', '1.41')) + 0.01)
-        wf_ = wf_ * float(env('HAIR_FADE_MAX', '0.75'))
+        wf_ = wf_ * float(env('HAIR_FADE_MAX', '0'))
         HRC[:, :3] = HRC[:, :3] * (1 - wf_[:, None]) + skin_n * wf_[:, None]
+        # parts of his hair layer at the sides and behind the ears were painted with his skin (the scan saw skin there):
+        # they read as bald patches. Those points take the hair's colours, continued from the hair next to them
+        if env('HAIR_SKIN_FIX', '0') == '1':
+            Sh = np.clip(HRC[:, :3], 0, 1) ** (1 / 2.2); dh2, hn2 = htree.query(HRP); Sk = np.clip(HC0_[hn2], 0, 1) ** (1 / 2.2)
+            sk_like = (np.abs(Sh - Sk).mean(1) < float(env('HSK_D', '0.06'))) & (Sh[:, 0] - Sh[:, 1] > float(env('HSK_RG', '0.09'))) & (Sh.mean(1) > 0.3) & (HRP[:, 1] < 1.43)
+            for _ in range(2):   # grow by neighbours (patch edges)
+                Ah = np.zeros(len(HRP)); np.add.at(Ah, HRF.ravel(), np.repeat(sk_like[HRF].any(1), 3)); sk_like = sk_like | ((Ah > 0) & (np.abs(Sh - Sk).mean(1) < 0.1))
+            if env('DBG_HSK', ''): HRC[sk_like, :3] = [1, 0, 1]
+            elif sk_like.any() and (~sk_like).any():
+                gd = np.where(~sk_like)[0]; tg = _KDT(HRP[gd]); _, n1 = tg.query(HRP[sk_like]); dv = HRP[gd[n1]] - HRP[sk_like]
+                _, n2 = tg.query(HRP[sk_like] + 2.0 * dv); HRC[sk_like, :3] = HRC[gd[n2], :3] * 0.95
+            print('hair points painted as skin given hair colour: %d' % int(sk_like.sum()))
         # the scalp paint showing below the hair's edge at the back and sides (dark band) goes to his neck skin
         lum_h = HC0_.mean(1); lum_s = skin_n.mean(); edge_y = np.interp(np.arctan2(HP0_[:, 0], -HP0_[:, 2]), *(lambda a_, y_: (np.sort(a_), y_[np.argsort(a_)]))(np.arctan2(HRP[bv, 0], -HRP[bv, 2]), HRP[bv, 1]))
         below = (HP0_[:, 1] < edge_y + float(env('SCALP_UP', '0.008'))) & (HP0_[:, 2] < 0.03) & (lum_h < lum_s * 0.8)
-        wsc = below * (1 - sst(0.0, float(env('SCALP_UP', '0.008')) + 0.004, HP0_[:, 1] - edge_y)) * float(env('SCALP_FADE', '0.85'))
+        wsc = below * (1 - sst(0.0, float(env('SCALP_UP', '0.008')) + 0.004, HP0_[:, 1] - edge_y)) * float(env('SCALP_FADE', '0'))
         HC1 = g.get(hq0['attributes']['COLOR_0']).astype(np.float64); HC1[:, :3] = HC1[:, :3] * (1 - wsc[:, None]) + skin_n * wsc[:, None]
         # the head mesh's own lower edge at the back (it ends at the nape) was a dark line: its last few mm take the neck skin
         HF0 = g.get(hq0['indices']).reshape(-1, 3); Eh = np.sort(np.vstack([HF0[:, [0, 1]], HF0[:, [1, 2]], HF0[:, [2, 0]]]), 1)
@@ -129,12 +141,119 @@ if env('HAIR_EDGE', '1') == '1':
         if len(hbv):
             dh_, _ = _KDT(HP0_[hbv]).query(HP0_); we_ = (1 - sst(0.0, float(env('NAPE_EDGE_W', '0.007')), dh_)) * (HP0_[:, 2] < -0.03) * (HP0_[:, 1] < 1.37)
             HC1[:, :3] = HC1[:, :3] * (1 - we_[:, None]) + skin_n * we_[:, None]; print('head nape edge recoloured: %d points' % int((we_ > 0.05).sum()))
+        # the hair sat high on his head: a bare band of scalp showed between the hair and the ear, behind the ear and at
+        # the nape. His own hair is carried down onto the head there (its colours continued downward from the hair's
+        # edge, mirrored, so the strands run on) to a boy's hairline: short sideburn, over the ear, down behind the ear
+        # the hair sank into his head at the sides and behind the ears (the scalp showed there as a bare band):
+        # hair that sits under the head's surface is lifted onto it, 1.5 mm out
+        if env('HAIR_LIFT', '0') == '1':
+            NH = np.zeros_like(HP0_); fnh = np.cross(HP0_[HF0[:, 1]] - HP0_[HF0[:, 0]], HP0_[HF0[:, 2]] - HP0_[HF0[:, 0]])
+            for c in range(3): np.add.at(NH, HF0[:, c], fnh)
+            NH /= np.maximum(np.linalg.norm(NH, axis=1, keepdims=True), 1e-12)
+            _, hl = htree.query(HRP); offs = np.einsum('ij,ij->i', HRP - HP0_[hl], NH[hl])
+            lift = (offs < float(env('HAIR_LIFT_MM', '0.0015'))) & (offs > -0.03) & (HRP[:, 1] < 1.45)
+            HRP[lift] = HP0_[hl[lift]] + NH[hl[lift]] * float(env('HAIR_LIFT_MM', '0.0015')); print('hair lifted onto his head: %d points' % int(lift.sum()))
+            hr['attributes']['POSITION'] = g.add(HRP.astype(np.float32))
+        if env('HAIR_DOWN', '1') == '1':
+            from scipy.sparse import coo_matrix as _c2
+            from scipy.sparse.csgraph import connected_components as _cc
+            n0 = len(HP0_); ea_ = np.r_[HF0[:, 0], HF0[:, 1], HF0[:, 2]]; eb_ = np.r_[HF0[:, 1], HF0[:, 2], HF0[:, 0]]
+            _, lc = _cc(_c2((np.ones(len(ea_)), (ea_, eb_)), shape=(n0, n0)), directed=False); csz = np.bincount(lc)
+            main = ~((csz[lc] > 100) & (csz[lc] < int(env('EAR_COMP', '600'))) & (np.abs(HP0_[:, 0] - HP0_[:, 0].mean()) > 0.05))   # all but his two ears
+            _uh = HP0_[np.unique(HF0)]; cx_, cz_ = (_uh[:, 0].min() + _uh[:, 0].max()) / 2, (_uh[:, 2].min() + _uh[:, 2].max()) / 2   # middle of the head (the mean sits forward: the face is dense)
+            def hairline(a_abs):   # the hairline he should have, by angle from the front (0) round to the back (180); ears at 72-105
+                return np.interp(a_abs, [0, 50, 60, 70, 78, 100, 106, 115, 128, 145, 180],
+                                 [9, 9, 9, float(env('BURN_Y', '9')), 1.39, 1.39, 1.37, float(env('BEHIND_Y', '1.348')), 1.338, 1.333, 1.330])
+            def ang(X): return np.degrees(np.arctan2(X[:, 0] - cx_, X[:, 2] - cz_))
+            ub = np.unique(ue[ce == 1]); ab_ = ang(HRP[ub]); bins = np.arange(-180, 181, 5); ey = np.full(len(bins), np.nan)
+            for i_, a0 in enumerate(bins):
+                m_ = np.abs(((ab_ - a0 + 180) % 360) - 180) < 4
+                if m_.sum() > 2: ey[i_] = np.percentile(HRP[ub][m_, 1], float(env('EDGE_PCT', '60')))
+            ok_ = ~np.isnan(ey); ey = np.interp(bins, bins[ok_], ey[ok_])
+            for _ in range(2): ey = np.convolve(np.r_[ey[-3:], ey, ey[:3]], np.ones(5) / 5, 'same')[3:-3]
+            aa = ang(HP0_); edge_h = np.interp(aa, bins, ey); a_ = np.abs(aa)
+            # the hairline he should have, by angle from the front (0) round to the back (180)
+            tgt = hairline(a_)
+            tgt = np.minimum(tgt, edge_h)
+            NH = np.zeros_like(HP0_); fnh = np.cross(HP0_[HF0[:, 1]] - HP0_[HF0[:, 0]], HP0_[HF0[:, 2]] - HP0_[HF0[:, 0]])
+            for c in range(3): np.add.at(NH, HF0[:, c], fnh)
+            NH /= np.maximum(np.linalg.norm(NH, axis=1, keepdims=True), 1e-12)
+            _, hl = htree.query(HRP); outside = np.einsum('ij,ij->i', HRP - HP0_[hl], NH[hl]) > float(env('HAIR_OUT', '0.0003'))
+            dcov, _ = _KDT(HRP[outside]).query(HP0_); dbd, _ = _KDT(HRP[ub]).query(HP0_)   # only hair outside his head covers it
+            bare = (dcov > float(env('HAIR_COVER', '0.005'))) | (dbd < float(env('HAIR_UNDER', '0.012')))
+            zone = main & (HP0_[:, 1] > tgt) & (HP0_[:, 1] < np.maximum(edge_h + float(env('HAIR_UNDER', '0.012')), np.where((a_ > 100) & (a_ < 150), 1.40, 0))) & (a_ > 50)
+            # sampled only from hair that looks like hair (parts of the hair layer were painted with skin)
+            Sh_ = np.clip(HRC[:, :3], 0, 1) ** (1 / 2.2); Sm_ = np.median(np.clip(HC0_[(HP0_[:, 2] > 0.03) & (HP0_[:, 1] < 1.37)], 0, 1) ** (1 / 2.2), 0)
+            hair_ok = np.where(np.abs(Sh_ - Sm_).mean(1) > float(env('HAIR_OK_D', '0.07')))[0]; htr_ok = _KDT(HRP[hair_ok])
+            q_ = HP0_.copy(); q_[:, 1] = edge_h + (edge_h - HP0_[:, 1]) * 1.1 + 0.006
+            _, hn_ = htr_ok.query(q_[zone]); hn_ = hair_ok[hn_]; hcol = HRC[hn_, :3] * float(env('HAIR_DOWN_DARK', '0.9'))
+            wz = sst(tgt[zone], tgt[zone] + float(env('HAIRLINE_SOFT', '0.004')), HP0_[zone, 1])[:, None]
+            if env('DBG_HZ2', ''):
+                for a0 in (-130, -120, 110, 120, 130):
+                    m_ = (np.abs(aa - a0) < 3) & (HP0_[:, 1] > 1.34) & (HP0_[:, 1] < 1.39)
+                    print(a0, 'n', m_.sum(), 'tgt', np.round(np.median(tgt[m_]), 3), 'edge', np.round(np.median(edge_h[m_]), 3), 'bare', bare[m_].mean().round(2), 'main', main[m_].mean().round(2), 'zone', zone[m_].mean().round(2))
+            if env('DBG_HZ', ''): hcol = np.array([[1.0, 0, 1]]); wz = np.ones_like(wz); HC1[main & ~bare & (a_ > 55) & (HP0_[:, 1] > tgt) & (HP0_[:, 1] < 1.44), :3] = [0, 1, 0]
+            # his scanned head is open behind the ears; the kid head under it showed through there as a bald patch:
+            # its points above the hairline take the hair colour too (shown colour = texture x point colour)
+            for nm_ in ('body__kid', 'body__kidhead'):
+                q_ = g.prim(nm_); Pq_ = g.get(q_['attributes']['POSITION']).astype(np.float64); C_, Tl = kid_display(q_)
+                aq = ang(Pq_); aq_ = np.abs(aq); eq = np.interp(aq, bins, ey)
+                tq = np.minimum(hairline(aq_), eq)
+                zq = (Pq_[:, 1] > tq) & (aq_ > 50)
+                if env('DBG_KQ', ''):
+                    for a0 in (-125, -115, 115, 125):
+                        m_ = (np.abs(aq - a0) < 4) & (Pq_[:, 1] > 1.33) & (Pq_[:, 1] < 1.40)
+                        if m_.any(): print(nm_, a0, m_.sum(), 'y', Pq_[m_, 1].min().round(3), Pq_[m_, 1].max().round(3), 'tq', np.median(tq[m_]).round(3), 'eq', np.median(eq[m_]).round(3), 'zq', zq[m_].mean().round(2), 'r', np.median(np.hypot(Pq_[m_,0]-cx_, Pq_[m_,2]-cz_)).round(3))
+                if not zq.any(): continue
+                qq = Pq_[zq].copy(); qq[:, 1] = eq[zq] + (eq[zq] - qq[:, 1]) * 1.1 + 0.006
+                _, hq_ = htr_ok.query(qq); hq_ = hair_ok[hq_]; want = HRC[hq_, :3] * float(env('HAIR_DOWN_DARK', '0.9'))
+                wq_ = sst(tq[zq], tq[zq] + float(env('HAIRLINE_SOFT', '0.004')), Pq_[zq, 1])[:, None]
+                disp = C_[zq, :3] * Tl[zq]; disp = disp * (1 - wq_) + want * wq_
+                C2 = C_.copy(); C2[zq, :3] = np.clip(disp / np.maximum(Tl[zq], 1e-3), 0, 1); q_['attributes']['COLOR_0'] = g.add(C2.astype(np.float32))
+                print('%s: %d points under the hairline given hair colour' % (nm_, int(zq.sum())))
+            HC1[zone, :3] = HC1[zone, :3] * (1 - wz) + hcol * wz; print('hair carried down onto the head: %d points' % int(zone.sum()))
         hq0['attributes']['COLOR_0'] = g.add(HC1.astype(np.float32)); print('scalp band below the hair recoloured: %d points' % int((wsc > 0.05).sum()))
         # its lower lip (the dark underside showed as a line under the nape) is tucked onto the head
         dhd, hni = htree.query(HRP); wt_ = (1 - sst(0.0, float(env('HAIR_TUCK_W', '0.008')), db_)) * (HRP[:, 1] < float(env('HAIR_EDGE_Y', '1.41')) + 0.01)
         HRP2 = HRP + (HP0_[hni] - HRP) * wt_[:, None] * float(env('HAIR_TUCK', '0.9'))
         hr['attributes']['POSITION'] = g.add(HRP2.astype(np.float32))
         hr['attributes']['COLOR_0'] = g.add(HRC.astype(np.float32)); print('hair edge faded: %d points' % int((wf_ > 0.05).sum()))
+# one skin tone from his face to his neck: the scan's sides of the face, round the ears and under the jaw, and the kid
+# head and neck under them were each a different shade (patches with edges). Their broad tone (2 cm average) is moved to
+# his cheeks' tone; the detail stays, and the middle of his face (the approved face) is left exactly as it is
+if env('FACE_EVEN', '1') == '1':
+    hq_ = g.prim('head__v7_ears13_talk'); Hc_ = g.get(hq_['attributes']['COLOR_0']).astype(np.float64)
+    parts = [('head', hq_, HP0_, Hc_[:, :3], np.ones((len(HP0_), 3)), Hc_)]
+    for nm_ in ('body__kid', 'body__kidhead'):
+        q_ = g.prim(nm_); Pq_ = g.get(q_['attributes']['POSITION']).astype(np.float64); C_, Tl = kid_display(q_)
+        parts.append((nm_, q_, Pq_, C_[:, :3] * Tl, Tl, C_))
+    Xall = np.vstack([p_[2] for p_ in parts]); Dall = np.vstack([p_[3] for p_ in parts])
+    cxh = np.median(HP0_[:, 0]); front = (HP0_[:, 2] > 0.045) & (np.abs(HP0_[:, 0] - cxh) < 0.035) & (HP0_[:, 1] > 1.31) & (HP0_[:, 1] < 1.37)
+    T_ = np.median(Hc_[front, :3], 0); lumT = T_.mean()
+    skin_all = (Xall[:, 1] < 1.43) & (Dall.mean(1) > 0.55 * lumT) & (Dall.mean(1) < 1.6 * lumT)
+    kd_ = _KDT(Xall[skin_all]); Ds = Dall[skin_all]; R_ = float(env('FACE_EVEN_R', '0.012'))
+    for nm_, q_, Pq_, D_, Tl, C_ in parts:
+        sk = (Pq_[:, 1] < 1.43) & (D_.mean(1) > 0.55 * lumT) & (D_.mean(1) < float(env('FACE_EVEN_HI', '2.4')) * lumT) & (Pq_[:, 1] > float(env('FACE_EVEN_LOW', '1.20')))
+        if not sk.any(): continue
+        isk = np.where(sk)[0]; isk = isk[np.random.default_rng(7).permutation(len(isk))[:int(env('FACE_EVEN_N', '6000'))]]   # thinned: the head is very dense
+        kd_ = _KDT(Pq_[isk]); Ds = D_[isk]   # each surface to the tone on its own (where two overlap they now agree)
+        dk_, nk_ = kd_.query(Pq_[sk], k=int(env('FACE_EVEN_K', '96')), distance_upper_bound=R_); okk = np.isfinite(dk_)
+        Dsx = np.vstack([Ds, T_[None]]); nk_ = np.where(okk, nk_, len(Ds)); wk = okk.astype(float) + 1e-6
+        Lp = (Dsx[nk_] * wk[:, :, None]).sum(1) / wk.sum(1)[:, None]
+        gain = np.clip(T_ / np.maximum(Lp, 1e-4), 0.55, 1.4)
+        # the middle of the face untouched, fading in over 2.5 cm outside it
+        dfc = np.maximum(np.abs(Pq_[sk, 0] - cxh) - 0.035, 0) + np.maximum(0.045 - Pq_[sk, 2], 0) + np.maximum(1.31 - Pq_[sk, 1], 0)
+        w_ = sst(0.0, float(env('FACE_EVEN_W', '0.025')), dfc)[:, None] if nm_ == 'head' else np.ones((sk.sum(), 1))
+        Dn = D_[sk] * (1 + (gain - 1) * w_)
+        if env('DBG_FE', '') and nm_ == 'head':
+            Pk = Pq_[sk]; rg = (Pk[:, 0] > 0.055) & (Pk[:, 0] < 0.09) & (Pk[:, 1] > 1.34) & (Pk[:, 1] < 1.39) & (Pk[:, 2] > -0.01)
+            Ls = (np.clip(D_[sk], 0, 1) ** (1 / 2.2)).mean(1); pale = rg & (Ls > 0.48)
+            print('DBG pale', pale.sum(), 'of', rg.sum(), 'gain', gain[pale].mean(0).round(3), 'w', w_[pale].mean().round(2), 'Lp', Lp[pale].mean(0).round(3), 'T', T_.round(3), 'D', D_[sk][pale].mean(0).round(3))
+            allr = (Pq_[:, 0] > 0.055) & (Pq_[:, 0] < 0.09) & (Pq_[:, 1] > 1.34) & (Pq_[:, 1] < 1.39) & (Pq_[:, 2] > -0.01); La = (np.clip(D_, 0, 1) ** (1 / 2.2)).mean(1)
+            print('DBG all pale in region', (allr & (La > 0.48)).sum(), 'in sk', (allr & (La > 0.48) & sk).sum(), 'lumT', lumT.round(3), 'pale lin lum', D_[allr & (La > 0.48)].mean().round(3))
+        C2 = C_.copy(); C2[sk, :3] = np.clip(Dn / np.maximum(Tl[sk], 1e-3), 0, 1); q_['attributes']['COLOR_0'] = g.add(C2.astype(np.float32))
+        print('face tone evened: %s %d points' % (nm_, int(sk.sum())))
+    HC0_ = g.get(hq_['attributes']['COLOR_0'])[:, :3].astype(np.float64)
 kC0, kT0 = kid_display(kq); KC = kC0[:, :3] * kT0
 YJ = float(env('JOIN_Y', '1.275')); YF = float(env('JOIN_FRONT', '1.248'))   # where his neck meets the body (below the jaw, above the shoulders)
 def neck_at(X, y, xr=0.075):
@@ -260,11 +379,94 @@ for si, side in ((1, 'L'), (2, 'R')):
     ap_ = np.where(cls == si)[0]
     if not len(ap_): continue
     tz = np.where((cls == 0) & (Pw0[:, 1] > pb['forearm.' + side][1]) & (np.sign(Pw0[:, 0] - off[0]) == (1 if side == 'L' else -1)))[0]
-    dd_, _ = _K3(Pw0[ap_]).query(Pw0[tz]); wa_ = float(env('PIT_SHARE', '0.6')) * (1 - sst(0.0, float(env('PIT_R', '0.05')) * k, dd_))
+    dd_, _ = _K3(Pw0[ap_]).query(Pw0[tz]); wa_ = float(env('PIT_SHARE', '0.6')) * (1 - sst(0.0, float(env('PIT_R', '0.035')) * k, dd_))
+    # only the armpit's top: lower down the side of the chest stays on the chest (it stretched out as 'wings' in Jump)
+    L1_ = np.linalg.norm(pb['forearm.' + side] - pb['upperarm.' + side]); A_y = pb['upperarm.' + side][1]
+    wa_ = wa_ * sst(A_y - float(env('PIT_LOW', '0.08')) * L1_, A_y - float(env('PIT_HIGH', '0.0')) * L1_, Pw0[tz, 1])
     ju = nb.index('upperarm.' + side); Ww[tz] *= (1 - wa_)[:, None]; Ww[tz, ju] += wa_
-armpit = min(pb['forearm.L'][1], pb['forearm.R'][1]) - float(env('ARMPIT_DN', '0.0'))   # arm and side split only below the elbow
+armpit = min(pb[n_][1] - float(env('ARMPIT_AT', '0.0')) * np.linalg.norm(pb['forearm.' + n_[-1]] - pb[n_]) for n_ in ('upperarm.L', 'upperarm.R'))   # arm and side split only below the elbow
 cf = cls[Fw]; bridge = (cf.min(1) != cf.max(1)) & (Pw0[Fw][:, :, 1].max(1) < armpit)
 FB = F[bridge]; FBside = cf[bridge].max(1); F = F[~bridge]; Fw = Fw[~bridge]; print('arm/torso bridge triangles split', int(bridge.sum()))
+# Where the arm was fused to the chest neither had a wall of its own: lifting the arm showed a hole in the chest's
+# side (and in the arm's inner side). The open edge between them is walked; its chest part is closed by a patch on the
+# chest's side and its arm part by a patch round the arm, each moving with its own bones (no web between them)
+def _ear(Q):   # ear-clipping triangulation of a simple 2D polygon, indices into Q
+    n_ = len(Q); idx_ = list(range(n_)); out_ = []
+    area = 0.5 * np.sum(Q[:, 0] * np.roll(Q[:, 1], -1) - np.roll(Q[:, 0], -1) * Q[:, 1]); sgn = 1 if area > 0 else -1
+    def cr(a, b_, c): return (b_[0] - a[0]) * (c[1] - a[1]) - (b_[1] - a[1]) * (c[0] - a[0])
+    guard = 0
+    while len(idx_) > 3 and guard < 20 * n_:
+        guard += 1; m_ = len(idx_); done_ = False
+        for i_ in range(m_):
+            a, b_, c = idx_[i_ - 1], idx_[i_], idx_[(i_ + 1) % m_]
+            if sgn * cr(Q[a], Q[b_], Q[c]) <= 1e-12: continue
+            ok_ = True
+            for j_ in idx_:
+                if j_ in (a, b_, c): continue
+                p_ = Q[j_]
+                if sgn * cr(Q[a], Q[b_], p_) > 0 and sgn * cr(Q[b_], Q[c], p_) > 0 and sgn * cr(Q[c], Q[a], p_) > 0: ok_ = False; break
+            if ok_: out_.append((a, b_, c)); idx_.pop(i_); done_ = True; break
+        if not done_: out_.append((idx_[-1], idx_[0], idx_[1])); idx_.pop(0)
+    if len(idx_) == 3: out_.append(tuple(idx_))
+    return np.array(out_, int)
+if env('PIT_FILL', '1') == '1':
+    Eb = np.sort(np.vstack([Fw[:, [0, 1]], Fw[:, [1, 2]], Fw[:, [2, 0]]]), 1); ub_, cb3 = np.unique(Eb, axis=0, return_counts=True); be_ = ub_[cb3 == 1]
+    nbr = {}
+    for a, b_ in be_: nbr.setdefault(a, []).append(b_); nbr.setdefault(b_, []).append(a)
+    seen = set(); rep = np.full(nw, -1); rep[inv[::-1]] = np.arange(len(inv))[::-1]
+    newF = []; newFw = []
+    for st_ in list(nbr):
+        if st_ in seen or len(nbr[st_]) != 2: continue
+        loop = [st_]; seen.add(st_); prev, cur = None, st_
+        while True:
+            nx = [x for x in nbr[cur] if x != prev and len(nbr.get(x, [])) == 2]
+            if not nx or nx[0] == st_: break
+            prev, cur = cur, nx[0]
+            if cur in seen: break
+            loop.append(cur); seen.add(cur)
+        loop = np.array(loop); cl_ = cls[loop]
+        if 3 <= len(loop) <= int(env('SMALL_HOLE', '40')) and (cl_ == cl_[0]).all():   # a small hole anywhere (one showed at the hip)
+            X_ = Pw0[loop]; c_ = X_.mean(0); _, _, Vt = np.linalg.svd(X_ - c_); Q = (X_ - c_) @ Vt[:2].T; tri = _ear(Q)
+            if len(tri):
+                T_ = loop[tri]; nrm = np.cross(Pw0[T_[:, 1]] - Pw0[T_[:, 0]], Pw0[T_[:, 2]] - Pw0[T_[:, 0]]).sum(0)
+                # facing: as the faces round the hole
+                adj = Fw[np.isin(Fw, loop).any(1)]; na = np.cross(Pw0[adj[:, 1]] - Pw0[adj[:, 0]], Pw0[adj[:, 2]] - Pw0[adj[:, 0]]).sum(0)
+                if nrm @ na < 0: T_ = T_[:, [0, 2, 1]]
+                newFw += list(T_); newF += list(rep[T_])
+            continue
+        if len(loop) < 8 or not ((cl_ == 0).any() and (cl_ > 0).any()): continue
+        si_ = int(np.bincount(cl_[cl_ > 0]).argmax()); side = 'L' if si_ == 1 else 'R'; sg = 1 if si_ == 1 else -1
+        A_, H_ = pb['upperarm.' + side], pb['hand.' + side]
+        if Pw0[loop, 1].max() < A_[1] - 0.5 * np.linalg.norm(H_ - A_): continue
+        # split into runs of chest points and arm points (rotate so a run starts at index 0)
+        r0 = np.argmax(cl_ != np.roll(cl_, 1)); loop = np.roll(loop, -r0); cl_ = cls[loop]
+        runs = []; i_ = 0
+        while i_ < len(loop):
+            j_ = i_
+            while j_ + 1 < len(loop) and (cl_[j_ + 1] == 0) == (cl_[i_] == 0): j_ += 1
+            runs.append((cl_[i_] == 0, loop[i_:j_ + 1])); i_ = j_ + 1
+        for is_t, run in runs:
+            if len(run) < 4 or (not is_t and env('ARM_PATCH', '1') != '1'): continue
+            X_ = Pw0[run]
+            if is_t:
+                Q = X_[:, [2, 1]]; outw = np.array([sg, 0, 0.0])
+            else:
+                ax = H_ - A_; La = np.linalg.norm(ax); ax /= La; t_ = (X_ - A_) @ ax; rr = X_ - A_ - np.outer(t_, ax)
+                e1 = np.cross(ax, [0, 0, 1.0]); e1 /= np.linalg.norm(e1); e2 = np.cross(ax, e1)
+                ph = np.unwrap(np.arctan2(rr @ e2, rr @ e1)); Q = np.c_[t_, ph * 0.03]; outw = None
+            tri = _ear(Q)
+            if not len(tri): continue
+            T_ = run[tri]
+            for tt in T_:
+                n_ = np.cross(Pw0[tt[1]] - Pw0[tt[0]], Pw0[tt[2]] - Pw0[tt[0]])
+                if outw is None:
+                    c_ = Pw0[tt].mean(0); ax_ = H_ - A_; ax_ /= np.linalg.norm(ax_); o_ = c_ - A_ - ((c_ - A_) @ ax_) * ax_
+                else: o_ = outw
+                if n_ @ o_ < 0: tt = tt[[0, 2, 1]]
+                newFw.append(tt); newF.append(rep[tt])
+    if newFw:
+        Fw = np.vstack([Fw, np.array(newFw)]); F = np.vstack([F, np.array(newF)]); print('armpit openings closed with %d triangles' % len(newFw))
+    if env('PIT_FILL_DROPCOPY', '1') == '1': FB = FB[:0]
 e = np.vstack([Fw[:, [0, 1]], Fw[:, [1, 2]], Fw[:, [2, 0]]]); e = e[e[:, 0] != e[:, 1]]
 Aw = sp.coo_matrix((np.ones(2 * len(e)), (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), shape=(nw, nw)).tocsr(); Aw.data[:] = 1
 dw = np.maximum(np.asarray(Aw.sum(1)).ravel(), 1)
@@ -386,6 +588,9 @@ L = np.eye(4)[lab]
 for _ in range(int(env('LABEL_PASSES', '12'))): L = 0.5 * L + 0.5 * (Aw @ L) / dw[:, None]
 L[:, 3] *= np.where(Pw0[:, 1] > float(env('SHOE_TOP', '0.3')) * k, 0, 1)
 lab2 = L.argmax(1); bad = ((lab != lab2) | ((lab2 == 3) & (Pw0[:, 1] > float(env('SHOE_TOP', '0.3')) * k))) & hasn   # white patches above the shoes are atlas faults; print('speck points repainted', int(bad.sum()))
+if env('DBG_FEET', ''):
+    for y0 in np.arange(0, 0.2, 0.01):
+        m = (Pw0[:, 1] >= y0) & (Pw0[:, 1] < y0 + 0.01); print('y %.2f' % y0, np.bincount(lab2[m], minlength=4), 'k', round(k, 3))
 # pale (pink-white) and dark flecks: a point much lighter or darker than the median of its own kind is a fault too
 if env('FLECK', '1') == '1':
     lum2 = srgb(VCw).mean(1); nfl = 0
@@ -402,6 +607,26 @@ for _ in range(60):
     s1 = Aw @ (V2 * known[:, None]); c1 = Aw @ known.astype(float)
     nw_ = (~known) & (c1 > 0); V2[nw_] = s1[nw_] / c1[nw_, None]; known = known | nw_
 VCw = V2
+# the arm's inner side below the shoulder is his skin (the build had painted the tank onto it where the arm touched the
+# chest; it showed as a grey strip under the arm when he lifts it)
+if env('ARM_SKIN', '1') == '1':
+    sk_med = np.median(VCw[(lab2 == 0) & (cls > 0)], 0)
+    for si_, side_ in ((1, 'L'), (2, 'R')):
+        A_ = pb['upperarm.' + side_]
+        m_ = (cls == si_) & (lab2 != 0) & (Pw0[:, 1] < A_[1] - float(env('ARM_SKIN_DN', '0.03')))
+        VCw[m_] = sk_med; print('arm', side_, 'tank paint under the arm made skin:', int(m_.sum()))
+# his sneakers: the build painted leg skin and dark smudges onto them, and flat white read as blobs. Below the ankle
+# everything is shoe: a white upper with soft light and shade from its shape, a grey sole with a dark line above it
+if env('SHOE_PAINT', '1') == '1':
+    yv = Pw0[:, 1]; sh_ = hasn & ((yv < float(env('SHOE_FORCE', '0.068'))) | ((yv < float(env('SHOE_UP', '0.10'))) & (lab2 != 0)))
+    Nv = np.zeros_like(Pw0); fnv = np.cross(Pw0[Fw[:, 1]] - Pw0[Fw[:, 0]], Pw0[Fw[:, 2]] - Pw0[Fw[:, 0]])
+    for c in range(3): np.add.at(Nv, Fw[:, c], fnv)
+    Nv /= np.maximum(np.linalg.norm(Nv, axis=1, keepdims=True), 1e-12)
+    Ld = np.array([0.3, 0.8, 0.5]); Ld /= np.linalg.norm(Ld); sh_l = 0.72 + 0.28 * np.clip(Nv @ Ld, 0, 1)
+    up_c = lin(np.array([0.93, 0.93, 0.92])); so_c = lin(np.array([0.55, 0.56, 0.58])); ln_c = lin(np.array([0.25, 0.26, 0.28]))
+    sole = float(env('SOLE_H', '0.018'))
+    cs = np.where((yv < sole)[:, None], so_c, np.where((yv < sole + 0.004)[:, None], ln_c, up_c)) * sh_l[:, None]
+    VCw = np.where(sh_[:, None], cs, VCw); print('shoe points painted', int(sh_.sum()))
 for _ in range(int(env('PAINT_SOFT', '1'))): VCw = VCw + 0.3 * lap(VCw)
 COL = VCw[inv]
 if env('DBG_CLS', ''): COL = np.array([[0.1, 0.1, 0.8], [0.8, 0.1, 0.1], [0.1, 0.8, 0.1]])[cls[inv]] * (0.4 + 0.6 * Wd[:, nb.index('upperarm.L')][:, None])
@@ -420,7 +645,21 @@ def arm_only(Wx, sd):
 Pall = [P]; UVall = [UV]; Wall = [Wd]; Call = [COL]; Fall = [F]; nv = len(P)
 if len(FB):
     vb = FB.reshape(-1); sd = np.repeat(np.maximum(FBside, 1), 3)
-    Pall.append(P[vb]); UVall.append(UV[vb]); Call.append(COL[vb]); Wall.append(torso_only(Wd[vb], P[vb]))
+    # the torso's copy: its points that sat on the arm are laid onto the side of the chest (outermost chest skin at that
+    # height and depth), so it closes the chest's side instead of standing out as a panel when the arm lifts
+    Pt = P[vb].copy(); Ct = COL[vb].copy()
+    if env('TORSO_LAY', '1') == '1':
+        from scipy.spatial import cKDTree as _K4
+        clsT = cls[inv]; tv = np.where(clsT == 0)[0]
+        for s_ in (1, 2):
+            sg = 1 if s_ == 1 else -1; m_ = (sd == s_) & (clsT[vb] == s_)
+            tv_s = tv[np.sign(P[tv, 0] - off[0]) == sg]
+            if not m_.any() or not len(tv_s): continue
+            kt = _K4(P[tv_s][:, [1, 2]] * [1, 1]); idx = kt.query_ball_point(Pt[m_][:, [1, 2]], 0.012)
+            xs = np.array([sg * (sg * P[tv_s[i_], 0] - off[0] * sg).max() + off[0] if len(i_) else np.nan for i_ in idx])
+            ok = ~np.isnan(xs); Pm = Pt[m_]; Pm[ok, 0] = off[0] + (xs[ok] - off[0]) * float(env('TORSO_LAY_IN', '0.985')); Pt[m_] = Pm
+            _, nn_ = _K4(P[tv_s]).query(Pt[m_]); Ct[m_] = COL[tv_s[nn_]]
+    Pall.append(Pt); UVall.append(UV[vb]); Call.append(Ct); Wall.append(torso_only(Wd[vb], P[vb]))
     Fall.append(nv + np.arange(len(vb)).reshape(-1, 3)); nv += len(vb)
     # and a second copy that follows the arm: each point takes the weights of the nearest point of the arm itself,
     # so the arm's inner side stays closed when it lifts (no gap under the arm)
@@ -430,7 +669,21 @@ if len(FB):
         for s_ in (1, 2):
             m_ = sd == s_; ap = np.where((clsv0 == s_))[0]
             if m_.any() and len(ap): _, nn_ = _K2(P[ap]).query(P[vb[m_]]); Wa[m_] = Wd[ap[nn_]]
-        Pall.append(P[vb]); UVall.append(UV[vb]); Call.append(COL[vb]); Wall.append(Wa)
+        # laid onto the arm's own round (as far from the arm's bone as the arm's skin there), so it closes the arm's
+        # inner side instead of reaching across to the chest as a flap; coloured as the arm beside it
+        Pc = P[vb].copy(); Cc = COL[vb].copy()
+        for s_, side in ((1, 'L'), (2, 'R')):
+            m_ = sd == s_; ap = np.where(clsv0 == s_)[0]
+            if not m_.any() or not len(ap): continue
+            A_, E_ = pb['upperarm.' + side], pb['forearm.' + side]; ax = E_ - A_; La = np.linalg.norm(ax); ax /= La
+            def rad(X): t_ = np.clip((X - A_) @ ax, 0, La); c_ = A_ + np.outer(t_, ax); return t_, c_, X - c_
+            ta, _, ra = rad(P[ap]); ra_n = np.linalg.norm(ra, axis=1)
+            tb, cb2, rb2 = rad(Pc[m_]); rn = np.linalg.norm(rb2, axis=1)
+            o_ = np.argsort(ta); ts_ = ta[o_]; rs_ = ra_n[o_]
+            r_at = np.array([np.median(rs_[max(0, i0 - 30):i0 + 30]) if len(rs_) else 0.03 for i0 in np.searchsorted(ts_, tb)])
+            Pc[m_] = cb2 + rb2 / np.maximum(rn, 1e-6)[:, None] * (r_at * float(env('ARM_COPY_IN', '0.97')))[:, None]
+            _, nn_ = _K2(P[ap]).query(Pc[m_]); Cc[m_] = COL[ap[nn_]]
+        Pall.append(Pc); UVall.append(UV[vb]); Call.append(Cc); Wall.append(Wa)
         Fall.append(nv + np.arange(len(vb)).reshape(-1, 3)); nv += len(vb)
 # his hands: moved onto the wrists; the body's own mitten hands go (cut inside his hands' cuffs)
 clsv = cls[inv]; HPn = HP0.copy()
@@ -534,7 +787,7 @@ if int(env('FLECK_FINAL', '3')) > 0:
     r_, c_ = An.nonzero(); m_ = kind[r_] == kind[c_]
     As = _coo((np.ones(m_.sum()), (r_[m_], c_[m_])), shape=An.shape).tocsr(); ds = np.asarray(As.sum(1)).ravel()
     for _ in range(int(env('CLOTH_SOFT', '12'))):
-        Cn = np.where((ds > 0)[:, None], 0.5 * Cn + 0.5 * (As @ Cn) / np.maximum(ds, 1)[:, None], Cn)
+        Cn = np.where(((ds > 0) & (Pn[:, 1] > float(env('SHOE_UP', '0.10')) * 1.1))[:, None], 0.5 * Cn + 0.5 * (As @ Cn) / np.maximum(ds, 1)[:, None], Cn)
 COL = np.zeros((len(P), 3)); COL[used] = Cn
 g.J['materials'].append({'name': 'kid_body_painted', 'pbrMetallicRoughness': {'baseColorFactor': [1, 1, 1, 1], 'metallicFactor': 0.0, 'roughnessFactor': 1.0},
                          'extensions': {'KHR_materials_unlit': {}}, 'extras': {'mf_as_painted': True}})   # painted points, like his head
