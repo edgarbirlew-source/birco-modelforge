@@ -483,6 +483,9 @@ window.mfWhen(()=>{const v=document.getElementById('view');return v&&v.parentEle
   stage.parentElement.style.alignContent='start';   /* the column is as tall as the Parts column: keep the view its own height */
   /* Hair & clothes: show the closet just under the pinned view (not behind it) */
   const cb=$('wbcloset');if(cb)cb.onclick=()=>dock.reveal($('outfit'));
+  /* ?open=<tool> (from the same buttons on the Models page): open that tool once the model is in */
+  const want=new URLSearchParams(location.search).get('open');
+  if(want)setTimeout(()=>window.mfWhen(()=>{const b=stage.querySelector('.mfd-b[data-k="'+CSS.escape(want)+'"]');return b&&!b.disabled?b:null;},b=>b.click(),100),1200);
 });
 </script>
 <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
