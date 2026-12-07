@@ -23,7 +23,7 @@ import { drawReferences, canDraw, REF_COST_PER_VIEW } from './references.mjs';
 const UPLOAD_DIR = process.env.MF_UPLOAD_DIR || '/data/uploads';
 const REPO = process.env.MF_GITHUB_REPO || 'edgarbirlew-source/birco-modelforge';
 const WORKFLOW = 'app-builds.yml';
-const MAX_PHOTOS = 16, PHOTO_SIDE = 1280, MAX_GLB = 80 * 1024 * 1024;
+const MAX_PHOTOS = 16, MAX_FINE = 200, PHOTO_SIDE = 1280, MAX_GLB = 80 * 1024 * 1024;
 const PHOTO = { '.jpg': 'jpg', '.jpeg': 'jpg', '.png': 'png', '.webp': 'webp' };
 export const EXTRA_FILE = /^(model_rigged\.glb|material\.json|mat_(basecolor|normal|roughness|metallic|ao|height|orm)_(1k|2k|4k)\.png)$/;
 export const GPU = { est: '0.05 to 0.40', cap: 100 }; // owner-approved RunPod GPU, $100/month cap (Edgar raised it from $40 on 2026-11-30)
@@ -243,8 +243,9 @@ async function intake(id, dir, instruction, use, { from, labels, privateBuild } 
   return { r, inputs, images, views: (r.by === 'Claude' && !privateBuild) || labels ? pickViews(perNew) : null };
 }
 const LABELS = ['front', 'left', 'back', 'right', 'other'];
-export async function createBuild({ instruction, uploads, faces, category, rig, material, files, labels, private: privateBuild, capture }) {
+export async function createBuild({ instruction, uploads, faces, category, rig, material, files, labels, private: privateBuild, capture, fine, mode, front }) {
   if (materialOf(material, instruction)) return createMaterial({ instruction, material, category });
+  if (fine) return createFineBuild({ instruction, uploads, faces, category, rig, capture, mode, front });
   if (!readInstruction(instruction).instruction) return [400, { error: 'Type what ModelForge should make, for example "make a buffalo for the forest maps".' }];
   const names = (Array.isArray(uploads) ? uploads : []).map(String).filter(Boolean);
   const photos = Array.isArray(files) ? files.slice() : []; // photos kept with an earlier build (see buildPhotos)
@@ -269,6 +270,42 @@ export async function createBuild({ instruction, uploads, faces, category, rig, 
     log: [{ at: now(), text: 'Queued from the Uploads screen' + (started ? '; builder started' : '') }] };
   await saveJob(job);
   console.log('mf-build ' + JSON.stringify({ id, name: job.name, kind: job.kind, photos: use.length, views: views ? Object.keys(views) : null, instruction: job.instruction, dispatched: started }));
+  return [200, { ok: true, job: publicJob(job), skipped: names.length - use.length }];
+}
+
+/* Fine build (Capture page, Edgar 2026-12-07: "a finer version that uses every photo (true photogrammetry) plus a
+   printable marker sheet for exact size"). Every capture photo goes to the GPU at full size, unchanged (no Claude, no
+   cut-down): COLMAP solves where the phone was for each photo, measures depth from all of them, and the printed size
+   sheet (/capture/marker.html) found in the photos gives the true size and the floor (engine/gen3d/gpu/capture_mesh.py).
+   Always private: the photos are of people, often the owner's children. `front` = the upload taken facing the subject. */
+export const FINE_MODES = ['person', 'object', 'vehicle', 'scene'];
+async function createFineBuild({ instruction, uploads, faces, category, rig, capture, mode, front }) {
+  if (!readInstruction(instruction).instruction) return [400, { error: 'Type what ModelForge should make.' }];
+  const names = [...new Set((Array.isArray(uploads) ? uploads : []).map(String).filter(Boolean))];
+  const photos = [];
+  for (const n of names) { const f = storedUpload(n); if (!f || PHOTO[extname(n).toLowerCase()] !== 'jpg') continue;
+    try { await stat(f); photos.push({ file: f, name: n }); } catch {} }
+  if (photos.length < 12) return [400, { error: `A fine build needs at least 12 photos taken all the way round (${photos.length} found).` }];
+  const use = photos.slice(0, MAX_FINE);
+  const id = newId(), dir = join(GEN_DIR, id); await mkdir(dir, { recursive: true });
+  const inputs = [];
+  for (const [n, p] of use.entries()) {
+    const up = await uprightPhoto(await readFile(p.file), 8192).catch(() => ({ changed: false }));   // stood upright only, never made smaller
+    if (up.changed) await writeFile(join(dir, `input_${n}.jpg`), up.buf); else await copyFile(p.file, join(dir, `input_${n}.jpg`));
+    inputs.push({ n, ext: 'jpg', upload: p.name });
+  }
+  const r = await understand(instruction, []);   // the words only: name, kind and a typical size if no sheet is found
+  const md = FINE_MODES.includes(mode) ? mode : 'person', fi = Math.max(0, use.findIndex(p => p.name === front));
+  const started = await dispatch();
+  const job = { id, route: 'gpu', type: 'photogrammetry', engine: 'Photogrammetry from every photo on the ModelForge GPU', name: r.name, kind: r.kind, purpose: r.purpose,
+    instruction: r.instruction, size: r.size, private: true, mode: md, front: fi,
+    ...(capture && /^cap-[\w-]{4,40}$/.test(capture.session || '') ? { capture: { session: capture.session, frames: use.length, fine: true } } : { capture: { session: null, frames: use.length, fine: true } }),
+    understood_by: r.by, summary: r.summary || null, faces: facesOf(faces, instruction) || 300000, views: null,
+    folder: folderOf(category), rig: rigOf(rig),
+    status: 'queued', step: nextRunNote(started), created: now(), attempt: 1, images: [], inputs,
+    log: [{ at: now(), text: `Fine build queued from the Capture page: ${use.length} photos` + (started ? '; builder started' : '') }] };
+  await saveJob(job);
+  console.log('mf-build ' + JSON.stringify({ id, type: 'photogrammetry', mode: md, photos: use.length, dispatched: started }));   // no names or words: private
   return [200, { ok: true, job: publicJob(job), skipped: names.length - use.length }];
 }
 
@@ -385,11 +422,11 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
     if (p === '/api/inbox/builds' && req.method === 'GET') {
       const all = await gpuJobs();
       return json(res, 200, { builds: all.filter(j => j.status === 'queued').map(j => ({ id: j.id, name: j.name, kind: j.kind, purpose: j.purpose, instruction: j.instruction,
-        size: j.size, faces: j.faces || null, views: j.views || null, attempt: j.attempt || 1, type: j.type || 'model', private: !!j.private, material: j.material || null, rig: j.rig || null, folder: j.folder || null, photos: (j.inputs || []).map(x => ({ n: x.n, ext: x.ext, url: `/api/inbox/builds/photo?id=${j.id}&n=${x.n}` })) })) });
+        size: j.size, faces: j.faces || null, views: j.views || null, attempt: j.attempt || 1, type: j.type || 'model', private: !!j.private, mode: j.mode || null, front: Number.isInteger(j.front) ? j.front : null, material: j.material || null, rig: j.rig || null, folder: j.folder || null, photos: (j.inputs || []).map(x => ({ n: x.n, ext: x.ext, url: `/api/inbox/builds/photo?id=${j.id}&n=${x.n}` })) })) });
     }
     if (p === '/api/inbox/builds/photo' && req.method === 'GET') {
       const id = url.searchParams.get('id') || '', n = +url.searchParams.get('n');
-      if (!ID.test(id) || !(n >= 0 && n < MAX_PHOTOS)) return send(res, 404, 'Not found');
+      if (!ID.test(id) || !(Number.isInteger(n) && n >= 0 && n < MAX_FINE)) return send(res, 404, 'Not found');
       let job; try { job = await readJob(id); } catch { return send(res, 404, 'Not found'); }
       const inp = (job.inputs || []).find(x => x.n === n); if (!inp) return send(res, 404, 'Not found');
       const f = join(GEN_DIR, id, `input_${n}.${inp.ext}`);
@@ -532,6 +569,9 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
       job.model = 'model.glb'; job.bytes = (await stat(dest)).size; job.sha256 = sha256(await readFile(dest)); job.status = 'succeeded'; job.finished = now(); job.error = null; job.decision = null;
       const cost = url.searchParams.get('cost'); if (cost && isFinite(+cost)) job.cost = +(+cost).toFixed(3);
       const scaled = url.searchParams.get('scaled'); if (scaled) job.size = { ...(job.size || {}), applied: scaled === '1' };
+      // a fine capture build measured from the printed size sheet: width x height x depth in metres (capture_mesh.py)
+      const ms = String(url.searchParams.get('measured') || '').split(',').map(Number);
+      if (ms.length === 3 && ms.every(v => v > 0 && v < 100)) job.size = { width_m: +ms[0].toFixed(3), height_m: +ms[1].toFixed(3), length_m: +Math.max(ms[0], ms[2]).toFixed(3), basis: 'measured from the printed size sheet in the photos', measured: true, applied: false };
       job.step = 'Ready. Open it in the Workbench.';
       (job.log ||= []).push({ at: now(), text: 'Model received' + (job.cost != null ? ` (GPU cost about $${job.cost})` : '') });
       await saveJob(job); console.log('mf-build-done ' + JSON.stringify({ id, bytes: job.bytes, cost: job.cost }));

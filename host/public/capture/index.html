@@ -38,6 +38,7 @@ a.go{display:block;background:var(--accent);color:#fff;font-weight:600;text-alig
 <label class="lbl" for="subject">Who or what is it?</label>
 <input id="subject" type="text" maxlength="160" placeholder="e.g. my daughter, 9 years old">
 <div id="tips" class="sub" style="margin:10px 0 0"></div>
+<p class="sub" style="margin:10px 0 0">For the exact size, print the <a href="/capture/marker.html">size sheet</a> (at 100%) and lay it flat on the floor beside them, where most photos see it. Then use <b>Fine build</b> at the end.</p>
 <div class="row"><button class="primary" id="start" type="button">Start the camera</button></div>
 </div>
 
@@ -47,7 +48,8 @@ a.go{display:block;background:var(--accent);color:#fff;font-weight:600;text-alig
 <div class="bar"><button id="lock" type="button">Lock focus and light</button><button class="shutter" id="snap" type="button" aria-label="Take a photo"></button><button id="auto" type="button" class="on">Auto</button></div></div>
 <div class="strip" id="strip"></div>
 <div id="msg"></div>
-<div class="row"><button class="primary" id="build" type="button" disabled>Build the 3D model</button><button id="again" type="button">Start over</button></div>
+<div class="row"><button class="primary" id="build" type="button" disabled>Build the 3D model</button><button class="primary" id="fine" type="button" disabled>Fine build (every photo)</button><button id="again" type="button">Start over</button></div>
+<small class="sub" style="display:block;margin-top:6px">Build: quick, from the front, sides and back (15 to 40 minutes). Fine build: measured from every photo, true size from the size sheet (30 to 60 minutes, about $0.50 to $1.50 of GPU).</small>
 <small class="sub" id="note" style="display:block;margin-top:6px"></small>
 <div id="done"></div>
 </div>
@@ -146,7 +148,7 @@ function loop() {
   else $('tip').textContent = 'That is enough. Tap Build the 3D model';
   if (auto && frames.length && orient && compass && performance.now() - steadyAt > 250 && wanted(frames, r, orient.pitch, m.step)) take('auto');
   if (auto && frames.length && !compass && performance.now() - (loop.t || 0) > 1500) { loop.t = performance.now(); take('auto'); }   // no compass (desktop): one every 1.5 s
-  $('build').disabled = frames.length < 4;
+  $('build').disabled = frames.length < 4; $('fine').disabled = frames.length < 12;
   requestAnimationFrame(loop);
 }
 $('snap').onclick = () => take('tap');
@@ -168,6 +170,24 @@ $('build').onclick = async () => {
     $('done').innerHTML = `<a class="go" href="/uploads/">Follow it under Builds</a><p class="sub" style="margin-top:6px">When it is ready it opens at <a href="/workbench/?model=job-${encodeURIComponent(d.job.id)}">the Workbench</a>. All ${ok.length} photos are kept privately for a finer photogrammetry build later.</p>`;
     stream?.getTracks().forEach(t => t.stop());
   } catch (e) { say('Stopped: ' + e.message, 'bad'); $('build').disabled = false; }
+};
+// Fine build (2026-12-07): every photo goes to the GPU's photogrammetry (COLMAP); the printed size sheet gives the true size.
+$('fine').onclick = async () => {
+  $('fine').disabled = $('build').disabled = true; say('Finishing the uploads…');
+  await upq;
+  const ok = frames.filter(f => f.upload);
+  if (ok.length < 12) { say('A fine build needs at least 12 photos all the way round.', 'bad'); $('fine').disabled = $('build').disabled = false; return; }
+  const v = pickViews(ok), front = v.front != null ? ok[v.front].upload : ok[0].upload;
+  const mode = $('mode').value, subject = $('subject').value.trim() || { person: 'a person', object: 'an object', vehicle: 'a vehicle', scene: 'a scene' }[mode];
+  const instruction = (mode === 'person' ? 'make a full-body avatar of ' : 'make ') + subject;
+  try {
+    const r = await fetch('/api/builds', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-MF': '1' }, body: JSON.stringify({ instruction, fine: true, mode, front, uploads: ok.map(f => f.upload), private: true, faces: 300000,
+      category: mode === 'person' ? 'People' : undefined, rig: mode === 'person' ? 'humanoid' : undefined, capture: { session, frames: ok.length } }) });
+    const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || 'could not start the build');
+    say(`Fine build started from all ${ok.length} photos. It usually takes 30 to 60 minutes.`, 'good');
+    $('done').innerHTML = `<a class="go" href="/uploads/">Follow it under Builds</a><p class="sub" style="margin-top:6px">When it is ready it opens at <a href="/workbench/?model=job-${encodeURIComponent(d.job.id)}">the Workbench</a>.</p>`;
+    stream?.getTracks().forEach(t => t.stop());
+  } catch (e) { say('Stopped: ' + e.message, 'bad'); $('fine').disabled = $('build').disabled = false; }
 };
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 </script><script src="/mf-shell.js?v=20261128" defer></script></body></html>

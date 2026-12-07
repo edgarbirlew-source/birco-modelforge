@@ -114,19 +114,20 @@ async function prepare() {
   const list = await builds(); let spent = await monthSpend(); console.log(`GPU spend this month $${spent} of $${CAP}`);
   await mkdir(RUN, { recursive: true }); const ready = [];
   for (const b of list) {
-    if (spent + RESERVE > CAP) { await status(b.id, { status: 'failed', error: `Not started: the GPU builder has used $${spent.toFixed(2)} of its $${CAP} monthly cap. Nothing was charged.` }); continue; }
+    const need = b.type === 'photogrammetry' ? FINE_RESERVE : RESERVE;
+    if (spent + need > CAP) { await status(b.id, { status: 'failed', error: `Not started: the GPU builder has used $${spent.toFixed(2)} of its $${CAP} monthly cap. Nothing was charged.` }); continue; }
     const name = jobName(b), job = gpuJob(b, name), photos = job.images;
     // Photos go only to this run's folder, never to the mf-gen-jobs copy: the repository is public and owners' photos
     // (people, children) must never be committed (AGENTS.md privacy rule, 2026-12-06). The kept copy holds job.json.
     for (const dir of [join(GJ, 'jobs', name), join(RUN, name)]) {
-      await mkdir(dir, { recursive: true });
-      if (dir === join(RUN, name)) for (const f of photos) await cp(join(WORK, b.id, f), join(dir, f));
+      await mkdir(dir, { recursive: true }); if (job.capture_mode && dir === join(RUN, name)) await mkdir(join(dir, 'img'), { recursive: true });
+      if (dir === join(RUN, name)) for (const f of photos) await cp(join(WORK, b.id, f), join(dir, job.capture_mode ? 'img' : '', f));   // colmap_mvs reads img/
       await writeFile(join(dir, 'job.json'), JSON.stringify(dir === join(RUN, name) ? job : keptJob(job), null, 1));
     }
-    await status(b.id, { status: 'building', step: b.type === 'material' ? `Making the ${b.material?.res || '2k'} material on the GPU: a seamless base colour first, then the normal, roughness, metallic, AO and height maps. Usually 10 to 20 minutes.` : job.views
+    await status(b.id, { status: 'building', step: b.type === 'photogrammetry' ? `Fine build on the GPU from all ${photos.length} photos: working out where the phone was for each photo, measuring depth from all of them, finding the size sheet, then making the surface. Usually 30 to 60 minutes.` : b.type === 'material' ? `Making the ${b.material?.res || '2k'} material on the GPU: a seamless base colour first, then the normal, roughness, metallic, AO and height maps. Usually 10 to 20 minutes.` : job.views
       ? `Building on the GPU from the ${Object.keys(job.views).join(', ')} views together: cutting the subject out of each photo, making the shape, then painting it. Usually 15 to 40 minutes.`
       : 'Building on the GPU: cutting the subject out of the photo, making the shape, then painting it. Usually 15 to 40 minutes.' });
-    ready.push(b.id); spent += RESERVE;
+    ready.push(b.id); spent += need;
   }
   out('count', ready.length);
 }
@@ -137,6 +138,7 @@ async function prepare() {
 // mirrors come through before the mesh is reduced to the count asked for.
 export function gpuJob(b, name) {
   if (b.type === 'material') return materialJob(b, name);
+  if (b.type === 'photogrammetry') return fineJob(b, name);
   const photos = b.photos.map(p => `photo_${p.n}.${p.ext}`), file = n => { const p = b.photos.find(q => q.n === n); return p ? `photo_${p.n}.${p.ext}` : null; };
   const views = {}; for (const [k, n] of Object.entries(b.views || {})) { const f = file(n); if (f && ['front', 'left', 'back', 'right'].includes(k)) views[k] = f; }
   const mv = Object.keys(views).length >= 2, faces = Math.min(+b.faces || 150000, 400000);
@@ -145,6 +147,20 @@ export function gpuJob(b, name) {
     source: b.private ? `Private ModelForge capture build ${b.id}; ` + (mv ? `built from the ${Object.keys(views).join(', ')} views together.` : 'the first photo is the input.')
       : `ModelForge app build ${b.id}: owner's instruction "${b.instruction}". Owner-uploaded photos; ` + (mv ? `built from the ${Object.keys(views).join(', ')} views together.` : 'the first is the input.'),
     app_build: b.private ? { id: b.id, private: true, kind: b.kind, size: b.size || null } : b };
+}
+
+// Fine capture build (Capture page "Fine build", 2026-12-07): measured photogrammetry from every photo on the GPU
+// (pod_colmap.py in capture mode + capture_mesh.py): COLMAP cameras, PatchMatch depth at 2000 px, the printed size sheet
+// for true size and the floor, Poisson surface with photo colours. Photos travel in img/ at full size. Always private.
+export const FINE_RESERVE = 3;
+export function fineJob(b, name) {
+  const images = b.photos.filter(p => p.ext === 'jpg').map(p => `photo_${p.n}.jpg`);
+  const fp = b.photos.find(p => p.n === b.front), front = fp ? `photo_${fp.n}.jpg` : images[0];
+  return { id: name, model: 'colmap_mvs', capture_mode: true, mode: b.mode || 'person', images, front, device: 'gpu', gpu_attempt: 1,
+    faces: Math.min(+b.faces || 300000, 400000), sp_long_side: 2000, max_keypoints: 4096, mvs_max_image_size: 2000, num_sources: 12,
+    poisson_depth: b.mode === 'vehicle' || b.mode === 'scene' ? 11 : 10, max_pod_s: 7200, spend_guard_usd: 3,
+    source: `Private ModelForge fine capture build ${b.id}: photogrammetry from ${images.length} photos.`,
+    app_build: { id: b.id, private: true, type: 'photogrammetry', kind: b.kind, size: b.size || null } };
 }
 
 // The copy of job.json kept on the public mf-gen-jobs branch. A private build (a person scanned with the Capture page,
@@ -206,9 +222,10 @@ async function finishOne(b, name, src) {
     return false;
   }
   let glb = await readFile(file), scaled = 0;
-  if (b.size?.length_m || b.size?.height_m) { const r = scaleGlb(glb, b.size); if (r) { glb = r.glb; scaled = 1; console.log(b.id, 'scaled by ' + r.by + ' x' + r.scale.toFixed(3), 'size m', r.size.map(v => v.toFixed(2)).join(' x '), r.lying ? 'WARNING: wider than tall' : ''); } }
+  if (meta.scale_by === 'marker') console.log(b.id, 'true size from the printed size sheet', JSON.stringify(meta.capture_mesh?.dims || null));
+  else if (b.size?.length_m || b.size?.height_m) { const r = scaleGlb(glb, b.size); if (r) { glb = r.glb; scaled = 1; console.log(b.id, 'scaled by ' + r.by + ' x' + r.scale.toFixed(3), 'size m', r.size.map(v => v.toFixed(2)).join(' x '), r.lying ? 'WARNING: wider than tall' : ''); } }
   if (!b.private) { await mkdir(join(keep, 'out_gpu'), { recursive: true }); await writeFile(join(keep, 'out_gpu', 'app_model.glb'), glb); }
-  await app(`/api/inbox/builds/result?id=${encodeURIComponent(b.id)}&scaled=${scaled}${cost != null ? '&cost=' + cost : ''}`, { method: 'POST', headers: { 'Content-Type': 'model/gltf-binary' }, body: glb });
+  await app(`/api/inbox/builds/result?id=${encodeURIComponent(b.id)}&scaled=${scaled}${cost != null ? '&cost=' + cost : ''}${meta.scale_by === 'marker' && meta.capture_mesh?.dims ? '&measured=' + meta.capture_mesh.dims.join(',') : ''}`, { method: 'POST', headers: { 'Content-Type': 'model/gltf-binary' }, body: glb });
   console.log(b.id, 'model sent to the app', glb.length, 'bytes', textured(file) ? '(textured)' : '(shape only)');
   if (b.rig) await rigBuild(b, name, glb).catch(e => console.log(b.id, 'auto-rig failed:', e.message));
   return true;

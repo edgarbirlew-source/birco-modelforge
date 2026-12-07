@@ -54,5 +54,21 @@ test('private capture build: no photo to Claude, compass views, private everywhe
     const g = gpuJob(b, 'app_x_a1'), k = keptJob(g);
     assert.equal(g.model, 'hunyuan3d_2mv'); assert.ok(!JSON.stringify(g).includes('daughter'), 'GPU job carries no words'); assert.ok(!JSON.stringify(k).includes('daughter') && !k.images && !k.views, 'kept copy: no photos list, no words');
     assert.equal(keptJob(gpuJob({ ...b, private: false }, 'n')).app_build.instruction, job.instruction, 'ordinary builds keep everything as before');
+    // Fine build (2026-12-07): every photo, full size, no Claude photo, photogrammetry job, private everywhere
+    const many = [];
+    for (let i = 0; i < 14; i++) { const n = `2026-12-07T15-15-${String(i).padStart(2, '0')}-000Z_cap-20261207151500-cd34_0${i}.jpg`; writeFileSync(join(up, n), img);
+      writeFileSync(join(up, n + '.meta.json'), JSON.stringify({ original: n, type: 'image/jpeg', private: true, capture: { session: 'cap-20261207151500-cd34', i } })); many.push(n); }
+    assert.equal((await createBuild({ instruction: 'make a full-body avatar of my daughter', fine: true, uploads: many.slice(0, 5) }))[0], 400, 'too few photos for a fine build');
+    const n0 = seen.length;
+    [code, out] = await createBuild({ instruction: 'make a full-body avatar of my daughter', fine: true, mode: 'person', front: many[3], uploads: many, faces: 300000, rig: 'humanoid', capture: { session: 'cap-20261207151500-cd34', frames: 14 } });
+    assert.equal(code, 200, JSON.stringify(out));
+    const fj = JSON.parse(readFileSync(join(gen, out.job.id, 'job.json'), 'utf8'));
+    assert.equal(fj.type, 'photogrammetry'); assert.equal(fj.private, true); assert.equal(fj.inputs.length, 14); assert.equal(fj.front, 3); assert.equal(fj.mode, 'person');
+    assert.deepEqual(readFileSync(join(gen, out.job.id, 'input_5.jpg')), img, 'photos go at full size, unchanged');
+    assert.ok(seen.slice(n0).every(c => !JSON.stringify(c.messages).includes('"image"')), 'Claude never sees a fine-build photo');
+    const fb = { id: fj.id, name: fj.name, type: 'photogrammetry', private: true, mode: 'person', front: 3, kind: fj.kind, photos: fj.inputs.map(x => ({ n: x.n, ext: x.ext })), faces: 300000 };
+    const fg = gpuJob(fb, 'app_f_a1'), fk = keptJob(fg);
+    assert.equal(fg.model, 'colmap_mvs'); assert.equal(fg.capture_mode, true); assert.equal(fg.images.length, 14); assert.equal(fg.front, 'photo_3.jpg');
+    assert.ok(!JSON.stringify(fg).includes('daughter') && !JSON.stringify(fk).includes('daughter') && !fk.images, 'no words in the GPU job or the kept copy');
   } finally { fake.close(); delete process.env.ANTHROPIC_API_KEY; delete process.env.ANTHROPIC_BASE_URL; }
 });
