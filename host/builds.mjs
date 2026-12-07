@@ -279,7 +279,20 @@ export async function createBuild({ instruction, uploads, faces, category, rig, 
    sheet (/capture/marker.html) found in the photos gives the true size and the floor (engine/gen3d/gpu/capture_mesh.py).
    Always private: the photos are of people, often the owner's children. `front` = the upload taken facing the subject. */
 export const FINE_MODES = ['person', 'object', 'vehicle', 'scene'];
-async function createFineBuild({ instruction, uploads, faces, category, rig, capture, mode, front }) {
+/* One fine build per set of photos (Emerie's scan, 2026-12-07: the request took ~78 s while 72 full-size photos were
+   stood upright, the Capture button came back on, a second tap queued an identical $3 GPU build). The same photos sent
+   again within 30 minutes, or while the first request is still running, get the first build back instead of a new one. */
+const fineOnce = new Map(), FINE_ONCE_MS = 30 * 60e3;
+async function createFineBuild(args) {
+  const key = [...new Set((Array.isArray(args.uploads) ? args.uploads : []).map(String).filter(Boolean))].sort().join('|');
+  for (const [k, v] of fineOnce) if (Date.now() - v.at > FINE_ONCE_MS) fineOnce.delete(k);
+  const seen = key && fineOnce.get(key);
+  if (seen) { const [code, out] = await seen.p; if (code === 200) return [200, { ...out, again: true }]; }
+  const p = createFineBuildOnce(args); if (key) fineOnce.set(key, { at: Date.now(), p });
+  const r = await p; if (r[0] !== 200 && key) fineOnce.delete(key);
+  return r;
+}
+async function createFineBuildOnce({ instruction, uploads, faces, category, rig, capture, mode, front }) {
   if (!readInstruction(instruction).instruction) return [400, { error: 'Type what ModelForge should make.' }];
   const names = [...new Set((Array.isArray(uploads) ? uploads : []).map(String).filter(Boolean))];
   const photos = [];

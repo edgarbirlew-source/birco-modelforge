@@ -66,6 +66,9 @@ test('private capture build: no photo to Claude, compass views, private everywhe
     const n0 = seen.length;
     [code, out] = await createBuild({ instruction: 'make a full-body avatar of my daughter', fine: true, mode: 'person', front: many[3], uploads: many, faces: 300000, rig: 'humanoid', capture: { session: 'cap-20261207151500-cd34', frames: 14 } });
     assert.equal(code, 200, JSON.stringify(out));
+    // a second tap with the same photos (Emerie's scan queued two identical $3 builds) gets the first build back
+    const [c2, o2] = await createBuild({ instruction: 'make a full-body avatar of my daughter', fine: true, mode: 'person', front: many[3], uploads: [...many].reverse(), faces: 300000 });
+    assert.equal(c2, 200); assert.equal(o2.job.id, out.job.id, 'same photos again = same build, no second GPU job'); assert.equal(o2.again, true);
     const fj = JSON.parse(readFileSync(join(gen, out.job.id, 'job.json'), 'utf8'));
     assert.equal(fj.type, 'photogrammetry'); assert.equal(fj.private, true); assert.equal(fj.inputs.length, 14); assert.equal(fj.front, 3); assert.equal(fj.mode, 'person');
     assert.deepEqual(readFileSync(join(gen, out.job.id, 'input_5.jpg')), img, 'photos go at full size, unchanged');

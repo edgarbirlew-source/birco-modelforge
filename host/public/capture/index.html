@@ -56,6 +56,7 @@ a.go{display:block;background:var(--accent);color:#fff;font-weight:600;text-alig
 </div>
 </div>
 <script type="module">
+let sending = false;   // a build request is on its way (the buttons stay off until it answers)
 import { aim, rel, gap, sharpness, greyOf, differ, coverage, wanted, pickViews, ringOf } from './capture-core.mjs';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -85,7 +86,7 @@ $('start').onclick = async () => {
     requestAnimationFrame(loop);
   } catch (e) { alert('The camera did not start: ' + (e.message || e) + '. Allow camera access for ModelForge and try again.'); }
 };
-$('again').onclick = () => { stream?.getTracks().forEach(t => t.stop()); $('shoot').hidden = true; $('setup').hidden = false; };
+$('again').onclick = () => { sending = false; stream?.getTracks().forEach(t => t.stop()); $('shoot').hidden = true; $('setup').hidden = false; };
 $('auto').onclick = () => { auto = !auto; $('auto').classList.toggle('on', auto); };
 $('lock').onclick = async () => {   // hold focus, exposure and white balance where the phone allows it (Android Chrome does on most phones)
   const caps = track.getCapabilities?.() || {}, s = track.getSettings(), got = [];
@@ -149,18 +150,19 @@ function loop() {
   else $('tip').textContent = 'That is enough. Tap Build the 3D model';
   if (auto && frames.length && orient && compass && performance.now() - steadyAt > 250 && wanted(frames, r, orient.pitch, m.step)) take('auto');
   if (auto && frames.length && !compass && performance.now() - (loop.t || 0) > 1500) { loop.t = performance.now(); take('auto'); }   // no compass (desktop): one every 1.5 s
-  $('build').disabled = frames.length < 4; $('fine').disabled = frames.length < 12;
+  if (!sending) { $('build').disabled = frames.length < 4; $('fine').disabled = frames.length < 12; }   // never while a build is being sent (double tap = 2 builds)
   requestAnimationFrame(loop);
 }
 $('snap').onclick = () => take('tap');
 
 $('build').onclick = async () => {
-  $('build').disabled = true; say('Finishing the uploads…');
+  if (sending) return; sending = true;
+  $('build').disabled = $('fine').disabled = true; say('Finishing the uploads…');
   await upq;
   const ok = frames.filter(f => f.upload), views = pickViews(ok);
   const names = [], labels = [];
   for (const [view, i] of Object.entries(views)) { names.push(ok[i].upload); labels.push(view); }
-  if (names.length < 2) { say('Not enough of the way round yet: walk all the way round so ModelForge has the front, both sides and the back.', 'bad'); $('build').disabled = false; return; }
+  if (names.length < 2) { say('Not enough of the way round yet: walk all the way round so ModelForge has the front, both sides and the back.', 'bad'); sending = false; $('build').disabled = false; return; }
   const mode = $('mode').value, subject = $('subject').value.trim() || { person: 'a person', object: 'an object', vehicle: 'a vehicle', scene: 'a scene' }[mode];
   const instruction = (mode === 'person' ? 'make a full-body avatar of ' : 'make ') + subject;
   try {
@@ -170,14 +172,15 @@ $('build').onclick = async () => {
     say(`Build started from the ${labels.join(', ')} views (${ok.length} photos kept). It usually takes 15 to 40 minutes.`, 'good');
     $('done').innerHTML = `<a class="go" href="/uploads/">Follow it under Builds</a><p class="sub" style="margin-top:6px">When it is ready it opens at <a href="/workbench/?model=job-${encodeURIComponent(d.job.id)}">the Workbench</a>. All ${ok.length} photos are kept privately for a finer photogrammetry build later.</p>`;
     stream?.getTracks().forEach(t => t.stop());
-  } catch (e) { say('Stopped: ' + e.message, 'bad'); $('build').disabled = false; }
+  } catch (e) { say('Stopped: ' + e.message, 'bad'); sending = false; $('build').disabled = false; }
 };
 // Fine build (2026-12-07): every photo goes to the GPU's photogrammetry (COLMAP); the printed size sheet gives the true size.
 $('fine').onclick = async () => {
+  if (sending) return; sending = true;
   $('fine').disabled = $('build').disabled = true; say('Finishing the uploads…');
   await upq;
   const ok = frames.filter(f => f.upload);
-  if (ok.length < 12) { say('A fine build needs at least 12 photos all the way round.', 'bad'); $('fine').disabled = $('build').disabled = false; return; }
+  if (ok.length < 12) { say('A fine build needs at least 12 photos all the way round.', 'bad'); sending = false; $('fine').disabled = $('build').disabled = false; return; }
   const v = pickViews(ok), front = v.front != null ? ok[v.front].upload : ok[0].upload;
   const mode = $('mode').value, subject = $('subject').value.trim() || { person: 'a person', object: 'an object', vehicle: 'a vehicle', scene: 'a scene' }[mode];
   const instruction = (mode === 'person' ? 'make a full-body avatar of ' : 'make ') + subject;
@@ -188,7 +191,7 @@ $('fine').onclick = async () => {
     say(`Fine build started from all ${ok.length} photos. It usually takes 30 to 60 minutes.`, 'good');
     $('done').innerHTML = `<a class="go" href="/uploads/">Follow it under Builds</a><p class="sub" style="margin-top:6px">When it is ready it opens at <a href="/workbench/?model=job-${encodeURIComponent(d.job.id)}">the Workbench</a>.</p>`;
     stream?.getTracks().forEach(t => t.stop());
-  } catch (e) { say('Stopped: ' + e.message, 'bad'); $('fine').disabled = $('build').disabled = false; }
+  } catch (e) { say('Stopped: ' + e.message, 'bad'); sending = false; $('fine').disabled = $('build').disabled = false; }
 };
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 </script><script src="/mf-shell.js?v=20261128" defer></script></body></html>
