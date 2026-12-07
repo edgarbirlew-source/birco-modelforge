@@ -49,5 +49,5 @@
 - PDF split: GROK works downward (19, 18, 17, 15) and Codex/KATHY works upward. PDF 16 is skipped. PDF 18 phase 2 (faces/visemes, snakes, primates, dolphin) is idle.
 
 ## Next tasks
-1. Cohen v3: run the three-reviewer gate, fix what they find, repeat until all three score 8+. Scores: r1 -/2/5, r2 4/3/6, r3 5/4/6, r4 4/-/6, r5 5/4/6, r6 4/5/6, r7 3/3/5, r8 4/3/6, r9 4/3/6, r10 4/3/6, r11 4/3/6, r12 3/3/6, r13 4/3/5, r14 4/3/6 (Claude/Gemini/OpenAI). Bar (Edgar 2026-12-06 19:41Z): send to Edgar once 2 of 3 give 7+.
+1. Cohen v3 (Edgar 2026-12-07: no reviewer rounds; he judges it himself): r17 puts his approved v7 head and neck on the owner's own kid body build (tools/cohen_body_swap.py), arm joints rebuilt from the mesh, his five-finger hands on the wrists. Waiting on Edgar's look. Earlier gate scores r1-r14 stayed at about 4/3/6.
 2. Everything else (PDF 15/17/19, Comet) only after Edgar says resume.
