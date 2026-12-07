@@ -64,6 +64,17 @@ for sd, side in ((1, 'L'), (-1, 'R')):
     pb['forearm.' + side] = arm_c(sd, 0.758, -0.053)
     pb['hand.' + side] = arm_c(sd, 0.611, 0.1)
     print('arm', side, *(pb[n + side].round(3) for n in ('upperarm.', 'forearm.', 'hand.')))
+# the build's leg joints were wrong too: its hip joint sat at the waist (the belly bent when he sat) and its knee 4 cm
+# above the knee. They are set from the mesh: hip, knee and ankle at a child's proportions of the body height
+# (hip 0.505 H, knee 0.295 H, ankle 0.065 H), on the leg's own centre line
+if env('LEG_FIX', '1') == '1':
+    def leg_c(sd, fy, xin=0.02):
+        y = fy * Hb; s_ = (np.abs(P[:, 1] - y) < 0.008) & (P[:, 0] * sd > xin * Hb) & (P[:, 0] * sd < 0.125 * Hb); return np.array([P[s_, 0].mean(), y, P[s_, 2].mean()])
+    for sd, side in ((1, 'L'), (-1, 'R')):
+        hp_ = leg_c(sd, float(env('HIP_FY', '0.505'))); kn_ = leg_c(sd, float(env('KNEE_FY', '0.295'))); an_ = leg_c(sd, float(env('ANKLE_FY', '0.075')))
+        hp_[2] = 0.5 * (hp_[2] + kn_[2]) + float(env('HIP_DZ', '0.0'))
+        pb['thigh.' + side], pb['shin.' + side], pb['foot.' + side] = hp_, kn_, an_
+        print('leg', side, hp_.round(3), kn_.round(3), an_.round(3))
 
 # 1. scale the body to his neck and place it under his head
 kq = g.prim('body__kid'); KP = g.get(kq['attributes']['POSITION']).astype(np.float64); KC = g.get(kq['attributes']['COLOR_0'])[:, :3]
@@ -365,6 +376,23 @@ for si, side in ((1, 'L'), (2, 'R')):
     Wn = np.zeros((nw, len(nb)))
     Wn[:, nb.index('upperarm.' + side)] = 1 - wf; Wn[:, nb.index('forearm.' + side)] = wf * (1 - wh); Wn[:, nb.index('hand.' + side)] = wh
     Ww[m_] = Wn[m_]
+# leg weights rebuilt on the new joints (the build's own put the hip bend at the waist): hips to thigh round the hip
+# joint, thigh to shin at the knee, shin to foot at the ankle; the middle of the shorts splits between the two thighs
+if env('LEG_FIX', '1') == '1':
+    hy = 0.5 * (pb['thigh.L'][1] + pb['thigh.R'][1]); y_ = Pw0[:, 1]; lz = (cls == 0) & (y_ < hy + float(env('HIP_UP', '0.07')))
+    wt = sst(hy + float(env('HIP_UP', '0.07')), hy - float(env('HIP_DOWN', '0.1')), y_)
+    xb = float(env('CROTCH_BLEND', '0.012'))
+    sL = sst(-xb, xb, Pw0[:, 0] - off[0])
+    leg_j = [nb.index(n + s_) for n in ('thigh.', 'shin.', 'foot.') for s_ in ('L', 'R')]
+    rest = Ww.copy(); rest[:, leg_j] = 0; rs_ = rest.sum(1); rest[rs_ < 1e-6, nb.index('hips')] = 1; rest /= np.maximum(rest.sum(1, keepdims=True), 1e-9)
+    Wn = rest * (1 - wt)[:, None]
+    for side, sw in (('L', sL), ('R', 1 - sL)):
+        ky = pb['shin.' + side][1]; ay = pb['foot.' + side][1]; kb = float(env('KNEE_BLEND', '0.03')); ab = float(env('ANKLE_BLEND', '0.02'))
+        wk = sst(ky + kb, ky - kb, y_); wa = sst(ay + ab, ay - 0.005, y_)
+        Wn[:, nb.index('thigh.' + side)] += wt * sw * (1 - wk)
+        Wn[:, nb.index('shin.' + side)] += wt * sw * wk * (1 - wa)
+        Wn[:, nb.index('foot.' + side)] += wt * sw * wa
+    Ww[lz] = Wn[lz]; print('leg weights rebuilt on', int(lz.sum()), 'points')
 # the shoulder cap: points round the shoulder joint go from chest to upper arm along the arm (the tank's strap and
 # armhole lifted away as a flap when only some of them followed the arm)
 for side in ('L', 'R'):
