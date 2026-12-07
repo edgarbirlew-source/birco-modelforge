@@ -102,6 +102,41 @@ details.mfdet .mfdet-body{padding:0 12px 10px;max-height:50vh;overflow:auto}
 })();</script>
 <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
 <link rel="stylesheet" href="/mf-corrections.css"><script src="/mf-corrections.js"></script><script src="/mf-remove.js?v=20261128"></script><script src="/mf-switcher.js?v=20261129"></script>
+<script src="/mf-dock.js?v=20261130a"></script>
+<style>.mfd-fly #moves{margin-top:0}.mfd-fly #moves>.note{display:none}.mfd-fly #mfc-slot{margin:0}</style>
+<script>/* ONE LAYOUT EVERYWHERE (Edgar 2026-12-07: "why do the rigging tools or command buttons change each time I open this
+   platform ... now it's underneath him again"). The Models page used to list Moves in rows under the view, while the
+   Workbench and Animals pages have the buttons beside the model. Now Models uses the same two button columns as the
+   Workbench, in the same order and the same places: Paint, Closet, Moves, Face, Character, Touch up on the left; Look,
+   View, Model, Fix it, Parts on the right. Moves, Fix it and Paint/Parts work right here; the rest open this model in the
+   Workbench at that tool. A button that cannot be used is greyed, never hidden or moved. */
+window.mfWhen(()=>{const v=document.getElementById('view');return window.__mfView&&v&&v.querySelector('canvas')&&v;},view=>{
+  const $=id=>document.getElementById(id),moves=$('moves');
+  const sel=()=>window.__mfSel||null;
+  const wbUrl=(tool)=>{const it=sel();if(!it||!it.wb||!it.key)return '';return '/workbench/?model=lib:'+encodeURIComponent(it.key)+(tool?'&open='+tool:'');};
+  const go=tool=>{const u=wbUrl(tool);if(u)location.href=u;};
+  const wbItem=(key,icon,label,what)=>({key,icon,label,onTap:()=>go(key),
+    state:()=>{const u=wbUrl(key);return {disabled:!u,title:u?what+' (opens this model in the Workbench)':what+': pick a library model first'};}});
+  const looksOpen=()=>{const el=$('mfp-slot')?.querySelector('.mfp');return !!el&&!el.hidden;};
+  const looksReady=()=>!!$('mfp-slot')?.querySelector('.mfp');
+  const reveal=()=>{const el=$('mfp-slot');if(el)window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-70),behavior:'smooth'});};
+  let dock;
+  dock=window.__mfDock=window.mfDock({stage:view,over:'#badge',watch:view.closest('.card')||document.body,
+    left:[
+      {key:'paint',icon:'🎨',label:'Paint',onTap:reveal,state:()=>({disabled:!looksReady(),on:looksOpen(),title:looksReady()?'Paint and colour: tap a part of the model, then pick its colour below':'Paint: pick a model first'})},
+      wbItem('closet','👕','Closet','Closet: hair, clothes and glasses'),
+      {key:'moves',icon:'🏃',label:'Moves',content:moves,state:()=>{if(moves.hidden&&dock&&dock.open==='moves')setTimeout(()=>dock.show(''),0);return {disabled:moves.hidden,title:moves.hidden?'Moves: this model has no moves yet (Rig it in the Workbench adds them)':'Play the moves this model has'};}},
+      wbItem('face','🙂','Face','Face: talk, smile, blink'),
+      wbItem('character','🧸','Character','Character: stand up, talk, wave and dress up an animal'),
+      wbItem('touch','🩹','Touch up','Touch up: fix skin colour, smooth lumps, fill small holes')],
+    right:[
+      wbItem('look','◐','Look','Clay, materials, wireframe and natural light'),
+      wbItem('view','🎥','View','Camera: 3/4, side, front, rear, top'),
+      wbItem('model','⚙','Model','Rig it, vehicle viewer, delete, open a file'),
+      {key:'fix',icon:'✏️',label:'Fix it',content:$('mfc-slot'),title:'Edit with instructions or report a problem',state:()=>({disabled:$('mfc-slot').hidden})},
+      {key:'parts',icon:'🧩',label:'Parts',onTap:reveal,state:()=>({disabled:!looksReady(),title:looksReady()?'Parts: pick, move and change the look of one part':'Parts: pick a model first'})}]});
+});
+</script>
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -239,7 +274,7 @@ async function show(item) {
     history.replaceState(null,'',url);
     window.mfSetAssetNavigation?.(original.glb ? original.key : '');
   }
-  sel = item; document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === listEntry(item).key));
+  sel = item; window.__mfSel = item; window.__mfDock?.refresh(); document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === listEntry(item).key));
   sw?.refresh();
   $('badge').textContent = item.title; renderDetails(item);
   fixBanner(item);
