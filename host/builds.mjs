@@ -227,7 +227,7 @@ async function intake(id, dir, instruction, use, { from, labels, privateBuild } 
   // A private capture (people, the owner's children, 2026-12-06): the photos never go to Claude; the Capture page labelled
   // the views itself from the phone's compass, and Claude only reads the typed words (name, kind, typical height).
   const r = await understand(instruction, privateBuild ? [] : src);
-  if (privateBuild) delete r.photos, r.best_photo = 0;
+  if (privateBuild) { delete r.photos; r.best_photo = 0; r.photo_reason = null; r.summary = null; }   // Claude saw no photo, so its "no photos came through" note only confused (2026-12-07)
   const per = (!privateBuild && r.photos) || src.map((_, i) => ({ view: labels?.[i] || 'other', whole: true, box: null })); // drawn views keep the view they were drawn as when Claude is not there to check
   const order = [r.best_photo > 0 ? r.best_photo : 0, ...src.map((_, i) => i).filter(i => i !== (r.best_photo > 0 ? r.best_photo : 0))];
   const inputs = [], images = [], perNew = [];
