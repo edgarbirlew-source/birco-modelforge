@@ -37,10 +37,15 @@ export function coverage(frames, sectors = 36) {
   return { rings, level: rings[0].filter(Boolean).length / sectors, high: rings[1].filter(Boolean).length / sectors };
 }
 
-// Should the auto shutter take this frame? Far enough round from every frame already taken in the same ring.
-export function wanted(frames, rel, pitch, step) {
-  const r = ringOf(pitch);
-  return !frames.some(f => ringOf(f.pitch ?? 0) === r && gap(f.rel, rel) < step);
+// Should the auto shutter take this frame? Far enough round from every frame already taken in the same ring, or
+// (2026-12-07 fix) the segment it falls in is still grey: a blurry or repeated frame that was skipped used to leave a
+// gap between two photos less than a step apart, and walking back to it never filled it. A third of a step from any
+// photo in the ring is still required, so it never takes the same picture twice.
+export function wanted(frames, rel, pitch, step, sectors = 36) {
+  const r = ringOf(pitch), same = frames.filter(f => ringOf(f.pitch ?? 0) === r && Number.isFinite(f.rel));
+  if (!same.some(f => gap(f.rel, rel) < step)) return true;
+  const sec = a => Math.floor(a / (360 / sectors)) % sectors;
+  return !same.some(f => sec(f.rel) === sec(rel)) && !same.some(f => gap(f.rel, rel) < step / 3);
 }
 
 // The straight views for the multi-view builder: for each of front (0), right (90), back (180) and left (270), the

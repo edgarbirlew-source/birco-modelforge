@@ -46,10 +46,11 @@ a.go{display:block;background:var(--accent);color:#fff;font-weight:600;text-alig
 <div class="cam" id="cam"><video id="video" playsinline muted autoplay></video><canvas id="ring" width="232" height="232"></canvas>
 <div class="hud" id="hud"></div><div class="tip" id="tip"></div><div class="flash" id="flash"></div>
 <div class="bar"><button id="lock" type="button">Lock focus and light</button><button class="shutter" id="snap" type="button" aria-label="Take a photo"></button><button id="auto" type="button" class="on">Auto</button></div></div>
+<p class="sub" style="margin:8px 0 0;font-size:13px"><b>The two circles:</b> the <b>outer circle</b> is photos taken at chest height, the phone held level. The <b>inner circle</b> is photos from above: hold the phone up high and tilt it down at least 20° (the angle shows at the top). Each segment is 10° of the walk round; it turns green when it has a photo, and the orange dot shows where you are now. To fill a grey gap, walk back to it slowly (or tap the orange button there).</p>
 <div class="strip" id="strip"></div>
 <div id="msg"></div>
 <div class="row"><button class="primary" id="build" type="button" disabled>Build the 3D model</button><button class="primary" id="fine" type="button" disabled>Fine build (every photo)</button><button id="again" type="button">Start over</button></div>
-<small class="sub" style="display:block;margin-top:6px">Build: quick, from the front, sides and back (15 to 40 minutes). Fine build: measured from every photo, true size from the size sheet (30 to 60 minutes, about $0.50 to $1.50 of GPU).</small>
+<small class="sub" style="display:block;margin-top:6px">Build: quick, uses just 4 of your photos (front, both sides, back), 15 to 40 minutes; all your photos are still kept. Fine build: measured from every photo, true size from the size sheet (30 to 60 minutes, about $0.50 to $1.50 of GPU).</small>
 <small class="sub" id="note" style="display:block;margin-top:6px"></small>
 <div id="done"></div>
 </div>
@@ -59,7 +60,7 @@ import { aim, rel, gap, sharpness, greyOf, differ, coverage, wanted, pickViews, 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const MODES = {
-  person: { step: 10, target: 48, tips: ['Even light (shade or indoors by a window), no flash. A plain background helps.', 'They stand still with arms a little away from the body and look straight ahead. Keep the whole body in the picture, head to feet.', 'Start in front of them. Walk slowly all the way round at chest height, then once more holding the phone up high and pointing down a little.', 'ModelForge takes a photo every 10 degrees by itself. It takes about a minute; they must not turn or move.'] },
+  person: { step: 10, target: 48, tips: ['Even light (shade or indoors by a window), no flash. A plain background helps.', 'They stand still with arms a little away from the body and look straight ahead. Keep the whole body in the picture, head to feet.', 'Start in front of them. Walk slowly all the way round at chest height (outer circle), then once more holding the phone up high and tilted down at least 20° (inner circle).', 'ModelForge takes a photo every 10 degrees by itself. It takes about a minute; they must not turn or move.'] },
   object: { step: 10, target: 48, tips: ['Put it on a table with a patterned cloth or newspaper under it. Even light, no flash.', 'Walk round once at its height and once from above. Never move the object.'] },
   vehicle: { step: 8, target: 60, tips: ['Overcast light is best; avoid strong reflections. Stand 2 to 3 m away so the whole vehicle fits.', 'Start at the front. Walk all the way round, then once more holding the phone high.'] },
   scene: { step: 8, target: 60, tips: ['Stand in one place and turn slowly, then move a step and repeat; or walk round the outside.', 'Overlap each photo by most of the last one.'] },
@@ -107,7 +108,7 @@ function ring() {
   const c = $('ring').getContext('2d'), W = 232, cx = W / 2, cov = coverage(frames);
   c.clearRect(0, 0, W, W); c.fillStyle = '#0007'; c.beginPath(); c.arc(cx, cx, cx, 0, 7); c.fill();
   [[0, 100, 22], [1, 66, 18]].forEach(([r, rad, wd]) => cov.rings[r].forEach((n, i) => { c.strokeStyle = n ? '#4cc38a' : '#ffffff33'; c.lineWidth = wd; c.beginPath(); c.arc(cx, cx, rad, (i * 10 - 90) * Math.PI / 180, ((i + 1) * 10 - 91) * Math.PI / 180); c.stroke(); }));
-  if (base != null && orient) { const a = (rel(orient.heading, base) - 90) * Math.PI / 180; c.fillStyle = '#ff7a2e'; c.beginPath(); c.arc(cx + 100 * Math.cos(a), cx + 100 * Math.sin(a), 12, 0, 7); c.fill(); }
+  if (base != null && orient) { const a = (rel(orient.heading, base) - 90) * Math.PI / 180, rr = ringOf(orient.pitch) ? 66 : 100; c.fillStyle = '#ff7a2e'; c.beginPath(); c.arc(cx + rr * Math.cos(a), cx + rr * Math.sin(a), 12, 0, 7); c.fill(); }   // the dot sits on the ring the phone is filling now
   c.fillStyle = '#fff'; c.font = 'bold 26px sans-serif'; c.textAlign = 'center'; c.fillText(frames.length, cx, cx + 9);
   return cov;
 }
@@ -141,10 +142,10 @@ function loop() {
   if ($('shoot').hidden) return;
   const m = MODES[$('mode').value], cov = ring();
   const r = orient && base != null ? rel(orient.heading, base) : null;
-  $('hud').innerHTML = `${frames.length} photos · round ${Math.round(cov.level * 100)}%, from above ${Math.round(cov.high * 100)}%` + (orient ? ` · ${orient.pitch > 0 ? 'up' : 'down'} ${Math.abs(Math.round(orient.pitch))}°` : ' · no compass on this device: walk round at an even pace, one photo every 1.5 s');
+  $('hud').innerHTML = `${frames.length} photos · round ${Math.round(cov.level * 100)}%, from above ${Math.round(cov.high * 100)}%` + (orient ? ` · ${orient.pitch > 0 ? 'up' : 'down'} ${Math.abs(Math.round(orient.pitch))}°` + (ringOf(orient.pitch) ? ' (inner circle)' : ' (outer circle)') : ' · no compass on this device: walk round at an even pace, one photo every 1.5 s');
   if (!frames.length) $('tip').textContent = 'Stand in front, then tap the orange button to start';
-  else if (cov.level < 0.9) $('tip').textContent = 'Walk slowly round at chest height';
-  else if (cov.high < 0.6) $('tip').textContent = 'Now go round again holding the phone higher, pointing down a little';
+  else if (cov.level < 0.9) $('tip').textContent = orient && ringOf(orient.pitch) ? 'Hold the phone level for the outer circle' : 'Walk slowly round at chest height';
+  else if (cov.high < 0.6) $('tip').textContent = orient && ringOf(orient.pitch) ? 'Good: walk round again like this for the inner circle' : 'Now go round again holding the phone up high, tilted down at least 20°';
   else $('tip').textContent = 'That is enough. Tap Build the 3D model';
   if (auto && frames.length && orient && compass && performance.now() - steadyAt > 250 && wanted(frames, r, orient.pitch, m.step)) take('auto');
   if (auto && frames.length && !compass && performance.now() - (loop.t || 0) > 1500) { loop.t = performance.now(); take('auto'); }   // no compass (desktop): one every 1.5 s

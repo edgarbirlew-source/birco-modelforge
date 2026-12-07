@@ -21,6 +21,10 @@ test('orbit maths: phone aim, angle round the subject, coverage, auto shutter, v
   const frames = Array.from({ length: 36 }, (_, i) => ({ rel: i * 10, pitch: 0, sharp: 100 + i }));
   assert.equal(coverage(frames).level, 1); assert.equal(coverage(frames).high, 0);
   assert.equal(wanted(frames, 5, 0, 10), false); assert.equal(wanted(frames, 5, -40, 10), true, 'the high ring is still empty');
+  const holed = [{ rel: 8, pitch: 0 }, { rel: 21, pitch: 0 }];   // the 10-20 segment was skipped (a blurry frame)
+  assert.equal(wanted(holed, 15, 0, 10), true, 'walking back fills a grey segment between two photos less than a step apart');
+  assert.equal(wanted(holed, 9, 0, 10), false, 'but never repeats a photo that already fills its segment');
+  assert.equal(wanted(holed, 20.5, 0, 10), false, 'or sits right beside one');
   assert.deepEqual(pickViews(frames), { front: 35, right: 11, back: 20, left: 29 }, 'sharpest frame within 25 deg of each view');
   assert.deepEqual(Object.keys(pickViews([{ pitch: 0 }, { pitch: 0 }, { pitch: 0 }, { pitch: 0 }])).sort(), ['back', 'front', 'left', 'right'], 'no compass: spread evenly');
 });
