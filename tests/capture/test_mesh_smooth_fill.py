@@ -64,6 +64,9 @@ assert (inner < 0.0065).all(), 'strap not shrunk or eaten (worst %.1f mm from it
 d0, d1 = np.ptp(V0[:n], 0), np.ptp(Vo, 0)
 assert (np.abs(d1 - d0) / d0 < 0.04).all(), 'size kept: %s vs %s' % (d0, d1)
 assert rep['smoothing']['moved_mm_p99'] < 3.0, 'nothing moved far'
+assert rep['roughness_mm']['after'] < 0.5 * rep['roughness_mm']['before'], 'clearly smoother: %s' % rep['roughness_mm']
+import json; gl = json.loads(open(D + '/out.glb', 'rb').read()[20:20 + int.from_bytes(open(D + '/out.glb', 'rb').read()[12:16], 'little')])
+assert gl['materials'][0]['doubleSided'] is True, 'both sides of the skin show (no see-through from inside)'
 lum = Co @ [0.2126, 0.7152, 0.0722]
 assert (lum > 0.85).sum() == 0, 'white flecks gone'
 assert np.abs(np.linalg.norm(No, axis=1) - 1).max() < 1e-3
