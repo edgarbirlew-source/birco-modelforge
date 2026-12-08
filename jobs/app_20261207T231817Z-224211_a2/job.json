@@ -1,0 +1,8 @@
+{
+ "id": "app_20261207T231817Z-224211_a2",
+ "model": "colmap_mvs",
+ "device": "gpu",
+ "gpu_attempt": 1,
+ "private": true,
+ "source": "Private ModelForge capture build (details kept in the app only)."
+}
