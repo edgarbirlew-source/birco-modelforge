@@ -12,7 +12,7 @@
 import { approvable } from './review-gate.mjs';
 import { randomBytes, createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir, readdir, stat, rename, copyFile, unlink } from 'node:fs/promises';
-import { createReadStream, createWriteStream } from 'node:fs';
+import { createReadStream, createWriteStream, existsSync } from 'node:fs';
 import { pipeline } from 'node:stream/promises';
 import { join, extname } from 'node:path';
 import { GEN_DIR, ID, readJob, saveJob, publicJob, publicReview } from './gen.mjs';
@@ -25,7 +25,7 @@ const REPO = process.env.MF_GITHUB_REPO || 'edgarbirlew-source/birco-modelforge'
 const WORKFLOW = 'app-builds.yml';
 const MAX_PHOTOS = 16, MAX_FINE = 200, PHOTO_SIDE = 1280, MAX_GLB = 80 * 1024 * 1024;
 const PHOTO = { '.jpg': 'jpg', '.jpeg': 'jpg', '.png': 'png', '.webp': 'webp' };
-export const EXTRA_FILE = /^(model_rigged\.glb|material\.json|mat_(basecolor|normal|roughness|metallic|ao|height|orm)_(1k|2k|4k)\.png)$/;
+export const EXTRA_FILE = /^(model_rigged\.glb|model_raw\.glb|material\.json|mat_(basecolor|normal|roughness|metallic|ao|height|orm)_(1k|2k|4k)\.png)$/;
 export const GPU = { est: '0.05 to 0.40', cap: 100 }; // owner-approved RunPod GPU, $100/month cap (Edgar raised it from $40 on 2026-11-30)
 
 /* ---------- reading the instruction ---------- */
@@ -149,11 +149,11 @@ async function gpuJobs() {
   const out = []; for (const id of ids.sort().reverse()) { try { const j = await readJob(id); if (j.route === 'gpu') out.push(j); } catch {} }
   return out;
 }
-async function dispatch() { // start the builder at once when the owner has given ModelForge a GitHub token; otherwise the hourly run picks it up
+async function dispatch(inputs) { // start the builder at once when the owner has given ModelForge a GitHub token; otherwise the hourly run picks it up
   const tok = process.env.MF_GITHUB_TOKEN; if (!tok) return false;
   try {
     const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${WORKFLOW}/dispatches`, { method: 'POST',
-      headers: { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json', 'User-Agent': 'modelforge-app' }, body: JSON.stringify({ ref: 'main' }) });
+      headers: { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json', 'User-Agent': 'modelforge-app' }, body: JSON.stringify({ ref: 'main', ...(inputs ? { inputs } : {}) }) });
     return r.status === 204;
   } catch { return false; }
 }
@@ -463,7 +463,7 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
     }
     if (p === '/api/inbox/builds/model' && req.method === 'GET') {
       const id = url.searchParams.get('id') || ''; if (!ID.test(id)) return send(res, 404, 'Not found');
-      const f = join(GEN_DIR, id, 'model.glb');
+      const f = join(GEN_DIR, id, url.searchParams.get('f') === 'model_raw.glb' ? 'model_raw.glb' : 'model.glb');   // the raw scan, for smoothing again
       try { const st = await stat(f); res.writeHead(200, { ...security, 'Content-Type': 'model/gltf-binary', 'Content-Length': st.size }); return await pipeline(createReadStream(f), res); }
       catch { if (!res.headersSent) return send(res, 404, 'Not found'); return; }
     }
@@ -552,6 +552,15 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
         job.material = { ...(job.material || {}), maps: Object.keys(job.files).filter(n => /^mat_/.test(n)).sort(), checks: (Array.isArray(b.material.checks) ? b.material.checks : []).slice(0, 20).map(c => ({ name: clean(c.name, 80), pass: c.pass == null ? null : !!c.pass, detail: clean(c.detail) })) };
         (job.log ||= []).push({ at: now(), text: `Material maps received (${job.material.maps.length} files)` });
       }
+      if (b.smoothed && job.type === 'photogrammetry') {   // the scan finishing step (tools/app_builds.mjs smoothGlb)
+        const r = b.smoothed.report || {}, num = v => (isFinite(+v) ? +v : null);
+        job.smoothed = b.smoothed.ok ? { ok: true, at: now(), raw: job.files?.['model_raw.glb'] ? 'model_raw.glb' : null, sha256: job.sha256,
+          crumbs: num(r.crumbs_removed?.pieces), gaps: num(r.gaps_filled?.gaps), left_open: num(r.gaps_filled?.left_open), passes: num(r.smoothing?.passes),
+          moved_mm: num(r.smoothing?.moved_mm_median), moved_mm_p99: num(r.smoothing?.moved_mm_p99), flecks: num(r.colour_flecks_fixed),
+          open_edges: r.open_edges ? [num(r.open_edges.before), num(r.open_edges.after)] : null } : { ok: false, at: now(), error: clean(b.smoothed.error, 300) };
+        job.step = job.smoothed.ok ? 'Ready: smoothed and gaps filled. Open it in the Workbench.' : 'Not complete: the smoothing and gap-filling step failed (' + job.smoothed.error + '). Tap "Smooth and fill gaps" to try again.';
+        (job.log ||= []).push({ at: now(), text: job.smoothed.ok ? `Smoothed and gap-filled: ${job.smoothed.gaps} gaps filled, ${job.smoothed.crumbs} loose crumbs removed, ${job.smoothed.flecks} colour flecks fixed, surface moved ${job.smoothed.moved_mm} mm on average` : 'Smoothing failed: ' + job.smoothed.error });
+      }
       job.decision = null; // a new rigged copy or new maps need a new decision
       await saveJob(job); return json(res, 200, { ok: true });
     }
@@ -585,8 +594,11 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
       // a fine capture build measured from the printed size sheet: width x height x depth in metres (capture_mesh.py)
       const ms = String(url.searchParams.get('measured') || '').split(',').map(Number);
       if (ms.length === 3 && ms.every(v => v > 0 && v < 100)) job.size = { width_m: +ms[0].toFixed(3), height_m: +ms[1].toFixed(3), length_m: +Math.max(ms[0], ms[2]).toFixed(3), basis: 'measured from the printed size sheet in the photos', measured: true, applied: false };
+      const again = url.searchParams.get('keep') === '1';
       job.step = 'Ready. Open it in the Workbench.';
-      (job.log ||= []).push({ at: now(), text: 'Model received' + (job.cost != null ? ` (GPU cost about $${job.cost})` : '') });
+      if (job.type === 'photogrammetry' && !again) { await unlink(join(GEN_DIR, id, 'model_raw.glb')).catch(() => {}); if (job.files) delete job.files['model_raw.glb']; }   // a new scan: the old raw copy is not its raw
+      if (job.type === 'photogrammetry') { job.smoothed = null; job.step = 'Model received; smoothing it and filling small gaps (a few minutes)…'; }   // complete only once smoothed (meta)
+      (job.log ||= []).push({ at: now(), text: again ? 'Smoothed copy received' : 'Model received' + (job.cost != null ? ` (GPU cost about $${job.cost})` : '') });
       await saveJob(job); console.log('mf-build-done ' + JSON.stringify({ id, bytes: job.bytes, cost: job.cost }));
       return json(res, 200, { ok: true });
     }
@@ -611,10 +623,33 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
     if (job.route !== 'gpu' || job.status !== 'succeeded') return json(res, 409, { error: 'Only a finished build can be approved or denied.' });
     const hash = job.rigged?.sha256 || job.sha256 || null;
     if (!hash || b.sha256 !== hash) return json(res, 409, { error: 'This build changed since the page loaded. Reload Models before deciding.' });
+    if (b.decision === 'approve' && job.type === 'photogrammetry' && !(job.smoothed?.ok && job.smoothed.sha256 === job.sha256))
+      return json(res, 409, { error: 'Not complete yet: this scan has not been smoothed and gap-filled. Tap "Smooth and fill gaps" on Uploads first.' });
     if (b.decision === 'approve') { const a = approvable(publicReview(job.review), hash); if (!a.ok) return json(res, 409, { error: a.error, gate: a.status }); }   // 2026-12-04 gate
     job.decision = { decision: b.decision, at: now(), sha256: hash, file: job.rigged?.sha256 ? 'model_rigged.glb' : 'model.glb' };
     (job.log ||= []).push({ at: now(), text: (b.decision === 'approve' ? 'Approved' : 'Denied') + ' by the owner' });
     await saveJob(job); return json(res, 200, { ok: true, decision: job.decision });
+  }
+  // Scan finishing on demand (2026-12-08): smooth + fill gaps on a finished Fine build again, from its raw scan, on the
+  // build runner's CPU (no GPU, no cost); and Undo, which puts the raw scan back (the build is then not complete).
+  if ((p === '/api/builds/smooth' || p === '/api/builds/unsmooth') && req.method === 'POST') {
+    const id = url.searchParams.get('id') || ''; if (!ID.test(id)) return json(res, 404, { error: 'not found' });
+    let job; try { job = await readJob(id); } catch { return json(res, 404, { error: 'not found' }); }
+    if (job.route !== 'gpu' || job.type !== 'photogrammetry' || job.status !== 'succeeded') return json(res, 409, { error: 'only a finished Fine build can be smoothed' });
+    if (p === '/api/builds/unsmooth') {
+      const raw = join(GEN_DIR, id, 'model_raw.glb'); if (!existsSync(raw)) return json(res, 409, { error: 'no raw scan kept for this build' });
+      await copyFile(raw, join(GEN_DIR, id, 'model.glb'));
+      const buf = await readFile(raw); job.bytes = buf.length; job.sha256 = sha256(buf); job.decision = null;
+      job.smoothed = { ok: false, at: now(), undone: true, error: 'undone by the owner' };
+      job.step = 'Raw scan put back (not smoothed, so not complete). Tap "Smooth and fill gaps" to smooth it again.';
+      (job.log ||= []).push({ at: now(), text: 'Smoothing undone by the owner: raw scan put back' }); await saveJob(job);
+      return json(res, 200, { ok: true, job: publicJob(job) });
+    }
+    const started = await dispatch({ smooth: id });
+    if (!started) return json(res, 503, { error: 'The builder could not be started from the app. It needs the GitHub token in the app settings.' });
+    job.smoothed = { ok: false, at: now(), running: true }; job.step = 'Smoothing it and filling small gaps on the build computer (free, a few minutes)…';
+    (job.log ||= []).push({ at: now(), text: 'Smoothing and gap-filling started by the owner' }); await saveJob(job);
+    return json(res, 200, { ok: true, job: publicJob(job) });
   }
   if (p === '/api/builds/retry' && req.method === 'POST') {
     const id = url.searchParams.get('id') || ''; if (!ID.test(id)) return json(res, 404, { error: 'not found' });

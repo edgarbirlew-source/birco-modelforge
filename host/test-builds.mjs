@@ -242,6 +242,39 @@ try {
   assert.equal(fj.instruction, 'make pink right croc slide'); assert.ok(!existsSync(join(fdir, 'model_rigged.glb')), 'old rigged copy removed');
   res = await fetch(base + '/api/builds/retry?id=' + fid, { method: 'POST', headers: H }); assert.equal(res.status, 409, 'not twice while it is queued');
   console.log('ok a finished Fine build can be built again, as another kind');
+  // 2026-12-08 scan finishing: a Fine build is complete only once smoothed and gap-filled (tools/app_builds.mjs smoothGlb);
+  // the raw scan is kept as model_raw.glb for smoothing again or Undo; Approve waits for it
+  const sid = '20261208T120000Z-def456', sdir = join(tmp, 'gen', sid); mkdirSync(sdir, { recursive: true });
+  writeFileSync(join(sdir, 'job.json'), JSON.stringify({ id: sid, route: 'gpu', type: 'photogrammetry', name: 'Slide', kind: 'object', private: true, mode: 'object',
+    capture: { session: null, frames: 72, fine: true }, status: 'building', attempt: 1, created: new Date().toISOString(), inputs: [], images: [], log: [] }));
+  res = await fetch(base + '/api/builds/smooth?id=' + sid, { method: 'POST', headers: H }); assert.equal(res.status, 409, 'only a finished Fine build');
+  const smoothGlb = Buffer.concat([glb, Buffer.from('smooth')]);
+  res = await fetch(base + `/api/inbox/builds/result${K}&id=${sid}&cost=0.2`, { method: 'POST', body: smoothGlb }); assert.equal(res.status, 200);
+  let sj = (await (await fetch(base + '/api/builds', { headers: { cookie } })).json()).builds.find(x => x.id === sid);
+  assert.equal(sj.status, 'succeeded'); assert.equal(sj.smoothed, null); assert.match(sj.step, /smoothing/);
+  res = await fetch(base + '/api/builds/decision', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify({ id: sid, decision: 'approve', sha256: sj.sha256 }) });
+  assert.equal(res.status, 409); assert.match((await res.json()).error, /not been smoothed/, 'no Approve before smoothing');
+  res = await fetch(base + `/api/inbox/builds/file${K}&id=${sid}&f=model_raw.glb`, { method: 'POST', body: glb }); assert.equal(res.status, 200);
+  res = await fetch(base + `/api/inbox/builds/meta${K}&id=${sid}`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ smoothed: { ok: true, report: { crumbs_removed: { pieces: 3 }, gaps_filled: { gaps: 7, left_open: 1 }, smoothing: { passes: 12, moved_mm_median: 0.4, moved_mm_p99: 1.1 }, colour_flecks_fixed: 210, open_edges: { before: 900, after: 300 } } } }) });
+  assert.equal(res.status, 200);
+  sj = (await (await fetch(base + '/api/builds', { headers: { cookie } })).json()).builds.find(x => x.id === sid);
+  assert.ok(sj.smoothed.ok && sj.smoothed.current, 'complete'); assert.equal(sj.smoothed.gaps, 7); assert.equal(sj.smoothed.flecks, 210); assert.match(sj.step, /^Ready: smoothed/);
+  assert.ok(Buffer.from(await (await fetch(base + sj.smoothed.raw, { headers: { cookie } })).arrayBuffer()).equals(glb), 'raw scan served');
+  assert.ok(Buffer.from(await (await fetch(base + `/api/inbox/builds/model${K}&id=${sid}&f=model_raw.glb`)).arrayBuffer()).equals(glb), 'builder fetches the raw scan to smooth again');
+  assert.ok(Buffer.from(await (await fetch(base + `/api/inbox/builds/model${K}&id=${sid}`)).arrayBuffer()).equals(smoothGlb), 'model.glb is the smoothed one');
+  res = await fetch(base + '/api/builds/smooth?id=' + sid, { method: 'POST', headers: H }); assert.equal(res.status, 503, 'needs the GitHub token to start the runner');
+  res = await fetch(base + '/api/builds/unsmooth?id=' + sid, { method: 'POST' }); assert.equal(res.status, 401, 'owner only');
+  res = await fetch(base + '/api/builds/unsmooth?id=' + sid, { method: 'POST', headers: H }); d = await res.json(); assert.equal(res.status, 200, JSON.stringify(d));
+  assert.ok(!d.job.smoothed.current && d.job.smoothed.undone); assert.ok(readFileSync(join(sdir, 'model.glb')).equals(glb), 'raw scan put back');
+  res = await fetch(base + `/api/inbox/builds/result${K}&id=${sid}&keep=1`, { method: 'POST', body: smoothGlb }); assert.equal(res.status, 200);
+  assert.ok(existsSync(join(sdir, 'model_raw.glb')), 'smoothing again keeps the raw scan');
+  res = await fetch(base + `/api/inbox/builds/result${K}&id=${sid}`, { method: 'POST', body: smoothGlb }); assert.equal(res.status, 200);
+  assert.ok(!existsSync(join(sdir, 'model_raw.glb')), 'a new GPU result drops the old raw scan');
+  res = await fetch(base + `/api/inbox/builds/meta${K}&id=${sid}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ smoothed: { ok: false, error: 'boom' } }) });
+  sj = (await (await fetch(base + '/api/builds', { headers: { cookie } })).json()).builds.find(x => x.id === sid);
+  assert.ok(!sj.smoothed.current); assert.match(sj.step, /^Not complete/);
+  console.log('ok a Fine build is complete only once smoothed; raw kept, smooth again, undo');
   // words alone through the app: shows at once as preparing, then queued with the drawn views
   d = await (await fetch(base + '/api/builds/read?text=' + encodeURIComponent('make a 1969 Boss 429 Mustang'), { headers: { cookie } })).json();
   assert.equal(d.words.by, 'Gemini');

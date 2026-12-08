@@ -11,6 +11,8 @@
 //   node tools/app_builds.mjs resend  WORK GJ           MF_RESEND=id,id re-sends finished GPU results kept on mf-gen-jobs that
 //                                                       never reached the app (app down at send time). No GPU, no cost
 //   node tools/app_builds.mjs rig     WORK GJ RUN       MF_RIG_IDS=id:quadruped,id:flyer rigs builds made before (CPU, no cost)
+//   node tools/app_builds.mjs smooth  WORK           MF_SMOOTH=id,id smooths + gap-fills finished Fine builds again from
+//                                                       their raw scan (engine/gen3d/mesh_smooth_fill.py, CPU, no cost)
 //   node tools/app_builds.mjs repreview WORK GJ         re-run derive_pbr.py on existing albedos (CPU, no GPU) and send the
 //                                                       cleaned preview sphere to the app. MF_IDS=id,id limits the set.
 //
@@ -18,8 +20,9 @@
 // quadruped, flyer or auto: rig the finished model on the runner's CPU with host/rig.mjs, no cost) and MF_MATERIAL
 // ("2k, 0.6 m": make a tiling PBR material master instead of a model; GPU base colour + engine/materials/derive_pbr.py).
 // Every GPU job, material or model, passes the same monthly cap check in prepare.
-import { execFileSync } from 'node:child_process';
-import { mkdir, writeFile, readFile, readdir, cp, stat } from 'node:fs/promises';
+import { execFileSync, execFile } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { mkdir, writeFile, readFile, readdir, cp, stat, mkdtemp, rm } from 'node:fs/promises';
 import { existsSync, appendFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -221,12 +224,16 @@ async function finishOne(b, name, src) {
     await status(b.id, { status: 'failed', cost, error: 'The GPU builder did not finish: ' + String(meta.error || 'no model came back').slice(0, 250) + (cost ? ` (cost about $${cost.toFixed(2)})` : '') });
     return false;
   }
-  let glb = await readFile(file), scaled = 0;
+  let glb = await readFile(file), scaled = 0, smooth = null;
+  // Scan finishing, every Fine build (Edgar 2026-12-08: "This needs to happen every time before the product is complete")
+  if (b.type === 'photogrammetry') smooth = await smoothGlb(glb).catch(e => ({ error: e.message }));
+  const raw = glb; if (smooth?.glb) glb = smooth.glb;
   if (meta.scale_by === 'marker') console.log(b.id, 'true size from the printed size sheet', JSON.stringify(meta.capture_mesh?.dims || null));
   else if (b.size?.length_m || b.size?.height_m) { const r = scaleGlb(glb, b.size); if (r) { glb = r.glb; scaled = 1; console.log(b.id, 'scaled by ' + r.by + ' x' + r.scale.toFixed(3), 'size m', r.size.map(v => v.toFixed(2)).join(' x '), r.lying ? 'WARNING: wider than tall' : ''); } }
   if (!b.private) { await mkdir(join(keep, 'out_gpu'), { recursive: true }); await writeFile(join(keep, 'out_gpu', 'app_model.glb'), glb); }
   await app(`/api/inbox/builds/result?id=${encodeURIComponent(b.id)}&scaled=${scaled}${cost != null ? '&cost=' + cost : ''}${meta.scale_by === 'marker' && meta.capture_mesh?.dims ? '&measured=' + meta.capture_mesh.dims.join(',') : ''}`, { method: 'POST', headers: { 'Content-Type': 'model/gltf-binary' }, body: glb });
   console.log(b.id, 'model sent to the app', glb.length, 'bytes', textured(file) ? '(textured)' : '(shape only)');
+  if (smooth) await sendSmoothReport(b.id, raw, smooth);
   if (b.rig) await rigBuild(b, name, glb).catch(e => console.log(b.id, 'auto-rig failed:', e.message));
   return true;
 }
@@ -243,6 +250,56 @@ async function finish() {
   await writeFile(join(WORK, 'succeeded-ids.json'), JSON.stringify(succeeded, null, 1));
   if (lost) process.exitCode = 1;
 }
+// Scan finishing step (Edgar 2026-12-08 on the pink slide: "how do we smooth it out and fill the gaps?" and "This needs
+// to happen every time before the product is complete"). engine/gen3d/mesh_smooth_fill.py on this runner's CPU (numpy
+// + scipy, free): crumbs off, small gaps patched from their own edges (the side the object stood on stays open), Taubin
+// smoothing capped at 1.2% of the size, colour flecks fixed. The raw scan goes beside it as model_raw.glb, so it can be
+// done again or undone; the app counts a Fine build complete only once the report says it worked.
+const SMOOTH = resolve(new URL('../engine/gen3d/mesh_smooth_fill.py', import.meta.url).pathname);
+const run = (f, a, o) => new Promise((ok, no) => execFile(f, a, { timeout: 30 * 60e3, maxBuffer: 1 << 24, ...o }, (e, so, se) => e ? no(Object.assign(e, { stderr: String(se || '') })) : ok(String(so))));
+export async function smoothGlb(glb, py = process.env.PYTHON || 'python3') {
+  const dir = await mkdtemp(join(tmpdir(), 'mf-smooth-'));
+  try {
+    const a = join(dir, 'raw.glb'), o = join(dir, 'smooth.glb'), r = join(dir, 'report.json');
+    await writeFile(a, glb);
+    const go = () => run(py, [SMOOTH, a, o, '--report', r]);
+    try { await go(); }
+    catch (e) { if (!/No module named/.test(e.stderr)) throw new Error(('smoothing failed: ' + (e.stderr.trim().split('\n').pop() || e.message)).slice(0, 300));
+      await run(py, ['-m', 'pip', 'install', '-q', 'numpy', 'scipy']); await go(); }
+    const report = JSON.parse(await readFile(r, 'utf8'));
+    console.log('smoothed:', JSON.stringify(report));
+    return { glb: await readFile(o), report };
+  } finally { await rm(dir, { recursive: true, force: true }); }
+}
+// after model.glb (smoothed, or the raw scan when smoothing failed) reached the app: the raw copy, then the report
+async function sendSmoothReport(id, raw, smooth) {
+  const q = '?id=' + encodeURIComponent(id);
+  if (smooth.glb) await app('/api/inbox/builds/file' + q + '&f=model_raw.glb', { method: 'POST', headers: { 'Content-Type': 'model/gltf-binary' }, body: raw });
+  await app('/api/inbox/builds/meta' + q, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ smoothed: smooth.glb ? { ok: true, report: smooth.report } : { ok: false, error: smooth.error || 'smoothing failed' } }) });
+  console.log(id, smooth.glb ? 'smoothed and gap-filled (raw scan kept as model_raw.glb)' : 'NOT smoothed: ' + smooth.error);
+}
+// Smooth finished Fine builds again (workflow input smooth=id,id; the Uploads "Smooth and fill gaps" button). Always
+// from the raw scan when the app has one, so smoothing twice never compounds. No GPU, no cost.
+async function smoothMade() {
+  const ids = resendIds(process.env.MF_SMOOTH);
+  if (!ids.length) throw new Error('smooth input must list build ids');
+  let bad = 0;
+  for (const id of ids) {
+    try {
+      const q = '?id=' + encodeURIComponent(id);
+      let raw = await app('/api/inbox/builds/model' + q + '&f=model_raw.glb', {}, 2).then(r => r.arrayBuffer()).catch(() => null);
+      if (!raw) raw = await (await app('/api/inbox/builds/model' + q)).arrayBuffer();
+      raw = Buffer.from(raw);
+      const smooth = await smoothGlb(raw).catch(e => ({ error: e.message }));
+      if (smooth.glb) await app('/api/inbox/builds/result' + q + '&keep=1', { method: 'POST', headers: { 'Content-Type': 'model/gltf-binary' }, body: smooth.glb });
+      await sendSmoothReport(id, raw, smooth);
+      if (!smooth.glb) bad++;
+    } catch (e) { bad++; console.log(id, 'not smoothed:', e.message); }
+  }
+  if (bad) process.exitCode = 1;
+}
+
 // Re-send finished GPU results that never reached the app (workflow input resend=id,id). No GPU, no cost: the model
 // (or material base colour) is read from the copy the build run kept on mf-gen-jobs. GJ = mf-gen-jobs checkout.
 export function resendIds(v) { return [...new Set(String(v || '').split(/[,\s]+/).map(x => x.trim().replace(/^job-/, '')).filter(x => /^[\w-]+$/.test(x)))]; }
@@ -471,7 +528,7 @@ async function reviewDispatch() {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const run = { poll, prepare, finish, split, rig: rigMade, kit: kitMade, resend, 'review-dispatch': reviewDispatch, repreview }[cmd];
-  if (!run || !WORK) { console.error('usage: app_builds.mjs poll|prepare|finish|split|rig|kit|resend|review-dispatch|repreview WORK [GJ RUN [RUN_ID]]'); process.exit(2); }
-  await run();
+  const go = { poll, prepare, finish, split, rig: rigMade, kit: kitMade, resend, smooth: smoothMade, 'review-dispatch': reviewDispatch, repreview }[cmd];
+  if (!go || !WORK) { console.error('usage: app_builds.mjs poll|prepare|finish|split|rig|kit|resend|smooth|review-dispatch|repreview WORK [GJ RUN [RUN_ID]]'); process.exit(2); }
+  await go();
 }

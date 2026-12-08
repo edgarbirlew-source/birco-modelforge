@@ -56,3 +56,20 @@ Edgar: "build a finer version that uses every photo (true photogrammetry) plus a
 - **Privacy**: the fused points, depth maps and photos never leave the pod/runner; mf-gen-jobs keeps only the cost record.
 - Test: `python3 tests/capture/test_capture_mesh.py` (synthetic orbit + sheet: size within 0.5%, front and floor).
 - Next: texture bake from the photos instead of vertex colours.
+
+## Scan finishing: smoothing and gap filling (2026-12-08, every Fine build)
+
+Owner rule: a scan is not "complete" until it has been smoothed and its small gaps filled. `engine/gen3d/mesh_smooth_fill.py`
+(numpy + scipy, CPU, free) runs on the build runner right after every Fine build (`tools/app_builds.mjs` finishOne):
+
+1. loose crumbs (pieces under 2% of the main piece) are removed;
+2. every open loop narrower than 12% of the object's size is patched from its own edge points (rings shrunk to the
+   loop's centre, then relaxed into a smooth membrane, colours blended from the edge); the widest opening, the side the
+   object stood on that no photo saw, always stays open;
+3. Taubin smoothing (keeps volume, so a thin strap does not shrink), capped so 99.5% of points move under 1.2% of the size;
+4. colour flecks (floor or background colour caught at edges) take their neighbours' median colour, then a light blur.
+
+The raw scan is kept beside it as `model_raw.glb`. Uploads shows "Not complete" until the report arrives, and Approve
+is refused until the current model.glb is the smoothed one. Uploads buttons: **Smooth and fill gaps (free)** (workflow
+input `smooth`, always from the raw scan) and **Undo smoothing** (puts the raw scan back). Test:
+`tests/capture/test_mesh_smooth_fill.py`.
