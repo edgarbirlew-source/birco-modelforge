@@ -279,6 +279,7 @@ export async function createBuild({ instruction, uploads, faces, category, rig, 
    sheet (/capture/marker.html) found in the photos gives the true size and the floor (engine/gen3d/gpu/capture_mesh.py).
    Always private: the photos are of people, often the owner's children. `front` = the upload taken facing the subject. */
 export const FINE_MODES = ['person', 'object', 'vehicle', 'scene'];
+const SCAN_NAME = { object: 'Object scan', vehicle: 'Vehicle scan', scene: 'Place scan' };
 /* One fine build per set of photos (Emerie's scan, 2026-12-07: the request took ~78 s while 72 full-size photos were
    stood upright, the Capture button came back on, a second tap queued an identical $3 GPU build). The same photos sent
    again within 30 minutes, or while the first request is still running, get the first build back instead of a new one. */
@@ -288,6 +289,12 @@ async function createFineBuild(args) {
   for (const [k, v] of fineOnce) if (Date.now() - v.at > FINE_ONCE_MS) fineOnce.delete(k);
   const seen = key && fineOnce.get(key);
   if (seen) { const [code, out] = await seen.p; if (code === 200) return [200, { ...out, again: true }]; }
+  // The memory above is lost when the server restarts (a deploy at 14:39Z on 2026-12-08 cut the truck capture's first
+  // request, and the second tap made a second GPU build). Saved jobs remember: same capture session, under 30 minutes old, not failed.
+  const sess = args.capture && /^cap-[\w-]{4,40}$/.test(args.capture.session || '') ? args.capture.session : null;
+  if (sess) for (const j of (await gpuJobs()).slice(0, 40))
+    if (j.type === 'photogrammetry' && j.capture?.session === sess && j.status !== 'failed' && Date.now() - Date.parse(j.created) < FINE_ONCE_MS)
+      return [200, { ok: true, job: publicJob(j), skipped: 0, again: true }];
   const p = createFineBuildOnce(args); if (key) fineOnce.set(key, { at: Date.now(), p });
   const r = await p; if (r[0] !== 200 && key) fineOnce.delete(key);
   return r;
@@ -665,8 +672,11 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
         job.rig = null; job.instruction = String(job.instruction || '').replace(/^make a full-body avatar of /i, 'make ');
         if (job.folder === folderOf('People')) job.folder = null;
       }
+      if (job.mode === 'person' && md !== 'person' && /^(a )?person( avatar)?$/i.test(String(job.name || '').trim())) job.name = SCAN_NAME[md];   // a capture left on "A person" (Edgar's truck, 2026-12-08)
       job.mode = md;
     }
+    const nm = String(url.searchParams.get('name') || '').replace(/[^\w .,'()-]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (job.type === 'photogrammetry' && nm && nm !== job.name) { (job.log ||= []).push({ at: now(), text: `Renamed from ${job.name} to ${nm} by the owner` }); job.name = nm; }
     if (again) {   // the rigged copy and the owner's decision belonged to the old model
       await unlink(join(GEN_DIR, job.id, 'model_rigged.glb')).catch(() => {}); job.rigged = null; job.decision = null;
     }
