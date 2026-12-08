@@ -9,10 +9,13 @@ colours caught at the rim) and loose crumbs. This step works for any scanned obj
      no photo saw) stay open: nothing is invented there;
   3. smooths the surface with Taubin smoothing (keeps the volume, unlike plain averaging, so a strap does not shrink),
      then checks that no point moved more than `max_move` of the object's size (else it uses fewer passes);
-  4. cleans the colours: a vertex much lighter or darker than its neighbours (a fleck) takes their median colour, then
+  4. cleans the colours: a vertex much lighter or darker than its neighbours (a fleck) takes their median colour, over
+     several rounds so a patch of flecks shrinks from its edge inward, then
      a light blur evens out the speckle. Shape colours stay the photo colours.
+The GLB's material is double-sided (capture_mesh.write_glb): a scan is one skin with no thickness, so from inside or
+below a viewer that hides back faces would show you straight through it (Edgar's slide, 2026-12-08).
 Reads and writes GLB (the capture's vertex-colour mesh, any node transforms applied). Prints a JSON report.
-Run: python mesh_smooth_fill.py in.glb out.glb [--hole 0.06] [--passes 12]
+Run: python mesh_smooth_fill.py in.glb out.glb [--hole 0.12] [--passes 40]
 """
 import argparse, json, os, struct, sys
 import numpy as np
@@ -114,7 +117,7 @@ def ring_median(C, ptr, idx, k=12):
     return np.where(deg[:, None] > 0, med, C)
 
 
-def clean_colours(C, F, flecks=0.18, blur=2):
+def clean_colours(C, F, flecks=0.18, blur=2, rounds=5):
     """Flecks (a vertex far from its neighbours' median brightness) take the neighbours' median colour; then a light blur."""
     ptr, idx = neighbours(F, len(C))
     w = np.array([0.2126, 0.7152, 0.0722])
@@ -122,8 +125,16 @@ def clean_colours(C, F, flecks=0.18, blur=2):
     with warnings.catch_warnings():
         warnings.simplefilter('ignore', RuntimeWarning)
         med = ring_median(C, ptr, idx)
-    bad = (np.diff(ptr) > 0) & (np.abs(C @ w - med @ w) > flecks)
-    C = C.copy(); C[bad] = med[bad]
+    C = C.copy(); bad = np.zeros(len(C), bool)
+    for it in range(rounds):   # a patch of flecks shrinks from its edge inward, one ring per round
+        if it:
+            with warnings.catch_warnings():
+                warnings.simplefilter('ignore', RuntimeWarning)
+                med = ring_median(C, ptr, idx)
+        b = (np.diff(ptr) > 0) & (np.abs(C @ w - med @ w) > flecks)
+        if not b.any():
+            break
+        C[b] = med[b]; bad |= b
     for _ in range(blur):
         C = 0.5 * C + 0.5 * ring_mean(C, ptr, idx)
     return C, int(bad.sum())
@@ -250,7 +261,7 @@ def vertex_normals(V, F):
     return N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-12)
 
 
-def smooth_fill(V, F, C, hole=0.12, island=0.02, passes=12, max_move=0.012, log=print):
+def smooth_fill(V, F, C, hole=0.12, island=0.02, passes=40, max_move=0.012, log=print):
     """numpy + scipy only (no open3d), so it installs in seconds on any build runner."""
     rep = {'in': {'vertices': int(len(V)), 'triangles': int(len(F))}}
     nb0 = boundary_edges(F)
@@ -266,11 +277,14 @@ def smooth_fill(V, F, C, hole=0.12, island=0.02, passes=12, max_move=0.012, log=
     V, F, C, nfill, nleft = fill_gaps(V, F, C, max_span=hole * size, log=log)
     rep['gaps_filled'] = {'gaps': nfill, 'left_open': nleft, 'triangles_added': int(len(F) - nt0), 'max_gap_m': round(hole * size, 4)}
     # 3. smooth, but never move the surface more than max_move of the size (99.5% of points); else fewer passes
-    for n in (passes, passes // 2, passes // 4, 2, 1):
+    for n in (passes, passes * 3 // 4, passes // 2, passes // 4, 2, 1):
         S = taubin(V, F, max(1, n))
         mv = np.linalg.norm(S - V, axis=1)
         if np.percentile(mv, 99.5) <= max_move * size:
             break
+    ptr, idx = neighbours(F, len(V))
+    rough = lambda X: round(float(np.median(np.linalg.norm(ring_mean(X, ptr, idx) - X, axis=1))) * 1000, 3)   # bumpiness: distance to the neighbours' average
+    rep['roughness_mm'] = {'before': rough(V), 'after': rough(S)}
     rep['smoothing'] = {'passes': int(max(1, n)), 'moved_mm_median': round(float(np.median(mv)) * 1000, 2), 'moved_mm_p99': round(float(np.percentile(mv, 99)) * 1000, 2)}
     # 4. colours
     Co, fl = clean_colours(C, F)
@@ -291,7 +305,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('src'); ap.add_argument('dst')
     ap.add_argument('--hole', type=float, default=0.12, help='largest gap filled, as a fraction of the size (diagonal)')
-    ap.add_argument('--passes', type=int, default=12)
+    ap.add_argument('--passes', type=int, default=40)
     ap.add_argument('--report', default='')
     a = ap.parse_args()
     V, F, C = read_glb(a.src)

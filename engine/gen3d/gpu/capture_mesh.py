@@ -186,7 +186,7 @@ def write_glb(path, V, F, N=None, C=None, name='capture'):
     gl = {'asset': {'version': '2.0', 'generator': 'ModelForge capture_mesh.py'},
           'extensionsUsed': ['KHR_materials_unlit'], 'scene': 0, 'scenes': [{'nodes': [0]}],
           'nodes': [{'mesh': 0, 'name': name}],
-          'materials': [{'name': 'photo colours', 'pbrMetallicRoughness': {'baseColorFactor': [1, 1, 1, 1], 'metallicFactor': 0, 'roughnessFactor': 1},
+          'materials': [{'name': 'photo colours', 'doubleSided': True, 'pbrMetallicRoughness': {'baseColorFactor': [1, 1, 1, 1], 'metallicFactor': 0, 'roughnessFactor': 1},
                          'extensions': {'KHR_materials_unlit': {}}}],
           'meshes': [{'name': name, 'primitives': [{'attributes': attrs, 'indices': ind, 'material': 0, 'mode': 4}]}],
           'buffers': [{'byteLength': off}], 'bufferViews': views, 'accessors': accs}
