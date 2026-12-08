@@ -8,7 +8,7 @@ import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import jpeg from 'jpeg-js';
-import { aim, rel, gap, sharpness, coverage, wanted, pickViews } from './public/capture/capture-core.mjs';
+import { aim, rel, gap, sharpness, coverage, wanted, pickViews, ringAt, sweepRate, pace, missing, side, nearestGap, skipped, summary } from './public/capture/capture-core.mjs';
 import { gpuJob, keptJob } from '../tools/app_builds.mjs';
 
 test('orbit maths: phone aim, angle round the subject, coverage, auto shutter, view picking', () => {
@@ -27,6 +27,26 @@ test('orbit maths: phone aim, angle round the subject, coverage, auto shutter, v
   assert.equal(wanted(holed, 20.5, 0, 10), false, 'or sits right beside one');
   assert.deepEqual(pickViews(frames), { front: 35, right: 11, back: 20, left: 29 }, 'sharpest frame within 25 deg of each view');
   assert.deepEqual(Object.keys(pickViews([{ pitch: 0 }, { pitch: 0 }, { pitch: 0 }, { pitch: 0 }])).sort(), ['back', 'front', 'left', 'right'], 'no compass: spread evenly');
+});
+
+test('live guidance: pace, dead band, gaps in words, skipped angles, end-of-capture check (truck scan 2026-12-08)', () => {
+  assert.equal(ringAt(-21, 0), 0, 'just past -20 stays on the outer circle it was filling'); assert.equal(ringAt(-27, 0), 1); assert.equal(ringAt(-18, 1), 1); assert.equal(ringAt(-10, 1), 0); assert.equal(ringAt(-30), 1);
+  const walk = (degPerS) => Array.from({ length: 11 }, (_, i) => ({ t: i * 100, heading: (350 + degPerS * i / 10) % 360 }));
+  assert.ok(Math.abs(sweepRate(walk(10)) - 10) < 0.01, 'crosses 0 degrees cleanly'); assert.equal(pace(sweepRate(walk(10)), 10), 'good');
+  assert.equal(pace(sweepRate(walk(20)), 10), 'slow'); assert.equal(pace(sweepRate(walk(40)), 10), 'fast'); assert.equal(pace(5, 10, 0.4), 'slow', 'heavy blur alone says slow down');
+  const ring = new Array(36).fill(1); for (const i of [34, 35, 0, 1, 2, 18]) ring[i] = 0;
+  assert.deepEqual(missing(ring), [[340, 390], [180, 190]], 'a gap across the start stays one piece, biggest first');
+  assert.deepEqual(missing(new Array(36).fill(0)), [[0, 360]]); assert.equal(side(365), 'front'); assert.equal(side(100), 'right side'); assert.equal(side(225), 'back-left');
+  assert.equal(nearestGap(ring, 170, 1), 15); assert.equal(nearestGap(ring, 170, -1), -15, 'walking the other way: the same gap is behind'); assert.equal(nearestGap(new Array(36).fill(1), 0), null);
+  // the real truck capture: photo 11 landed 125 degrees round from photo 10 (frames 0-10 at chest height)
+  const truck = [[0, -19], [358, -20], [11, -24], [332, -22], [330, -20], [327, -20], [336, -20], [302, -20], [303, -20], [299, -19], [295, -20]].map(([rel, pitch]) => ({ rel, pitch, ring: 0 }));
+  assert.equal(skipped(truck, { rel: 170, pitch: -19, ring: 0 }, 8), 125); assert.equal(skipped(truck, { rel: 288, pitch: -19, ring: 0 }, 8), 0, 'the next step along is fine');
+  const s = summary(truck, 'vehicle', { blurry: 5, skips: 1 });
+  assert.equal(s.ready, false); assert.ok(s.items.some(i => /From above: 0%.*roof, hood and bed/.test(i.text)), 'tells a vehicle to go over the roof');
+  assert.ok(s.items.some(i => /Missing: .*back/.test(i.text))); assert.ok(s.items.some(i => /5 blurry/.test(i.text)));
+  const full = [...Array.from({ length: 45 }, (_, i) => ({ rel: i * 8, pitch: 0, ring: 0 })), ...Array.from({ length: 45 }, (_, i) => ({ rel: i * 8, pitch: -35, ring: 1 }))];
+  assert.equal(summary(full, 'vehicle').ready, true);
+  assert.equal(summary(full.map(f => ({ ...f, rel: NaN })), 'object').ready, false, 'no compass: cannot say it is complete');
 });
 
 test('private capture build: no photo to Claude, compass views, private everywhere downstream', async () => {
