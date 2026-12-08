@@ -310,7 +310,7 @@ def dense(job, meta, np, cv2, pycolmap, names, hold, img_dir, mask_dir, W, best_
     meta['no_depth'] = sorted(set(reg) - set(have)); reg = have
 
     # ---- 6. fusion: build photos only, then all photos ----
-    fo = pycolmap.StereoFusionOptions(); fo.mask_path = fmask; fo.min_num_pixels = int(job.get('fuse_min_pixels', 5 if job.get('capture_mode') else 3))
+    fo = pycolmap.StereoFusionOptions(); fo.mask_path = fmask; fo.min_num_pixels = int(job.get('fuse_min_pixels', 3))
     fo.max_reproj_error = float(job.get('fuse_reproj_px', 4.0)); fo.max_depth_error = float(job.get('fuse_depth_err', 0.02))
     fo.max_normal_error = float(job.get('fuse_normal_deg', 25)); fo.max_image_size = -1; fo.cache_size = 48
     fused = {}
