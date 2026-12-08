@@ -320,16 +320,17 @@ BAD_GPU = ('BAD_GPU_MACHINE', 'CUDA unknown error')
 
 
 def run_once_more_on_bad_gpu(jid, d):
-    """A material job whose pod's GPU would not start is tried once more on the secure cloud (2026-11-30: a community
-    RTX 3090 failed with 'CUDA unknown error'). The failed try costs cents and stays in gpu_attempts.jsonl, so the monthly
-    cap still counts it. Other models keep one paid attempt per job."""
+    """A job whose pod's GPU would not start is tried once more on the secure cloud (2026-11-30: a community RTX 3090
+    failed with 'CUDA unknown error' on a material job; 2026-12-08: two community RTX 4090s did the same to Edgar's truck
+    Fine build). The failed try costs cents and stays in gpu_attempts.jsonl, so the monthly cap still counts it. Only a
+    machine fault is retried; any other failure keeps one paid attempt per job."""
     run(jid, d)
     try:
         job = json.load(open(os.path.join(d, 'job.json')))
         meta = json.load(open(os.path.join(d, 'out_gpu', 'meta.json')))
     except (OSError, ValueError):
         return
-    if job.get('model') == 'material_sdxl' and meta.get('status') == 'failed' and any(k in (meta.get('error') or '') for k in BAD_GPU):
+    if meta.get('cloud') != 'SECURE' and meta.get('status') == 'failed' and any(k in (meta.get('error') or '') for k in BAD_GPU):
         print(jid, 'GPU did not start on that machine; trying once more on the secure cloud', flush=True)
         run(jid, d, cloud='SECURE')
 

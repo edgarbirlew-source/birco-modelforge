@@ -242,6 +242,23 @@ try {
   assert.equal(fj.instruction, 'make pink right croc slide'); assert.ok(!existsSync(join(fdir, 'model_rigged.glb')), 'old rigged copy removed');
   res = await fetch(base + '/api/builds/retry?id=' + fid, { method: 'POST', headers: H }); assert.equal(res.status, 409, 'not twice while it is queued');
   console.log('ok a finished Fine build can be built again, as another kind');
+  // 2026-12-08 (Edgar's truck): a failed Fine build left on "A person" is tried again as a vehicle, renamed, and a saved
+  // job with the same capture session stops a second build after a restart (the in-memory guard is gone then)
+  const tid = '20261208T143411Z-aaa111', tdir = join(tmp, 'gen', tid); mkdirSync(tdir, { recursive: true });
+  writeFileSync(join(tdir, 'job.json'), JSON.stringify({ id: tid, route: 'gpu', type: 'photogrammetry', name: 'Person Avatar', kind: 'character', private: true, mode: 'person',
+    instruction: 'make a full-body avatar of a person', folder: folderOf('People'), rig: 'humanoid',
+    capture: { session: 'cap-20261208142836-test', frames: 72, fine: true }, status: 'queued', attempt: 1, created: new Date().toISOString(), inputs: [], images: [], log: [] }));
+  res = await fetch(base + '/api/builds', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify({ instruction: 'make a full-body avatar of a person', fine: true,
+    uploads: ['nope.jpg'], private: true, capture: { session: 'cap-20261208142836-test', frames: 72 } }) }); d = await res.json();
+  assert.equal(res.status, 200, JSON.stringify(d)); assert.equal(d.job.id, tid, 'same capture session: the saved build comes back'); assert.ok(d.again);
+  const tj0 = JSON.parse(readFileSync(join(tdir, 'job.json'), 'utf8')); tj0.status = 'failed'; tj0.error = 'CUDA unknown error'; writeFileSync(join(tdir, 'job.json'), JSON.stringify(tj0));
+  res = await fetch(base + '/api/builds/retry?id=' + tid + '&mode=vehicle', { method: 'POST', headers: H }); assert.equal(res.status, 200);
+  let tj = JSON.parse(readFileSync(join(tdir, 'job.json'), 'utf8'));
+  assert.equal(tj.mode, 'vehicle'); assert.equal(tj.name, 'Vehicle scan', 'the generic avatar name goes'); assert.equal(tj.status, 'queued'); assert.equal(tj.rig, null);
+  tj.status = 'failed'; writeFileSync(join(tdir, 'job.json'), JSON.stringify(tj));
+  res = await fetch(base + '/api/builds/retry?id=' + tid + '&mode=vehicle&name=' + encodeURIComponent('My F-350 <b>'), { method: 'POST', headers: H }); assert.equal(res.status, 200);
+  tj = JSON.parse(readFileSync(join(tdir, 'job.json'), 'utf8')); assert.equal(tj.name, 'My F-350 b', 'owner name, cleaned');
+  console.log('ok a failed Fine build can be retried as another kind and renamed; one build per capture across restarts');
   // 2026-12-08 scan finishing: a Fine build is complete only once smoothed and gap-filled (tools/app_builds.mjs smoothGlb);
   // the raw scan is kept as model_raw.glb for smoothing again or Undo; Approve waits for it
   const sid = '20261208T120000Z-def456', sdir = join(tmp, 'gen', sid); mkdirSync(sdir, { recursive: true });
