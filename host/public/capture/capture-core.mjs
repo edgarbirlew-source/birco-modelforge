@@ -31,9 +31,10 @@ export function differ(a, b) { if (!a || !b || a.length !== b.length) return 255
 
 // Rings: the low/level ring (pitch above -20 deg) and the high ring (looking down on the subject).
 export const ringOf = pitch => (pitch < -20 ? 1 : 0);
+const rOf = f => (f.ring === 0 || f.ring === 1 ? f.ring : ringOf(f.pitch ?? 0));   // the ring stored when the photo was taken, else from its pitch
 export function coverage(frames, sectors = 36) {
   const rings = [new Array(sectors).fill(0), new Array(sectors).fill(0)];
-  for (const f of frames) if (Number.isFinite(f.rel)) rings[ringOf(f.pitch ?? 0)][Math.floor(f.rel / (360 / sectors)) % sectors]++;
+  for (const f of frames) if (Number.isFinite(f.rel)) rings[rOf(f)][Math.floor(f.rel / (360 / sectors)) % sectors]++;
   return { rings, level: rings[0].filter(Boolean).length / sectors, high: rings[1].filter(Boolean).length / sectors };
 }
 
@@ -41,8 +42,8 @@ export function coverage(frames, sectors = 36) {
 // (2026-12-07 fix) the segment it falls in is still grey: a blurry or repeated frame that was skipped used to leave a
 // gap between two photos less than a step apart, and walking back to it never filled it. A third of a step from any
 // photo in the ring is still required, so it never takes the same picture twice.
-export function wanted(frames, rel, pitch, step, sectors = 36) {
-  const r = ringOf(pitch), same = frames.filter(f => ringOf(f.pitch ?? 0) === r && Number.isFinite(f.rel));
+export function wanted(frames, rel, pitch, step, sectors = 36, ring = ringOf(pitch)) {
+  const r = ring, same = frames.filter(f => rOf(f) === r && Number.isFinite(f.rel));
   if (!same.some(f => gap(f.rel, rel) < step)) return true;
   const sec = a => Math.floor(a / (360 / sectors)) % sectors;
   return !same.some(f => sec(f.rel) === sec(rel)) && !same.some(f => gap(f.rel, rel) < step / 3);
@@ -55,8 +56,97 @@ export function pickViews(frames, tol = 25) {
   const n = frames.length, out = {};
   const pos = frames.map((f, i) => ({ ...f, i, at: Number.isFinite(f.rel) ? f.rel : (i / Math.max(1, n)) * 360 }));
   for (const [view, at] of Object.entries(VIEW_AT)) {
-    const near = pos.filter(f => ringOf(f.pitch ?? 0) === 0 && gap(f.at, at) <= tol);
+    const near = pos.filter(f => rOf(f) === 0 && gap(f.at, at) <= tol);
     if (near.length) out[view] = near.sort((a, b) => (b.sharp || 0) - (a.sharp || 0) || gap(a.at, at) - gap(b.at, at))[0].i;
   }
   return out;
+}
+
+// ---- Live guidance (2026-12-08, after the truck scan: 72 photos, roof/hood/bed holes, no warning while scanning) ----
+
+// Ring with a 5-degree dead band: the truck's first lap sat right on -20 degrees and its photos flipped between the two
+// circles. Near the line the phone stays on the circle it was already filling.
+export function ringAt(pitch, prev) {
+  if (prev === 0 && pitch > -25) return 0;
+  if (prev === 1 && pitch < -15) return 1;
+  return ringOf(pitch);
+}
+
+// Pace: how fast the camera's direction is sweeping round (degrees per second), from timed compass samples
+// [{t (ms), heading}], over the last `win` ms. Walking speed is what blurs and spaces out photos.
+export function sweepRate(samples, win = 800) {
+  if (samples.length < 2) return 0;
+  const end = samples[samples.length - 1].t, use = samples.filter(s => s.t >= end - win);
+  if (use.length < 2) return 0;
+  let turn = 0;
+  for (let i = 1; i < use.length; i++) { let d = use[i].heading - use[i - 1].heading; d = ((d + 540) % 360) - 180; turn += Math.abs(d); }
+  const dt = (use[use.length - 1].t - use[0].t) / 1000;
+  return dt > 0.05 ? turn / dt : 0;
+}
+// 'good' | 'slow' (slow down a little) | 'fast' (too fast: stop). A safe pace is about 1.5 photo steps a second:
+// the phone needs a moment to save each full-size photo, and anything quicker smears.
+export function pace(rate, step, blurRatio = 1) {
+  if (rate > step * 2.5) return 'fast';
+  if (rate > step * 1.5 || blurRatio < 0.45) return 'slow';   // blur alone only says slow down: a plain panel or the sky reads soft too
+  return 'good';
+}
+
+// Missing stretches of one ring, as [from, to] degree pairs (to may pass 360), largest first.
+export function missing(ringCounts, sectors = ringCounts.length) {
+  const size = 360 / sectors, out = [];
+  if (ringCounts.every(n => !n)) return [[0, 360]];
+  let start = ringCounts.findIndex(n => n);   // walk from a filled segment so a gap over 0 degrees stays in one piece
+  for (let k = 1, run = null; k <= sectors; k++) {
+    const i = (start + k) % sectors;
+    if (!ringCounts[i]) { if (run == null) run = start + k; }
+    else if (run != null) { out.push([(run % sectors) * size, (run % sectors) * size + (start + k - run) * size]); run = null; }
+  }
+  return out.sort((a, b) => (b[1] - b[0]) - (a[1] - a[0]));
+}
+// The part of the subject a direction from the start looks at (0 = where you started, the front).
+export function side(deg) {
+  const names = ['front', 'front-right', 'right side', 'back-right', 'back', 'back-left', 'left side', 'front-left'];
+  return names[Math.round((((deg % 360) + 360) % 360) / 45) % 8];
+}
+export function describeGap([a, b]) { const w = Math.round(b - a); return w >= 350 ? 'all the way round' : `${side(a + (b - a) / 2)} (${w}°)`; }
+
+// The nearest grey segment on the ring the phone is on, as a turn from where it points now: + = carry on in the
+// direction of travel, - = go back. null when the ring is full. `dir` is +1 or -1 (which way they are walking).
+export function nearestGap(ringCounts, at, dir = 1, sectors = ringCounts.length) {
+  const size = 360 / sectors; let best = null;
+  ringCounts.forEach((n, i) => { if (n) return; const mid = i * size + size / 2; let d = ((mid - at + 540) % 360) - 180;
+    if (Math.abs(d) <= size / 2) d = 0; if (best == null || Math.abs(d) < Math.abs(best)) best = d; });
+  return best == null ? null : best * (dir < 0 ? -1 : 1);
+}
+
+// A new photo that lands more than two steps from its neighbour in the same ring: the walker skipped past an angle.
+export function skipped(frames, f, step) {
+  const same = frames.filter(o => o !== f && rOf(o) === rOf(f) && Number.isFinite(o.rel));
+  if (!same.length || !Number.isFinite(f.rel)) return 0;
+  const last = same[same.length - 1], g = gap(last.rel, f.rel);
+  return g > step * 2.2 && !same.some(o => gap(o.rel, f.rel) <= step * 1.5) ? Math.round(g) : 0;
+}
+
+// What a capture needs before it is worth building, by kind. Vehicles need the roof, hood and bed from above.
+export const NEED = { person: { level: 0.9, high: 0.6 }, object: { level: 0.9, high: 0.75 }, vehicle: { level: 0.9, high: 0.8 }, scene: { level: 0.8, high: 0 } };
+
+// The end-of-capture check: what was covered, what was not, in words, and whether it is ready to build.
+export function summary(frames, mode = 'object', extra = {}) {
+  const cov = coverage(frames), need = NEED[mode] || NEED.object, items = [];
+  const hasCompass = frames.some(f => Number.isFinite(f.rel));
+  const lv = missing(cov.rings[0]).filter(g => g[1] - g[0] >= 10), hi = missing(cov.rings[1]).filter(g => g[1] - g[0] >= 10);
+  if (!hasCompass) items.push({ ok: false, text: 'This phone gave no compass readings, so ModelForge cannot tell which sides are covered. Check the photo strip: every side, and a lap from above.' });
+  else {
+    items.push(cov.level >= need.level ? { ok: true, text: `Around at chest height: ${Math.round(cov.level * 100)}% covered.` }
+      : { ok: false, text: `Around at chest height: ${Math.round(cov.level * 100)}%. Missing: ${lv.slice(0, 3).map(describeGap).join(', ')}.` });
+    if (need.high > 0) items.push(cov.high >= need.high ? { ok: true, text: `From above: ${Math.round(cov.high * 100)}% covered.` }
+      : { ok: false, text: `From above: ${Math.round(cov.high * 100)}%. ` + (cov.high === 0 ? 'No photos from above yet' : 'Missing: ' + hi.slice(0, 3).map(describeGap).join(', ')) + '. ' +
+        (mode === 'vehicle' ? 'Hold the phone over your head, higher than the roof, tilted down about 30°, and walk round again. Without this the roof, hood and bed come out with holes.' : 'Hold the phone up high, tilted down at least 20°, and walk round again.') });
+  }
+  if (extra.blurry > 3) items.push({ ok: false, text: `${extra.blurry} blurry frames were thrown away: you were moving fast. Slower is better.` });
+  if (extra.skips) items.push({ ok: false, text: `${extra.skips} time${extra.skips > 1 ? 's' : ''} the phone jumped past an angle (shown as grey on the circles).` });
+  const target = { person: 48, object: 48, vehicle: 72, scene: 60 }[mode] || 48;
+  if (frames.length < target) items.push({ ok: false, text: `${frames.length} photos. Aim for at least ${target} for a ${mode === 'person' ? 'person' : mode}.` });
+  const ready = hasCompass && cov.level >= need.level && cov.high >= need.high && frames.length >= Math.min(target, 24);
+  return { ready, items, level: cov.level, high: cov.high };
 }
