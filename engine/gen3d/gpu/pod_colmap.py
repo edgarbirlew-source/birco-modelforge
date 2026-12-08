@@ -310,7 +310,7 @@ def dense(job, meta, np, cv2, pycolmap, names, hold, img_dir, mask_dir, W, best_
     meta['no_depth'] = sorted(set(reg) - set(have)); reg = have
 
     # ---- 6. fusion: build photos only, then all photos ----
-    fo = pycolmap.StereoFusionOptions(); fo.mask_path = fmask; fo.min_num_pixels = 3
+    fo = pycolmap.StereoFusionOptions(); fo.mask_path = fmask; fo.min_num_pixels = int(job.get('fuse_min_pixels', 5 if job.get('capture_mode') else 3))
     fo.max_reproj_error = float(job.get('fuse_reproj_px', 4.0)); fo.max_depth_error = float(job.get('fuse_depth_err', 0.02))
     fo.max_normal_error = float(job.get('fuse_normal_deg', 25)); fo.max_image_size = -1; fo.cache_size = 48
     fused = {}
@@ -336,7 +336,7 @@ def dense(job, meta, np, cv2, pycolmap, names, hold, img_dir, mask_dir, W, best_
         P = np.stack([v['x'], v['y'], v['z']], 1).astype(np.float64)
         N = np.stack([v['nx'], v['ny'], v['nz']], 1).astype(np.float64) if 'nx' in v.dtype.names else np.zeros_like(P)
         C = np.stack([v['red'], v['green'], v['blue']], 1).astype(np.uint8)
-        capture_mesh.finish(urec, (P, N, C), job, meta, OUT + '/mesh.glb', log, img_dir=dn + '/images')
+        capture_mesh.finish(urec, (P, N, C), job, meta, OUT + '/mesh.glb', log, img_dir=dn + '/images', depth_dir=dn + '/stereo/depth_maps')
         return
     # the filtered depth maps themselves, cropped to each photo's cut-out box, float16, so fusion can be redone off the pod
     status('packing depth maps')

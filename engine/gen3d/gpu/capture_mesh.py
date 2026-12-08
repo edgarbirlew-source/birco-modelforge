@@ -5,8 +5,10 @@ pod_colmap.py solves the cameras from every capture photo and fuses PatchMatch d
      triangulates their corners with the solved cameras and fits them to the printed layout: true size, the floor and
      which way is up. No sheet: up comes from the phone (held upright all round the orbit) and the size is left to the
      app (typical height or length), reported as scale_by 'none'.
-  2. keeps only the subject: inside the orbit, above the floor, the cut-out masks for a person.
-  3. turns the points into a closed surface (Poisson), trims what the photos never saw, keeps the target triangle
+  2. keeps only the subject: drops points floating in front of what other photos saw (smeared edges), then keeps
+     what is inside the orbit, above the floor, and in the cut-out masks for a person.
+  3. turns the points into a closed surface (Poisson), trims what the photos never saw (low density, then anything
+     farther than a few point spacings from a measured point), keeps the target triangle
      count, and writes mesh.glb: metres, Y up, the subject's front (the photo the phone took facing it) toward +Z,
      standing on y = 0, centred, colours from the photos as vertex colours (unlit, so the photo light is not lit twice).
 It is sent inside the job archive (runpod_run.pack_raw) rather than as pod code, which travels in the pod's settings.
@@ -216,10 +218,66 @@ def frame(rec, job, sheets, log=print):
     return centre, np.array([x, up, z]), m_per_unit, C
 
 
-def finish(rec, ply_points, job, meta, out_path, log=print, img_dir=None):
-    """Points (P world, N, C uint8) of the fused capture -> mesh.glb. Fills meta['capture_mesh']."""
+def read_depth_map(path):
+    """COLMAP depth map (.bin: 'w&h&c&' header, float32, column-major) -> h x w array."""
+    with open(path, 'rb') as f:
+        hdr = b''
+        while hdr.count(b'&') < 3:
+            hdr += f.read(1)
+        w, h, c = map(int, hdr.split(b'&')[:3])
+        a = np.fromfile(f, np.float32)
+    return np.transpose(a.reshape((w, h, c), order='F'), (1, 0, 2))[:, :, 0]
+
+
+def free_space(P, rec, depth_dir, log=print, tol=0.02, min_bad=2):
+    """Points that float in air (2026-12-08, pink slide): where a rim meets the floor behind it, PatchMatch blends the
+    two depths and fusion keeps smeared sheets of points hanging off the edges ("curtains"). A real surface point is
+    never IN FRONT of what another photo saw through it (closer to that camera than its depth map, by more than tol);
+    a floating point is, in several photos. Returns the keep mask and a count per photo for the record."""
+    bad = np.zeros(len(P), np.int16); seen = 0
+    for im in rec.images.values():
+        f = os.path.join(depth_dir, im.name + '.geometric.bin')
+        if not os.path.exists(f):
+            continue
+        D = read_depth_map(f); h, w = D.shape; seen += 1
+        cam = rec.cameras[im.camera_id]; fx, fy, cx, cy = list(cam.params)[:4] if len(cam.params) >= 4 else (cam.params[0], cam.params[0], cam.params[1], cam.params[2])
+        sx, sy = w / cam.width, h / cam.height
+        R, t = cam_pose(im)
+        for a in range(0, len(P), 2_000_000):
+            X = P[a:a + 2_000_000] @ R.T + t; z = X[:, 2]
+            ok = z > 1e-9; zz = np.where(ok, z, 1.)
+            u = np.round((fx * X[:, 0] / zz + cx) * sx).astype(np.int64); v = np.round((fy * X[:, 1] / zz + cy) * sy).astype(np.int64)
+            ok &= (u >= 2) & (u < w - 2) & (v >= 2) & (v < h - 2)
+            d = np.zeros(len(X), np.float32); d[ok] = D[v[ok], u[ok]]
+            bad[a:a + 2_000_000] += (ok & (d > 0) & (z < d * (1 - tol))).astype(np.int16)
+    keep = bad < min_bad
+    log('free space: %d of %d points float in front of what other photos saw (%d depth maps), removed' % ((~keep).sum(), len(P), seen))
+    return keep, {'removed': int((~keep).sum()), 'points': int(len(P)), 'depth_maps': seen, 'tol': tol, 'min_bad': min_bad}
+
+
+def trim_far(mesh, pc, size, job, log=print):
+    """Deletes the surface Poisson invented: every vertex farther from the measured points than a few point spacings
+    (at least 0.5% of the subject's size; job 'trim_gap' overrides, in the mesh's units). Returns what it did."""
+    import open3d as o3d
+    sp = float(np.median(np.asarray(pc.compute_nearest_neighbor_distance())))
+    gap = float(job.get('trim_gap') or max(4.0 * sp, 0.005 * size))
+    vp = o3d.geometry.PointCloud(mesh.vertices)
+    d = np.asarray(vp.compute_point_cloud_distance(pc))
+    far = d > gap
+    n0 = len(mesh.triangles)
+    mesh.remove_vertices_by_mask(far)
+    log('trim: %d of %d vertices farther than %.4f from any point removed (%d -> %d triangles)' % (far.sum(), len(d), gap, n0, len(mesh.triangles)))
+    return {'gap': round(gap, 5), 'spacing': round(sp, 5), 'vertices_removed': int(far.sum()), 'vertices': int(len(d))}
+
+
+def finish(rec, ply_points, job, meta, out_path, log=print, img_dir=None, depth_dir=None):
+    """Points (P world, N, C uint8) of the fused capture -> mesh.glb. Fills meta['capture_mesh'].
+    depth_dir: COLMAP's stereo/depth_maps, for the free-space check (rec must be the undistorted workspace's)."""
     import open3d as o3d
     P, N, Cc = ply_points
+    if depth_dir and os.path.isdir(depth_dir) and job.get('free_space', True):
+        fk, meta['free_space'] = free_space(np.asarray(P, np.float64), rec, depth_dir, log, float(job.get('free_space_tol', 0.02)), int(job.get('free_space_min_bad', 2)))
+        P, N, Cc = P[fk], N[fk], Cc[fk]
     sheets = find_sheets(rec, img_dir, sorted(i.name for i in rec.images.values()), log) if img_dir else {'found': False}
     centre, Rm, mpu, cams = frame(rec, job, sheets, log)
     s = mpu or 1.0
@@ -252,9 +310,12 @@ def finish(rec, ply_points, job, meta, out_path, log=print, img_dir=None):
     depth = int(job.get('poisson_depth', 10))
     mesh, dens = o3d.geometry.TriangleMesh.create_from_point_cloud_poisson(pc, depth=depth, scale=1.05, linear_fit=False)
     dens = np.asarray(dens)
-    mesh.remove_vertices_by_mask(dens < np.quantile(dens, float(job.get('trim_quantile', 0.03))))
+    mesh.remove_vertices_by_mask(dens < np.quantile(dens, float(job.get('trim_quantile', 0.08))))
     bb = pc.get_axis_aligned_bounding_box(); pad = size * 0.01
     mesh = mesh.crop(o3d.geometry.AxisAlignedBoundingBox(bb.min_bound - pad, bb.max_bound + pad))
+    # 2026-12-08 (pink slide): Poisson closes the surface, so where no photo saw anything (the underside on the floor,
+    # inside a strap) it hangs long smeared sheets like curtains. Keep only surface close to measured points.
+    gap = trim_far(mesh, pc, size, job, log)
     tri_c, n_c, _ = mesh.cluster_connected_triangles(); tri_c = np.asarray(tri_c); n_c = np.asarray(n_c)
     if len(n_c):
         mesh.remove_triangles_by_mask(n_c[tri_c] < 0.05 * n_c.max()); mesh.remove_unreferenced_vertices()
@@ -268,7 +329,7 @@ def finish(rec, ply_points, job, meta, out_path, log=print, img_dir=None):
     write_glb(out_path, V, F, np.asarray(mesh.vertex_normals), col)
     dims = np.ptp(V, 0)
     meta['capture_mesh'] = {'triangles': int(len(F)), 'vertices': int(len(V)), 'dims': [round(float(d), 3) for d in dims],
-                            'units': 'm' if mpu else 'relative', 'poisson_depth': depth, 'points_used': int(len(pc.points))}
+                            'units': 'm' if mpu else 'relative', 'poisson_depth': depth, 'points_used': int(len(pc.points)), 'trim': gap}
     meta['scale_by'] = 'marker' if mpu else 'none'
     meta['size_sheets'] = {k: v for k, v in sheets.items() if k not in ('up', 'floor_point', 'units_per_m')}
     log('capture mesh: %d triangles, %.2f x %.2f x %.2f %s' % (len(F), dims[0], dims[1], dims[2], 'm' if mpu else 'units'))

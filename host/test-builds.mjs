@@ -227,6 +227,21 @@ try {
   res = await fetch(base + '/api/inbox/builds/create' + K, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ instruction: 'make a boy', match: 'build:../etc' }) });
   assert.equal(res.status, 400, 'bad ids are refused');
   console.log('ok retry and builder-queued builds');
+  // 2026-12-08 (pink slide): a finished Fine build can be built again from its kept photos, and its kind changed; a
+  // capture left on "A person" loses the avatar words, the People folder and the humanoid rig, and its old rigged copy
+  const fid = '20261207T231817Z-abc123', fdir = join(tmp, 'gen', fid); mkdirSync(fdir, { recursive: true });
+  writeFileSync(join(fdir, 'job.json'), JSON.stringify({ id: fid, route: 'gpu', type: 'photogrammetry', name: 'Pink Croc Slide', kind: 'object', private: true, mode: 'person',
+    instruction: 'make a full-body avatar of pink right croc slide', folder: folderOf('People'), rig: 'humanoid', rigged: { file: 'model_rigged.glb', clips: ['Idle'] },
+    capture: { session: null, frames: 72, fine: true }, status: 'succeeded', attempt: 1, created: new Date().toISOString(), inputs: [], images: [], log: [] }));
+  writeFileSync(join(fdir, 'model.glb'), glb); writeFileSync(join(fdir, 'model_rigged.glb'), glb);
+  d = await (await fetch(base + '/api/builds', { headers: { cookie } })).json(); assert.equal(d.builds.find(x => x.id === fid).mode, 'person', 'the kind shows on Uploads');
+  res = await fetch(base + '/api/builds/retry?id=' + fid + '&mode=object', { method: 'POST', headers: H }); d = await res.json();
+  assert.equal(res.status, 200, JSON.stringify(d)); assert.equal(d.job.status, 'queued');
+  const fj = JSON.parse(readFileSync(join(fdir, 'job.json'), 'utf8'));
+  assert.equal(fj.attempt, 2, 'a new paid attempt'); assert.equal(fj.mode, 'object'); assert.equal(fj.rig, null); assert.equal(fj.rigged, null); assert.equal(fj.folder, null);
+  assert.equal(fj.instruction, 'make pink right croc slide'); assert.ok(!existsSync(join(fdir, 'model_rigged.glb')), 'old rigged copy removed');
+  res = await fetch(base + '/api/builds/retry?id=' + fid, { method: 'POST', headers: H }); assert.equal(res.status, 409, 'not twice while it is queued');
+  console.log('ok a finished Fine build can be built again, as another kind');
   // words alone through the app: shows at once as preparing, then queued with the drawn views
   d = await (await fetch(base + '/api/builds/read?text=' + encodeURIComponent('make a 1969 Boss 429 Mustang'), { headers: { cookie } })).json();
   assert.equal(d.words.by, 'Gemini');
