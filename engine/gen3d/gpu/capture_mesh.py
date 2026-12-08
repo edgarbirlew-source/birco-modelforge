@@ -229,18 +229,28 @@ def read_depth_map(path):
     return np.transpose(a.reshape((w, h, c), order='F'), (1, 0, 2))[:, :, 0]
 
 
-def free_space(P, rec, depth_dir, log=print, tol=0.02, min_bad=2):
+def free_space(P, rec, depth_dir, log=print, tol=0.05, min_bad=3, share=0.3, win=7):
     """Points that float in air (2026-12-08, pink slide): where a rim meets the floor behind it, PatchMatch blends the
     two depths and fusion keeps smeared sheets of points hanging off the edges ("curtains"). A real surface point is
-    never IN FRONT of what another photo saw through it (closer to that camera than its depth map, by more than tol);
-    a floating point is, in several photos. Returns the keep mask and a count per photo for the record."""
-    bad = np.zeros(len(P), np.int16); seen = 0
+    never well IN FRONT of what another photo saw through it; a floating point is, in many photos.
+    Real depth maps are noisy and thin things (a strap) shrink at their edges, so the first version (2% and any 2
+    photos, 2026-12-08 a2 rebuild) ate the strap and the edges. Now: each map is compared by its NEAREST depth in a
+    win x win window (a point at an edge is not judged by the background beside it), it must be tol (5%) in front,
+    and that in at least min_bad photos AND share of the photos whose maps have a depth there.
+    Even so a thin part that some maps miss (the background shows through it there) is judged floating, so this is OFF
+    unless the job asks for it (job 'free_space': true); the curtains are handled by trim_far, which only removes
+    surface with no measured point under it."""
+    import cv2
+    bad = np.zeros(len(P), np.int16); seen_by = np.zeros(len(P), np.int16); maps = 0
     for im in rec.images.values():
         f = os.path.join(depth_dir, im.name + '.geometric.bin')
         if not os.path.exists(f):
             continue
-        D = read_depth_map(f); h, w = D.shape; seen += 1
-        cam = rec.cameras[im.camera_id]; fx, fy, cx, cy = list(cam.params)[:4] if len(cam.params) >= 4 else (cam.params[0], cam.params[0], cam.params[1], cam.params[2])
+        D = read_depth_map(f); h, w = D.shape; maps += 1
+        Dn = cv2.erode(np.where(D > 0, D, np.float32(np.inf)).astype(np.float32), np.ones((win, win), np.uint8))   # nearest depth nearby
+        Dn[~np.isfinite(Dn)] = 0
+        cam = rec.cameras[im.camera_id]; pr = list(cam.params)
+        fx, fy, cx, cy = pr[:4] if len(pr) >= 4 else (pr[0], pr[0], pr[1], pr[2])
         sx, sy = w / cam.width, h / cam.height
         R, t = cam_pose(im)
         for a in range(0, len(P), 2_000_000):
@@ -248,11 +258,14 @@ def free_space(P, rec, depth_dir, log=print, tol=0.02, min_bad=2):
             ok = z > 1e-9; zz = np.where(ok, z, 1.)
             u = np.round((fx * X[:, 0] / zz + cx) * sx).astype(np.int64); v = np.round((fy * X[:, 1] / zz + cy) * sy).astype(np.int64)
             ok &= (u >= 2) & (u < w - 2) & (v >= 2) & (v < h - 2)
-            d = np.zeros(len(X), np.float32); d[ok] = D[v[ok], u[ok]]
-            bad[a:a + 2_000_000] += (ok & (d > 0) & (z < d * (1 - tol))).astype(np.int16)
-    keep = bad < min_bad
-    log('free space: %d of %d points float in front of what other photos saw (%d depth maps), removed' % ((~keep).sum(), len(P), seen))
-    return keep, {'removed': int((~keep).sum()), 'points': int(len(P)), 'depth_maps': seen, 'tol': tol, 'min_bad': min_bad}
+            d = np.zeros(len(X), np.float32); d[ok] = Dn[v[ok], u[ok]]
+            has = ok & (d > 0)
+            seen_by[a:a + 2_000_000] += has.astype(np.int16)
+            bad[a:a + 2_000_000] += (has & (z < d * (1 - tol))).astype(np.int16)
+    drop = (bad >= min_bad) & (bad >= share * np.maximum(seen_by, 1))
+    keep = ~drop
+    log('free space: %d of %d points float in front of what other photos saw (%d depth maps), removed' % (drop.sum(), len(P), maps))
+    return keep, {'removed': int(drop.sum()), 'points': int(len(P)), 'depth_maps': maps, 'tol': tol, 'min_bad': min_bad, 'share': share, 'win': win}
 
 
 def trim_far(mesh, pc, size, job, log=print):
@@ -275,8 +288,8 @@ def finish(rec, ply_points, job, meta, out_path, log=print, img_dir=None, depth_
     depth_dir: COLMAP's stereo/depth_maps, for the free-space check (rec must be the undistorted workspace's)."""
     import open3d as o3d
     P, N, Cc = ply_points
-    if depth_dir and os.path.isdir(depth_dir) and job.get('free_space', True):
-        fk, meta['free_space'] = free_space(np.asarray(P, np.float64), rec, depth_dir, log, float(job.get('free_space_tol', 0.02)), int(job.get('free_space_min_bad', 2)))
+    if depth_dir and os.path.isdir(depth_dir) and job.get('free_space', False):   # OFF by default since the a2 rebuild (see free_space)
+        fk, meta['free_space'] = free_space(np.asarray(P, np.float64), rec, depth_dir, log, float(job.get('free_space_tol', 0.05)), int(job.get('free_space_min_bad', 3)), float(job.get('free_space_share', 0.3)))
         P, N, Cc = P[fk], N[fk], Cc[fk]
     sheets = find_sheets(rec, img_dir, sorted(i.name for i in rec.images.values()), log) if img_dir else {'found': False}
     centre, Rm, mpu, cams = frame(rec, job, sheets, log)
@@ -310,7 +323,7 @@ def finish(rec, ply_points, job, meta, out_path, log=print, img_dir=None, depth_
     depth = int(job.get('poisson_depth', 10))
     mesh, dens = o3d.geometry.TriangleMesh.create_from_point_cloud_poisson(pc, depth=depth, scale=1.05, linear_fit=False)
     dens = np.asarray(dens)
-    mesh.remove_vertices_by_mask(dens < np.quantile(dens, float(job.get('trim_quantile', 0.08))))
+    mesh.remove_vertices_by_mask(dens < np.quantile(dens, float(job.get('trim_quantile', 0.03))))
     bb = pc.get_axis_aligned_bounding_box(); pad = size * 0.01
     mesh = mesh.crop(o3d.geometry.AxisAlignedBoundingBox(bb.min_bound - pad, bb.max_bound + pad))
     # 2026-12-08 (pink slide): Poisson closes the surface, so where no photo saw anything (the underside on the floor,
