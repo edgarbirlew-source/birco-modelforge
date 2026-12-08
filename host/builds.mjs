@@ -619,7 +619,22 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
   if (p === '/api/builds/retry' && req.method === 'POST') {
     const id = url.searchParams.get('id') || ''; if (!ID.test(id)) return json(res, 404, { error: 'not found' });
     let job; try { job = await readJob(id); } catch { return json(res, 404, { error: 'not found' }); }
-    if (job.route !== 'gpu' || !['failed', 'building'].includes(job.status)) return json(res, 409, { error: 'only a failed or stuck build can be tried again' });
+    // 2026-12-08: a finished Fine build can be built again from its kept photos (a newer clean-up, or the right kind:
+    // ?mode=object for a capture left on "A person"). A new GPU attempt; the old model is replaced when it comes back.
+    const again = job.type === 'photogrammetry' && job.status === 'succeeded';
+    if (job.route !== 'gpu' || !(['failed', 'building'].includes(job.status) || again)) return json(res, 409, { error: 'only a failed or stuck build, or a finished Fine build, can be tried again' });
+    const md = url.searchParams.get('mode');
+    if (job.type === 'photogrammetry' && FINE_MODES.includes(md) && md !== job.mode) {
+      (job.log ||= []).push({ at: now(), text: `Kind changed from ${job.mode} to ${md} by the owner` });
+      if (job.mode === 'person' && md !== 'person') {
+        job.rig = null; job.instruction = String(job.instruction || '').replace(/^make a full-body avatar of /i, 'make ');
+        if (job.folder === folderOf('People')) job.folder = null;
+      }
+      job.mode = md;
+    }
+    if (again) {   // the rigged copy and the owner's decision belonged to the old model
+      await unlink(join(GEN_DIR, job.id, 'model_rigged.glb')).catch(() => {}); job.rigged = null; job.decision = null;
+    }
     if (job.from_words && !(job.inputs || []).length) { // the reference views were never drawn: draw them again
       job.status = 'preparing'; job.error = null; job.finished = null; job.step = 'Drawing the reference views again…';
       (job.log ||= []).push({ at: now(), text: 'Tried again by the owner' }); await saveJob(job); wordsJob(job).catch(() => {});
@@ -627,7 +642,7 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
     }
     const started = await dispatch();
     job.status = 'queued'; job.attempt = (job.attempt || 1) + 1; job.error = null; job.finished = null; job.step = nextRunNote(started);
-    (job.log ||= []).push({ at: now(), text: 'Tried again by the owner' }); await saveJob(job);
+    (job.log ||= []).push({ at: now(), text: again ? 'Built again by the owner' : 'Tried again by the owner' }); await saveJob(job);
     return json(res, 200, { ok: true, job: publicJob(job) });
   }
   return json(res, 404, { error: 'not found' });
