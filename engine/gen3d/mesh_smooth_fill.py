@@ -261,8 +261,11 @@ def vertex_normals(V, F):
     return N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-12)
 
 
-def smooth_fill(V, F, C, hole=0.12, island=0.02, passes=40, max_move=0.012, log=print):
-    """numpy + scipy only (no open3d), so it installs in seconds on any build runner."""
+def smooth_fill(V, F, C, hole=0.12, island=0.02, passes=40, max_move=0.012, noise_cap=3.0, log=print):
+    """numpy + scipy only (no open3d), so it installs in seconds on any build runner.
+    noise_cap (2026-12-10, centrepiece needles): no point moves more than noise_cap x the measured surface noise (the
+    median distance of a point from its neighbours' average before smoothing). Depth noise is that small; a needle,
+    strap or finger is much bigger than that, so it keeps its shape instead of melting. 0 = no cap (the old step)."""
     rep = {'in': {'vertices': int(len(V)), 'triangles': int(len(F))}}
     nb0 = boundary_edges(F)
     size = float(np.linalg.norm(np.ptp(V, 0)))
@@ -276,16 +279,21 @@ def smooth_fill(V, F, C, hole=0.12, island=0.02, passes=40, max_move=0.012, log=
     nt0 = len(F)
     V, F, C, nfill, nleft = fill_gaps(V, F, C, max_span=hole * size, log=log)
     rep['gaps_filled'] = {'gaps': nfill, 'left_open': nleft, 'triangles_added': int(len(F) - nt0), 'max_gap_m': round(hole * size, 4)}
+    ptr0, idx0 = neighbours(F, len(V))
+    noise = float(np.median(np.linalg.norm(ring_mean(V, ptr0, idx0) - V, axis=1)))
     # 3. smooth, but never move the surface more than max_move of the size (99.5% of points); else fewer passes
     for n in (passes, passes * 3 // 4, passes // 2, passes // 4, 2, 1):
         S = taubin(V, F, max(1, n))
+        if noise_cap:
+            D = S - V; L = np.linalg.norm(D, axis=1); cap = noise_cap * noise
+            S = V + D * np.minimum(1.0, cap / np.maximum(L, 1e-12))[:, None]
         mv = np.linalg.norm(S - V, axis=1)
         if np.percentile(mv, 99.5) <= max_move * size:
             break
     ptr, idx = neighbours(F, len(V))
     rough = lambda X: round(float(np.median(np.linalg.norm(ring_mean(X, ptr, idx) - X, axis=1))) * 1000, 3)   # bumpiness: distance to the neighbours' average
     rep['roughness_mm'] = {'before': rough(V), 'after': rough(S)}
-    rep['smoothing'] = {'passes': int(max(1, n)), 'moved_mm_median': round(float(np.median(mv)) * 1000, 2), 'moved_mm_p99': round(float(np.percentile(mv, 99)) * 1000, 2)}
+    rep['smoothing'] = {'passes': int(max(1, n)), 'noise_cap_mm': round(noise_cap * noise * 1000, 3) if noise_cap else None, 'moved_mm_median': round(float(np.median(mv)) * 1000, 2), 'moved_mm_p99': round(float(np.percentile(mv, 99)) * 1000, 2)}
     # 4. colours
     Co, fl = clean_colours(C, F)
     rep['colour_flecks_fixed'] = fl
@@ -306,10 +314,11 @@ def main():
     ap.add_argument('src'); ap.add_argument('dst')
     ap.add_argument('--hole', type=float, default=0.12, help='largest gap filled, as a fraction of the size (diagonal)')
     ap.add_argument('--passes', type=int, default=40)
+    ap.add_argument('--noise-cap', type=float, default=3.0, help='largest move per point, in multiples of the surface noise (0 = no cap)')
     ap.add_argument('--report', default='')
     a = ap.parse_args()
     V, F, C = read_glb(a.src)
-    Vo, Fo, No, Co, rep = smooth_fill(V, F, C, hole=a.hole, passes=a.passes)
+    Vo, Fo, No, Co, rep = smooth_fill(V, F, C, hole=a.hole, passes=a.passes, noise_cap=a.noise_cap)
     write_glb(a.dst, Vo, Fo, No, np.clip(Co, 0, 1) * 255, name='smoothed')
     if a.report:
         json.dump(rep, open(a.report, 'w'), indent=1)

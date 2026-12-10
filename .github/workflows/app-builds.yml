@@ -124,13 +124,13 @@ jobs:
           git add jobs 2>/dev/null || true
           git commit -qm "app-builds: rigged copies of builds made before (run ${{ github.run_id }})" || { echo "nothing to commit"; exit 0; }
           for i in 1 2 3 4; do git pull -q --rebase -X theirs origin mf-gen-jobs && git push -q origin HEAD:mf-gen-jobs && break; git rebase --abort 2>/dev/null || true; sleep $((i*10)); done
-  # Scan finishing on demand (input smooth, the Uploads "Smooth and fill gaps" button): engine/gen3d/mesh_smooth_fill.py
-  # on this runner's CPU, numpy + scipy only. Nothing is built on the GPU or charged, and nothing is kept on mf-gen-jobs
+  # Scan finishing on demand (input smooth, the Uploads "Finish again (free)" button): engine/gen3d/scan_finish.py
+  # (smoothing from mesh_smooth_fill.py + the photo check) on this runner's CPU. Nothing is built on the GPU or charged, and nothing is kept on mf-gen-jobs
   # (Fine builds are private).
   smooth_made:
     if: github.event.inputs.smooth != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
@@ -141,7 +141,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install -q numpy scipy
+      - run: |
+          (sudo apt-get update -q >/dev/null || true) && sudo apt-get install -y -q libegl1 libgl1 libgomp1 >/dev/null || true
+          pip install -q numpy scipy opencv-python-headless open3d pycolmap
       - run: node main/tools/app_builds.mjs smooth work
         env:
           MF_SMOOTH: ${{ github.event.inputs.smooth }}
@@ -278,6 +280,15 @@ jobs:
         run: |
           pip install -q Pillow numpy scipy   # scipy: the scan finishing step after a Fine build (finish)
           python main/engine/gen3d/gpu/runpod_run.py run
+      # Photo-checked scan finishing (engine/gen3d/scan_finish.py, 2026-12-10): ray casting (open3d), photo reading
+      # (OpenCV) and, for builds without kept cameras, a CPU photo solve (pycolmap). Only when a Fine build is in this run.
+      - name: Install the scan finishing tools (Fine builds only)
+        if: always() && steps.poll.outputs.count != '0' && steps.prep.outputs.count != '0'
+        run: |
+          if grep -q '"photogrammetry"' work/builds.json; then
+            (sudo apt-get update -q >/dev/null || true) && sudo apt-get install -y -q libegl1 libgl1 libgomp1 >/dev/null || true
+            pip install -q numpy scipy opencv-python-headless open3d pycolmap || true
+          fi
       - name: Send results to the app
         if: always() && steps.poll.outputs.count != '0' && steps.prep.outputs.count != '0'
         run: node main/tools/app_builds.mjs finish work gj run
@@ -340,7 +351,7 @@ jobs:
           mkdir -p work
           pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
           pip install -q ultralytics open3d trimesh scipy pillow networkx
-          sudo apt-get install -y -q libegl1 libgl1 libgomp1 >/dev/null 2>&1 || true
+          (sudo apt-get update -q >/dev/null || true) && sudo apt-get install -y -q libegl1 libgl1 libgomp1 >/dev/null 2>&1 || true
           node main/tools/app_builds.mjs split work gj run
       - name: Keep the split copies on mf-gen-jobs
         if: always()

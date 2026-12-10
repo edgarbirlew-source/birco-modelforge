@@ -268,12 +268,59 @@ def free_space(P, rec, depth_dir, log=print, tol=0.05, min_bad=3, share=0.3, win
     return keep, {'removed': int(drop.sum()), 'points': int(len(P)), 'depth_maps': maps, 'tol': tol, 'min_bad': min_bad, 'share': share, 'win': win}
 
 
+def cameras_model_frame(rec, A, b):
+    """Every solved photo's camera in the finished model's frame (2026-12-10): model point Y = A X + b for a world point
+    X (A = scale x rotation). Kept in meta.json so the CPU finishing step (engine/gen3d/scan_finish.py) can look at each
+    model point in the original photos (same pixels COLMAP solved: no EXIF turn, original lens distortion)."""
+    s = float(np.cbrt(np.linalg.det(A))); M = A / s
+    out = []
+    for im in sorted(rec.images.values(), key=lambda i: i.name):
+        R, t = cam_pose(im); cam = rec.cameras[im.camera_id]
+        Rc = R @ M.T; tc = s * t - Rc @ b
+        model = cam.model.name if hasattr(cam.model, 'name') else str(cam.model)
+        out.append({'name': im.name, 'model': model, 'w': int(cam.width), 'h': int(cam.height),
+                    'params': [round(float(v), 8) for v in cam.params], 'R': [round(float(v), 9) for v in Rc.ravel()], 't': [round(float(v), 7) for v in tc]})
+    return out
+
+
+def depth_support(V, Nrm, cams, depth_dir, spacing, log=print, min_through=3, cos_min=0.3, max_cut=0.3):
+    """Fog check with the depth maps (2026-12-10, centrepiece): for each finished-model point, each photo whose depth map
+    has a value where the point lands either AGREES (the map saw a surface at the point's depth, within 2.5 point
+    spacings) or SEES THROUGH it (the map saw something clearly farther away: the point is in front of the wall behind
+    it, i.e. it is not there). Webbing between needles and halos round thin parts are seen through and never agreed
+    with. A point is removed only when no photo at all agrees with it and at least min_through photos see through it,
+    so a thin part that only a few maps caught stays (the slide's strap lesson, 2026-12-08). cams: undistorted PINHOLE
+    cameras in the model's frame (cameras_model_frame of the dense workspace), depth maps in world units x cam scale."""
+    agree = np.zeros(len(V), np.int16); through = np.zeros(len(V), np.int16); maps = 0
+    for cam in cams:
+        f = os.path.join(depth_dir, cam['name'] + '.geometric.bin')
+        if not os.path.exists(f):
+            continue
+        D = read_depth_map(f) * cam['scale']; h, w = D.shape; maps += 1
+        R = np.asarray(cam['R']).reshape(3, 3); t = np.asarray(cam['t']); C = -R.T @ t
+        fx, fy, cx, cy = cam['params'][:4]; sx, sy = w / cam['w'], h / cam['h']
+        X = V @ R.T + t; z = X[:, 2]; zz = np.where(z > 1e-9, z, 1.)
+        u = np.round((fx * X[:, 0] / zz + cx) * sx - 0.5).astype(np.int64); v = np.round((fy * X[:, 1] / zz + cy) * sy - 0.5).astype(np.int64)
+        dirs = V - C; dirs /= np.maximum(np.linalg.norm(dirs, axis=1, keepdims=True), 1e-12)
+        ok = (z > 0) & (u >= 0) & (u < w) & (v >= 0) & (v < h) & (np.abs((Nrm * dirs).sum(1)) > cos_min)
+        d = np.zeros(len(V), np.float32); d[ok] = D[v[ok], u[ok]]
+        has = ok & (d > 0); tol = 2.5 * spacing + 0.002 * z
+        agree += (has & (np.abs(d - z) < tol)).astype(np.int16)
+        through += (has & (d > z + 2 * tol)).astype(np.int16)
+    fog = (agree == 0) & (through >= min_through)
+    rep = {'depth_maps': maps, 'points': int(len(V)), 'fog_points': int(fog.sum()), 'unsupported': int((agree == 0).sum())}
+    log('depth support: %d of %d points seen through by %d+ depth maps and agreed by none (%d maps)' % (fog.sum(), len(V), min_through, maps))
+    return fog, rep
+
+
 def trim_far(mesh, pc, size, job, log=print):
     """Deletes the surface Poisson invented: every vertex farther from the measured points than a few point spacings
     (at least 0.5% of the subject's size; job 'trim_gap' overrides, in the mesh's units). Returns what it did."""
     import open3d as o3d
     sp = float(np.median(np.asarray(pc.compute_nearest_neighbor_distance())))
-    gap = float(job.get('trim_gap') or max(4.0 * sp, 0.005 * size))
+    # 2026-12-10 (centrepiece): 4 spacings / 0.5% of the size kept surface 7.6 mm from any point, which spanned
+    # membranes between pine needles (the cloudy edges). 2.5 spacings / 0.2%: Poisson may bridge noise, not gaps.
+    gap = float(job.get('trim_gap') or max(float(job.get('trim_spacings', 2.5)) * sp, float(job.get('trim_frac', 0.002)) * size))
     vp = o3d.geometry.PointCloud(mesh.vertices)
     d = np.asarray(vp.compute_point_cloud_distance(pc))
     far = d > gap
@@ -283,9 +330,10 @@ def trim_far(mesh, pc, size, job, log=print):
     return {'gap': round(gap, 5), 'spacing': round(sp, 5), 'vertices_removed': int(far.sum()), 'vertices': int(len(d))}
 
 
-def finish(rec, ply_points, job, meta, out_path, log=print, img_dir=None, depth_dir=None):
+def finish(rec, ply_points, job, meta, out_path, log=print, img_dir=None, depth_dir=None, cam_rec=None):
     """Points (P world, N, C uint8) of the fused capture -> mesh.glb. Fills meta['capture_mesh'].
-    depth_dir: COLMAP's stereo/depth_maps, for the free-space check (rec must be the undistorted workspace's)."""
+    depth_dir: COLMAP's stereo/depth_maps, for the free-space check (rec must be the undistorted workspace's).
+    cam_rec: the solve on the original photos (same world frame); its cameras go into meta['cameras_model_frame']."""
     import open3d as o3d
     P, N, Cc = ply_points
     if depth_dir and os.path.isdir(depth_dir) and job.get('free_space', False):   # OFF by default since the a2 rebuild (see free_space)
@@ -316,7 +364,7 @@ def finish(rec, ply_points, job, meta, out_path, log=print, img_dir=None, depth_
     pc = o3d.geometry.PointCloud(o3d.utility.Vector3dVector(Q))
     pc.normals = o3d.utility.Vector3dVector(Nm); pc.colors = o3d.utility.Vector3dVector(Cc / 255.)
     size = float(np.ptp(Q, 0).max())
-    pc = pc.voxel_down_sample(size / 1500.)
+    pc = pc.voxel_down_sample(size / float(job.get('voxel_div', 3000)))   # 1500 until 2026-12-10: kept 0.5M of 3.6M points
     pc, _ = pc.remove_statistical_outlier(nb_neighbors=20, std_ratio=2.5)
     if not np.abs(np.asarray(pc.normals)).sum():
         pc.estimate_normals(); pc.orient_normals_towards_camera_location(np.array([0., size, 0.]))
@@ -337,9 +385,34 @@ def finish(rec, ply_points, job, meta, out_path, log=print, img_dir=None, depth_
         mesh = mesh.simplify_quadric_decimation(want)
     mesh.remove_degenerate_triangles(); mesh.remove_unreferenced_vertices(); mesh.compute_vertex_normals()
     V = np.asarray(mesh.vertices); F = np.asarray(mesh.triangles)
-    V[:, 1] -= max(0.0, float(V[:, 1].min())) if mode in ('person', 'object') else 0.0
+    drop = max(0.0, float(V[:, 1].min())) if mode in ('person', 'object') else 0.0
+    V[:, 1] -= drop
+    A = s * Rm; b = -s * (Rm @ centre) - np.array([0.0, floor + drop, 0.0])
+    try:   # where each photo was, in the model's frame (for the photo-checked finishing step on the CPU)
+        meta['cameras_model_frame'] = cameras_model_frame(cam_rec or rec, A, b)
+    except Exception as e:
+        log('cameras not kept: %s' % str(e)[:200])
     col = np.clip(np.asarray(mesh.vertex_colors) * 255, 0, 255) if mesh.has_vertex_colors() else None
-    write_glb(out_path, V, F, np.asarray(mesh.vertex_normals), col)
+    # 2026-12-10: fog (surface the depth maps see straight through) removed, unless the job turns it off
+    if depth_dir and os.path.isdir(depth_dir) and job.get('depth_support', True):
+        try:
+            dc = cameras_model_frame(rec, A, b)
+            for c in dc:
+                c['scale'] = s
+            fog, meta['depth_support'] = depth_support(V, np.asarray(mesh.vertex_normals), dc, depth_dir, float(gap['spacing']), log)
+            bad = fog[F].sum(1) >= 2
+            if bad.mean() <= 0.3 and bad.any():
+                F = F[~bad]; used = np.zeros(len(V), bool); used[F.ravel()] = True
+                rm = -np.ones(len(V), np.int64); rm[used] = np.arange(used.sum())
+                V, F = V[used], rm[F]; col = col[used] if col is not None else None
+                Nv = np.asarray(mesh.vertex_normals)[used]
+                meta['depth_support']['faces_removed'] = int(bad.sum())
+            else:
+                Nv = np.asarray(mesh.vertex_normals); meta['depth_support']['faces_removed'] = 0
+            mesh = None
+        except Exception as e:
+            log('depth support skipped: %s' % str(e)[:200]); meta['depth_support'] = {'error': str(e)[:200]}
+    write_glb(out_path, V, F, np.asarray(mesh.vertex_normals) if mesh is not None else Nv, col)
     dims = np.ptp(V, 0)
     meta['capture_mesh'] = {'triangles': int(len(F)), 'vertices': int(len(V)), 'dims': [round(float(d), 3) for d in dims],
                             'units': 'm' if mpu else 'relative', 'poisson_depth': depth, 'points_used': int(len(pc.points)), 'trim': gap}

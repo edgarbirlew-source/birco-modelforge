@@ -64,6 +64,20 @@ print('units_per_m', sh['units_per_m'], 'sheet centre in model', sc.round(3))
 assert abs(sh['units_per_m'] / 2.5 - 1) < 0.01 and abs(sc[0] + 0.3) < 0.01 and abs(sc[2] - 0.5) < 0.01, 'size or front wrong'
 print('ok')
 
+# 2026-12-10: the cameras are kept in the model's frame for the CPU finishing step (engine/gen3d/scan_finish.py): the
+# top centre of the cylinder, found in the finished GLB, lands on the same pixel as the true point through the solve
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'engine', 'gen3d'))
+import scan_finish, mesh_smooth_fill as msf
+Vg, Fg, Cg = msf.read_glb(D + '/mesh.glb')
+cams = meta['cameras_model_frame']; assert len(cams) == len(rec.images) > 10, (len(cams), len(rec.images))
+topc = np.array([0.0, Vg[:, 1].max(), 0.0])
+for cam in cams[::7]:
+    im = next(i for i in rec.images.values() if i.name == cam['name']); R, t = cm.cam_pose(im)
+    x = np.array([[f, 0, Wd / 2], [0, f, Hh / 2], [0, 0, 1]]) @ (R @ toW([0, 1.2, 0])[0] + t); want = x[:2] / x[2]
+    u, v, z = scan_finish.project(cam, topc[None]); got = np.array([u[0], v[0]])
+    assert np.linalg.norm(got - want) < 8, (cam['name'], got, want)
+print('ok (cameras in the model frame)')
+
 # 2026-12-08 pink slide: an object on the floor whose underside no photo saw (only its top was measured), with a thin
 # strap arching over it. Default build (free-space check OFF after the a2 rebuild ate the real strap): the strap and the
 # top survive, and no invented surface hangs off it (Poisson's sheets are trimmed: the model is no bigger than it).
@@ -105,3 +119,39 @@ print('free space (asked for):', info, 'dome', gone[:nd].sum(), 'strap', gone[nd
 assert gone[:nd].sum() < 0.005 * nd and gone[nd + ns + 30000:].sum() < 0.005 * len(flo), 'dome or floor removed'
 assert gone[nd:nd + ns].sum() < 0.02 * ns, 'strap removed'
 print('ok (free-space check, when asked for, keeps the real surface)')
+
+# 2026-12-10 centrepiece: webbing. A fin of points sticking out past the rim (like Poisson's span between needles)
+# that the depth maps see straight through: the finished model loses it and keeps the strap and the dome (depth
+# support, on by default); the cameras are kept for the CPU finishing step.
+mw = rng.uniform(0, 1, (40000, 2)); web = np.c_[0.24 + 0.21 * mw[:, 0], 0.03 + 0.10 * mw[:, 1], np.zeros(40000)]   # grows out of the dome
+P4 = np.r_[dome, strap, web, flo]; N4 = np.r_[dn, strap_n, np.tile([0, 0, 1], (40000, 1)), np.tile([0, 1, 0], (60000, 1))]
+# real PatchMatch maps are dense: ray-cast the true scene (dome, strap, floor) in world units for each photo
+import open3d as o3d
+sph = o3d.geometry.TriangleMesh.create_sphere(1.0, 80); SV = np.asarray(sph.vertices) * [0.30, 0.15, 0.12] + [0, 0.02, 0]
+ang = np.linspace(0, np.pi, 120); zz_ = np.array([-0.03, 0.03])
+RV = np.array([[0.10 * np.cos(q), 0.02 + 0.22 * np.sin(q), z_] for q in ang for z_ in zz_])
+RF = np.array([[2 * i, 2 * i + 1, 2 * i + 2] for i in range(119)] + [[2 * i + 1, 2 * i + 3, 2 * i + 2] for i in range(119)])
+FV = np.array([[-2, 0, -2], [2, 0, -2], [2, 0, 2], [-2, 0, 2]], float); FF = np.array([[0, 1, 2], [0, 2, 3]])
+TV = np.r_[SV, RV, FV]; TF = np.r_[np.asarray(sph.triangles), RF + len(SV), FF + len(SV) + len(RV)]
+rsc = o3d.t.geometry.RaycastingScene(); rsc.add_triangles(o3d.core.Tensor(toW(TV).astype(np.float32)), o3d.core.Tensor(TF.astype(np.uint32)))
+os.makedirs(D + '/depth_dense', exist_ok=True)
+w4, h4 = Wd // 4, Hh // 4; yy_, xx_ = np.mgrid[0:h4, 0:w4]
+for im in rec.images.values():
+    R, t = cm.cam_pose(im); c = -R.T @ t
+    dcam = np.stack([((xx_ + 0.5) * 4 - Wd / 2) / f, ((yy_ + 0.5) * 4 - Hh / 2) / f, np.ones(xx_.shape)], -1)
+    dw = dcam @ R; nrm = np.linalg.norm(dw, axis=2, keepdims=True)
+    hit = rsc.cast_rays(o3d.core.Tensor(np.concatenate([np.broadcast_to(c, dw.shape), dw / nrm], 2).reshape(-1, 6).astype(np.float32)))['t_hit'].numpy().reshape(h4, w4)
+    Dd = np.where(np.isfinite(hit), hit / nrm[..., 0], 0).astype(np.float32) * rng.normal(1, 0.003, (h4, w4)).astype(np.float32)
+    with open(D + '/depth_dense/%s.geometric.bin' % im.name, 'wb') as fh:
+        fh.write(b'%d&%d&1&' % (w4, h4)); fh.write(np.asfortranarray(Dd.T).astype(np.float32).tobytes(order='F'))
+meta4 = {}
+cm.finish(rec, (toW(P4).astype(np.float32), enc(N4), np.full((len(P4), 3), 220, np.uint8)), {'mode': 'object', 'front': 'photo_0_000.jpg', 'faces': 80000}, meta4, D + '/web.glb', img_dir=D + '/images', depth_dir=D + '/depth_dense')
+print('depth support', meta4.get('depth_support'))
+Vw, Fw, _ = msf.read_glb(D + '/web.glb'); cw = Vw[Fw].mean(1)
+Vd, Fd, _ = msf.read_glb(D + '/dome.glb'); cd = Vd[Fd].mean(1)
+inweb = lambda c: (np.abs(c[:, 2]) < 0.01) & (c[:, 0] > 0.35) & (c[:, 1] > 0.04)   # the fin, clear of the dome
+onstrap = lambda c: (c[:, 1] > 0.2)
+print('web faces left', int(inweb(cw).sum()), 'strap top faces', int(onstrap(cw).sum()), 'vs', int(onstrap(cd).sum()))
+assert meta4['depth_support']['faces_removed'] > 0 and inweb(cw).sum() < 0.2 * max(1, (inweb(cw).sum() + meta4['depth_support']['faces_removed'])), 'the web must go'
+assert onstrap(cw).sum() > 0.8 * onstrap(cd).sum(), 'the strap must stay'
+print('ok (webbing removed by depth support, strap kept)')
