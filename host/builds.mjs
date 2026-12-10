@@ -254,6 +254,7 @@ export async function createBuild({ instruction, uploads, faces, category, rig, 
     try { if (JSON.parse(await readFile(f + '.meta.json', 'utf8')).private) privateBuild = true; } catch {} }   // a private photo (Capture page) keeps the whole build private
   if (!photos.length) {
     if (!names.length && canDraw()) return createFromWords({ instruction, faces, category, rig });
+    if (names.some(n => /\.(heic|heif)$/i.test(n))) return [400, { error: 'Those photos are HEIC, which the builder cannot read. Pick them again on the Uploads page in Safari (it turns them into JPEG), or switch the camera to JPEG: on Samsung, Camera settings, Advanced picture options, High efficiency pictures off.' }];
     return [400, { error: 'Pick at least one photo (JPEG, PNG or WebP) to build from.' }];
   }
   const use = photos.slice(0, MAX_PHOTOS);

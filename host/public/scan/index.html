@@ -41,7 +41,7 @@ a.go{display:block;background:var(--accent);color:#fff;font-weight:600;text-alig
 <div class="row"><button id="upBtn" type="button">Stand it up another way</button><button id="turnBtn" type="button">Turn 90°</button>
 <label>Size in the file: <select id="units"><option value="auto">Auto</option><option value="m">metres</option><option value="cm">centimetres</option><option value="mm">millimetres</option><option value="in">inches</option><option value="ft">feet</option></select></label></div>
 <label class="lbl" for="detail">Detail (triangles kept)</label>
-<select id="detail"><option value="0">Keep everything</option><option value="1000000">1,000,000</option><option value="500000">500,000</option><option value="300000" selected>300,000</option><option value="150000">150,000</option><option value="100000">100,000 (game car limit)</option><option value="50000">50,000</option></select>
+<select id="detail"><option value="0">Keep everything</option><option value="1000000">1,000,000</option><option value="500000">500,000</option><option value="300000" selected>300,000</option><option value="150000">150,000</option><option value="100000">100,000 (game car limit)</option><option value="50000">50,000</option><optgroup label="Game budgets"><option value="40000">40,000 (hero object)</option><option value="15000">15,000 (props, scenery)</option><option value="5000">5,000 (background, phones)</option></optgroup></select>
 <label class="lbl" for="subject">What is it?</label>
 <input id="subject" type="text" maxlength="120" placeholder="e.g. my F-350, the barn by the creek, a boulder">
 <label class="lbl" for="licence">Whose scan is it?</label>
@@ -50,13 +50,17 @@ a.go{display:block;background:var(--accent);color:#fff;font-weight:600;text-alig
 <label class="row" style="margin-top:10px"><input id="people" type="checkbox"> This scan shows a person (kept private, never sent to the game)</label>
 <button class="primary" id="go" type="button">Import and open in the Workbench</button>
 <div id="done"></div>
+<details id="gamebox" style="margin-top:12px"><summary><b>Download a game-ready copy</b> (for Unity, Unreal, Godot, three.js)</summary>
+<p class="sub" style="margin:6px 0 0;font-size:13px">A separate file on this device; the scan above is not changed. Thinned to the triangle budget, every move, turn and size baked in (no transforms left), true size in metres, standing on the floor with its middle at 0, 0, 0, glTF axes (Y up, front +Z). Pictures can be WebP (smaller). Draco compression is left off: the ModelForge viewer and the game do not read it.</p>
+<div class="row"><label>Triangles: <select id="budget"></select></label><label><input id="webp" type="checkbox" checked> WebP pictures</label><button id="gameBtn" type="button">Download game-ready GLB</button></div>
+<div id="gamemsg" class="sub" style="font-size:13px"></div></details>
 </div>
 </div>
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { readScan, arrange, simplify, tidyMaterials, toGLB, sha256, UPS, UP_WORDS } from './scan-import.mjs';
+import { readScan, arrange, simplify, tidyMaterials, toGLB, sha256, UPS, UP_WORDS, GAME_BUDGETS, gameReady } from './scan-import.mjs';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const say = (t, cls = '') => { $('msg').className = cls; $('msg').textContent = t; };
@@ -141,5 +145,30 @@ $('go').onclick = async () => {
   } catch (err) { console.error(err); say('Stopped: ' + (err.message || err), 'bad'); $('go').disabled = false; }
   $('bar').hidden = true;
 };
+$('budget').innerHTML = GAME_BUDGETS.map(([n, t]) => `<option value="${n}"${n === 15000 ? ' selected' : ''}>${esc(t)}</option>`).join('');
+$('gameBtn').onclick = async () => {
+  if (!LAY) return; $('gameBtn').disabled = true; $('gamemsg').className = 'sub'; $('gamemsg').textContent = 'Making the game-ready copy…';
+  try {
+    if (SCAN.pointCloud) throw new Error('This scan is a point cloud (dots, no surface). Games need a surface: make one first (a Fine build, or the scanning app\'s mesh export).');
+    tidyMaterials(SCAN.root); lay(false);
+    const r = await gameReady(LAY.object, { budget: +$('budget').value, webp: $('webp').checked });
+    const name = slug($('subject').value.trim() || SCAN.main.replace(/\.[^.]+$/, '')) + `_game_${Math.round(+$('budget').value / 1000)}k.glb`;
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([r.glb], { type: 'model/gltf-binary' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    $('gamemsg').className = 'sub good'; $('gamemsg').textContent = `Saved ${name}: ${r.triangles.toLocaleString()} triangles, ${r.dims_m.z} m long, ${r.dims_m.x} m wide, ${r.dims_m.y} m tall, ${(r.glb.byteLength / 1048576).toFixed(1)} MB` + (r.webp ? `, ${r.webp} picture${r.webp > 1 ? 's' : ''} as WebP` : '') + '.';
+  } catch (err) { console.error(err); $('gamemsg').className = 'sub bad'; $('gamemsg').textContent = 'Stopped: ' + (err.message || err); }
+  $('gameBtn').disabled = false;
+};
+// Opened from a finished build (Uploads, "Game-ready copy"): /scan/?job=<id> reads that build's model straight away.
+const fromJob = new URLSearchParams(location.search).get('job');
+if (fromJob && /^\d{8}T\d{6}Z-[\da-f]{6}$/i.test(fromJob)) (async () => {
+  say('Reading the finished build…');
+  try {
+    const r = await fetch('/api/gen/file?id=' + encodeURIComponent(fromJob) + '&f=model.glb'); if (r.status === 401) { location.href = '/login'; return; } if (!r.ok) throw new Error('that build has no model yet');
+    FILES = [new File([await r.arrayBuffer()], 'build_' + fromJob + '.glb', { type: 'model/gltf-binary' })];
+    SCAN = await readScan(FILES); up = 'y'; turn = 0; $('units').value = 'm';
+    view(); $('step2').hidden = false; lay(); $('subject').value = 'build ' + fromJob; $('gamebox').open = true;
+    say('Opened the finished build. It is already upright and in metres: pick a triangle budget below and download the game-ready copy. (Import is only needed to save another copy in ModelForge.)', 'good');
+  } catch (err) { say('Could not open that build: ' + (err.message || err), 'bad'); }
+})();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 </script><script src="/mf-shell.js?v=20261128" defer></script></body></html>

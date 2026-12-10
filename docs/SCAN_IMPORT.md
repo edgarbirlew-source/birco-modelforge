@@ -73,3 +73,28 @@ The raw scan is kept beside it as `model_raw.glb`. Uploads shows "Not complete" 
 is refused until the current model.glb is the smoothed one. Uploads buttons: **Smooth and fill gaps (free)** (workflow
 input `smooth`, always from the raw scan) and **Undo smoothing** (puts the raw scan back). Test:
 `tests/capture/test_mesh_smooth_fill.py`.
+
+## Additions 2026-12-10 (useful parts of a Gemini "camera to GLB" brief)
+
+The brief proposed a new Next.js / FastAPI / Celery / OpenMVS / Blender stack. ModelForge already has capture, quick
+and Fine (COLMAP) builds, smoothing and scan import, so only these ideas were taken over, on the existing code:
+
+- **Walk-round video** (Capture page, "Use a video instead"): read in the browser at 2.5 frames a second x 3 tries,
+  sharpest of each window kept, frames under 0.45 x the median sharpness (Laplacian variance) dropped, at most 200.
+  Two passes so the phone never holds every full-size frame at once. Only the photos are uploaded (private), never the
+  video. Then Fine build as usual (`capture-core.mjs` `videoTimes`, `pickVideoFrames`).
+- **Live warnings** on the Capture camera: too dark / burnt out (`light`), subject drifting to an edge (`framing`,
+  centre of edge strength, must hold 1.5 s before it is said), very little surface detail (`plainSubject`).
+- **HEIC**: the Uploads page turns HEIC/HEIF into JPEG in the browser when it can (Safari); otherwise it says how to
+  switch the camera to JPEG. The build API says the same instead of "pick at least one photo".
+- **Game-ready copy** (scan page, also "Game-ready copy" on every finished build in Uploads: `/scan/?job=<id>`):
+  5,000 / 15,000 / 40,000 triangles (meshoptimizer, sloppy collapse for the rest of a hard budget), every transform
+  baked into the points, on the floor with its middle at 0,0,0, metres, glTF axes (Y up, front +Z), optional WebP
+  pictures (EXT_texture_webp). Draco is left off on purpose: the Workbench and the game load without a Draco decoder.
+  Downloaded to the device; nothing is stored. Rigged models are refused (export them from the Workbench).
+- **GPU guards** (`pod_colmap.py`): a capture build whose photos did not line up (under 40% registered or under 500
+  points) stops before the 40-minute depth step with a plain "FEATURELESS" reason the app shows; the depth-map cache is
+  at most 40% of the pod's free memory (was a fixed 48 GB).
+
+Not taken: PBR baking to new UVs (Fine builds are vertex-coloured; a bake step would be a separate piece of work),
+AR dome auto-capture (Capture already has rings, arrows and coverage paint), a REST/MCP job API (no owner ask yet).

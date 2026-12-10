@@ -143,7 +143,7 @@ export function arrange(scan, { units = 'm', up = 'y', turn = 'auto' } = {}) {
 }
 
 // meshoptimizer simplification to about `target` triangles in all; point clouds are thinned to 3 million points.
-export async function simplify(root, target) {
+export async function simplify(root, target, { err = 0.05, force = false } = {}) {   // force: reach the budget even if the shape suffers (game budgets)
   await MeshoptSimplifier.ready;
   const total = stats(root).triangles; let changed = false;
   splitGroups(root);
@@ -157,7 +157,8 @@ export async function simplify(root, target) {
     for (let i = 0; i < pos.count; i++) { P[i * 3] = pos.getX(i); P[i * 3 + 1] = pos.getY(i); P[i * 3 + 2] = pos.getZ(i); }
     const I = new Uint32Array(g.index.array), want = Math.max(3, Math.floor(I.length / 3 * ratio) * 3);
     if (want >= I.length) { m.geometry = g; continue; }
-    const [out] = MeshoptSimplifier.simplify(I, P, 3, want, 0.05, []);
+    let [out] = MeshoptSimplifier.simplify(I, P, 3, want, err, []);
+    if (force && out.length > want * 1.15) [out] = MeshoptSimplifier.simplifySloppy(new Uint32Array(out), P, 3, null, want, 1);   // a hard budget: sloppy collapse for the rest
     m.geometry = compact(g, out); changed = true;
   }
   return { changed, triangles: stats(root).triangles };
@@ -224,4 +225,50 @@ export async function toGLB(object, { maxTexture = 4096 } = {}) {
 export async function sha256(data) {
   const h = await crypto.subtle.digest('SHA-256', data);
   return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+// ---- Game-ready copy (2026-12-10, from a Gemini scan brief) ----
+// Triangle budgets a game or a phone can carry without trouble, and what each is for.
+export const GAME_BUDGETS = [[5000, '5,000: background, far away, phones'], [15000, '15,000: props and scenery'], [40000, '40,000: hero object, close up']];
+
+// Bakes every node's position, turn and size into its points, so the file opens with no transforms anywhere (scale
+// 1, 1, 1 on every node), standing on the floor at 0, 0, 0 with its middle over the origin. Metres are kept. glTF's own
+// axes are used (Y up, front facing +Z, as the Workbench and the game read them).
+export function bakeTransforms(object) {
+  object.updateMatrixWorld(true);
+  const out = new THREE.Group(); out.name = object.name || 'model';
+  const meshes = []; object.traverse(o => { if ((o.isMesh || o.isPoints) && o.geometry && o.visible !== false) meshes.push(o); });
+  for (const o of meshes) {
+    if (o.isSkinnedMesh) throw new Error('This model has a skeleton (it is rigged). A game-ready copy of a rigged model is not made here: export it from the Workbench instead.');
+    const g = o.geometry.clone(); g.applyMatrix4(o.matrixWorld);
+    if (o.matrixWorld.determinant() < 0 && g.index) { const I = g.index.array; for (let i = 0; i < I.length; i += 3) { const t = I[i + 1]; I[i + 1] = I[i + 2]; I[i + 2] = t; } }   // a mirrored node: keep the faces pointing out
+    const m = o.isPoints ? new THREE.Points(g, o.material) : new THREE.Mesh(g, o.material); m.name = o.name || 'part'; out.add(m);
+  }
+  const box = new THREE.Box3().setFromObject(out), c = box.getCenter(new THREE.Vector3());
+  const shift = new THREE.Matrix4().makeTranslation(-c.x, -box.min.y, -c.z);
+  out.children.forEach(m => m.geometry.applyMatrix4(shift));
+  const size = box.getSize(new THREE.Vector3()), r = v => Math.round(v * 1000) / 1000;
+  return { object: out, dims_m: { x: r(size.x), y: r(size.y), z: r(size.z) } };
+}
+
+// Pictures as WebP (much smaller than PNG; EXT_texture_webp, which three.js, Unity's glTFast, Godot 4 and Babylon read).
+// Draco is left off on purpose: the ModelForge viewer and the game load meshes without a Draco decoder.
+export function webpTextures(root) {
+  let n = 0;
+  root.traverse(o => { if (!o.isMesh) return; for (const m of [].concat(o.material || [])) for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap'])
+    if (m?.[k] && m[k].userData?.mimeType !== 'image/webp') { m[k].userData = { ...m[k].userData, mimeType: 'image/webp' }; n++; } });
+  return n;
+}
+
+// The whole game-ready copy: a clone thinned to `budget` triangles, transforms baked, on the floor, centred, optional
+// WebP pictures, written as GLB. The scan on screen is not changed.
+export async function gameReady(object, { budget = 15000, webp = true, maxTexture = 2048 } = {}) {
+  const copy = object.clone(true);
+  copy.traverse(o => { if (o.isMesh && o.geometry) { o.geometry = o.geometry.clone(); o.material = Array.isArray(o.material) ? o.material.map(m => m.clone()) : o.material?.clone(); } });
+  const holder = new THREE.Group(); holder.add(copy);
+  const thin = await simplify(holder, budget, { err: 0.25, force: true });
+  const baked = bakeTransforms(holder);
+  const pictures = webp ? webpTextures(baked.object) : 0;
+  const glb = await new GLTFExporter().parseAsync(baked.object, { binary: true, maxTextureSize: maxTexture, onlyVisible: true });
+  return { glb, triangles: thin.triangles, dims_m: baked.dims_m, webp: pictures };
 }
