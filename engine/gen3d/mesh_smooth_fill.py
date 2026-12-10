@@ -299,8 +299,34 @@ def smooth_fill(V, F, C, hole=0.12, island=0.02, passes=40, max_move=0.012, nois
     rep['colour_flecks_fixed'] = fl
     rep['out'] = {'vertices': int(len(S)), 'triangles': int(len(F)), 'dims_m': [round(float(d), 4) for d in np.ptp(S, 0)]}
     rep['open_edges'] = {'before': nb0, 'after': boundary_edges(F)}
+    rep['openings'] = openings(S, F)
     log(json.dumps(rep))
     return S, F, vertex_normals(S, F), Co, rep
+
+
+def openings(V, F):
+    """What is still open after finishing, honestly (2026-12-10, Edgar: "it needs to underside or side under as much as we
+    can get"): the openings at the bottom (the side it stood on: Y is up, the floor is the lowest point) as a share of
+    the footprint seen from below, and how many other openings are left anywhere else."""
+    loops = boundary_loops(F)
+    y0, h = float(V[:, 1].min()), float(np.ptp(V[:, 1])) or 1.0
+    from scipy.spatial import ConvexHull
+    try:
+        foot = float(ConvexHull(V[:, [0, 2]]).volume)   # 2-D hull: volume = area
+    except Exception:
+        foot = 0.0
+    bottom_area, bottom_n, other = 0.0, 0, []
+    for l in loops:
+        P = V[l]
+        span = float(np.ptp(P, 0).max())
+        if float(P[:, 1].mean()) - y0 < 0.15 * h and float(P[:, 1].min()) - y0 < 0.05 * h:
+            x, z = P[:, 0], P[:, 2]
+            bottom_area += abs(float(np.dot(x, np.roll(z, -1)) - np.dot(z, np.roll(x, -1)))) / 2; bottom_n += 1
+        else:
+            other.append(span)
+    share = min(1.0, bottom_area / foot) if foot > 0 else 0.0
+    return {'underside_open': bool(bottom_n and share >= 0.02), 'underside_open_pct': round(share * 100, 1), 'underside_openings': bottom_n,
+            'other_openings': len(other), 'largest_other_mm': round(max(other) * 1000, 1) if other else 0.0}
 
 
 def boundary_edges(F):

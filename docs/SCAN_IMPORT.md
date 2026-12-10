@@ -102,3 +102,18 @@ and Fine (COLMAP) builds, smoothing and scan import, so only these ideas were ta
 
 Not taken: PBR baking to new UVs (Fine builds are vertex-coloured; a bake step would be a separate piece of work),
 AR dome auto-capture (Capture already has rings, arrows and coverage paint), a REST/MCP job API (no owner ask yet).
+
+## Low lap and turned-over capture (2026-12-10)
+Edgar: "Why doesn't it ask for under? ... That way most of the product is covered."
+- Capture has three circles: middle = chest height (pitch -20..+8), inner = from above (below -20), outer = low down, phone
+  tilted up more than 8 degrees (person: knee height; object: table top; vehicle: crouched, bumpers and wheel wells).
+  5-degree dead bands at both lines. The check needs the low lap for person, object and vehicle (`NEED.low` 0.6); the bowl
+  has a third band below the middle; blue arrows say go up or go low. Photos carry `ring` and `pass` in X-Capture.
+- Objects only: "Flip it over" starts a second capture (pass 2, upload names `..._flip_NNN.jpg`, own circles). The Fine
+  build sends them as `flip` (12 to 100 used); they go to `img_flip/` and `pod_colmap.py` runs a second, separate solve
+  (`tag '_flip'`: the object moved, the room did not). `capture_flip.py` lines the two meshes up (FPFH+RANSAC and 72 starting
+  turns, ICP, colour ICP), needs the size sheet in both (same size), refuses a poor match (overlap < 30%), and adds only
+  the points the first capture did not see, then remeshes. Any failure keeps the standing model and reports why
+  (`meta.flip`, shown on Uploads). Pod life 3 h for two solves.
+- Scan finishing reports `openings`: the bottom openings as % of the footprint and other openings left; Uploads states it.
+- Not possible from the side: the soles of a standing person's feet and the flat underneath of a vehicle stay open.

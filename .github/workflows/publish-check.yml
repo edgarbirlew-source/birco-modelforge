@@ -84,6 +84,7 @@ jobs:
       - run: python tests/capture/test_pod_guards.py   # capture builds whose photos do not line up stop early; depth cache fits the pod's memory
       - run: (sudo apt-get update -q >/dev/null || true) && sudo apt-get install -y -q libegl1 libgl1 libgomp1 >/dev/null && pip install -q open3d
       - run: python tests/capture/test_scan_finish.py   # photo-checked finishing (2026-12-10): webbing the photos see through removed, thin blades kept and coloured from the photos
+      - run: python tests/capture/test_capture_flip.py   # an object turned over: two captures lined up, underside filled, a wrong match refused
 
   # Perceptifx model gate (2026-11-23): Edgar's model verdicts are rules (tools/perceptifx/rules/model-rules.json).
   # Every library model a change adds or alters is rendered (paint-shop and Fold size), measured, and blocked if a

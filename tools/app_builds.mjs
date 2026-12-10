@@ -125,9 +125,11 @@ async function prepare() {
     for (const dir of [join(GJ, 'jobs', name), join(RUN, name)]) {
       await mkdir(dir, { recursive: true }); if (job.capture_mode && dir === join(RUN, name)) await mkdir(join(dir, 'img'), { recursive: true });
       if (dir === join(RUN, name)) for (const f of photos) await cp(join(WORK, b.id, f), join(dir, job.capture_mode ? 'img' : '', f));   // colmap_mvs reads img/
+      if (dir === join(RUN, name) && job.flip_images?.length) { await mkdir(join(dir, 'img_flip'), { recursive: true }); for (const f of job.flip_images) await cp(join(WORK, b.id, f), join(dir, 'img_flip', f)); }   // the object turned over: solved on its own
       await writeFile(join(dir, 'job.json'), JSON.stringify(dir === join(RUN, name) ? job : keptJob(job), null, 1));
     }
-    await status(b.id, { status: 'building', step: b.type === 'photogrammetry' ? `Fine build on the GPU from all ${photos.length} photos: working out where the phone was for each photo, measuring depth from all of them, finding the size sheet, then making the surface. Usually 30 to 60 minutes.` : b.type === 'material' ? `Making the ${b.material?.res || '2k'} material on the GPU: a seamless base colour first, then the normal, roughness, metallic, AO and height maps. Usually 10 to 20 minutes.` : job.views
+    await status(b.id, { status: 'building', step: b.type === 'photogrammetry' ? `Fine build on the GPU from all ${photos.length} photos: working out where the phone was for each photo, measuring depth from all of them, finding the size sheet, then making the surface. ` +
+      (job.flip_images?.length ? `Then the same for the ${job.flip_images.length} photos of it turned over, and the two are lined up to fill in the underside. Usually 60 to 100 minutes.` : 'Usually 30 to 60 minutes.') : b.type === 'material' ? `Making the ${b.material?.res || '2k'} material on the GPU: a seamless base colour first, then the normal, roughness, metallic, AO and height maps. Usually 10 to 20 minutes.` : job.views
       ? `Building on the GPU from the ${Object.keys(job.views).join(', ')} views together: cutting the subject out of each photo, making the shape, then painting it. Usually 15 to 40 minutes.`
       : 'Building on the GPU: cutting the subject out of the photo, making the shape, then painting it. Usually 15 to 40 minutes.' });
     ready.push(b.id); spent += need;
@@ -156,14 +158,17 @@ export function gpuJob(b, name) {
 // (pod_colmap.py in capture mode + capture_mesh.py): COLMAP cameras, PatchMatch depth at 2000 px, the printed size sheet
 // for true size and the floor, Poisson surface with photo colours. Photos travel in img/ at full size. Always private.
 export const FINE_RESERVE = 3;
+// b.photos marked flip (an object turned over, 2026-12-10) go to img_flip/ as flip_images: a second, separate solve.
 export function fineJob(b, name) {
-  const images = b.photos.filter(p => p.ext === 'jpg').map(p => `photo_${p.n}.jpg`);
+  const images = b.photos.filter(p => p.ext === 'jpg' && !p.flip).map(p => `photo_${p.n}.jpg`);
+  const flip = b.mode === 'object' ? b.photos.filter(p => p.ext === 'jpg' && p.flip).map(p => `photo_${p.n}.jpg`) : [];
   const fp = b.photos.find(p => p.n === b.front), front = fp ? `photo_${fp.n}.jpg` : images[0];
   return { id: name, model: 'colmap_mvs', capture_mode: true, mode: b.mode || 'person', images, front, device: 'gpu', gpu_attempt: 1,
     faces: Math.min(+b.faces || 300000, 400000), sp_long_side: 2000, max_keypoints: 4096, mvs_max_image_size: 2000, num_sources: 12,
     // 2026-12-10 (centrepiece needles): depth 11 everywhere (0.7 mm cells on a 0.7 m object, was 1.4 mm); the finer
     // point sampling and tighter trim are capture_mesh.py defaults (voxel_div 3000, trim 2.5 spacings), depth support on
-    poisson_depth: 11, max_pod_s: 7200, spend_guard_usd: 3,
+    poisson_depth: 11, max_pod_s: flip.length >= 12 ? 10800 : 7200, spend_guard_usd: 3,
+    ...(flip.length >= 12 ? { flip_images: flip } : {}),
     source: `Private ModelForge fine capture build ${b.id}: photogrammetry from ${images.length} photos.`,
     app_build: { id: b.id, private: true, type: 'photogrammetry', kind: b.kind, size: b.size || null } };
 }
@@ -245,6 +250,7 @@ async function finishOne(b, name, src) {
   console.log(b.id, 'model sent to the app', glb.length, 'bytes', textured(file) ? '(textured)' : '(shape only)');
   if (smooth) await sendSmoothReport(b.id, raw, smooth);
   if (smooth?.previews) await app('/api/inbox/builds/file?id=' + encodeURIComponent(b.id) + '&f=finish_previews.jpg', { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: smooth.previews }).catch(e => console.log(b.id, 'previews not sent:', e.message));
+  if (meta.flip) await app('/api/inbox/builds/meta?id=' + encodeURIComponent(b.id), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ coverage: { flip: meta.flip } }) }).catch(e => console.log(b.id, 'coverage report not sent:', e.message));
   if (b.rig) await rigBuild(b, name, glb).catch(e => console.log(b.id, 'auto-rig failed:', e.message));
   return true;
 }

@@ -8,7 +8,7 @@ import { mkdtempSync, writeFileSync, readFileSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import jpeg from 'jpeg-js';
-import { aim, rel, gap, sharpness, coverage, wanted, pickViews, ringAt, sweepRate, pace, missing, side, nearestGap, skipped, summary, arrowFor, domePatches, coverage as cov2, NEED, light, framing, plainSubject, videoTimes, pickVideoFrames } from './public/capture/capture-core.mjs';
+import { aim, rel, gap, sharpness, coverage, wanted, pickViews, ringAt, ringOf, LOW_HOW, FLIP_NEED, DOME_BANDS, sweepRate, pace, missing, side, nearestGap, skipped, summary, arrowFor, domePatches, coverage as cov2, NEED, light, framing, plainSubject, videoTimes, pickVideoFrames } from './public/capture/capture-core.mjs';
 import { gpuJob, keptJob, whyFailed } from '../tools/app_builds.mjs';
 
 test('orbit maths: phone aim, angle round the subject, coverage, auto shutter, view picking', () => {
@@ -49,7 +49,11 @@ test('live guidance: pace, dead band, gaps in words, skipped angles, end-of-capt
   assert.equal(s.ready, false); assert.ok(s.items.some(i => /From above: 0%.*roof, hood and bed/.test(i.text)), 'tells a vehicle to go over the roof');
   assert.ok(s.items.some(i => /Missing: .*back/.test(i.text))); assert.ok(s.items.some(i => /5 blurry/.test(i.text)));
   const full = [...Array.from({ length: 45 }, (_, i) => ({ rel: i * 8, pitch: 0, ring: 0 })), ...Array.from({ length: 45 }, (_, i) => ({ rel: i * 8, pitch: -35, ring: 1 }))];
-  assert.equal(summary(full, 'vehicle').ready, true);
+  const v2 = summary(full, 'vehicle');
+  assert.equal(v2.ready, false, 'chest + above is not enough since 2026-12-10: the low lap is missing');
+  assert.ok(v2.items.some(i => /From low down: 0%.*bumpers.*wheel wells/.test(i.text)), 'tells a vehicle to crouch for the bumpers and wheel wells');
+  const lowLap = Array.from({ length: 45 }, (_, i) => ({ rel: i * 8, pitch: 15, ring: 2 }));
+  assert.equal(summary([...full, ...lowLap], 'vehicle').ready, true);
   assert.equal(summary(full.map(f => ({ ...f, rel: NaN })), 'object').ready, false, 'no compass: cannot say it is complete');
 });
 
@@ -101,6 +105,21 @@ test('capture build: Claude sees the photos (2026-12-10), compass views kept, st
     const fg = gpuJob(fb, 'app_f_a1'), fk = keptJob(fg);
     assert.equal(fg.model, 'colmap_mvs'); assert.equal(fg.capture_mode, true); assert.equal(fg.images.length, 14); assert.equal(fg.front, 'photo_3.jpg');
     assert.ok(!JSON.stringify(fg).includes('daughter') && !JSON.stringify(fk).includes('daughter') && !fk.images, 'no words in the GPU job or the kept copy');
+    // an object turned over (2026-12-10): its own photos go to img_flip as a second solve; 12+ needed; never for a person
+    const flips = [];
+    for (let i = 0; i < 13; i++) { const n = `2026-12-10T03-00-${String(i).padStart(2, '0')}-000Z_cap-20261210030000-ef56_flip_0${i}.jpg`; writeFileSync(join(up, n), img);
+      writeFileSync(join(up, n + '.meta.json'), JSON.stringify({ original: n, type: 'image/jpeg', private: true, capture: { session: 'cap-20261210030000-ef56', i, pass: 2 } })); flips.push(n); }
+    const [c3, o3] = await createBuild({ instruction: 'make a pink slide', fine: true, mode: 'object', front: many[0], uploads: many, flip: flips, capture: { session: 'cap-20261210030000-ef56', frames: 27 } });
+    assert.equal(c3, 200, JSON.stringify(o3)); assert.equal(o3.job.flip_photos, 13);
+    const oj = JSON.parse(readFileSync(join(gen, o3.job.id, 'job.json'), 'utf8'));
+    assert.equal(oj.inputs.filter(x => x.flip).length, 13); assert.equal(oj.inputs.length, 27);
+    const og = gpuJob({ id: oj.id, type: 'photogrammetry', private: true, mode: 'object', front: 0, photos: oj.inputs.map(x => ({ n: x.n, ext: x.ext, flip: x.flip })) }, 'app_o_a1');
+    assert.equal(og.images.length, 14); assert.equal(og.flip_images.length, 13); assert.ok(!og.images.some(f => og.flip_images.includes(f)), 'the two captures stay apart');
+    assert.equal(og.max_pod_s, 10800, 'two solves get a longer pod life'); assert.ok(!keptJob(og).flip_images, 'kept copy lists no photos');
+    const [c4, o4] = await createBuild({ instruction: 'make a mug', fine: true, mode: 'object', uploads: many, flip: flips.slice(0, 5), capture: { session: 'cap-20261210031000-gh78', frames: 19 } });
+    assert.equal(c4, 200); assert.ok(!o4.job.flip_photos, 'fewer than 12 turned-over photos: not used');
+    const [c5, o5] = await createBuild({ instruction: 'make my daughter', fine: true, mode: 'person', uploads: many.slice(1), flip: flips, capture: { session: 'cap-20261210032000-ij90', frames: 27 } });
+    assert.equal(c5, 200); assert.ok(!o5.job.flip_photos, 'a person is never merged from a turned-over capture');
   } finally { fake.close(); delete process.env.ANTHROPIC_API_KEY; delete process.env.ANTHROPIC_BASE_URL; }
 });
 
@@ -116,8 +135,12 @@ test('arrows and coverage paint (2026-12-10)', () => {
   assert.equal(arrowFor(c, 35, 1).kind, 'down', 'outer circle not done: lower the phone');
   const full = cov2(Array.from({ length: 36 }, (_, i) => at(i * 10 + 5)));
   assert.equal(arrowFor(full, 0, 0).kind, 'up', 'outer done: go up for the inner circle');
-  const all = cov2([...Array.from({ length: 36 }, (_, i) => at(i * 10 + 5)), ...Array.from({ length: 36 }, (_, i) => at(i * 10 + 5, 1))]);
-  assert.equal(arrowFor(all, 0, 1).kind, 'done');
+  const both = cov2([...Array.from({ length: 36 }, (_, i) => at(i * 10 + 5)), ...Array.from({ length: 36 }, (_, i) => at(i * 10 + 5, 1))]);
+  assert.equal(arrowFor(both, 0, 1).kind, 'down', 'chest and above done: go low');
+  assert.match(arrowFor(both, 0, 1).text, /tilted up/);
+  assert.equal(arrowFor(both, 0, 1, NEED.scene).kind, 'done', 'a scene has no low lap');
+  const all = cov2([...Array.from({ length: 36 }, (_, i) => at(i * 10 + 5)), ...Array.from({ length: 36 }, (_, i) => at(i * 10 + 5, 1)), ...Array.from({ length: 36 }, (_, i) => ({ rel: i * 10 + 5, pitch: 20, ring: 2 }))]);
+  assert.equal(arrowFor(all, 0, 2).kind, 'done');
   const p = domePatches(0, 20);
   assert.ok(p.length > 20 && p.length < 72, 'only patches facing the camera are drawn');
   const front = p[p.length - 1]; assert.ok(front.i === 0 || front.i === 35, 'the patch nearest the camera is the section it is at');
@@ -154,4 +177,43 @@ test('light, framing, plain subjects, walk-round video frames, plain failure wor
   assert.match(whyFailed(tb), /^The photos did not line up, so the GPU stopped early to save money: only 9 of 72 photos lined up/);
   assert.match(whyFailed('CUDA unknown error'), /^The GPU builder did not finish: CUDA unknown error/);
   assert.match(whyFailed(null), /no model came back/);
+});
+
+test('low lap and turned-over pass (2026-12-10, Edgar: "Why doesn\'t it ask for under?")', () => {
+  assert.equal(ringOf(15), 2, 'tilted up = the low circle'); assert.equal(ringOf(0), 0); assert.equal(ringOf(-30), 1);
+  assert.equal(ringAt(6, 0), 0, 'dead band: just past +8 stays on the middle circle'); assert.equal(ringAt(14, 0), 2);
+  assert.equal(ringAt(5, 2), 2, 'and the low circle holds until +3'); assert.equal(ringAt(1, 2), 0);
+  assert.equal(ringAt(-22, 0), 0); assert.equal(ringAt(-26, 0), 1, 'the old -20 band is unchanged');
+  const lap = (ring, pitch, pass = 1, n = 36) => Array.from({ length: n }, (_, i) => ({ rel: i * 10 + 5, pitch, ring, pass }));
+  const c = coverage([...lap(0, 0), ...lap(2, 20)]);
+  assert.equal(c.level, 1); assert.equal(c.low, 1); assert.equal(c.high, 0);
+  assert.equal(wanted(lap(0, 0), 5, 20, 10, 36, 2), true, 'the low circle is still empty');
+  // a turned-over pass is counted on its own and never fills the first capture's circles
+  const flipped = lap(0, 0, 2);
+  assert.equal(coverage(flipped, 36, 1).level, 0); assert.equal(coverage(flipped, 36, 2).level, 1);
+  assert.equal(wanted([...lap(0, 0)], 5, 0, 10, 36, 0, 2), true, 'the turned-over capture starts with empty circles');
+  assert.equal(skipped(lap(0, 0), { rel: 200, pitch: 0, ring: 0, pass: 2 }, 10), 0, 'its first photo is not a jump');
+  assert.equal(pickViews([...flipped, ...lap(0, 0)]).front >= 36, true, 'the quick build views come from the standing capture');
+  // the check, per kind
+  const three = [...lap(0, 0), ...lap(1, -35), ...lap(2, 20)];
+  const obj = summary(three, 'object');
+  assert.equal(obj.ready, true, 'three laps are enough to build');
+  assert.ok(obj.items.some(i => i.optional && /Turn the object over/.test(i.text)), 'an object is offered the turn-over pass');
+  const objF = summary([...three, ...lap(0, 0, 2), ...lap(1, -35, 2)], 'object');
+  assert.ok(objF.flipOk && objF.items.some(i => i.ok && /Turned over: 72 photos/.test(i.text)));
+  const thin = summary([...three, ...lap(0, 0, 2, 10)], 'object');
+  assert.equal(thin.ready, true, 'a thin turned-over pass never blocks the build'); assert.equal(thin.flipOk, false);
+  const person = summary([...lap(0, 0), ...lap(1, -35)], 'person');
+  assert.equal(person.ready, false); assert.ok(person.items.some(i => /knees.*chin and arms/.test(i.text)));
+  assert.ok(!person.items.some(i => /Turn the object over/.test(i.text)), 'a person is never asked to turn over');
+  assert.equal(summary([...lap(0, 0), ...lap(0, 0)].map((f, i) => ({ ...f, rel: (i * 5) % 360 })), 'scene').ready, true, 'a scene needs no low lap');
+  for (const k of ['person', 'object', 'vehicle']) assert.ok(NEED[k].low > 0 && LOW_HOW[k], k + ' has a low lap');
+  assert.ok(FLIP_NEED.photos >= 12);
+  // the bowl: looking up from low down shows its low band
+  const up = domePatches(0, -20);
+  assert.ok(up.some(p => p.ring === 2), 'low band drawn'); assert.equal(DOME_BANDS.length, 3);
+  assert.ok(up.every(q => q.pts.every(([x, y]) => Math.abs(x) <= 1.001 && Math.abs(y) <= 1.001)));
+  const down = domePatches(0, 60), front = up.filter(p => p.ring === 2).pop();
+  assert.ok(front.i === 0 || front.i === 35, 'the nearest low patch is the section the phone is at');
+  assert.ok(down.length > 0);
 });

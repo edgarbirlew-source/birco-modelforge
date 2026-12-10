@@ -425,6 +425,12 @@ def main():
     V, F, C = msf.read_glb(a.src)
     meta = json.load(open(a.meta)) if a.meta and os.path.exists(a.meta) else None
     Vo, Fo, No, Co, rep = finish(V, F, C, a.photos or None, meta, (meta or {}).get('job'), a.work, fog_level=a.fog)
+    try:   # what is still open underneath and elsewhere, on the finished model (2026-12-10, low lap / turned-over capture)
+        rep['openings'] = msf.openings(Vo, Fo)
+    except Exception as e:
+        rep['openings_error'] = str(e)[:200]
+    if (meta or {}).get('flip'):
+        rep['flip'] = meta['flip']
     write_glb(a.dst, Vo, Fo, No, np.clip(Co, 0, 1) * 255, name='finished')
     if a.previews:
         try:

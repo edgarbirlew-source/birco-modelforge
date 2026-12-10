@@ -70,4 +70,10 @@ assert gl['materials'][0]['doubleSided'] is True, 'both sides of the skin show (
 lum = Co @ [0.2126, 0.7152, 0.0722]
 assert (lum > 0.85).sum() == 0, 'white flecks gone'
 assert np.abs(np.linalg.norm(No, axis=1) - 1).max() < 1e-3
+op = rep['openings']
+assert op['underside_open'] and op['underside_open_pct'] > 50 and op['underside_openings'] >= 1, 'the open underside is reported: %s' % op
+# a closed underside (the turned-over capture filled it) is reported as closed
+import trimesh
+ball = trimesh.creation.icosphere(3, 0.1)
+assert msf.openings(np.asarray(ball.vertices, float), np.asarray(ball.faces))['underside_open'] is False, 'a closed shape is not reported open'
 print('ok: mesh_smooth_fill', D)

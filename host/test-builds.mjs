@@ -281,10 +281,14 @@ try {
   assert.equal(res.status, 409); assert.match((await res.json()).error, /not been finished/, 'no Approve before smoothing');
   res = await fetch(base + `/api/inbox/builds/file${K}&id=${sid}&f=model_raw.glb`, { method: 'POST', body: glb }); assert.equal(res.status, 200);
   res = await fetch(base + `/api/inbox/builds/meta${K}&id=${sid}`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ smoothed: { ok: true, report: { crumbs_removed: { pieces: 3 }, gaps_filled: { gaps: 7, left_open: 1 }, smoothing: { passes: 12, moved_mm_median: 0.4, moved_mm_p99: 1.1 }, colour_flecks_fixed: 210, open_edges: { before: 900, after: 300 } } } }) });
+    body: JSON.stringify({ smoothed: { ok: true, report: { crumbs_removed: { pieces: 3 }, gaps_filled: { gaps: 7, left_open: 1 }, smoothing: { passes: 12, moved_mm_median: 0.4, moved_mm_p99: 1.1 }, colour_flecks_fixed: 210, open_edges: { before: 900, after: 300 }, openings: { underside_open: true, underside_open_pct: 12.5, underside_openings: 1, other_openings: 2, largest_other_mm: 41 } } } }) });
   assert.equal(res.status, 200);
   sj = (await (await fetch(base + '/api/builds', { headers: { cookie } })).json()).builds.find(x => x.id === sid);
-  assert.ok(sj.smoothed.ok && sj.smoothed.current, 'complete'); assert.equal(sj.smoothed.gaps, 7); assert.equal(sj.smoothed.flecks, 210); assert.match(sj.step, /^Ready: smoothed/);
+  assert.ok(sj.smoothed.ok && sj.smoothed.current, 'complete'); assert.equal(sj.smoothed.gaps, 7); assert.equal(sj.smoothed.flecks, 210); assert.deepEqual(sj.smoothed.openings, { underside_open: true, underside_open_pct: 12.5, other: 2, largest_other_mm: 41 }, 'what is still open underneath is kept (2026-12-10)');
+  res = await fetch(base + `/api/inbox/builds/meta${K}&id=${sid}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ coverage: { flip: { photos: 30, registered: 29, merged: true, overlap: 0.62, fit_mm: 0.8, points_added: 40000, ambiguous: false } } }) });
+  assert.equal(res.status, 200);
+  sj = (await (await fetch(base + '/api/builds', { headers: { cookie } })).json()).builds.find(x => x.id === sid);
+  assert.equal(sj.coverage.flip.merged, true); assert.equal(sj.coverage.flip.photos, 30); assert.equal(sj.coverage.flip.added, 40000); assert.match(sj.step, /^Ready: smoothed/);
   assert.ok(Buffer.from(await (await fetch(base + sj.smoothed.raw, { headers: { cookie } })).arrayBuffer()).equals(glb), 'raw scan served');
   assert.ok(Buffer.from(await (await fetch(base + `/api/inbox/builds/model${K}&id=${sid}&f=model_raw.glb`)).arrayBuffer()).equals(glb), 'builder fetches the raw scan to smooth again');
   assert.ok(Buffer.from(await (await fetch(base + `/api/inbox/builds/model${K}&id=${sid}`)).arrayBuffer()).equals(smoothGlb), 'model.glb is the smoothed one');

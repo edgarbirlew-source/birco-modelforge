@@ -132,7 +132,9 @@ def cache_gb(job):
         return want
 
 
-def run(job, meta):
+def run(job, meta, img_dir=None, tag=''):
+    """img_dir/tag (2026-12-10): a second capture of the same object turned over (img_flip/, tag '_flip') is solved
+    and meshed on its own, into mesh_flip.glb; capture_flip.py then lines the two up. Defaults = the one capture."""
     import numpy as np, cv2
     import pycolmap
     meta['pycolmap'] = pycolmap.__version__; meta['pycolmap_cuda'] = bool(getattr(pycolmap, 'has_cuda', False))
@@ -179,14 +181,14 @@ def run(job, meta):
             return r['matches'][0].cpu().numpy().astype(np.uint32)
         def free():
             torch.cuda.empty_cache()
-    img_dir = JD + '/img'; mask_dir = JD + '/mask'; W = ROOT + '/work'; os.makedirs(W, exist_ok=True)
+    img_dir = img_dir or JD + '/img'; mask_dir = JD + '/mask' + tag; W = ROOT + '/work' + tag; os.makedirs(W, exist_ok=True)
     fuse_masks = mask_dir
     if job.get('capture_mode'):
         # Capture page fine build: features on the whole photo (the room helps the solve), fusion only on the subject
         import capture_mesh
-        status('cutting the subject out of each photo')
-        capture_mesh.make_masks(img_dir, mask_dir, JD + '/fmask', job.get('mode', 'person'), log)
-        fuse_masks = JD + '/fmask'
+        status('cutting the subject out of each photo' + (' (turned over)' if tag else ''))
+        capture_mesh.make_masks(img_dir, mask_dir, JD + '/fmask' + tag, job.get('mode', 'person'), log)
+        fuse_masks = JD + '/fmask' + tag
     names = sorted(f for f in os.listdir(img_dir) if f.endswith('.jpg'))
     hold = set(n if n.endswith('.jpg') else n + '.jpg' for n in job.get('holdout', []))
     meta['photos'] = len(names); meta['holdout'] = sorted(hold)
@@ -196,7 +198,7 @@ def run(job, meta):
         best_dir = JD + '/sparse'
         reg = sorted(i.name for i in pycolmap.Reconstruction(best_dir).images.values())
         meta['cameras'] = 'given by the job'; meta['registered'] = reg; meta['not_registered'] = sorted(set(names) - set(reg))
-        return dense(job, meta, np, cv2, pycolmap, names, hold, img_dir, fuse_masks, W, best_dir, reg)
+        return dense(job, meta, np, cv2, pycolmap, names, hold, img_dir, fuse_masks, W, best_dir, reg, tag)
 
     # ---- 1. features: SuperPoint on the object (mask dilated), at job['sp_long_side'] px ----
     status('features on %d photos' % len(names))
@@ -240,7 +242,7 @@ def run(job, meta):
     tv = pycolmap.TwoViewGeometryOptions(); tv.ransac.max_error = 4.0
     pycolmap.verify_matches(db_path, W + '/pairs.txt', tv)
     meta['matching_s'] = round(time.time() - t, 1); meta['pairs_with_matches'] = len(pairs)
-    json.dump(stat, open(OUT + '/raw_matches.json', 'w'))
+    json.dump(stat, open(OUT + '/raw_matches%s.json' % tag, 'w'))
     del feats; free()
 
     # ---- 3. camera solve ----
@@ -260,17 +262,17 @@ def run(job, meta):
     meta['models'] = models; meta['solve_s'] = round(time.time() - t, 1)
     best = max(recs, key=lambda k: recs[k].num_reg_images()); rec = recs[best]
     best_dir = W + '/best'; os.makedirs(best_dir, exist_ok=True); rec.write(best_dir)
-    with tarfile.open(OUT + '/sparse.tgz', 'w:gz') as tf:
+    with tarfile.open(OUT + '/sparse%s.tgz' % tag, 'w:gz') as tf:
         for k in recs:
             tf.add(os.path.join(sp, str(k)), arcname='sparse/%s' % k)
         tf.add(db_path, arcname='db.db')
     reg = sorted(i.name for i in rec.images.values())
     meta['registered'] = reg; meta['not_registered'] = sorted(set(names) - set(reg))
     check_solved(job, len(names), len(reg), rec.num_points3D())
-    return dense(job, meta, np, cv2, pycolmap, names, hold, img_dir, fuse_masks, W, best_dir, reg)
+    return dense(job, meta, np, cv2, pycolmap, names, hold, img_dir, fuse_masks, W, best_dir, reg, tag)
 
 
-def dense(job, meta, np, cv2, pycolmap, names, hold, img_dir, mask_dir, W, best_dir, reg):
+def dense(job, meta, np, cv2, pycolmap, names, hold, img_dir, mask_dir, W, best_dir, reg, tag=''):
 
     # ---- 4. undistort photos and masks ----
     status('undistorting %d photos' % len(reg))
@@ -361,7 +363,7 @@ def dense(job, meta, np, cv2, pycolmap, names, hold, img_dir, mask_dir, W, best_
         P = np.stack([v['x'], v['y'], v['z']], 1).astype(np.float64)
         N = np.stack([v['nx'], v['ny'], v['nz']], 1).astype(np.float64) if 'nx' in v.dtype.names else np.zeros_like(P)
         C = np.stack([v['red'], v['green'], v['blue']], 1).astype(np.uint8)
-        capture_mesh.finish(urec, (P, N, C), job, meta, OUT + '/mesh.glb', log, img_dir=dn + '/images', depth_dir=dn + '/stereo/depth_maps',
+        capture_mesh.finish(urec, (P, N, C), job, meta, OUT + '/mesh%s.glb' % tag, log, img_dir=dn + '/images', depth_dir=dn + '/stereo/depth_maps',
                             cam_rec=pycolmap.Reconstruction(best_dir))
         return
     # the filtered depth maps themselves, cropped to each photo's cut-out box, float16, so fusion can be redone off the pod
@@ -409,7 +411,7 @@ def main():
         tarfile.open(ROOT + '/job.tgz', mode='r:gz').extractall(JD)
         job = json.load(open(JD + '/job.json'))
         if job.get('capture_mode'):
-            sys.path.insert(0, JD)   # capture_mesh.py travels inside the job archive
+            sys.path.insert(0, JD)   # capture_mesh.py (and capture_flip.py) travel inside the job archive
         status('installing pycolmap-cuda12 + LightGlue')
         if LOCAL:
             run(job, meta); status('local test finished', 'done'); return
@@ -424,7 +426,11 @@ def main():
             sh('echo "numpy<2" >> /tmp/pins.txt; pip install -q --ignore-installed blinker; pip install -q -c /tmp/pins.txt open3d')
             sh('python -c "import open3d, torchvision; print(open3d.__version__)"')
         sh('python -c "import pycolmap, torch, lightglue, cv2; print(pycolmap.__version__, pycolmap.has_cuda, torch.__version__, torch.cuda.is_available())"')
-        run(job, meta)
+        if job.get('capture_mode') and os.path.isdir(JD + '/img_flip'):
+            import capture_flip   # an object turned over: two solves, lined up (2026-12-10)
+            capture_flip.run_both(run, job, meta, JD, OUT, log, status)
+        else:
+            run(job, meta)
         meta['pod_total_s'] = round(time.time() - T0, 1)
         json.dump(meta, open(os.path.join(OUT, 'meta.json'), 'w'), indent=1)
         status('finished', 'done')

@@ -94,14 +94,15 @@ def pack_raw(d):
     # colmap_mvs: photos and masks travel untouched (full resolution, original JPEG bytes and EXIF)
     b = io.BytesIO()
     with tarfile.open(fileobj=b, mode='w:gz', compresslevel=1) as tf:
-        for sub in ('img', 'mask', 'sparse'):   # sparse/ (optional): cameras from a checked solve, COLMAP text model
+        for sub in ('img', 'img_flip', 'mask', 'sparse'):   # sparse/ (optional): cameras from a checked solve, COLMAP text model; img_flip/: an object turned over
             if not os.path.isdir(os.path.join(d, sub)):
                 continue
             for f in sorted(os.listdir(os.path.join(d, sub))):
                 tf.add(os.path.join(d, sub, f), arcname=sub + '/' + f)
         tf.add(os.path.join(d, 'job.json'), arcname='job.json')
         if json.load(open(os.path.join(d, 'job.json'))).get('capture_mode'):   # Capture page fine build: the surface step
-            tf.add(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'capture_mesh.py'), arcname='capture_mesh.py')
+            for f in ('capture_mesh.py', 'capture_flip.py'):
+                tf.add(os.path.join(os.path.dirname(os.path.abspath(__file__)), f), arcname=f)
     return b.getvalue()
 
 
