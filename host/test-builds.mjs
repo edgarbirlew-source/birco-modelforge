@@ -327,7 +327,11 @@ try {
   assert.equal(d.job.smoothed.quality, undefined, 'the earlier version comes back with its own report'); assert.ok(d.job.smoothed.prev);
   res = await fetch(base + '/api/builds/unfinish?id=' + sid, { method: 'POST', headers: H }); d = await res.json();
   assert.ok(readFileSync(join(sdir, 'model.glb')).equals(v2) && d.job.smoothed.quality.fog_pct === 12.5, 'undo again switches back');
-  console.log('ok photo-checked finishing: info, kept earlier version with Undo, quality gate, previews');
+  { const jf = join(sdir, 'job.json'), jj = JSON.parse(readFileSync(jf, 'utf8')); jj.attempt = 2; writeFileSync(jf, JSON.stringify(jj)); }   // "Build again" on the GPU
+  const v3 = Buffer.concat([glb, Buffer.from('gpu-rebuild-v3')]);
+  res = await fetch(base + `/api/inbox/builds/result${K}&id=${sid}`, { method: 'POST', body: v3 }); assert.equal(res.status, 200);
+  assert.ok(readFileSync(join(sdir, 'model.glb')).equals(v3) && readFileSync(join(sdir, 'model_prev.glb')).equals(v2), 'a GPU rebuild keeps the model it replaces for Undo');
+  console.log('ok photo-checked finishing: info, kept earlier version with Undo, quality gate, previews, rebuild keeps the earlier model');
   // words alone through the app: shows at once as preparing, then queued with the drawn views
   d = await (await fetch(base + '/api/builds/read?text=' + encodeURIComponent('make a 1969 Boss 429 Mustang'), { headers: { cookie } })).json();
   assert.equal(d.words.by, 'Gemini');

@@ -689,7 +689,9 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
       try { await pipeline(req, createWriteStream(dest + '.part')); } catch { return json(res, 400, { error: 'upload interrupted' }); }
       if (!head || head.toString('latin1') !== 'glTF') { await unlink(dest + '.part').catch(() => {}); return json(res, 400, { error: 'not a GLB file' }); }
       // finishing a Fine build again (keep=1): the version it replaces is kept as model_prev.glb, for Undo (2026-12-10)
-      if (url.searchParams.get('keep') === '1' && job.type === 'photogrammetry' && job.sha256 && existsSync(dest)) {
+      // and so is the model a GPU rebuild of a finished Fine build replaces ("Build again", attempt 2+), so Undo can go back
+      const rebuilt = job.type === 'photogrammetry' && (job.attempt || 1) > 1 && url.searchParams.get('keep') !== '1';
+      if ((url.searchParams.get('keep') === '1' || rebuilt) && job.type === 'photogrammetry' && job.sha256 && existsSync(dest)) {
         await copyFile(dest, join(GEN_DIR, id, 'model_prev.glb'));
         job.prev = { sha256: job.sha256, bytes: job.bytes, smoothed: job.smoothed || null, at: now() };
         job.files = { ...(job.files || {}), 'model_prev.glb': { bytes: job.bytes, sha256: job.sha256, at: now() } };
