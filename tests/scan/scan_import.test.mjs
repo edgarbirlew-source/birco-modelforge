@@ -69,6 +69,34 @@ try {
     const before = m.stats(root).triangles, r = await m.simplify(root, 300000); return { before, after: r.triangles };
   });
   ok(thin.before > 1.2e6 && thin.after <= 300000 && thin.after > 200000, `big mesh thinned ${thin.before} -> ${thin.after} triangles`);
+  // game-ready copy (2026-12-10): a big sphere moved, turned and scaled inside nested nodes comes out at each budget
+  // with no transforms left, on the floor at 0,0,0, same size, and a textured crate gets WebP pictures
+  const game = await page.evaluate(async () => {
+    const THREE = await import('three'), m = await import('/scan/scan-import.mjs');
+    const outer = new THREE.Group(); outer.position.set(3, 2, -1); outer.rotation.y = 0.7; outer.scale.setScalar(2);
+    const inner = new THREE.Mesh(new THREE.SphereGeometry(0.5, 400, 400), new THREE.MeshStandardMaterial()); inner.position.set(0.2, 0, 0); outer.add(inner);
+    const res = [];
+    for (const budget of [5000, 15000, 40000]) {
+      const r = await m.gameReady(outer, { budget, webp: true }), j = parseGlb(r.glb);
+      const plain = (j.nodes || []).every(n => !n.matrix && !n.translation && !n.rotation && !n.scale);
+      const tris = j.meshes.reduce((t, me) => t + me.primitives.reduce((u, p) => u + j.accessors[p.indices].count / 3, 0), 0);
+      const pos = j.meshes.map(me => j.accessors[me.primitives[0].attributes.POSITION]);
+      const min = [0, 1, 2].map(k => Math.min(...pos.map(a => a.min[k]))), max = [0, 1, 2].map(k => Math.max(...pos.map(a => a.max[k])));
+      res.push({ budget, tris, plain, min, max, dims: r.dims_m });
+    }
+    const tex = new THREE.DataTexture(new Uint8Array(64 * 64 * 4).fill(200), 64, 64); tex.needsUpdate = true;
+    const box = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ map: tex }));
+    const t = await m.gameReady(box, { budget: 5000, webp: true }), jt = parseGlb(t.glb);
+    return { res, webp: (jt.extensionsUsed || []).includes('EXT_texture_webp'), webpCount: t.webp };
+    function parseGlb(b) { const dv = new DataView(b), len = dv.getUint32(12, true); return JSON.parse(new TextDecoder().decode(new Uint8Array(b, 20, len))); }
+  });
+  for (const g of game.res) {
+    ok(g.tris <= g.budget * 1.15 && g.tris >= g.budget * 0.5, `game-ready ${g.budget}: ${g.tris} triangles`);
+    ok(g.plain, `game-ready ${g.budget}: no transforms left on any node`);
+    ok(near(g.min[1], 0, 0.002) && near(g.min[0] + g.max[0], 0, 0.01) && near(g.min[2] + g.max[2], 0, 0.01), `game-ready ${g.budget}: on the floor, centred at 0,0,0`);
+    ok(near(g.dims.y, 2, 0.02) && near(g.dims.x, 2, 0.03), `game-ready ${g.budget}: true size kept (${g.dims.x} x ${g.dims.y} x ${g.dims.z} m)`);
+  }
+  ok(game.webp && game.webpCount === 1, 'game-ready copy writes pictures as WebP (EXT_texture_webp)');
   // a bad file is refused with words, not a crash
   await page.setInputFiles('#file', { name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('hello') });
   await page.waitForFunction(() => /bad/.test(document.getElementById('msg').className));

@@ -84,7 +84,20 @@ async function plan() {
 }
 let WORDS = false;
 $('note').oninput = plan; $('store').onchange = plan;
-$('file').onchange = e => { files = [...e.target.files]; $('chosen').textContent = files.length ? files.map(f => f.name + ' (' + size(f.size) + ')').join(', ') : '';
+// iPhone and some Samsung photos are HEIC, which the builder cannot read (2026-12-10). Turned into JPEG here, in the
+// browser, when the browser can open it (Safari can; most Android Chrome cannot, so then it says how to switch it off).
+const HEIC = f => /\.(heic|heif)$/i.test(f.name) || /image\/hei[cf]/i.test(f.type);
+async function toJpeg(f) {
+  const bmp = await createImageBitmap(f, { imageOrientation: 'from-image' });
+  const c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height; c.getContext('2d').drawImage(bmp, 0, 0); bmp.close?.();
+  const blob = await new Promise(ok => c.toBlob(ok, 'image/jpeg', 0.92)); if (!blob) throw new Error('no JPEG');
+  return new File([blob], f.name.replace(/\.(heic|heif)$/i, '') + '.jpg', { type: 'image/jpeg' });   // GPS and other details are not copied
+}
+$('file').onchange = async e => { files = [...e.target.files]; let heicBad = 0, heicOk = 0;
+  for (const [i, f] of files.entries()) if (HEIC(f)) { try { files[i] = await toJpeg(f); heicOk++; } catch { heicBad++; } }
+  $('chosen').textContent = files.length ? files.map(f => f.name + ' (' + size(f.size) + ')').join(', ') : '';
+  if (heicOk) $('chosen').textContent += ` · ${heicOk} HEIC photo${heicOk > 1 ? 's' : ''} turned into JPEG.`;
+  if (heicBad) $('chosen').innerHTML += ` <b style="color:var(--accent)">${heicBad} photo${heicBad > 1 ? 's are' : ' is'} HEIC, which this browser cannot open, so ${heicBad > 1 ? 'they' : 'it'} cannot be built from. On Samsung: Camera, Settings, Advanced picture options, turn off High efficiency pictures. On iPhone: Settings, Camera, Formats, Most Compatible. Or share the photo as JPEG.</b>';
   if (files.some(f => /\.(ply|obj|usdz|usdc|gltf)$/i.test(f.name))) $('chosen').innerHTML += ' <b style="color:var(--accent)">This looks like a phone scan: <a href="/scan/" style="color:var(--accent)">import it on the scan page</a> to stand it up, keep its true size and open it in the Workbench.</b>';
   label(); };
 function put(f, note, onp) { return new Promise((ok, bad) => { const x = new XMLHttpRequest(); x.open('POST', '/api/uploads');
@@ -136,7 +149,7 @@ async function loadBuilds() {
       <div class="st ${c}">${esc(t)}${b.views ? ` · built from the ${esc(b.views.join(", "))} views together` : ""}${b.faces ? ` · ${Number(b.faces).toLocaleString()} triangles` : ''}${b.cost != null ? ` · GPU cost about $${Number(b.cost).toFixed(2)}` : ''}</div>
       ${b.capture ? `<small>Private capture: the photos stay on the ModelForge server and are never shown to Claude, Gemini or OpenAI.</small>` : b.summary ? `<small>${esc(b.summary)}${b.photo_reason ? ' Photo used: ' + esc(b.photo_reason) : ''}</small>` : ''}
       <small>${esc(b.status === 'failed' ? (b.error || '') : (b.step || ''))}</small>${sm ? `<small>${esc(sm)}</small>` : ''}
-      <div class="row">${wb ? `<a class="go" href="${wb}">Open in Workbench</a><a href="/models/?m=job-${encodeURIComponent(b.id)}">See on Models</a>` : ''}${b.status === 'failed' && !b.capture?.fine ? `<button data-retry="${esc(b.id)}">Try again</button>` : ''}${b.status === 'failed' && b.capture?.fine ? `${kindPick(b)}<input data-name="${esc(b.id)}" value="${esc(b.name || '')}" maxlength="60" aria-label="Name" style="font-size:15px;padding:6px;width:150px;border-radius:6px"><button data-again="${esc(b.id)}">Try again (new GPU run, about $0.15 to $0.50)</button>` : ''}${b.status === 'succeeded' && b.capture?.fine ? `${kindPick(b)}<button data-again="${esc(b.id)}">Build again (new GPU run, about $0.15 to $0.50)</button><button data-smooth="${esc(b.id)}">Smooth and fill gaps (free)</button>${b.smoothed?.current && b.smoothed.raw ? `<button data-unsmooth="${esc(b.id)}">Undo smoothing</button>` : ''}` : ''}</div></div></div>`; }).join('');
+      <div class="row">${wb ? `<a class="go" href="${wb}">Open in Workbench</a><a href="/models/?m=job-${encodeURIComponent(b.id)}">See on Models</a><a href="/scan/?job=${encodeURIComponent(b.id)}" title="5,000 / 15,000 / 40,000 triangles, on the floor at 0,0,0, metres, no transforms, WebP pictures">Game-ready copy</a>` : ''}${b.status === 'failed' && !b.capture?.fine ? `<button data-retry="${esc(b.id)}">Try again</button>` : ''}${b.status === 'failed' && b.capture?.fine ? `${kindPick(b)}<input data-name="${esc(b.id)}" value="${esc(b.name || '')}" maxlength="60" aria-label="Name" style="font-size:15px;padding:6px;width:150px;border-radius:6px"><button data-again="${esc(b.id)}">Try again (new GPU run, about $0.15 to $0.50)</button>` : ''}${b.status === 'succeeded' && b.capture?.fine ? `${kindPick(b)}<button data-again="${esc(b.id)}">Build again (new GPU run, about $0.15 to $0.50)</button><button data-smooth="${esc(b.id)}">Smooth and fill gaps (free)</button>${b.smoothed?.current && b.smoothed.raw ? `<button data-unsmooth="${esc(b.id)}">Undo smoothing</button>` : ''}` : ''}</div></div></div>`; }).join('');
     for (const [k, path, busy] of [['smooth', '/api/builds/smooth', 'Starting…'], ['unsmooth', '/api/builds/unsmooth', 'Putting the raw scan back…']])
       $('builds').querySelectorAll(`button[data-${k}]`).forEach(x => x.onclick = async () => { x.disabled = true; x.textContent = busy;
         const r = await fetch(path + '?id=' + encodeURIComponent(x.dataset[k]), { method: 'POST', headers: { 'X-MF': '1' } }); if (!r.ok) { x.textContent = (await r.json().catch(() => ({}))).error || 'Could not do it'; return; } loadBuilds(); });

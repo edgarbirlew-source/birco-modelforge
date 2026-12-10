@@ -8,8 +8,8 @@ import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import jpeg from 'jpeg-js';
-import { aim, rel, gap, sharpness, coverage, wanted, pickViews, ringAt, sweepRate, pace, missing, side, nearestGap, skipped, summary, arrowFor, domePatches, coverage as cov2, NEED } from './public/capture/capture-core.mjs';
-import { gpuJob, keptJob } from '../tools/app_builds.mjs';
+import { aim, rel, gap, sharpness, coverage, wanted, pickViews, ringAt, sweepRate, pace, missing, side, nearestGap, skipped, summary, arrowFor, domePatches, coverage as cov2, NEED, light, framing, plainSubject, videoTimes, pickVideoFrames } from './public/capture/capture-core.mjs';
+import { gpuJob, keptJob, whyFailed } from '../tools/app_builds.mjs';
 
 test('orbit maths: phone aim, angle round the subject, coverage, auto shutter, view picking', () => {
   const north = aim(0, 90, 0); assert.ok(Math.abs(north.heading) < 1e-6 && Math.abs(north.pitch) < 1e-6, 'upright phone looks level, north');
@@ -124,4 +124,34 @@ test('arrows and coverage paint (2026-12-10)', () => {
   assert.ok(p.every(q => q.pts.every(([x, y]) => Math.abs(x) <= 1.001 && Math.abs(y) <= 1.001)));
   const left = domePatches(0, 10).find(q => q.ring === 0 && q.i === 6);   // 60-65 deg = a section to the walker's left
   assert.ok(left.pts[0][0] < 0, 'sections at a bigger angle are drawn on the left, the way the arrow points');
+});
+
+test('light, framing, plain subjects, walk-round video frames, plain failure words (2026-12-10)', () => {
+  const W = 80, H = 60, img = f => { const g = new Float32Array(W * H); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) g[y * W + x] = f(x, y); return g; };
+  assert.equal(light(img(() => 20)).verdict, 'dark');
+  assert.equal(light(img(() => 255)).verdict, 'bright');
+  assert.equal(light(img((x, y) => 60 + ((x + y) % 2) * 120)).verdict, 'ok');
+  const checker = (x0, x1, y0, y1) => img((x, y) => x >= x0 && x < x1 && y >= y0 && y < y1 ? ((x + y) % 2) * 255 : 128);
+  assert.equal(framing(checker(30, 50, 20, 40), W, H).off, null, 'subject in the middle');
+  assert.equal(framing(checker(0, 12, 20, 40), W, H).off, 'left', 'subject at the left edge');
+  assert.equal(framing(checker(68, 80, 20, 40), W, H).off, 'right');
+  assert.equal(framing(checker(30, 50, 50, 60), W, H).off, 'down');
+  const flat = framing(img(() => 128), W, H); assert.ok(flat.plain && flat.off === null, 'a plain wall says nothing about sides');
+  assert.equal(plainSubject(Array.from({ length: 10 }, () => ({ sharp: 12 }))), true);
+  assert.equal(plainSubject(Array.from({ length: 10 }, (_, i) => ({ sharp: 200 + i }))), false);
+  assert.equal(plainSubject([{ sharp: 1 }, { sharp: 1 }]), false, 'too few photos to judge');
+  const t = videoTimes(60, 2.5, 3, 200); assert.equal(t.length, 450); assert.ok(t[0] > 0 && t[t.length - 1] < 60);
+  assert.equal(videoTimes(600, 2.5, 3, 200).length, 600, 'a long video still gives at most 200 photos x 3 tries');
+  assert.deepEqual(videoTimes(0), []);
+  // a 10 s walk: sharp frames everywhere except a shaky stretch at 4-5 s
+  const samples = videoTimes(10, 2.5, 3).map((tt, i) => ({ t: tt, sharp: tt > 4 && tt < 5 ? 20 : 300 + (i % 3) * 10 }));
+  const kept = pickVideoFrames(samples, { fps: 2.5 });
+  assert.ok(kept.length >= 22 && kept.length <= 25, 'about 2.5 a second: ' + kept.length);
+  assert.ok(kept.every(s => s.sharp >= 300), 'the shaky moment is dropped');
+  assert.ok(kept.every((s, i) => !i || s.t > kept[i - 1].t), 'in time order');
+  assert.equal(pickVideoFrames(samples, { fps: 2.5, max: 10 }).length, 10);
+  const tb = 'Traceback (most recent call last):\n  File "pod_colmap.py", line 1\nRuntimeError: FEATURELESS: only 9 of 72 photos lined up (300 matched points). Lay a newspaper under it.';
+  assert.match(whyFailed(tb), /^The photos did not line up, so the GPU stopped early to save money: only 9 of 72 photos lined up/);
+  assert.match(whyFailed('CUDA unknown error'), /^The GPU builder did not finish: CUDA unknown error/);
+  assert.match(whyFailed(null), /no model came back/);
 });

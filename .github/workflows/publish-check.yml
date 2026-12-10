@@ -81,6 +81,7 @@ jobs:
       - run: python tests/kathy_section_fit_test.py   # MF-KATHY2c2: section curves (synthetic rounded solid)
       - run: python tests/find_wheels_test.py   # step 2 of docs/WORK_IN_MODELFORGE.md: automatic wheel finder for the game finish
       - run: python tests/capture/test_mesh_smooth_fill.py   # scan finishing step (every Fine build): gaps filled, underside open, strap kept, size kept
+      - run: python tests/capture/test_pod_guards.py   # capture builds whose photos do not line up stop early; depth cache fits the pod's memory
 
   # Perceptifx model gate (2026-11-23): Edgar's model verdicts are rules (tools/perceptifx/rules/model-rules.json).
   # Every library model a change adds or alters is rendered (paint-shop and Fold size), measured, and blocked if a
