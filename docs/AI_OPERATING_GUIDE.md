@@ -45,13 +45,21 @@ this page should be fixed. The compact version that is sent to the three reviewe
 - Reviewers: source photos are the truth; judge only what the pictures show; give view, part, evidence and severity
   for each problem; do not excuse a mismatch with paint, reflections or polygon count.
 
-## 5. Private captures and content safety
-- Owner decision 2026-12-10: the reviewers should see and help with everything, private captures included, and
-  inappropriate material must be recognised and blocked for everyone who uses the product. This is being built; until it
-  lands, the code still keeps private capture builds away from the reviewers (the review endpoint returns 403 and private
-  uploads are skipped as source photos). This section will be updated to match the change when it merges.
-- Photos stay on the volume, never in the repo; GitHub keeps only the cost record. [docs/SCAN_IMPORT.md]
-- Never print keys or the site password.
+## 5. Captures, reviewer access and content safety (owner, 2026-12-10; PR #702, full detail in docs/CONTENT_SAFETY.md)
+- The reviewers may see everything, captures included. Claude reads capture photos when a build starts (Fine builds: four
+  small copies, deleted after). Workbench **Ask the AI reviewers** sends five renders plus the build's own photos (up to eight
+  capture frames) to all three; the result stays on the ModelForge server. [host/release-review.mjs]
+- Capture builds are still never reviewed through the GitHub `release-review` workflow (403 there) and never appear on the
+  public `mf-gen-jobs` branch or in Actions logs, because the repository is public.
+- Gemini gets capture pictures only when `MF_GEMINI_PAID_TIER=1` (set 2026-12-10 after the owner confirmed paid tier);
+  otherwise Gemini counts as not sent and the gate stays incomplete. OpenAI review calls use `store: false`.
+- Every review answer also carries `content_concern` and `content_reason`. Set `content_concern` true only for nudity or
+  sexual content, anything sexual involving a child, graphic gore, hate symbols or similar material unfit for a family 3D app;
+  ordinary people, clothed children, crashes, monsters and toy weapons are fine. A concern removes the build for everyone.
+- Uploads, notes, build words and pictures are also checked by OpenAI moderation (`host/moderation.mjs`). Flagged material is
+  deleted for everyone, its hashes are block-listed, and an audit entry (no picture, model or words) is kept; only the owner can
+  lift a block. A check that could not run is `unchecked`, never `passed`.
+- Photos never go into the repo. Never print keys or the site password.
 
 ## 6. Scan finishing (owner, 2026-12-08)
 Every Fine/scan build is smoothed and gap-filled before it counts as complete: crumbs under 2% removed, gaps under 12% of
