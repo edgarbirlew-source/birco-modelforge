@@ -159,6 +159,7 @@ async function dispatch(inputs) { // start the builder at once when the owner ha
     return r.status === 204;
   } catch { return false; }
 }
+export const QUEUE_STALL_MS = 20 * 60e3;   // the builder normally takes a queued build within ~7 minutes (GitHub checkout)
 function nextRunNote(started) {
   if (started) return 'The builder is starting now.';
   const d = new Date(), m = d.getUTCMinutes(); const wait = m < 17 ? 17 - m : 77 - m;
@@ -718,7 +719,11 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
     // 2026-12-08: a finished Fine build can be built again from its kept photos (a newer clean-up, or the right kind:
     // ?mode=object for a capture left on "A person"). A new GPU attempt; the old model is replaced when it comes back.
     const again = job.type === 'photogrammetry' && job.status === 'succeeded';
-    if (job.route !== 'gpu' || !(['failed', 'building'].includes(job.status) || again)) return json(res, 409, { error: 'only a failed or stuck build, or a finished Fine build, can be tried again' });
+    // a build still "Waiting for the builder" long after it was queued (a lost start, 2026-12-10) may be started again;
+    // a fresh one may not, or two builders could take the same paid job
+    const lastAt = Date.parse(job.log?.length ? job.log[job.log.length - 1].at : job.created) || 0;
+    const stuckQueue = ['queued', 'preparing'].includes(job.status) && Date.now() - lastAt > QUEUE_STALL_MS;
+    if (job.route !== 'gpu' || !(['failed', 'building'].includes(job.status) || stuckQueue || again)) return json(res, 409, { error: 'only a failed or stuck build, or a finished Fine build, can be tried again' });
     const md = url.searchParams.get('mode');
     if (job.type === 'photogrammetry' && FINE_MODES.includes(md) && md !== job.mode) {
       (job.log ||= []).push({ at: now(), text: `Kind changed from ${job.mode} to ${md} by the owner` });
