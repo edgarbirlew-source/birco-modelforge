@@ -7,17 +7,22 @@
 import { client, buildPhotos } from './builds.mjs';
 import { verifyActionsToken } from './issues.mjs';
 import { GEN_DIR, ID, readJob, saveJob, publicReview } from './gen.mjs';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
+import { uprightPhoto } from './photo-prep.mjs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { strictAnswer, decide, saveGate } from './review-gate.mjs';
+import { reviewerFlags, blockAndRemove } from './moderation.mjs';
 import { REVIEWER_CONTEXT } from './reviewer-guide.mjs';
 
 export const AUDIENCE = 'modelforge-release-review';
 const MAX_PICTURES = 12, MAX_SOURCES = 12, MAX_BYTES = 4 * 1024 * 1024;   // 2026-12-04: renders and source photos
 const MIMES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
-const SCHEMA = { type: 'object', additionalProperties: false, required: ['verdict', 'score', 'looks_like', 'problems', 'missing_references', 'summary'], properties: {
+const SCHEMA = { type: 'object', additionalProperties: false, required: ['verdict', 'score', 'looks_like', 'problems', 'missing_references', 'summary', 'content_concern', 'content_reason'], properties: {
+  // content safety (Edgar 2026-12-10): any reviewer can stop inappropriate material; a concern removes the build for everyone
+  content_concern: { type: 'boolean', description: 'true only if any picture shows nudity or sexual content, anything sexual involving a child, graphic gore, hate symbols, or other material not suitable for a family 3D-modelling app. Ordinary people, children fully clothed, cartoon violence, crashes, monsters and toy weapons are fine: false.' },
+  content_reason: { type: 'string', description: 'If content_concern is true, a few words naming the kind of content (no description of the person). Otherwise an empty string.' },
   missing_references: { type: 'array', items: { type: 'string' }, description: 'Views or details of the real subject you would need to judge the model but were not given. Empty if none.' },
   verdict: { type: 'string', enum: ['ready', 'fix first'], description: '"ready" if no major defect is visible for the intended use; "fix first" otherwise.' },
   score: { type: 'integer', description: 'Overall visible quality for the intended use, 1 (broken) to 10 (excellent).' },
@@ -86,7 +91,7 @@ async function askGemini(user, pics, system = SYSTEM) {
   const base = (process.env.MF_GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com').replace(/\/$/, '');
   const call = model => fetch(`${base}/v1beta/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', signal: AbortSignal.timeout(170_000), headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
     body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: [{ role: 'user', parts: [...pics.map(p => ({ inline_data: { mime_type: p.mime, data: p.data } })),
-      { text: user + '\n\nAnswer with one JSON object with the keys verdict ("ready" or "fix first"), score (1-10), looks_like, problems (list of {view, part, problem, evidence, severity "major"|"minor"}), missing_references (list of strings) and summary.' }] }],
+      { text: user + '\n\nAnswer with one JSON object with the keys verdict ("ready" or "fix first"), score (1-10), looks_like, problems (list of {view, part, problem, evidence, severity "major"|"minor"}), missing_references (list of strings), summary, content_concern (true only for nudity, sexual content, anything sexual involving a child, graphic gore or hate symbols; otherwise false) and content_reason (a few words, or "").' }] }],
       generationConfig: { responseMimeType: 'application/json', temperature: 0.2 } }) });
   let model = geminiPick || process.env.MF_REVIEW_GEMINI_MODEL || process.env.MF_GEMINI_MODEL || 'gemini-2.5-flash', r = await call(model);
   if (r.status === 404 && !geminiPick) {
@@ -102,7 +107,7 @@ async function askOpenAI(user, pics, system = SYSTEM) {
   const key = process.env.OPENAI_API_KEY; if (!key) return { by: 'OpenAI', error: 'OPENAI_API_KEY is not set' };
   const base = (process.env.MF_OPENAI_BASE_URL || 'https://api.openai.com').replace(/\/$/, ''), model = process.env.MF_REVIEW_OPENAI_MODEL || process.env.MF_OPENAI_MODEL || 'gpt-4.1';
   const call = () => fetch(`${base}/v1/chat/completions`, { method: 'POST', signal: AbortSignal.timeout(170_000), headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
-    body: JSON.stringify({ model, temperature: 0.2, response_format: { type: 'json_schema', json_schema: { name: 'release_review', strict: true, schema: SCHEMA } },
+    body: JSON.stringify({ model, temperature: 0.2, store: false, response_format: { type: 'json_schema', json_schema: { name: 'release_review', strict: true, schema: SCHEMA } },
       messages: [{ role: 'system', content: system }, { role: 'user', content: [...pics.map(p => ({ type: 'image_url', image_url: { url: `data:${p.mime};base64,${p.data}` } })), { type: 'text', text: user }] }] }) });
   let r = await call();
   for (let i = 0; i < 2 && (r.status === 429 || r.status >= 500); i++) {
@@ -152,9 +157,11 @@ export async function reviewModel({ id, title, about, pics, sources = [], sha256
   const answered = out.filter(r => !r.error);
   // Edgar 2026-12-04: a gate, not a vote. Any major finding or missing reviewer/reference keeps the model back.
   const gate = decide(out, { sha256, sources: sources.length, renders: pics.length });
+  const concerns = reviewerFlags(out);
+  if (concerns.length) { gate.passed = false; gate.status = 'blocked: content'; (gate.reasons ||= []).push('content concern from ' + concerns.map(c => c.by).join(', ')); }
   return { id, title, at: new Date().toISOString(), sha256, inputs: { sources: all.slice(0, sources.length).map(p => p.label), renders: all.slice(sources.length).map(p => p.label) },
     reviews: out, all_answered: answered.length === 3, all_ready: answered.length === 3 && answered.every(r => r.verdict === 'ready'),
-    ready_votes: answered.filter(r => r.verdict === 'ready').length, gate, release: !library && gate.passed };
+    ready_votes: answered.filter(r => r.verdict === 'ready').length, gate, release: !library && gate.passed, ...(concerns.length ? { content_concerns: concerns } : {}) };
 }
 
 
@@ -200,7 +207,9 @@ async function sendBuildForReview(res, url, { json, send, buildEdit }) {
     throw error;
   });
   if (!job || job.status !== 'succeeded' || !job.model) return json(res, 404, { error: 'Finished build not found' });
-  if (job.private) return json(res, 403, { error: 'Private capture build: never sent to the three AI reviewers without the owner' });   // 2026-12-06, children's scans
+  // A capture build (people, the owner's children) is reviewed inside the app (Workbench: Ask the AI reviewers), never through this
+  // workflow: its renders and the reviewers' words would land in public GitHub Actions logs and on the public release-reviews branch.
+  if (job.private) return json(res, 403, { error: 'Capture build: reviewed in the app (Workbench > Ask the AI reviewers), never through the public GitHub workflow' });
   const rigged = job.rigged?.file === 'model_rigged.glb';
   const file = rigged ? 'model_rigged.glb' : 'model.glb';
   const edit = rigged ? null : await buildEdit(id);
@@ -250,7 +259,7 @@ export async function handleReleaseReview(req, res, url, opts) {
     if (privateUploads.has(s.name) || !bytes || bytes.length > MAX_BYTES || r.sources.length >= MAX_SOURCES) { missingSources.push(s.label || s.name); continue; }
     r.sources.push({ mime, data: bytes.toString('base64'), label: s.label || 'photo' });
   }
-  if (r.source_build && (await readJob(r.source_build.id).catch(() => null))?.private) return json(res, 403, { error: 'Private capture build: its photos are never sent to the reviewers' });
+  if (r.source_build && (await readJob(r.source_build.id).catch(() => null))?.private) return json(res, 403, { error: 'Capture build: its photos are reviewed in the app (Workbench > Ask the AI reviewers), never through the public GitHub workflow' });
   if (r.source_build) {
     const kept = await (opts.buildPhotos || buildPhotos)(r.source_build.id, r.source_build.pick).catch(() => []);
     if (!kept.length) missingSources.push(`no photos kept with build ${r.source_build.id}`);
@@ -263,7 +272,58 @@ export async function handleReleaseReview(req, res, url, opts) {
   console.log(`release review: ${r.id}, ${r.sources.length} source photo(s), ${r.pics.length} render(s)`);
   const result = await reviewModel(r, opts.ask);
   if (missingSources.length) { result.gate.reasons.push('source photos not found: ' + missingSources.join(', ')); if (result.gate.status === 'passed') { result.gate.status = 'review incomplete'; result.gate.passed = false; result.release = false; } }
+  await removeFlagged(r.id, result);
+  if (result.removed) return json(res, 200, result);
   if (r.sha256) { try { await saveGate(r.id, result); } catch (e) { console.log('release review: could not save gate result: ' + String(e?.message || e).slice(0, 200)); } }
   try { await recordBuildReview(r.id, result); } catch (e) { console.log('release review: could not save vote on the build: ' + String(e?.message || e).slice(0, 200)); }
+  return json(res, 200, result);
+}
+
+/* A reviewer's content concern about a finished build removes it for everyone (moderation.mjs). A library model lives in
+   the repository, so it cannot be deleted here: its gate fails ('blocked: content') and an audit entry is written. */
+async function removeFlagged(id, result) {
+  const concerns = result?.content_concerns || []; if (!concerns.length) return;
+  const jobId = jobIdOf(id);
+  const entry = await blockAndRemove({ what: jobId ? 'build' : 'library model', flag: { by: 'AI reviewers', reasons: concerns }, jobs: jobId ? [jobId] : [] }).catch(() => null);
+  result.removed = !!jobId; result.reviews = result.reviews.map(r => ({ by: r.by, model: r.model, ...(r.error ? { error: r.error } : { verdict: r.verdict, content_concern: !!r.content_concern }) }));
+  if (entry) result.moderation = entry.id;
+}
+
+/* Workbench "Ask the AI reviewers" (Edgar 2026-12-10: "The reviewers need to see and help with everything"). The signed-in
+   owner's page sends renders of the open build; the server adds the photos kept with the build (for a capture: up to eight
+   photos spread round the subject, starting at the front), sends them all to Claude, Gemini and OpenAI, and keeps the answer
+   on the build, on the ModelForge server only. Nothing goes to GitHub. Gemini gets a capture build's pictures only when the
+   owner has confirmed the Gemini key is on the paid tier (MF_GEMINI_PAID_TIER=1): on Google's free tier the pictures may be
+   used to improve Google's products. Without it the review says Gemini was not sent and the gate stays incomplete.
+   Edgar confirmed paid tier 2026-12-10 01:42Z ("Yes it's paid"); the variable is set on Railway modelforge-web. */
+export async function handleOwnerReview(req, res, url, { json, buildEdit, ask = ASK }) {
+  let b; try { b = JSON.parse(await readBody(req, 30 * 1024 * 1024)); } catch { return json(res, 400, { error: 'Bad request' }); }
+  const id = jobIdOf(b?.id); if (!id) return json(res, 400, { error: 'Pick a finished build first.' });
+  const job = await readJob(id).catch(() => null);
+  if (!job || job.status !== 'succeeded' || !job.model) return json(res, 404, { error: 'Finished build not found.' });
+  const pics = (Array.isArray(b.renders) ? b.renders : []).slice(0, MAX_PICTURES).map(p => {
+    const m = String(p?.data || '').match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
+    return m && m[2].length * 0.75 <= MAX_BYTES ? { mime: m[1], data: m[2], label: String(p?.label || 'render').slice(0, 80) } : null; }).filter(Boolean);
+  if (!pics.length) return json(res, 400, { error: 'No pictures of the model came through.' });
+  const rigged = job.rigged?.file === 'model_rigged.glb', edit = rigged ? null : await buildEdit(id);
+  const bytes = await readFile(edit || join(GEN_DIR, id, rigged ? 'model_rigged.glb' : 'model.glb')).catch(() => null);
+  if (!bytes) return json(res, 404, { error: 'Model file not found.' });
+  const sha256 = createHash('sha256').update(bytes).digest('hex');
+  let kept = await buildPhotos(id).catch(() => []);
+  if (job.type === 'photogrammetry') { const names = (await readdir(join(GEN_DIR, id)).catch(() => [])).filter(n => /^input_\d+\.jpg$/.test(n)).sort((x, y) => +x.match(/\d+/)[0] - +y.match(/\d+/)[0]);
+    const f = Number.isInteger(job.front) ? job.front : 0, n = names.length, take = Math.min(8, n);
+    kept = Array.from({ length: take }, (_, i) => names[(f + Math.round(i * n / take)) % n]).filter((v, i, a) => v && a.indexOf(v) === i).map(nm => ({ file: join(GEN_DIR, id, nm), ext: 'jpg', name: nm })); }
+  const sources = [];
+  for (const k of kept.slice(0, MAX_SOURCES)) { let buf = await readFile(k.file).catch(() => null); if (!buf) continue;
+    if (buf.length > MAX_BYTES && k.ext === 'jpg') buf = (await uprightPhoto(buf, 1600).catch(() => null))?.buf || buf;
+    if (buf.length <= MAX_BYTES) sources.push({ mime: k.ext === 'png' ? 'image/png' : k.ext === 'webp' ? 'image/webp' : 'image/jpeg', data: buf.toString('base64'), label: `owner photo ${k.name.replace(/\..*$/, '').replace('input_', '')}` }); }
+  const paidGemini = process.env.MF_GEMINI_PAID_TIER === '1';
+  const askNow = job.private && !paidGemini ? { ...ask, gemini: async () => ({ by: 'Gemini', error: 'not sent: the Gemini key is not confirmed as paid tier (free-tier pictures may be used by Google); set MF_GEMINI_PAID_TIER=1 once checked' }) } : ask;
+  const about = [job.instruction, job.purpose, job.kind && `kind: ${job.kind}`, job.type === 'photogrammetry' && 'built by photogrammetry from a phone walk-round capture'].filter(Boolean).join('\n').slice(0, 1500);
+  console.log(`owner review: build ${id}, ${sources.length} source photo(s), ${pics.length} render(s)`);
+  const result = await reviewModel({ id: 'job-' + id, title: String(job.name || id).slice(0, 120), about, pics, sources, sha256, target: 'library' }, askNow);
+  await removeFlagged('job-' + id, result);
+  if (result.removed) return json(res, 200, { removed: true, error: 'The AI reviewers flagged this build as inappropriate, so it has been removed for everyone. The owner can see the record on the Uploads page.' });
+  try { await recordBuildReview('job-' + id, result); } catch (e) { console.log('owner review: could not save on the build: ' + String(e?.message || e).slice(0, 200)); }
   return json(res, 200, result);
 }

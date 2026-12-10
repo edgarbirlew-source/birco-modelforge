@@ -19,6 +19,7 @@ import { GEN_DIR, ID, readJob, saveJob, publicJob, publicReview } from './gen.mj
 import { verifyActionsToken } from './issues.mjs';
 import { uprightPhoto } from './photo-prep.mjs';
 import { drawReferences, canDraw, REF_COST_PER_VIEW } from './references.mjs';
+import { moderate, blockAndRemove, blockedHash, blockedSession } from './moderation.mjs';
 
 const UPLOAD_DIR = process.env.MF_UPLOAD_DIR || '/data/uploads';
 const REPO = process.env.MF_GITHUB_REPO || 'edgarbirlew-source/birco-modelforge';
@@ -75,8 +76,9 @@ export function readInstruction(text) {
 const KINDS = ['creature', 'vehicle', 'building', 'scenery', 'character', 'object'];
 export const VIEWS = ['front', 'back', 'left', 'right', 'three_quarter', 'close_up', 'other'];
 const UNDERSTAND_SCHEMA = { type: 'object', additionalProperties: false,
-  required: ['name', 'kind', 'purpose', 'length_m', 'height_m', 'size_basis', 'best_photo', 'photo_reason', 'photos', 'summary'],
+  required: ['name', 'kind', 'purpose', 'length_m', 'height_m', 'size_basis', 'best_photo', 'photo_reason', 'photos', 'summary', 'content_concern'],
   properties: {
+    content_concern: { type: 'boolean', description: 'true only if a photo or the words involve nudity or sexual content, anything sexual involving a child, graphic gore, hate symbols, or other material not suitable for a family 3D-modelling app. Ordinary people and children fully clothed, toys, vehicles, animals and game violence are fine: false.' },
     name: { type: 'string', description: 'Short model name, 1 to 4 words, title case, e.g. "Buffalo"' },
     kind: { type: 'string', enum: KINDS },
     purpose: { type: 'string', description: 'Where or how it will be used, from the owner\'s words, or empty' },
@@ -131,7 +133,7 @@ export async function understand(text, photos = []) {
     return { photos: per, instruction: base.instruction, name: String(o.name || base.name).replace(/[^\w .,'()-]+/g, ' ').trim().slice(0, 60) || base.name,
       kind: KINDS.includes(o.kind) ? o.kind : base.kind, purpose: String(o.purpose || '').slice(0, 120) || base.purpose,
       size,
-      best_photo: best, photo_reason: String(o.photo_reason || '').slice(0, 200), summary: String(o.summary || '').slice(0, 300), by: 'Claude' };
+      best_photo: best, photo_reason: String(o.photo_reason || '').slice(0, 200), summary: String(o.summary || '').slice(0, 300), by: 'Claude', ...(o.content_concern === true ? { content_concern: true } : {}) };
   } catch (e) { console.log('mf-build understand fell back to the word reader: ' + String(e?.status || e?.name || 'error')); return { ...base, by: 'word reader' }; }
 }
 
@@ -224,11 +226,14 @@ async function intake(id, dir, instruction, use, { from, labels, privateBuild } 
     if (up.changed) await writeFile(f, up.buf); else await copyFile(p.file, f);
     src.push({ file: f, ext, name: p.name });
   }
-  // A private capture (people, the owner's children, 2026-12-06): the photos never go to Claude; the Capture page labelled
-  // the views itself from the phone's compass, and Claude only reads the typed words (name, kind, typical height).
-  const r = await understand(instruction, privateBuild ? [] : src);
-  if (privateBuild) { delete r.photos; r.best_photo = 0; r.photo_reason = null; r.summary = null; }   // Claude saw no photo, so its "no photos came through" note only confused (2026-12-07)
-  const per = (!privateBuild && r.photos) || src.map((_, i) => ({ view: labels?.[i] || 'other', whole: true, box: null })); // drawn views keep the view they were drawn as when Claude is not there to check
+  // A capture (people, the owner's children). Until 2026-12-10 its photos never went to Claude; Edgar then decided the AI
+  // reviewers must see and help with everything, so Claude now reads these photos too (and checks them for content).
+  // The Capture page already labelled the views from the phone's compass, and those labels are kept: the compass knows
+  // where the phone was better than a guess from the picture.
+  const r = await understand(instruction, src);
+  if (r.content_concern) await refuse(id, use.map(p => p.name), 'Claude, reading the photos');
+  if (privateBuild) r.best_photo = 0;   // the Capture page put the front view first; keep the compass order
+  const per = (!privateBuild && r.photos) || src.map((_, i) => ({ view: labels?.[i] || 'other', whole: true, box: null })); // drawn views keep the view they were drawn as
   const order = [r.best_photo > 0 ? r.best_photo : 0, ...src.map((_, i) => i).filter(i => i !== (r.best_photo > 0 ? r.best_photo : 0))];
   const inputs = [], images = [], perNew = [];
   for (const [n, i] of order.entries()) {
@@ -242,8 +247,41 @@ async function intake(id, dir, instruction, use, { from, labels, privateBuild } 
   }
   return { r, inputs, images, views: (r.by === 'Claude' && !privateBuild) || labels ? pickViews(perNew) : null };
 }
+/* ---------- content safety (Edgar 2026-12-10, see moderation.mjs) ----------
+   Before any build starts: the typed words are checked, and every photo is checked unless its upload check passed. A flagged
+   photo or request is removed for everyone (with its whole capture, and any build made from it) and the build is refused. */
+const PHOTO_MIME = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
+export const BLOCKED_MSG = 'Not allowed in ModelForge: this was flagged as inappropriate and has been removed for everyone. The owner can see the record on the Uploads page.';
+async function refuse(id, uploads, by) {
+  await blockAndRemove({ what: 'build', flag: { by, categories: ['reviewer concern'] }, uploads: uploads.filter(Boolean), jobs: id ? [id] : [] });
+  throw Object.assign(new Error('blocked'), { code: 'blocked' });
+}
+async function screenBuild({ instruction, uploads }) {
+  const words = await moderate({ texts: [instruction] });
+  if (words.status === 'flagged') { await blockAndRemove({ what: 'build request', flag: words }); return [422, { error: BLOCKED_MSG, blocked: true }]; }
+  for (const n of [...new Set((Array.isArray(uploads) ? uploads : []).map(String))]) {
+    const f = storedUpload(n); if (!f) continue;
+    let meta; try { meta = JSON.parse(await readFile(f + '.meta.json', 'utf8')); } catch { continue; }
+    if (await blockedHash(meta.sha256) || await blockedSession(meta.capture?.session)) { await blockAndRemove({ what: 'upload', flag: { by: 'block list', categories: ['blocked earlier'] }, uploads: [n] }); return [422, { error: BLOCKED_MSG, blocked: true }]; }
+    if (meta.moderation?.status === 'passed') continue;
+    const ext = PHOTO[extname(n).toLowerCase()]; if (!ext) continue;
+    let buf; try { buf = await readFile(f); } catch { continue; }
+    if (ext === 'jpg') { const u = await uprightPhoto(buf, PHOTO_SIDE).catch(() => null); if (u?.changed) buf = u.buf; }
+    const c = await moderate({ texts: [meta.note], images: [{ buf, mime: PHOTO_MIME[ext] }] });
+    if (c.status === 'flagged') { await blockAndRemove({ what: meta.capture ? 'capture photo' : 'upload', flag: c, uploads: [n] }); return [422, { error: BLOCKED_MSG, blocked: true }]; }
+    meta.moderation = { status: c.status, by: c.by, at: c.at, ...(c.why ? { why: c.why } : {}) };
+    await writeFile(f + '.meta.json', JSON.stringify(meta)).catch(() => {});
+  }
+  return null;
+}
+export async function createBuild(args) {
+  const no = await screenBuild(args || {}); if (no) return no;
+  try { return await createBuildChecked(args); }
+  catch (e) { if (e?.code === 'blocked') return [422, { error: BLOCKED_MSG, blocked: true }]; throw e; }
+}
+
 const LABELS = ['front', 'left', 'back', 'right', 'other'];
-export async function createBuild({ instruction, uploads, faces, category, rig, material, files, labels, private: privateBuild, capture, fine, mode, front }) {
+async function createBuildChecked({ instruction, uploads, faces, category, rig, material, files, labels, private: privateBuild, capture, fine, mode, front }) {
   if (materialOf(material, instruction)) return createMaterial({ instruction, material, category });
   if (fine) return createFineBuild({ instruction, uploads, faces, category, rig, capture, mode, front });
   if (!readInstruction(instruction).instruction) return [400, { error: 'Type what ModelForge should make, for example "make a buffalo for the forest maps".' }];
@@ -315,7 +353,15 @@ async function createFineBuildOnce({ instruction, uploads, faces, category, rig,
     if (up.changed) await writeFile(join(dir, `input_${n}.jpg`), up.buf); else await copyFile(p.file, join(dir, `input_${n}.jpg`));
     inputs.push({ n, ext: 'jpg', upload: p.name });
   }
-  const r = await understand(instruction, []);   // the words only: name, kind and a typical size if no sheet is found
+  // Claude reads the words and (since 2026-12-10) four photos spread round the subject, starting at the front: name, kind,
+  // a typical size if no sheet is found, and a content check. Small copies, deleted straight after.
+  const fi0 = Math.max(0, use.findIndex(p => p.name === front)), peeks = [];
+  for (let k = 0; k < Math.min(4, use.length); k++) { const n = (fi0 + Math.round(k * use.length / 4)) % use.length;
+    const u = await uprightPhoto(await readFile(join(dir, `input_${n}.jpg`)), PHOTO_SIDE).catch(() => null);
+    const f = join(dir, `peek_${k}.jpg`); if (u?.buf) { await writeFile(f, u.buf); peeks.push({ file: f, ext: 'jpg' }); } }
+  const r = await understand(instruction, peeks);
+  for (const p of peeks) await unlink(p.file).catch(() => {});
+  if (r.content_concern) await refuse(id, use.map(p => p.name), 'Claude, reading the photos');
   const md = FINE_MODES.includes(mode) ? mode : 'person', fi = Math.max(0, use.findIndex(p => p.name === front));
   const started = await dispatch();
   const job = { id, route: 'gpu', type: 'photogrammetry', engine: 'Photogrammetry from every photo on the ModelForge GPU', name: r.name, kind: r.kind, purpose: r.purpose,
@@ -362,6 +408,8 @@ async function wordsJob(job) {
   const dir = join(GEN_DIR, job.id), step = async t => { job.step = t; await saveJob(job).catch(() => {}); };
   try {
     const refs = await drawReferences(subjectOf(job.instruction) || job.name, { onStep: t => step(t + '…') });
+    const drawn = await moderate({ texts: [job.instruction], images: refs.views.map(v => ({ buf: v.buf, mime: PHOTO_MIME[v.ext] || 'image/png' })) });
+    if (drawn.status === 'flagged') { await blockAndRemove({ what: 'drawn pictures', flag: drawn, jobs: [job.id] }); return; }
     const tmp = [];
     for (const [i, v] of refs.views.entries()) { const f = join(dir, `draw_${i}.${v.ext}`); await writeFile(f, v.buf); tmp.push({ file: f, ext: v.ext }); }
     const { r, inputs, images, views } = await intake(job.id, dir, job.instruction, tmp, { from: 'drawn', labels: refs.views.map(v => v.view) });
@@ -374,6 +422,7 @@ async function wordsJob(job) {
     await saveJob(job);
     console.log('mf-build ' + JSON.stringify({ id: job.id, name: job.name, kind: job.kind, from: 'words', drawn: refs.views.length, views: views ? Object.keys(views) : null, dispatched: started }));
   } catch (e) {
+    if (e?.code === 'blocked') return;   // removed for everyone (moderation.mjs): nothing left to mark as failed
     job.status = 'failed'; job.finished = now();
     job.error = e?.status === 'nokey' ? 'Building from words needs a Gemini or OpenAI key on the server.' : `Could not draw the reference views (${e?.why || String(e?.status || e?.name || 'error')}). Nothing was built and nothing was charged; you can try again or add photos.`;
     job.log.push({ at: now(), text: job.error }); await saveJob(job).catch(() => {});
@@ -385,6 +434,10 @@ async function wordsJob(job) {
    Claude (or the word reader) reads the name and description and picks the clearest picture, which the builder uses. */
 const KIND_OF = { character: 'character', vehicle: 'vehicle', object: 'object' };
 export async function createFromImages({ images, kind, name, prompt }) {
+  try { return await createFromImagesChecked({ images, kind, name, prompt }); }
+  catch (e) { if (e?.code === 'blocked') return [422, { error: BLOCKED_MSG, blocked: true }]; throw e; }
+}
+async function createFromImagesChecked({ images, kind, name, prompt }) {
   const id = newId(), dir = join(GEN_DIR, id); await mkdir(dir, { recursive: true });
   const tmp = []; for (const [i, b] of images.slice(0, MAX_PHOTOS).entries()) { const f = join(dir, `pick_${i}.jpg`); await writeFile(f, b); tmp.push({ file: f, ext: 'jpg' }); }
   const words = [name, prompt].filter(Boolean).join(': ') || 'a ' + kind;
@@ -415,7 +468,7 @@ export async function buildPhotos(genId, pick) {
 export async function rebuildFrom(genId, { instruction, brief }) {
   if (!ID.test(genId || '')) return null;
   let old; try { old = await readJob(genId); } catch { return null; }
-  if (old.private) return null;   // a private capture is never re-read by Claude; it is rebuilt from the Capture page
+  if (old.private) return null;   // a capture is rebuilt from the Capture page (Build again), not from an edit request
   const files = (await readdir(join(GEN_DIR, genId)).catch(() => [])).filter(n => /^input_\d+\.(jpg|png|webp)$/.test(n)).sort().slice(0, MAX_PHOTOS);
   if (!files.length) return null;
   const id = newId(), dir = join(GEN_DIR, id); await mkdir(dir, { recursive: true });

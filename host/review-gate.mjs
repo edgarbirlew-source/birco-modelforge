@@ -31,7 +31,8 @@ export function strictAnswer(o, by, model) {
   const majors = problems.some(p => p.severity === 'major');
   return { by, model, verdict: o.verdict === 'ready' && !majors && !missing.length ? 'ready' : 'fix first',
     score: Math.max(1, Math.min(10, Math.round(score))), looks_like: String(o.looks_like || '').slice(0, 300), problems,
-    missing_references: missing, summary: String(o.summary || '').slice(0, 800) };
+    missing_references: missing, summary: String(o.summary || '').slice(0, 800),
+    ...(o.content_concern === true ? { content_concern: true, content_reason: String(o.content_reason || '').slice(0, 200) } : {}) };
 }
 
 /* The gate decision for one review run. inputs: { sha256, sources, renders } as counts/labels actually sent. */

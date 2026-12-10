@@ -1,4 +1,5 @@
 // Owner-only request and deterministic mesh preview. No paid generators or automatic publishing.
+import { checkText, blockAndRemove } from './moderation.mjs';
 import { createHash, randomUUID } from 'node:crypto';
 import { createReadStream } from 'node:fs';
 import { link, mkdir, readFile, readdir, rename, stat, unlink, writeFile, copyFile } from 'node:fs/promises';
@@ -235,6 +236,7 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
     if (typeof b.source !== 'string' || typeof b.modelId !== 'string' || typeof b.sourceSha256 !== 'string' ||
       typeof b.instructions !== 'string' || typeof b.requestId !== 'string' || !UUID.test(b.requestId)) return json(res, 400, { error: 'Model, revision, description and request ID are required.' });
     if (b.instructions.length > 2400 || !b.instructions.trim()) return json(res, 400, { error: 'Enter correction instructions, up to 2,400 characters.' });
+    { const c = await checkText(b.instructions, b.title || ''); if (c.status === 'flagged') { await blockAndRemove({ what: 'edit request', flag: c }); return json(res, 422, { error: 'Not allowed in ModelForge: these words were flagged as inappropriate. Nothing was changed. The owner can see the record on the Uploads page.', blocked: true }); } }   // content safety (2026-12-10)
     if (b.baseId != null && (typeof b.baseId !== 'string' || !UUID.test(b.baseId))) return json(res, 400, { error: 'Invalid edited copy.' });
     if (b.ai != null && b.ai !== 'auto' && b.ai !== 'team' && !Object.hasOwn(READERS, b.ai)) return json(res, 400, { error: 'Pick Team, Claude, Gemini, OpenAI or Auto to read the instructions.' });
     if (b.issueId != null && (typeof b.issueId !== 'string' || !/^\d{8}T\d{6}Z-[a-f0-9]{6}$/.test(b.issueId))) return json(res, 400, { error: 'Invalid screenshot report.' });

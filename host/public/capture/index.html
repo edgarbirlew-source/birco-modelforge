@@ -37,7 +37,7 @@ a.go{display:block;background:var(--accent);color:#fff;font-weight:600;text-alig
 </style></head><body>
 <div class="wrap">
 <h1>Capture</h1>
-<p class="sub">Walk around a person or a thing with your phone. ModelForge takes the photos for you as you go, keeps only sharp ones, then builds the 3D model on its own GPU builder. Photos stay private on the ModelForge server; they are never sent to Claude, Gemini or OpenAI.</p>
+<p class="sub">Walk around a person or a thing with your phone. ModelForge takes the photos for you as you go, keeps only sharp ones, then builds the 3D model on its own GPU builder. Photos are kept on the ModelForge server, never on GitHub. The AI reviewers (Claude, Gemini, OpenAI) see them to help build and check the model, and every photo is checked automatically for inappropriate content: anything flagged is removed with its whole capture.</p>
 
 <div class="card" id="setup">
 <label class="lbl" for="mode" style="margin-top:0">What are you capturing?</label>
@@ -190,14 +190,14 @@ async function take(why) {
     $('flash').style.opacity = .25; setTimeout(() => $('flash').style.opacity = 0, 120);
     const img = new Image(); img.src = URL.createObjectURL(blob); $('strip').prepend(img);
     const name = `${session}_${String(f.i).padStart(3, '0')}.jpg`;
-    pending++; upq = upq.then(() => put(blob, name, f)).then(r => { f.upload = r.name; }).catch(e => { f.error = e.message; say('A photo did not upload: ' + e.message, 'bad'); }).finally(() => { pending--; });
+    pending++; upq = upq.then(() => put(blob, name, f)).then(r => { f.upload = r.name; }).catch(e => { f.error = e.message; if (e.blocked) { sending = false; stream?.getTracks().forEach(t => t.stop()); say(e.message, 'bad'); } else say('A photo did not upload: ' + e.message, 'bad'); }).finally(() => { pending--; });
   } finally { busy = false; }
 }
 function put(blob, name, f) { return new Promise((ok, bad) => { const x = new XMLHttpRequest(); x.open('POST', '/api/uploads');
   x.setRequestHeader('X-MF', '1'); x.setRequestHeader('X-Private', '1'); x.setRequestHeader('X-Filename', encodeURIComponent(name)); x.setRequestHeader('Content-Type', 'image/jpeg');
-  x.setRequestHeader('X-Note', encodeURIComponent(`Capture ${session} (private): ${$('subject').value.trim()}`.slice(0, 300)));
+  x.setRequestHeader('X-Note', encodeURIComponent(`Capture ${session}: ${$('subject').value.trim()}`.slice(0, 300)));
   x.setRequestHeader('X-Capture', encodeURIComponent(JSON.stringify({ session, i: f.i, heading: Number.isFinite(f.rel) ? f.rel : null, pitch: f.pitch, sharp: f.sharp })));
-  x.onload = () => { let r = {}; try { r = JSON.parse(x.responseText); } catch {} x.status === 200 ? ok(r) : x.status === 401 ? (location.href = '/login') : bad(new Error(r.error || 'error ' + x.status)); };
+  x.onload = () => { let r = {}; try { r = JSON.parse(x.responseText); } catch {} x.status === 200 ? ok(r) : x.status === 401 ? (location.href = '/login') : bad(Object.assign(new Error(r.error || 'error ' + x.status), { blocked: !!r.blocked })); };
   x.onerror = () => bad(new Error('network error')); x.send(blob); }); }
 
 function buzz(hard) { const t = performance.now(); if (t - buzzAt < 1500) return; buzzAt = t; navigator.vibrate?.(hard ? [120, 80, 120] : 200); }
@@ -322,7 +322,7 @@ const quickBuild = async () => {
       category: mode === 'person' ? 'People' : undefined, rig: mode === 'person' ? 'humanoid' : undefined, capture: { session, frames: ok.length } }) });
     const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || 'could not start the build');
     say(`Build started from the ${labels.join(', ')} views (${ok.length} photos kept). It usually takes 15 to 40 minutes.`, 'good');
-    $('done').innerHTML = `<a class="go" href="/uploads/">Follow it under Builds</a><p class="sub" style="margin-top:6px">When it is ready it opens at <a href="/workbench/?model=job-${encodeURIComponent(d.job.id)}">the Workbench</a>. All ${ok.length} photos are kept privately for a finer photogrammetry build later.</p>`;
+    $('done').innerHTML = `<a class="go" href="/uploads/">Follow it under Builds</a><p class="sub" style="margin-top:6px">When it is ready it opens at <a href="/workbench/?model=job-${encodeURIComponent(d.job.id)}">the Workbench</a>. All ${ok.length} photos are kept on the ModelForge server for a finer photogrammetry build later.</p>`;
     stream?.getTracks().forEach(t => t.stop());
   } catch (e) { say('Stopped: ' + e.message, 'bad'); sending = false; $('build').disabled = false; }
 };

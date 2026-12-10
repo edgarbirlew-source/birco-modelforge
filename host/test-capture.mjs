@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, readFileSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import jpeg from 'jpeg-js';
@@ -53,7 +53,7 @@ test('live guidance: pace, dead band, gaps in words, skipped angles, end-of-capt
   assert.equal(summary(full.map(f => ({ ...f, rel: NaN })), 'object').ready, false, 'no compass: cannot say it is complete');
 });
 
-test('private capture build: no photo to Claude, compass views, private everywhere downstream', async () => {
+test('capture build: Claude sees the photos (2026-12-10), compass views kept, still off the public GitHub copy', async () => {
   const up = mkdtempSync(join(tmpdir(), 'mf-cap-up-')), gen = mkdtempSync(join(tmpdir(), 'mf-cap-gen-'));
   process.env.MF_UPLOAD_DIR = up; process.env.MF_GEN_DIR = gen; delete process.env.MF_GITHUB_TOKEN;
   const seen = [];
@@ -72,11 +72,10 @@ test('private capture build: no photo to Claude, compass views, private everywhe
     assert.equal(code, 200, JSON.stringify(out));
     const job = JSON.parse(readFileSync(join(gen, out.job.id, 'job.json'), 'utf8'));
     assert.equal(job.private, true); assert.deepEqual(Object.keys(job.views).sort(), ['back', 'front', 'left', 'right']); assert.equal(job.capture.frames, 40);
-    assert.ok(seen.length >= 1 && seen.every(c => !JSON.stringify(c.messages).includes('"image"')), 'Claude only saw the typed words, never a photo');
+    assert.ok(seen.length >= 1 && JSON.stringify(seen.at(-1).messages).includes('"image"'), 'Edgar 2026-12-10: the reviewers see captures too');
     // a private photo ticked on the Uploads screen keeps the build private even without the flag
     [code, out] = await createBuild({ instruction: 'make my daughter', uploads: names.slice(0, 1) });
     assert.equal(code, 200); assert.equal(JSON.parse(readFileSync(join(gen, out.job.id, 'job.json'), 'utf8')).private, true);
-    assert.ok(seen.every(c => !JSON.stringify(c.messages).includes('"image"')));
     // the builder: no names or words in the public copy, no review, no model kept on mf-gen-jobs
     const b = { id: job.id, name: job.name, instruction: job.instruction, private: true, kind: 'character', views: job.views, photos: job.inputs.map(x => ({ n: x.n, ext: x.ext })), faces: 300000 };
     const g = gpuJob(b, 'app_x_a1'), k = keptJob(g);
@@ -96,7 +95,8 @@ test('private capture build: no photo to Claude, compass views, private everywhe
     const fj = JSON.parse(readFileSync(join(gen, out.job.id, 'job.json'), 'utf8'));
     assert.equal(fj.type, 'photogrammetry'); assert.equal(fj.private, true); assert.equal(fj.inputs.length, 14); assert.equal(fj.front, 3); assert.equal(fj.mode, 'person');
     assert.deepEqual(readFileSync(join(gen, out.job.id, 'input_5.jpg')), img, 'photos go at full size, unchanged');
-    assert.ok(seen.slice(n0).every(c => !JSON.stringify(c.messages).includes('"image"')), 'Claude never sees a fine-build photo');
+    const fineAsk = JSON.stringify(seen.slice(n0)[0].messages); assert.equal((fineAsk.match(/"image"/g) || []).length, 4, 'Claude sees four photos spread round the subject');
+    assert.ok(!readdirSync(join(gen, out.job.id)).some(n => n.startsWith('peek_')), 'the small copies for Claude are deleted');
     const fb = { id: fj.id, name: fj.name, type: 'photogrammetry', private: true, mode: 'person', front: 3, kind: fj.kind, photos: fj.inputs.map(x => ({ n: x.n, ext: x.ext })), faces: 300000 };
     const fg = gpuJob(fb, 'app_f_a1'), fk = keptJob(fg);
     assert.equal(fg.model, 'colmap_mvs'); assert.equal(fg.capture_mode, true); assert.equal(fg.images.length, 14); assert.equal(fg.front, 'photo_3.jpg');
