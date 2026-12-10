@@ -210,6 +210,13 @@ export function scaleGlb(buf, size) {
     size: [(hi[0] - lo[0]) * s, (hi[1] - lo[1]) * s, (hi[2] - lo[2]) * s] };
 }
 
+// The reason shown on a failed build. A capture whose photos did not line up (pod_colmap.check_solved) says so in plain
+// words instead of the end of a Python traceback.
+export function whyFailed(err) {
+  const m = /FEATURELESS: ([^\n]+)/.exec(String(err || ''));
+  if (m) return 'The photos did not line up, so the GPU stopped early to save money: ' + m[1].slice(0, 400);
+  return 'The GPU builder did not finish: ' + String(err || 'no model came back').slice(0, 250);
+}
 // One build's GPU result to the app. src = this run's job folder (finish) or the copy kept on mf-gen-jobs (resend).
 async function finishOne(b, name, src) {
   const keep = join(GJ, 'jobs', name);
@@ -221,7 +228,7 @@ async function finishOne(b, name, src) {
   if (b.type === 'material') return finishMaterial(b, name, src, meta, cost);
   const file = ['textured.glb', 'mesh.glb'].map(f => join(src, 'out_gpu', f)).find(f => existsSync(f));
   if (meta.status !== 'done' || !file) {
-    await status(b.id, { status: 'failed', cost, error: 'The GPU builder did not finish: ' + String(meta.error || 'no model came back').slice(0, 250) + (cost ? ` (cost about $${cost.toFixed(2)})` : '') });
+    await status(b.id, { status: 'failed', cost, error: whyFailed(meta.error) + (cost ? ` (cost about $${cost.toFixed(2)})` : '') });
     return false;
   }
   let glb = await readFile(file), scaled = 0, smooth = null;

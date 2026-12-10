@@ -108,6 +108,30 @@ def save_points(ply, out, cap):
     return n0
 
 
+def check_solved(job, photos, registered, points):
+    """Stops a capture build before the long depth step when the photos did not line up (2026-12-10): a plain, shiny or
+    see-through subject gives the matcher nothing to hold on to, and 40 minutes of GPU would only make a broken model."""
+    if not job.get('capture_mode'):
+        return
+    share = float(job.get('min_registered_share', 0.4))
+    if registered < max(8, share * photos) or points < int(job.get('min_sparse_points', 500)):
+        raise RuntimeError('FEATURELESS: only %d of %d photos lined up (%d matched points). The subject probably has too little '
+                           'surface detail (plain, shiny or see-through) or the photos overlap too little. Lay a newspaper or '
+                           'patterned cloth under it, add a few strips of tape, avoid direct sun, and walk round more slowly.'
+                           % (registered, photos, points))
+
+
+def cache_gb(job):
+    """Depth-map cache for PatchMatch and fusion, in GB: up to 48, but never more than 40%% of the memory the pod has free,
+    so a big capture on a small pod slows down instead of being killed for running out of memory (2026-12-10)."""
+    want = float(job.get('cache_gb', 48))
+    try:
+        free_kb = next(int(l.split()[1]) for l in open('/proc/meminfo') if l.startswith('MemAvailable:'))
+        return max(4.0, min(want, 0.4 * free_kb / 1048576.0))
+    except Exception:
+        return want
+
+
 def run(job, meta):
     import numpy as np, cv2
     import pycolmap
@@ -242,6 +266,7 @@ def run(job, meta):
         tf.add(db_path, arcname='db.db')
     reg = sorted(i.name for i in rec.images.values())
     meta['registered'] = reg; meta['not_registered'] = sorted(set(names) - set(reg))
+    check_solved(job, len(names), len(reg), rec.num_points3D())
     return dense(job, meta, np, cv2, pycolmap, names, hold, img_dir, fuse_masks, W, best_dir, reg)
 
 
@@ -291,7 +316,7 @@ def dense(job, meta, np, cv2, pycolmap, names, hold, img_dir, mask_dir, W, best_
     open(cfg, 'w').write('\n'.join(lines) + '\n')
     po = pycolmap.PatchMatchOptions()
     po.max_image_size = int(job.get('mvs_max_image_size', -1)); po.geom_consistency = True; po.filter = True
-    po.window_radius = 5; po.num_iterations = 5; po.cache_size = 48; po.gpu_index = '0'
+    po.window_radius = 5; po.num_iterations = 5; po.cache_size = cache_gb(job); meta['cache_gb'] = round(po.cache_size, 1); po.gpu_index = '0'
     po.filter_min_num_consistent = 2
     # cameras solved at 2000 px are good to ~1 px there = ~2 px here, so the 1 px consistency defaults are too strict
     po.geom_consistency_max_cost = float(job.get('geom_max_cost_px', 3.0))
@@ -312,7 +337,7 @@ def dense(job, meta, np, cv2, pycolmap, names, hold, img_dir, mask_dir, W, best_
     # ---- 6. fusion: build photos only, then all photos ----
     fo = pycolmap.StereoFusionOptions(); fo.mask_path = fmask; fo.min_num_pixels = int(job.get('fuse_min_pixels', 3))
     fo.max_reproj_error = float(job.get('fuse_reproj_px', 4.0)); fo.max_depth_error = float(job.get('fuse_depth_err', 0.02))
-    fo.max_normal_error = float(job.get('fuse_normal_deg', 25)); fo.max_image_size = -1; fo.cache_size = 48
+    fo.max_normal_error = float(job.get('fuse_normal_deg', 25)); fo.max_image_size = -1; fo.cache_size = cache_gb(job)
     fused = {}
     cap = job.get('capture_mode')
     for tag, use in ((('build', [n for n in reg if n not in hold]),) if not cap else ()) + (('all', reg),):

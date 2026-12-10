@@ -36,7 +36,8 @@
 
 ## Hard constraints
 - **Everything runs inside ModelForge** through its own built-in AI APIs and pipeline. No outside tools for model work. That includes no Blender, which supersedes older docs that mention a Blender worker.
-- **AI vote before the owner:** a model reaches Edgar as finished only after 2 of 3 reviewers (Claude, Gemini, OpenAI) say "ready". Edgar is the last say, not the first.
+- **Three-reviewer gate before the owner** (2026-12-04, replaced the 2-of-3 vote): Claude, Gemini and OpenAI must all give a valid structured review of the exact file (sha256) with the same labelled photos and renders; any major finding = Needs correction; any missing reviewer, photo, render, hash or reference = Review incomplete (`host/review-gate.mjs`). Edgar is the last say, not the first.
+- **AI context:** `docs/AI_OPERATING_GUIDE.md` is the operating guide for the built-in AIs; its compact form `host/reviewer-guide.mjs` goes into every review prompt. Keep both in step with the code.
 - **GPU budget:** $100/month cap, and workers stop at $95. Non-CCC work runs one GPU job at a time. CCC items may go full speed.
 - **Pipeline:** use only `app-builds.yml` with RunPod Hunyuan3D-2 at faces 300000. Every build goes in a category folder.
 - **Append-only:** never overwrite or reopen an approved version. Approvals bind to a hash and only the owner records them. Material edits never change the geometry hash (MF-R002).

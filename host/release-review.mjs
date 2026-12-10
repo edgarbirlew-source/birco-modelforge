@@ -13,6 +13,7 @@ import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { strictAnswer, decide, saveGate } from './review-gate.mjs';
 import { reviewerFlags, blockAndRemove } from './moderation.mjs';
+import { REVIEWER_CONTEXT } from './reviewer-guide.mjs';
 
 export const AUDIENCE = 'modelforge-release-review';
 const MAX_PICTURES = 12, MAX_SOURCES = 12, MAX_BYTES = 4 * 1024 * 1024;   // 2026-12-04: renders and source photos
@@ -149,7 +150,7 @@ export async function reviewModel({ id, title, about, pics, sources = [], sha256
     `${all.length} picture${all.length > 1 ? 's' : ''} attached, in this order: ${all.map((p, i) => `${i + 1}. ${p.label}`).join('; ')}.\n` +
     (sources.length ? 'Compare the renders with the source photos. ' : 'No source photos of the real subject were sent. ') +
     (library ? 'Review the visible quality of this ModelForge library candidate.' : 'Review it for release into the game.');
-  const system = (library ? LIBRARY_SYSTEM : SYSTEM) + (sources.length ? SOURCE_RULES : '');
+  const system = (library ? LIBRARY_SYSTEM : SYSTEM) + (sources.length ? SOURCE_RULES : '') + REVIEWER_CONTEXT;   // docs/AI_OPERATING_GUIDE.md
   const names = ['claude', 'gemini', 'openai'];
   const out = await Promise.all(names.map(n => ask[n](user, all, system).then(r => r?.error ? r : strictAnswer(r, r?.by || { claude: 'Claude', gemini: 'Gemini', openai: 'OpenAI' }[n], r?.model))
     .catch(e => ({ by: { claude: 'Claude', gemini: 'Gemini', openai: 'OpenAI' }[n], error: String(e?.status || e?.name || 'error').slice(0, 60) }))));

@@ -32,6 +32,7 @@ button[disabled]{opacity:.5}input[type=text]{width:100%}
 .strip{display:flex;gap:4px;overflow-x:auto;margin-top:8px}.strip img{height:54px;border-radius:4px;flex:none}
 #msg{font-size:14px;margin-top:8px}.good{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--accent)}
 ol{margin:6px 0 0;padding-left:20px}li{margin:2px 0}
+.vidbtn{display:inline-block;cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--bg)}
 a.go{display:block;background:var(--accent);color:#fff;font-weight:600;text-align:center;margin-top:10px;padding:12px;border-radius:6px;text-decoration:none}
 </style></head><body>
 <div class="wrap">
@@ -45,7 +46,8 @@ a.go{display:block;background:var(--accent);color:#fff;font-weight:600;text-alig
 <input id="subject" type="text" maxlength="160" placeholder="e.g. my daughter, 9 years old">
 <div id="tips" class="sub" style="margin:10px 0 0"></div>
 <p class="sub" style="margin:10px 0 0">For the exact size, print the <a href="/capture/marker.html">size sheet</a> (at 100%) and lay it flat on the floor beside them, where most photos see it. Then use <b>Fine build</b> at the end.</p>
-<div class="row"><button class="primary" id="start" type="button">Start the camera</button></div>
+<div class="row"><button class="primary" id="start" type="button">Start the camera</button><label class="vidbtn" for="video-file">Use a video instead</label><input id="video-file" type="file" accept="video/*" hidden></div>
+<p class="sub" style="margin:8px 0 0;font-size:13px"><b>Video:</b> film one slow walk all the way round (about a minute, phone steady, whole subject in the picture), then a second lap from higher up if you can. ModelForge pulls about 2 to 3 sharp photos a second out of it, throws away blurry ones and uses them for a Fine build. The video itself is never uploaded, only the photos taken from it.</p>
 </div>
 
 <div class="card" id="shoot" hidden>
@@ -65,7 +67,7 @@ a.go{display:block;background:var(--accent);color:#fff;font-weight:600;text-alig
 </div>
 <script type="module">
 let sending = false;   // a build request is on its way (the buttons stay off until it answers)
-import { NEED, aim, rel, gap, sharpness, greyOf, differ, coverage, wanted, pickViews, ringOf, ringAt, sweepRate, pace, nearestGap, skipped, summary, arrowFor, domePatches } from './capture-core.mjs';
+import { NEED, aim, rel, gap, sharpness, greyOf, differ, coverage, wanted, pickViews, ringOf, ringAt, sweepRate, pace, nearestGap, skipped, summary, arrowFor, domePatches, light, framing, plainSubject, videoTimes, pickVideoFrames } from './capture-core.mjs';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const MODES = {
@@ -95,7 +97,52 @@ $('start').onclick = async () => {
     requestAnimationFrame(loop);
   } catch (e) { alert('The camera did not start: ' + (e.message || e) + '. Allow camera access for ModelForge and try again.'); }
 };
-$('again').onclick = () => { sending = false; stream?.getTracks().forEach(t => t.stop()); $('shoot').hidden = true; $('setup').hidden = false; };
+// Walk-round video instead of the live camera (2026-12-10). Two passes so a phone never holds 200 full-size pictures at
+// once: first every frame at 2.5 a second x 3 is scored for sharpness on a 480-px copy, then only the kept ones are read
+// again at full size, saved as JPEG and uploaded one by one (private, like live capture photos).
+const seekTo = (v, t) => new Promise((ok, bad) => { const done = () => { v.removeEventListener('seeked', done); clearTimeout(k); ok(); }; const k = setTimeout(() => { v.removeEventListener('seeked', done); bad(new Error('the video would not seek')); }, 8000); v.addEventListener('seeked', done); v.currentTime = t; });
+$('video-file').onchange = async e => {
+  const file = e.target.files?.[0]; e.target.value = ''; if (!file) return;
+  const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto';
+  const url = URL.createObjectURL(file); v.src = url;
+  session = 'cap-' + new Date().toISOString().replace(/[^0-9]/g, '').slice(0, 14) + '-' + Math.random().toString(36).slice(2, 6);
+  frames = []; uploads = []; blurry = 0; skips = 0; pending = 0; note = null; base = null; $('review').hidden = true; $('strip').innerHTML = ''; $('done').innerHTML = '';
+  $('setup').hidden = true; $('shoot').hidden = false; $('cam').hidden = true; $('cam').nextElementSibling.nextElementSibling.hidden = true;   // no live camera, no circle help
+  $('check').hidden = true;   // the circle check needs the compass, which a video does not have
+  $('build').disabled = $('fine').disabled = true;
+  try {
+    await new Promise((ok, bad) => { v.onloadedmetadata = ok; v.onerror = () => bad(new Error('this phone cannot open that video here (try one filmed with the phone camera, MP4)')); });
+    const dur = v.duration; if (!(dur > 2)) throw new Error('the video is too short');
+    if (dur > 600) throw new Error('the video is over 10 minutes; one slow walk round is about a minute');
+    const W = v.videoWidth, H = v.videoHeight; if (!W) throw new Error('the video has no picture');
+    const times = videoTimes(dur, 2.5, 3, 200), scored = [];
+    for (const [k, t] of times.entries()) {
+      await seekTo(v, t); const m = measure(v, W, H); scored.push({ t, sharp: m.sharp });
+      if (k % 10 === 0) { $('hud').textContent = `Reading the video: ${Math.round(100 * k / times.length)}%`; await new Promise(r => setTimeout(r)); }
+    }
+    const keep = pickVideoFrames(scored, { fps: 2.5, soft: 0.45, max: 200 });
+    blurry = Math.max(0, Math.round(dur * 2.5) - keep.length);
+    if (keep.length < 12) throw new Error(`only ${keep.length} sharp frames in it; film more slowly, all the way round`);
+    const full = document.createElement('canvas'); full.width = W; full.height = H; const fx = full.getContext('2d');
+    for (const [i, s] of keep.entries()) {
+      await seekTo(v, s.t); fx.drawImage(v, 0, 0, W, H);
+      const blob = await new Promise(ok => full.toBlob(ok, 'image/jpeg', 0.92));
+      const f = { t: s.t * 1000, i, rel: NaN, pitch: 0, ring: 0, sharp: s.sharp, w: W, h: H, video: true };
+      frames.push(f);
+      if (i % 4 === 0) { const img = new Image(); img.src = URL.createObjectURL(blob); $('strip').prepend(img); }
+      const name = `${session}_${String(i).padStart(3, '0')}.jpg`;
+      pending++; await put(blob, name, f).then(r => { f.upload = r.name; }).catch(err => { f.error = err.message; }).finally(() => { pending--; });
+      $('hud').textContent = `Sending photo ${i + 1} of ${keep.length} from the video (${W}x${H})`;
+    }
+    const ok = frames.filter(f => f.upload).length;
+    forceBuild = true;   // no compass in a video: the circle check cannot judge it
+    say(`${ok} sharp photos taken from the ${Math.round(dur)} s video` + (blurry ? ` (${blurry} blurry moments skipped)` : '') + '. Use Fine build: it works out where each photo was taken from the photos themselves.' +
+      (plainSubject(frames) ? ' Warning: the photos hold very little detail (plain or shiny surfaces); the fine build may not be able to line them up.' : ''), ok >= 12 ? 'good' : 'bad');
+    $('fine').disabled = ok < 12; $('build').disabled = ok < 4;
+  } catch (err) { say('The video did not work: ' + (err.message || err), 'bad'); }
+  finally { URL.revokeObjectURL(url); v.removeAttribute('src'); v.load(); }
+};
+$('again').onclick = () => { sending = false; $('check').hidden = false; $('cam').hidden = false; $('cam').nextElementSibling.nextElementSibling.hidden = false; stream?.getTracks().forEach(t => t.stop()); $('shoot').hidden = true; $('setup').hidden = false; };
 $('auto').onclick = () => { auto = !auto; $('auto').classList.toggle('on', auto); };
 $('paintbtn').onclick = () => { painting = !painting; $('paintbtn').classList.toggle('on', painting); };
 $('lock').onclick = async () => {   // hold focus, exposure and white balance where the phone allows it (Android Chrome does on most phones)
@@ -160,6 +207,20 @@ function liveSharp() {   // every 300 ms: how sharp the live picture is compared
   const now = sharpness(greyOf(sctx.getImageData(0, 0, sw, sh).data, sw, sh), sw, sh), med = frames.map(f => f.sharp).sort((a, b) => a - b)[Math.floor(frames.length / 2)];
   liveRatio = med ? 0.6 * liveRatio + 0.4 * Math.min(1.5, now / med) : 1;
 }
+// Every half second (2026-12-10): is there enough light, and is the subject still in the middle of the picture?
+let look = { light: 'ok', off: null }, lookAt = 0;
+const lookC = document.createElement('canvas'), lookX = lookC.getContext('2d', { willReadFrequently: true });
+function liveLook() {
+  const t = performance.now(), v = $('video'); if (t - lookAt < 500 || !v.videoWidth) return look; lookAt = t;
+  const w = 160, h = Math.round(160 * v.videoHeight / v.videoWidth); lookC.width = w; lookC.height = h; lookX.drawImage(v, 0, 0, w, h);
+  const g = greyOf(lookX.getImageData(0, 0, w, h).data, w, h), L = light(g), F = framing(g, w, h);
+  // a side must stay off for three readings in a row (1.5 s) before it is said, so one odd picture does not flash a warning
+  const runs = F.off && F.off === look.offWas ? (look.runs || 0) + 1 : 1;
+  look = { light: L.verdict, off: F.off && runs >= 3 ? F.off : null, offWas: F.off, runs };
+  return look;
+}
+const OFF_TEXT = { left: 'Subject drifting out of the picture: turn the phone a little left', right: 'Subject drifting out of the picture: turn the phone a little right',
+  up: 'Subject drifting out of the top: tilt the phone up a little', down: 'Subject drifting out of the bottom: tilt the phone down a little' };
 function guide(m, cov, r) {   // the pace badge, the coloured edge (new angle / already have it) and the arrow to the nearest gap
   const rate = sweepRate(samples); liveSharp();
   let p = frames.length ? pace(rate, m.step, liveRatio) : 'good', ptext = { good: 'Good pace', slow: 'Slow down a little', fast: 'Too fast: stop' }[p];
@@ -170,8 +231,12 @@ function guide(m, cov, r) {   // the pace badge, the coloured edge (new angle / 
   cam.classList.toggle('fast', p === 'fast' && frames.length > 0);
   const have = r != null && counts[Math.floor(r / 10) % 36] > 0;
   cam.classList.toggle('have', r != null && have && p !== 'fast'); cam.classList.toggle('new', r != null && !have && p !== 'fast' && frames.length > 0);
-  let where = '';
+  let where = ''; const lk = liveLook();
   if (note && performance.now() < note.until) where = note.text;
+  else if (lk.light === 'dark') where = 'Too dark: turn on lights or move to brighter shade (no flash)';
+  else if (lk.light === 'bright') where = 'Too bright: much of the picture is burnt out white; move out of direct sun';
+  else if (lk.off) where = OFF_TEXT[lk.off];
+  else if (frames.length >= 8 && frames.length % 8 < 2 && plainSubject(frames)) where = 'Very little detail to match: lay a newspaper or patterned cloth under it, or add some tape marks';
   $('where').textContent = where;
   paint(m, cov, r);
 }

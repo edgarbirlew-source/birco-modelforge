@@ -198,3 +198,60 @@ export function domePatches(at, elev = 15, sectors = 36) {
   });
   return out.sort((a, b) => a.depth - b.depth);
 }
+
+// ---- Light, framing, plain surfaces and walk-round videos (2026-12-10, ideas taken from a Gemini scan brief) ----
+
+// How well lit the live picture is, from a greyscale copy (0..255): 'dark' (too little light: photos blur and match
+// badly), 'bright' (much of it burnt out to white, nothing to match there) or 'ok'.
+export function light(grey) {
+  let sum = 0, black = 0, white = 0; const n = grey.length || 1;
+  for (let i = 0; i < grey.length; i++) { const v = grey[i]; sum += v; if (v < 25) black++; else if (v > 250) white++; }
+  const mean = sum / n;
+  return { mean, black: black / n, white: white / n, verdict: mean < 55 || black / n > 0.6 ? 'dark' : white / n > 0.25 ? 'bright' : 'ok' };
+}
+
+// Where the detail in the picture sits: the centre of the edge strength (Laplacian), x and y from 0 to 1. A subject
+// drifting out of the picture pulls this to a side. off: 'left' | 'right' | 'up' | 'down' | null. A picture with almost no
+// detail anywhere (plain wall, sky) says plain: true and no side, because its centre means nothing.
+export function framing(grey, w, h) {
+  let sx = 0, sy = 0, s = 0, n = 0;
+  for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+    const i = y * w + x, l = Math.abs(grey[i - 1] + grey[i + 1] + grey[i - w] + grey[i + w] - 4 * grey[i]);
+    n++; if (l < 8) continue;   // sensor noise
+    sx += l * x; sy += l * y; s += l;
+  }
+  const strength = n ? s / n : 0;
+  if (strength < 1.5) return { x: 0.5, y: 0.5, strength, plain: true, off: null };
+  const x = sx / s / w, y = sy / s / h;
+  const off = x < 0.25 ? 'left' : x > 0.75 ? 'right' : y < 0.22 ? 'up' : y > 0.78 ? 'down' : null;   // loose on purpose: a busy room behind also pulls it
+  return { x, y, strength, plain: false, off };
+}
+
+// Featureless subjects (a plain white mug, a shiny car door, a smooth wall) give photogrammetry nothing to match: most
+// photos then fail to line up and the GPU time is wasted. From the photo sharpness scores taken so far: 'plain' when
+// even the sharp photos hold very little detail.
+export function plainSubject(frames, floor = 30) {
+  const s = frames.map(f => f.sharp).filter(Number.isFinite).sort((a, b) => a - b);
+  if (s.length < 6) return false;
+  return s[Math.floor(s.length * 0.75)] < floor;
+}
+
+// Walk-round video -> photos: frames are read `fps` times a second; in each window of one second / fps the sharpest one
+// is kept, and kept frames softer than `soft` x the median sharpness are dropped (motion blur, Laplacian variance). At
+// most `max` frames, evenly spread. samples: [{ t (seconds), sharp }] in time order. Returns the kept samples.
+export function videoTimes(duration, fps = 2.5, per = 3, max = 200) {
+  if (!(duration > 0)) return [];
+  const n = Math.min(Math.max(1, Math.round(duration * fps)), max) * per, out = [];
+  for (let i = 0; i < n; i++) out.push(Math.min(duration - 0.05, (i + 0.5) * duration / n));
+  return out;
+}
+export function pickVideoFrames(samples, { fps = 2.5, soft = 0.45, max = 200 } = {}) {
+  if (!samples.length) return [];
+  const win = 1 / fps, best = new Map();
+  for (const s of samples) { const k = Math.floor(s.t / win); const b = best.get(k); if (!b || s.sharp > b.sharp) best.set(k, s); }
+  let kept = [...best.values()].sort((a, b) => a.t - b.t);
+  const med = kept.map(s => s.sharp).sort((a, b) => a - b)[Math.floor(kept.length / 2)] || 0;
+  kept = kept.filter(s => s.sharp >= med * soft);
+  if (kept.length > max) { const step = kept.length / max; kept = Array.from({ length: max }, (_, i) => kept[Math.floor(i * step)]); }
+  return kept;
+}
