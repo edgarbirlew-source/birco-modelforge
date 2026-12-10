@@ -82,7 +82,7 @@ jobs:
       - run: python tests/find_wheels_test.py   # step 2 of docs/WORK_IN_MODELFORGE.md: automatic wheel finder for the game finish
       - run: python tests/capture/test_mesh_smooth_fill.py   # scan finishing step (every Fine build): gaps filled, underside open, strap kept, size kept
       - run: python tests/capture/test_pod_guards.py   # capture builds whose photos do not line up stop early; depth cache fits the pod's memory
-      - run: sudo apt-get install -y -qq libegl1 libgomp1 > /dev/null && pip install -q open3d   # the turned-over capture merge runs on the GPU pod with open3d
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgomp1 > /dev/null && pip install -q open3d   # the turned-over capture merge runs on the GPU pod with open3d
       - run: python tests/capture/test_capture_flip.py   # an object turned over: two captures lined up, underside filled, a wrong match refused
 
   # Perceptifx model gate (2026-11-23): Edgar's model verdicts are rules (tools/perceptifx/rules/model-rules.json).
