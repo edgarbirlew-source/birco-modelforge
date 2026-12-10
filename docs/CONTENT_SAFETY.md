@@ -16,7 +16,7 @@ allowed on here. It should recognize inappropriate material and delete or block 
 |---|---|---|---|
 | Anthropic (Claude) | Not used for training under the commercial API terms | Standard API retention (no per-request switch) | unchanged |
 | OpenAI (reviews, moderation) | Not used for training by default | Up to 30 days abuse monitoring | `store: false` on review calls |
-| Google Gemini | **Free tier: may be used to improve Google products**; paid tier: not used | Paid tier per Gemini API terms | capture pictures are sent to Gemini only when `MF_GEMINI_PAID_TIER=1` is set on Railway after the owner confirms the key's project has billing (paid tier). Until then a capture review says Gemini was not sent and the gate stays incomplete. |
+| Google Gemini | **Free tier: may be used to improve Google products**; paid tier: not used | Paid tier per Gemini API terms | capture pictures are sent to Gemini only when `MF_GEMINI_PAID_TIER=1` is set on Railway after the owner confirms the key's project has billing (paid tier). Until then a capture review says Gemini was not sent and the gate stays incomplete. **Edgar confirmed the key is paid tier on 2026-12-10 01:42Z; `MF_GEMINI_PAID_TIER=1` set on modelforge-web.** |
 
 ## Automatic moderation (host/moderation.mjs)
 - Checked: every uploaded/captured photo and its note (on upload), every build request's words, photos again before a build

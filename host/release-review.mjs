@@ -293,7 +293,8 @@ async function removeFlagged(id, result) {
    photos spread round the subject, starting at the front), sends them all to Claude, Gemini and OpenAI, and keeps the answer
    on the build, on the ModelForge server only. Nothing goes to GitHub. Gemini gets a capture build's pictures only when the
    owner has confirmed the Gemini key is on the paid tier (MF_GEMINI_PAID_TIER=1): on Google's free tier the pictures may be
-   used to improve Google's products. Without it the review says Gemini was not sent and the gate stays incomplete. */
+   used to improve Google's products. Without it the review says Gemini was not sent and the gate stays incomplete.
+   Edgar confirmed paid tier 2026-12-10 01:42Z ("Yes it's paid"); the variable is set on Railway modelforge-web. */
 export async function handleOwnerReview(req, res, url, { json, buildEdit, ask = ASK }) {
   let b; try { b = JSON.parse(await readBody(req, 30 * 1024 * 1024)); } catch { return json(res, 400, { error: 'Bad request' }); }
   const id = jobIdOf(b?.id); if (!id) return json(res, 400, { error: 'Pick a finished build first.' });
