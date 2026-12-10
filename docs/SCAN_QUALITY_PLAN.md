@@ -76,3 +76,5 @@ written here with the evidence each time they change.
 | Date | Build | Change | Numbers | Edgar's verdict |
 |---|---|---|---|---|
 | 2026-12-10 | centrepiece (8bf8e1) | made before this plan | 389k triangles, trim gap 7.6 mm, 0.5 M of 3.6 M points used | "best one yet", cloudy white edges |
+| 2026-12-10 | centrepiece (8bf8e1) | free photo-checked finishing (PR #707), cameras solved again on CPU (72/72, 504 s) | fog 28.9% -> 9.5%, colour detail 11.6 -> 32.9, thin parts kept 97.7%, unseen 14.2%; Not complete (fog > 8%). Berries stay blobby: the shape itself needs a GPU rebuild (~$0.55) | pending |
+| 2026-12-10 | pink slide (224211) | free photo-checked finishing | CPU re-solve did not fit this older model (median 5.2 mm), so only smoothing ran; no photo check. New builds keep their cameras, so this only affects builds made before PR #705 | pending |
