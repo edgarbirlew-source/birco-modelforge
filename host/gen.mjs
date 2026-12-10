@@ -145,6 +145,9 @@ async function start(req) {
   const kind = KINDS[b.kind] ? b.kind : null; if (!kind) return [400, { error: 'pick character, vehicle or object' }];
   const name = String(b.name || '').replace(/[^\w .,'()-]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60) || 'New model';
   const prompt = String(b.prompt || '').replace(/[\u0000-\u001f]+/g, ' ').trim().slice(0, 400);
+  { const { moderate, blockAndRemove } = await import('./moderation.mjs');   // content safety (2026-12-10): the pictures and words, before any builder sees them
+    const c = await moderate({ texts: [name, prompt], images: bufs.map(buf => ({ buf, mime: 'image/jpeg' })) });
+    if (c.status === 'flagged') { await blockAndRemove({ what: 'Make a 3D model pictures', flag: c }); return [422, { error: 'Not allowed in ModelForge: this was flagged as inappropriate and has been removed. The owner can see the record on the Uploads page.', blocked: true }]; } }
   if (!token()) { // Rodin stays dormant until REPLICATE_API_TOKEN is set; the GPU builder takes the run
     if (!b.confirm || b.confirm.route !== 'gpu') return [409, { error: 'confirm on screen first', quote: await quote() }];
     const { createFromImages } = await import('./builds.mjs');

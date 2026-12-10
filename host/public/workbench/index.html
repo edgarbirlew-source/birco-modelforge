@@ -104,7 +104,7 @@ figcaption{font-size:.84rem;color:var(--muted)}
         <div class="wb-mrow"><span class="wb-ml">Model</span>
           <button id="rigit" type="button" title="Add a skeleton and moves (people, four-legged animals, vehicle wheels and propellers). Runs on ModelForge for free and saves a new version; the original is kept.">Rig it</button><button id="rigflip" type="button" title="The moves face the wrong way: rig again from the original with front and back swapped">Wrong way round?</button><button id="standup" type="button" disabled title="Animal to character: stand a four-legged animal up on its back legs and rig it as a person (walks on two legs, waves, talks, wears the dress room). Free, no GPU; saves a new version and keeps the original.">🧍 Make it a character</button>
           <button id="toviewer" type="button" title="Vehicles: open the vehicle viewer (paint, lights and views)">Vehicle viewer</button>
-          <button id="wbdel" type="button" class="mf-rm-btn" title="Delete this model: it leaves the Models list and the Workbench and goes to Deleted models on the Archive page, where Restore brings it back. Nothing is erased.">Delete</button><button id="wbmove" type="button" title="Move this model to another category or folder on the Models page">Move to…</button><button id="wbsave" type="button" title="Add this model to the ModelForge library (Models page) so it can be moved, rigged and given saved looks">Add to library</button><button id="openfile" type="button" title="Open a .glb file from this device. It is not uploaded anywhere.">Open file</button><input id="openfile-in" type="file" accept=".glb,model/gltf-binary" hidden>
+          <button id="wbdel" type="button" class="mf-rm-btn" title="Delete this model: it leaves the Models list and the Workbench and goes to Deleted models on the Archive page, where Restore brings it back. Nothing is erased.">Delete</button><button id="wbmove" type="button" title="Move this model to another category or folder on the Models page">Move to…</button><button id="wbaireview" type="button" disabled title="Finished builds: Claude, Gemini and OpenAI look at this model from five sides next to the photos it was built from, and say what is wrong. Kept on the ModelForge server, never on GitHub.">Ask the AI reviewers</button><button id="wbsave" type="button" title="Add this model to the ModelForge library (Models page) so it can be moved, rigged and given saved looks">Add to library</button><button id="openfile" type="button" title="Open a .glb file from this device. It is not uploaded anywhere.">Open file</button><input id="openfile-in" type="file" accept=".glb,model/gltf-binary" hidden>
         </div>
       </div>
       <div class="row" id="truck-tools" hidden>
@@ -836,7 +836,7 @@ async function load(id,preview=null){
       activeAsset={source:gen?.source||(gen?'generated':'library'),id:modelId,title,sha256:entry.sha256};
       window.mfCorrections?.set(activeAsset);
     } else if(modelId)st.textContent+=' · Correction unavailable: could not verify this model’s version.';
-    rigButtons(preview?null:activeAsset,parsed);moveButtons();
+    rigButtons(preview?null:activeAsset,parsed);moveButtons();aiRevShow(preview);
     looks.attach(root,null,preview?null:activeAsset,{readOnly:preview?'This is an edited copy that is not accepted yet, so looks cannot be saved on it. Accept it as a version first, or Show before.':activeAsset?'':'This draft is not a saved library model, so looks can be tried here but not saved.'});
     if(!preview){let saved=null,savedPaint=null,savedChar=null;const a=activeAsset;
       if(a){try{const r=await fetch('/api/appearance?source='+encodeURIComponent(a.source)+'&modelId='+encodeURIComponent(a.id),{credentials:'same-origin'});if(r.ok){const L=(await r.json()).look;saved=L?.outfit||null;savedPaint=L?.paint||null;savedChar=L?.character||null;}}catch(e){}}
@@ -985,6 +985,24 @@ listV();
 const vehiclePage=Object.freeze({gt40_g6:'gt40_g6_lod0',gt40_g5_real:'gt40_g5_lod0',gt40_g4_photoreal:'gt40_g4_lod0'});
 /* Delete button: library models and your builds; files opened from this device or Uploads have nothing to delete */
 function delKey(v){if(!v)return null;if(LIB_IDS[v])return{key:LIB_IDS[v],from:'library',m:LIBM[v]};const j=v.replace(/~parts$/,'');if(/^job-/.test(j)&&GENERATED[j])return{key:j,from:'build',m:null};const lv=VIEWER[v];if(lv&&/^lib:/.test(lv)&&!/^lib:/.test(v))return{key:lv.slice(4),from:'library',m:null};return null;}
+/* Ask the AI reviewers (Edgar 2026-12-10: "The reviewers need to see and help with everything"): five renders of the open
+   build go to the server, which adds the build's own photos (a capture's too) and asks Claude, Gemini and OpenAI. The answer
+   stays on the ModelForge server. A content concern from any reviewer removes the build for everyone. */
+const wbai=document.getElementById('wbaireview');
+const aiJob=()=>activeAsset&&activeAsset.source==='generated'&&/^[0-9]{8}T[0-9]{6}Z-[a-f0-9]{6}$/.test(activeAsset.id)?activeAsset.id:null;
+function aiRevShow(preview){const b=document.getElementById('wbaireview');if(b)b.disabled=!!preview||!aiJob()||b.dataset.busy==='1';}
+wbai.onclick=async()=>{const id=aiJob();if(!id)return;wbai.dataset.busy='1';wbai.disabled=true;const was=wbai.textContent;wbai.textContent='Reviewing… (about a minute)';
+  const keep={p:cam.position.clone(),t:ctl.target.clone(),u:cam.up.clone()},renders=[];
+  try{for(const [v,label] of [['front34','front three-quarter'],['side','side'],['front','front'],['rear','back'],['top','top']]){view(v);R.render(scene,cam);renders.push({label,data:cv.toDataURL('image/jpeg',.85)});}}
+  finally{cam.position.copy(keep.p);cam.up.copy(keep.u);ctl.target.copy(keep.t);ctl.update();}
+  try{const r=await fetch('/api/builds/review',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-MF':'1'},body:JSON.stringify({id,renders})});
+    const j=await r.json().catch(()=>({}));
+    if(j.removed){st.textContent=j.error;setTimeout(()=>location.href='/models/',4000);return;}
+    if(!r.ok)throw new Error(j.error||('HTTP '+r.status));
+    const who=(j.reviews||[]).map(x=>x.error?`${x.by}: no answer (${x.error})`:`${x.by} ${x.score}/10 ${x.verdict}${x.problems?.length?': '+x.problems.slice(0,3).map(q=>q.part+' '+q.problem).join('; '):''}`).join(' · ');
+    st.textContent=`AI review: ${j.gate?.status||'done'}. ${who}`;}
+  catch(e){st.textContent='AI review did not run: '+e.message;}
+  finally{wbai.dataset.busy='';wbai.textContent=was;aiRevShow(false);}};
 const wbdel=document.getElementById('wbdel');
 function delShow(){wbdel.disabled=!delKey(picker.value);}
 wbdel.onclick=async()=>{

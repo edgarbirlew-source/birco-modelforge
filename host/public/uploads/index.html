@@ -31,7 +31,7 @@ button[disabled]{opacity:.5}
 </style></head><body>
 <div class="wrap">
 <h1>Uploads</h1>
-<p class="sub">Send photos, reference sheets or model files to ModelForge, and type what you want made. ModelForge starts the build itself and puts the model in the Workbench. Files are kept privately on the ModelForge server.</p>
+<p class="sub">Send photos, reference sheets or model files to ModelForge, and type what you want made. ModelForge starts the build itself and puts the model in the Workbench. Files are kept on the ModelForge server, never on GitHub. Every photo, note and request is checked automatically for inappropriate content; anything flagged is removed for everyone.</p>
 <div class="card">
 <label class="pick">Choose photos or files<small>Camera roll, camera, or any file, up to 200 MB each</small><input id="file" type="file" multiple hidden></label>
 <div id="chosen"></div>
@@ -49,6 +49,7 @@ button[disabled]{opacity:.5}
 <button class="primary" id="go" disabled>Upload</button>
 <div class="bar" hidden id="bar"><i></i></div><div id="msg"></div>
 </div>
+<div class="card" id="modCard" hidden><h2 style="font-size:16px;margin:0 0 6px">Blocked for content</h2><p class="sub" style="margin:0 0 6px;font-size:13px">Things the automatic check or the AI reviewers flagged as inappropriate. They were removed for everyone; only this record is kept (never the picture or the words). If one was a mistake, lift the block and upload it again.</p><div id="mod"></div></div>
 <div class="card" id="buildsCard" hidden><h2 style="font-size:16px;margin:0 0 6px">Builds</h2><div id="builds"></div></div>
 <div class="card"><h2 style="font-size:16px;margin:0 0 6px">Uploaded</h2><p class="sub" style="margin:0 0 6px;font-size:13px">Tick photos here to build from files you already uploaded.</p><div id="list"><span class="sub">Loading…</span></div></div>
 </div>
@@ -118,7 +119,7 @@ $('go').onclick = async () => {
     else { $('msg').style.color = 'var(--ok)'; $('msg').textContent = 'Uploaded ' + done + ' file' + (done > 1 ? 's' : '') + (storeOnly() && note ? ' with the note "' + note + '" (stored only, no build).' : '. To have ModelForge build from them, tick them below and type what to make.'); }
     files = []; $('file').value = ''; $('chosen').textContent = ''; $('note').value = ''; $('store').checked = false; ticked.clear(); $('plan').hidden = true;
   } catch (e) { $('msg').style.color = 'var(--bad)'; $('msg').textContent = (done ? 'Uploaded ' + done + ' file(s), then stopped: ' : 'Stopped: ') + e.message; }
-  $('bar').hidden = true; $('bar').firstChild.style.width = '0'; label(); load(); loadBuilds();
+  $('bar').hidden = true; $('bar').firstChild.style.width = '0'; label(); load(); loadBuilds(); loadBlocked();
 };
 const kindPick = b => `<select data-kind="${esc(b.id)}" aria-label="What it is">${[['person', 'A person'], ['object', 'An object'], ['vehicle', 'A vehicle'], ['scene', 'A place']].map(([v, l]) => `<option value="${v}"${(b.mode || 'person') === v ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
 const BST = { preparing: ['Making reference pictures', 'warn'], queued: ['Waiting for the builder', 'warn'], building: ['Building', 'warn'], succeeded: ['Ready', 'ok'], failed: ['Did not finish', 'bad'] };
@@ -132,9 +133,9 @@ async function loadBuilds() {
       const sm = b.smoothed?.current ? `Smoothed and gaps filled: ${b.smoothed.gaps ?? 0} gap${b.smoothed.gaps === 1 ? '' : 's'} filled, ${b.smoothed.crumbs ?? 0} loose crumb${b.smoothed.crumbs === 1 ? '' : 's'} removed, ${b.smoothed.flecks ?? 0} colour flecks fixed; the surface moved ${b.smoothed.moved_mm ?? '?'} mm on average.${b.smoothed.left_open ? ' The underside it stood on stays open (no photo saw it).' : ''}` : '';
       const wb = b.status === 'succeeded' ? `/workbench/?model=job-${encodeURIComponent(b.id)}` : null;
       return `<div class="build">${b.images?.[0] ? `<img class="thumb" loading="lazy" alt="" src="${esc(b.images[0])}">` : '<div class="thumb">3D</div>'}
-      <div><b>${esc(b.name)}</b><small>“${esc(b.instruction || '')}” · ${new Date(b.created).toLocaleString()} · ${b.capture?.frames && !b.capture.fine ? `${b.images?.length || 0} of ${b.capture.frames} photos used (the front, side and back views; all ${b.capture.frames} kept privately for a Fine build)` : `${b.images?.length || 0} ${b.from_words ? 'drawn view' : 'photo'}${b.images?.length === 1 ? '' : 's'}`}</small>
+      <div><b>${esc(b.name)}</b><small>“${esc(b.instruction || '')}” · ${new Date(b.created).toLocaleString()} · ${b.capture?.frames && !b.capture.fine ? `${b.images?.length || 0} of ${b.capture.frames} photos used (the front, side and back views; all ${b.capture.frames} kept for a Fine build)` : `${b.images?.length || 0} ${b.from_words ? 'drawn view' : 'photo'}${b.images?.length === 1 ? '' : 's'}`}</small>
       <div class="st ${c}">${esc(t)}${b.views ? ` · built from the ${esc(b.views.join(", "))} views together` : ""}${b.faces ? ` · ${Number(b.faces).toLocaleString()} triangles` : ''}${b.cost != null ? ` · GPU cost about $${Number(b.cost).toFixed(2)}` : ''}</div>
-      ${b.capture ? `<small>Private capture: the photos stay on the ModelForge server and are never shown to Claude, Gemini or OpenAI.</small>` : b.summary ? `<small>${esc(b.summary)}${b.photo_reason ? ' Photo used: ' + esc(b.photo_reason) : ''}</small>` : ''}
+      ${b.capture ? `<small>Capture: the photos stay on the ModelForge server (never on GitHub). Claude reads them when the build starts, and Claude, Gemini and OpenAI see them when you tap Ask the AI reviewers in the Workbench.${b.summary ? ' ' + esc(b.summary) : ''}</small>` : b.summary ? `<small>${esc(b.summary)}${b.photo_reason ? ' Photo used: ' + esc(b.photo_reason) : ''}</small>` : ''}
       <small>${esc(b.status === 'failed' ? (b.error || '') : (b.step || ''))}</small>${sm ? `<small>${esc(sm)}</small>` : ''}
       <div class="row">${wb ? `<a class="go" href="${wb}">Open in Workbench</a><a href="/models/?m=job-${encodeURIComponent(b.id)}">See on Models</a>` : ''}${b.status === 'failed' && !b.capture?.fine ? `<button data-retry="${esc(b.id)}">Try again</button>` : ''}${b.status === 'failed' && b.capture?.fine ? `${kindPick(b)}<input data-name="${esc(b.id)}" value="${esc(b.name || '')}" maxlength="60" aria-label="Name" style="font-size:15px;padding:6px;width:150px;border-radius:6px"><button data-again="${esc(b.id)}">Try again (new GPU run, about $0.15 to $0.50)</button>` : ''}${b.status === 'succeeded' && b.capture?.fine ? `${kindPick(b)}<button data-again="${esc(b.id)}">Build again (new GPU run, about $0.15 to $0.50)</button><button data-smooth="${esc(b.id)}">Smooth and fill gaps (free)</button>${b.smoothed?.current && b.smoothed.raw ? `<button data-unsmooth="${esc(b.id)}">Undo smoothing</button>` : ''}` : ''}</div></div></div>`; }).join('');
     for (const [k, path, busy] of [['smooth', '/api/builds/smooth', 'Starting…'], ['unsmooth', '/api/builds/unsmooth', 'Putting the raw scan back…']])
@@ -158,7 +159,19 @@ async function load() {
   $('list').querySelectorAll('input[data-t]').forEach(c => c.onchange = () => { c.checked ? ticked.add(c.dataset.t) : ticked.delete(c.dataset.t); label(); if (c.checked && !$('note').value.trim()) $('note').focus(); });
   $('list').querySelectorAll('button[data-n]').forEach(b => b.onclick = async () => { if (b.dataset.armed) { await fetch('/api/uploads/delete?name=' + encodeURIComponent(b.dataset.n), { method: 'POST', headers: { 'X-MF': '1' } }); ticked.delete(b.dataset.n); load(); } else { b.dataset.armed = 1; b.textContent = 'Tap again'; } });
 }
-loadBuilds();
+loadBuilds(); loadBlocked();
 load();
+async function loadBlocked() {   // content safety audit (2026-12-10): when, what, which check, the categories; never the material
+  try { const r = await fetch('/api/moderation'); if (!r.ok) return; const d = await r.json();
+    $('modCard').hidden = !d.entries.length;
+    $('mod').innerHTML = d.entries.slice(0, 50).map(e => `<div class="build" style="display:block"><b>${esc(e.what)}</b> · ${new Date(e.at).toLocaleString()}
+      <small>Flagged by ${esc(e.by)}${e.categories.length ? ': ' + esc(e.categories.map(c => c + (e.scores?.[c] != null ? ` (${Math.round(e.scores[c] * 100)}%)` : '')).join(', ')) : ''}${e.reviewers?.length ? ' · ' + esc(e.reviewers.map(x => x.by + ': ' + x.reason).join('; ')) : ''}</small>
+      <small>Removed: ${e.removed.uploads} file${e.removed.uploads === 1 ? '' : 's'}, ${e.removed.builds} build${e.removed.builds === 1 ? '' : 's'}${e.removed.capture_sessions ? ', the whole capture' : ''}. ${e.lifted ? 'Block lifted ' + new Date(e.lifted.at).toLocaleString() + '.' : ''}</small>
+      ${e.lifted ? '' : `<div class="row"><button data-lift="${esc(e.id)}">Lift the block (it was a mistake)</button></div>`}</div>`).join('');
+    $('mod').querySelectorAll('button[data-lift]').forEach(x => x.onclick = async () => { x.disabled = true;
+      const r = await fetch('/api/moderation/lift', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-MF': '1' }, body: JSON.stringify({ id: x.dataset.lift }) });
+      if (!r.ok) { x.textContent = 'Could not lift it'; return; } loadBlocked(); });
+  } catch {}
+}
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 </script><script src="/mf-shell.js?v=20261128" defer></script></body></html>

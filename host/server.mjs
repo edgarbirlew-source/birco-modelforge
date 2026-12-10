@@ -25,6 +25,9 @@ import { handleFaceReview } from './face-review.mjs'; // Claude, Gemini and Open
 import { handleReleaseReview } from './release-review.mjs'; // Claude, Gemini and OpenAI review a model before it goes into the game
 import { report as storageReport } from './storage.mjs'; // /api/storage: free space and size per folder on the volume
 import { cleanScanRecord, scanSummary } from './scans.mjs'; // phone scan import (/scan/): the page sends a scan record with the GLB
+import { moderate, mimeOf, blockAndRemove, blockedHash, blockedSession, handleModeration } from './moderation.mjs'; // content safety: every photo, note and build request is checked; flagged items are removed for everyone
+import { uprightPhoto } from './photo-prep.mjs';
+import { handleOwnerReview } from './release-review.mjs';
 import { handleIssues } from './issues.mjs'; // problem reports with screenshots, tied to the model and view // per-part looks (tap a part: colour, finish, see-through, hide), saved apart from geometry
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), 'public');
@@ -127,7 +130,7 @@ async function listUploads() {
   const out = [];
   for (const n of names) { if (n.endsWith('.meta.json') || n.endsWith('.part')) continue;
     let meta = {}; try { meta = JSON.parse(await readFile(join(UPLOAD_DIR, n + '.meta.json'), 'utf8')); } catch {}
-    try { const st = await stat(join(UPLOAD_DIR, n)); out.push({ name: n, original: meta.original || n, note: meta.note || '', type: meta.type || '', size: st.size, uploaded: meta.uploaded || st.mtime.toISOString(), ...(meta.sha256 ? { sha256: meta.sha256 } : {}), ...(meta.scan ? { scan: meta.scan } : {}), ...(meta.scan_source_for ? { scan_source_for: meta.scan_source_for } : {}), ...(meta.private ? { private: true } : {}), ...(meta.capture ? { capture: meta.capture } : {}) }); } catch {} }
+    try { const st = await stat(join(UPLOAD_DIR, n)); out.push({ name: n, original: meta.original || n, note: meta.note || '', type: meta.type || '', size: st.size, uploaded: meta.uploaded || st.mtime.toISOString(), ...(meta.sha256 ? { sha256: meta.sha256 } : {}), ...(meta.scan ? { scan: meta.scan } : {}), ...(meta.scan_source_for ? { scan_source_for: meta.scan_source_for } : {}), ...(meta.private ? { private: true } : {}), ...(meta.capture ? { capture: meta.capture } : {}), ...(meta.moderation ? { moderation: meta.moderation.status } : {}) }); } catch {} }
   return out.sort((a, b) => b.uploaded.localeCompare(a.uploaded));
 }
 async function receiveUpload(req, res) {
@@ -142,7 +145,7 @@ async function receiveUpload(req, res) {
   if (scan && !/\.glb$/i.test(original)) scan = null;
   const scanSourceFor = /^[A-Za-z0-9._ -]{1,120}$/.test(req.headers['x-scan-source'] || '') ? String(req.headers['x-scan-source']) : null;   // an original scan file kept beside its GLB
   if (scan) note = note || scanSummary(scan);
-  const isPrivate = req.headers['x-private'] === '1' || !!scan?.people;   // a person (Capture page, a scan flagged as a person): never sent to the AI reviewers
+  const isPrivate = req.headers['x-private'] === '1' || !!scan?.people;   // a person (Capture page, a scan flagged as a person): kept off the public GitHub copies; the AI reviewers do see it (Edgar 2026-12-10)
   let capture = null; try { const c = JSON.parse(decodeURIComponent(req.headers['x-capture'] || '') || 'null');   // Capture page: where the phone was for this frame
     if (c && /^[A-Za-z0-9-]{6,40}$/.test(c.session || '')) capture = { session: c.session, i: Number.isInteger(c.i) ? c.i : null, heading: c.heading != null && Number.isFinite(+c.heading) ? Math.round(+c.heading * 10) / 10 : null,
       pitch: c.pitch != null && Number.isFinite(+c.pitch) ? Math.round(+c.pitch * 10) / 10 : null, sharp: c.sharp != null && Number.isFinite(+c.sharp) ? Math.round(+c.sharp) : null, view: ['front', 'left', 'back', 'right', 'other'].includes(c.view) ? c.view : null }; } catch {}
@@ -151,7 +154,19 @@ async function receiveUpload(req, res) {
   try { await pipeline(req, createWriteStream(dest + '.part')); await rename(dest + '.part', dest); }
   catch { await unlink(dest + '.part').catch(() => {}); return json(res, 400, { error: 'upload interrupted' }); }
   const sha256 = hash.digest('hex');
-  await writeFile(dest + '.meta.json', JSON.stringify({ original, note, type: String(req.headers['content-type'] || ''), uploaded: new Date().toISOString(), sha256, ...(scan ? { scan } : {}), ...(scanSourceFor ? { scan_source_for: scanSourceFor } : {}), ...(isPrivate || capture ? { private: true } : {}), ...(capture ? { capture } : {}) }));
+  // content safety (Edgar 2026-12-10): a file or capture that was blocked before never comes back in
+  const was = await blockedHash(sha256) || (capture && await blockedSession(capture.session));
+  if (was) { await unlink(dest).catch(() => {}); return json(res, 403, { error: 'This was blocked earlier as not allowed in ModelForge, so it was not saved.', blocked: true }); }
+  const type = String(req.headers['content-type'] || ''), mime = mimeOf(original, type);
+  let check;
+  if (mime) { let buf = await readFile(dest); if (mime === 'image/jpeg') { const u = await uprightPhoto(buf, 1280).catch(() => null); if (u?.changed) buf = u.buf; } check = await moderate({ texts: [note], images: [{ buf, mime }] }); }
+  else check = await moderate({ texts: [note] });
+  await writeFile(dest + '.meta.json', JSON.stringify({ original, note, type, uploaded: new Date().toISOString(), sha256, ...(scan ? { scan } : {}), ...(scanSourceFor ? { scan_source_for: scanSourceFor } : {}), ...(isPrivate || capture ? { private: true } : {}), ...(capture ? { capture } : {}),
+    moderation: { status: check.status, by: check.by, at: check.at, ...(check.why ? { why: check.why } : {}) } }));
+  if (check.status === 'flagged') {
+    await blockAndRemove({ what: capture ? 'capture photo' : 'upload', flag: check, uploads: [name], sessions: capture ? [capture.session] : [], hashes: [sha256] });
+    return json(res, 422, { error: 'Not allowed in ModelForge: this was flagged as inappropriate (' + check.categories.join(', ') + ') and has been removed' + (capture ? ', with the rest of this capture' : '') + '. The owner can see the record on the Uploads page.', blocked: true });
+  }
   if (scan) return json(res, 200, { ok: true, name, sha256, scan });
   json(res, 200, { ok: true, name, sha256 });
 }
@@ -193,7 +208,7 @@ const HTTP_SERVER = http.createServer(async (req, res) => {
     try { return await handleIssues(req, res, url, { json, send, security, authed: r => !!PASSWORD && authed(r), inboxKeyOk: k => !!INBOX_KEY && !!k && same(sign('k:' + k), sign('k:' + INBOX_KEY)) }); }
     catch (e) { console.error('issues route:', e.message); if (!res.headersSent) return json(res, 500, { error: 'Something went wrong. Nothing was saved.' }); return; }
   }
-  if (path.startsWith('/api/inbox/builds') || path === '/api/builds' || path.startsWith('/api/builds/')) { // builds from the Uploads screen, plus the app-builds workflow
+  if (path.startsWith('/api/inbox/builds') || path === '/api/builds' || (path.startsWith('/api/builds/') && path !== '/api/builds/review')) { // builds from the Uploads screen, plus the app-builds workflow
     if (!PASSWORD && !path.startsWith('/api/inbox/')) return send(res, 503, 'ModelForge is not configured yet (MF_PASSWORD missing).');
     try { return await handleBuilds(req, res, url, { json, send, security, authed: r => !!PASSWORD && authed(r), inboxKeyOk: k => !!INBOX_KEY && !!k && same(sign('k:' + k), sign('k:' + INBOX_KEY)) }); }
     catch (e) { console.error('builds route:', e.message); if (!res.headersSent) return json(res, 500, { error: 'Something went wrong. Nothing was started.' }); return; }
@@ -260,6 +275,17 @@ const HTTP_SERVER = http.createServer(async (req, res) => {
     if (!keyOk && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'bad request' });
     try { return await handleFaceReview(req, res, { json }); }
     catch (e) { console.error('face review route:', e.message); if (!res.headersSent) return json(res, 500, { error: 'Something went wrong.' }); return; }
+  }
+  if (path === '/api/moderation' || path.startsWith('/api/moderation/')) { // content safety audit (owner): what was blocked and why, never the material
+    if (!authed(req)) return json(res, 401, { error: 'Sign in first.' });
+    if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
+    try { return await handleModeration(req, res, url, { json }); } catch (e) { console.error('moderation route:', e.message); if (!res.headersSent) return json(res, 500, { error: 'Something went wrong. Nothing was changed.' }); return; }
+  }
+  if (path === '/api/builds/review') { // Workbench "Ask the AI reviewers": renders from the page + the build's own photos to Claude, Gemini and OpenAI, kept in the app
+    if (!authed(req)) return json(res, 401, { error: 'Sign in first.' });
+    if (req.method !== 'POST' || req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
+    try { return await handleOwnerReview(req, res, url, { json, buildEdit: id => versionFileFor(ROOT, 'generated', id) }); }
+    catch (e) { console.error('owner review route:', e.message); if (!res.headersSent) return json(res, 500, { error: 'Something went wrong.' }); return; }
   }
   if (path === '/api/corrections' || path.startsWith('/api/corrections/')) {
     if (!authed(req)) return json(res, 401, { error: 'Sign in to access model corrections.' });
