@@ -142,7 +142,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: |
-          sudo apt-get install -y -q libegl1 libgl1 libgomp1 >/dev/null || true
+          (sudo apt-get update -q >/dev/null || true) && sudo apt-get install -y -q libegl1 libgl1 libgomp1 >/dev/null || true
           pip install -q numpy scipy opencv-python-headless open3d pycolmap
       - run: node main/tools/app_builds.mjs smooth work
         env:
@@ -286,7 +286,7 @@ jobs:
         if: always() && steps.poll.outputs.count != '0' && steps.prep.outputs.count != '0'
         run: |
           if grep -q '"photogrammetry"' work/builds.json; then
-            sudo apt-get install -y -q libegl1 libgl1 libgomp1 >/dev/null || true
+            (sudo apt-get update -q >/dev/null || true) && sudo apt-get install -y -q libegl1 libgl1 libgomp1 >/dev/null || true
             pip install -q numpy scipy opencv-python-headless open3d pycolmap || true
           fi
       - name: Send results to the app
@@ -351,7 +351,7 @@ jobs:
           mkdir -p work
           pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
           pip install -q ultralytics open3d trimesh scipy pillow networkx
-          sudo apt-get install -y -q libegl1 libgl1 libgomp1 >/dev/null 2>&1 || true
+          (sudo apt-get update -q >/dev/null || true) && sudo apt-get install -y -q libegl1 libgl1 libgomp1 >/dev/null 2>&1 || true
           node main/tools/app_builds.mjs split work gj run
       - name: Keep the split copies on mf-gen-jobs
         if: always()
