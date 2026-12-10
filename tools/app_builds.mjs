@@ -11,8 +11,8 @@
 //   node tools/app_builds.mjs resend  WORK GJ           MF_RESEND=id,id re-sends finished GPU results kept on mf-gen-jobs that
 //                                                       never reached the app (app down at send time). No GPU, no cost
 //   node tools/app_builds.mjs rig     WORK GJ RUN       MF_RIG_IDS=id:quadruped,id:flyer rigs builds made before (CPU, no cost)
-//   node tools/app_builds.mjs smooth  WORK           MF_SMOOTH=id,id smooths + gap-fills finished Fine builds again from
-//                                                       their raw scan (engine/gen3d/mesh_smooth_fill.py, CPU, no cost)
+//   node tools/app_builds.mjs smooth  WORK           MF_SMOOTH=id,id finishes finished Fine builds again from their raw
+//                                                       scan: smoothing + photo check (engine/gen3d/scan_finish.py, CPU, no cost)
 //   node tools/app_builds.mjs repreview WORK GJ         re-run derive_pbr.py on existing albedos (CPU, no GPU) and send the
 //                                                       cleaned preview sphere to the app. MF_IDS=id,id limits the set.
 //
@@ -165,7 +165,9 @@ export function fineJob(b, name) {
   const fp = b.photos.find(p => p.n === b.front), front = fp ? `photo_${fp.n}.jpg` : images[0];
   return { id: name, model: 'colmap_mvs', capture_mode: true, mode: b.mode || 'person', images, front, device: 'gpu', gpu_attempt: 1,
     faces: Math.min(+b.faces || 300000, 400000), sp_long_side: 2000, max_keypoints: 4096, mvs_max_image_size: 2000, num_sources: 12,
-    poisson_depth: b.mode === 'vehicle' || b.mode === 'scene' ? 11 : 10, max_pod_s: flip.length >= 12 ? 10800 : 7200, spend_guard_usd: 3,
+    // 2026-12-10 (centrepiece needles): depth 11 everywhere (0.7 mm cells on a 0.7 m object, was 1.4 mm); the finer
+    // point sampling and tighter trim are capture_mesh.py defaults (voxel_div 3000, trim 2.5 spacings), depth support on
+    poisson_depth: 11, max_pod_s: flip.length >= 12 ? 10800 : 7200, spend_guard_usd: 3,
     ...(flip.length >= 12 ? { flip_images: flip } : {}),
     source: `Private ModelForge fine capture build ${b.id}: photogrammetry from ${images.length} photos.`,
     app_build: { id: b.id, private: true, type: 'photogrammetry', kind: b.kind, size: b.size || null } };
@@ -238,7 +240,8 @@ async function finishOne(b, name, src) {
   }
   let glb = await readFile(file), scaled = 0, smooth = null;
   // Scan finishing, every Fine build (Edgar 2026-12-08: "This needs to happen every time before the product is complete")
-  if (b.type === 'photogrammetry') smooth = await smoothGlb(glb).catch(e => ({ error: e.message }));
+  // and (2026-12-10) checked against the build's own photos: engine/gen3d/scan_finish.py (cameras from the pod's meta)
+  if (b.type === 'photogrammetry') smooth = await finishGlb(glb, b.id, meta).catch(e => ({ error: e.message }));
   const raw = glb; if (smooth?.glb) glb = smooth.glb;
   if (meta.scale_by === 'marker') console.log(b.id, 'true size from the printed size sheet', JSON.stringify(meta.capture_mesh?.dims || null));
   else if (b.size?.length_m || b.size?.height_m) { const r = scaleGlb(glb, b.size); if (r) { glb = r.glb; scaled = 1; console.log(b.id, 'scaled by ' + r.by + ' x' + r.scale.toFixed(3), 'size m', r.size.map(v => v.toFixed(2)).join(' x '), r.lying ? 'WARNING: wider than tall' : ''); } }
@@ -246,6 +249,7 @@ async function finishOne(b, name, src) {
   await app(`/api/inbox/builds/result?id=${encodeURIComponent(b.id)}&scaled=${scaled}${cost != null ? '&cost=' + cost : ''}${meta.scale_by === 'marker' && meta.capture_mesh?.dims ? '&measured=' + meta.capture_mesh.dims.join(',') : ''}`, { method: 'POST', headers: { 'Content-Type': 'model/gltf-binary' }, body: glb });
   console.log(b.id, 'model sent to the app', glb.length, 'bytes', textured(file) ? '(textured)' : '(shape only)');
   if (smooth) await sendSmoothReport(b.id, raw, smooth);
+  if (smooth?.previews) await app('/api/inbox/builds/file?id=' + encodeURIComponent(b.id) + '&f=finish_previews.jpg', { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: smooth.previews }).catch(e => console.log(b.id, 'previews not sent:', e.message));
   if (meta.flip) await app('/api/inbox/builds/meta?id=' + encodeURIComponent(b.id), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ coverage: { flip: meta.flip } }) }).catch(e => console.log(b.id, 'coverage report not sent:', e.message));
   if (b.rig) await rigBuild(b, name, glb).catch(e => console.log(b.id, 'auto-rig failed:', e.message));
   return true;
@@ -284,6 +288,38 @@ export async function smoothGlb(glb, py = process.env.PYTHON || 'python3') {
     return { glb: await readFile(o), report };
   } finally { await rm(dir, { recursive: true, force: true }); }
 }
+// Photo-checked finishing (Edgar 2026-12-10 on the coffee-table centrepiece: "How do we get rid of the cloudy white
+// edges and can we get more detailed?" ... "I want the software to do it and a plan in place for future models"):
+// engine/gen3d/scan_finish.py smooths without melting thin parts, re-colours every point from the photos that really see
+// it and removes "fog" (surface the photos see straight through), then scores the result (docs/SCAN_QUALITY_PLAN.md).
+// The build's photos come from the app into a temporary folder on this runner (never committed, never logged). The
+// cameras come from the pod's meta.json; builds made before 2026-12-10 have none, so the photos are solved again on this
+// CPU (10 to 30 minutes). Falls back to the plain smoothing step if anything is missing.
+const FINISH = resolve(new URL('../engine/gen3d/scan_finish.py', import.meta.url).pathname);
+export async function finishGlb(glb, id, meta = null, before = null, py = process.env.PYTHON || 'python3') {
+  const dir = await mkdtemp(join(tmpdir(), 'mf-finish-'));
+  try {
+    const info = await (await app('/api/inbox/builds/info?id=' + encodeURIComponent(id))).json();
+    if (!meta) { const name = `app_${id.replace(/[^\w-]/g, '_')}_a${info.attempt || 1}`, repo = process.env.GITHUB_REPOSITORY || 'edgarbirlew-source/birco-modelforge';
+      meta = await fetch(`https://raw.githubusercontent.com/${repo}/mf-gen-jobs/jobs/${name}/out_gpu/meta.json`).then(r => r.ok ? r.json() : null).catch(() => null); }
+    const photos = join(dir, 'photos'); await mkdir(photos, { recursive: true });
+    for (const p of info.photos || []) if (p.ext === 'jpg') await writeFile(join(photos, `photo_${p.n}.jpg`), Buffer.from(await (await app(p.url)).arrayBuffer()));
+    const job = { ...(meta?.job || {}), mode: meta?.job?.mode || info.mode || 'object' };
+    if (!job.front && Number.isInteger(info.front)) job.front = `photo_${info.front}.jpg`;
+    const a = join(dir, 'raw.glb'), o = join(dir, 'out.glb'), r = join(dir, 'report.json'), m = join(dir, 'meta.json'), pv = join(dir, 'previews.jpg');
+    await writeFile(a, glb); await writeFile(m, JSON.stringify({ ...(meta || {}), job }));
+    const args = [FINISH, a, o, '--photos', photos, '--meta', m, '--report', r, '--previews', pv, '--work', join(dir, 'work')];
+    if (before) { await writeFile(join(dir, 'before.glb'), before); args.push('--before', join(dir, 'before.glb')); }
+    console.log(id, `finishing with ${(info.photos || []).length} photos`, meta?.cameras_model_frame ? '(cameras kept by the GPU build)' : '(no cameras kept: solving the photos again on this CPU)');
+    await run(py, args, { timeout: 90 * 60e3, maxBuffer: 1 << 26 });
+    const report = JSON.parse(await readFile(r, 'utf8'));
+    console.log('finished:', JSON.stringify({ cameras: report.cameras, quality: report.quality, complete: report.complete, smooth: report.smooth?.smoothing }));
+    return { glb: await readFile(o), report, previews: existsSync(pv) ? await readFile(pv) : null };
+  } catch (e) {
+    console.log(id, 'photo-checked finishing failed, using the plain smoothing step:', String(e.stderr || e.message).trim().split('\n').slice(-3).join(' | ').slice(0, 400));
+    return smoothGlb(glb, py);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+}
 // after model.glb (smoothed, or the raw scan when smoothing failed) reached the app: the raw copy, then the report
 async function sendSmoothReport(id, raw, smooth) {
   const q = '?id=' + encodeURIComponent(id);
@@ -292,7 +328,7 @@ async function sendSmoothReport(id, raw, smooth) {
     body: JSON.stringify({ smoothed: smooth.glb ? { ok: true, report: smooth.report } : { ok: false, error: smooth.error || 'smoothing failed' } }) });
   console.log(id, smooth.glb ? 'smoothed and gap-filled (raw scan kept as model_raw.glb)' : 'NOT smoothed: ' + smooth.error);
 }
-// Smooth finished Fine builds again (workflow input smooth=id,id; the Uploads "Smooth and fill gaps" button). Always
+// Finish finished Fine builds again (workflow input smooth=id,id; the Uploads "Finish again (free)" button). Always
 // from the raw scan when the app has one, so smoothing twice never compounds. No GPU, no cost.
 async function smoothMade() {
   const ids = resendIds(process.env.MF_SMOOTH);
@@ -304,9 +340,11 @@ async function smoothMade() {
       let raw = await app('/api/inbox/builds/model' + q + '&f=model_raw.glb', {}, 2).then(r => r.arrayBuffer()).catch(() => null);
       if (!raw) raw = await (await app('/api/inbox/builds/model' + q)).arrayBuffer();
       raw = Buffer.from(raw);
-      const smooth = await smoothGlb(raw).catch(e => ({ error: e.message }));
+      const now = Buffer.from(await (await app('/api/inbox/builds/model' + q)).arrayBuffer());   // what the owner sees now: the "before" pictures
+      const smooth = await finishGlb(raw, id, null, now).catch(e => ({ error: e.message }));
       if (smooth.glb) await app('/api/inbox/builds/result' + q + '&keep=1', { method: 'POST', headers: { 'Content-Type': 'model/gltf-binary' }, body: smooth.glb });
       await sendSmoothReport(id, raw, smooth);
+      if (smooth.previews) await app('/api/inbox/builds/file' + q + '&f=finish_previews.jpg', { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: smooth.previews }).catch(e => console.log(id, 'previews not sent:', e.message));
       if (!smooth.glb) bad++;
     } catch (e) { bad++; console.log(id, 'not smoothed:', e.message); }
   }

@@ -278,7 +278,7 @@ try {
   let sj = (await (await fetch(base + '/api/builds', { headers: { cookie } })).json()).builds.find(x => x.id === sid);
   assert.equal(sj.status, 'succeeded'); assert.equal(sj.smoothed, null); assert.match(sj.step, /smoothing/);
   res = await fetch(base + '/api/builds/decision', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify({ id: sid, decision: 'approve', sha256: sj.sha256 }) });
-  assert.equal(res.status, 409); assert.match((await res.json()).error, /not been smoothed/, 'no Approve before smoothing');
+  assert.equal(res.status, 409); assert.match((await res.json()).error, /not been finished/, 'no Approve before smoothing');
   res = await fetch(base + `/api/inbox/builds/file${K}&id=${sid}&f=model_raw.glb`, { method: 'POST', body: glb }); assert.equal(res.status, 200);
   res = await fetch(base + `/api/inbox/builds/meta${K}&id=${sid}`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ smoothed: { ok: true, report: { crumbs_removed: { pieces: 3 }, gaps_filled: { gaps: 7, left_open: 1 }, smoothing: { passes: 12, moved_mm_median: 0.4, moved_mm_p99: 1.1 }, colour_flecks_fixed: 210, open_edges: { before: 900, after: 300 }, openings: { underside_open: true, underside_open_pct: 12.5, underside_openings: 1, other_openings: 2, largest_other_mm: 41 } } } }) });
@@ -304,6 +304,30 @@ try {
   sj = (await (await fetch(base + '/api/builds', { headers: { cookie } })).json()).builds.find(x => x.id === sid);
   assert.ok(!sj.smoothed.current); assert.match(sj.step, /^Not complete/);
   console.log('ok a Fine build is complete only once smoothed; raw kept, smooth again, undo');
+  // 2026-12-10 photo-checked finishing: the builder reads the build's photos (info), "Finish again" keeps the version it
+  // replaces for Undo (which swaps back and forth), the quality gate decides Complete and blocks Approve, previews served
+  d = await (await fetch(base + `/api/inbox/builds/info${K}&id=${sid}`)).json(); assert.equal(d.type, 'photogrammetry'); assert.ok(Array.isArray(d.photos)); assert.equal(d.attempt, 1);
+  const v1 = readFileSync(join(sdir, 'model.glb')), v2 = Buffer.concat([glb, Buffer.from('finished-v2')]);
+  res = await fetch(base + `/api/inbox/builds/result${K}&id=${sid}&keep=1`, { method: 'POST', body: v2 }); assert.equal(res.status, 200);
+  assert.ok(readFileSync(join(sdir, 'model_prev.glb')).equals(v1), 'the replaced version is kept');
+  const qrep = { crumbs_removed: { pieces: 1 }, gaps_filled: { gaps: 2 }, smoothing: { passes: 40 }, quality: { photo_check: true, photos_used: 72, agreement: 0.41, fog_pct: 12.5, fog_before_pct: 30.1, thin_kept_pct: 97, unseen_pct: 6 },
+    fog_faces_removed: 5000, cameras: { how: 'solved again on the CPU' }, complete: { ok: false, why: ['12.5% of the surface is still fog (needs 8% or less)'] } };
+  res = await fetch(base + `/api/inbox/builds/meta${K}&id=${sid}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ smoothed: { ok: true, report: qrep } }) }); assert.equal(res.status, 200);
+  const pjpg = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(100)]);
+  res = await fetch(base + `/api/inbox/builds/file${K}&id=${sid}&f=finish_previews.jpg`, { method: "POST", body: pjpg }); assert.equal(res.status, 200);
+  sj = (await (await fetch(base + '/api/builds', { headers: { cookie } })).json()).builds.find(x => x.id === sid);
+  assert.ok(sj.smoothed.current && sj.smoothed.prev && sj.smoothed.previews); assert.equal(sj.smoothed.quality.fog_pct, 12.5); assert.equal(sj.smoothed.fog_faces, 5000);
+  assert.equal(sj.smoothed.complete.ok, false); assert.match(sj.step, /^Not complete: 12.5% of the surface is still fog/);
+  assert.ok(Buffer.from(await (await fetch(base + sj.smoothed.previews, { headers: { cookie } })).arrayBuffer()).equals(pjpg), "previews served");
+  res = await fetch(base + '/api/builds/decision', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify({ id: sid, decision: 'approve', sha256: sj.sha256 }) });
+  assert.equal(res.status, 409); assert.match((await res.json()).error, /still fog/, 'the quality gate blocks Approve');
+  res = await fetch(base + '/api/builds/unfinish?id=' + sid, { method: 'POST' }); assert.equal(res.status, 401, 'owner only');
+  res = await fetch(base + '/api/builds/unfinish?id=' + sid, { method: 'POST', headers: H }); d = await res.json(); assert.equal(res.status, 200, JSON.stringify(d));
+  assert.ok(readFileSync(join(sdir, 'model.glb')).equals(v1) && readFileSync(join(sdir, 'model_prev.glb')).equals(v2), 'undo swaps the versions');
+  assert.equal(d.job.smoothed.quality, undefined, 'the earlier version comes back with its own report'); assert.ok(d.job.smoothed.prev);
+  res = await fetch(base + '/api/builds/unfinish?id=' + sid, { method: 'POST', headers: H }); d = await res.json();
+  assert.ok(readFileSync(join(sdir, 'model.glb')).equals(v2) && d.job.smoothed.quality.fog_pct === 12.5, 'undo again switches back');
+  console.log('ok photo-checked finishing: info, kept earlier version with Undo, quality gate, previews');
   // words alone through the app: shows at once as preparing, then queued with the drawn views
   d = await (await fetch(base + '/api/builds/read?text=' + encodeURIComponent('make a 1969 Boss 429 Mustang'), { headers: { cookie } })).json();
   assert.equal(d.words.by, 'Gemini');

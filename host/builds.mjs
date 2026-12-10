@@ -26,7 +26,7 @@ const REPO = process.env.MF_GITHUB_REPO || 'edgarbirlew-source/birco-modelforge'
 const WORKFLOW = 'app-builds.yml';
 const MAX_PHOTOS = 16, MAX_FINE = 200, PHOTO_SIDE = 1280, MAX_GLB = 80 * 1024 * 1024;
 const PHOTO = { '.jpg': 'jpg', '.jpeg': 'jpg', '.png': 'png', '.webp': 'webp' };
-export const EXTRA_FILE = /^(model_rigged\.glb|model_raw\.glb|material\.json|mat_(basecolor|normal|roughness|metallic|ao|height|orm)_(1k|2k|4k)\.png)$/;
+export const EXTRA_FILE = /^(model_rigged\.glb|model_raw\.glb|finish_previews\.jpg|material\.json|mat_(basecolor|normal|roughness|metallic|ao|height|orm)_(1k|2k|4k)\.png)$/;
 export const GPU = { est: '0.05 to 0.40', cap: 100 }; // owner-approved RunPod GPU, $100/month cap (Edgar raised it from $40 on 2026-11-30)
 
 /* ---------- reading the instruction ---------- */
@@ -207,6 +207,18 @@ export function materialOf(v, text = '') {
   return { res: MATERIAL_RES.includes(res) ? res : '2k', tile_m: +tile.toFixed(4), class: cls };
 }
 const sha256 = b => createHash('sha256').update(b).digest('hex');
+// The photo-checked finishing report (engine/gen3d/scan_finish.py, 2026-12-10), as kept on the job: the quality numbers
+// and the gate that decides "Complete". A report from the older smoothing-only step has none of these.
+const NEXT = 'Next: tap "Finish again (free)", or build again on the GPU (about $0.50) for a new surface; for fog or thin parts, scan again with a plain, uncluttered background behind the subject.';
+export function finishFields(r) {
+  const num = v => (isFinite(+v) && v !== null && v !== '' ? +v : null), q = r?.quality;
+  if (!q) return {};
+  const why = Array.isArray(r.complete?.why) ? r.complete.why.slice(0, 6).map(x => String(x).slice(0, 200)) : [];
+  return { quality: { photo_check: !!q.photo_check, photos_used: num(q.photos_used), agreement: num(q.agreement), fog_pct: num(q.fog_pct), fog_before_pct: num(q.fog_before_pct),
+      colour_detail: num(q.colour_detail), colour_detail_before: num(q.colour_detail_before), thin_kept_pct: num(q.thin_kept_pct), unseen_pct: num(q.unseen_pct) },
+    fog_faces: num(r.fog_faces_removed), cameras: r.cameras?.how ? String(r.cameras.how).slice(0, 60) : null,
+    complete: r.complete ? { ok: !!r.complete.ok, why, next: r.complete.ok ? null : NEXT } : null };
+}
 
 /* Photo intake (2026-11-28, multi-view + people fix). Every photo is stood upright first (phone photos are saved
    sideways with a turn note; the first Cohen came out lying down because the builder ignored it) and made no larger
@@ -518,6 +530,14 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
       try { const st = await stat(f); res.writeHead(200, { ...security, 'Content-Type': 'application/octet-stream', 'Content-Length': st.size }); return await pipeline(createReadStream(f), res); }
       catch { if (!res.headersSent) return send(res, 404, 'Not found'); return; }
     }
+    // What the finishing step needs about a finished Fine build (2026-12-10): its photos, front photo, kind and attempt
+    // (the GPU job name app_<id>_a<attempt> holds meta.json with the cameras on mf-gen-jobs).
+    if (p === '/api/inbox/builds/info' && req.method === 'GET') {
+      const id = url.searchParams.get('id') || ''; if (!ID.test(id)) return json(res, 404, { error: 'not found' });
+      let job; try { job = await readJob(id); } catch { return json(res, 404, { error: 'not found' }); }
+      return json(res, 200, { id: job.id, type: job.type || 'model', mode: job.mode || null, attempt: job.attempt || 1, front: Number.isInteger(job.front) ? job.front : null, private: !!job.private,
+        photos: (job.inputs || []).map(x => ({ n: x.n, ext: x.ext, url: `/api/inbox/builds/photo?id=${job.id}&n=${x.n}` })) });
+    }
     // Scene kits from finished builds (build-kits.mjs): the workflow input `kit` lists builds to pack into one kit and
     // files each member in the kit's folder. No GPU, no cost.
     if (p === '/api/inbox/builds/kit' && req.method === 'POST') {
@@ -600,8 +620,8 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
       const dest = join(GEN_DIR, id, f); let got = 0;
       req.on('data', c => { got += c.length; if (got > MAX_GLB) req.destroy(); });
       try { await pipeline(req, createWriteStream(dest + '.part')); } catch { return json(res, 400, { error: 'upload interrupted' }); }
-      const buf = await readFile(dest + '.part'), magic = { glb: 'glTF', png: '\x89PNG' }[f.split('.').pop()];
-      let okType = magic ? buf.toString('latin1', 0, 4) === magic : false; if (f.endsWith('.json')) try { JSON.parse(buf.toString('utf8')); okType = true; } catch {}
+      const buf = await readFile(dest + '.part'), magic = { glb: 'glTF', png: '\x89PNG', jpg: '\xff\xd8\xff' }[f.split('.').pop()];
+      let okType = magic ? buf.toString('latin1', 0, magic.length) === magic : false; if (f.endsWith('.json')) try { JSON.parse(buf.toString('utf8')); okType = true; } catch {}
       if (!okType) { await unlink(dest + '.part').catch(() => {}); return json(res, 400, { error: 'file is not what its name says' }); }
       await rename(dest + '.part', dest);
       job.files = { ...(job.files || {}), [f]: { bytes: buf.length, sha256: sha256(buf), at: now() } };
@@ -631,9 +651,11 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
           moved_mm: num(r.smoothing?.moved_mm_median), moved_mm_p99: num(r.smoothing?.moved_mm_p99), flecks: num(r.colour_flecks_fixed),
           open_edges: r.open_edges ? [num(r.open_edges.before), num(r.open_edges.after)] : null,
           // what is still open after finishing (2026-12-10): the side it stood on, as a share of its footprint, and elsewhere
-          openings: r.openings ? { underside_open: !!r.openings.underside_open, underside_open_pct: num(r.openings.underside_open_pct), other: num(r.openings.other_openings), largest_other_mm: num(r.openings.largest_other_mm) } : null } : { ok: false, at: now(), error: clean(b.smoothed.error, 300) };
-        job.step = job.smoothed.ok ? 'Ready: smoothed and gaps filled. Open it in the Workbench.' : 'Not complete: the smoothing and gap-filling step failed (' + job.smoothed.error + '). Tap "Smooth and fill gaps" to try again.';
-        (job.log ||= []).push({ at: now(), text: job.smoothed.ok ? `Smoothed and gap-filled: ${job.smoothed.gaps} gaps filled, ${job.smoothed.crumbs} loose crumbs removed, ${job.smoothed.flecks} colour flecks fixed, surface moved ${job.smoothed.moved_mm} mm on average` : 'Smoothing failed: ' + job.smoothed.error });
+          openings: (o => o ? { underside_open: !!o.underside_open, underside_open_pct: num(o.underside_open_pct), other: num(o.other_openings), largest_other_mm: num(o.largest_other_mm) } : null)(r.openings || r.smooth?.openings), ...finishFields(r) } : { ok: false, at: now(), error: clean(b.smoothed.error, 300) };
+        const done = job.smoothed.ok && job.smoothed.complete?.ok !== false;
+        job.step = !job.smoothed.ok ? 'Not complete: the finishing step failed (' + job.smoothed.error + '). Tap "Finish again (free)" to try again.'
+          : done ? (job.smoothed.quality?.photo_check ? 'Ready: finished and checked against the photos. Open it in the Workbench.' : 'Ready: smoothed and gaps filled. Open it in the Workbench.') : 'Not complete: ' + (job.smoothed.complete.why || []).join('; ') + '. ' + (job.smoothed.complete.next || '');
+        (job.log ||= []).push({ at: now(), text: job.smoothed.ok ? `Smoothed and gap-filled: ${job.smoothed.gaps} gaps filled, ${job.smoothed.crumbs} loose crumbs removed, ${job.smoothed.flecks} colour flecks fixed, surface moved ${job.smoothed.moved_mm} mm on average` + (job.smoothed.quality?.photo_check ? `; checked against ${job.smoothed.quality.photos_used} photos: ${job.smoothed.fog_faces ?? 0} fog faces removed, fog ${job.smoothed.quality.fog_before_pct}% -> ${job.smoothed.quality.fog_pct}%, photo agreement ${job.smoothed.quality.agreement}` : '') : 'Smoothing failed: ' + job.smoothed.error });
       }
       if (b.coverage && job.type === 'photogrammetry') {   // the turned-over second capture (engine/gen3d/gpu/capture_flip.py), 2026-12-10
         const f = b.coverage.flip || null, num = v => (isFinite(+v) ? +v : null);
@@ -666,6 +688,12 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
       req.on('data', c => { if (!head) head = c.subarray(0, 4); got += c.length; if (got > MAX_GLB) req.destroy(); });
       try { await pipeline(req, createWriteStream(dest + '.part')); } catch { return json(res, 400, { error: 'upload interrupted' }); }
       if (!head || head.toString('latin1') !== 'glTF') { await unlink(dest + '.part').catch(() => {}); return json(res, 400, { error: 'not a GLB file' }); }
+      // finishing a Fine build again (keep=1): the version it replaces is kept as model_prev.glb, for Undo (2026-12-10)
+      if (url.searchParams.get('keep') === '1' && job.type === 'photogrammetry' && job.sha256 && existsSync(dest)) {
+        await copyFile(dest, join(GEN_DIR, id, 'model_prev.glb'));
+        job.prev = { sha256: job.sha256, bytes: job.bytes, smoothed: job.smoothed || null, at: now() };
+        job.files = { ...(job.files || {}), 'model_prev.glb': { bytes: job.bytes, sha256: job.sha256, at: now() } };
+      }
       await rename(dest + '.part', dest);
       job.model = 'model.glb'; job.bytes = (await stat(dest)).size; job.sha256 = sha256(await readFile(dest)); job.status = 'succeeded'; job.finished = now(); job.error = null; job.decision = null;
       const cost = url.searchParams.get('cost'); if (cost && isFinite(+cost)) job.cost = +(+cost).toFixed(3);
@@ -703,7 +731,9 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
     const hash = job.rigged?.sha256 || job.sha256 || null;
     if (!hash || b.sha256 !== hash) return json(res, 409, { error: 'This build changed since the page loaded. Reload Models before deciding.' });
     if (b.decision === 'approve' && job.type === 'photogrammetry' && !(job.smoothed?.ok && job.smoothed.sha256 === job.sha256))
-      return json(res, 409, { error: 'Not complete yet: this scan has not been smoothed and gap-filled. Tap "Smooth and fill gaps" on Uploads first.' });
+      return json(res, 409, { error: 'Not complete yet: this scan has not been finished (smoothed, gap-filled and checked against the photos). Tap "Finish again (free)" on Uploads first.' });
+    if (b.decision === 'approve' && job.type === 'photogrammetry' && job.smoothed?.complete?.ok === false)   // the scan quality gate (2026-12-10)
+      return json(res, 409, { error: 'Not complete: ' + (job.smoothed.complete.why || []).join('; ') + '. ' + (job.smoothed.complete.next || '') });
     if (b.decision === 'approve') { const a = approvable(publicReview(job.review), hash); if (!a.ok) return json(res, 409, { error: a.error, gate: a.status }); }   // 2026-12-04 gate
     job.decision = { decision: b.decision, at: now(), sha256: hash, file: job.rigged?.sha256 ? 'model_rigged.glb' : 'model.glb' };
     (job.log ||= []).push({ at: now(), text: (b.decision === 'approve' ? 'Approved' : 'Denied') + ' by the owner' });
@@ -711,6 +741,21 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
   }
   // Scan finishing on demand (2026-12-08): smooth + fill gaps on a finished Fine build again, from its raw scan, on the
   // build runner's CPU (no GPU, no cost); and Undo, which puts the raw scan back (the build is then not complete).
+  // Undo the last finishing (2026-12-10): puts back the version a "Finish again" replaced (model_prev.glb), and keeps
+  // the newer one as the previous version, so Undo can be undone.
+  if (p === '/api/builds/unfinish' && req.method === 'POST') {
+    const id = url.searchParams.get('id') || ''; if (!ID.test(id)) return json(res, 404, { error: 'not found' });
+    let job; try { job = await readJob(id); } catch { return json(res, 404, { error: 'not found' }); }
+    const dir = join(GEN_DIR, id), prev = join(dir, 'model_prev.glb');
+    if (job.type !== 'photogrammetry' || !job.prev?.sha256 || !existsSync(prev)) return json(res, 409, { error: 'no earlier version kept for this build' });
+    await rename(join(dir, 'model.glb'), join(dir, 'model_swap.glb')); await rename(prev, join(dir, 'model.glb')); await rename(join(dir, 'model_swap.glb'), prev);
+    const was = { sha256: job.sha256, bytes: job.bytes, smoothed: job.smoothed || null, at: now() };
+    job.sha256 = job.prev.sha256; job.bytes = job.prev.bytes; job.smoothed = job.prev.smoothed; job.prev = was; job.decision = null;
+    job.files = { ...(job.files || {}), 'model_prev.glb': { bytes: was.bytes, sha256: was.sha256, at: now() } };
+    job.step = 'Earlier version put back (the newer one is kept: Undo again to switch back).';
+    (job.log ||= []).push({ at: now(), text: 'Owner put the earlier version back' }); await saveJob(job);
+    return json(res, 200, { ok: true, job: publicJob(job) });
+  }
   if ((p === '/api/builds/smooth' || p === '/api/builds/unsmooth') && req.method === 'POST') {
     const id = url.searchParams.get('id') || ''; if (!ID.test(id)) return json(res, 404, { error: 'not found' });
     let job; try { job = await readJob(id); } catch { return json(res, 404, { error: 'not found' }); }
@@ -720,13 +765,13 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
       await copyFile(raw, join(GEN_DIR, id, 'model.glb'));
       const buf = await readFile(raw); job.bytes = buf.length; job.sha256 = sha256(buf); job.decision = null;
       job.smoothed = { ok: false, at: now(), undone: true, error: 'undone by the owner' };
-      job.step = 'Raw scan put back (not smoothed, so not complete). Tap "Smooth and fill gaps" to smooth it again.';
+      job.step = 'Raw scan put back (not smoothed, so not complete). Tap "Finish again (free)" to finish it again.';
       (job.log ||= []).push({ at: now(), text: 'Smoothing undone by the owner: raw scan put back' }); await saveJob(job);
       return json(res, 200, { ok: true, job: publicJob(job) });
     }
     const started = await dispatch({ smooth: id });
     if (!started) return json(res, 503, { error: 'The builder could not be started from the app. It needs the GitHub token in the app settings.' });
-    job.smoothed = { ok: false, at: now(), running: true }; job.step = 'Smoothing it and filling small gaps on the build computer (free, a few minutes)…';
+    job.smoothed = { ...(job.smoothed || {}), ok: false, at: now(), running: true }; job.step = 'Finishing it on the build computer: smoothing, filling small gaps and checking every point against the photos (free, 10 to 40 minutes)…';
     (job.log ||= []).push({ at: now(), text: 'Smoothing and gap-filling started by the owner' }); await saveJob(job);
     return json(res, 200, { ok: true, job: publicJob(job) });
   }

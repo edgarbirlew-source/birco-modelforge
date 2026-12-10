@@ -363,7 +363,8 @@ def dense(job, meta, np, cv2, pycolmap, names, hold, img_dir, mask_dir, W, best_
         P = np.stack([v['x'], v['y'], v['z']], 1).astype(np.float64)
         N = np.stack([v['nx'], v['ny'], v['nz']], 1).astype(np.float64) if 'nx' in v.dtype.names else np.zeros_like(P)
         C = np.stack([v['red'], v['green'], v['blue']], 1).astype(np.uint8)
-        capture_mesh.finish(urec, (P, N, C), job, meta, OUT + '/mesh%s.glb' % tag, log, img_dir=dn + '/images', depth_dir=dn + '/stereo/depth_maps')
+        capture_mesh.finish(urec, (P, N, C), job, meta, OUT + '/mesh%s.glb' % tag, log, img_dir=dn + '/images', depth_dir=dn + '/stereo/depth_maps',
+                            cam_rec=pycolmap.Reconstruction(best_dir))
         return
     # the filtered depth maps themselves, cropped to each photo's cut-out box, float16, so fusion can be redone off the pod
     status('packing depth maps')

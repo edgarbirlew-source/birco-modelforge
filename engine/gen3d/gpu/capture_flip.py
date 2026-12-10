@@ -182,7 +182,8 @@ def merge(up_path, flip_path, out_path, job, log=print, min_overlap=0.3, max_fit
         mesh = mesh.simplify_quadric_decimation(want)
     mesh.remove_degenerate_triangles(); mesh.remove_unreferenced_vertices(); mesh.compute_vertex_normals()
     V = np.asarray(mesh.vertices); F = np.asarray(mesh.triangles)
-    V[:, 1] -= float(V[:, 1].min())   # stands on y = 0 (the underside now has points)
+    shift = float(V[:, 1].min()); V[:, 1] -= shift   # stands on y = 0 (the underside now has points)
+    rep['floor_shift_m'] = shift
     col = np.clip(np.asarray(mesh.vertex_colors) * 255, 0, 255) if mesh.has_vertex_colors() else None
     capture_mesh.write_glb(out_path, V, F, np.asarray(mesh.vertex_normals), col)
     rep['merged'] = True
@@ -219,6 +220,9 @@ def run_both(run, job, meta, JD, OUT, log=print, status=lambda *a, **k: None):
         flip.update(rep)
         if rep.get('merged'):
             shutil.copyfile(OUT + '/mesh_merged.glb', OUT + '/mesh.glb')
+            sh = np.array([0.0, rep.get('floor_shift_m', 0.0), 0.0])   # the photos' cameras follow the model down/up (X_cam = R Y + t)
+            for c in meta.get('cameras_model_frame') or []:
+                c['t'] = [round(float(v), 7) for v in np.asarray(c['t']) + np.asarray(c['R']).reshape(3, 3) @ sh]
             meta['capture_mesh'] = {**(meta.get('capture_mesh') or {}), 'dims': rep['dims'], 'triangles': rep['triangles'], 'standing_dims': (meta.get('capture_mesh') or {}).get('dims')}
     except Exception as e:
         flip['why_not'] = 'the turned-over capture could not be used: ' + str(e).split('\n')[0][:300]
