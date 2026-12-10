@@ -74,6 +74,10 @@ is refused until the current model.glb is the smoothed one. Uploads buttons: **S
 input `smooth`, always from the raw scan) and **Undo smoothing** (puts the raw scan back). Test:
 `tests/capture/test_mesh_smooth_fill.py`.
 
+2026-12-10: the button is now **Finish again (free)** and the step also checks the model against the build's own photos
+(fog removed, colours from the photos, smoothing capped at the surface noise, quality gate, before/after pictures,
+**Undo** puts the earlier version back). See `docs/SCAN_QUALITY_PLAN.md`.
+
 ## Additions 2026-12-10 (useful parts of a Gemini "camera to GLB" brief)
 
 The brief proposed a new Next.js / FastAPI / Celery / OpenMVS / Blender stack. ModelForge already has capture, quick
