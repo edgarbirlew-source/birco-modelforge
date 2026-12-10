@@ -276,15 +276,15 @@ async function screenBuild({ instruction, uploads }) {
   return null;
 }
 export async function createBuild(args) {
-  const no = await screenBuild(args || {}); if (no) return no;
+  const a = args || {}, no = await screenBuild({ ...a, uploads: [...(Array.isArray(a.uploads) ? a.uploads : []), ...(Array.isArray(a.flip) ? a.flip : [])] }); if (no) return no;   // the turned-over photos are checked too
   try { return await createBuildChecked(args); }
   catch (e) { if (e?.code === 'blocked') return [422, { error: BLOCKED_MSG, blocked: true }]; throw e; }
 }
 
 const LABELS = ['front', 'left', 'back', 'right', 'other'];
-async function createBuildChecked({ instruction, uploads, faces, category, rig, material, files, labels, private: privateBuild, capture, fine, mode, front }) {
+async function createBuildChecked({ instruction, uploads, faces, category, rig, material, files, labels, private: privateBuild, capture, fine, mode, front, flip }) {
   if (materialOf(material, instruction)) return createMaterial({ instruction, material, category });
-  if (fine) return createFineBuild({ instruction, uploads, faces, category, rig, capture, mode, front });
+  if (fine) return createFineBuild({ instruction, uploads, faces, category, rig, capture, mode, front, flip });
   if (!readInstruction(instruction).instruction) return [400, { error: 'Type what ModelForge should make, for example "make a buffalo for the forest maps".' }];
   const names = (Array.isArray(uploads) ? uploads : []).map(String).filter(Boolean);
   const photos = Array.isArray(files) ? files.slice() : []; // photos kept with an earlier build (see buildPhotos)
@@ -325,7 +325,7 @@ const SCAN_NAME = { object: 'Object scan', vehicle: 'Vehicle scan', scene: 'Plac
    again within 30 minutes, or while the first request is still running, get the first build back instead of a new one. */
 const fineOnce = new Map(), FINE_ONCE_MS = 30 * 60e3;
 async function createFineBuild(args) {
-  const key = [...new Set((Array.isArray(args.uploads) ? args.uploads : []).map(String).filter(Boolean))].sort().join('|');
+  const key = [...new Set([...(Array.isArray(args.uploads) ? args.uploads : []), ...(Array.isArray(args.flip) ? args.flip.map(n => 'flip:' + n) : [])].map(String).filter(Boolean))].sort().join('|');
   for (const [k, v] of fineOnce) if (Date.now() - v.at > FINE_ONCE_MS) fineOnce.delete(k);
   const seen = key && fineOnce.get(key);
   if (seen) { const [code, out] = await seen.p; if (code === 200) return [200, { ...out, again: true }]; }
@@ -339,7 +339,12 @@ async function createFineBuild(args) {
   const r = await p; if (r[0] !== 200 && key) fineOnce.delete(key);
   return r;
 }
-async function createFineBuildOnce({ instruction, uploads, faces, category, rig, capture, mode, front }) {
+/* Turned over (objects, 2026-12-10, Edgar: "Why doesn't it ask for under?"): a second set of photos of the same object
+   upside down or on its side, by the same size sheet. They travel to the GPU apart from the first set (img_flip/) because
+   the object moved and the room did not: the two are solved separately and lined up by their shape at true size
+   (engine/gen3d/gpu/capture_flip.py), and only the underside is taken from the second. Fewer than 12 = not used. */
+export const MIN_FLIP = 12, MAX_FLIP = 100;
+async function createFineBuildOnce({ instruction, uploads, faces, category, rig, capture, mode, front, flip }) {
   if (!readInstruction(instruction).instruction) return [400, { error: 'Type what ModelForge should make.' }];
   const names = [...new Set((Array.isArray(uploads) ? uploads : []).map(String).filter(Boolean))];
   const photos = [];
@@ -347,12 +352,16 @@ async function createFineBuildOnce({ instruction, uploads, faces, category, rig,
     try { await stat(f); photos.push({ file: f, name: n }); } catch {} }
   if (photos.length < 12) return [400, { error: `A fine build needs at least 12 photos taken all the way round (${photos.length} found).` }];
   const use = photos.slice(0, MAX_FINE);
+  const md0 = FINE_MODES.includes(mode) ? mode : 'person', flips = [];
+  if (md0 === 'object') for (const n of [...new Set((Array.isArray(flip) ? flip : []).map(String).filter(Boolean))]) { if (names.includes(n)) continue;
+    const f = storedUpload(n); if (!f || PHOTO[extname(n).toLowerCase()] !== 'jpg') continue; try { await stat(f); flips.push({ file: f, name: n, flip: true }); } catch {} }
+  const useFlip = flips.length >= MIN_FLIP ? flips.slice(0, MAX_FLIP) : [];
   const id = newId(), dir = join(GEN_DIR, id); await mkdir(dir, { recursive: true });
   const inputs = [];
-  for (const [n, p] of use.entries()) {
+  for (const [n, p] of [...use, ...useFlip].entries()) {
     const up = await uprightPhoto(await readFile(p.file), 8192).catch(() => ({ changed: false }));   // stood upright only, never made smaller
     if (up.changed) await writeFile(join(dir, `input_${n}.jpg`), up.buf); else await copyFile(p.file, join(dir, `input_${n}.jpg`));
-    inputs.push({ n, ext: 'jpg', upload: p.name });
+    inputs.push({ n, ext: 'jpg', upload: p.name, ...(p.flip ? { flip: true } : {}) });
   }
   // Claude reads the words and (since 2026-12-10) four photos spread round the subject, starting at the front: name, kind,
   // a typical size if no sheet is found, and a content check. Small copies, deleted straight after.
@@ -362,18 +371,19 @@ async function createFineBuildOnce({ instruction, uploads, faces, category, rig,
     const f = join(dir, `peek_${k}.jpg`); if (u?.buf) { await writeFile(f, u.buf); peeks.push({ file: f, ext: 'jpg' }); } }
   const r = await understand(instruction, peeks);
   for (const p of peeks) await unlink(p.file).catch(() => {});
-  if (r.content_concern) await refuse(id, use.map(p => p.name), 'Claude, reading the photos');
+  if (r.content_concern) await refuse(id, [...use, ...useFlip].map(p => p.name), 'Claude, reading the photos');
   const md = FINE_MODES.includes(mode) ? mode : 'person', fi = Math.max(0, use.findIndex(p => p.name === front));
   const started = await dispatch();
   const job = { id, route: 'gpu', type: 'photogrammetry', engine: 'Photogrammetry from every photo on the ModelForge GPU', name: r.name, kind: r.kind, purpose: r.purpose,
     instruction: r.instruction, size: r.size, private: true, mode: md, front: fi,
     ...(capture && /^cap-[\w-]{4,40}$/.test(capture.session || '') ? { capture: { session: capture.session, frames: use.length, fine: true } } : { capture: { session: null, frames: use.length, fine: true } }),
+    ...(useFlip.length ? { flip_photos: useFlip.length } : {}),
     understood_by: r.by, summary: r.summary || null, faces: facesOf(faces, instruction) || 300000, views: null,
     folder: folderOf(category), rig: rigOf(rig),
     status: 'queued', step: nextRunNote(started), created: now(), attempt: 1, images: [], inputs,
-    log: [{ at: now(), text: `Fine build queued from the Capture page: ${use.length} photos` + (started ? '; builder started' : '') }] };
+    log: [{ at: now(), text: `Fine build queued from the Capture page: ${use.length} photos` + (useFlip.length ? ` + ${useFlip.length} turned over for the underside` : flips.length ? ` (${flips.length} turned-over photos not used: at least ${MIN_FLIP} needed)` : '') + (started ? '; builder started' : '') }] };
   await saveJob(job);
-  console.log('mf-build ' + JSON.stringify({ id, type: 'photogrammetry', mode: md, photos: use.length, dispatched: started }));   // no names or words: private
+  console.log('mf-build ' + JSON.stringify({ id, type: 'photogrammetry', mode: md, photos: use.length, flip: useFlip.length, dispatched: started }));   // no names or words: private
   return [200, { ok: true, job: publicJob(job), skipped: names.length - use.length }];
 }
 
@@ -497,7 +507,7 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
     if (p === '/api/inbox/builds' && req.method === 'GET') {
       const all = await gpuJobs();
       return json(res, 200, { builds: all.filter(j => j.status === 'queued').map(j => ({ id: j.id, name: j.name, kind: j.kind, purpose: j.purpose, instruction: j.instruction,
-        size: j.size, faces: j.faces || null, views: j.views || null, attempt: j.attempt || 1, type: j.type || 'model', private: !!j.private, mode: j.mode || null, front: Number.isInteger(j.front) ? j.front : null, material: j.material || null, rig: j.rig || null, folder: j.folder || null, photos: (j.inputs || []).map(x => ({ n: x.n, ext: x.ext, url: `/api/inbox/builds/photo?id=${j.id}&n=${x.n}` })) })) });
+        size: j.size, faces: j.faces || null, views: j.views || null, attempt: j.attempt || 1, type: j.type || 'model', private: !!j.private, mode: j.mode || null, front: Number.isInteger(j.front) ? j.front : null, material: j.material || null, rig: j.rig || null, folder: j.folder || null, photos: (j.inputs || []).map(x => ({ n: x.n, ext: x.ext, ...(x.flip ? { flip: true } : {}), url: `/api/inbox/builds/photo?id=${j.id}&n=${x.n}` })) })) });
     }
     if (p === '/api/inbox/builds/photo' && req.method === 'GET') {
       const id = url.searchParams.get('id') || '', n = +url.searchParams.get('n');
@@ -619,9 +629,16 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
         job.smoothed = b.smoothed.ok ? { ok: true, at: now(), raw: job.files?.['model_raw.glb'] ? 'model_raw.glb' : null, sha256: job.sha256,
           crumbs: num(r.crumbs_removed?.pieces), gaps: num(r.gaps_filled?.gaps), left_open: num(r.gaps_filled?.left_open), passes: num(r.smoothing?.passes),
           moved_mm: num(r.smoothing?.moved_mm_median), moved_mm_p99: num(r.smoothing?.moved_mm_p99), flecks: num(r.colour_flecks_fixed),
-          open_edges: r.open_edges ? [num(r.open_edges.before), num(r.open_edges.after)] : null } : { ok: false, at: now(), error: clean(b.smoothed.error, 300) };
+          open_edges: r.open_edges ? [num(r.open_edges.before), num(r.open_edges.after)] : null,
+          // what is still open after finishing (2026-12-10): the side it stood on, as a share of its footprint, and elsewhere
+          openings: r.openings ? { underside_open: !!r.openings.underside_open, underside_open_pct: num(r.openings.underside_open_pct), other: num(r.openings.other_openings), largest_other_mm: num(r.openings.largest_other_mm) } : null } : { ok: false, at: now(), error: clean(b.smoothed.error, 300) };
         job.step = job.smoothed.ok ? 'Ready: smoothed and gaps filled. Open it in the Workbench.' : 'Not complete: the smoothing and gap-filling step failed (' + job.smoothed.error + '). Tap "Smooth and fill gaps" to try again.';
         (job.log ||= []).push({ at: now(), text: job.smoothed.ok ? `Smoothed and gap-filled: ${job.smoothed.gaps} gaps filled, ${job.smoothed.crumbs} loose crumbs removed, ${job.smoothed.flecks} colour flecks fixed, surface moved ${job.smoothed.moved_mm} mm on average` : 'Smoothing failed: ' + job.smoothed.error });
+      }
+      if (b.coverage && job.type === 'photogrammetry') {   // the turned-over second capture (engine/gen3d/gpu/capture_flip.py), 2026-12-10
+        const f = b.coverage.flip || null, num = v => (isFinite(+v) ? +v : null);
+        job.coverage = { at: now(), flip: f ? { photos: num(f.photos), registered: num(f.registered), merged: !!f.merged, overlap: num(f.overlap), fit_mm: num(f.fit_mm), added: num(f.points_added), ambiguous: !!f.ambiguous, why_not: f.why_not ? clean(f.why_not, 300) : null } : null };
+        if (f) (job.log ||= []).push({ at: now(), text: f.merged ? `Turned-over capture lined up (${Math.round((+f.overlap || 0) * 100)}% overlap, ${f.fit_mm} mm fit) and used for the underside` + (f.ambiguous ? '; its turn was hard to tell from the shape, check the colours underneath' : '') : 'Turned-over capture not used: ' + clean(f.why_not, 300) });
       }
       job.decision = null; // a new rigged copy or new maps need a new decision
       await saveJob(job); return json(res, 200, { ok: true });

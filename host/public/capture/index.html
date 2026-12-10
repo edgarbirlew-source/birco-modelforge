@@ -55,32 +55,33 @@ a.go{display:block;background:var(--accent);color:#fff;font-weight:600;text-alig
 <div class="edge"></div><div class="pace" id="pace" hidden></div><div class="where" id="where"></div><div class="tip" id="tip"></div><div class="flash" id="flash"></div>
 <div class="bar"><button id="lock" type="button">Lock focus and light</button><button class="shutter" id="snap" type="button" aria-label="Take a photo"></button><button id="auto" type="button" class="on">Auto</button><button id="paintbtn" type="button" class="on">Paint</button></div></div>
 <div class="hud" id="hud"></div>
-<p class="sub" style="margin:8px 0 0;font-size:13px"><b>The two circles:</b> the <b>outer circle</b> is photos taken at chest height, the phone held level. The <b>inner circle</b> is photos from above: hold the phone up high and tilt it down at least 20° (the angle shows at the top). Each segment is 10° of the walk round; it turns green when it has a photo, and the orange dot shows where you are now. To fill a grey gap, walk back to it slowly (or tap the orange button there).<br><b>Arrows and paint:</b> a big <b style="color:#1d7a4c">green arrow</b> points the way to the next missing section; <b style="color:#e8590c">orange</b> means go back for one you passed; a <b style="color:#2f7de1">blue</b> up or down arrow means raise or lower the phone. The see-through bowl drawn round the subject is painted <b style="color:#1d7a4c">green</b> section by section as each one is photographed; grey sections still need a photo, and the outlined one is where you are now. Tap <b>Paint</b> to hide it.<br><b>While you walk:</b> an <b style="color:#e8590c">orange edge</b> round the picture means a new angle (hold steady, a photo is coming); a <b style="color:#1d7a4c">green edge</b> means you already have this angle, keep going. The pace badge turns <b style="color:#c42b2b">red</b> and the phone buzzes if you go too fast. Tap <b>Check what I got</b> any time for a list of what is still missing.</p>
+<p class="sub" style="margin:8px 0 0;font-size:13px"><b>The three circles</b> are three laps round the subject. The <b>middle circle</b> is photos at chest height, the phone held level. The <b>inner circle</b> is photos from above: hold the phone up high and tilt it down at least 20°. The <b>outer circle</b> is photos from low down: hold the phone low (a person's knees, the table top for an object, crouched near the ground for a vehicle) and tilt it <b>up</b> at least 10°, so it sees underneath: under the chin and arms, under rims and overhangs, under the bumpers and into the wheel wells. The angle and the circle you are on show under the picture. Each segment is 10° of the walk round; it turns green when it has a photo, and the orange dot shows where you are now. To fill a grey gap, walk back to it slowly (or tap the orange button there).<br><b>Underneath an object:</b> the side it stands on can never be seen while it stands on it. After the three laps, turn it over on the same spot by the size sheet, tap <b>Flip it over</b> and walk round it again (once at its height, once from above). The Fine build lines the two captures up and takes the underside from the second one. A person or a vehicle cannot be turned over: the soles of the feet and the flat underneath of a vehicle stay open, and the finished build says so.<br><b>Arrows and paint:</b> a big <b style="color:#1d7a4c">green arrow</b> points the way to the next missing section; <b style="color:#e8590c">orange</b> means go back for one you passed; a <b style="color:#2f7de1">blue</b> up or down arrow means raise or lower the phone (up for the lap from above, down for the low lap). The see-through bowl drawn round the subject has a band for each lap, the low band below the middle, and is painted <b style="color:#1d7a4c">green</b> section by section as each one is photographed; grey sections still need a photo, and the outlined one is where you are now. Tap <b>Paint</b> to hide it.<br><b>While you walk:</b> an <b style="color:#e8590c">orange edge</b> round the picture means a new angle (hold steady, a photo is coming); a <b style="color:#1d7a4c">green edge</b> means you already have this angle, keep going. The pace badge turns <b style="color:#c42b2b">red</b> and the phone buzzes if you go too fast. Tap <b>Check what I got</b> any time for a list of what is still missing.</p>
 <div class="strip" id="strip"></div>
 <div id="msg"></div>
 <div class="card" id="review" hidden style="margin-top:10px"></div>
-<div class="row"><button id="check" type="button">Check what I got</button><button class="primary" id="build" type="button" disabled>Build the 3D model</button><button class="primary" id="fine" type="button" disabled>Fine build (every photo)</button><button id="again" type="button">Start over</button></div>
-<small class="sub" style="display:block;margin-top:6px">Build: quick, uses just 4 of your photos (front, both sides, back), 15 to 40 minutes; all your photos are still kept. Fine build: measured from every photo, true size from the size sheet (30 to 60 minutes, about $0.50 to $1.50 of GPU).</small>
+<div class="row"><button id="flip" type="button" hidden>Flip it over</button><button id="check" type="button">Check what I got</button><button class="primary" id="build" type="button" disabled>Build the 3D model</button><button class="primary" id="fine" type="button" disabled>Fine build (every photo)</button><button id="again" type="button">Start over</button></div>
+<small class="sub" style="display:block;margin-top:6px">Build: quick, uses just 4 of your photos (front, both sides, back), 15 to 40 minutes; all your photos are still kept. Fine build: measured from every photo, true size from the size sheet (30 to 60 minutes, about $0.50 to $1.50 of GPU; with an object turned over it is two captures, 60 to 100 minutes, about $1 to $2.50).</small>
 <small class="sub" id="note" style="display:block;margin-top:6px"></small>
 <div id="done"></div>
 </div>
 </div>
 <script type="module">
 let sending = false;   // a build request is on its way (the buttons stay off until it answers)
-import { NEED, aim, rel, gap, sharpness, greyOf, differ, coverage, wanted, pickViews, ringOf, ringAt, sweepRate, pace, nearestGap, skipped, summary, arrowFor, domePatches, light, framing, plainSubject, videoTimes, pickVideoFrames } from './capture-core.mjs';
+import { NEED, LOW_HOW, FLIP_NEED, FLIP_HOW, aim, rel, gap, sharpness, greyOf, differ, coverage, wanted, pickViews, ringOf, ringAt, sweepRate, pace, nearestGap, skipped, summary, arrowFor, domePatches, light, framing, plainSubject, videoTimes, pickVideoFrames } from './capture-core.mjs';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const MODES = {
-  person: { step: 10, target: 48, tips: ['Even light (shade or indoors by a window), no flash. A plain background helps.', 'They stand still with arms a little away from the body and look straight ahead. Keep the whole body in the picture, head to feet.', 'Start in front of them. Walk slowly all the way round at chest height (outer circle), then once more holding the phone up high and tilted down at least 20° (inner circle).', 'ModelForge takes a photo every 10 degrees by itself. It takes about a minute; they must not turn or move.'] },
-  object: { step: 10, target: 48, tips: ['Put it on a table with a patterned cloth or newspaper under it. Even light, no flash.', 'Walk round once at its height and once from above. Never move the object.'] },
-  vehicle: { step: 8, target: 72, tips: ['Overcast light is best; avoid strong reflections. Stand 2 to 3 m away so the whole vehicle fits.', 'Start at the front. Walk all the way round slowly at chest height (outer circle): a full lap should take about a minute.', 'Then walk round again holding the phone over your head, higher than the roof, tilted down about 30° (inner circle). This lap is what gets the roof, hood and bed: skip it and they come out with holes.', 'Keep the pace badge green. Tap Check what I got before you build.'] },
+  person: { step: 10, target: 60, tips: ['Even light (shade or indoors by a window), no flash. A plain background helps.', 'They stand still with arms a little away from the body and look straight ahead. Keep the whole body in the picture, head to feet.', 'Start in front of them. Walk slowly all the way round at chest height (middle circle), then once more holding the phone up high and tilted down at least 20° (inner circle).', 'Then a third, low lap (outer circle): ' + LOW_HOW.person, 'ModelForge takes a photo every 10 degrees by itself. Each lap takes about a minute; they must not turn or move.'] },
+  object: { step: 10, target: 60, tips: ['Put it on a table with a patterned cloth or newspaper under it. Even light, no flash.', 'Walk round once at its height, once from above, and once low down: ' + LOW_HOW.object, 'Never move the object during those three laps.', 'Then, for the underside (optional, best for small things): ' + FLIP_HOW] },
+  vehicle: { step: 8, target: 96, tips: ['Overcast light is best; avoid strong reflections. Stand 2 to 3 m away so the whole vehicle fits.', 'Start at the front. Walk all the way round slowly at chest height (middle circle): a full lap should take about a minute.', 'Then walk round again holding the phone over your head, higher than the roof, tilted down about 30° (inner circle). This lap is what gets the roof, hood and bed: skip it and they come out with holes.', 'Then a low lap (outer circle): ' + LOW_HOW.vehicle + ' Get closer at each wheel so the wheel well fills the picture.', 'The flat underneath of a vehicle cannot be photographed from the side; it stays open and the build says so.', 'Keep the pace badge green. Tap Check what I got before you build.'] },
   scene: { step: 8, target: 60, tips: ['Stand in one place and turn slowly, then move a step and repeat; or walk round the outside.', 'Overlap each photo by most of the last one.'] },
 };
+let pass = 1;   // 1 = as it stands; 2 = an object turned over for its underside (Flip it over)
 let painting = true, blurTries = {}, samples = [], curRing = null, blurry = 0, skips = 0, buzzAt = 0, liveAt = 0, liveRatio = 1, pending = 0, note = null, forceBuild = false;
 let stream, track, frames = [], session, base = null, last = null, steadyAt = 0, orient = null, auto = true, busy = false, uploads = [], upq = Promise.resolve(), lastThumb = null, compass = false;
 const say = (t, c = '') => { $('msg').className = c; $('msg').textContent = t; };
 function tips() { const m = MODES[$('mode').value]; $('tips').innerHTML = '<ol>' + m.tips.map(t => '<li>' + esc(t) + '</li>').join('') + '</ol>'; $('subject').placeholder = { person: 'e.g. my daughter, 9 years old', object: 'e.g. a hay bale', vehicle: 'e.g. my 2004 F-350', scene: 'e.g. the barn by the creek' }[$('mode').value]; }
-$('mode').onchange = tips; tips();
+$('mode').onchange = () => { tips(); if (typeof flipUi === 'function') flipUi(); }; tips();
 
 window.addEventListener('deviceorientation', e => { const a = aim(e.alpha, e.beta, e.gamma); if (a) { orient = a; compass = true; const t = performance.now(); samples.push({ t, heading: a.heading, pitch: a.pitch }); while (samples.length && samples[0].t < t - 2000) samples.shift(); } });
 window.addEventListener('devicemotion', e => { const r = e.rotationRate; if (r && Math.hypot(r.alpha || 0, r.beta || 0, r.gamma || 0) > 30) steadyAt = performance.now(); });
@@ -91,7 +92,7 @@ $('start').onclick = async () => {
     stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 3840 }, height: { ideal: 2160 } } });
     track = stream.getVideoTracks()[0]; $('video').srcObject = stream; await $('video').play();
     session = 'cap-' + new Date().toISOString().replace(/[^0-9]/g, '').slice(0, 14) + '-' + Math.random().toString(36).slice(2, 6);
-    frames = []; uploads = []; blurTries = {}; base = null; curRing = null; blurry = 0; skips = 0; pending = 0; note = null; forceBuild = false; $('review').hidden = true; $('strip').innerHTML = ''; $('done').innerHTML = '';
+    frames = []; uploads = []; blurTries = {}; base = null; curRing = null; pass = 1; flipUi(); blurry = 0; skips = 0; pending = 0; note = null; forceBuild = false; $('review').hidden = true; $('strip').innerHTML = ''; $('done').innerHTML = '';
     $('setup').hidden = true; $('shoot').hidden = false; setTimeout(() => { const y = $('cam').getBoundingClientRect().top + scrollY - 70; scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); }, 100);   // the whole camera on screen, under the header
     const s = track.getSettings(); $('note').textContent = `Camera ${s.width}x${s.height}. ` + (compass ? '' : 'Waiting for the compass…');
     requestAnimationFrame(loop);
@@ -162,12 +163,20 @@ function measure(src, w, h) {   // sharpness on a 480-px copy, plus a 24x18 thum
   small.width = 24; small.height = 18; sctx.drawImage(src, 0, 0, 24, 18); const t = greyOf(sctx.getImageData(0, 0, 24, 18).data, 24, 18);
   return { sharp, thumb: t };
 }
-function ring(canvas = $('ring'), dot = true) {
-  const c = canvas.getContext('2d'), W = 232, cx = W / 2, cov = coverage(frames);
+// Three circles (2026-12-10): outer = low down (tilted up), middle = chest height, inner = from above. Like looking
+// down into the coverage bowl: its low band is the widest. Only the pass being shot is drawn (an object turned over
+// starts with empty circles).
+const RAD = { 2: [102, 18], 0: [80, 18], 1: [58, 16] };
+function ring(canvas = $('ring'), dot = true, which = pass) {
+  const c = canvas.getContext('2d'), W = 232, cx = W / 2, cov = coverage(frames, 36, which);
   c.clearRect(0, 0, W, W); c.fillStyle = '#0007'; c.beginPath(); c.arc(cx, cx, cx, 0, 7); c.fill();
-  [[0, 100, 22], [1, 66, 18]].forEach(([r, rad, wd]) => cov.rings[r].forEach((n, i) => { c.strokeStyle = n ? '#4cc38a' : '#ffffff33'; c.lineWidth = wd; c.beginPath(); c.arc(cx, cx, rad, (i * 10 - 90) * Math.PI / 180, ((i + 1) * 10 - 91) * Math.PI / 180); c.stroke(); }));
-  if (dot && base != null && orient) { const a = (rel(orient.heading, base) - 90) * Math.PI / 180, rr = (curRing ?? ringOf(orient.pitch)) ? 66 : 100; c.fillStyle = '#ff7a2e'; c.beginPath(); c.arc(cx + rr * Math.cos(a), cx + rr * Math.sin(a), 12, 0, 7); c.fill(); }   // the dot sits on the ring the phone is filling now
-  c.fillStyle = '#fff'; c.font = 'bold 26px sans-serif'; c.textAlign = 'center'; c.fillText(frames.length, cx, cx + 9);
+  const need = which === 2 ? { ...FLIP_NEED, low: 0 } : NEED[$('mode').value] || NEED.object;
+  [2, 0, 1].forEach(r => { const [rad, wd] = RAD[r], used = r === 0 || (r === 1 ? need.high > 0 : need.low > 0);
+    cov.rings[r].forEach((n, i) => { c.strokeStyle = n ? '#4cc38a' : used ? '#ffffff33' : '#ffffff12'; c.lineWidth = wd; c.beginPath(); c.arc(cx, cx, rad, (i * 10 - 90) * Math.PI / 180, ((i + 1) * 10 - 91) * Math.PI / 180); c.stroke(); }); });
+  if (dot && base != null && orient) { const a = (rel(orient.heading, base) - 90) * Math.PI / 180, rr = RAD[curRing ?? ringOf(orient.pitch)][0]; c.fillStyle = '#ff7a2e'; c.beginPath(); c.arc(cx + rr * Math.cos(a), cx + rr * Math.sin(a), 11, 0, 7); c.fill(); }   // the dot sits on the ring the phone is filling now
+  const count = frames.filter(f => (f.pass || 1) === which).length;
+  c.fillStyle = '#fff'; c.font = 'bold 26px sans-serif'; c.textAlign = 'center'; c.fillText(count, cx, cx + 9);
+  if (which === 2) { c.font = 'bold 13px sans-serif'; c.fillText('turned over', cx, cx + 27); }
   if (!dot) { c.font = 'bold 15px sans-serif'; c.fillText('front', cx, 14); c.fillText('back', cx, W - 4); c.textAlign = 'left'; c.fillText('R', W - 14, cx + 5); c.fillText('L', 2, cx + 5); }
   return cov;
 }
@@ -178,25 +187,25 @@ async function take(why) {
     const full = document.createElement('canvas'); full.width = w; full.height = h; full.getContext('2d').drawImage(v, 0, 0, w, h);
     const m = measure(full, w, h);
     const med = frames.length ? frames.map(f => f.sharp).sort((a, b) => a - b)[Math.floor(frames.length / 2)] : 0;
-    const key = (curRing ?? 0) + ':' + (orient && base != null ? Math.floor(rel(orient.heading, base) / 10) % 36 : 'x');
+    const key = pass + ':' + (curRing ?? 0) + ':' + (orient && base != null ? Math.floor(rel(orient.heading, base) / 10) % 36 : 'x');
     if (why === 'auto' && med && m.sharp < med * 0.4 && (blurTries[key] = (blurTries[key] || 0) + 1) <= 2) { blurry++; note = { until: performance.now() + 1500, text: 'Soft photo skipped: hold steady a moment' }; return; }   // 2026-12-10: was 0.55 of the median, and a plain background or a close-up read as blur; the third try in a section is kept
     if (lastThumb && differ(m.thumb, lastThumb) < 2.5 && why === 'auto') return;   // the same picture again
     lastThumb = m.thumb;
     if (base == null) base = orient ? orient.heading : 0;
-    const f = { t: performance.now(), i: frames.length, rel: compass && orient ? rel(orient.heading, base) : NaN, pitch: orient ? orient.pitch : 0, ring: curRing ?? (orient ? ringOf(orient.pitch) : 0), sharp: m.sharp, w, h };
+    const f = { t: performance.now(), i: frames.length, rel: compass && orient ? rel(orient.heading, base) : NaN, pitch: orient ? orient.pitch : 0, ring: curRing ?? (orient ? ringOf(orient.pitch) : 0), pass, sharp: m.sharp, w, h };
     const blob = await new Promise(ok => full.toBlob(ok, 'image/jpeg', 0.92));
     forceBuild = false; const jumped = skipped(frames, f, MODES[$('mode').value].step);
     frames.push(f); if (jumped) { skips++; buzz(true); note = { until: performance.now() + 3500, text: `You jumped about ${jumped}°. Walk back slowly to the grey gap.` }; }
     $('flash').style.opacity = .25; setTimeout(() => $('flash').style.opacity = 0, 120);
     const img = new Image(); img.src = URL.createObjectURL(blob); $('strip').prepend(img);
-    const name = `${session}_${String(f.i).padStart(3, '0')}.jpg`;
+    const name = `${session}_${pass === 2 ? 'flip_' : ''}${String(f.i).padStart(3, '0')}.jpg`;
     pending++; upq = upq.then(() => put(blob, name, f)).then(r => { f.upload = r.name; }).catch(e => { f.error = e.message; if (e.blocked) { sending = false; stream?.getTracks().forEach(t => t.stop()); say(e.message, 'bad'); } else say('A photo did not upload: ' + e.message, 'bad'); }).finally(() => { pending--; });
   } finally { busy = false; }
 }
 function put(blob, name, f) { return new Promise((ok, bad) => { const x = new XMLHttpRequest(); x.open('POST', '/api/uploads');
   x.setRequestHeader('X-MF', '1'); x.setRequestHeader('X-Private', '1'); x.setRequestHeader('X-Filename', encodeURIComponent(name)); x.setRequestHeader('Content-Type', 'image/jpeg');
   x.setRequestHeader('X-Note', encodeURIComponent(`Capture ${session}: ${$('subject').value.trim()}`.slice(0, 300)));
-  x.setRequestHeader('X-Capture', encodeURIComponent(JSON.stringify({ session, i: f.i, heading: Number.isFinite(f.rel) ? f.rel : null, pitch: f.pitch, sharp: f.sharp })));
+  x.setRequestHeader('X-Capture', encodeURIComponent(JSON.stringify({ session, i: f.i, heading: Number.isFinite(f.rel) ? f.rel : null, pitch: f.pitch, ring: f.ring ?? 0, pass: f.pass || 1, sharp: f.sharp })));
   x.onload = () => { let r = {}; try { r = JSON.parse(x.responseText); } catch {} x.status === 200 ? ok(r) : x.status === 401 ? (location.href = '/login') : bad(Object.assign(new Error(r.error || 'error ' + x.status), { blocked: !!r.blocked })); };
   x.onerror = () => bad(new Error('network error')); x.send(blob); }); }
 
@@ -227,7 +236,7 @@ function guide(m, cov, r) {   // the pace badge, the coloured edge (new angle / 
   if (p === 'good' && pending > 15) { p = 'slow'; ptext = 'Phone still sending photos: pause a moment'; }   // 2026-12-10: was 5, and normal uploads in the background kept saying slow down
   if (p === 'fast' && frames.length) buzz(false);
   $('pace').hidden = !frames.length || !compass; $('pace').className = 'pace ' + p; $('pace').textContent = ptext;
-  const cam = $('cam'), ringNow = curRing ?? 0, counts = cov.rings[ringNow];
+  const cam = $('cam'), ringNow = curRing ?? 0, counts = cov.rings[ringNow];   // cov = this pass only
   cam.classList.toggle('fast', p === 'fast' && frames.length > 0);
   const have = r != null && counts[Math.floor(r / 10) % 36] > 0;
   cam.classList.toggle('have', r != null && have && p !== 'fast'); cam.classList.toggle('new', r != null && !have && p !== 'fast' && frames.length > 0);
@@ -249,10 +258,12 @@ function paint(m, cov, r) {
   const c = cv.getContext('2d'); c.clearRect(0, 0, W, H);
   if (!frames.length || r == null || !orient) return;
   const now = performance.now(), pulse = 0.5 + 0.5 * Math.sin(now / 180), u = W / 400;
-  const last = {}; frames.forEach(f => { if (Number.isFinite(f.rel)) last[(f.ring ?? 0) + ':' + Math.floor(f.rel / 10) % 36] = f.t; });
+  const last = {}; frames.forEach(f => { if (Number.isFinite(f.rel) && (f.pass || 1) === pass) last[(f.ring ?? 0) + ':' + Math.floor(f.rel / 10) % 36] = f.t; });
   if (painting) {
     const R = W * 0.44, cx = W / 2, cy = H * 0.6, ringNow = curRing ?? 0, secNow = Math.floor(r / 10) % 36;
-    for (const p of domePatches(r, Math.max(0, -orient.pitch))) {
+    const needNow = curNeed();
+    for (const p of domePatches(r, -orient.pitch)) {
+      if (p.ring === 1 && !needNow.high || p.ring === 2 && !needNow.low) continue;   // a lap this kind does not use is not drawn
       const n = cov.rings[p.ring][p.i], took = last[p.ring + ':' + p.i], fresh = took ? Math.max(0, 1 - (now - took) / 900) : 0;
       c.beginPath(); p.pts.forEach(([x, y], k) => k ? c.lineTo(cx + x * R, cy + y * R) : c.moveTo(cx + x * R, cy + y * R)); c.closePath();
       const a = 0.25 + 0.5 * Math.max(0, p.depth);
@@ -262,7 +273,7 @@ function paint(m, cov, r) {
     }
   }
   const recent = samples.slice(-10), dir = recent.length > 1 && sweepRate(samples) > 3 ? Math.sign(((recent[recent.length - 1].heading - recent[0].heading + 540) % 360) - 180) : 0;
-  const ar = arrowFor(cov, r, curRing ?? 0, NEED[$('mode').value] || NEED.object, dir), col = COL[ar.colour];
+  const ar = arrowFor(cov, r, curRing ?? 0, curNeed(), dir), col = COL[ar.colour];
   c.save(); c.fillStyle = col; c.strokeStyle = '#fff'; c.lineWidth = 3 * u; c.lineJoin = 'round';
   const arrow = (x, y, ang, s) => { c.save(); c.translate(x, y); c.rotate(ang); c.beginPath();
     c.moveTo(s, 0); c.lineTo(0, -s * 0.8); c.lineTo(0, -s * 0.35); c.lineTo(-s, -s * 0.35); c.lineTo(-s, s * 0.35); c.lineTo(0, s * 0.35); c.lineTo(0, s * 0.8); c.closePath(); c.fill(); c.stroke(); c.restore(); };
@@ -275,32 +286,58 @@ function paint(m, cov, r) {
   else if (ar.kind === 'done') label(W / 2, H * 0.45);
   c.restore();
 }
+// What the lap being shot still needs: the kind's three laps, or for an object turned over, a lap round it and one
+// from above (its low side is now its top, already photographed).
+function curNeed() { return pass === 2 ? { level: FLIP_NEED.level, high: FLIP_NEED.high, low: 0 } : NEED[$('mode').value] || NEED.object; }
+const RING_NAME = { 0: 'middle circle, chest height', 1: 'inner circle, from above', 2: 'outer circle, low down' };
 function loop() {
   if ($('shoot').hidden) return;
   if (orient) curRing = ringAt(orient.pitch, curRing);
-  const m = MODES[$('mode').value], cov = ring();
+  const m = MODES[$('mode').value], cov = ring(), need = curNeed(), mode = $('mode').value;
   const r = orient && base != null ? rel(orient.heading, base) : null;
   guide(m, cov, r);
-  $('hud').innerHTML = `${frames.length} photos` + (pending ? ` (${pending} sending)` : '') + ` · round ${Math.round(cov.level * 100)}%, from above ${Math.round(cov.high * 100)}%` + (orient ? ` · ${orient.pitch > 0 ? 'up' : 'down'} ${Math.abs(Math.round(orient.pitch))}°` + (curRing ? ' (inner circle)' : ' (outer circle)') : ' · no compass on this device: walk round at an even pace, one photo every 1.5 s');
-  if (!frames.length) $('tip').textContent = 'Stand in front, then tap the orange button to start';
-  else if (cov.level < 0.9) $('tip').textContent = curRing ? 'Hold the phone level for the outer circle' : 'Walk slowly round at chest height';
-  else if (cov.high < (NEED[$('mode').value] || NEED.object).high) $('tip').textContent = curRing ? 'Good: walk round again like this for the inner circle' : ($('mode').value === 'vehicle' ? '⬆ Go higher: phone over your head, above the roof, tilted down 30°, and walk round again' : '⬆ Go higher: hold the phone up high, tilted down at least 20°, and walk round again');
-  else $('tip').textContent = 'That is enough. Tap Check what I got, then build';
-  if (auto && frames.length && orient && compass && performance.now() - steadyAt > 200 && wanted(frames, r, orient.pitch, m.step, 36, curRing ?? ringOf(orient.pitch))) take('auto');
-  if (auto && frames.length && !compass && performance.now() - (loop.t || 0) > 1500) { loop.t = performance.now(); take('auto'); }   // no compass (desktop): one every 1.5 s
+  const nPass = frames.filter(f => (f.pass || 1) === pass).length;
+  $('hud').innerHTML = (pass === 2 ? '<b>Turned over:</b> ' : '') + `${nPass} photos` + (pending ? ` (${pending} sending)` : '') + ` · round ${Math.round(cov.level * 100)}%` + (need.high ? `, from above ${Math.round(cov.high * 100)}%` : '') + (need.low ? `, low ${Math.round(cov.low * 100)}%` : '') +
+    (orient ? ` · ${orient.pitch > 0 ? 'up' : 'down'} ${Math.abs(Math.round(orient.pitch))}° (${RING_NAME[curRing ?? 0]})` : ' · no compass on this device: walk round at an even pace, one photo every 1.5 s');
+  const tip = $('tip');
+  if (!nPass) tip.textContent = pass === 2 ? 'Turned over: stand at one side and tap the orange button to start the second capture' : 'Stand in front, then tap the orange button to start';
+  else if (cov.level < need.level) tip.textContent = curRing ? 'Hold the phone level at chest height for the middle circle' : 'Walk slowly round at chest height';
+  else if (cov.high < need.high) tip.textContent = curRing === 1 ? 'Good: walk round again like this for the inner circle' : (mode === 'vehicle' && pass === 1 ? '⬆ Go higher: phone over your head, above the roof, tilted down 30°, and walk round again' : '⬆ Go higher: hold the phone up high, tilted down at least 20°, and walk round again');
+  else if (cov.low < (need.low || 0)) tip.textContent = curRing === 2 ? 'Good: walk round again like this for the outer (low) circle' : '⬇ Go low: ' + (LOW_HOW[mode] || LOW_HOW.object);
+  else if (pass === 1 && need.flip && !frames.some(f => f.pass === 2)) tip.textContent = 'Three laps done. For the underside: turn it over and tap Flip it over. Or tap Check what I got, then build';
+  else tip.textContent = 'That is enough. Tap Check what I got, then build';
+  if (auto && nPass && orient && compass && performance.now() - steadyAt > 200 && wanted(frames, r, orient.pitch, m.step, 36, curRing ?? ringOf(orient.pitch), pass)) take('auto');
+  if (auto && nPass && !compass && performance.now() - (loop.t || 0) > 1500) { loop.t = performance.now(); take('auto'); }   // no compass (desktop): one every 1.5 s
   if (!sending) { $('build').disabled = frames.length < 4; $('fine').disabled = frames.length < 12; }   // never while a build is being sent (double tap = 2 builds)
   requestAnimationFrame(loop);
 }
+// Flip-and-rescan (objects, 2026-12-10): an object standing on a table never shows its underside. Turned over on the
+// same spot by the size sheet, a second walk round gives it; the Fine build solves the two captures separately (the
+// object moved, the room did not, so they cannot share one camera solve), then lines the two shapes up by their shared
+// sides at true size from the sheet and takes the underside from the second.
+function flipUi() {
+  const obj = $('mode').value === 'object';
+  $('flip').hidden = !obj; $('flip').classList.toggle('on', pass === 2);
+  $('flip').textContent = pass === 2 ? 'Turned over (tap to go back)' : 'Flip it over';
+}
+$('flip').onclick = () => {
+  if (pass === 1) {
+    if (!frames.length) { say('Do the three laps with it standing first. Then turn it over and tap Flip it over.', 'warn'); return; }
+    if (!confirm('Turned it over on the same spot, next to the size sheet? The next photos are the second capture (its underside).')) return;
+    pass = 2; lastThumb = null; say('Second capture: walk round it once at its height and once from above. The circles start empty for this one.', 'good');
+  } else { pass = 1; say('Back to the first capture (standing up).', 'good'); }
+  flipUi();
+};
 $('snap').onclick = () => take('tap');
 
 // End-of-capture check (2026-12-08): what was and was not covered, before anything is uploaded to a build.
 function review(then) {
   const s = summary(frames, $('mode').value, { blurry, skips }), box = $('review');
-  box.innerHTML = `<b>${s.ready ? '✅ Looks complete' : '⚠️ Not complete yet'}</b><canvas id="bigring" width="232" height="232"></canvas>` +
-    s.items.map(it => `<div class="it"><b>${it.ok ? '✓' : '✗'}</b><span class="${it.ok ? 'good' : 'bad'}">${esc(it.text)}</span></div>`).join('') +
-    `<p class="sub" style="margin:6px 0 0">Grey on the circle = missing. The top of the circle is where you started (the front).</p><div class="row"><button class="primary" id="more" type="button">Add more photos</button>` +
+  box.innerHTML = `<b>${s.ready ? '✅ Looks complete' : '⚠️ Not complete yet'}</b><canvas id="bigring" width="232" height="232"></canvas>` + (s.flip ? '<canvas id="flipring" width="232" height="232"></canvas>' : '') +
+    s.items.map(it => `<div class="it"><b>${it.ok ? '✓' : it.optional ? '○' : '✗'}</b><span class="${it.ok ? 'good' : it.optional ? 'warn' : 'bad'}">${esc(it.text)}</span></div>`).join('') +
+    `<p class="sub" style="margin:6px 0 0">Grey on the circles = missing. Outer circle = low down, middle = chest height, inner = from above. The top of the circle is where you started (the front).${s.flip ? ' The second set of circles is the capture turned over.' : ''}</p><div class="row"><button class="primary" id="more" type="button">Add more photos</button>` +
     (then && !s.ready ? '<button id="anyway" type="button">Build anyway</button>' : '') + '</div>';
-  ring($('bigring'), false); box.hidden = false; box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  ring($('bigring'), false, 1); if (s.flip) ring($('flipring'), false, 2); box.hidden = false; box.scrollIntoView({ behavior: 'smooth', block: 'center' });
   $('more').onclick = () => { box.hidden = true; $('cam').scrollIntoView({ behavior: 'smooth' }); };
   if ($('anyway')) $('anyway').onclick = () => { box.hidden = true; forceBuild = true; then(); };
   return s.ready;
@@ -311,7 +348,7 @@ const quickBuild = async () => {
   if (sending) return; sending = true;
   $('build').disabled = $('fine').disabled = true; say('Finishing the uploads…');
   await upq;
-  const ok = frames.filter(f => f.upload), views = pickViews(ok);
+  const ok = frames.filter(f => f.upload && (f.pass || 1) === 1), views = pickViews(ok);
   const names = [], labels = [];
   for (const [view, i] of Object.entries(views)) { names.push(ok[i].upload); labels.push(view); }
   if (names.length < 2) { say('Not enough of the way round yet: walk all the way round so ModelForge has the front, both sides and the back.', 'bad'); sending = false; $('build').disabled = false; return; }
@@ -331,16 +368,16 @@ const fineBuild = async () => {
   if (sending) return; sending = true;
   $('fine').disabled = $('build').disabled = true; say('Finishing the uploads…');
   await upq;
-  const ok = frames.filter(f => f.upload);
+  const ok = frames.filter(f => f.upload && (f.pass || 1) === 1), flipped = frames.filter(f => f.upload && f.pass === 2);
   if (ok.length < 12) { say('A fine build needs at least 12 photos all the way round.', 'bad'); sending = false; $('fine').disabled = $('build').disabled = false; return; }
   const v = pickViews(ok), front = v.front != null ? ok[v.front].upload : ok[0].upload;
   const mode = $('mode').value, subject = $('subject').value.trim() || { person: 'a person', object: 'an object', vehicle: 'a vehicle', scene: 'a scene' }[mode];
   const instruction = (mode === 'person' ? 'make a full-body avatar of ' : 'make ') + subject;
   try {
-    const r = await fetch('/api/builds', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-MF': '1' }, body: JSON.stringify({ instruction, fine: true, mode, front, uploads: ok.map(f => f.upload), private: true, faces: 300000,
+    const r = await fetch('/api/builds', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-MF': '1' }, body: JSON.stringify({ instruction, fine: true, mode, front, uploads: ok.map(f => f.upload), flip: mode === 'object' && flipped.length >= 12 ? flipped.map(f => f.upload) : undefined, private: true, faces: 300000,
       category: mode === 'person' ? 'People' : undefined, rig: mode === 'person' ? 'humanoid' : undefined, capture: { session, frames: ok.length } }) });
     const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || 'could not start the build');
-    say(`Fine build started from all ${ok.length} photos. It usually takes 30 to 60 minutes.`, 'good');
+    say(`Fine build started from all ${ok.length} photos` + (d.job.flip_photos ? ` plus ${d.job.flip_photos} turned over for the underside (two captures, so it usually takes 60 to 100 minutes)` : '. It usually takes 30 to 60 minutes') + '.', 'good');
     $('done').innerHTML = `<a class="go" href="/uploads/">Follow it under Builds</a><p class="sub" style="margin-top:6px">When it is ready it opens at <a href="/workbench/?model=job-${encodeURIComponent(d.job.id)}">the Workbench</a>.</p>`;
     stream?.getTracks().forEach(t => t.stop());
   } catch (e) { say('Stopped: ' + e.message, 'bad'); sending = false; $('fine').disabled = $('build').disabled = false; }

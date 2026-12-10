@@ -29,21 +29,30 @@ export function greyOf(rgba, w, h) { const g = new Float32Array(w * h); for (let
 // How different two small greyscale thumbnails are (0 = the same picture): rejects a frame that repeats the last one.
 export function differ(a, b) { if (!a || !b || a.length !== b.length) return 255; let s = 0; for (let i = 0; i < a.length; i++) s += Math.abs(a[i] - b[i]); return s / a.length; }
 
-// Rings: the low/level ring (pitch above -20 deg) and the high ring (looking down on the subject).
-export const ringOf = pitch => (pitch < -20 ? 1 : 0);
-const rOf = f => (f.ring === 0 || f.ring === 1 ? f.ring : ringOf(f.pitch ?? 0));   // the ring stored when the photo was taken, else from its pitch
-export function coverage(frames, sectors = 36) {
-  const rings = [new Array(sectors).fill(0), new Array(sectors).fill(0)];
-  for (const f of frames) if (Number.isFinite(f.rel)) rings[rOf(f)][Math.floor(f.rel / (360 / sectors)) % sectors]++;
-  return { rings, level: rings[0].filter(Boolean).length / sectors, high: rings[1].filter(Boolean).length / sectors };
+// Rings: 0 = level (chest height, pitch -20..+8 deg), 1 = high (looking down on the subject, below -20 deg) and, since
+// 2026-12-10 (Edgar: "Why doesn't it ask for under?"), 2 = low (phone held low and tilted UP more than 8 deg: knee height
+// for a person, table height for an object, crouched for a vehicle). The low ring sees what the other two never do:
+// under the chin and arms, under rims and overhangs, under bumpers and into the wheel wells.
+export const LOW_PITCH = 8, HIGH_PITCH = -20;
+export const ringOf = pitch => (pitch < HIGH_PITCH ? 1 : pitch > LOW_PITCH ? 2 : 0);
+const rOf = f => (f.ring === 0 || f.ring === 1 || f.ring === 2 ? f.ring : ringOf(f.pitch ?? 0));   // the ring stored when the photo was taken, else from its pitch
+// Height order of the rings, top to bottom (for up/down arrows): high, level, low.
+const HEIGHT = { 1: 2, 0: 1, 2: 0 };
+// pass: 1 = the subject as it stands, 2 = an object turned over for its underside (flip-and-rescan). Coverage of one pass.
+const passOf = f => (f.pass === 2 ? 2 : 1);
+export function coverage(frames, sectors = 36, pass = null) {
+  const rings = [new Array(sectors).fill(0), new Array(sectors).fill(0), new Array(sectors).fill(0)];
+  for (const f of frames) if (Number.isFinite(f.rel) && (pass == null || passOf(f) === pass)) rings[rOf(f)][Math.floor(f.rel / (360 / sectors)) % sectors]++;
+  const share = r => r.filter(Boolean).length / sectors;
+  return { rings, level: share(rings[0]), high: share(rings[1]), low: share(rings[2]) };
 }
 
 // Should the auto shutter take this frame? Far enough round from every frame already taken in the same ring, or
 // (2026-12-07 fix) the segment it falls in is still grey: a blurry or repeated frame that was skipped used to leave a
 // gap between two photos less than a step apart, and walking back to it never filled it. A third of a step from any
 // photo in the ring is still required, so it never takes the same picture twice.
-export function wanted(frames, rel, pitch, step, sectors = 36, ring = ringOf(pitch)) {
-  const r = ring, same = frames.filter(f => rOf(f) === r && Number.isFinite(f.rel));
+export function wanted(frames, rel, pitch, step, sectors = 36, ring = ringOf(pitch), pass = 1) {
+  const r = ring, same = frames.filter(f => rOf(f) === r && passOf(f) === pass && Number.isFinite(f.rel));
   if (!same.some(f => gap(f.rel, rel) < step)) return true;
   const sec = a => Math.floor(a / (360 / sectors)) % sectors;
   return !same.some(f => sec(f.rel) === sec(rel)) && !same.some(f => gap(f.rel, rel) < step / 3);
@@ -56,7 +65,7 @@ export function pickViews(frames, tol = 25) {
   const n = frames.length, out = {};
   const pos = frames.map((f, i) => ({ ...f, i, at: Number.isFinite(f.rel) ? f.rel : (i / Math.max(1, n)) * 360 }));
   for (const [view, at] of Object.entries(VIEW_AT)) {
-    const near = pos.filter(f => rOf(f) === 0 && gap(f.at, at) <= tol);
+    const near = pos.filter(f => rOf(f) === 0 && passOf(f) === 1 && gap(f.at, at) <= tol);
     if (near.length) out[view] = near.sort((a, b) => (b.sharp || 0) - (a.sharp || 0) || gap(a.at, at) - gap(b.at, at))[0].i;
   }
   return out;
@@ -65,10 +74,11 @@ export function pickViews(frames, tol = 25) {
 // ---- Live guidance (2026-12-08, after the truck scan: 72 photos, roof/hood/bed holes, no warning while scanning) ----
 
 // Ring with a 5-degree dead band: the truck's first lap sat right on -20 degrees and its photos flipped between the two
-// circles. Near the line the phone stays on the circle it was already filling.
+// circles. Near the line the phone stays on the circle it was already filling. Same at the low line (+8, band +3..+13).
 export function ringAt(pitch, prev) {
-  if (prev === 0 && pitch > -25) return 0;
-  if (prev === 1 && pitch < -15) return 1;
+  if (prev === 0 && pitch > HIGH_PITCH - 5 && pitch < LOW_PITCH + 5) return 0;
+  if (prev === 1 && pitch < HIGH_PITCH + 5) return 1;
+  if (prev === 2 && pitch > LOW_PITCH - 5) return 2;
   return ringOf(pitch);
 }
 
@@ -126,34 +136,60 @@ export function nearestGap(ringCounts, at, dir = 1, sectors = ringCounts.length)
 
 // A new photo that lands more than two steps from its neighbour in the same ring: the walker skipped past an angle.
 export function skipped(frames, f, step) {
-  const same = frames.filter(o => o !== f && rOf(o) === rOf(f) && Number.isFinite(o.rel));
+  const same = frames.filter(o => o !== f && rOf(o) === rOf(f) && passOf(o) === passOf(f) && Number.isFinite(o.rel));
   if (!same.length || !Number.isFinite(f.rel)) return 0;
   const last = same[same.length - 1], g = gap(last.rel, f.rel);
   return g > step * 2.2 && !same.some(o => gap(o.rel, f.rel) <= step * 1.5) ? Math.round(g) : 0;
 }
 
-// What a capture needs before it is worth building, by kind. Vehicles need the roof, hood and bed from above.
-export const NEED = { person: { level: 0.9, high: 0.6 }, object: { level: 0.9, high: 0.75 }, vehicle: { level: 0.9, high: 0.8 }, scene: { level: 0.8, high: 0 } };
+// What a capture needs before it is worth building, by kind. Vehicles need the roof, hood and bed from above. Since
+// 2026-12-10 every kind but a scene also needs a low lap (tilted up) for the parts underneath; an object can add a
+// second capture turned over (flip: 'offer'), because the side it stands on is never seen while it stands on it.
+export const NEED = { person: { level: 0.9, high: 0.6, low: 0.6 }, object: { level: 0.9, high: 0.75, low: 0.6, flip: 'offer' },
+  vehicle: { level: 0.9, high: 0.8, low: 0.6 }, scene: { level: 0.8, high: 0, low: 0 } };
+// What the low lap is, in words for each kind (the tip, the arrow and the check use these).
+export const LOW_HOW = {
+  person: 'Crouch so the phone is at their knees, tilt it up at least 10° so you see under the chin and arms, and walk round again.',
+  object: 'Hold the phone low, level with the table top or just above it, tilted up at least 10° so you see under the rim and any overhang, and walk round again.',
+  vehicle: 'Crouch low, phone about a foot off the ground, tilted up at least 10° so it looks under the bumpers and into the wheel wells, and walk round again.',
+  scene: 'Hold the phone low and tilt it up.' };
+// The flip pass (objects): turned over, the same size sheet beside it, one lap round at its height and one from above.
+export const FLIP_NEED = { level: 0.75, high: 0.5, photos: 24 };
+export const FLIP_HOW = 'Turn the object over (upside down, or on its side if it will not stand that way) on the same spot by the size sheet. Then tap "Flip it over" and walk round it again: once at its height and once from above. ModelForge lines the two captures up and uses the second one for the underside.';
 
 // The end-of-capture check: what was covered, what was not, in words, and whether it is ready to build.
+// The flipped pass of an object (frames with pass 2) is judged on its own; it is optional and never blocks a build.
 export function summary(frames, mode = 'object', extra = {}) {
-  const cov = coverage(frames), need = NEED[mode] || NEED.object, items = [];
-  const hasCompass = frames.some(f => Number.isFinite(f.rel));
-  const lv = missing(cov.rings[0]).filter(g => g[1] - g[0] >= 10), hi = missing(cov.rings[1]).filter(g => g[1] - g[0] >= 10);
-  if (!hasCompass) items.push({ ok: false, text: 'This phone gave no compass readings, so ModelForge cannot tell which sides are covered. Check the photo strip: every side, and a lap from above.' });
+  const main = frames.filter(f => passOf(f) === 1), flip = frames.filter(f => passOf(f) === 2);
+  const cov = coverage(main), need = NEED[mode] || NEED.object, items = [];
+  const hasCompass = main.some(f => Number.isFinite(f.rel));
+  const gaps = r => missing(cov.rings[r]).filter(g => g[1] - g[0] >= 10);
+  const lv = gaps(0), hi = gaps(1), lo = gaps(2);
+  if (!hasCompass) items.push({ ok: false, text: 'This phone gave no compass readings, so ModelForge cannot tell which sides are covered. Check the photo strip: every side, a lap from above and a low lap tilted up.' });
   else {
     items.push(cov.level >= need.level ? { ok: true, text: `Around at chest height: ${Math.round(cov.level * 100)}% covered.` }
       : { ok: false, text: `Around at chest height: ${Math.round(cov.level * 100)}%. Missing: ${lv.slice(0, 3).map(describeGap).join(', ')}.` });
     if (need.high > 0) items.push(cov.high >= need.high ? { ok: true, text: `From above: ${Math.round(cov.high * 100)}% covered.` }
       : { ok: false, text: `From above: ${Math.round(cov.high * 100)}%. ` + (cov.high === 0 ? 'No photos from above yet' : 'Missing: ' + hi.slice(0, 3).map(describeGap).join(', ')) + '. ' +
         (mode === 'vehicle' ? 'Hold the phone over your head, higher than the roof, tilted down about 30°, and walk round again. Without this the roof, hood and bed come out with holes.' : 'Hold the phone up high, tilted down at least 20°, and walk round again.') });
+    if (need.low > 0) items.push(cov.low >= need.low ? { ok: true, text: `From low down: ${Math.round(cov.low * 100)}% covered.` }
+      : { ok: false, text: `From low down: ${Math.round(cov.low * 100)}%. ` + (cov.low === 0 ? 'No low photos yet' : 'Missing: ' + lo.slice(0, 3).map(describeGap).join(', ')) + '. ' + (LOW_HOW[mode] || LOW_HOW.object) +
+        (mode === 'vehicle' ? ' Without it the bumpers, rocker panels and wheel wells come out open underneath.' : mode === 'person' ? ' Without it the chin, under the arms and the inside of the legs come out with holes.' : ' Without it the lower edge and anything that overhangs come out open underneath.') });
+  }
+  let flipOk = null;
+  if (need.flip) {
+    const fc = coverage(flip);
+    flipOk = flip.length >= FLIP_NEED.photos && (!flip.some(f => Number.isFinite(f.rel)) || (fc.level >= FLIP_NEED.level && fc.high >= FLIP_NEED.high));
+    items.push(!flip.length ? { ok: false, optional: true, text: 'Underneath (optional, best for small things): the side it stands on cannot be seen. ' + FLIP_HOW }
+      : flipOk ? { ok: true, text: `Turned over: ${flip.length} photos (${Math.round(fc.level * 100)}% round, ${Math.round(fc.high * 100)}% from above). The underside comes from these.` }
+      : { ok: false, optional: true, text: `Turned over: ${flip.length} photos, ${Math.round(fc.level * 100)}% round and ${Math.round(fc.high * 100)}% from above. Aim for ${FLIP_NEED.photos}+ photos all the way round, or the underside stays open.` });
   }
   if (extra.blurry > 3) items.push({ ok: false, text: `${extra.blurry} blurry frames were thrown away: you were moving fast. Slower is better.` });
   if (extra.skips) items.push({ ok: false, text: `${extra.skips} time${extra.skips > 1 ? 's' : ''} the phone jumped past an angle (shown as grey on the circles).` });
-  const target = { person: 48, object: 48, vehicle: 72, scene: 60 }[mode] || 48;
-  if (frames.length < target) items.push({ ok: false, text: `${frames.length} photos. Aim for at least ${target} for a ${mode === 'person' ? 'person' : mode}.` });
-  const ready = hasCompass && cov.level >= need.level && cov.high >= need.high && frames.length >= Math.min(target, 24);
-  return { ready, items, level: cov.level, high: cov.high };
+  const target = { person: 60, object: 60, vehicle: 96, scene: 60 }[mode] || 60;
+  if (main.length < target) items.push({ ok: false, text: `${main.length} photos. Aim for at least ${target} for ${{ person: 'a person', object: 'an object', vehicle: 'a vehicle', scene: 'a place' }[mode] || 'it'} (three laps: chest height, from above, low down).` });
+  const ready = hasCompass && cov.level >= need.level && cov.high >= need.high && cov.low >= (need.low || 0) && main.length >= Math.min(target, 24);
+  return { ready, items, level: cov.level, high: cov.high, low: cov.low, flip: flip.length, flipOk };
 }
 
 // ---- Arrows and coverage paint (2026-12-10, Edgar: "colored arrows and even paint the image with what's covered") ----
@@ -162,12 +198,15 @@ export function summary(frames, mode = 'object', extra = {}) {
 // cov = coverage(), need = NEED[mode]. Walking to your LEFT round the subject makes the angle go up (clockwise from
 // above), so a gap at a bigger angle is an arrow pointing left on screen.
 // { kind: 'left'|'right'|'up'|'down'|'hold'|'done', deg, colour: 'green'|'orange'|'blue', text }
+// Order of the laps: chest height first, then from above, then low down (2026-12-10).
+const RAISE = { 1: 'Raise the phone up high and tilt it down', 0: 'Phone back to chest height, held level' };
+const LOWER = { 0: 'Lower the phone to chest height, held level', 2: 'Go low: phone down near the bottom, tilted up' };
 export function arrowFor(cov, at, ring, need = NEED.object, dir = 0) {
-  const target = cov.level < need.level ? 0 : cov.high < need.high ? 1 : null;
+  const target = cov.level < need.level ? 0 : cov.high < need.high ? 1 : cov.low < (need.low || 0) ? 2 : null;
   if (target == null) return { kind: 'done', deg: 0, colour: 'green', text: 'All covered' };
-  if (ring !== target) return target === 1
-    ? { kind: 'up', deg: 0, colour: 'blue', text: 'Raise the phone and tilt it down' }
-    : { kind: 'down', deg: 0, colour: 'blue', text: 'Lower the phone to chest height' };
+  if (ring !== target) return HEIGHT[target] > HEIGHT[ring]
+    ? { kind: 'up', deg: 0, colour: 'blue', text: RAISE[target] }
+    : { kind: 'down', deg: 0, colour: 'blue', text: LOWER[target] };
   if (!Number.isFinite(at)) return { kind: 'hold', deg: 0, colour: 'green', text: 'Hold steady' };
   const d = nearestGap(cov.rings[target], at, 1);
   if (d == null) return { kind: 'done', deg: 0, colour: 'green', text: 'This circle is full' };
@@ -177,13 +216,15 @@ export function arrowFor(cov, at, ring, need = NEED.object, dir = 0) {
   return { kind, deg, colour: back ? 'orange' : 'green', text: (back ? 'Go back ' : 'Walk this way ') + deg + '°' };
 }
 
-// The coverage dome: every 10-degree section of both circles as a patch on a bowl drawn round the subject, seen from
-// where the phone is now (the patches facing you are the side you are photographing). at = camera angle from the start,
-// elev = how far the phone looks down (degrees, >= 0). Returns patches facing the camera, back to front, in a unit
-// square (x right, y down, centre 0,0, radius 1), each { ring, i, pts: [[x,y]x4], depth }.
-export const DOME_BANDS = [[2, 22], [26, 52]];   // elevation bands of the outer (chest height) and inner (from above) circles
+// The coverage dome: every 10-degree section of all three circles as a patch on a bowl drawn round the subject, seen
+// from where the phone is now (the patches facing you are the side you are photographing). at = camera angle from the
+// start, elev = how far the phone looks down (degrees; negative = looking up from low down, which shows the bowl's
+// lower band from underneath). Returns patches facing the camera, back to front, in a unit square (x right, y down,
+// centre 0,0, radius 1), each { ring, i, pts: [[x,y]x4], depth }.
+// Elevation bands, indexed by ring: 0 chest height, 1 from above, 2 low down (the bowl extended below the middle).
+export const DOME_BANDS = [[2, 22], [26, 52], [-28, -4]];
 export function domePatches(at, elev = 15, sectors = 36) {
-  const E = Math.max(0, Math.min(80, elev)) * D, sE = Math.sin(E), cE = Math.cos(E), out = [];
+  const E = Math.max(-60, Math.min(80, elev)) * D, sE = Math.sin(E), cE = Math.cos(E), out = [];
   const proj = (phi, th) => {   // phi: angle round from the camera's own position; th: elevation
     const x = -Math.sin(phi) * Math.cos(th), y = Math.sin(th), z = Math.cos(phi) * Math.cos(th);
     return { x, y: -(y * cE - z * sE), depth: y * sE + z * cE };

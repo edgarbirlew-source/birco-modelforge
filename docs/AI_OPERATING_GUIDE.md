@@ -66,6 +66,11 @@ Every Fine/scan build is smoothed and gap-filled before it counts as complete: c
 the size patched from their own edges, Taubin smoothing (99.5% of points move < 1.2% of the size), colour flecks fixed.
 The widest opening (the side it stood on) stays open: nothing is invented. Raw scan kept as `model_raw.glb`; Approve is
 refused until the smoothed file is current. [engine/gen3d/mesh_smooth_fill.py, tools/app_builds.mjs]
+The report also says what is still open underneath (share of the footprint) and how many other openings are left.
+Capture asks for three laps since 2026-12-10: chest height, from above, and low down tilted up (under chin/arms, rims,
+bumpers, wheel wells). An object may add a second capture turned over: it is solved on its own, lined up with the first at
+true size from the size sheet, and only its underside is used; if it does not line up, it is not used and the build says
+why. [host/public/capture/capture-core.mjs, engine/gen3d/gpu/capture_flip.py]
 
 ## 7. Owner's standing rules that affect AI work
 - Nothing reaches the owner or the game until it passes the gate and a close-up self-check; raw image-to-3D meshes are

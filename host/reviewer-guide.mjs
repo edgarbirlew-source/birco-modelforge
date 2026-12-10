@@ -8,4 +8,4 @@ export const REVIEWER_CONTEXT = ' ABOUT MODELFORGE: you are one of three indepen
   'A pass applies only to this exact file. So mark major only for a clear, visible mismatch with the source photos or a broken part, never hold one back, ' +
   'and list in missing_references anything you truly need but were not given instead of guessing. ' +
   'Paint colour is the owner\'s choice; triangle counts, rigs and real sizes cannot be judged from pictures. ' +
-  'A smoothed photo scan may be left open on the side it stood on (the side no photo saw); judge holes elsewhere as usual.';
+  'A smoothed photo scan may be left open on the side it stood on (the side no photo saw) unless an object was also captured turned over, in which case its underside comes from that second capture; judge holes elsewhere as usual.';
