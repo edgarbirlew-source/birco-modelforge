@@ -208,8 +208,10 @@ def evidence(V, F, N, cams, photo_dir, long_side=2000, cos_min=0.25):
         hit = scene.cast_rays(o3d.core.Tensor(rays))['t_hit'].numpy()
         vis = hit > dist[idx] - eps
         idx = idx[vis]
-        mx = ((u[idx] - 0.5) * s).astype(np.float32).reshape(-1, 1); my = ((v[idx] - 0.5) * s).astype(np.float32).reshape(-1, 1)
-        col = cv2.remap(im, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT).reshape(-1, 3)
+        mx = ((u[idx] - 0.5) * s).astype(np.float32); my = ((v[idx] - 0.5) * s).astype(np.float32)
+        col = np.empty((len(idx), 3), np.float32)
+        for a in range(0, len(idx), 30000):   # cv2.remap takes at most 32767 rows (centrepiece, 2026-12-10)
+            col[a:a + 30000] = cv2.remap(im, mx[a:a + 30000, None], my[a:a + 30000, None], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT).reshape(-1, 3)
         S[idx, k] = col
         W[idx, k] = (cosv[idx] ** 2) / np.maximum(dist[idx], 1e-6) ** 2
         used.append(cam['name'])
@@ -317,6 +319,28 @@ def preview_sheet(path, before, after, labels=('Before', 'After')):
     cv2.imwrite(path, np.vstack(rows), [cv2.IMWRITE_JPEG_QUALITY, 88])
 
 
+def remove_floor(V, F, C, band=0.02):
+    """An object or person stands on y = 0 (the printed sheet or the lowest points). The table or floor under it often
+    comes along as a flat round patch (Dr Pepper bottle, 2026-12-10). Removed: faces in the bottom band (2% of the
+    height, at least 5 mm, at most 2 cm) that face straight up and reach out past the object's own outline above the
+    band. Anything under the object's own outline stays (its base)."""
+    h = float(np.ptp(V[:, 1])); top = float(V[:, 1].min()) + float(np.clip(band * h, 0.005, 0.02))
+    cen = V[F].mean(1)
+    above = V[:, 1] > top + 0.5 * (top - V[:, 1].min())
+    if above.sum() < 50:
+        return V, F, C, {'faces': 0}
+    from scipy.spatial import cKDTree
+    # how far each low face is, sideways, from the object above the band
+    tree = cKDTree(V[above][:, [0, 2]]); dside, _ = tree.query(cen[:, [0, 2]])
+    # in the band and out past the object's outline: floor whatever its facing (its torn rim stands up)
+    bad = (cen[:, 1] < top) & (dside > max(0.02 * h, 0.004))
+    if not bad.any() or bad.mean() > 0.8:
+        return V, F, C, {'faces': 0}
+    F2 = F[~bad]; used = np.zeros(len(V), bool); used[F2.ravel()] = True
+    rm = -np.ones(len(V), np.int64); rm[used] = np.arange(used.sum())
+    return V[used], rm[F2], C[used], {'faces': int(bad.sum()), 'band_m': round(top - float(V[:, 1].min()), 4)}
+
+
 # ---------------------------------------------------------------- the step
 def finish(V, F, C, photo_dir=None, meta=None, job=None, work='/tmp/scan_finish', fog_level=0.5, fog_rel=0.75, min_views=5,
            max_trim=0.30, smooth_args=None):
@@ -325,8 +349,11 @@ def finish(V, F, C, photo_dir=None, meta=None, job=None, work='/tmp/scan_finish'
     t0 = time.time()
     rep = {'version': 2}
     size = float(np.linalg.norm(np.ptp(V, 0)))
+    if (job or {}).get('mode', 'object') in ('object', 'person'):
+        V, F, C, rep['floor_removed'] = remove_floor(V, F, C)
     # 1. smoothing that keeps detail (noise-capped), crumbs, small gaps (see-through ones are judged by the photos below)
-    S1, F1, N1, C1, srep = msf.smooth_fill(V, F, C, **(smooth_args or {}), log=lambda *a: None)
+    # loose pieces are judged by the photos below (a berry or a needle tip can be a separate piece): only dust goes here
+    S1, F1, N1, C1, srep = msf.smooth_fill(V, F, C, **{'island': 0.0005, **(smooth_args or {})}, log=lambda *a: None)
     rep['smooth'] = srep
     cams, cinfo = None, None
     names = sorted(f for f in os.listdir(photo_dir) if f.lower().endswith('.jpg')) if photo_dir and os.path.isdir(photo_dir) else []
@@ -377,9 +404,17 @@ def finish(V, F, C, photo_dir=None, meta=None, job=None, work='/tmp/scan_finish'
         keepF = F1
         log('photo check: %.0f%% of the faces disagree with the photos; nothing cut (shiny or moving subject?)' % (100 * bad.mean()))
     rep['fog_faces_removed'] = int(bad.sum()) if trimmed else 0
-    # crumbs left by the cut
+    # small loose pieces: kept when the photos agree they are real (a berry, a needle tip), else removed as crumbs
     tl, nc = msf.pieces(keepF, len(S1))
-    small = nc[tl] < 0.01 * nc.max()
+    ag_v = np.where(judged, agree, np.nan)
+    pa = np.full(len(nc), np.nan)
+    if len(keepF):
+        vt = np.repeat(tl, 3); av = ag_v[keepF.ravel()]; ok_ = ~np.isnan(av)
+        sm = np.bincount(vt[ok_], av[ok_], minlength=len(nc)); ct = np.bincount(vt[ok_], minlength=len(nc))
+        pa = np.where(ct > 0, sm / np.maximum(ct, 1), np.nan)
+    real_piece = (nc >= 30) & (np.nan_to_num(pa, nan=0.0) >= max(fog_cut + 0.15, 0.75 * typical))
+    small = (nc[tl] < 0.01 * nc.max()) & ~real_piece[tl]
+    rep['pieces'] = {'kept_small_real': int(((nc < 0.01 * nc.max()) & real_piece & (nc > 0)).sum()), 'crumbs_removed': int(len(np.unique(tl[small])))}
     keepF = keepF[~small]
     used_v = np.zeros(len(S1), bool); used_v[keepF.ravel()] = True
     remap = -np.ones(len(S1), np.int64); remap[used_v] = np.arange(used_v.sum())
