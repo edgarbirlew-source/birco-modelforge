@@ -97,7 +97,7 @@ $('file').onchange = async e => { files = [...e.target.files]; let heicBad = 0, 
   for (const [i, f] of files.entries()) if (HEIC(f)) { try { files[i] = await toJpeg(f); heicOk++; } catch { heicBad++; } }
   $('chosen').textContent = files.length ? files.map(f => f.name + ' (' + size(f.size) + ')').join(', ') : '';
   if (heicOk) $('chosen').textContent += ` · ${heicOk} HEIC photo${heicOk > 1 ? 's' : ''} turned into JPEG.`;
-  if (heicBad) $('chosen').innerHTML += ` <b style="color:var(--accent)">${heicBad} photo${heicBad > 1 ? 's are' : ' is'} HEIC, which this browser cannot open, so ${heicBad > 1 ? 'they' : 'it'} cannot be built from. On Samsung: Camera, Settings, Advanced picture options, turn off High efficiency pictures. On iPhone: Settings, Camera, Formats, Most Compatible. Or share the photo as JPEG.</b>';
+  if (heicBad) $('chosen').innerHTML += ` <b style="color:var(--accent)">${heicBad} photo${heicBad > 1 ? 's are' : ' is'} HEIC, which this browser cannot open, so ${heicBad > 1 ? 'they' : 'it'} cannot be built from. On Samsung: Camera, Settings, Advanced picture options, turn off High efficiency pictures. On iPhone: Settings, Camera, Formats, Most Compatible. Or share the photo as JPEG.</b>`;
   if (files.some(f => /\.(ply|obj|usdz|usdc|gltf)$/i.test(f.name))) $('chosen').innerHTML += ' <b style="color:var(--accent)">This looks like a phone scan: <a href="/scan/" style="color:var(--accent)">import it on the scan page</a> to stand it up, keep its true size and open it in the Workbench.</b>';
   label(); };
 function put(f, note, onp) { return new Promise((ok, bad) => { const x = new XMLHttpRequest(); x.open('POST', '/api/uploads');
