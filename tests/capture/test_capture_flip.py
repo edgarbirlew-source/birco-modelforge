@@ -65,12 +65,14 @@ def pod(sheet_up=True, sheet_flip=True, flip_fails=False):
         if tag and flip_fails: raise RuntimeError('FEATURELESS: only 3 of 14 photos lined up')
         shutil.copyfile(D + ('/flip.glb' if tag else '/up.glb'), OUT + '/mesh%s.glb' % tag)
         meta.update(scale_by='marker' if (sheet_flip if tag else sheet_up) else 'none', registered=['x'] * 14, capture_mesh={'dims': [0.2, 0.13, 0.12]})
+        if not tag: meta['cameras_model_frame'] = [{'name': 'a.jpg', 'R': list(np.eye(3).ravel()), 't': [0.0, 0.0, 1.0]}]
         assert ('front' not in job) if tag else job.get('front') == 'f.jpg'
     meta = {}; cf.run_both(run, {'front': 'f.jpg', 'faces': 60000, 'poisson_depth': 9}, meta, JD, OUT, lambda *a: None)
     return meta, OUT
 m, OUT = pod()
 assert m['flip']['merged'] and m['flip']['photos'] == 14 and os.path.exists(OUT + '/mesh_standing.glb')
 assert np.ptp(cf.read_glb(OUT + '/mesh.glb')[0][:, 1]) > 0.13 and m['capture_mesh']['standing_dims']
+assert abs(m['cameras_model_frame'][0]['t'][1] - m['flip']['floor_shift_m']) < 1e-6, 'cameras follow the model when it is set back on the floor'
 m, OUT = pod(sheet_flip=False)
 assert not m['flip']['merged'] and 'turned-over capture' in m['flip']['why_not'], m['flip']
 assert open(OUT + '/mesh.glb', 'rb').read() == open(D + '/up.glb', 'rb').read(), 'standing model kept as it was'
