@@ -14,6 +14,7 @@ button[disabled]{opacity:.5}input[type=text]{width:100%}
 .lbl{display:block;margin-top:10px;font-weight:600}
 .cam{position:relative;background:#000;border-radius:6px;overflow:hidden;aspect-ratio:3/4;max-height:70vh;margin:0 auto}
 .cam video{width:100%;height:100%;object-fit:cover;display:block}
+.cam canvas#paint{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .cam canvas#ring{position:absolute;right:8px;top:8px;width:150px;height:150px}
 .cam .edge{position:absolute;inset:0;border:6px solid transparent;border-radius:6px;pointer-events:none;transition:border-color .2s}.cam.new .edge{border-color:#ff7a2e}.cam.have .edge{border-color:#4cc38acc}.cam.fast .edge{border-color:#ff3b3b}
 .cam .pace{position:absolute;left:8px;top:8px;padding:6px 12px;border-radius:20px;font-weight:700;font-size:15px;color:#fff;background:#1d7a4c;text-shadow:none}.cam .pace.slow{background:#c77700}.cam .pace.fast{background:#d42020;font-size:18px;animation:blink .5s infinite alternate}
@@ -48,11 +49,11 @@ a.go{display:block;background:var(--accent);color:#fff;font-weight:600;text-alig
 </div>
 
 <div class="card" id="shoot" hidden>
-<div class="cam" id="cam"><video id="video" playsinline muted autoplay></video><canvas id="ring" width="232" height="232"></canvas>
+<div class="cam" id="cam"><video id="video" playsinline muted autoplay></video><canvas id="paint"></canvas><canvas id="ring" width="232" height="232"></canvas>
 <div class="edge"></div><div class="pace" id="pace" hidden></div><div class="where" id="where"></div><div class="tip" id="tip"></div><div class="flash" id="flash"></div>
-<div class="bar"><button id="lock" type="button">Lock focus and light</button><button class="shutter" id="snap" type="button" aria-label="Take a photo"></button><button id="auto" type="button" class="on">Auto</button></div></div>
+<div class="bar"><button id="lock" type="button">Lock focus and light</button><button class="shutter" id="snap" type="button" aria-label="Take a photo"></button><button id="auto" type="button" class="on">Auto</button><button id="paintbtn" type="button" class="on">Paint</button></div></div>
 <div class="hud" id="hud"></div>
-<p class="sub" style="margin:8px 0 0;font-size:13px"><b>The two circles:</b> the <b>outer circle</b> is photos taken at chest height, the phone held level. The <b>inner circle</b> is photos from above: hold the phone up high and tilt it down at least 20° (the angle shows at the top). Each segment is 10° of the walk round; it turns green when it has a photo, and the orange dot shows where you are now. To fill a grey gap, walk back to it slowly (or tap the orange button there).<br><b>While you walk:</b> an <b style="color:#e8590c">orange edge</b> round the picture means a new angle (hold steady, a photo is coming); a <b style="color:#1d7a4c">green edge</b> means you already have this angle, keep going. The pace badge turns <b style="color:#c42b2b">red</b> and the phone buzzes if you go too fast. Tap <b>Check what I got</b> any time for a list of what is still missing.</p>
+<p class="sub" style="margin:8px 0 0;font-size:13px"><b>The two circles:</b> the <b>outer circle</b> is photos taken at chest height, the phone held level. The <b>inner circle</b> is photos from above: hold the phone up high and tilt it down at least 20° (the angle shows at the top). Each segment is 10° of the walk round; it turns green when it has a photo, and the orange dot shows where you are now. To fill a grey gap, walk back to it slowly (or tap the orange button there).<br><b>Arrows and paint:</b> a big <b style="color:#1d7a4c">green arrow</b> points the way to the next missing section; <b style="color:#e8590c">orange</b> means go back for one you passed; a <b style="color:#2f7de1">blue</b> up or down arrow means raise or lower the phone. The see-through bowl drawn round the subject is painted <b style="color:#1d7a4c">green</b> section by section as each one is photographed; grey sections still need a photo, and the outlined one is where you are now. Tap <b>Paint</b> to hide it.<br><b>While you walk:</b> an <b style="color:#e8590c">orange edge</b> round the picture means a new angle (hold steady, a photo is coming); a <b style="color:#1d7a4c">green edge</b> means you already have this angle, keep going. The pace badge turns <b style="color:#c42b2b">red</b> and the phone buzzes if you go too fast. Tap <b>Check what I got</b> any time for a list of what is still missing.</p>
 <div class="strip" id="strip"></div>
 <div id="msg"></div>
 <div class="card" id="review" hidden style="margin-top:10px"></div>
@@ -64,7 +65,7 @@ a.go{display:block;background:var(--accent);color:#fff;font-weight:600;text-alig
 </div>
 <script type="module">
 let sending = false;   // a build request is on its way (the buttons stay off until it answers)
-import { NEED, aim, rel, gap, sharpness, greyOf, differ, coverage, wanted, pickViews, ringOf, ringAt, sweepRate, pace, nearestGap, skipped, summary } from './capture-core.mjs';
+import { NEED, aim, rel, gap, sharpness, greyOf, differ, coverage, wanted, pickViews, ringOf, ringAt, sweepRate, pace, nearestGap, skipped, summary, arrowFor, domePatches } from './capture-core.mjs';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const MODES = {
@@ -73,13 +74,13 @@ const MODES = {
   vehicle: { step: 8, target: 72, tips: ['Overcast light is best; avoid strong reflections. Stand 2 to 3 m away so the whole vehicle fits.', 'Start at the front. Walk all the way round slowly at chest height (outer circle): a full lap should take about a minute.', 'Then walk round again holding the phone over your head, higher than the roof, tilted down about 30° (inner circle). This lap is what gets the roof, hood and bed: skip it and they come out with holes.', 'Keep the pace badge green. Tap Check what I got before you build.'] },
   scene: { step: 8, target: 60, tips: ['Stand in one place and turn slowly, then move a step and repeat; or walk round the outside.', 'Overlap each photo by most of the last one.'] },
 };
-let samples = [], curRing = null, blurry = 0, skips = 0, buzzAt = 0, liveAt = 0, liveRatio = 1, pending = 0, note = null, forceBuild = false;
+let painting = true, blurTries = {}, samples = [], curRing = null, blurry = 0, skips = 0, buzzAt = 0, liveAt = 0, liveRatio = 1, pending = 0, note = null, forceBuild = false;
 let stream, track, frames = [], session, base = null, last = null, steadyAt = 0, orient = null, auto = true, busy = false, uploads = [], upq = Promise.resolve(), lastThumb = null, compass = false;
 const say = (t, c = '') => { $('msg').className = c; $('msg').textContent = t; };
 function tips() { const m = MODES[$('mode').value]; $('tips').innerHTML = '<ol>' + m.tips.map(t => '<li>' + esc(t) + '</li>').join('') + '</ol>'; $('subject').placeholder = { person: 'e.g. my daughter, 9 years old', object: 'e.g. a hay bale', vehicle: 'e.g. my 2004 F-350', scene: 'e.g. the barn by the creek' }[$('mode').value]; }
 $('mode').onchange = tips; tips();
 
-window.addEventListener('deviceorientation', e => { const a = aim(e.alpha, e.beta, e.gamma); if (a) { orient = a; compass = true; const t = performance.now(); samples.push({ t, heading: a.heading }); while (samples.length && samples[0].t < t - 2000) samples.shift(); } });
+window.addEventListener('deviceorientation', e => { const a = aim(e.alpha, e.beta, e.gamma); if (a) { orient = a; compass = true; const t = performance.now(); samples.push({ t, heading: a.heading, pitch: a.pitch }); while (samples.length && samples[0].t < t - 2000) samples.shift(); } });
 window.addEventListener('devicemotion', e => { const r = e.rotationRate; if (r && Math.hypot(r.alpha || 0, r.beta || 0, r.gamma || 0) > 30) steadyAt = performance.now(); });
 
 $('start').onclick = async () => {
@@ -88,7 +89,7 @@ $('start').onclick = async () => {
     stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 3840 }, height: { ideal: 2160 } } });
     track = stream.getVideoTracks()[0]; $('video').srcObject = stream; await $('video').play();
     session = 'cap-' + new Date().toISOString().replace(/[^0-9]/g, '').slice(0, 14) + '-' + Math.random().toString(36).slice(2, 6);
-    frames = []; uploads = []; base = null; curRing = null; blurry = 0; skips = 0; pending = 0; note = null; forceBuild = false; $('review').hidden = true; $('strip').innerHTML = ''; $('done').innerHTML = '';
+    frames = []; uploads = []; blurTries = {}; base = null; curRing = null; blurry = 0; skips = 0; pending = 0; note = null; forceBuild = false; $('review').hidden = true; $('strip').innerHTML = ''; $('done').innerHTML = '';
     $('setup').hidden = true; $('shoot').hidden = false; setTimeout(() => { const y = $('cam').getBoundingClientRect().top + scrollY - 70; scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); }, 100);   // the whole camera on screen, under the header
     const s = track.getSettings(); $('note').textContent = `Camera ${s.width}x${s.height}. ` + (compass ? '' : 'Waiting for the compass…');
     requestAnimationFrame(loop);
@@ -96,6 +97,7 @@ $('start').onclick = async () => {
 };
 $('again').onclick = () => { sending = false; stream?.getTracks().forEach(t => t.stop()); $('shoot').hidden = true; $('setup').hidden = false; };
 $('auto').onclick = () => { auto = !auto; $('auto').classList.toggle('on', auto); };
+$('paintbtn').onclick = () => { painting = !painting; $('paintbtn').classList.toggle('on', painting); };
 $('lock').onclick = async () => {   // hold focus, exposure and white balance where the phone allows it (Android Chrome does on most phones)
   const caps = track.getCapabilities?.() || {}, s = track.getSettings(), got = [];
   const tryC = async (name, c) => { try { await track.applyConstraints({ advanced: [c] }); got.push(name); } catch {} };
@@ -129,15 +131,16 @@ async function take(why) {
     const full = document.createElement('canvas'); full.width = w; full.height = h; full.getContext('2d').drawImage(v, 0, 0, w, h);
     const m = measure(full, w, h);
     const med = frames.length ? frames.map(f => f.sharp).sort((a, b) => a - b)[Math.floor(frames.length / 2)] : 0;
-    if (why === 'auto' && med && m.sharp < med * 0.55) { blurry++; $('tip').textContent = 'Blurry: slow down and hold still a moment'; return; }
+    const key = (curRing ?? 0) + ':' + (orient && base != null ? Math.floor(rel(orient.heading, base) / 10) % 36 : 'x');
+    if (why === 'auto' && med && m.sharp < med * 0.4 && (blurTries[key] = (blurTries[key] || 0) + 1) <= 2) { blurry++; note = { until: performance.now() + 1500, text: 'Soft photo skipped: hold steady a moment' }; return; }   // 2026-12-10: was 0.55 of the median, and a plain background or a close-up read as blur; the third try in a section is kept
     if (lastThumb && differ(m.thumb, lastThumb) < 2.5 && why === 'auto') return;   // the same picture again
     lastThumb = m.thumb;
     if (base == null) base = orient ? orient.heading : 0;
-    const f = { i: frames.length, rel: compass && orient ? rel(orient.heading, base) : NaN, pitch: orient ? orient.pitch : 0, ring: curRing ?? (orient ? ringOf(orient.pitch) : 0), sharp: m.sharp, w, h };
+    const f = { t: performance.now(), i: frames.length, rel: compass && orient ? rel(orient.heading, base) : NaN, pitch: orient ? orient.pitch : 0, ring: curRing ?? (orient ? ringOf(orient.pitch) : 0), sharp: m.sharp, w, h };
     const blob = await new Promise(ok => full.toBlob(ok, 'image/jpeg', 0.92));
     forceBuild = false; const jumped = skipped(frames, f, MODES[$('mode').value].step);
     frames.push(f); if (jumped) { skips++; buzz(true); note = { until: performance.now() + 3500, text: `You jumped about ${jumped}°. Walk back slowly to the grey gap.` }; }
-    $('flash').style.opacity = .5; setTimeout(() => $('flash').style.opacity = 0, 120);
+    $('flash').style.opacity = .25; setTimeout(() => $('flash').style.opacity = 0, 120);
     const img = new Image(); img.src = URL.createObjectURL(blob); $('strip').prepend(img);
     const name = `${session}_${String(f.i).padStart(3, '0')}.jpg`;
     pending++; upq = upq.then(() => put(blob, name, f)).then(r => { f.upload = r.name; }).catch(e => { f.error = e.message; say('A photo did not upload: ' + e.message, 'bad'); }).finally(() => { pending--; });
@@ -160,7 +163,7 @@ function liveSharp() {   // every 300 ms: how sharp the live picture is compared
 function guide(m, cov, r) {   // the pace badge, the coloured edge (new angle / already have it) and the arrow to the nearest gap
   const rate = sweepRate(samples); liveSharp();
   let p = frames.length ? pace(rate, m.step, liveRatio) : 'good', ptext = { good: 'Good pace', slow: 'Slow down a little', fast: 'Too fast: stop' }[p];
-  if (p === 'good' && pending > 5) { p = 'slow'; ptext = 'Saving photos: slow down'; }
+  if (p === 'good' && pending > 15) { p = 'slow'; ptext = 'Phone still sending photos: pause a moment'; }   // 2026-12-10: was 5, and normal uploads in the background kept saying slow down
   if (p === 'fast' && frames.length) buzz(false);
   $('pace').hidden = !frames.length || !compass; $('pace').className = 'pace ' + p; $('pace').textContent = ptext;
   const cam = $('cam'), ringNow = curRing ?? 0, counts = cov.rings[ringNow];
@@ -169,12 +172,43 @@ function guide(m, cov, r) {   // the pace badge, the coloured edge (new angle / 
   cam.classList.toggle('have', r != null && have && p !== 'fast'); cam.classList.toggle('new', r != null && !have && p !== 'fast' && frames.length > 0);
   let where = '';
   if (note && performance.now() < note.until) where = note.text;
-  else if (r != null && frames.length >= 3) {
-    const recent = samples.slice(-10), dirSign = recent.length > 1 ? Math.sign(((recent[recent.length - 1].heading - recent[0].heading + 540) % 360) - 180) || 1 : 1;
-    const d = nearestGap(counts, r, dirSign);
-    if (d != null && Math.abs(d) >= 15) where = d > 0 ? `Keep going about ${Math.round(Math.abs(d) / 5) * 5}° to the next grey gap →` : `← Go back about ${Math.round(Math.abs(d) / 5) * 5}°: a grey gap behind you`;
-  }
   $('where').textContent = where;
+  paint(m, cov, r);
+}
+// Coverage paint + arrows (2026-12-10): a see-through bowl round the subject, painted green section by section as photos
+// land, and a big coloured arrow to the next missing section.
+const COL = { green: '#26c26b', orange: '#ff7a1a', blue: '#2f7de1' };
+function paint(m, cov, r) {
+  const cv = $('paint'), dpr = Math.min(2, devicePixelRatio || 1), W = Math.round(cv.clientWidth * dpr), H = Math.round(cv.clientHeight * dpr);
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const c = cv.getContext('2d'); c.clearRect(0, 0, W, H);
+  if (!frames.length || r == null || !orient) return;
+  const now = performance.now(), pulse = 0.5 + 0.5 * Math.sin(now / 180), u = W / 400;
+  const last = {}; frames.forEach(f => { if (Number.isFinite(f.rel)) last[(f.ring ?? 0) + ':' + Math.floor(f.rel / 10) % 36] = f.t; });
+  if (painting) {
+    const R = W * 0.44, cx = W / 2, cy = H * 0.6, ringNow = curRing ?? 0, secNow = Math.floor(r / 10) % 36;
+    for (const p of domePatches(r, Math.max(0, -orient.pitch))) {
+      const n = cov.rings[p.ring][p.i], took = last[p.ring + ':' + p.i], fresh = took ? Math.max(0, 1 - (now - took) / 900) : 0;
+      c.beginPath(); p.pts.forEach(([x, y], k) => k ? c.lineTo(cx + x * R, cy + y * R) : c.moveTo(cx + x * R, cy + y * R)); c.closePath();
+      const a = 0.25 + 0.5 * Math.max(0, p.depth);
+      c.fillStyle = n ? `rgba(38,194,107,${Math.min(0.85, 0.3 + 0.3 * Math.max(0, p.depth) + 0.45 * fresh)})` : `rgba(255,255,255,${0.07 * a})`; c.fill();
+      c.lineWidth = 1.5 * u; c.strokeStyle = n ? `rgba(38,194,107,${0.8 * a})` : `rgba(255,255,255,${0.35 * a})`; c.stroke();
+      if (p.ring === ringNow && p.i === secNow) { c.lineWidth = (3 + 2 * pulse) * u; c.strokeStyle = n ? '#26c26b' : '#ff7a1a'; c.stroke(); }
+    }
+  }
+  const recent = samples.slice(-10), dir = recent.length > 1 && sweepRate(samples) > 3 ? Math.sign(((recent[recent.length - 1].heading - recent[0].heading + 540) % 360) - 180) : 0;
+  const ar = arrowFor(cov, r, curRing ?? 0, NEED[$('mode').value] || NEED.object, dir), col = COL[ar.colour];
+  c.save(); c.fillStyle = col; c.strokeStyle = '#fff'; c.lineWidth = 3 * u; c.lineJoin = 'round';
+  const arrow = (x, y, ang, s) => { c.save(); c.translate(x, y); c.rotate(ang); c.beginPath();
+    c.moveTo(s, 0); c.lineTo(0, -s * 0.8); c.lineTo(0, -s * 0.35); c.lineTo(-s, -s * 0.35); c.lineTo(-s, s * 0.35); c.lineTo(0, s * 0.35); c.lineTo(0, s * 0.8); c.closePath(); c.fill(); c.stroke(); c.restore(); };
+  const s = 46 * u * (0.92 + 0.08 * pulse), label = (x, y) => { c.font = `bold ${17 * u}px sans-serif`; c.textAlign = 'center'; c.lineWidth = 4 * u; c.strokeStyle = '#000a'; c.strokeText(ar.text, x, y); c.fillStyle = '#fff'; c.fillText(ar.text, x, y); };
+  if (ar.kind === 'left') { arrow(s * 1.2, H * 0.45, Math.PI, s); label(W * 0.3, H * 0.45 + s * 1.4); }
+  else if (ar.kind === 'right') { arrow(W - s * 1.2, H * 0.45, 0, s); label(W * 0.7, H * 0.45 + s * 1.4); }
+  else if (ar.kind === 'up') { arrow(W / 2, H * 0.3, -Math.PI / 2, s); label(W / 2, H * 0.3 + s * 1.7); }
+  else if (ar.kind === 'down') { arrow(W / 2, H * 0.62, Math.PI / 2, s); label(W / 2, H * 0.62 - s * 1.4); }
+  else if (ar.kind === 'hold') { c.globalAlpha = 0.5 + 0.4 * pulse; c.beginPath(); c.arc(W / 2, H * 0.45, 30 * u, 0, 7); c.lineWidth = 6 * u; c.strokeStyle = col; c.stroke(); c.globalAlpha = 1; label(W / 2, H * 0.45 + 60 * u); }
+  else if (ar.kind === 'done') label(W / 2, H * 0.45);
+  c.restore();
 }
 function loop() {
   if ($('shoot').hidden) return;
@@ -182,12 +216,12 @@ function loop() {
   const m = MODES[$('mode').value], cov = ring();
   const r = orient && base != null ? rel(orient.heading, base) : null;
   guide(m, cov, r);
-  $('hud').innerHTML = `${frames.length} photos · round ${Math.round(cov.level * 100)}%, from above ${Math.round(cov.high * 100)}%` + (orient ? ` · ${orient.pitch > 0 ? 'up' : 'down'} ${Math.abs(Math.round(orient.pitch))}°` + (curRing ? ' (inner circle)' : ' (outer circle)') : ' · no compass on this device: walk round at an even pace, one photo every 1.5 s');
+  $('hud').innerHTML = `${frames.length} photos` + (pending ? ` (${pending} sending)` : '') + ` · round ${Math.round(cov.level * 100)}%, from above ${Math.round(cov.high * 100)}%` + (orient ? ` · ${orient.pitch > 0 ? 'up' : 'down'} ${Math.abs(Math.round(orient.pitch))}°` + (curRing ? ' (inner circle)' : ' (outer circle)') : ' · no compass on this device: walk round at an even pace, one photo every 1.5 s');
   if (!frames.length) $('tip').textContent = 'Stand in front, then tap the orange button to start';
   else if (cov.level < 0.9) $('tip').textContent = curRing ? 'Hold the phone level for the outer circle' : 'Walk slowly round at chest height';
   else if (cov.high < (NEED[$('mode').value] || NEED.object).high) $('tip').textContent = curRing ? 'Good: walk round again like this for the inner circle' : ($('mode').value === 'vehicle' ? '⬆ Go higher: phone over your head, above the roof, tilted down 30°, and walk round again' : '⬆ Go higher: hold the phone up high, tilted down at least 20°, and walk round again');
   else $('tip').textContent = 'That is enough. Tap Check what I got, then build';
-  if (auto && frames.length && orient && compass && performance.now() - steadyAt > 250 && wanted(frames, r, orient.pitch, m.step, 36, curRing ?? ringOf(orient.pitch))) take('auto');
+  if (auto && frames.length && orient && compass && performance.now() - steadyAt > 200 && wanted(frames, r, orient.pitch, m.step, 36, curRing ?? ringOf(orient.pitch))) take('auto');
   if (auto && frames.length && !compass && performance.now() - (loop.t || 0) > 1500) { loop.t = performance.now(); take('auto'); }   // no compass (desktop): one every 1.5 s
   if (!sending) { $('build').disabled = frames.length < 4; $('fine').disabled = frames.length < 12; }   // never while a build is being sent (double tap = 2 builds)
   requestAnimationFrame(loop);

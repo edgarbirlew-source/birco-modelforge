@@ -73,21 +73,26 @@ export function ringAt(pitch, prev) {
 }
 
 // Pace: how fast the camera's direction is sweeping round (degrees per second), from timed compass samples
-// [{t (ms), heading}], over the last `win` ms. Walking speed is what blurs and spaces out photos.
+// [{t (ms), heading, pitch?}], over the last `win` ms. Walking speed is what blurs and spaces out photos.
+// 2026-12-10 (coffee-table centrepiece: "kept telling me to slow down"): this used to add up every little wobble of the
+// compass, so a hand shake or compass noise read as walking fast. Now it is the NET turn over the window (wobbles cancel
+// out), and when the phone points almost straight down the compass heading means nothing, so the pace is not judged.
 export function sweepRate(samples, win = 800) {
   if (samples.length < 2) return 0;
   const end = samples[samples.length - 1].t, use = samples.filter(s => s.t >= end - win);
   if (use.length < 2) return 0;
-  let turn = 0;
-  for (let i = 1; i < use.length; i++) { let d = use[i].heading - use[i - 1].heading; d = ((d + 540) % 360) - 180; turn += Math.abs(d); }
+  if (use.some(s => Number.isFinite(s.pitch) && Math.abs(s.pitch) > 70)) return 0;
+  let net = 0;
+  for (let i = 1; i < use.length; i++) { const d = use[i].heading - use[i - 1].heading; net += ((d + 540) % 360) - 180; }
   const dt = (use[use.length - 1].t - use[0].t) / 1000;
-  return dt > 0.05 ? turn / dt : 0;
+  return dt > 0.05 ? Math.abs(net) / dt : 0;
 }
-// 'good' | 'slow' (slow down a little) | 'fast' (too fast: stop). A safe pace is about 1.5 photo steps a second:
-// the phone needs a moment to save each full-size photo, and anything quicker smears.
+// 'good' | 'slow' (slow down a little) | 'fast' (too fast: stop). Up to about 2 photo steps a second is fine
+// (a full lap in 18 s or more at 10-degree steps). Loosened 2026-12-10: was 1.5 / 2.5 steps a second, and a soft live
+// picture alone said slow down even when standing still (that is focus or a plain background, not speed).
 export function pace(rate, step, blurRatio = 1) {
-  if (rate > step * 2.5) return 'fast';
-  if (rate > step * 1.5 || blurRatio < 0.45) return 'slow';   // blur alone only says slow down: a plain panel or the sky reads soft too
+  if (rate > step * 3.5) return 'fast';
+  if (rate > step * 2.2 || (blurRatio < 0.45 && rate > step)) return 'slow';
   return 'good';
 }
 
@@ -149,4 +154,47 @@ export function summary(frames, mode = 'object', extra = {}) {
   if (frames.length < target) items.push({ ok: false, text: `${frames.length} photos. Aim for at least ${target} for a ${mode === 'person' ? 'person' : mode}.` });
   const ready = hasCompass && cov.level >= need.level && cov.high >= need.high && frames.length >= Math.min(target, 24);
   return { ready, items, level: cov.level, high: cov.high };
+}
+
+// ---- Arrows and coverage paint (2026-12-10, Edgar: "colored arrows and even paint the image with what's covered") ----
+
+// Which way to go next. at = where the camera is now (degrees from the start), ring = circle the phone is on,
+// cov = coverage(), need = NEED[mode]. Walking to your LEFT round the subject makes the angle go up (clockwise from
+// above), so a gap at a bigger angle is an arrow pointing left on screen.
+// { kind: 'left'|'right'|'up'|'down'|'hold'|'done', deg, colour: 'green'|'orange'|'blue', text }
+export function arrowFor(cov, at, ring, need = NEED.object, dir = 0) {
+  const target = cov.level < need.level ? 0 : cov.high < need.high ? 1 : null;
+  if (target == null) return { kind: 'done', deg: 0, colour: 'green', text: 'All covered' };
+  if (ring !== target) return target === 1
+    ? { kind: 'up', deg: 0, colour: 'blue', text: 'Raise the phone and tilt it down' }
+    : { kind: 'down', deg: 0, colour: 'blue', text: 'Lower the phone to chest height' };
+  if (!Number.isFinite(at)) return { kind: 'hold', deg: 0, colour: 'green', text: 'Hold steady' };
+  const d = nearestGap(cov.rings[target], at, 1);
+  if (d == null) return { kind: 'done', deg: 0, colour: 'green', text: 'This circle is full' };
+  if (Math.abs(d) < 8) return { kind: 'hold', deg: 0, colour: 'green', text: 'Hold steady: new section' };
+  const kind = d > 0 ? 'left' : 'right', back = dir !== 0 && Math.sign(d) !== Math.sign(dir);
+  const deg = Math.round(Math.abs(d) / 5) * 5;
+  return { kind, deg, colour: back ? 'orange' : 'green', text: (back ? 'Go back ' : 'Walk this way ') + deg + '°' };
+}
+
+// The coverage dome: every 10-degree section of both circles as a patch on a bowl drawn round the subject, seen from
+// where the phone is now (the patches facing you are the side you are photographing). at = camera angle from the start,
+// elev = how far the phone looks down (degrees, >= 0). Returns patches facing the camera, back to front, in a unit
+// square (x right, y down, centre 0,0, radius 1), each { ring, i, pts: [[x,y]x4], depth }.
+export const DOME_BANDS = [[2, 22], [26, 52]];   // elevation bands of the outer (chest height) and inner (from above) circles
+export function domePatches(at, elev = 15, sectors = 36) {
+  const E = Math.max(0, Math.min(80, elev)) * D, sE = Math.sin(E), cE = Math.cos(E), out = [];
+  const proj = (phi, th) => {   // phi: angle round from the camera's own position; th: elevation
+    const x = -Math.sin(phi) * Math.cos(th), y = Math.sin(th), z = Math.cos(phi) * Math.cos(th);
+    return { x, y: -(y * cE - z * sE), depth: y * sE + z * cE };
+  };
+  DOME_BANDS.forEach(([lo, hi], ring) => {
+    for (let i = 0; i < sectors; i++) {
+      const a0 = (i * 360 / sectors - at) * D, a1 = ((i + 1) * 360 / sectors - at) * D;
+      const c = [proj(a0, lo * D), proj(a1, lo * D), proj(a1, hi * D), proj(a0, hi * D)];
+      const depth = c.reduce((s, p) => s + p.depth, 0) / 4;
+      if (depth > -0.05) out.push({ ring, i, depth, pts: c.map(p => [p.x, p.y]) });
+    }
+  });
+  return out.sort((a, b) => a.depth - b.depth);
 }

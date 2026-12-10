@@ -8,7 +8,7 @@ import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import jpeg from 'jpeg-js';
-import { aim, rel, gap, sharpness, coverage, wanted, pickViews, ringAt, sweepRate, pace, missing, side, nearestGap, skipped, summary } from './public/capture/capture-core.mjs';
+import { aim, rel, gap, sharpness, coverage, wanted, pickViews, ringAt, sweepRate, pace, missing, side, nearestGap, skipped, summary, arrowFor, domePatches, coverage as cov2, NEED } from './public/capture/capture-core.mjs';
 import { gpuJob, keptJob } from '../tools/app_builds.mjs';
 
 test('orbit maths: phone aim, angle round the subject, coverage, auto shutter, view picking', () => {
@@ -33,7 +33,11 @@ test('live guidance: pace, dead band, gaps in words, skipped angles, end-of-capt
   assert.equal(ringAt(-21, 0), 0, 'just past -20 stays on the outer circle it was filling'); assert.equal(ringAt(-27, 0), 1); assert.equal(ringAt(-18, 1), 1); assert.equal(ringAt(-10, 1), 0); assert.equal(ringAt(-30), 1);
   const walk = (degPerS) => Array.from({ length: 11 }, (_, i) => ({ t: i * 100, heading: (350 + degPerS * i / 10) % 360 }));
   assert.ok(Math.abs(sweepRate(walk(10)) - 10) < 0.01, 'crosses 0 degrees cleanly'); assert.equal(pace(sweepRate(walk(10)), 10), 'good');
-  assert.equal(pace(sweepRate(walk(20)), 10), 'slow'); assert.equal(pace(sweepRate(walk(40)), 10), 'fast'); assert.equal(pace(5, 10, 0.4), 'slow', 'heavy blur alone says slow down');
+  assert.equal(pace(sweepRate(walk(20)), 10), 'good', 'two steps a second is fine (2026-12-10)'); assert.equal(pace(sweepRate(walk(25)), 10), 'slow'); assert.equal(pace(sweepRate(walk(40)), 10), 'fast');
+  assert.equal(pace(15, 10, 0.4), 'slow', 'blur while moving says slow down'); assert.equal(pace(2, 10, 0.3), 'good', 'blur while standing still is focus or a plain background, not speed');
+  const shaky = Array.from({ length: 49 }, (_, i) => ({ t: i * 16.7, heading: 100 + i * 0.1 + (i % 2 ? 2 : -2) }));
+  assert.ok(sweepRate(shaky) < 10, 'hand shake / compass noise does not read as walking fast (coffee table centrepiece 2026-12-10)');
+  assert.equal(sweepRate(walk(30).map(s => ({ ...s, pitch: -80 }))), 0, 'pointing straight down: no pace judged');
   const ring = new Array(36).fill(1); for (const i of [34, 35, 0, 1, 2, 18]) ring[i] = 0;
   assert.deepEqual(missing(ring), [[340, 390], [180, 190]], 'a gap across the start stays one piece, biggest first');
   assert.deepEqual(missing(new Array(36).fill(0)), [[0, 360]]); assert.equal(side(365), 'front'); assert.equal(side(100), 'right side'); assert.equal(side(225), 'back-left');
@@ -98,4 +102,26 @@ test('private capture build: no photo to Claude, compass views, private everywhe
     assert.equal(fg.model, 'colmap_mvs'); assert.equal(fg.capture_mode, true); assert.equal(fg.images.length, 14); assert.equal(fg.front, 'photo_3.jpg');
     assert.ok(!JSON.stringify(fg).includes('daughter') && !JSON.stringify(fk).includes('daughter') && !fk.images, 'no words in the GPU job or the kept copy');
   } finally { fake.close(); delete process.env.ANTHROPIC_API_KEY; delete process.env.ANTHROPIC_BASE_URL; }
+});
+
+test('arrows and coverage paint (2026-12-10)', () => {
+  const at = (rel, ring = 0) => ({ rel, pitch: ring ? -35 : 0, ring });
+  const some = [0, 10, 20, 30].map(r => at(r));
+  const c = cov2(some);
+  assert.equal(arrowFor(c, 35, 0, NEED.object, 1).kind, 'left', 'gap at a bigger angle: walk left round it');
+  assert.equal(arrowFor(c, 35, 0, NEED.object, 1).colour, 'green');
+  assert.equal(arrowFor(c, 5, 0, NEED.object, -1).kind, 'right', 'nearest gap is at 355 (behind the start)');
+  assert.equal(arrowFor(c, 5, 0, NEED.object, 1).colour, 'orange', 'walking the other way: go back');
+  assert.equal(arrowFor(c, 45, 0).kind, 'hold', 'standing in a grey section: hold steady');
+  assert.equal(arrowFor(c, 35, 1).kind, 'down', 'outer circle not done: lower the phone');
+  const full = cov2(Array.from({ length: 36 }, (_, i) => at(i * 10 + 5)));
+  assert.equal(arrowFor(full, 0, 0).kind, 'up', 'outer done: go up for the inner circle');
+  const all = cov2([...Array.from({ length: 36 }, (_, i) => at(i * 10 + 5)), ...Array.from({ length: 36 }, (_, i) => at(i * 10 + 5, 1))]);
+  assert.equal(arrowFor(all, 0, 1).kind, 'done');
+  const p = domePatches(0, 20);
+  assert.ok(p.length > 20 && p.length < 72, 'only patches facing the camera are drawn');
+  const front = p[p.length - 1]; assert.ok(front.i === 0 || front.i === 35, 'the patch nearest the camera is the section it is at');
+  assert.ok(p.every(q => q.pts.every(([x, y]) => Math.abs(x) <= 1.001 && Math.abs(y) <= 1.001)));
+  const left = domePatches(0, 10).find(q => q.ring === 0 && q.i === 6);   // 60-65 deg = a section to the walker's left
+  assert.ok(left.pts[0][0] < 0, 'sections at a bigger angle are drawn on the left, the way the arrow points');
 });
