@@ -45,10 +45,12 @@ this page should be fixed. The compact version that is sent to the three reviewe
 - Reviewers: source photos are the truth; judge only what the pictures show; give view, part, evidence and severity
   for each problem; do not excuse a mismatch with paint, reflections or polygon count.
 
-## 5. Privacy
-- Private capture builds (children's scans) are never sent to Claude, Gemini or OpenAI: the review endpoint returns 403,
-  private uploads are skipped as source photos, Claude reads only the typed words. Photos stay on the volume, never in
-  the repo; GitHub keeps only the cost record. [host/release-review.mjs, docs/SCAN_IMPORT.md]
+## 5. Private captures and content safety
+- Owner decision 2026-12-10: the reviewers should see and help with everything, private captures included, and
+  inappropriate material must be recognised and blocked for everyone who uses the product. This is being built; until it
+  lands, the code still keeps private capture builds away from the reviewers (the review endpoint returns 403 and private
+  uploads are skipped as source photos). This section will be updated to match the change when it merges.
+- Photos stay on the volume, never in the repo; GitHub keeps only the cost record. [docs/SCAN_IMPORT.md]
 - Never print keys or the site password.
 
 ## 6. Scan finishing (owner, 2026-12-08)
