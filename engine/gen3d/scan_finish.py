@@ -319,6 +319,28 @@ def preview_sheet(path, before, after, labels=('Before', 'After')):
     cv2.imwrite(path, np.vstack(rows), [cv2.IMWRITE_JPEG_QUALITY, 88])
 
 
+def remove_floor(V, F, C, band=0.02):
+    """An object or person stands on y = 0 (the printed sheet or the lowest points). The table or floor under it often
+    comes along as a flat round patch (Dr Pepper bottle, 2026-12-10). Removed: faces in the bottom band (2% of the
+    height, at least 5 mm, at most 2 cm) that face straight up and reach out past the object's own outline above the
+    band. Anything under the object's own outline stays (its base)."""
+    h = float(np.ptp(V[:, 1])); top = float(V[:, 1].min()) + float(np.clip(band * h, 0.005, 0.02))
+    cen = V[F].mean(1)
+    above = V[:, 1] > top + 0.5 * (top - V[:, 1].min())
+    if above.sum() < 50:
+        return V, F, C, {'faces': 0}
+    from scipy.spatial import cKDTree
+    # how far each low face is, sideways, from the object above the band
+    tree = cKDTree(V[above][:, [0, 2]]); dside, _ = tree.query(cen[:, [0, 2]])
+    # in the band and out past the object's outline: floor whatever its facing (its torn rim stands up)
+    bad = (cen[:, 1] < top) & (dside > max(0.02 * h, 0.004))
+    if not bad.any() or bad.mean() > 0.8:
+        return V, F, C, {'faces': 0}
+    F2 = F[~bad]; used = np.zeros(len(V), bool); used[F2.ravel()] = True
+    rm = -np.ones(len(V), np.int64); rm[used] = np.arange(used.sum())
+    return V[used], rm[F2], C[used], {'faces': int(bad.sum()), 'band_m': round(top - float(V[:, 1].min()), 4)}
+
+
 # ---------------------------------------------------------------- the step
 def finish(V, F, C, photo_dir=None, meta=None, job=None, work='/tmp/scan_finish', fog_level=0.5, fog_rel=0.75, min_views=5,
            max_trim=0.30, smooth_args=None):
@@ -327,6 +349,8 @@ def finish(V, F, C, photo_dir=None, meta=None, job=None, work='/tmp/scan_finish'
     t0 = time.time()
     rep = {'version': 2}
     size = float(np.linalg.norm(np.ptp(V, 0)))
+    if (job or {}).get('mode', 'object') in ('object', 'person'):
+        V, F, C, rep['floor_removed'] = remove_floor(V, F, C)
     # 1. smoothing that keeps detail (noise-capped), crumbs, small gaps (see-through ones are judged by the photos below)
     # loose pieces are judged by the photos below (a berry or a needle tip can be a separate piece): only dust goes here
     S1, F1, N1, C1, srep = msf.smooth_fill(V, F, C, **{'island': 0.0005, **(smooth_args or {})}, log=lambda *a: None)
