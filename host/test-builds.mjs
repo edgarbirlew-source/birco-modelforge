@@ -242,6 +242,14 @@ try {
   assert.equal(fj.instruction, 'make pink right croc slide'); assert.ok(!existsSync(join(fdir, 'model_rigged.glb')), 'old rigged copy removed');
   res = await fetch(base + '/api/builds/retry?id=' + fid, { method: 'POST', headers: H }); assert.equal(res.status, 409, 'not twice while it is queued');
   console.log('ok a finished Fine build can be built again, as another kind');
+  // 2026-12-10 (coffee table centrepiece): a build still queued 25 minutes after its last word may be started again;
+  // the Uploads page shows when it last moved (updated)
+  { const sj = JSON.parse(readFileSync(join(fdir, 'job.json'), 'utf8')); const old = new Date(Date.now() - 25 * 60e3).toISOString();
+    sj.log = [{ at: old, text: 'queued' }]; writeFileSync(join(fdir, 'job.json'), JSON.stringify(sj));
+    d = await (await fetch(base + '/api/builds', { headers: { cookie } })).json(); assert.equal(d.builds.find(x => x.id === fid).updated, old, 'last progress time shown');
+    res = await fetch(base + '/api/builds/retry?id=' + fid, { method: 'POST', headers: H }); assert.equal(res.status, 200, 'a stalled queued build can be started again');
+    res = await fetch(base + '/api/builds/retry?id=' + fid, { method: 'POST', headers: H }); assert.equal(res.status, 409, 'but not again straight after');
+    console.log('ok a stalled queued build can be started again'); }
   // 2026-12-08 (Edgar's truck): a failed Fine build left on "A person" is tried again as a vehicle, renamed, and a saved
   // job with the same capture session stops a second build after a restart (the in-memory guard is gone then)
   const tid = '20261208T143411Z-aaa111', tdir = join(tmp, 'gen', tid); mkdirSync(tdir, { recursive: true });
