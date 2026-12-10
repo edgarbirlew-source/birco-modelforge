@@ -38,7 +38,7 @@ test('gate: three valid reviews with no major finding pass, and every reviewer s
   assert.equal(r.gate.status, 'passed'); assert.ok(r.gate.passed); assert.ok(r.release);
   assert.deepEqual(seen.Claude.labels, ['SOURCE PHOTO 1: parking lot, rear', 'RENDER 1: rear, clay']);
   assert.deepEqual(seen.Gemini.labels, seen.Claude.labels); assert.deepEqual(seen.OpenAI.labels, seen.Claude.labels);
-  assert.match(seen.Claude.system, /SOURCE PHOTOS of the real subject/); assert.match(seen.Claude.user, /bbbbbbbbbbbb/);
+  assert.match(seen.Claude.system, /SOURCE PHOTOS of the real subject/); assert.match(seen.Claude.system, /ABOUT MODELFORGE/); assert.equal(seen.Gemini.system, seen.Claude.system); assert.equal(seen.OpenAI.system, seen.Claude.system); assert.match(seen.Claude.user, /bbbbbbbbbbbb/);
   assert.deepEqual(r.inputs, { sources: ['SOURCE PHOTO 1: parking lot, rear'], renders: ['RENDER 1: rear, clay'] });
 });
 
