@@ -1,12 +1,12 @@
-# STATUS.md: ModelForge snapshot (2026-12-11, about 10:25 PM UTC)
+# STATUS.md: ModelForge snapshot (2026-12-11, about 11:05 PM UTC)
 
 ## State
 - Drive work orders 1-19 were read, except PDF 16. The unbuilt list is `docs/UNBUILT_WORK_ORDERS.md`.
-- December GPU spend is $10.93 after the dwarf. Cap $100, hard stop $95. One GPU job at a time. Nothing is approved. Cohen and Comet stay untouched.
+- December GPU spend is $11.00 after the gatehouse. Cap $100, hard stop $95. One GPU job at a time. Nothing is approved. Cohen and Comet stay untouched.
 - PDF 19 room types, PDF 17's 37 materials, and every PDF 15 period set now have models. PDF 18's remaining rows are motion clips, not meshes.
 
 ## In flight
-- PDF 14 castle gatehouse `20261211T222044Z-404fed`. 300,000 faces. On the GPU path. Not in the app yet.
+- PDF 14 castle keep `20261211T230041Z-5e3cde`. 300,000 faces. On the GPU path. Not in the app yet.
 
 ## Already reached this resume
 - Bank vault `8eaf31` and kit `bk-bank`. Workbench `41ea05`, pallet rack `74d539`, kit `bk-factory`. Pew `a75fe8`, altar `406ba6`, kit `bk-church`. Theater seats `511006`, proscenium `fb5438`, kit `bk-theater`. Wine rack `dcd4c5`, sofa `9e7bbe`, kit `bk-residential`. Power loom `ad6437` replaces failed `e79027`.
@@ -18,7 +18,8 @@
 - Woolly Rhinoceros `09c279`, GPU $0.1973, needs correction 4/4/5. Giant Ground Sloth `9c57ae`, GPU $0.0478. Kit `bk-ice-age`. Sloth attempt `a0f845` ($0.0392) did not reach the app.
 - Chimera `b3f004`, GPU $0.0554, needs correction 5/4/8. Cerberus `8a6007`, GPU $0.0669, needs correction 5/4/8. Kit `bk-mythical-beasts`.
 - Fantasy Elf `c3d7ff`, GPU $0.0626, needs correction 5/4/5. Fantasy Dwarf `b9ec00`, GPU $0.0674, needs correction 6/5/5. Kit `bk-fantasy-humanoids`.
+- Castle Gatehouse `404fed`, GPU $0.0721, needs correction 4/4/6. The keep is its pair; the kit is not made yet.
 - GPU attempts that did not reach the app: proscenium `77b911` ($0.1782, texture-weight download), sofa `d81c5f` ($0.0304, texture-tool install), diner booth `0883b8` ($0.0177, texture-tool install), ground sloth `a0f845` ($0.0392, texture-tool install). Each was retried and the retry is in the app.
 
 ## Next
-- Finish the gatehouse, then a second castle piece and its kit, then the rest of PDF 14.
+- Finish the keep, pack the castle kit, then the rest of PDF 14.
