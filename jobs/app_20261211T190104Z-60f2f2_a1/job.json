@@ -1,0 +1,71 @@
+{
+ "id": "app_20261211T190104Z-60f2f2_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "left": "photo_0.png",
+  "back": "photo_2.png",
+  "right": "photo_3.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261211T190104Z-60f2f2: owner's instruction \"make an original hippogriff standing, an eagle head and beak, folded feathered wings, a horse body and tail, real-world shoulder height about 1.5 m, photorealistic dapple-grey coat and brown flight feathers. Original fictional design, not a film character.\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261211T190104Z-60f2f2",
+  "name": "Grey Hippogriff",
+  "kind": "creature",
+  "purpose": null,
+  "instruction": "make an original hippogriff standing, an eagle head and beak, folded feathered wings, a horse body and tail, real-world shoulder height about 1.5 m, photorealistic dapple-grey coat and brown flight feathers. Original fictional design, not a film character.",
+  "size": {
+   "length_m": 2.4,
+   "basis": "horse-sized hippogriff, owner said shoulder height about 1.5 m, body length about that of a horse, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 1,
+   "left": 0,
+   "back": 2,
+   "right": 3
+  },
+  "attempt": 1,
+  "type": "model",
+  "private": false,
+  "mode": null,
+  "front": null,
+  "material": null,
+  "rig": "quadruped",
+  "folder": "PDF 14 Fantasy Prehistoric and Science Fiction/Griffin",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T190104Z-60f2f2&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T190104Z-60f2f2&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T190104Z-60f2f2&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T190104Z-60f2f2&n=3"
+   }
+  ]
+ }
+}
