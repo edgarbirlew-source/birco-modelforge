@@ -16,12 +16,9 @@ The 37 listed names each have a tiling master already (wood, bark, leaves, fur, 
 ## PDF 15 Historical and Cultural
 Present period sets: medieval, colonial, Victorian, frontier, early industrial (including the new loom `20261211T094238Z-ad6437`).
 
-Unbuilt period sets, because the PDF names periods and not individual objects. The next builds are two representative assets and a kit for each, the same pattern as the periods already in the app:
+The PDF names periods, not individual objects. Present now includes Ancient: Greek Temple Portico `20261211T101552Z-fbe92d` (GPU $0.089, needs correction 4/4/5) and Roman Chariot `20261211T110521Z-61b1ab` (GPU $0.2083). Kit `bk-ancient`: https://modelforge-web-production.up.railway.app/models/?m=kit-bk-ancient
 
-- Ancient
-- Twentieth-century
-
-In flight: Ancient Greek temple portico `20261211T101552Z-fbe92d`, folder `PDF 15 Historical and Cultural/Ancient`.
+Still unbuilt as a period set: twentieth-century. In flight, not in the app yet: roadside diner `20261211T114416Z-4068cf`.
 
 ## PDF 14 Fantasy, Prehistoric, and Science Fiction
 Present: dinosaurs (T-rex, Brachiosaurus, Triceratops, Utahraptor, Pteranodon in the library).
