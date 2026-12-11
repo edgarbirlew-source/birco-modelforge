@@ -1,0 +1,189 @@
+{
+ "id": "job-20261211T190104Z-60f2f2",
+ "title": "Grey Hippogriff",
+ "at": "2026-12-11T19:34:30.695Z",
+ "sha256": "f4dee81762a3a62dc9780c4f99ac452923706cef2ce6054b6e4dbf79c23847f9",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A grey horse with raised brown wings and a small beak on a horse-shaped head; it reads as a winged horse more than the requested hippogriff with an eagle head and folded wings.",
+   "problems": [
+    {
+     "view": "2. RENDER 2: front; 4. RENDER 4: rear; 1. RENDER 1: three quarter",
+     "part": "Wings",
+     "problem": "The wings are raised and spread wide, not folded against the body as the brief requires.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "3. RENDER 3: side left; 1. RENDER 1: three quarter",
+     "part": "Head",
+     "problem": "The head is a horse skull shape with horse ears and a long hanging mane, with a small beak tip added. It is not an eagle head with feathering.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "Inner left hind leg (cannon and hoof)",
+     "problem": "Patchy light and brown speckled texture blotches, which look like scan or bake artifacts, on the far hind leg and hoof.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "3. RENDER 3: side left; 2. RENDER 2: front; 4. RENDER 4: rear",
+     "part": "Tail tip",
+     "problem": "The lower end of the tail turns into noisy white, stretched-looking texture with ragged translucent strands.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 2: front; 3. RENDER 3: side left",
+     "part": "Coat",
+     "problem": "The coat is a flat uniform grey shading to dark legs. There is no visible dapple pattern, although the brief asks for a photorealistic dapple-grey coat.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 2: front; 4. RENDER 4: rear",
+     "part": "Wing surfaces",
+     "problem": "The coverts are smeared and blobby. The flight feathers are not individually defined, and the leading-edge texture is muddy and does not read as photorealistic.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The horse body is solid and stands cleanly, but the model does not match the brief: the wings are spread instead of folded, and the head is a horse head with a beak rather than an eagle head. Texture artifacts on the far hind leg and the tail tip, and the missing dapple pattern, also need fixing before this is ready."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A stylized winged horse with an avian beak.",
+   "problems": [
+    {
+     "view": "all views",
+     "part": "wings",
+     "problem": "Wings are spread rather than folded as specified.",
+     "evidence": "Wings are elevated and extended outward across all renders.",
+     "severity": "major"
+    },
+    {
+     "view": "side left, rear",
+     "part": "wing root / back",
+     "problem": "Harsh, unblended geometry transition where wings meet spine.",
+     "evidence": "Visible seams and abrupt topological transition along dorsal ridge.",
+     "severity": "minor"
+    },
+    {
+     "view": "three quarter",
+     "part": "rear leg",
+     "problem": "Texture stretching and discoloration artifacts.",
+     "evidence": "Brown smearing visible on the inner surface of the right hind leg.",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "Model features open rather than folded wings, abrupt wing root junctions, and minor UV texture stretching on the hind legs."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This model reads as a hippogriff with a horse body, eagle-like head and beak, feathered wings, and a dapple-grey coat with brown flight feathers, matching the intended description.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "right rear leg",
+     "problem": "The right rear leg appears semi-transparent or has a rendering/material issue, making it look ghostly and inconsistent with the rest of the model.",
+     "evidence": "RENDER 1: three quarter, as painted",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 2: front, as painted",
+     "part": "beak and face",
+     "problem": "The beak and face lack clear eagle-like definition; the beak is not sharply hooked and the facial features are too smooth, making it less convincing as an eagle's head.",
+     "evidence": "RENDER 2: front, as painted",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 3: side left, as painted",
+     "part": "wings",
+     "problem": "The wings, while feathered, appear to be in a partially open rather than folded position, which does not fully match the 'folded feathered wings' requirement.",
+     "evidence": "RENDER 3: side left, as painted",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model captures the general concept of a hippogriff, but there is a major issue with the right rear leg appearing semi-transparent or incorrectly rendered. The beak and face could be more eagle-like, and the wings are not fully folded as described. Please address the leg rendering issue and consider refining the head and wing posture for a more accurate result."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "2. RENDER 2: front; 4. RENDER 4: rear; 1. RENDER 1: three quarter",
+    "part": "Wings",
+    "problem": "The wings are raised and spread wide, not folded against the body as the brief requires.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "3. RENDER 3: side left; 1. RENDER 1: three quarter",
+    "part": "Head",
+    "problem": "The head is a horse skull shape with horse ears and a long hanging mane, with a small beak tip added. It is not an eagle head with feathering.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "1. RENDER 1: three quarter",
+    "part": "Inner left hind leg (cannon and hoof)",
+    "problem": "Patchy light and brown speckled texture blotches, which look like scan or bake artifacts, on the far hind leg and hoof.",
+    "evidence": "none"
+   },
+   {
+    "by": "Gemini",
+    "view": "all views",
+    "part": "wings",
+    "problem": "Wings are spread rather than folded as specified.",
+    "evidence": "Wings are elevated and extended outward across all renders."
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "right rear leg",
+    "problem": "The right rear leg appears semi-transparent or has a rendering/material issue, making it look ghostly and inconsistent with the rest of the model.",
+    "evidence": "RENDER 1: three quarter, as painted"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject"
+  ]
+ },
+ "release": false,
+ "glb_sha256": "f4dee81762a3a62dc9780c4f99ac452923706cef2ce6054b6e4dbf79c23847f9",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
