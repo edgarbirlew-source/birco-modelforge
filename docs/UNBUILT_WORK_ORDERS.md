@@ -1,6 +1,6 @@
 # Unbuilt work-order items (2026-12-11)
 
-Drive folder `1tEywpT8BZ56_5VlVyhTDr5I-DUgr8gtd` was readable. PDF 16 (audio) is excluded. A listed name counts as present only when a succeeded app build or a library title is that thing. A material master counts for PDF 17. A scenery kit in `host/public/owner-review/numbered-pdfs.json` counts for the models named in that kit. Cohen and Comet are not counted. December GPU spend at this writing is $10.28 of the $95 hard stop.
+Drive folder `1tEywpT8BZ56_5VlVyhTDr5I-DUgr8gtd` was readable. PDF 16 (audio) is excluded. A listed name counts as present only when a succeeded app build or a library title is that thing. A material master counts for PDF 17. A scenery kit in `host/public/owner-review/numbered-pdfs.json` counts for the models named in that kit. Cohen and Comet are not counted. December GPU spend at this writing is $10.33 of the $95 hard stop.
 
 ## PDF 19 Architectural Specialty Interiors
 Present, one or more succeeded builds each: dental, medical clinic, hospital, salon, restaurant, commercial kitchen, grocery, retail, office, school, daycare, gym, hotel, laboratory, bank, warehouse, factory, church, theater, residential specialty rooms, and commercial tenant build-out. The PDF names room types, not extra fixture rows. No unbuilt PDF 19 row remains.
@@ -29,9 +29,9 @@ Mythical pair: Green-Grey Dragon `20261211T142018Z-788211` (GPU $0.0573) and Whi
 
 Tawny Griffin `20261211T153848Z-853d2f` (GPU $0.0608) is in the app. It still needs a second griffin before a kit.
 
-Woolly Rhinoceros `20261211T162220Z-09c279` (GPU $0.1973) is in the app. Ground sloth attempt `20261211T175647Z-a0f845` cost $0.0392 and did not reach the app (texture-tool install, no mesh). Retry `20261211T182533Z-9c57ae` is on the GPU path. The kit waits until that retry is in the app.
+Woolly Rhinoceros `20261211T162220Z-09c279` (GPU $0.1973) and Giant Ground Sloth `20261211T182533Z-9c57ae` (GPU $0.0478) are in the app. Sloth attempt `a0f845` cost $0.0392 and did not reach the app. Kit `bk-ice-age`: https://modelforge-web-production.up.railway.app/models/?m=kit-bk-ice-age
 
-Still unbuilt: a second griffin, mythical beasts, fantasy humanoids, castles, magical props, robots, androids, spacecraft, futuristic vehicles, space stations, alien environments, futuristic buildings, technology.
+In flight: hippogriff `20261211T190104Z-60f2f2`, the second griffin-family asset. Still unbuilt after that pair: mythical beasts, fantasy humanoids, castles, magical props, robots, androids, spacecraft, futuristic vehicles, space stations, alien environments, futuristic buildings, technology.
 
 ## PDF 13 Signs, Graphics, and Decals
 Unbuilt: street signs, traffic markings, directional signs, parking signs, storefront signage, billboards, building numbers, wayfinding, safety signs, construction signs, warehouse labels, fictional product labels, vehicle graphics, floor markings, posters, menus, stickers, dirt, scratches, cracks, stains, graffiti-style fictional graphics. No matching library titles.
