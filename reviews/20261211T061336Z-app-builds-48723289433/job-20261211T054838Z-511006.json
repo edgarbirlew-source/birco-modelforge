@@ -1,0 +1,164 @@
+{
+ "id": "job-20261211T054838Z-511006",
+ "title": "Theater Seat Row",
+ "at": "2026-12-11T06:14:14.845Z",
+ "sha256": "a9a5c0e222535f2e3aec3b24b9d43409044819a561a00855f5471600c34b93d1",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Reads clearly as a row of five red upholstered theater seats with flipped-up black seat pans, shared armrests with cup-holder caps, and dark steel pedestal legs, which matches the brief, but the surface texture is noisy.",
+   "problems": [
+    {
+     "view": "2 (labelled front, actually the right side view) and 4 (labelled rear, actually ",
+     "part": "End side panels and backrest sides",
+     "problem": "Heavy black, grey and white speckle noise is baked over the red velvet. It is concentrated toward the front and rear edges of the panel and on the lower backrest. It looks like a texture-baking or scan-noise artifact, not velvet, and is unacceptable for a photorealistic asset.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "2 (right side) and 4 (left side)",
+     "part": "Front top of the end armrests",
+     "problem": "A white or grey smear bleeds from the cup-holder cap onto the red armrest top, and the black armrest end block has blotchy edges.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "3 (labelled side left, actually the front view)",
+     "part": "Gaps between seats under the armrests, near the leg posts",
+     "problem": "Bluish-tinted patches and smeared colour appear on the inner side panels and leg posts, which are inconsistent with the red and black materials.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1 (three quarter)",
+     "part": "Seat backs and inner armrest sides",
+     "problem": "Scattered speckling and dark noisy patches appear on the inner seat surfaces and around the armrest joins, especially on the left two seats.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "All renders",
+     "part": "View labels and coverage",
+     "problem": "The view labels do not match the images: 2 is a side view, 3 is the front, and 4 is the opposite side. No true rear view was rendered, so the backs of the backrests cannot be checked.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The shape and layout of the five-seat theater row look right: the armrests, cup-holder caps, folded seats and pedestal legs are all in place and nothing floats. However, the velvet texture is covered in black and white speckle noise, most visibly on the end side panels, along with some colour smears and blue patches. These spoil the photorealistic look and should be cleaned up. Please also re-render with correct view labels and include a true rear view."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Row of five red theater seats with black frames and armrest cup holders.",
+   "problems": [
+    {
+     "view": "RENDER 1",
+     "part": "armrest supports and hinges",
+     "problem": "Visible texture fringing and stray discolored pixels along the metal uprights.",
+     "evidence": "Blue and light-colored artifacts visible around the intermediate armrest supports.",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 2",
+     "part": "outer armrest panel",
+     "problem": "Severe noise and grain in the texture map.",
+     "evidence": "Speckled, noisy surface texture across the entire red side panel.",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 4",
+     "part": "outer armrest panel",
+     "problem": "Heavy stippling and noise artifacts across the fabric texture.",
+     "evidence": "Uniform dark speckling throughout the side fabric surface.",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [],
+   "summary": "Overall proportions and structure match an auditorium seating row, but prominent texture noise and compression artifacts on side panels require cleanup."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A row of five upholstered theater seats with armrests and cup holders, matching the intended subject in form and layout.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "Seat row (all seats)",
+     "problem": "The model only has four seats instead of the required five for a row of five.",
+     "evidence": "none",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [
+    "Source photos of the real subject"
+   ],
+   "summary": "The model is well-shaped and materials look appropriate for theater seating, but it only contains four seats instead of the specified five. Please update the model to include five seats in the row as described in the requirements. No source photos were provided for further accuracy checks."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "2 (labelled front, actually the right side view) and 4 (labelled rear, actually ",
+    "part": "End side panels and backrest sides",
+    "problem": "Heavy black, grey and white speckle noise is baked over the red velvet. It is concentrated toward the front and rear edges of the panel and on the lower backrest. It looks like a texture-baking or scan-noise artifact, not velvet, and is unacceptable for a photorealistic asset.",
+    "evidence": "none"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 2",
+    "part": "outer armrest panel",
+    "problem": "Severe noise and grain in the texture map.",
+    "evidence": "Speckled, noisy surface texture across the entire red side panel."
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 4",
+    "part": "outer armrest panel",
+    "problem": "Heavy stippling and noise artifacts across the fabric texture.",
+    "evidence": "Uniform dark speckling throughout the side fabric surface."
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "Seat row (all seats)",
+    "problem": "The model only has four seats instead of the required five for a row of five.",
+    "evidence": "none"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject",
+   "OpenAI: missing reference: Source photos of the real subject"
+  ]
+ },
+ "release": false,
+ "glb_sha256": "a9a5c0e222535f2e3aec3b24b9d43409044819a561a00855f5471600c34b93d1",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
