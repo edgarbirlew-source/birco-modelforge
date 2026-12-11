@@ -1,6 +1,6 @@
 # Unbuilt work-order items (2026-12-11)
 
-Drive folder `1tEywpT8BZ56_5VlVyhTDr5I-DUgr8gtd` was readable. PDF 16 (audio) is excluded. A listed name counts as present only when a succeeded app build or a library title is that thing. A material master counts for PDF 17. A scenery kit in `host/public/owner-review/numbered-pdfs.json` counts for the models named in that kit. Cohen and Comet are not counted. December GPU spend at this writing is $10.73 of the $95 hard stop.
+Drive folder `1tEywpT8BZ56_5VlVyhTDr5I-DUgr8gtd` was readable. PDF 16 (audio) is excluded. A listed name counts as present only when a succeeded app build or a library title is that thing. A material master counts for PDF 17. A scenery kit in `host/public/owner-review/numbered-pdfs.json` counts for the models named in that kit. Cohen and Comet are not counted. December GPU spend at this writing is $10.80 of the $95 hard stop.
 
 ## PDF 19 Architectural Specialty Interiors
 Present, one or more succeeded builds each: dental, medical clinic, hospital, salon, restaurant, commercial kitchen, grocery, retail, office, school, daycare, gym, hotel, laboratory, bank, warehouse, factory, church, theater, residential specialty rooms, and commercial tenant build-out. The PDF names room types, not extra fixture rows. No unbuilt PDF 19 row remains.
@@ -33,9 +33,9 @@ Woolly Rhinoceros `20261211T162220Z-09c279` (GPU $0.1973) and Giant Ground Sloth
 
 Grey Hippogriff `20261211T190104Z-60f2f2` (GPU $0.3452) is in the app with the tawny griffin. Kit `bk-griffin`: https://modelforge-web-production.up.railway.app/models/?m=kit-bk-griffin
 
-Chimera `20261211T194137Z-b3f004` (GPU $0.0554, needs correction 5/4/8) is in the app. In flight: cerberus `20261211T202112Z-8a6007`, its pair. The mythical-beast kit waits until the cerberus is in the app.
+Chimera `20261211T194137Z-b3f004` (GPU $0.0554, needs correction 5/4/8) and Cerberus `20261211T202112Z-8a6007` (GPU $0.0669, needs correction 5/4/8) are in the app. Kit `bk-mythical-beasts`: https://modelforge-web-production.up.railway.app/models/?m=kit-bk-mythical-beasts
 
-Still unbuilt after that pair: fantasy humanoids, castles, magical props, robots, androids, spacecraft, futuristic vehicles, space stations, alien environments, futuristic buildings, technology.
+In flight: fantasy elf `20261211T210043Z-c3d7ff`. Still unbuilt: a second fantasy humanoid, castles, magical props, robots, androids, spacecraft, futuristic vehicles, space stations, alien environments, futuristic buildings, technology.
 
 ## PDF 13 Signs, Graphics, and Decals
 Unbuilt: street signs, traffic markings, directional signs, parking signs, storefront signage, billboards, building numbers, wayfinding, safety signs, construction signs, warehouse labels, fictional product labels, vehicle graphics, floor markings, posters, menus, stickers, dirt, scratches, cracks, stains, graffiti-style fictional graphics. No matching library titles.
