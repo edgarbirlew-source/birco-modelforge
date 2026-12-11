@@ -1,0 +1,206 @@
+{
+ "id": "job-20261211T222044Z-404fed",
+ "title": "Castle Gatehouse",
+ "at": "2026-12-11T22:54:41.754Z",
+ "sha256": "d9d0c04ba689a3c612b2d8adb8b39449f4ad10ed9ee522024632a0bf83560bd2",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "The model reads as a stylised stone gatehouse: two hollow crenellated towers with machicolation-style corbels flank a closed arched oak door. It only partly matches the brief, because the towers are rounded rectangles rather than round and the gate is shut at ground level rather than raised.",
+   "problems": [
+    {
+     "view": "3. RENDER 3: side left",
+     "part": "wooden gate",
+     "problem": "The brief asks for a raised gate. The model has a closed double door down to the ground, with no raised gate or portcullis and no open passage.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "both towers",
+     "problem": "The towers are boxy rounded-rectangle blocks with flat sides, not the round towers the brief asks for.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "2. RENDER 2: front / 3. RENDER 3: side left",
+     "part": "whole model orientation",
+     "problem": "The view labelled 'front' shows a blank tower flank, and the view labelled 'side left' shows the gate face. The gate faces a side axis instead of the front, so the model appears rotated 90° about Y.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "2. RENDER 2: front (right edge, mid height) and 4. RENDER 4: rear (left edge, mi",
+     "part": "stray curved piece",
+     "problem": "A small hook-shaped fragment sticks out past the wall silhouette at mid height. It does not correspond to any visible feature on the gate face and looks like loose or stray geometry.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "inner parapet walls of both towers",
+     "problem": "There are scattered black specks and dark patches on the inner merlon faces, consistent with small holes or broken texture. The tower interiors and the centre walkway are also an untextured dark cavity.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 2: front and 4. RENDER 4: rear",
+     "part": "tower outer side walls",
+     "problem": "The texture is smeared into horizontal streaks with no stone coursing, and noisy light and dark speckle covers it. It is much lower quality than the gate face.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "4. RENDER 4: rear",
+     "part": "rear facade",
+     "problem": "No true rear of the gatehouse is visible. The rear and front views show the same blank tower flank, so the back of the central wall and gate passage cannot be checked.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The castle styling, crenellations and gate-face textures are appealing, but the model does not match the brief: the towers are not round and the gate is closed rather than raised. It also appears rotated 90° so the gate faces sideways, and a stray hook-shaped piece sticks out of one side. Fix the orientation, the tower shape and the gate, remove the stray piece, and clean up the speckled and holed parapet and side textures before resubmitting."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Medieval stone castle gatehouse",
+   "problems": [
+    {
+     "view": "RENDER 1",
+     "part": "upper walkway / battlements interior",
+     "problem": "Broken geometry and missing polygons create visible interior holes.",
+     "evidence": "Jagged, missing geometry and black unrendered voids inside the upper towers and rear wall.",
+     "severity": "major"
+    },
+    {
+     "view": "all renders",
+     "part": "crenellations and corbels",
+     "problem": "Severe mesh noise and fragmented silhouette along upper trim.",
+     "evidence": "Speckled black artifacts and ragged edges contouring the crenels and merlons.",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "Asset matches the intended gatehouse design but suffers from broken interior walkway geometry and noisy, artifacted crenellation edges."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A stylized medieval castle gatehouse with two round towers, a central arched wooden gate, and crenellated battlements; reads clearly as a gatehouse but lacks reference for accuracy.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter",
+     "part": "Top surfaces of towers and wall",
+     "problem": "Noticeable black speckling and texture artifacts on the tops of the towers and wall, which detracts from realism and suggests a texture or shading issue.",
+     "evidence": "RENDER 1: three quarter",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3: side left",
+     "part": "Left side wall",
+     "problem": "Texture appears overly uniform and flat, with visible speckling artifacts, reducing the believability of weathered limestone.",
+     "evidence": "RENDER 3: side left",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 4: rear",
+     "part": "Rear wall",
+     "problem": "Rear is completely featureless and flat, which may be correct if not visible in use, but without a reference image or photo, this cannot be confirmed as accurate.",
+     "evidence": "none",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [
+    "Source photos of the real gatehouse or a labelled reference image for shape and details"
+   ],
+   "summary": "The model is clearly a castle gatehouse and the main forms are readable, but there are major texture artifacts on the tops and a lack of reference images makes it impossible to confirm the accuracy of the rear and overall proportions. Please provide source photos or a labelled reference, and address the texture issues for approval."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "3. RENDER 3: side left",
+    "part": "wooden gate",
+    "problem": "The brief asks for a raised gate. The model has a closed double door down to the ground, with no raised gate or portcullis and no open passage.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "1. RENDER 1: three quarter",
+    "part": "both towers",
+    "problem": "The towers are boxy rounded-rectangle blocks with flat sides, not the round towers the brief asks for.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "2. RENDER 2: front / 3. RENDER 3: side left",
+    "part": "whole model orientation",
+    "problem": "The view labelled 'front' shows a blank tower flank, and the view labelled 'side left' shows the gate face. The gate faces a side axis instead of the front, so the model appears rotated 90° about Y.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "2. RENDER 2: front (right edge, mid height) and 4. RENDER 4: rear (left edge, mi",
+    "part": "stray curved piece",
+    "problem": "A small hook-shaped fragment sticks out past the wall silhouette at mid height. It does not correspond to any visible feature on the gate face and looks like loose or stray geometry.",
+    "evidence": "none"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 1",
+    "part": "upper walkway / battlements interior",
+    "problem": "Broken geometry and missing polygons create visible interior holes.",
+    "evidence": "Jagged, missing geometry and black unrendered voids inside the upper towers and rear wall."
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter",
+    "part": "Top surfaces of towers and wall",
+    "problem": "Noticeable black speckling and texture artifacts on the tops of the towers and wall, which detracts from realism and suggests a texture or shading issue.",
+    "evidence": "RENDER 1: three quarter"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 4: rear",
+    "part": "Rear wall",
+    "problem": "Rear is completely featureless and flat, which may be correct if not visible in use, but without a reference image or photo, this cannot be confirmed as accurate.",
+    "evidence": "none"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject",
+   "OpenAI: missing reference: Source photos of the real gatehouse or a labelled reference image for shape and details"
+  ]
+ },
+ "release": false,
+ "glb_sha256": "d9d0c04ba689a3c612b2d8adb8b39449f4ad10ed9ee522024632a0bf83560bd2",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
