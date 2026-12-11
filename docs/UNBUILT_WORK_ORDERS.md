@@ -18,12 +18,12 @@ Present period sets: medieval, colonial, Victorian, frontier, early industrial (
 
 The PDF names periods, not individual objects. Present now includes Ancient: Greek Temple Portico `20261211T101552Z-fbe92d` (GPU $0.089, needs correction 4/4/5) and Roman Chariot `20261211T110521Z-61b1ab` (GPU $0.2083). Kit `bk-ancient`: https://modelforge-web-production.up.railway.app/models/?m=kit-bk-ancient
 
-Still unbuilt as a period set: twentieth-century. In flight, not in the app yet: roadside diner `20261211T114416Z-4068cf`.
+Twentieth-century is present: Roadside Diner `20261211T114416Z-4068cf` (GPU $0.0468) and Chrome Diner Booth `20261211T124742Z-a6cd52` (GPU $0.0354). A first booth attempt `0883b8` cost $0.0177 and did not reach the app (texture-tool install failed). Kit `bk-twentieth-century`: https://modelforge-web-production.up.railway.app/models/?m=kit-bk-twentieth-century
 
 ## PDF 14 Fantasy, Prehistoric, and Science Fiction
 Present: dinosaurs (T-rex, Brachiosaurus, Triceratops, Utahraptor, Pteranodon in the library).
 
-Unbuilt listed names: mammoths, saber-toothed cats, other prehistoric creatures, dragons, unicorns, griffins, mythical beasts, fantasy humanoids, castles, magical props, robots, androids, spacecraft, futuristic vehicles, space stations, alien environments, futuristic buildings, technology.
+In flight: woolly mammoth `20261211T131356Z-2020ff`. Still unbuilt: saber-toothed cats, other prehistoric creatures, dragons, unicorns, griffins, mythical beasts, fantasy humanoids, castles, magical props, robots, androids, spacecraft, futuristic vehicles, space stations, alien environments, futuristic buildings, technology.
 
 ## PDF 13 Signs, Graphics, and Decals
 Unbuilt: street signs, traffic markings, directional signs, parking signs, storefront signage, billboards, building numbers, wayfinding, safety signs, construction signs, warehouse labels, fictional product labels, vehicle graphics, floor markings, posters, menus, stickers, dirt, scratches, cracks, stains, graffiti-style fictional graphics. No matching library titles.
