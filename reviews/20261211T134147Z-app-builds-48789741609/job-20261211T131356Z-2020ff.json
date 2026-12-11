@@ -1,0 +1,199 @@
+{
+ "id": "job-20261211T131356Z-2020ff",
+ "title": "Woolly Mammoth",
+ "at": "2026-12-11T13:42:29.040Z",
+ "sha256": "b85377690bb68925f2eeaab6167e3ea2c14a01ed06a0695af22c204acd869ed0",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Reads clearly as a woolly mammoth standing on all fours with curved ivory tusks and a domed head, but the back, flanks and rump are smooth bare hide rather than the requested long shaggy fur, and the texture has visible artifacts.",
+   "problems": [
+    {
+     "view": "1. RENDER 1: three quarter; 3. RENDER 3: side left; 4. RENDER 4: rear",
+     "part": "back, upper flanks, rump and shoulder hump",
+     "problem": "The whole upper body is smooth, hairless-looking hide. Fur strands appear only on the lower legs, chest and lower rear. This fails the brief's 'long shaggy fur' and 'photorealistic brown fur'.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "2. RENDER 2: front; 4. RENDER 4: rear",
+     "part": "belly between the front legs and between the hind legs",
+     "problem": "A small lumpy, ragged clump of geometry hangs down under the body between the legs. It looks like a scan or generation fragment.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 2: front; 4. RENDER 4: rear",
+     "part": "whole texture, especially head, trunk, tusks and rump",
+     "problem": "Scattered dark speckle dots are baked into the albedo across the hide and the tusks.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "inner hind leg and inner front leg",
+     "problem": "Dark, blotchy, smeared texture patches show on the inner legs, like a bad bake or unseen area.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1. RENDER 1: three quarter; 3. RENDER 3: side left",
+     "part": "ear rim",
+     "problem": "A dark cracked seam line runs along the edge of the ear.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 2: front; 4. RENDER 4: rear",
+     "part": "fur at sides of the legs, knee height",
+     "problem": "Ragged, jagged fur flaps stick out from the leg silhouettes with torn-looking edges.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "4. RENDER 4: rear",
+     "part": "tail",
+     "problem": "The tail is a stubby pinkish bulbous lump fused to the rump and is shaded differently from the surrounding fur.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The mammoth's overall silhouette, tusks and head read well. However, the back, flanks and rump are smooth bare hide instead of the long shaggy fur that was asked for. Add fur over the upper body, then clean up the dangling belly fragment, the dark speckles, the blotchy inner-leg patches and the ear seam."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Woolly mammoth figurine",
+   "problems": [
+    {
+     "view": "side left",
+     "part": "torso",
+     "problem": "Inconsistent fur sculpt and texture detailing",
+     "evidence": "Large smooth bald patch on the mid-flank surrounded by dense fur ridges",
+     "severity": "major"
+    },
+    {
+     "view": "side left",
+     "part": "underbelly",
+     "problem": "Stepped geometry artifact",
+     "evidence": "Horizontal stepped ridge running along the bottom edge of the belly",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "Model captures the general mammoth form well, but suffers from inconsistent fur sculpting on the flank and unnatural stepped geometry on the underbelly."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This model reads as a stylized woolly mammoth with the correct general features (curved tusks, shoulder hump, brown fur), but lacks photorealism and has some anatomical and surface issues.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "Fur texture and body surface",
+     "problem": "The fur is stylized and lacks the photorealistic, long, shaggy appearance described in the brief. The body surface appears smooth in many areas where it should be covered in dense, long fur.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 2: front, as painted",
+     "part": "Tusks",
+     "problem": "Tusks are overly thick and have an exaggerated curve, giving a cartoonish appearance rather than a realistic one.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3: side left, as painted",
+     "part": "Head and trunk proportions",
+     "problem": "The head and trunk are overly simplified and rounded, lacking the anatomical detail and structure of a real mammoth.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 4: rear, as painted",
+     "part": "Fur and tail",
+     "problem": "The rear fur texture is repetitive and not convincingly shaggy; the tail is very simple and lacks detail.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [
+    "No source photos of the real subject were provided."
+   ],
+   "summary": "The model captures the basic shape and features of a woolly mammoth, but it is stylized and not photorealistic as requested. The fur, tusks, and head lack realistic detail and anatomical accuracy. Please provide source photos for a more precise review and consider refining the fur and tusk shapes for realism."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "1. RENDER 1: three quarter; 3. RENDER 3: side left; 4. RENDER 4: rear",
+    "part": "back, upper flanks, rump and shoulder hump",
+    "problem": "The whole upper body is smooth, hairless-looking hide. Fur strands appear only on the lower legs, chest and lower rear. This fails the brief's 'long shaggy fur' and 'photorealistic brown fur'.",
+    "evidence": "none"
+   },
+   {
+    "by": "Gemini",
+    "view": "side left",
+    "part": "torso",
+    "problem": "Inconsistent fur sculpt and texture detailing",
+    "evidence": "Large smooth bald patch on the mid-flank surrounded by dense fur ridges"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "Fur texture and body surface",
+    "problem": "The fur is stylized and lacks the photorealistic, long, shaggy appearance described in the brief. The body surface appears smooth in many areas where it should be covered in dense, long fur.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 2: front, as painted",
+    "part": "Tusks",
+    "problem": "Tusks are overly thick and have an exaggerated curve, giving a cartoonish appearance rather than a realistic one.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 3: side left, as painted",
+    "part": "Head and trunk proportions",
+    "problem": "The head and trunk are overly simplified and rounded, lacking the anatomical detail and structure of a real mammoth.",
+    "evidence": "none"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject",
+   "OpenAI: missing reference: No source photos of the real subject were provided."
+  ]
+ },
+ "release": false,
+ "glb_sha256": "b85377690bb68925f2eeaab6167e3ea2c14a01ed06a0695af22c204acd869ed0",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
