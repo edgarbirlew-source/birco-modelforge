@@ -1,6 +1,6 @@
 # Unbuilt work-order items (2026-12-11)
 
-Drive folder `1tEywpT8BZ56_5VlVyhTDr5I-DUgr8gtd` was readable. PDF 16 (audio) is excluded. A listed name counts as present only when a succeeded app build or a library title is that thing. A material master counts for PDF 17. A scenery kit in `host/public/owner-review/numbered-pdfs.json` counts for the models named in that kit. Cohen and Comet are not counted. December GPU spend at this writing is $10.24 of the $95 hard stop.
+Drive folder `1tEywpT8BZ56_5VlVyhTDr5I-DUgr8gtd` was readable. PDF 16 (audio) is excluded. A listed name counts as present only when a succeeded app build or a library title is that thing. A material master counts for PDF 17. A scenery kit in `host/public/owner-review/numbered-pdfs.json` counts for the models named in that kit. Cohen and Comet are not counted. December GPU spend at this writing is $10.28 of the $95 hard stop.
 
 ## PDF 19 Architectural Specialty Interiors
 Present, one or more succeeded builds each: dental, medical clinic, hospital, salon, restaurant, commercial kitchen, grocery, retail, office, school, daycare, gym, hotel, laboratory, bank, warehouse, factory, church, theater, residential specialty rooms, and commercial tenant build-out. The PDF names room types, not extra fixture rows. No unbuilt PDF 19 row remains.
@@ -29,7 +29,7 @@ Mythical pair: Green-Grey Dragon `20261211T142018Z-788211` (GPU $0.0573) and Whi
 
 Tawny Griffin `20261211T153848Z-853d2f` (GPU $0.0608) is in the app. It still needs a second griffin before a kit.
 
-Woolly Rhinoceros `20261211T162220Z-09c279` (GPU $0.1973) is in the app. In flight: giant ground sloth `20261211T175647Z-a0f845`. Those two are the other-prehistoric pair; the kit waits until the sloth is in the app.
+Woolly Rhinoceros `20261211T162220Z-09c279` (GPU $0.1973) is in the app. Ground sloth attempt `20261211T175647Z-a0f845` cost $0.0392 and did not reach the app (texture-tool install, no mesh). Retry `20261211T182533Z-9c57ae` is on the GPU path. The kit waits until that retry is in the app.
 
 Still unbuilt: a second griffin, mythical beasts, fantasy humanoids, castles, magical props, robots, androids, spacecraft, futuristic vehicles, space stations, alien environments, futuristic buildings, technology.
 
