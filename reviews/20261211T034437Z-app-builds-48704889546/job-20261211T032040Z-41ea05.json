@@ -1,0 +1,220 @@
+{
+ "id": "job-20261211T032040Z-41ea05",
+ "title": "Industrial Workbench",
+ "at": "2026-12-11T03:45:12.320Z",
+ "sha256": "fc6463c5f54f48de40d27310e1856e49e1a774311e8cf0090cbf7ee193c188ea",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Reads clearly as a steel-framed workbench with a pegboard back, a vise, a drawer unit and an orange top, but it has a stray floating rod, no overhead light, and rough, noisy textures.",
+   "problems": [
+    {
+     "view": "1 (three quarter), 2 (front), 3 (side left), 4 (rear)",
+     "part": "Thin vertical rod beside the bench",
+     "problem": "A long, thin, rusty rod about 2 m tall stands on its own, disconnected from the bench. In views 2 and 4 it passes straight through the vise and the bench top. It is a loose, floating artefact.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "1 (three quarter), 3 (side left)",
+     "part": "Overhead light",
+     "problem": "The requested overhead light is missing. The top frame is an empty rectangle with two small hooks and no lamp fixture.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "1 (three quarter), 3 (side left)",
+     "part": "Pegboard panel",
+     "problem": "Peg holes appear only on the right third. The rest of the panel is a blurry, smeared grey texture with no holes.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "1 (three quarter)",
+     "part": "Lower shelf",
+     "problem": "The shelf surface is covered in blotchy rust and white patches that look like scan noise rather than a clean steel shelf. Under the drawer unit, the shelf is only partial thin plates with gaps.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2 (front), 4 (rear)",
+     "part": "Steel frame and back panel",
+     "problem": "Heavy black, white and orange speckle noise across all of the grey steel surfaces. This does not read as photorealistic painted steel.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1 (three quarter), 2 (front)",
+     "part": "Bench top",
+     "problem": "The top is a smooth, glossy orange slab with no wood grain, so it reads as plastic rather than hardwood.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2 (front), 4 (rear)",
+     "part": "Drawer cabinet base",
+     "problem": "A thin plate flange sticks out at the bottom of the drawer cabinet, past its side.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The bench's overall shape, vise and drawers are recognisable. However, a stray floating rod cuts through the model, the overhead light is missing, and the pegboard holes cover only part of the panel. Remove the rod, add the light, and clean up the noisy steel and shelf textures and the plastic-looking top before using it as a photorealistic game prop."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Industrial workbench with vise, drawers, and partial pegboard backer.",
+   "problems": [
+    {
+     "view": "all",
+     "part": "scene / extraneous geometry",
+     "problem": "Floating detached vertical mesh element artifact present alongside the model.",
+     "evidence": "A thin textured vertical strip floats disconnected to the left and through the model space.",
+     "severity": "major"
+    },
+    {
+     "view": "front",
+     "part": "backboard",
+     "problem": "Incomplete pegboard perforation pattern.",
+     "evidence": "Pegboard holes appear on the right half while the left half is flat and unperforated.",
+     "severity": "major"
+    },
+    {
+     "view": "three quarter",
+     "part": "lower shelf",
+     "problem": "Severe texture distortion and missing floor plate section.",
+     "evidence": "Rust texture on the lower shelf is heavily distorted with an irregular cutout near the leg.",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model contains floating stray geometry and an incomplete pegboard backer texture that require correction before approval."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This model reads as an industrial workbench with a pegboard, overhead frame, vise, drawers, and a hardwood top, matching the intended subject in overall form and material appearance.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "pegboard area (upper back frame)",
+     "problem": "The overhead light is missing; only the frame is present, with no visible light fixture or illumination element.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "pegboard (back panel)",
+     "problem": "Pegboard holes are not clearly defined; the surface appears as a blurry or low-detail texture rather than a perforated pegboard, reducing photorealism.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "vise",
+     "problem": "The vise's handle appears slightly bent and the vise base blends into the worktop, lacking clear separation or mounting detail.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "lower shelf",
+     "problem": "The lower shelf texture appears excessively rusted and noisy, which may not match the intended photorealistic but functional factory prop aesthetic.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [
+    "No source photos of the real subject were provided."
+   ],
+   "summary": "The model captures the general shape and material intent of an industrial workbench, but it is missing a visible overhead light fixture and the pegboard lacks realistic perforation detail. These are significant issues for a photorealistic asset. Please address these before resubmitting. Source photos of the real subject would also help with further accuracy."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "1 (three quarter), 2 (front), 3 (side left), 4 (rear)",
+    "part": "Thin vertical rod beside the bench",
+    "problem": "A long, thin, rusty rod about 2 m tall stands on its own, disconnected from the bench. In views 2 and 4 it passes straight through the vise and the bench top. It is a loose, floating artefact.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "1 (three quarter), 3 (side left)",
+    "part": "Overhead light",
+    "problem": "The requested overhead light is missing. The top frame is an empty rectangle with two small hooks and no lamp fixture.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "1 (three quarter), 3 (side left)",
+    "part": "Pegboard panel",
+    "problem": "Peg holes appear only on the right third. The rest of the panel is a blurry, smeared grey texture with no holes.",
+    "evidence": "none"
+   },
+   {
+    "by": "Gemini",
+    "view": "all",
+    "part": "scene / extraneous geometry",
+    "problem": "Floating detached vertical mesh element artifact present alongside the model.",
+    "evidence": "A thin textured vertical strip floats disconnected to the left and through the model space."
+   },
+   {
+    "by": "Gemini",
+    "view": "front",
+    "part": "backboard",
+    "problem": "Incomplete pegboard perforation pattern.",
+    "evidence": "Pegboard holes appear on the right half while the left half is flat and unperforated."
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "pegboard area (upper back frame)",
+    "problem": "The overhead light is missing; only the frame is present, with no visible light fixture or illumination element.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "pegboard (back panel)",
+    "problem": "Pegboard holes are not clearly defined; the surface appears as a blurry or low-detail texture rather than a perforated pegboard, reducing photorealism.",
+    "evidence": "none"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject",
+   "OpenAI: missing reference: No source photos of the real subject were provided."
+  ]
+ },
+ "release": false,
+ "glb_sha256": "fc6463c5f54f48de40d27310e1856e49e1a774311e8cf0090cbf7ee193c188ea",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
