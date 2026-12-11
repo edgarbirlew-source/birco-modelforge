@@ -1,0 +1,220 @@
+{
+ "id": "job-20261201T191724Z-608ed6",
+ "title": "Bank Teller Counter",
+ "at": "2026-12-11T03:31:59.569Z",
+ "sha256": "d9406069dc8ea3aa2cc5bb72132c5beaec124ca9d218074410ad325ec5a33c8b",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A long wood-veneer counter with stepped raised blocks and four bare metal posts. It reads as a generic counter or bar rather than a three-station bank teller line with a glass security partition.",
+   "problems": [
+    {
+     "view": "1. RENDER 1: three quarter; 3. RENDER 3: side left",
+     "part": "Glass security partition",
+     "problem": "There is no glass at all. The four posts stand bare, with nothing spanning between them, so the required 0.8 m glass partition above the counter is missing.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "1. RENDER 1: three quarter; 3. RENDER 3: side left",
+     "part": "Teller stations",
+     "problem": "The counter top is four raised blocks with four posts and small recesses between them. There are no clearly defined three teller stations (no transaction windows, work surfaces or customer ledges), so the station layout does not read as requested.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "2. RENDER 2: front; 4. RENDER 4: rear",
+     "part": "Rear of counter top behind the raised blocks",
+     "problem": "Lumpy, melted orange-brown blobs bulge up and spill over the back edge of the lower counter ledge. The surface is shapeless, not a modelled teller work surface.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "2. RENDER 2: front; 4. RENDER 4: rear",
+     "part": "End panels and ledges",
+     "problem": "The texture is covered in white and dark speckle noise, with a dark smudged patch near the upper back corner. This looks like texture baking artifacts rather than wood veneer.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "1. RENDER 1: three quarter; 2. RENDER 2: front",
+     "part": "Metal posts and side knobs",
+     "problem": "The posts have blobby, uneven knob fittings and random rust specks. The white half-domes stuck on the raised block faces look like stray scan blobs, not hardware.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1. RENDER 1: three quarter; 3. RENDER 3: side left",
+     "part": "Granite surfaces",
+     "problem": "The granite appears only as thin dark trim bands. There is no readable granite counter top, so the requested material set is only partly delivered.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 2: front; 3. RENDER 3: side left",
+     "part": "View labelling",
+     "problem": "The render labelled 'front' shows the short end, and the one labelled 'side left' shows the long face.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model has the basic stepped wooden counter shape, but the glass security partition is missing entirely and the three teller stations are not defined. The back top surface is a lumpy melted mass, and the end textures are full of speckle noise. It needs the glass added, proper station geometry, and cleaned-up surfaces and textures before it can go into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "bank teller counter",
+   "problems": [
+    {
+     "view": "all renders",
+     "part": "security partition",
+     "problem": "missing glass partition panels",
+     "evidence": "only metal support posts are present with empty brackets",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1, 2, 4",
+     "part": "rear counter area",
+     "problem": "deformed blobby geometry",
+     "evidence": "irregular curved masses bulging outward behind the main counter wall",
+     "severity": "major"
+    },
+    {
+     "view": "all renders",
+     "part": "surfaces",
+     "problem": "unrealistic materials and texture artifacts",
+     "evidence": "muddy painted surfaces with dense white noise speckles rather than wood veneer or polished stone",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model lacks the required glass security panels between the upright posts, exhibits blobby geometric artifacts on the rear side, and lacks photorealistic architectural materials."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This model reads as a multi-station counter with dividers, but lacks the expected glass security partitions and realistic material detail for a photorealistic bank teller line.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "glass security partition",
+     "problem": "No visible glass panels above the counter, only metal posts are present, which does not match the description of a glass security partition.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "materials (wood, granite, glass)",
+     "problem": "Materials lack photorealistic detail; wood and granite appear flat and uniform, and glass is missing entirely.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 2: front, as painted",
+     "part": "countertop and dividers",
+     "problem": "Countertop and dividers have visible texture repetition and lack the depth and reflectivity expected of granite and glass.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [
+    "Source photos of the real subject (actual bank teller counter)"
+   ],
+   "summary": "The model has the basic shape of a teller counter with dividers, but it is missing the crucial glass security partitions and realistic material finishes. Please add the glass panels and improve the material realism for wood, granite, and glass to meet the photorealistic requirement. Source photos of a real bank counter would help ensure accuracy."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "1. RENDER 1: three quarter; 3. RENDER 3: side left",
+    "part": "Glass security partition",
+    "problem": "There is no glass at all. The four posts stand bare, with nothing spanning between them, so the required 0.8 m glass partition above the counter is missing.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "1. RENDER 1: three quarter; 3. RENDER 3: side left",
+    "part": "Teller stations",
+    "problem": "The counter top is four raised blocks with four posts and small recesses between them. There are no clearly defined three teller stations (no transaction windows, work surfaces or customer ledges), so the station layout does not read as requested.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "2. RENDER 2: front; 4. RENDER 4: rear",
+    "part": "Rear of counter top behind the raised blocks",
+    "problem": "Lumpy, melted orange-brown blobs bulge up and spill over the back edge of the lower counter ledge. The surface is shapeless, not a modelled teller work surface.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "2. RENDER 2: front; 4. RENDER 4: rear",
+    "part": "End panels and ledges",
+    "problem": "The texture is covered in white and dark speckle noise, with a dark smudged patch near the upper back corner. This looks like texture baking artifacts rather than wood veneer.",
+    "evidence": "none"
+   },
+   {
+    "by": "Gemini",
+    "view": "all renders",
+    "part": "security partition",
+    "problem": "missing glass partition panels",
+    "evidence": "only metal support posts are present with empty brackets"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 1, 2, 4",
+    "part": "rear counter area",
+    "problem": "deformed blobby geometry",
+    "evidence": "irregular curved masses bulging outward behind the main counter wall"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "glass security partition",
+    "problem": "No visible glass panels above the counter, only metal posts are present, which does not match the description of a glass security partition.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "materials (wood, granite, glass)",
+    "problem": "Materials lack photorealistic detail; wood and granite appear flat and uniform, and glass is missing entirely.",
+    "evidence": "none"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject",
+   "OpenAI: missing reference: Source photos of the real subject (actual bank teller counter)"
+  ]
+ },
+ "release": false,
+ "glb_sha256": "d9406069dc8ea3aa2cc5bb72132c5beaec124ca9d218074410ad325ec5a33c8b",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
