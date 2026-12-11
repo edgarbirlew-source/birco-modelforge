@@ -1,0 +1,220 @@
+{
+ "id": "job-20261211T023223Z-8eaf31",
+ "title": "Bank Vault Door",
+ "at": "2026-12-11T03:08:10.414Z",
+ "sha256": "14593e8ae8a03119827903f1fd2955d7b9a2e8c91496e3d6448c66045a234131",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Reads clearly as a round vault door with a ring of bolt heads and a right-side hinge in a square frame, but the frame does not read as concrete and the finish is noisy rather than photorealistic polished steel.",
+   "problems": [
+    {
+     "view": "2 (labelled front, actually a side view) and 4 (labelled rear, actually the othe",
+     "part": "frame side faces",
+     "problem": "Scattered white and black speckle noise across the whole side faces, especially in vertical bands near the edges. It looks like texture or bake artefacts, not a material finish.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "1 (three quarter) and 3 (labelled side left, actually the front view)",
+     "part": "door outer rings and bolt ring edge",
+     "problem": "Ragged, jagged edges with dark streaks and fringing around the concentric rings, worst on the left side of the door. The geometry and texture edges are noisy instead of clean machined steel.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "1 (three quarter) and 3 (front)",
+     "part": "frame",
+     "problem": "The frame is a uniform flat grey box with a recessed panel and has no concrete surface character. It reads as painted metal, not the requested painted concrete.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "1 (three quarter) and 3 (front)",
+     "part": "door steel",
+     "problem": "The steel is matte, flat grey with soft blotches and has no polished stainless reflectivity, so it does not meet the photorealistic polished stainless brief.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2 and 4 (side views)",
+     "part": "door depth",
+     "problem": "The door projects only slightly from the frame face, so it does not read as a massive 0.6 m thick vault door.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "all",
+     "part": "render labels",
+     "problem": "The picture labels do not match the content: the 'front' render is a side, 'side left' is the front, and the 'rear' render is a side. No true rear view was rendered, so the back face cannot be checked.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The overall shape is a recognisable round vault door with bolts and a hinge in a square frame. However, the side faces are covered in speckle artefacts, the ring edges are ragged, and the frame does not look like concrete. Clean the texture noise and edges and give the frame and steel proper concrete and polished stainless materials before it goes into the library; please also render a true rear view."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A round vault door set into a square frame with hinge and perimeter bolt details, rendered in uniform gray.",
+   "problems": [
+    {
+     "view": "RENDER 1, RENDER 2",
+     "part": "door face",
+     "problem": "Missing opening mechanism or locking wheel",
+     "evidence": "Center circular face is completely blank with no handle or dial mechanism.",
+     "severity": "major"
+    },
+    {
+     "view": "all renders",
+     "part": "materials",
+     "problem": "Uniform diffuse material across all elements",
+     "evidence": "Entire asset has flat gray shading instead of polished steel and painted concrete.",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1, RENDER 2",
+     "part": "outer ring rim",
+     "problem": "Meshing artifacts and non-manifold appearance",
+     "evidence": "Dark jagged noise and inconsistent silhouette along the left inner recess edge.",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "Model captures the general silhouette of a vault door, but lacks distinct materials, a locking wheel/handle, and exhibits minor mesh noise along the perimeter recess."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This model reads as a heavy, industrial-style round vault door set in a concrete frame, but lacks some key photorealistic details and reference accuracy.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "vault door surface and bolts",
+     "problem": "The surface of the door and bolts appears overly smooth and lacks the fine detail, reflectivity, and sharpness expected from polished stainless steel; bolts are not clearly defined as separate locking mechanisms.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 2: front, as painted",
+     "part": "hinge and locking mechanism",
+     "problem": "The hinge and locking mechanism are blocky and lack the intricate detail and realism typical of a bank vault door; the hinge appears as a simple block rather than a robust, multi-part assembly.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3: side left, as painted",
+     "part": "concrete frame",
+     "problem": "The concrete frame is uniformly smooth and lacks the texture, color variation, and realism of painted or poured concrete.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 4: rear, as painted",
+     "part": "rear of vault door",
+     "problem": "No visible locking bolts or mechanisms on the rear side, which are typically present on real vault doors for realism and function.",
+     "evidence": "none",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [
+    "Source photos of the real subject (bank vault door and frame)"
+   ],
+   "summary": "The model captures the general form of a round vault door in a concrete frame, but lacks the photorealistic material detail and mechanical complexity expected for a bank vault. The absence of source photos makes it impossible to verify accuracy. Please add more realistic surface details, refine the hinge and locking mechanisms, and provide reference photos for a complete review."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "2 (labelled front, actually a side view) and 4 (labelled rear, actually the othe",
+    "part": "frame side faces",
+    "problem": "Scattered white and black speckle noise across the whole side faces, especially in vertical bands near the edges. It looks like texture or bake artefacts, not a material finish.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "1 (three quarter) and 3 (labelled side left, actually the front view)",
+    "part": "door outer rings and bolt ring edge",
+    "problem": "Ragged, jagged edges with dark streaks and fringing around the concentric rings, worst on the left side of the door. The geometry and texture edges are noisy instead of clean machined steel.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "1 (three quarter) and 3 (front)",
+    "part": "frame",
+    "problem": "The frame is a uniform flat grey box with a recessed panel and has no concrete surface character. It reads as painted metal, not the requested painted concrete.",
+    "evidence": "none"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 1, RENDER 2",
+    "part": "door face",
+    "problem": "Missing opening mechanism or locking wheel",
+    "evidence": "Center circular face is completely blank with no handle or dial mechanism."
+   },
+   {
+    "by": "Gemini",
+    "view": "all renders",
+    "part": "materials",
+    "problem": "Uniform diffuse material across all elements",
+    "evidence": "Entire asset has flat gray shading instead of polished steel and painted concrete."
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "vault door surface and bolts",
+    "problem": "The surface of the door and bolts appears overly smooth and lacks the fine detail, reflectivity, and sharpness expected from polished stainless steel; bolts are not clearly defined as separate locking mechanisms.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 2: front, as painted",
+    "part": "hinge and locking mechanism",
+    "problem": "The hinge and locking mechanism are blocky and lack the intricate detail and realism typical of a bank vault door; the hinge appears as a simple block rather than a robust, multi-part assembly.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 4: rear, as painted",
+    "part": "rear of vault door",
+    "problem": "No visible locking bolts or mechanisms on the rear side, which are typically present on real vault doors for realism and function.",
+    "evidence": "none"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject",
+   "OpenAI: missing reference: Source photos of the real subject (bank vault door and frame)"
+  ]
+ },
+ "release": false,
+ "glb_sha256": "14593e8ae8a03119827903f1fd2955d7b9a2e8c91496e3d6448c66045a234131",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
