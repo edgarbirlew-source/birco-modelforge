@@ -1,0 +1,72 @@
+{
+ "id": "app_20261211T214059Z-b9ec00_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_0.png",
+  "left": "photo_1.png",
+  "back": "photo_2.png",
+  "right": "photo_3.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261211T214059Z-b9ec00: owner's instruction \"make an original fantasy dwarf standing, a short broad humanoid, a full beard, a wool tunic, a leather belt and boots, real-world height about 1.3 m, photorealistic skin and cloth. Original fictional design, not a film character.\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261211T214059Z-b9ec00",
+  "name": "Fantasy Dwarf",
+  "kind": "character",
+  "purpose": null,
+  "instruction": "make an original fantasy dwarf standing, a short broad humanoid, a full beard, a wool tunic, a leather belt and boots, real-world height about 1.3 m, photorealistic skin and cloth. Original fictional design, not a film character.",
+  "size": {
+   "height_m": 1.3,
+   "length_m": null,
+   "basis": "original fantasy dwarf, owner said about 1.3 m tall, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 0,
+   "left": 1,
+   "back": 2,
+   "right": 3
+  },
+  "attempt": 1,
+  "type": "model",
+  "private": false,
+  "mode": null,
+  "front": null,
+  "material": null,
+  "rig": "humanoid",
+  "folder": "PDF 14 Fantasy Prehistoric and Science Fiction/Fantasy Humanoid",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T214059Z-b9ec00&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T214059Z-b9ec00&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T214059Z-b9ec00&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T214059Z-b9ec00&n=3"
+   }
+  ]
+ }
+}
