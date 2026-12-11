@@ -1,0 +1,60 @@
+{
+ "id": "app_20261211T230041Z-5e3cde_a1",
+ "model": "hunyuan3d_2",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261211T230041Z-5e3cde: owner's instruction \"make a medieval square stone castle keep, four corner turrets, a crenellated roof, a timber door, real-world size about 16 m wide, 22 m tall and 16 m deep, weathered limestone. A building, not a character.\". Owner-uploaded photos; the first is the input.",
+ "app_build": {
+  "id": "20261211T230041Z-5e3cde",
+  "name": "Stone Castle Keep",
+  "kind": "building",
+  "purpose": null,
+  "instruction": "make a medieval square stone castle keep, four corner turrets, a crenellated roof, a timber door, real-world size about 16 m wide, 22 m tall and 16 m deep, weathered limestone. A building, not a character.",
+  "size": {
+   "length_m": 16,
+   "basis": "owner said about 16 m wide, 22 m tall and 16 m deep, not measured"
+  },
+  "faces": 300000,
+  "views": null,
+  "attempt": 1,
+  "type": "model",
+  "private": false,
+  "mode": null,
+  "front": null,
+  "material": null,
+  "rig": null,
+  "folder": "PDF 14 Fantasy Prehistoric and Science Fiction/Castle",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T230041Z-5e3cde&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T230041Z-5e3cde&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T230041Z-5e3cde&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T230041Z-5e3cde&n=3"
+   }
+  ]
+ }
+}
