@@ -1,0 +1,71 @@
+{
+ "id": "app_20261211T023223Z-8eaf31_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_0.png",
+  "left": "photo_1.png",
+  "back": "photo_2.png",
+  "right": "photo_3.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261211T023223Z-8eaf31: owner's instruction \"make a bank vault door round steel with locking bolts and hinge, set in a concrete frame, real-world size about 2.2 m diameter 0.6 m thick, photorealistic bank materials polished stainless steel and painted concrete\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261211T023223Z-8eaf31",
+  "name": "Bank Vault Door",
+  "kind": "object",
+  "purpose": null,
+  "instruction": "make a bank vault door round steel with locking bolts and hinge, set in a concrete frame, real-world size about 2.2 m diameter 0.6 m thick, photorealistic bank materials polished stainless steel and painted concrete",
+  "size": {
+   "length_m": 2.6,
+   "basis": "owner said about 2.2 m diameter door, 0.6 m thick; square concrete frame around it roughly 2.6 m wide, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 0,
+   "left": 1,
+   "back": 2,
+   "right": 3
+  },
+  "attempt": 1,
+  "type": "model",
+  "private": false,
+  "mode": null,
+  "front": null,
+  "material": null,
+  "rig": null,
+  "folder": "PDF 19 Architectural Specialty Interiors/Bank",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T023223Z-8eaf31&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T023223Z-8eaf31&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T023223Z-8eaf31&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T023223Z-8eaf31&n=3"
+   }
+  ]
+ }
+}
