@@ -1,0 +1,67 @@
+{
+ "id": "app_20261211T032040Z-41ea05_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_0.png",
+  "back": "photo_2.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261211T032040Z-41ea05: owner's instruction \"make a factory industrial workbench with pegboard, overhead light, vise and drawers, real-world size about 1.8 m long 0.75 m deep 0.9 m tall bench, 2 m total, photorealistic factory materials steel and hardwood top\". Owner-uploaded photos; built from the front, back views together.",
+ "app_build": {
+  "id": "20261211T032040Z-41ea05",
+  "name": "Industrial Workbench",
+  "kind": "object",
+  "purpose": "Factory prop for the racing game, photorealistic steel and hardwood",
+  "instruction": "make a factory industrial workbench with pegboard, overhead light, vise and drawers, real-world size about 1.8 m long 0.75 m deep 0.9 m tall bench, 2 m total, photorealistic factory materials steel and hardwood top",
+  "size": {
+   "length_m": 1.8,
+   "basis": "Owner said about 1.8 m long, 0.75 m deep, 0.9 m bench height, 2 m total height, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 0,
+   "back": 2
+  },
+  "attempt": 1,
+  "type": "model",
+  "private": false,
+  "mode": null,
+  "front": null,
+  "material": null,
+  "rig": null,
+  "folder": "PDF 19 Architectural Specialty Interiors/Factory",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T032040Z-41ea05&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T032040Z-41ea05&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T032040Z-41ea05&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T032040Z-41ea05&n=3"
+   }
+  ]
+ }
+}
