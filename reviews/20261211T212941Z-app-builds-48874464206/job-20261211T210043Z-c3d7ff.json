@@ -1,0 +1,213 @@
+{
+ "id": "job-20261211T210043Z-c3d7ff",
+ "title": "Fantasy Elf",
+ "at": "2026-12-11T21:30:13.672Z",
+ "sha256": "acfe997f848f11301635f0b19ea1cfcded5a77dd9c5e0b78f47b44871b19a6d5",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A standing slender elf with pointed ears, a long cream linen tunic with a leather belt and pouch, dark trousers and brown leather boots; it matches the brief well in design, but the surface textures have obvious speckle artefacts.",
+   "problems": [
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "right trouser leg and right boot",
+     "problem": "Dense scatter of white/light speckles across the trouser leg and boot surface, reading as broken texture pixels rather than material detail",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "tunic side panel below armpit and near hem (viewer's left side)",
+     "problem": "Dark brown/black speckle flecks on the cream linen along the side seam and hem, like texture bleed from trousers or background",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "2. RENDER 2: front",
+     "part": "tunic hem, cuffs and boot shafts",
+     "problem": "White and dark fleck artefacts along the hem edges, at the sleeve cuffs and on both boots",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "3. RENDER 3: side left",
+     "part": "tunic hem and sleeve cuff",
+     "problem": "Ragged dark specks along the hem edge and around the cuff; the hem edge also looks frayed and uneven in the geometry",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "4. RENDER 4: rear",
+     "part": "hair at shoulders and tunic hem",
+     "problem": "Hair ends merge into the tunic as a smeared blob with white flecks at the edge; the back of the hair is flat with little strand definition; white flecks along the back hem",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 2: front",
+     "part": "belt pouch and hanging belt end",
+     "problem": "The pouch and strap end look smeared and lumpy, with poorly defined form and stray light pixels on the pouch",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The elf design reads clearly: pointed ears, linen tunic, belt and leather boots, with a believable slender figure and good proportions. However, the texture has widespread speckle artefacts, worst on the right leg and boot and on the tunic sides, which break the photorealistic look. Clean up the texture bleed and the frayed hem edges, and refine the hair and pouch, before the model goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Fantasy elf in medieval attire",
+   "problems": [
+    {
+     "view": "all views",
+     "part": "legs, boots, tunic, hands",
+     "problem": "Severe texture noise and baking artifacts",
+     "evidence": "Visible white speckling across the lower tunic, pants, and boots",
+     "severity": "major"
+    },
+    {
+     "view": "renders 1, 2, 3",
+     "part": "hands and face",
+     "problem": "Poor anatomical definition and blurry texturing",
+     "evidence": "Fingers lack definition and facial features appear smudged",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "Model displays widespread speckled noise artifacts across the textures and indistinct anatomical details."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "The model reads as a generic fantasy elf in simple medieval-style clothing, with pointed ears and a slender build, but has notable texture and detail issues.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter",
+     "part": "Boots, lower pants, and tunic",
+     "problem": "Significant texture artifacts and speckling, especially on the boots and pants, which break the photorealistic look and appear as noise or missing data.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 2: front",
+     "part": "Face and skin",
+     "problem": "Facial features are blurred and lack definition, with an unnatural, almost mask-like appearance that detracts from photorealism.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 2: front",
+     "part": "Hands",
+     "problem": "Hands are blocky and lack anatomical detail, with visible texture stretching and low resolution.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3: side left",
+     "part": "Ear and nose",
+     "problem": "Ear and nose shapes are indistinct and lack the crispness expected for a photorealistic elf; ear point is not well defined.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 4: rear",
+     "part": "Hair",
+     "problem": "Hair appears as a single, undetailed mass with little texture or strand definition, looking more like a helmet than real hair.",
+     "evidence": "none",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [
+    "Source photos of the real subject (for shape and texture accuracy)"
+   ],
+   "summary": "The model captures the basic fantasy elf concept, but there are major issues with texture quality, especially on the boots, pants, and face. The lack of detail in the hands and hair further reduces realism. Please address the texture artifacts and improve anatomical and surface detail for a photorealistic result. Source photos would help for more accurate feedback."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "1. RENDER 1: three quarter",
+    "part": "right trouser leg and right boot",
+    "problem": "Dense scatter of white/light speckles across the trouser leg and boot surface, reading as broken texture pixels rather than material detail",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "1. RENDER 1: three quarter",
+    "part": "tunic side panel below armpit and near hem (viewer's left side)",
+    "problem": "Dark brown/black speckle flecks on the cream linen along the side seam and hem, like texture bleed from trousers or background",
+    "evidence": "none"
+   },
+   {
+    "by": "Gemini",
+    "view": "all views",
+    "part": "legs, boots, tunic, hands",
+    "problem": "Severe texture noise and baking artifacts",
+    "evidence": "Visible white speckling across the lower tunic, pants, and boots"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter",
+    "part": "Boots, lower pants, and tunic",
+    "problem": "Significant texture artifacts and speckling, especially on the boots and pants, which break the photorealistic look and appear as noise or missing data.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 2: front",
+    "part": "Face and skin",
+    "problem": "Facial features are blurred and lack definition, with an unnatural, almost mask-like appearance that detracts from photorealism.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 2: front",
+    "part": "Hands",
+    "problem": "Hands are blocky and lack anatomical detail, with visible texture stretching and low resolution.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 4: rear",
+    "part": "Hair",
+    "problem": "Hair appears as a single, undetailed mass with little texture or strand definition, looking more like a helmet than real hair.",
+    "evidence": "none"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject",
+   "OpenAI: missing reference: Source photos of the real subject (for shape and texture accuracy)"
+  ]
+ },
+ "release": false,
+ "glb_sha256": "acfe997f848f11301635f0b19ea1cfcded5a77dd9c5e0b78f47b44871b19a6d5",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
