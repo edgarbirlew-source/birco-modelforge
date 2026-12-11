@@ -1,0 +1,213 @@
+{
+ "id": "job-20261211T050912Z-406ba6",
+ "title": "Church Altar Platform",
+ "at": "2026-12-11T05:43:57.385Z",
+ "sha256": "9c6b777bd16bc2bf0141a28ec6a1d8487a7cb76837d2ba2c152f281b765390b9",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A Gothic-style wooden altar with three arched openings and a cross, next to a panelled octagonal pulpit, on a red platform; the overall idea fits the brief, but the materials and several details are crude.",
+   "problems": [
+    {
+     "view": "3. RENDER 3: side left",
+     "part": "Altar front arched openings and cross",
+     "problem": "The arches are punched straight through the altar, so the background shows through. Their edges are ragged, with white and red fringe artifacts instead of clean carved tracery.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "2. RENDER 2: front",
+     "part": "Pulpit/lectern top",
+     "problem": "The reading desk is a lumpy, bent rod or handle shape rather than a slanted lectern book board. It reads as a deformed blob.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "Altar materials",
+     "problem": "No white marble appears anywhere; the only white is texture smear around the openings. The wood is a flat brown with no oak grain, so it does not meet the photorealistic carved oak and marble brief.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "2. RENDER 2: front",
+     "part": "Model orientation",
+     "problem": "The 'front' view shows the plain back panel of the altar, and the decorated arched face appears in the side view. The model's front axis seems to be rotated about 90°.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "4. RENDER 4: rear",
+     "part": "Wood surfaces and platform edge",
+     "problem": "Red flecks and dark speckle noise are scattered over the brown surfaces and the platform edge, a sign of texture bleed.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "Altar top",
+     "problem": "The altar top has an odd L-shaped extension running toward the back. It does not read as a standard altar table top.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "Carpeted platform",
+     "problem": "The platform is flat, untextured red with no carpet pile or detail.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The layout of altar, pulpit and platform is recognisable, but it needs work before it goes in the library. The see-through arches have ragged white fringes, the lectern desk is a malformed rod, and there is no marble or oak grain. Fixing the front orientation and cleaning the texture speckle would also help."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "church altar table with integrated lectern and platform",
+   "problems": [
+    {
+     "view": "all views",
+     "part": "altar and lectern",
+     "problem": "Melted geometry and poor definition",
+     "evidence": "Gothic tracery, moldings, and reading stand appear soft and rounded rather than sharp woodwork.",
+     "severity": "major"
+    },
+    {
+     "view": "all views",
+     "part": "surfaces",
+     "problem": "Unrealistic materials and texture artifacts",
+     "evidence": "Flat brown color with noisy white splotches instead of photorealistic carved oak and marble.",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The asset exhibits melted, low-fidelity geometry and lacks realistic material definitions."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A church altar table with a pulpit on a red carpeted platform, matching the intended subject but with visible scan and texture issues.",
+   "problems": [
+    {
+     "view": "RENDER 2: front, as painted",
+     "part": "altar front carvings and window cutouts",
+     "problem": "The window cutouts and carved details are lumpy and imprecise, with some edges appearing melted or overly smoothed, which detracts from the photorealistic carved oak and marble look.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3: side left, as painted",
+     "part": "side panel of altar",
+     "problem": "The side panel is overly flat and lacks the carved detail and material variation expected for carved oak and marble; the texture appears blurry and painted-on.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "general surface and material quality",
+     "problem": "Surface materials lack the crispness and reflectivity of real oak and marble; the white marble highlights look like paint streaks rather than actual marble inlay or veining.",
+     "evidence": "none",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [
+    "Source photos of the real church altar and pulpit from similar angles"
+   ],
+   "summary": "The model captures the general shape and layout of a church altar with pulpit, but the details are too soft and the materials do not convincingly represent carved oak or marble. The lack of source photos makes it impossible to confirm accuracy. Please improve the sharpness and realism of the carvings and materials, and provide reference photos for further review."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "3. RENDER 3: side left",
+    "part": "Altar front arched openings and cross",
+    "problem": "The arches are punched straight through the altar, so the background shows through. Their edges are ragged, with white and red fringe artifacts instead of clean carved tracery.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "2. RENDER 2: front",
+    "part": "Pulpit/lectern top",
+    "problem": "The reading desk is a lumpy, bent rod or handle shape rather than a slanted lectern book board. It reads as a deformed blob.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "1. RENDER 1: three quarter",
+    "part": "Altar materials",
+    "problem": "No white marble appears anywhere; the only white is texture smear around the openings. The wood is a flat brown with no oak grain, so it does not meet the photorealistic carved oak and marble brief.",
+    "evidence": "none"
+   },
+   {
+    "by": "Gemini",
+    "view": "all views",
+    "part": "altar and lectern",
+    "problem": "Melted geometry and poor definition",
+    "evidence": "Gothic tracery, moldings, and reading stand appear soft and rounded rather than sharp woodwork."
+   },
+   {
+    "by": "Gemini",
+    "view": "all views",
+    "part": "surfaces",
+    "problem": "Unrealistic materials and texture artifacts",
+    "evidence": "Flat brown color with noisy white splotches instead of photorealistic carved oak and marble."
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 2: front, as painted",
+    "part": "altar front carvings and window cutouts",
+    "problem": "The window cutouts and carved details are lumpy and imprecise, with some edges appearing melted or overly smoothed, which detracts from the photorealistic carved oak and marble look.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 3: side left, as painted",
+    "part": "side panel of altar",
+    "problem": "The side panel is overly flat and lacks the carved detail and material variation expected for carved oak and marble; the texture appears blurry and painted-on.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "general surface and material quality",
+    "problem": "Surface materials lack the crispness and reflectivity of real oak and marble; the white marble highlights look like paint streaks rather than actual marble inlay or veining.",
+    "evidence": "none"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject",
+   "OpenAI: missing reference: Source photos of the real church altar and pulpit from similar angles"
+  ]
+ },
+ "release": false,
+ "glb_sha256": "9c6b777bd16bc2bf0141a28ec6a1d8487a7cb76837d2ba2c152f281b765390b9",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
