@@ -1,0 +1,69 @@
+{
+ "id": "app_20261211T194137Z-b3f004_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "back": "photo_3.png",
+  "right": "photo_0.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261211T194137Z-b3f004: owner's instruction \"make an original chimera standing, a lion body, a goat head rising from the shoulders, a snake for a tail, real-world shoulder height about 1.2 m, photorealistic tawny fur and scales. Original fictional design, not a film character.\". Owner-uploaded photos; built from the front, back, right views together.",
+ "app_build": {
+  "id": "20261211T194137Z-b3f004",
+  "name": "Chimera",
+  "kind": "creature",
+  "purpose": "a tail, real-world shoulder height about 1.2 m, photorealistic tawny fur and scales. Original fictional design, not a film character",
+  "instruction": "make an original chimera standing, a lion body, a goat head rising from the shoulders, a snake for a tail, real-world shoulder height about 1.2 m, photorealistic tawny fur and scales. Original fictional design, not a film character.",
+  "size": {
+   "length_m": 3,
+   "basis": "Lion-sized original chimera, owner said shoulder height about 1.2 m, so body length roughly 3 m including snake tail, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 1,
+   "back": 3,
+   "right": 0
+  },
+  "attempt": 1,
+  "type": "model",
+  "private": false,
+  "mode": null,
+  "front": null,
+  "material": null,
+  "rig": "quadruped",
+  "folder": "PDF 14 Fantasy Prehistoric and Science Fiction/Mythical Beast",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T194137Z-b3f004&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T194137Z-b3f004&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T194137Z-b3f004&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T194137Z-b3f004&n=3"
+   }
+  ]
+ }
+}
