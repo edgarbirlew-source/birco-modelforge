@@ -1,0 +1,104 @@
+{
+ "job": {
+  "id": "app_20261211T094238Z-ad6437_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_0.png",
+   "left": "photo_1.png",
+   "back": "photo_2.png",
+   "right": "photo_3.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261211T094238Z-ad6437: owner's instruction \"make an 1850s early industrial cast-iron power loom, heavy cast-iron side frames, wooden warp beam and cloth roll, overhead belt pulley and flywheel, shuttle box and reed, partly woven cotton cloth, realistic dark painted cast iron, oiled steel and wood textures for PDF 15 Historical and Cultural > Early Industrial Mill Town 1850s\". Owner-uploaded photos; built from the front, left, back, right views together.",
+  "app_build": {
+   "id": "20261211T094238Z-ad6437",
+   "name": "Cast-Iron Power Loom",
+   "kind": "object",
+   "purpose": "Historical and Cultural > Early Industrial Mill Town 1850s scenery prop",
+   "instruction": "make an 1850s early industrial cast-iron power loom, heavy cast-iron side frames, wooden warp beam and cloth roll, overhead belt pulley and flywheel, shuttle box and reed, partly woven cotton cloth, realistic dark painted cast iron, oiled steel and wood textures for PDF 15 Historical and Cultural > Early Industrial Mill Town 1850s",
+   "size": {
+    "length_m": 2,
+    "basis": "typical 1850s Lancashire-style cotton power loom, about 2 m wide and 1.6 m tall, not measured"
+   },
+   "faces": 300000,
+   "views": {
+    "front": 0,
+    "left": 1,
+    "back": 2,
+    "right": 3
+   },
+   "attempt": 1,
+   "type": "model",
+   "private": false,
+   "mode": null,
+   "front": null,
+   "material": null,
+   "rig": null,
+   "folder": "PDF 15 Historical and Cultural/Early Industrial Mill Town 1850s",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261211T094238Z-ad6437&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261211T094238Z-ad6437&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261211T094238Z-ad6437&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261211T094238Z-ad6437&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":6.2516306516}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":6.2516306516}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":6.2516306516,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "nnqhoaoqbbbex5",
+ "gpu": "NVIDIA L40S",
+ "usd_per_hour": 0.79,
+ "job_uploaded_s": 35.3,
+ "device": "NVIDIA L40S",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 74.8,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 64.5,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 1257420,
+  "faces": 2515264,
+  "watertight": true,
+  "components": 2
+ },
+ "reduced_faces": 300000,
+ "texture_s": 190.6,
+ "texture_from": "front view",
+ "pod_total_s": 580.2,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 659.4,
+ "cost_usd_estimate": 0.1447,
+ "finished_utc": "2026-12-11T10:07:44Z"
+}
