@@ -6,7 +6,7 @@
 - PDF 19 room types, PDF 17's 37 materials, and the PDF 15 periods except Ancient and twentieth-century are already in the app. PDF 18's remaining rows are motion clips, not meshes.
 
 ## In flight
-- PDF 15 Ancient Greek temple portico. Folder `PDF 15 Historical and Cultural/Ancient`. 300,000 faces. Dispatch just sent; the build id is not back yet.
+- PDF 15 Ancient Greek temple portico `20261211T101552Z-fbe92d`. Folder `PDF 15 Historical and Cultural/Ancient`. 300,000 faces. On the GPU queue (app-builds run 48761677771). Not in the app yet.
 
 ## Already reached this resume
 - Bank vault `8eaf31` and kit `bk-bank`. Workbench `41ea05`, pallet rack `74d539`, kit `bk-factory`. Pew `a75fe8`, altar `406ba6`, kit `bk-church`. Theater seats `511006`, proscenium `fb5438`, kit `bk-theater`. Wine rack `dcd4c5`, sofa `9e7bbe`, kit `bk-residential`. Power loom `ad6437` replaces failed `e79027`.
