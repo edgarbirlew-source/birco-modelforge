@@ -1,0 +1,86 @@
+{
+ "job": {
+  "id": "app_20261211T061531Z-77b911_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_0.png",
+   "left": "photo_1.png",
+   "back": "photo_2.png",
+   "right": "photo_3.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261211T061531Z-77b911: owner's instruction \"make a theater stage proscenium with red velvet curtains, valance and wooden stage floor edge, real-world size about 10 m wide 6 m tall 1 m stage height, photorealistic theater materials red velvet, gold trim, painted wood\". Owner-uploaded photos; built from the front, left, back, right views together.",
+  "app_build": {
+   "id": "20261211T061531Z-77b911",
+   "name": "Theater Stage Proscenium",
+   "kind": "building",
+   "purpose": null,
+   "instruction": "make a theater stage proscenium with red velvet curtains, valance and wooden stage floor edge, real-world size about 10 m wide 6 m tall 1 m stage height, photorealistic theater materials red velvet, gold trim, painted wood",
+   "size": {
+    "length_m": 10,
+    "basis": "owner said about 10 m wide, 6 m tall, 1 m stage height, not measured"
+   },
+   "faces": 300000,
+   "views": {
+    "front": 0,
+    "left": 1,
+    "back": 2,
+    "right": 3
+   },
+   "attempt": 1,
+   "type": "model",
+   "private": false,
+   "mode": null,
+   "front": null,
+   "material": null,
+   "rig": null,
+   "folder": "PDF 19 Architectural Specialty Interiors/Theater",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261211T061531Z-77b911&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261211T061531Z-77b911&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261211T061531Z-77b911&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261211T061531Z-77b911&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":6.6758833571}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":6.6758833571}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":6.6758833571,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "30jaevy1omy9km",
+ "gpu": "NVIDIA RTX A4500",
+ "usd_per_hour": 0.19,
+ "job_uploaded_s": 34.4,
+ "status": "failed",
+ "error": "^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/dist-packages/huggingface_hub/_snapshot_download.py\", line 270, in _inner_hf_hub_download\n    return hf_hub_download(\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/dist-packages/huggingface_hub/utils/_validators.py\", line 114, in _inner_fn\n    return fn(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/dist-packages/huggingface_hub/file_download.py\", line 860, in hf_hub_download\n    return _hf_hub_download_to_cache_dir(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/dist-packages/huggingface_hub/file_download.py\", line 1009, in _hf_hub_download_to_cache_dir\n    _download_to_tmp_and_move(\n  File \"/usr/local/lib/python3.11/dist-packages/huggingface_hub/file_download.py\", line 1543, in _download_to_tmp_and_move\n    http_get(\n  File \"/usr/local/lib/python3.11/dist-packages/huggingface_hub/file_download.py\", line 452, in http_get\n    for chunk in r.iter_content(chunk_size=constants.DOWNLOAD_CHUNK_SIZE):\n  File \"/usr/local/lib/python3.11/dist-packages/requests/models.py\", line 822, in generate\n    raise ChunkedEncodingError(e)\nrequests.exceptions.ChunkedEncodingError: ('Connection broken: IncompleteRead(455430370 bytes read, 6870002553 more expected)', IncompleteRead(455430370 bytes read, 6870002553 more expected))\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/pod_job.py\", line 202, in <module>\n    main()\n  File \"/pod_job.py\", line 189, in main\n    paint = Hunyuan3DPaintPipeline.from_pretrained('tencent/Hunyuan3D-2')\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/hy/hy3dgen/texgen/pipelines.py\", line 81, in from_pretrained\n    raise RuntimeError(f\"Something wrong while loading {model_path}\")\nRuntimeError: Something wrong while loading /root/.cache/huggingface/hub/models--tencent--Hunyuan3D-2/snapshots/9cd649ba6913f7a852e3286bad86bfa9a2d83dcf\n",
+ "pod_deleted": true,
+ "pod_lifetime_s": 3376.5,
+ "cost_usd_estimate": 0.1782,
+ "finished_utc": "2026-12-11T07:21:05Z"
+}
