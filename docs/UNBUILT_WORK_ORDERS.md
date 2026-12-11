@@ -1,0 +1,82 @@
+# Unbuilt work-order items (2026-12-11)
+
+Drive folder `1tEywpT8BZ56_5VlVyhTDr5I-DUgr8gtd` was readable. PDF 16 (audio) is excluded. A listed name counts as present only when a succeeded app build or a library title is that thing. A material master counts for PDF 17. A scenery kit in `host/public/owner-review/numbered-pdfs.json` counts for the models named in that kit. Cohen and Comet are not counted. December GPU spend at this writing is $9.22 of the $95 hard stop.
+
+## PDF 19 Architectural Specialty Interiors
+Present, one or more succeeded builds each: dental, medical clinic, hospital, salon, restaurant, commercial kitchen, grocery, retail, office, school, daycare, gym, hotel, laboratory, bank, warehouse, factory, church, theater, residential specialty rooms, and commercial tenant build-out. The PDF names room types, not extra fixture rows. No unbuilt PDF 19 row remains.
+
+## PDF 18 Character Animation and Motion
+The inventory is motion, not a mesh list: human idle, breathing, walking, running, jumping, sitting, climbing, crouching, talking, gestures, dancing, working, carrying, eating, drinking, driving, sports, reactions, combat, recovery; quadruped locomotion; primate climbing; flight; swimming; slithering; facial expressions; dialogue visemes.
+
+The humanoid clip set in `host/rig.mjs` already has Idle, Walk, Run, Jog, Jump, Sit, Climb, Crouch, Swim, Talk, Wave, Point, Cheer, Combat, Hit, and Recovery. Athletic Man `ed2717` and Athletic Woman `921514` are the rig family. Unbuilt as clips, and not GPU meshes: breathing, dancing, working, carrying, eating, drinking, driving, sports, primate climbing, and dialogue visemes. Those stay unbuilt here because Hunyuan builds a solid model, not a motion clip.
+
+## PDF 17 Universal Materials
+The 37 listed names each have a tiling master already (wood, bark, leaves, fur, feathers, scales, skin, leather, fabric, concrete, brick, stone, marble, granite, asphalt, soil, mud, sand, gravel, snow, ice, water, steel, aluminum, copper, brass, rust, glass, plastic, rubber, paint, drywall, plaster, roofing, siding, tile, carpet). None of those names is still unbuilt.
+
+## PDF 15 Historical and Cultural
+Present period sets: medieval, colonial, Victorian, frontier, early industrial (including the new loom `20261211T094238Z-ad6437`).
+
+Unbuilt period sets, because the PDF names periods and not individual objects. The next builds are two representative assets and a kit for each, the same pattern as the periods already in the app:
+
+- Ancient
+- Twentieth-century
+
+In flight: Ancient Greek temple portico, folder `PDF 15 Historical and Cultural/Ancient`.
+
+## PDF 14 Fantasy, Prehistoric, and Science Fiction
+Present: dinosaurs (T-rex, Brachiosaurus, Triceratops, Utahraptor, Pteranodon in the library).
+
+Unbuilt listed names: mammoths, saber-toothed cats, other prehistoric creatures, dragons, unicorns, griffins, mythical beasts, fantasy humanoids, castles, magical props, robots, androids, spacecraft, futuristic vehicles, space stations, alien environments, futuristic buildings, technology.
+
+## PDF 13 Signs, Graphics, and Decals
+Unbuilt: street signs, traffic markings, directional signs, parking signs, storefront signage, billboards, building numbers, wayfinding, safety signs, construction signs, warehouse labels, fictional product labels, vehicle graphics, floor markings, posters, menus, stickers, dirt, scratches, cracks, stains, graffiti-style fictional graphics. No matching library titles.
+
+## PDF 12 Sports, Recreation, and Entertainment
+Present only where a gym build already exists (squat rack, dumbbell rack) under PDF 19, which does not cover this list.
+
+Unbuilt: balls, bats, gloves, rackets, clubs, nets, goals, hoops, helmets, pads, uniforms, gym equipment beyond those two racks, bicycles, skateboards, skis, snowboards, fishing gear, camping gear, tents, playgrounds, arcade machines, carnival rides, stages, musical instruments, microphones, speakers, cameras, event furniture. Library has a dirt bike and motorcycles, not a bicycle.
+
+## PDF 11 Environmental and Visual Effects
+Unbuilt as effect assets: rain, snow, hail, fog, mist, dust, smoke, steam, clouds, wind, lightning, sparks, fire, embers, splashes, ripples, foam, waterfalls, bubbles, underwater particles, falling leaves, petals, pollen, sandstorms, tire dust, exhaust, footprints, impact particles, magical glows, cinematic transitions. Snow and water exist only as PDF 17 tiling materials, not as effects.
+
+## PDF 10 Medical, Dental, and Laboratory Equipment
+Present from PDF 19 builds: dental chair, delivery unit, operatory light, stools, cabinetry, exam table, hospital bed, lab bench, fume hood.
+
+Unbuilt listed names: suction units, dental imaging, sterilizers, trays, instruments, wheelchairs, IV stands, monitors, ultrasound, imaging equipment, carts, waiting-room fixtures, microscopes, glassware, centrifuges, incubators, sample containers.
+
+## PDF 09 Tools and Machinery
+Unbuilt: hand tools, power tools, toolboxes, ladders, scaffolding, welding equipment, compressors, generators, pumps, motors, CNC machines, presses, conveyors, robotic arms, construction machinery, agricultural implements, forklifts, warehouse handling, shop equipment, restaurant equipment, maintenance equipment. The factory workbench and pallet rack do not cover this list.
+
+## PDF 08 Furniture and Household Objects
+Unbuilt as a household set: living room, bedroom, dining, office, nursery, and patio furniture; sofas, chairs, beds, tables, desks, shelves, cabinets, rugs, curtains, lamps, mirrors; refrigerators, ovens, microwaves, dishwashers, laundry machines, TVs, computers, fans, vacuums; cookware, dishes, linens, cleaning supplies, clocks, books, toys, decor, storage bins, bathroom accessories. Hotel and office builds are specialty interiors, not this list.
+
+## PDF 07 Food, Beverages, and Groceries
+Unbuilt: fruit, vegetables, herbs, mushrooms, nuts, grains, eggs, meat, poultry, seafood, dairy, the named prepared foods, drinks, packages, plates, bowls, utensils, trays, cookware, takeout containers. No library title matches.
+
+## PDF 06 Clothing, Footwear, and Accessories
+Unbuilt: the garment, shoe, and accessory names in the PDF. Cohen's clothes are part of Cohen and are not this library.
+
+## PDF 05 Everyday Vehicles
+Present in the library as game or preview vehicles, not as the ordinary-transport set: school bus, police interceptor, pickups and vans of the game catalog, motorcycles, dirt bike, ATV-style side-by-side, boats, aircraft. The PDF says to keep the racing library and fill ordinary gaps.
+
+Unbuilt ordinary types with no library title: economy sedan, family sedan, luxury car, hatchback, wagon, crossover, SUV, minivan, passenger van, EV, hybrid, convertible, delivery van, postal truck, box truck, moving truck, refrigerated truck, semi, trailer, garbage truck, dump truck, utility truck, tow truck, service van, food truck, taxi, ambulance, fire truck, train, bicycle, e-bike, scooter, golf cart, wheelchair, mobility scooter, RV, camper.
+
+## PDF 04 Humans and Humanoid Characters
+Present: Athletic Man and Athletic Woman only. Cohen is excluded.
+
+Unbuilt: babies, toddlers, children, teens, elderly, and the occupation list (construction, architecture, engineering, medicine, dentistry, police, fire, farming, mechanics, trucking, warehouse, factory, oil field, teaching, students, office, retail, chefs, athletes, tourists, campers, pilots, sailors, families, pedestrians).
+
+## PDF 03 Buildings and World Assets
+Present in `numbered-pdfs.json`: glazed setback skyscraper, limestone office, terraced masonry apartments, Art Deco hotel, urban shop, corner restaurant, brick school, urban hospital, classical town hall, open-deck parking garage, historic brick infill, modern cantilever building, single-arm LED streetlight, three-aspect traffic signal.
+
+Unbuilt listed groups with no matching model: roads, curbs, sidewalks, bridges, houses, townhomes, cabins, gas stations, construction assemblies, MEP parts, barns, silos, industrial plants, oil-field gear, mining, rail, airports, ports, and the river, creek, stream, lake, and mountain collections.
+
+## PDF 02 Landscape and Vegetation
+Present in `numbered-pdfs.json`: red maple, sugar maple, silver maple, white oak, northern red oak, southern live oak, water oak, willow oak, pin oak, bur oak, American elm. Library kits also exist for rocks, cacti, and a shrub/grass/flower set without species names.
+
+Unbuilt: Japanese maple and every other named tree, shrub, flower, turf, grass, desert plant, and aquatic plant in the PDF, plus ponds, rivers, waterfalls, planters, trellises, pergolas, benches, fountains, fencing, and pavers.
+
+## PDF 01 Animals and Wildlife
+Present in the library: raccoon, white-tailed deer, black bear, elk. Dinosaurs are under PDF 14, not this list.
+
+Unbuilt: every other named species in the PDF 01 inventory (primates, cats, the other bears, canines, safari, woodland, tropical, domestic, reptiles, marine, birds, and invertebrates).
