@@ -1,0 +1,175 @@
+{
+ "id": "job-20261211T073746Z-fb5438",
+ "title": "Theater Stage Proscenium",
+ "at": "2026-12-11T08:12:18.380Z",
+ "sha256": "0be87639471ccd315b0e6efbf74afd4982b3dd510fc444318dbbf361d4f0a8c5",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A carved dark-wood proscenium arch with red velvet drapes, a gold-trimmed swag valance and a curved wooden stage apron, clearly reading as the requested theater stage. However, the curtains have see-through holes and several surfaces show texture artifacts.",
+   "problems": [
+    {
+     "view": "3 (labelled side left; actually shows the front)",
+     "part": "Left and right tied-back curtain drapes, mid to lower height",
+     "problem": "The drape meshes have open holes. Background white shows through several gaps along the inner edges of both drapes and near the tie-back tassels.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "1 (three quarter)",
+     "part": "Left drape near the tie-back",
+     "problem": "Holes are visible in the curtain where it meets the main curtain, so the background shows through.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "1 (three quarter)",
+     "part": "Stage floor / apron top surface",
+     "problem": "Red curtain-coloured blotches bleed across the wooden floor texture in front of the curtains. This looks like baked texture contamination, not painted wood.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "2 and 4 (labelled front and rear; actually side views)",
+     "part": "Outer side faces of the pillars and cornice",
+     "problem": "Dense red and white speckle noise covers the plain wood side faces, a texture-bleed artifact.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2 (side view)",
+     "part": "Stage apron base",
+     "problem": "A visible light vertical seam line splits the apron side face where two parts join.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2 and 4 (side views)",
+     "part": "Stage platform height",
+     "problem": "The stage platform is shallow compared with the overall height (roughly 1/12 of total). That falls short of the requested proportion of about 1 m stage height to 6 m overall.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1 (three quarter)",
+     "part": "Curtain bottom edge at the floor",
+     "problem": "The curtain hem meets the floor raggedly, with light-coloured fringe fragments and an uneven contact line.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The proscenium reads well, with good carved wood, a gold-trimmed valance and red velvet drapes. The drapes have see-through holes, and red texture blotches stain the wooden stage floor, so the piece needs fixing before library use. Also clean the speckled side faces, close the apron seam, and consider a taller stage platform."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Theater proscenium arch with red stage curtains and apron",
+   "problems": [
+    {
+     "view": "RENDER 1, RENDER 3",
+     "part": "Curtains",
+     "problem": "Jagged cutouts and missing geometry along curtain edges",
+     "evidence": "Visible alpha clipping holes and torn edges along the swag drapery borders",
+     "severity": "major"
+    },
+    {
+     "view": "All renders",
+     "part": "Stage floor and frame",
+     "problem": "Texture noise and speckling artifacts",
+     "evidence": "Red pixelated speckles across the stage apron and wooden proscenium surfaces",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model features severe transparency clipping along the drapery edges and notable texture speckling across wood surfaces."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 8,
+   "looks_like": "This model reads clearly as a theater stage proscenium with red velvet curtains, gold trim, and a wooden stage edge, matching the intended subject.",
+   "problems": [
+    {
+     "view": "RENDER 2: front, as painted",
+     "part": "curtains (center area)",
+     "problem": "Several small white holes or missing pixels are visible in the curtain texture, which break the illusion of continuous fabric.",
+     "evidence": "RENDER 2: front, as painted",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "stage floor and wood trim",
+     "problem": "There are scattered red speckles and minor texture artifacts on the stage floor and wood trim, which may be unintentional and reduce realism.",
+     "evidence": "RENDER 1: three quarter, as painted",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model is visually convincing as a theater proscenium with rich red curtains and ornate woodwork. There are minor texture issues such as small holes in the curtain and speckling on the wood, but nothing that would prevent use in a game scene. Overall, it is ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "3 (labelled side left; actually shows the front)",
+    "part": "Left and right tied-back curtain drapes, mid to lower height",
+    "problem": "The drape meshes have open holes. Background white shows through several gaps along the inner edges of both drapes and near the tie-back tassels.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "1 (three quarter)",
+    "part": "Left drape near the tie-back",
+    "problem": "Holes are visible in the curtain where it meets the main curtain, so the background shows through.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "1 (three quarter)",
+    "part": "Stage floor / apron top surface",
+    "problem": "Red curtain-coloured blotches bleed across the wooden floor texture in front of the curtains. This looks like baked texture contamination, not painted wood.",
+    "evidence": "none"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 1, RENDER 3",
+    "part": "Curtains",
+    "problem": "Jagged cutouts and missing geometry along curtain edges",
+    "evidence": "Visible alpha clipping holes and torn edges along the swag drapery borders"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject"
+  ]
+ },
+ "release": false,
+ "glb_sha256": "0be87639471ccd315b0e6efbf74afd4982b3dd510fc444318dbbf361d4f0a8c5",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
