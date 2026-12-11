@@ -1,0 +1,69 @@
+{
+ "id": "app_20261211T222044Z-404fed_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "left": "photo_2.png",
+  "back": "photo_3.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261211T222044Z-404fed: owner's instruction \"make a medieval stone castle gatehouse, two round towers, a raised wooden gate, a crenellated wall between them, real-world size about 18 m wide, 14 m tall and 10 m deep, weathered limestone and oak. A building, not a character.\". Owner-uploaded photos; built from the front, left, back views together.",
+ "app_build": {
+  "id": "20261211T222044Z-404fed",
+  "name": "Castle Gatehouse",
+  "kind": "building",
+  "purpose": null,
+  "instruction": "make a medieval stone castle gatehouse, two round towers, a raised wooden gate, a crenellated wall between them, real-world size about 18 m wide, 14 m tall and 10 m deep, weathered limestone and oak. A building, not a character.",
+  "size": {
+   "length_m": 18,
+   "basis": "owner said about 18 m wide, 14 m tall, 10 m deep, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 1,
+   "left": 2,
+   "back": 3
+  },
+  "attempt": 1,
+  "type": "model",
+  "private": false,
+  "mode": null,
+  "front": null,
+  "material": null,
+  "rig": null,
+  "folder": "PDF 14 Fantasy Prehistoric and Science Fiction/Castle",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T222044Z-404fed&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T222044Z-404fed&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T222044Z-404fed&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T222044Z-404fed&n=3"
+   }
+  ]
+ }
+}
