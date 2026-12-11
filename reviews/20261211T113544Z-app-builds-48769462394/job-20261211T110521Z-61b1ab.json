@@ -1,0 +1,186 @@
+{
+ "id": "job-20261211T110521Z-61b1ab",
+ "title": "Roman Chariot",
+ "at": "2026-12-11T11:36:21.978Z",
+ "sha256": "6eb0a64c4d9b7723a16b283cd1f825ad85c0a16f8becf80c2480023443d7b0fb",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 7,
+   "looks_like": "A two-wheeled painted-wood cart/chariot with large spoked wheels, a boxed body with a blue padded rail, and a long red hitch pole with leather lashings; it broadly matches the requested Roman chariot, though its closed rear and low front make it read more like a small cart than a classic chariot.",
+   "problems": [
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "left side panel of the box, beside the white rope loop",
+     "problem": "A jagged white-and-dark smear looks like torn or misprojected texture rather than painted wear.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "right wheel rim",
+     "problem": "Scattered dark speckle dots across the rim look like texture noise rather than wood grain or wear.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "3. RENDER 3: side left",
+     "part": "underside of the box between the wheels",
+     "problem": "A large flat black area with little detail looks like baked shadow or missing texture under the body.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "4. RENDER 4: rear",
+     "part": "rear of the driver's box",
+     "problem": "The rear is a fully closed panel and the tall end sits away from the pole. A Roman chariot usually has a high front breastwork and an open back for the driver to step in, so this reads more like a cart.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 2: front",
+     "part": "leather straps at the pole tip",
+     "problem": "The hanging straps are thick, blobby and leg-like, with soft, poorly defined edges.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model is a coherent, intact two-wheeled painted-wood vehicle with a box body and hitch pole. No floating parts or holes are visible. Some texture noise, a smeared patch on the side panel, and a dark undercarriage are worth cleaning up, and the closed-back body leans toward a cart rather than a classic Roman chariot."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Roman chariot miniature",
+   "problems": [
+    {
+     "view": "render 1",
+     "part": "chassis underside",
+     "problem": "Jagged mesh artifacts and scan noise visible beneath the carriage body.",
+     "evidence": "Dark, irregular geometry protruding below the main frame.",
+     "severity": "major"
+    },
+    {
+     "view": "render 4",
+     "part": "driver box",
+     "problem": "Enclosed rear wall restricts driver entry for a standing chariot.",
+     "evidence": "Solid paneled wall completely closes off the back.",
+     "severity": "minor"
+    },
+    {
+     "view": "render 2",
+     "part": "hitch pole and harness",
+     "problem": "Melted, low-detail geometry on pole attachments and hanging straps.",
+     "evidence": "Blobby, asymmetrical shapes at the yoke and pole tip.",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "Asset displays characteristic photogrammetry softening with melted fittings, underside geometry artifacts, and an unconventional fully closed rear."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This model reads as a stylized or game-ready Roman chariot with spoked wheels, a standing driver's box, and a hitch pole, but lacks source photo comparison for accuracy.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "Driver's box interior",
+     "problem": "Interior appears overly simplified and lacks detail such as footrests, rein guides, or any evidence of wear or construction typical of ancient chariots.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 2: front, as painted",
+     "part": "Front panel and decorations",
+     "problem": "Front panel design and painted motifs look stylized and not convincingly photorealistic or historically accurate for an ancient Roman chariot.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3: side left, as painted",
+     "part": "Wheel and axle connection",
+     "problem": "Wheel hub and axle connection appear slightly blocky and lack the fine detail or metallic definition expected for bronze/wood construction.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 4: rear, as painted",
+     "part": "Rear construction",
+     "problem": "Rear structure is very plain and does not show any joinery, fastenings, or leather strapping that would be expected on a real chariot.",
+     "evidence": "none",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [
+    "Source photos of the real chariot or reference images for historical accuracy"
+   ],
+   "summary": "The model is recognizable as a Roman chariot and has a generally correct silhouette, but it lacks photorealistic detail and historical accuracy in its materials, decorations, and construction. The absence of source photos makes it impossible to verify the model's fidelity to a real artifact. Please provide reference images or photos of the intended real-world chariot, and consider adding more construction and material detail for a truly photorealistic asset."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Gemini",
+    "view": "render 1",
+    "part": "chassis underside",
+    "problem": "Jagged mesh artifacts and scan noise visible beneath the carriage body.",
+    "evidence": "Dark, irregular geometry protruding below the main frame."
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "Driver's box interior",
+    "problem": "Interior appears overly simplified and lacks detail such as footrests, rein guides, or any evidence of wear or construction typical of ancient chariots.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 2: front, as painted",
+    "part": "Front panel and decorations",
+    "problem": "Front panel design and painted motifs look stylized and not convincingly photorealistic or historically accurate for an ancient Roman chariot.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 4: rear, as painted",
+    "part": "Rear construction",
+    "problem": "Rear structure is very plain and does not show any joinery, fastenings, or leather strapping that would be expected on a real chariot.",
+    "evidence": "none"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject",
+   "OpenAI: missing reference: Source photos of the real chariot or reference images for historical accuracy"
+  ]
+ },
+ "release": false,
+ "glb_sha256": "6eb0a64c4d9b7723a16b283cd1f825ad85c0a16f8becf80c2480023443d7b0fb",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
