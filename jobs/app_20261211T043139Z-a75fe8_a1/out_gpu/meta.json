@@ -1,0 +1,102 @@
+{
+ "job": {
+  "id": "app_20261211T043139Z-a75fe8_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_0.png",
+   "back": "photo_2.png",
+   "right": "photo_3.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261211T043139Z-a75fe8: owner's instruction \"make a church wooden pew row bench with backrest, end panels and kneeler, real-world size about 3.6 m long 0.9 m deep 0.95 m tall, photorealistic church materials dark oak wood\". Owner-uploaded photos; built from the front, back, right views together.",
+  "app_build": {
+   "id": "20261211T043139Z-a75fe8",
+   "name": "Church Pew",
+   "kind": "object",
+   "purpose": "church scenery prop",
+   "instruction": "make a church wooden pew row bench with backrest, end panels and kneeler, real-world size about 3.6 m long 0.9 m deep 0.95 m tall, photorealistic church materials dark oak wood",
+   "size": {
+    "length_m": 3.6,
+    "basis": "owner said about 3.6 m long, 0.9 m deep, 0.95 m tall, not measured"
+   },
+   "faces": 300000,
+   "views": {
+    "front": 0,
+    "back": 2,
+    "right": 3
+   },
+   "attempt": 1,
+   "type": "model",
+   "private": false,
+   "mode": null,
+   "front": null,
+   "material": null,
+   "rig": null,
+   "folder": "PDF 19 Architectural Specialty Interiors/Church",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261211T043139Z-a75fe8&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261211T043139Z-a75fe8&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261211T043139Z-a75fe8&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261211T043139Z-a75fe8&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":6.8723029015}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":6.8723029015}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":6.8723029015,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "97vbn01my5zefo",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "usd_per_hour": 0.22,
+ "job_uploaded_s": 34.8,
+ "device": "NVIDIA GeForce RTX 3090",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 158.0,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 118.3,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 465194,
+  "faces": 930392,
+  "watertight": true,
+  "components": 1
+ },
+ "reduced_faces": 300000,
+ "texture_s": 478.1,
+ "texture_from": "front view",
+ "pod_total_s": 1021.7,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 1089.2,
+ "cost_usd_estimate": 0.0666,
+ "finished_utc": "2026-12-11T04:59:40Z"
+}
