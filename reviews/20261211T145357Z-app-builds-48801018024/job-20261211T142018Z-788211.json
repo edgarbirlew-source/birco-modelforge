@@ -1,0 +1,118 @@
+{
+ "id": "job-20261211T142018Z-788211",
+ "title": "Green-Grey Dragon",
+ "at": "2026-12-11T14:54:24.789Z",
+ "sha256": "17cef8a932e399610bf62faada37d441c4872100751c1dac8172dbda0316dcac",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A convincing green-grey western dragon on four legs with horns, a scaled body and a spiked tail, but its wings are raised and half-spread rather than folded as the brief requires.",
+   "problems": [
+    {
+     "view": "2. RENDER 2: front; 4. RENDER 4: rear",
+     "part": "both wings",
+     "problem": "The wings stand upright and partly open above the back, like a display or pre-flight pose. The brief asks for folded bat-like wings, so the silhouette does not match the requested design.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "4. RENDER 4: rear; 1. RENDER 1: three quarter",
+     "part": "wing membrane trailing edges and finger tips",
+     "problem": "The membrane edges look ragged, with dark speckled fringes and noisy broken edging instead of clean, continuous borders.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "near-side upper wing membrane",
+     "problem": "Scattered dark blotches and speckles in the membrane texture look like baking or projection artefacts.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1. RENDER 1: three quarter; 4. RENDER 4: rear",
+     "part": "feet and lower legs",
+     "problem": "Pale white or cream smears sit on the toes and the soles of the feet, and a patch appears on the inner front leg. These look like texture bleed rather than intended claw or scale colour.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The dragon reads well overall: it has good horns, a scaled hide, a spiked dorsal ridge and tail, and sound proportions. The main issue is that the wings are raised and spread instead of folded as requested. Rework the wing pose, then clean up the speckled wing edges and the white smears on the feet."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "ready",
+   "score": 6,
+   "looks_like": "A quad-pedal green western dragon with horns, spinal ridges, and raised bat wings.",
+   "problems": [
+    {
+     "view": "RENDER 1",
+     "part": "wings",
+     "problem": "Texture noise and minor edge artifacts",
+     "evidence": "Speckling and irregular alpha-like edge fringing along the wing membranes.",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 3",
+     "part": "tail tip",
+     "problem": "Blunt termination",
+     "evidence": "Tail end terminates abruptly rather than tapering cleanly.",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "Solid model matching the requested western dragon design with minor texture and edge roughness."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 8,
+   "looks_like": "A western dragon with four legs, two bat-like wings, horns, and a spiked tail, matching the intended original design and description well.",
+   "problems": [],
+   "missing_references": [],
+   "summary": "This dragon model is well-constructed and matches the intended description, with no visible major defects. The proportions, wing folding, and surface details are consistent and convincing. The paint and texture work support a photorealistic look. Ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 2,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "2. RENDER 2: front; 4. RENDER 4: rear",
+    "part": "both wings",
+    "problem": "The wings stand upright and partly open above the back, like a display or pre-flight pose. The brief asks for folded bat-like wings, so the silhouette does not match the requested design.",
+    "evidence": "none"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject"
+  ]
+ },
+ "release": false,
+ "glb_sha256": "17cef8a932e399610bf62faada37d441c4872100751c1dac8172dbda0316dcac",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
