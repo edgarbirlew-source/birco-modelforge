@@ -1,0 +1,69 @@
+{
+ "id": "app_20261211T050912Z-406ba6_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_0.png",
+  "back": "photo_2.png",
+  "right": "photo_1.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261211T050912Z-406ba6: owner's instruction \"make a church altar table with lectern pulpit on a carpeted platform, real-world size altar about 2 m long 0.9 m deep 1 m tall, photorealistic church materials carved oak, white marble, red carpet\". Owner-uploaded photos; built from the front, back, right views together.",
+ "app_build": {
+  "id": "20261211T050912Z-406ba6",
+  "name": "Church Altar Platform",
+  "kind": "object",
+  "purpose": null,
+  "instruction": "make a church altar table with lectern pulpit on a carpeted platform, real-world size altar about 2 m long 0.9 m deep 1 m tall, photorealistic church materials carved oak, white marble, red carpet",
+  "size": {
+   "length_m": 5.4,
+   "basis": "Owner gave altar as 2 m long; the carpeted platform holding the altar and lectern scales to about 5.4 m long, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 0,
+   "back": 2,
+   "right": 1
+  },
+  "attempt": 1,
+  "type": "model",
+  "private": false,
+  "mode": null,
+  "front": null,
+  "material": null,
+  "rig": null,
+  "folder": "PDF 19 Architectural Specialty Interiors/Church",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T050912Z-406ba6&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T050912Z-406ba6&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T050912Z-406ba6&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T050912Z-406ba6&n=3"
+   }
+  ]
+ }
+}
