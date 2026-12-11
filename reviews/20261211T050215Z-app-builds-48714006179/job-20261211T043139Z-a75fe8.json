@@ -1,0 +1,206 @@
+{
+ "id": "job-20261211T043139Z-a75fe8",
+ "title": "Church Pew",
+ "at": "2026-12-11T05:02:55.016Z",
+ "sha256": "5725d5ff46ef87039baa88c1deee06e5fdc888ffc5659ab00b4f6535b91640e4",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A church pew with a four-panel backrest, seat, centre support and gothic-cutout end panels, which matches the basic pew request but has no kneeler and has a visibly broken texture on the end panels.",
+   "problems": [
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "Kneeler (front, below seat)",
+     "problem": "The requested kneeler is missing. Below the seat there is only a recessed dark panel and a floor rail, with no hinged or fixed kneeling board.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "2. RENDER 2: front (shows the end panel) and 4. RENDER 4: rear (shows the other ",
+     "part": "End panel wood texture",
+     "problem": "Both end panels are covered in dense white and black pixel speckle. Bright vertical and horizontal streak bands cross the panel, and texture seams show through. This reads as a corrupted or poorly baked texture, not dark oak.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "Left end panel, inner face and top",
+     "problem": "Grey and white smeared patches and dark blotches appear on the wood. This looks like texture bleed from the grey tracery or unprojected areas.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "2. RENDER 2 and 4. RENDER 4",
+     "part": "Gothic tracery in end panel openings",
+     "problem": "The tracery is a soft, blobby grey shape with mottled brown speckles. It does not match the wood of the end panel. Its edges are blurry and lumpy, not crisp carved wood.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "3. RENDER 3: side left (shows the long back)",
+     "part": "Underside of seat rail",
+     "problem": "There is a ragged, noisy strip of black and orange texture just under the seat rail above the lower back panels, which looks like a seam.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "Centre support leg, front face near floor",
+     "problem": "There is a small black square artifact or hole on the centre support.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2, 3, 4 (labels)",
+     "part": "View labels",
+     "problem": "The view labels do not match the content. 'front' and 'rear' show the end panels, and 'side left' shows the back of the pew.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The overall pew shape, the panelled backrest and the end panels read well as a church prop. However, the requested kneeler is missing, and both end panels have a heavily speckled, streaked texture that breaks the dark-oak look. Add the kneeler and rebake or clean the end panel and tracery textures before this goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "wooden church pew bench",
+   "problems": [
+    {
+     "view": "RENDER 1, 2, 4",
+     "part": "end panels",
+     "problem": "severe texture noise and baked artifacting",
+     "evidence": "heavy white speckling and noisy map corruption across side recesses and exterior faces",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1",
+     "part": "left interior panel",
+     "problem": "texture stretching and distortion",
+     "evidence": "smeared textures along the inner left wall",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "Overall form matches a church pew, but the end panels suffer from heavy texture corruption and noise artifacts requiring correction."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A wooden church pew with decorative end panels and a backrest, generally matching the intended subject but with visible scan and texture issues.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "Left end panel and seat corner",
+     "problem": "Noticeable surface roughness, lumpy geometry, and texture artifacts, especially on the left end panel and seat edge, breaking the smooth wood appearance.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3: side left, as painted",
+     "part": "Left end panel",
+     "problem": "Heavy speckling and roughness in the texture, with some geometry distortion, making the material look unrealistic and damaged.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 2: front, as painted",
+     "part": "Lower front panel",
+     "problem": "Texture stretching and inconsistent shading, with some areas appearing unnaturally dark or flat compared to the rest of the bench.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 4: rear, as painted",
+     "part": "Rear lower edge",
+     "problem": "Visible seam or texture mismatch along the lower rear edge, disrupting the continuity of the wood grain.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [
+    "Source photos of the real church pew"
+   ],
+   "summary": "The model captures the overall shape and features of a church pew, but there are major issues with surface smoothness and texture quality, especially on the left end panel. The wood material appears rough and speckled in places, which detracts from realism. Please address the geometry and texture artifacts for a more polished result. Source photos are needed for a full accuracy check."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "1. RENDER 1: three quarter",
+    "part": "Kneeler (front, below seat)",
+    "problem": "The requested kneeler is missing. Below the seat there is only a recessed dark panel and a floor rail, with no hinged or fixed kneeling board.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "2. RENDER 2: front (shows the end panel) and 4. RENDER 4: rear (shows the other ",
+    "part": "End panel wood texture",
+    "problem": "Both end panels are covered in dense white and black pixel speckle. Bright vertical and horizontal streak bands cross the panel, and texture seams show through. This reads as a corrupted or poorly baked texture, not dark oak.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "1. RENDER 1: three quarter",
+    "part": "Left end panel, inner face and top",
+    "problem": "Grey and white smeared patches and dark blotches appear on the wood. This looks like texture bleed from the grey tracery or unprojected areas.",
+    "evidence": "none"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 1, 2, 4",
+    "part": "end panels",
+    "problem": "severe texture noise and baked artifacting",
+    "evidence": "heavy white speckling and noisy map corruption across side recesses and exterior faces"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "Left end panel and seat corner",
+    "problem": "Noticeable surface roughness, lumpy geometry, and texture artifacts, especially on the left end panel and seat edge, breaking the smooth wood appearance.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 3: side left, as painted",
+    "part": "Left end panel",
+    "problem": "Heavy speckling and roughness in the texture, with some geometry distortion, making the material look unrealistic and damaged.",
+    "evidence": "none"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject",
+   "OpenAI: missing reference: Source photos of the real church pew"
+  ]
+ },
+ "release": false,
+ "glb_sha256": "5725d5ff46ef87039baa88c1deee06e5fdc888ffc5659ab00b4f6535b91640e4",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
