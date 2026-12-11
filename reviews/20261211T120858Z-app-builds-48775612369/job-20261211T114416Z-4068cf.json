@@ -1,0 +1,140 @@
+{
+ "id": "job-20261211T114416Z-4068cf",
+ "title": "Roadside Diner",
+ "at": "2026-12-11T12:09:35.696Z",
+ "sha256": "ba78534bad0da5517b062af0fc1ad3ab2cec09577b456c5950eb430611117f31",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 7,
+   "looks_like": "It reads clearly as a mid-century stainless roadside diner with a rounded roof cornice, red-trimmed sign board, central glazed double door and booth windows with curtains, matching the brief well.",
+   "problems": [
+    {
+     "view": "2. RENDER 2: front and 4. RENDER 4: rear",
+     "part": "End walls, roof cap and base",
+     "problem": "The texture is covered in scattered white, dark and red speckle noise, densest along the roof edge and the bottom strip of the wall.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "Small rooftop sign block at the rear",
+     "problem": "The chrome face is a smeared, blotchy texture with no clear form or graphics, and it looks unfinished next to the main sign.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "3. RENDER 3: side left",
+     "part": "Glass double door",
+     "problem": "A blurry white smear in the centre of the door glass reads as a baked-in artefact rather than a reflection or interior detail.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "Main sign board face",
+     "problem": "The sign face is a blank, streaky chrome panel with no lettering or enamel, so it is weak as a diner sign.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 2: front (right edge, mid-height) and 4. RENDER 4: rear (left edge)",
+     "part": "Wall corner at the belt line",
+     "problem": "A small stray nub protrudes from the wall silhouette at the belt-line height.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The diner shape, proportions and key features (stainless body, sign board, glass door, booth windows) are all present and read well for a racing-game roadside building. Texture quality is the weak point: there is speckle noise on the end walls, a smeared rooftop block, a blurry smear in the door glass and a blank sign face. These are worth cleaning up, but none of them is a broken part."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "vintage modular diner miniature",
+   "problems": [
+    {
+     "view": "RENDER 1",
+     "part": "roof vent",
+     "problem": "pinched geometry and warped texture mapping",
+     "evidence": "twisted shading on the front face of the roof structure",
+     "severity": "minor"
+    },
+    {
+     "view": "all renders",
+     "part": "exterior walls and windows",
+     "problem": "low texture resolution and opaque painted glass",
+     "evidence": "blurry trim, painted interior curtains, and non-transparent door glass",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model resembles a stylized miniature diner rather than a full-scale game asset. Glazing is opaque, textures lack metallic PBR fidelity, and roof fixtures exhibit distortion."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 8,
+   "looks_like": "This model reads clearly as a mid-century roadside diner, with a stainless steel facade, glass doors, booth windows, and a prominent sign board, matching the intended subject well.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "roof sign board",
+     "problem": "The sign board's material appears overly reflective and lacks any text or detail, making it look unfinished.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 3: side left, as painted",
+     "part": "roof chimneys",
+     "problem": "The two chimneys are very plain and lack detail or weathering, making them look less realistic compared to the rest of the model.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The diner model is visually strong and matches the intended mid-century style, with good use of stainless steel and glass materials. Minor issues include the blank, overly reflective sign board and plain chimneys, but these do not prevent use in a racing game context. No major defects are visible; the model is ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 2,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Gemini",
+    "view": "all renders",
+    "part": "exterior walls and windows",
+    "problem": "low texture resolution and opaque painted glass",
+    "evidence": "blurry trim, painted interior curtains, and non-transparent door glass"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject"
+  ]
+ },
+ "release": false,
+ "glb_sha256": "ba78534bad0da5517b062af0fc1ad3ab2cec09577b456c5950eb430611117f31",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
