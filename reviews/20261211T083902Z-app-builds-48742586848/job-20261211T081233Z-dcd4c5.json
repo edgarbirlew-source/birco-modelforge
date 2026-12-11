@@ -1,0 +1,234 @@
+{
+ "id": "job-20261211T081233Z-dcd4c5",
+ "title": "Wine Cellar Rack",
+ "at": "2026-12-11T08:39:38.832Z",
+ "sha256": "ae3f9faf2e7156fc3195515e5e6af9540edbe41bad173cd78088457334fb491a",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "It reads as a dark-red framed wall wine rack with two side banks of bottle cubbies and four central diamond bins. But the bottles and bin interiors are mostly a flat photo-like texture projected onto shallow geometry, not modelled glass bottles in mahogany bins.",
+   "problems": [
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "Central diamond bins (all four quadrants)",
+     "problem": "The bin interiors are flat angled panels with heavily stretched, smeared texture. Bottles appear as distorted streaks and triangular slabs instead of stacked 3D bottles, and the illusion breaks completely off-axis.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "Left and right bottle cubby banks",
+     "problem": "The bottles are lumpy, blobby projections with noisy white and black speckles. There are no readable individual bottle shapes or glass material, and the cubby dividers are irregular and wavy.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "2. RENDER 2 (labelled front, actually shows a side)",
+     "part": "Side panel of the frame",
+     "problem": "The front image bleeds across the side face as dark smears and bottle-shaped ghosting. The surface is also covered in white speckle noise instead of a clean mahogany wood finish.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "4. RENDER 4: rear (actually shows the other side)",
+     "part": "Opposite side panel",
+     "problem": "It shows the same projected-texture smearing and white speckle noise as the other side, so there is no consistent wood material.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "2. RENDER 2 and 4. RENDER 4",
+     "part": "Bottle necks along the front edge",
+     "problem": "The bottle necks stick out as irregular, uneven lumps of varying size and spacing past the frame face. They look like scan blobs, not bottle necks.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "3. RENDER 3 (labelled side left, actually the front)",
+     "part": "Overall proportions",
+     "problem": "The front reads clearly wider than tall (about 1.13:1), while the brief asks for roughly 2.4 m by 2.4 m (square).",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 2, 3. RENDER 3, 4. RENDER 4",
+     "part": "View labels",
+     "problem": "The render labels do not match their content. Render 2 and Render 4 are side views, and Render 3 is the front.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "Frame material",
+     "problem": "The frame is a flat uniform maroon with no visible wood grain, so it does not read as photorealistic mahogany.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The overall layout of the rack (two cubby banks either side of four diamond bins) is right. However, the bottles and bin contents are a stretched, speckled texture projection rather than real 3D bottles, and that texture smears across the side panels. The bins, bottles and side materials need rebuilding, and the frame should be checked against the 2.4 m by 2.4 m target, before this is usable as a photorealistic library asset."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A wine rack filled with bottles reconstructed from poor photogrammetry.",
+   "problems": [
+    {
+     "view": "all",
+     "part": "bottles and rack interior",
+     "problem": "Severe geometry distortion, melted details, and noisy surfaces.",
+     "evidence": "Individual bottles are fused into irregular blobs and cubbies lack clean depth.",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1",
+     "part": "diamond bins",
+     "problem": "Flattened interior geometry with distorted projection textures.",
+     "evidence": "Diamond bin interiors appear as flat or distorted planar surfaces rather than open storage.",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [],
+   "summary": "Asset exhibits heavy reconstruction artifacts, melted bottle geometry, and noisy textures across all views."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "This model reads as a wine cellar wall rack with diamond bins and individual bottle cubbies, filled with bottles, but the quality of the scan and materials is poor.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "bottles and wood surfaces",
+     "problem": "The surfaces of both the bottles and the wood are extremely noisy, blotchy, and lack the smooth, clean appearance expected of glass and polished mahogany. The bottle shapes are inconsistent and lumpy, and the wood grain is not visible.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 2: front, as painted",
+     "part": "bottle cubbies and diamond bins",
+     "problem": "The individual bottles are not clearly separated or defined, and many appear to merge into each other or the rack, making the geometry unclear and unrealistic.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3: side left, as painted",
+     "part": "bottle ends and rack side",
+     "problem": "The bottle ends protruding from the rack are irregular and noisy, with visible artifacts and inconsistent shapes, detracting from realism.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 4: rear, as painted",
+     "part": "overall rear surface",
+     "problem": "The rear surface is overly noisy and lacks any detail or clean finish, which is inconsistent with a finished piece of furniture.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [
+    "No source photos of the real subject were provided."
+   ],
+   "summary": "The model captures the general form of a wine cellar rack with diamond bins and bottle cubbies, but the scan quality is poor. The surfaces are noisy and lack realism, and the bottles are not well defined. Please improve the scan fidelity and material clarity, and provide source photos for accurate review."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "1. RENDER 1: three quarter",
+    "part": "Central diamond bins (all four quadrants)",
+    "problem": "The bin interiors are flat angled panels with heavily stretched, smeared texture. Bottles appear as distorted streaks and triangular slabs instead of stacked 3D bottles, and the illusion breaks completely off-axis.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "1. RENDER 1: three quarter",
+    "part": "Left and right bottle cubby banks",
+    "problem": "The bottles are lumpy, blobby projections with noisy white and black speckles. There are no readable individual bottle shapes or glass material, and the cubby dividers are irregular and wavy.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "2. RENDER 2 (labelled front, actually shows a side)",
+    "part": "Side panel of the frame",
+    "problem": "The front image bleeds across the side face as dark smears and bottle-shaped ghosting. The surface is also covered in white speckle noise instead of a clean mahogany wood finish.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "4. RENDER 4: rear (actually shows the other side)",
+    "part": "Opposite side panel",
+    "problem": "It shows the same projected-texture smearing and white speckle noise as the other side, so there is no consistent wood material.",
+    "evidence": "none"
+   },
+   {
+    "by": "Gemini",
+    "view": "all",
+    "part": "bottles and rack interior",
+    "problem": "Severe geometry distortion, melted details, and noisy surfaces.",
+    "evidence": "Individual bottles are fused into irregular blobs and cubbies lack clean depth."
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 1",
+    "part": "diamond bins",
+    "problem": "Flattened interior geometry with distorted projection textures.",
+    "evidence": "Diamond bin interiors appear as flat or distorted planar surfaces rather than open storage."
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "bottles and wood surfaces",
+    "problem": "The surfaces of both the bottles and the wood are extremely noisy, blotchy, and lack the smooth, clean appearance expected of glass and polished mahogany. The bottle shapes are inconsistent and lumpy, and the wood grain is not visible.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 2: front, as painted",
+    "part": "bottle cubbies and diamond bins",
+    "problem": "The individual bottles are not clearly separated or defined, and many appear to merge into each other or the rack, making the geometry unclear and unrealistic.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 3: side left, as painted",
+    "part": "bottle ends and rack side",
+    "problem": "The bottle ends protruding from the rack are irregular and noisy, with visible artifacts and inconsistent shapes, detracting from realism.",
+    "evidence": "none"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject",
+   "OpenAI: missing reference: No source photos of the real subject were provided."
+  ]
+ },
+ "release": false,
+ "glb_sha256": "ae3f9faf2e7156fc3195515e5e6af9540edbe41bad173cd78088457334fb491a",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
