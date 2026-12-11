@@ -1,0 +1,71 @@
+{
+ "id": "app_20261211T110521Z-61b1ab_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "left": "photo_0.png",
+  "back": "photo_2.png",
+  "right": "photo_3.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261211T110521Z-61b1ab: owner's instruction \"make an ancient Roman two-wheeled chariot with spoked wheels, a standing driver's box and a hitch pole, real-world size about 3.2 m long 1.6 m wide 1.4 m tall, photorealistic ancient materials painted wood, bronze and leather\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261211T110521Z-61b1ab",
+  "name": "Roman Chariot",
+  "kind": "vehicle",
+  "purpose": null,
+  "instruction": "make an ancient Roman two-wheeled chariot with spoked wheels, a standing driver's box and a hitch pole, real-world size about 3.2 m long 1.6 m wide 1.4 m tall, photorealistic ancient materials painted wood, bronze and leather",
+  "size": {
+   "length_m": 3.2,
+   "basis": "owner said about 3.2 m long, 1.6 m wide, 1.4 m tall, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 1,
+   "left": 0,
+   "back": 2,
+   "right": 3
+  },
+  "attempt": 1,
+  "type": "model",
+  "private": false,
+  "mode": null,
+  "front": null,
+  "material": null,
+  "rig": null,
+  "folder": "PDF 15 Historical and Cultural/Ancient",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T110521Z-61b1ab&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T110521Z-61b1ab&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T110521Z-61b1ab&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T110521Z-61b1ab&n=3"
+   }
+  ]
+ }
+}
