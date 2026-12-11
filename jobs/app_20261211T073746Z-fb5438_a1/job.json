@@ -1,0 +1,71 @@
+{
+ "id": "app_20261211T073746Z-fb5438_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_0.png",
+  "left": "photo_1.png",
+  "back": "photo_2.png",
+  "right": "photo_3.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261211T073746Z-fb5438: owner's instruction \"make a theater stage proscenium with red velvet curtains, valance and wooden stage floor edge, real-world size about 10 m wide 6 m tall 1 m stage height, photorealistic theater materials red velvet, gold trim, painted wood\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261211T073746Z-fb5438",
+  "name": "Theater Stage Proscenium",
+  "kind": "scenery",
+  "purpose": "Theater stage set piece in the racing game scenery",
+  "instruction": "make a theater stage proscenium with red velvet curtains, valance and wooden stage floor edge, real-world size about 10 m wide 6 m tall 1 m stage height, photorealistic theater materials red velvet, gold trim, painted wood",
+  "size": {
+   "length_m": 10,
+   "basis": "Owner said about 10 m wide, 6 m tall, with a 1 m stage height, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 0,
+   "left": 1,
+   "back": 2,
+   "right": 3
+  },
+  "attempt": 1,
+  "type": "model",
+  "private": false,
+  "mode": null,
+  "front": null,
+  "material": null,
+  "rig": null,
+  "folder": "PDF 19 Architectural Specialty Interiors/Theater",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T073746Z-fb5438&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T073746Z-fb5438&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T073746Z-fb5438&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T073746Z-fb5438&n=3"
+   }
+  ]
+ }
+}
