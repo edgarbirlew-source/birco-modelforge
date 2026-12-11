@@ -1,0 +1,175 @@
+{
+ "id": "job-20261211T194137Z-b3f004",
+ "title": "Chimera",
+ "at": "2026-12-11T20:03:54.615Z",
+ "sha256": "5405c5497f10adf1a816821f2b987cd34b9f61db49f9fd525d02f18d9132766f",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A standing lion with a goat head, a thick mane and curled horns, but the tail reads as a scaly, rope-like lion tail rather than a snake, so it only partly matches the chimera brief.",
+   "problems": [
+    {
+     "view": "2. RENDER 2: front, and 4. RENDER 4: rear",
+     "part": "Tail tip",
+     "problem": "The brief asks for a snake as the tail, but the tail ends in a plain rounded knob with a small droplet-like blob hanging from it. There is no snake head, eyes or mouth, so the snake element is effectively missing.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "3. RENDER 3: side left",
+     "part": "Tail end",
+     "problem": "From the side the tail tip looks like a lion's tuft knob, which confirms it does not read as a snake head.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "Far hind leg and paw",
+     "problem": "Pale cream blotches are smeared across the knee and paw. They look like misplaced texture patches, not fur colouring.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "3. RENDER 3: side left",
+     "part": "Goat beard",
+     "problem": "The beard ends in dangling drip-like strands that hang loose and look like melted geometry.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 2: front",
+     "part": "Beard and chest fur",
+     "problem": "Dark speckle dots and hard, outlined seams run through the white fur, breaking the photorealistic look.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "4. RENDER 4: rear",
+     "part": "Mane",
+     "problem": "The back of the mane is lumpy and blobby, like clay clumps rather than fur. It also stops abruptly at the body with a hard edge.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "Belly fringe",
+     "problem": "A strip of mane-like fur hangs under the chest and belly with a ragged, blobby edge.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The lion body and goat head are well formed and the model stands cleanly. However, the tail has no snake head and just ends in a knob with a drip, so a key part of the chimera is missing. Add a proper snake head to the tail and clean up the blotchy leg texture, drippy beard and lumpy mane before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A hybrid lion-goat creature with a snake tail.",
+   "problems": [
+    {
+     "view": "RENDER 1",
+     "part": "head",
+     "problem": "Missing separate lion head",
+     "evidence": "Goat head is mounted directly on the neck rather than rising from the shoulders of a lion body.",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1",
+     "part": "rear leg and paws",
+     "problem": "Texture stretching and artifacts",
+     "evidence": "Discolored, stretched UV mapping on inner hind leg and around paw bases.",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 3",
+     "part": "mane and underbelly",
+     "problem": "Clumpy geometry",
+     "evidence": "Fur clusters appear as blocky, solid geometry rather than realistic fur.",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model replaces the lion head with a goat head rather than featuring a goat head emerging from the shoulders. Surface textures also show stretching artifacts on the limbs."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 8,
+   "looks_like": "A well-executed original chimera with a lion's body, goat-like head and horns, and a snake tail, matching the intended description.",
+   "problems": [
+    {
+     "view": "RENDER 2: front, as painted",
+     "part": "front paws",
+     "problem": "The claws are not individually defined and appear somewhat blocky, lacking detail for photorealism.",
+     "evidence": "RENDER 2: front, as painted",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 3: side left, as painted",
+     "part": "snake tail",
+     "problem": "The transition between the lion body and the snake tail is abrupt and could be blended more naturally for realism.",
+     "evidence": "RENDER 3: side left, as painted",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "This is a strong and creative chimera model, with clear lion, goat, and snake features as requested. The fur and scales are generally convincing, but the paws and tail transition could use more detail for true photorealism. No major defects are visible, so it is ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "2. RENDER 2: front, and 4. RENDER 4: rear",
+    "part": "Tail tip",
+    "problem": "The brief asks for a snake as the tail, but the tail ends in a plain rounded knob with a small droplet-like blob hanging from it. There is no snake head, eyes or mouth, so the snake element is effectively missing.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "3. RENDER 3: side left",
+    "part": "Tail end",
+    "problem": "From the side the tail tip looks like a lion's tuft knob, which confirms it does not read as a snake head.",
+    "evidence": "none"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 1",
+    "part": "head",
+    "problem": "Missing separate lion head",
+    "evidence": "Goat head is mounted directly on the neck rather than rising from the shoulders of a lion body."
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject"
+  ]
+ },
+ "release": false,
+ "glb_sha256": "5405c5497f10adf1a816821f2b987cd34b9f61db49f9fd525d02f18d9132766f",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
