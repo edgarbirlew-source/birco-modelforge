@@ -1,0 +1,189 @@
+{
+ "id": "job-20261211T145908Z-8a6263",
+ "title": "White Unicorn",
+ "at": "2026-12-11T15:32:30.340Z",
+ "sha256": "d3b41c965b2d29904e0e47ef8b4d7157f4b4ae80c6f5f48258acbdc618c4bac0",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Reads clearly as a standing unicorn with a horse body, a single spiral horn, a mane and a long tail, but the tail and mane ends are broken into noisy, lacy fragments, and the coat shows as plain grey, not a photorealistic white.",
+   "problems": [
+    {
+     "view": "1. RENDER 1: three quarter; 4. RENDER 4: rear",
+     "part": "lower tail / tail tip",
+     "problem": "The tail end breaks into thin, stringy, lace-like strands with see-through holes and speckled noise. It looks like scan or generation debris, not solid hair locks.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "2. RENDER 2: front",
+     "part": "tail strands trailing left of the forelegs",
+     "problem": "Very thin, ragged strand fragments spread sideways near the ground. Some may be barely attached or floating.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "1. RENDER 1: three quarter; 3. RENDER 3: side left",
+     "part": "mane on the side of the neck",
+     "problem": "The mane ends in jagged, clumpy blobs with white speckle artifacts and rough, melted-looking edges.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 2: front; 4. RENDER 4: rear",
+     "part": "mane on the far side and loose mane locks",
+     "problem": "Several spiky mane locks stick out stiffly from the neck with noisy, speckled surfaces.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 2: front",
+     "part": "chest, lower right of centre",
+     "problem": "A rough, dented patch sits on the otherwise smooth chest muscle.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 2: front; 1. RENDER 1: three quarter",
+     "part": "lower legs and right front hoof",
+     "problem": "Speckled, noisy patches show on the cannon bones and on the front of the right front hoof.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "4. RENDER 4: rear",
+     "part": "top of neck",
+     "problem": "A visible vertical seam line runs down the back of the neck, and the crest carries almost no mane volume.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "whole body surface",
+     "problem": "The coat reads as a flat untextured grey material with no hair detail, not the requested photorealistic white coat.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The body, head, horn and legs are well shaped and the unicorn reads clearly. The tail tip and parts of the mane have broken, lacy, noisy geometry with holes and possibly loose strands, and these need cleaning or rebuilding as solid locks. Smaller fixes include a dented chest patch, speckled spots on the legs, and a coat that does not yet look like a photorealistic white."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "a sculpt of a standing unicorn with a spiral horn, rendered in an untextured grey material",
+   "problems": [
+    {
+     "view": "RENDER 4",
+     "part": "tail",
+     "problem": "Severe mesh noise, jagged edges, and crumbly fragmented geometry at the tips and underside of the tail",
+     "evidence": "The lower portion of the tail breaks apart into noisy, shredded ribbons and noisy surface clusters rather than clean geometry.",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1",
+     "part": "materials / textures",
+     "problem": "Missing photorealistic white coat texture/materials",
+     "evidence": "The entire model is displayed in a flat, untextured grey clay/default shader despite the requirement for a photorealistic white coat.",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1",
+     "part": "mane",
+     "problem": "Noisy, ragged mesh edges along hair locks",
+     "evidence": "The tips of the mane along the neck show crumbly, scan-like or rough Boolean noise artifacts.",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 2",
+     "part": "chest and front leg",
+     "problem": "Surface dents and seam/depression artifacts",
+     "evidence": "There is an irregular scar/dent on the right pectoral muscle and a vertical hollow artifact on the lower front leg.",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "While the overall anatomical form of the horse and horn is well-blocked, the asset fails review due to uncleaned, severely fragmented geometry in the lower tail and the complete absence of the requested photorealistic white coat textures and materials."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A unicorn with a single spiral horn, horse-like body, flowing mane, and tail; matches the intended original, photorealistic unicorn design.",
+   "problems": [
+    {
+     "view": "RENDER 4: rear, as painted",
+     "part": "tail (tips)",
+     "problem": "Some tail strands appear slightly lumpy and less defined compared to the rest of the model, with a few minor mesh artifacts visible at the very ends.",
+     "evidence": "RENDER 4: rear, as painted",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "This is a strong, original unicorn model with a convincing horse body, spiral horn, and flowing mane and tail. The overall proportions and anatomy are solid. Only minor mesh artifacts are visible at the tips of the tail, but these do not detract significantly from the model's quality. Ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "1. RENDER 1: three quarter; 4. RENDER 4: rear",
+    "part": "lower tail / tail tip",
+    "problem": "The tail end breaks into thin, stringy, lace-like strands with see-through holes and speckled noise. It looks like scan or generation debris, not solid hair locks.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "2. RENDER 2: front",
+    "part": "tail strands trailing left of the forelegs",
+    "problem": "Very thin, ragged strand fragments spread sideways near the ground. Some may be barely attached or floating.",
+    "evidence": "none"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 4",
+    "part": "tail",
+    "problem": "Severe mesh noise, jagged edges, and crumbly fragmented geometry at the tips and underside of the tail",
+    "evidence": "The lower portion of the tail breaks apart into noisy, shredded ribbons and noisy surface clusters rather than clean geometry."
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 1",
+    "part": "materials / textures",
+    "problem": "Missing photorealistic white coat texture/materials",
+    "evidence": "The entire model is displayed in a flat, untextured grey clay/default shader despite the requirement for a photorealistic white coat."
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject"
+  ]
+ },
+ "release": false,
+ "glb_sha256": "d3b41c965b2d29904e0e47ef8b4d7157f4b4ae80c6f5f48258acbdc618c4bac0",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
