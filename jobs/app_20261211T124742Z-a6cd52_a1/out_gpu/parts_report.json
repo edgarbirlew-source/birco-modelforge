@@ -1,0 +1,157 @@
+{
+ "source": "/home/runner/work/birco-modelforge/birco-modelforge/gj/jobs/app_20261211T124742Z-a6cd52_a1/out_gpu/app_model.glb",
+ "out": "/home/runner/work/birco-modelforge/birco-modelforge/work/parts_20261211T124742Z-a6cd52.glb",
+ "parts": {
+  "main_body": {
+   "triangles": 165448,
+   "surface_pct": 44.08
+  },
+  "part_01_top": {
+   "triangles": 21876,
+   "surface_pct": 8.84
+  },
+  "part_02_top": {
+   "triangles": 6700,
+   "surface_pct": 7.1
+  },
+  "part_03_middle": {
+   "triangles": 18721,
+   "surface_pct": 6.61
+  },
+  "part_04_bottom": {
+   "triangles": 8548,
+   "surface_pct": 5.43
+  },
+  "part_05_bottom": {
+   "triangles": 8328,
+   "surface_pct": 5.45
+  },
+  "part_06_bottom": {
+   "triangles": 12238,
+   "surface_pct": 5.23
+  },
+  "part_07_bottom": {
+   "triangles": 3071,
+   "surface_pct": 2.38
+  },
+  "part_08_bottom": {
+   "triangles": 6617,
+   "surface_pct": 2.37
+  },
+  "part_09_top": {
+   "triangles": 12726,
+   "surface_pct": 1.78
+  },
+  "part_10_top": {
+   "triangles": 1692,
+   "surface_pct": 1.5
+  },
+  "part_11_bottom": {
+   "triangles": 11389,
+   "surface_pct": 1.29
+  },
+  "part_12_bottom": {
+   "triangles": 2506,
+   "surface_pct": 1.22
+  },
+  "part_13_bottom": {
+   "triangles": 2498,
+   "surface_pct": 1.16
+  },
+  "part_14_bottom": {
+   "triangles": 3031,
+   "surface_pct": 0.3
+  },
+  "part_15_top": {
+   "triangles": 788,
+   "surface_pct": 0.36
+  },
+  "part_16_middle": {
+   "triangles": 784,
+   "surface_pct": 0.33
+  },
+  "part_17_top": {
+   "triangles": 644,
+   "surface_pct": 0.33
+  },
+  "part_18_top": {
+   "triangles": 771,
+   "surface_pct": 0.32
+  },
+  "part_19_top": {
+   "triangles": 691,
+   "surface_pct": 0.3
+  },
+  "part_20_middle": {
+   "triangles": 621,
+   "surface_pct": 0.28
+  },
+  "part_21_middle": {
+   "triangles": 2176,
+   "surface_pct": 0.29
+  },
+  "part_22_middle": {
+   "triangles": 483,
+   "surface_pct": 0.27
+  },
+  "part_23_middle": {
+   "triangles": 568,
+   "surface_pct": 0.26
+  },
+  "part_24_middle": {
+   "triangles": 557,
+   "surface_pct": 0.26
+  },
+  "part_25_top": {
+   "triangles": 645,
+   "surface_pct": 0.25
+  },
+  "part_26_middle": {
+   "triangles": 536,
+   "surface_pct": 0.24
+  },
+  "part_27_top": {
+   "triangles": 570,
+   "surface_pct": 0.23
+  },
+  "part_28_top": {
+   "triangles": 452,
+   "surface_pct": 0.21
+  },
+  "part_29_top": {
+   "triangles": 452,
+   "surface_pct": 0.19
+  },
+  "part_30_middle": {
+   "triangles": 304,
+   "surface_pct": 0.17
+  },
+  "part_31_middle": {
+   "triangles": 296,
+   "surface_pct": 0.16
+  },
+  "part_32_top": {
+   "triangles": 1747,
+   "surface_pct": 0.29
+  },
+  "part_33_middle": {
+   "triangles": 367,
+   "surface_pct": 0.16
+  },
+  "part_34_middle": {
+   "triangles": 305,
+   "surface_pct": 0.15
+  },
+  "part_35_top": {
+   "triangles": 854,
+   "surface_pct": 0.2
+  }
+ },
+ "count": 36,
+ "triangles": 300000,
+ "seen_pct": 89.9,
+ "info": {
+  "parts_found": 35
+ },
+ "seconds": 1277
+}
