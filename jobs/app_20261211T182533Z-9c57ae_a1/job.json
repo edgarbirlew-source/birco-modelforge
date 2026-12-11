@@ -1,0 +1,71 @@
+{
+ "id": "app_20261211T182533Z-9c57ae_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "left": "photo_0.png",
+  "back": "photo_2.png",
+  "right": "photo_3.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261211T182533Z-9c57ae: owner's instruction \"make a giant ground sloth standing, a heavy body, long curved claws, shaggy fur, a blunt snout, real-world shoulder height about 1.8 m, photorealistic brown coat. A prehistoric animal, not a modern tree sloth.\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261211T182533Z-9c57ae",
+  "name": "Giant Ground Sloth",
+  "kind": "creature",
+  "purpose": null,
+  "instruction": "make a giant ground sloth standing, a heavy body, long curved claws, shaggy fur, a blunt snout, real-world shoulder height about 1.8 m, photorealistic brown coat. A prehistoric animal, not a modern tree sloth.",
+  "size": {
+   "length_m": 1.2,
+   "basis": "Owner said shoulder height about 1.8 m standing upright; body depth roughly 1.2 m for a heavy prehistoric ground sloth, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 1,
+   "left": 0,
+   "back": 2,
+   "right": 3
+  },
+  "attempt": 1,
+  "type": "model",
+  "private": false,
+  "mode": null,
+  "front": null,
+  "material": null,
+  "rig": "quadruped",
+  "folder": "PDF 14 Fantasy Prehistoric and Science Fiction/Prehistoric",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T182533Z-9c57ae&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T182533Z-9c57ae&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T182533Z-9c57ae&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261211T182533Z-9c57ae&n=3"
+   }
+  ]
+ }
+}
