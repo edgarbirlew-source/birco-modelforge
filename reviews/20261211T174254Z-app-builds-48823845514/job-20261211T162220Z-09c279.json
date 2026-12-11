@@ -1,0 +1,189 @@
+{
+ "id": "job-20261211T162220Z-09c279",
+ "title": "Woolly Rhinoceros",
+ "at": "2026-12-11T17:43:31.607Z",
+ "sha256": "58dc3e068eb54341f55061d2f7cf696261f762ff792ab8157033c92fa99c4dbf",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A heavy two-horned rhinoceros with smooth, hairless skin; it reads as a modern rhino, not the shaggy-furred prehistoric woolly rhinoceros that was requested.",
+   "problems": [
+    {
+     "view": "1. RENDER 1: three quarter; 3. RENDER 3: side left",
+     "part": "whole body coat",
+     "problem": "The body has no shaggy fur. Skin is smooth and hairless with modern-rhino skin folds, which directly contradicts the brief for a shaggy woolly rhinoceros.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "3. RENDER 3: side left; 2. RENDER 2: front",
+     "part": "underside of belly between the legs",
+     "problem": "A row of pale grey-white spiky protrusions hangs under the belly. They have a different colour and material from the body and read as a stray artifact.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "2. RENDER 2: front; 4. RENDER 4: rear",
+     "part": "elbows and lower body edges",
+     "problem": "Thin dangling skin flaps or drips hang off the elbows and the chest underside. Their tips are pale and stretched.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1. RENDER 1: three quarter; 2. RENDER 2: front",
+     "part": "inner legs and front of forelegs",
+     "problem": "Dark, blotchy texture with white speckle noise appears on the inner legs and lower forelegs, unlike the rest of the coat.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "3. RENDER 3: side left",
+     "part": "chest and dewlap below the neck",
+     "problem": "Lumpy, irregular hanging geometry with dark spots sits behind the forelegs and under the throat.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "whole body coat",
+     "problem": "Small dark and white speckles are scattered across the hide, most visible on the head and rump.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "This is a well-proportioned rhino with two horns and a heavy body, but it has no shaggy fur, so it looks like a modern rhino rather than a woolly rhinoceros. There are also stray pale spiky pieces hanging under the belly and some dangling flaps and noisy texture on the legs. It needs a fur coat and cleanup before it can go into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Hairless modern rhinoceros with underside geometry errors",
+   "problems": [
+    {
+     "view": "side left",
+     "part": "underbelly",
+     "problem": "Unwanted spiked mesh artifacts",
+     "evidence": "Row of dangling spike-like geometry extending beneath the torso",
+     "severity": "major"
+    },
+    {
+     "view": "side left",
+     "part": "front right leg",
+     "problem": "Detached surface mesh",
+     "evidence": "Jagged, disconnected skin flap visible behind the elbow joint",
+     "severity": "minor"
+    },
+    {
+     "view": "three quarter",
+     "part": "body surface",
+     "problem": "Missing shaggy coat texture",
+     "evidence": "Skin appears entirely smooth and leathery rather than woolly",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [],
+   "summary": "Asset resembles a standard hairless rhino with noticeable mesh defects beneath the belly and lacks the requested shaggy woolly coat."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This model reads as a generic rhinoceros, but lacks the defining features of a woolly rhinoceros, particularly the shaggy fur and distinctive prehistoric traits.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter",
+     "part": "body surface",
+     "problem": "The model lacks any visible shaggy fur or texture that would indicate a woolly coat; the surface appears smooth and uniform, more like a modern rhino.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3: side left",
+     "part": "shoulder hump",
+     "problem": "The shoulder hump is present but not as pronounced or distinct as typically depicted in woolly rhinoceros reconstructions.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 1: three quarter",
+     "part": "horns",
+     "problem": "The horns are shaped more like those of a modern rhinoceros; the front horn should be longer and more curved for a woolly rhinoceros.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model has the general proportions of a rhinoceros but does not convincingly represent a woolly rhinoceros. The absence of a shaggy coat and the modern rhino-like horns are major issues for a prehistoric animal. Please add visible fur detail and adjust the horns and hump to better match the intended subject."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "1. RENDER 1: three quarter; 3. RENDER 3: side left",
+    "part": "whole body coat",
+    "problem": "The body has no shaggy fur. Skin is smooth and hairless with modern-rhino skin folds, which directly contradicts the brief for a shaggy woolly rhinoceros.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "3. RENDER 3: side left; 2. RENDER 2: front",
+    "part": "underside of belly between the legs",
+    "problem": "A row of pale grey-white spiky protrusions hangs under the belly. They have a different colour and material from the body and read as a stray artifact.",
+    "evidence": "none"
+   },
+   {
+    "by": "Gemini",
+    "view": "side left",
+    "part": "underbelly",
+    "problem": "Unwanted spiked mesh artifacts",
+    "evidence": "Row of dangling spike-like geometry extending beneath the torso"
+   },
+   {
+    "by": "Gemini",
+    "view": "three quarter",
+    "part": "body surface",
+    "problem": "Missing shaggy coat texture",
+    "evidence": "Skin appears entirely smooth and leathery rather than woolly"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter",
+    "part": "body surface",
+    "problem": "The model lacks any visible shaggy fur or texture that would indicate a woolly coat; the surface appears smooth and uniform, more like a modern rhino.",
+    "evidence": "none"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject"
+  ]
+ },
+ "release": false,
+ "glb_sha256": "58dc3e068eb54341f55061d2f7cf696261f762ff792ab8157033c92fa99c4dbf",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
