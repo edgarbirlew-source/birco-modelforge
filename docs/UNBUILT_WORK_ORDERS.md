@@ -1,6 +1,6 @@
 # Unbuilt work-order items (2026-12-11)
 
-Drive folder `1tEywpT8BZ56_5VlVyhTDr5I-DUgr8gtd` was readable. PDF 16 (audio) is excluded. A listed name counts as present only when a succeeded app build or a library title is that thing. A material master counts for PDF 17. A scenery kit in `host/public/owner-review/numbered-pdfs.json` counts for the models named in that kit. Cohen and Comet are not counted. December GPU spend at this writing is $11.83 of the $95 hard stop.
+Drive folder `1tEywpT8BZ56_5VlVyhTDr5I-DUgr8gtd` was readable. PDF 16 (audio) is excluded. A listed name counts as present only when a succeeded app build or a library title is that thing. A material master counts for PDF 17. A scenery kit in `host/public/owner-review/numbered-pdfs.json` counts for the models named in that kit. Cohen and Comet are not counted. December GPU spend at this writing is $11.88 of the $95 hard stop.
 
 ## PDF 19 Architectural Specialty Interiors
 Present, one or more succeeded builds each: dental, medical clinic, hospital, salon, restaurant, commercial kitchen, grocery, retail, office, school, daycare, gym, hotel, laboratory, bank, warehouse, factory, church, theater, residential specialty rooms, and commercial tenant build-out. The PDF names room types, not extra fixture rows. No unbuilt PDF 19 row remains.
@@ -47,7 +47,9 @@ Android attempts `20261212T044103Z-bdc6c3` ($0.0339) and `20261212T052543Z-8aba2
 
 Compact Crewed Spacecraft `20261212T060006Z-e3a50c` (GPU $0.0964, review incomplete 7/6/9) and Cargo Lander `20261212T065024Z-889792` (GPU $0.039, needs correction 7/5/8) are in the app. Kit `bk-spacecraft`: https://modelforge-web-production.up.railway.app/models/?m=kit-bk-spacecraft
 
-In flight: futuristic ground car `20261212T072954Z-a52b80`. Still unbuilt: a second futuristic vehicle, space stations, alien environments, futuristic buildings, technology, and the android pair above.
+Futuristic Ground Car `20261212T072954Z-a52b80` (GPU $0.0435, needs correction 6/4/8) is in the app. In flight: cargo hauler `20261212T080940Z-dedf34`, its pair. The vehicle kit waits until the hauler is in the app.
+
+Still unbuilt after that pair: space stations, alien environments, futuristic buildings, technology, and the android pair above.
 
 ## PDF 13 Signs, Graphics, and Decals
 Unbuilt: street signs, traffic markings, directional signs, parking signs, storefront signage, billboards, building numbers, wayfinding, safety signs, construction signs, warehouse labels, fictional product labels, vehicle graphics, floor markings, posters, menus, stickers, dirt, scratches, cracks, stains, graffiti-style fictional graphics. No matching library titles.
