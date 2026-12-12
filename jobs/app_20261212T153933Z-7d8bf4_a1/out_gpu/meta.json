@@ -1,0 +1,75 @@
+{
+ "job": {
+  "id": "app_20261212T153933Z-7d8bf4_a1",
+  "model": "hunyuan3d_2",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261212T153933Z-7d8bf4: owner's instruction \"make a roadside street-name sign, a rectangular blade on a round metal pole, a blank painted face, real-world blade about 0.9 m wide and pole height about 2.4 m. A sign, not a decal sheet.\". Owner-uploaded photos; the first is the input.",
+  "app_build": {
+   "id": "20261212T153933Z-7d8bf4",
+   "name": "Street Name Sign",
+   "kind": "object",
+   "purpose": "Roadside street-name sign for the racing game",
+   "instruction": "make a roadside street-name sign, a rectangular blade on a round metal pole, a blank painted face, real-world blade about 0.9 m wide and pole height about 2.4 m. A sign, not a decal sheet.",
+   "size": {
+    "length_m": 0.9,
+    "basis": "Owner said blade about 0.9 m wide and pole about 2.4 m tall, not measured"
+   },
+   "faces": 300000,
+   "views": null,
+   "attempt": 1,
+   "type": "model",
+   "private": false,
+   "mode": null,
+   "front": null,
+   "material": null,
+   "rig": null,
+   "folder": "PDF 13 Signs Graphics and Decals/Street Sign",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261212T153933Z-7d8bf4&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261212T153933Z-7d8bf4&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261212T153933Z-7d8bf4&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261212T153933Z-7d8bf4&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":2.4697531319}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":2.4697531319}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":2.4697531319,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "pecs50j2o9xrtl",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "usd_per_hour": 0.22,
+ "job_uploaded_s": 32.8,
+ "status": "failed",
+ "error": "ecent call last):\n  File \"/hy/hy3dgen/texgen/pipelines.py\", line 77, in from_pretrained\n    return cls(Hunyuan3DTexGenConfig(delight_model_path, multiview_model_path, subfolder))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/hy/hy3dgen/texgen/pipelines.py\", line 96, in __init__\n    self.load_models()\n  File \"/hy/hy3dgen/texgen/pipelines.py\", line 102, in load_models\n    self.models['delight_model'] = Light_Shadow_Remover(self.config)\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/hy/hy3dgen/texgen/utils/dehighlight_utils.py\", line 28, in __init__\n    pipeline = StableDiffusionInstructPix2PixPipeline.from_pretrained(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/dist-packages/huggingface_hub/utils/_validators.py\", line 114, in _inner_fn\n    return fn(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/dist-packages/diffusers/pipelines/pipeline_utils.py\", line 721, in from_pretrained\n    raise ValueError(\nValueError: The provided pretrained_model_name_or_path \"/root/.cache/huggingface/hub/models--tencent--Hunyuan3D-2/snapshots/9cd649ba6913f7a852e3286bad86bfa9a2d83dcf/hunyuan3d-delight-v2-0\" is neither a valid local path nor a valid repo id. Please check the parameter.\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/pod_job.py\", line 202, in <module>\n    main()\n  File \"/pod_job.py\", line 189, in main\n    paint = Hunyuan3DPaintPipeline.from_pretrained('tencent/Hunyuan3D-2')\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/hy/hy3dgen/texgen/pipelines.py\", line 81, in from_pretrained\n    raise RuntimeError(f\"Something wrong while loading {model_path}\")\nRuntimeError: Something wrong while loading /root/.cache/huggingface/hub/models--tencent--Hunyuan3D-2/snapshots/9cd649ba6913f7a852e3286bad86bfa9a2d83dcf\n",
+ "pod_deleted": true,
+ "pod_lifetime_s": 1083.8,
+ "cost_usd_estimate": 0.0662,
+ "finished_utc": "2026-12-12T16:12:14Z"
+}
