@@ -1,6 +1,6 @@
 # Unbuilt work-order items (2026-12-11)
 
-Drive folder `1tEywpT8BZ56_5VlVyhTDr5I-DUgr8gtd` was readable. PDF 16 (audio) is excluded. A listed name counts as present only when a succeeded app build or a library title is that thing. A material master counts for PDF 17. A scenery kit in `host/public/owner-review/numbered-pdfs.json` counts for the models named in that kit. Cohen and Comet are not counted. December GPU spend at this writing is $12.38 of the $95 hard stop.
+Drive folder `1tEywpT8BZ56_5VlVyhTDr5I-DUgr8gtd` was readable. PDF 16 (audio) is excluded. A listed name counts as present only when a succeeded app build or a library title is that thing. A material master counts for PDF 17. A scenery kit in `host/public/owner-review/numbered-pdfs.json` counts for the models named in that kit. Cohen and Comet are not counted. December GPU spend at this writing is $12.50 of the $95 hard stop.
 
 ## PDF 19 Architectural Specialty Interiors
 Present, one or more succeeded builds each: dental, medical clinic, hospital, salon, restaurant, commercial kitchen, grocery, retail, office, school, daycare, gym, hotel, laboratory, bank, warehouse, factory, church, theater, residential specialty rooms, and commercial tenant build-out. The PDF names room types, not extra fixture rows. No unbuilt PDF 19 row remains.
@@ -55,7 +55,9 @@ Alien outcrop attempts `20261212T100846Z-b3b63c` ($0.0533, git clone) and `20261
 
 Futuristic Glass Pavilion `20261212T114550Z-c5b4b7` (GPU $0.1038, needs correction 3/4/4) and Futuristic Glass Tower `20261212T124034Z-bc22b2` (GPU $0.0763, needs correction 4/4/8) are in the app. Kit `bk-futuristic-buildings`: https://modelforge-web-production.up.railway.app/models/?m=kit-bk-futuristic-buildings
 
-In flight: server rack `20261212T131927Z-90e5f1`. Still unbuilt: a second technology piece, and the android and alien pairs above.
+Server Rack Cabinet `20261212T131927Z-90e5f1` (GPU $0.1203, needs correction 5/3/4) is in the app. In flight: desktop workstation `20261212T141509Z-0a213c`, its pair. The technology kit waits until the workstation is in the app.
+
+Still unbuilt after that pair: the android and alien pairs above. PDF 13 and below remain in the sections under this one.
 
 ## PDF 13 Signs, Graphics, and Decals
 Unbuilt: street signs, traffic markings, directional signs, parking signs, storefront signage, billboards, building numbers, wayfinding, safety signs, construction signs, warehouse labels, fictional product labels, vehicle graphics, floor markings, posters, menus, stickers, dirt, scratches, cracks, stains, graffiti-style fictional graphics. No matching library titles.
