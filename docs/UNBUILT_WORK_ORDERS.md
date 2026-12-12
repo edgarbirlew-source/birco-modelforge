@@ -1,6 +1,6 @@
 # Unbuilt work-order items (2026-12-11)
 
-Drive folder `1tEywpT8BZ56_5VlVyhTDr5I-DUgr8gtd` was readable. PDF 16 (audio) is excluded. A listed name counts as present only when a succeeded app build or a library title is that thing. A material master counts for PDF 17. A scenery kit in `host/public/owner-review/numbered-pdfs.json` counts for the models named in that kit. Cohen and Comet are not counted. December GPU spend at this writing is $11.66 of the $95 hard stop.
+Drive folder `1tEywpT8BZ56_5VlVyhTDr5I-DUgr8gtd` was readable. PDF 16 (audio) is excluded. A listed name counts as present only when a succeeded app build or a library title is that thing. A material master counts for PDF 17. A scenery kit in `host/public/owner-review/numbered-pdfs.json` counts for the models named in that kit. Cohen and Comet are not counted. December GPU spend at this writing is $11.70 of the $95 hard stop.
 
 ## PDF 19 Architectural Specialty Interiors
 Present, one or more succeeded builds each: dental, medical clinic, hospital, salon, restaurant, commercial kitchen, grocery, retail, office, school, daycare, gym, hotel, laboratory, bank, warehouse, factory, church, theater, residential specialty rooms, and commercial tenant build-out. The PDF names room types, not extra fixture rows. No unbuilt PDF 19 row remains.
@@ -43,9 +43,9 @@ Crystal Wizard Staff `20261211T234013Z-abf48c` (GPU $0.0656, needs correction 6/
 
 Industrial Robot Arm `20261212T015459Z-e9b6f0` (GPU $0.0739, needs correction 5/4/6) is in the app. Attempt `5db9e5` cost $0.0209 and did not reach the app. Wheeled Inspection Robot `20261212T040029Z-3555cd` (GPU $0.0602, needs correction 5/4/8) is in the app. Attempt `e2bcb0` cost $0.2614 and did not reach the app. Kit `bk-robots`: https://modelforge-web-production.up.railway.app/models/?m=kit-bk-robots
 
-Android attempt `20261212T044103Z-bdc6c3` cost $0.0339 and did not reach the app (Hunyuan3D-2 weight load failed, no mesh). Retry `20261212T052543Z-8aba25` is on the GPU path.
+Android attempts `20261212T044103Z-bdc6c3` ($0.0339) and `20261212T052543Z-8aba25` ($0.0384) both failed the Hunyuan3D-2 weight load and did not reach the app. No third try. Androids stay unbuilt for that reason.
 
-Still unbuilt: a second android, spacecraft, futuristic vehicles, space stations, alien environments, futuristic buildings, technology.
+In flight: spacecraft `20261212T060006Z-e3a50c`. Still unbuilt: a second spacecraft, futuristic vehicles, space stations, alien environments, futuristic buildings, technology, and the android pair above.
 
 ## PDF 13 Signs, Graphics, and Decals
 Unbuilt: street signs, traffic markings, directional signs, parking signs, storefront signage, billboards, building numbers, wayfinding, safety signs, construction signs, warehouse labels, fictional product labels, vehicle graphics, floor markings, posters, menus, stickers, dirt, scratches, cracks, stains, graffiti-style fictional graphics. No matching library titles.
