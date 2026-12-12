@@ -1,12 +1,12 @@
-# STATUS.md: ModelForge snapshot (2026-12-12, about 8:15 AM UTC)
+# STATUS.md: ModelForge snapshot (2026-12-12, about 8:55 AM UTC)
 
 ## State
 - Drive work orders 1-19 were read, except PDF 16. The unbuilt list is `docs/UNBUILT_WORK_ORDERS.md`.
-- December GPU spend is $11.88 after the ground car. Cap $100, hard stop $95. One GPU job at a time. Nothing is approved. Cohen and Comet stay untouched.
+- December GPU spend is $11.93 after the hauler. Cap $100, hard stop $95. One GPU job at a time. Nothing is approved. Cohen and Comet stay untouched.
 - PDF 19 room types, PDF 17's 37 materials, and every PDF 15 period set now have models. PDF 18's remaining rows are motion clips, not meshes.
 
 ## In flight
-- PDF 14 cargo hauler `20261212T080940Z-dedf34`. 300,000 faces requested. On the GPU path. Not in the app yet.
+- PDF 14 orbital station `20261212T084913Z-a237f4`. 300,000 faces requested. On the GPU path. Not in the app yet.
 
 ## Already reached this resume
 - Bank vault `8eaf31` and kit `bk-bank`. Workbench `41ea05`, pallet rack `74d539`, kit `bk-factory`. Pew `a75fe8`, altar `406ba6`, kit `bk-church`. Theater seats `511006`, proscenium `fb5438`, kit `bk-theater`. Wine rack `dcd4c5`, sofa `9e7bbe`, kit `bk-residential`. Power loom `ad6437` replaces failed `e79027`.
@@ -22,8 +22,8 @@
 - Crystal Wizard Staff `abf48c`, GPU $0.0656, needs correction 6/6/8. Iron-Banded Treasure Chest `af4bbb`, GPU $0.1025, needs correction 6/5/9. Kit `bk-magical-props`.
 - Industrial Robot Arm `e9b6f0`, GPU $0.0739, needs correction 5/4/6. Wheeled Inspection Robot `3555cd`, GPU $0.0602, needs correction 5/4/8. Kit `bk-robots`. Attempt `e2bcb0` ($0.2614) did not reach the app.
 - Compact Crewed Spacecraft `e3a50c`, GPU $0.0964, review incomplete 7/6/9. Cargo Lander `889792`, GPU $0.039, needs correction 7/5/8. Kit `bk-spacecraft`.
-- Futuristic Ground Car `a52b80`, GPU $0.0435, needs correction 6/4/8. The hauler is its pair; the kit is not made yet.
+- Futuristic Ground Car `a52b80`, GPU $0.0435, needs correction 6/4/8. Futuristic Cargo Hauler `dedf34`, GPU $0.0512, needs correction 5/5/8. Kit `bk-futuristic-vehicles`.
 - GPU attempts that did not reach the app: proscenium `77b911` ($0.1782), sofa `d81c5f` ($0.0304), diner booth `0883b8` ($0.0177), ground sloth `a0f845` ($0.0392), robot arm `5db9e5` ($0.0209), wheeled robot `e2bcb0` ($0.2614). Each of those was retried and the retry is in the app. Android `bdc6c3` ($0.0339) and `8aba25` ($0.0384) both failed the Hunyuan weight load. No third try.
 
 ## Next
-- Finish the hauler, pack the vehicle kit, then the rest of PDF 14. Androids stay unbuilt after two identical weight-load failures.
+- Finish the station, then a second station and its kit, then the rest of PDF 14. Androids stay unbuilt after two identical weight-load failures.
