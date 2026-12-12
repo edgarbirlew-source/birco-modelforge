@@ -1,0 +1,104 @@
+{
+ "job": {
+  "id": "app_20261212T131927Z-90e5f1_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_0.png",
+   "left": "photo_1.png",
+   "back": "photo_2.png",
+   "right": "photo_3.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261212T131927Z-90e5f1: owner's instruction \"make an original server rack cabinet, a standing metal cabinet with a glass door, rows of server modules, status lights, real-world size about 0.6 m wide, 2 m tall and 1 m deep. A machine, not a film prop.\". Owner-uploaded photos; built from the front, left, back, right views together.",
+  "app_build": {
+   "id": "20261212T131927Z-90e5f1",
+   "name": "Server Rack Cabinet",
+   "kind": "object",
+   "purpose": null,
+   "instruction": "make an original server rack cabinet, a standing metal cabinet with a glass door, rows of server modules, status lights, real-world size about 0.6 m wide, 2 m tall and 1 m deep. A machine, not a film prop.",
+   "size": {
+    "length_m": 1,
+    "basis": "Owner said about 0.6 m wide, 2 m tall and 1 m deep; the longest horizontal side is the 1 m depth, not measured"
+   },
+   "faces": 300000,
+   "views": {
+    "front": 0,
+    "left": 1,
+    "back": 2,
+    "right": 3
+   },
+   "attempt": 1,
+   "type": "model",
+   "private": false,
+   "mode": null,
+   "front": null,
+   "material": null,
+   "rig": null,
+   "folder": "PDF 14 Fantasy Prehistoric and Science Fiction/Technology",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261212T131927Z-90e5f1&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261212T131927Z-90e5f1&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261212T131927Z-90e5f1&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261212T131927Z-90e5f1&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":2.8532463374}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":2.8532463374}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":2.8532463374,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "unl8wuh0u6x4fj",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "usd_per_hour": 0.22,
+ "job_uploaded_s": 31.4,
+ "device": "NVIDIA GeForce RTX 3090",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 172.1,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 135.8,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 519021,
+  "faces": 1038066,
+  "watertight": true,
+  "components": 1
+ },
+ "reduced_faces": 300000,
+ "texture_s": 1316.6,
+ "texture_from": "front view",
+ "pod_total_s": 1936.7,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 1967.9,
+ "cost_usd_estimate": 0.1203,
+ "finished_utc": "2026-12-12T14:03:48Z"
+}
