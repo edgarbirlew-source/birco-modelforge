@@ -1,0 +1,147 @@
+{
+ "id": "job-20261212T092910Z-9ad849",
+ "title": "Ring Space Station",
+ "at": "2026-12-12T09:58:47.080Z",
+ "sha256": "a3c1039c8d836adea75a5ddf2720ed6b7d3387441bdf7800bad199dc5eb7990f",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "It reads as a wheel-style ring station with a thick circular habitat ring, a round central hub and four thin spokes, which matches the brief, but the surfaces have scan-like noise and ragged edges.",
+   "problems": [
+    {
+     "view": "1 (three quarter) and 3 (shown face-on, although it is labelled side left)",
+     "part": "inner edge and inner face of the habitat ring, around the whole opening",
+     "problem": "The inner rim is ragged and torn. It has jagged edges, white flecks, and patchy, blotchy texture and geometry that look like scan artifacts, not clean modelled panelling. This is worst on the left inner side in view 1.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "1 (three quarter) and 3 (face-on)",
+     "part": "central hub collar",
+     "problem": "The segmented collar around the hub is lumpy and irregular, with uneven blobby blocks and speckled highlights instead of crisp, regular segments.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2 (edge view, labelled front) and 4 (edge view, labelled rear)",
+     "part": "outer rim surface",
+     "problem": "Scattered black and white speckle dots cover the outer rim texture. There are also faint horizontal banding streaks.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2 (edge view, labelled front)",
+     "part": "outer rim, lower section",
+     "problem": "There is a dark rectangular patch with a smeared, blurry texture. It reads as a muddy decal or recess, not a defined vent or hatch.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "all",
+     "part": "render set / back face",
+     "problem": "The labels do not match the images. Images 2 and 4 are both edge-on views, and no true rear face of the ring is shown, so the back side cannot be checked for holes or defects.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The overall design fits the brief: a ring with a hub and four spokes. However, the inner edge of the ring is visibly ragged and noisy, like an uncleaned scan, and that needs fixing before it goes into the library. Please also clean up the speckled rim texture and the lumpy hub collar, and re-render with correct labels and a true rear view."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "ring space station",
+   "problems": [
+    {
+     "view": "RENDER 1",
+     "part": "inner rim",
+     "problem": "rough, ragged mesh and geometric noise along interior lip",
+     "evidence": "visible jagged geometry and tearing along the interior circle of the outer ring",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 2",
+     "part": "outer hull",
+     "problem": "dark square texture artifact",
+     "evidence": "blurred dark rectangular patch on the outer cylindrical surface",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "Model matches the ring station concept but features significant mesh roughness and artifacting along the inner rim of the habitat ring."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 8,
+   "looks_like": "This model reads clearly as a large, original ring space station with a central hub and four spokes, matching the intended fictional design.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "inner ring surface near spokes",
+     "problem": "Surface appears uneven and slightly lumpy in some areas, particularly where the spokes meet the ring, which may be a result of scan smoothing or texture mapping.",
+     "evidence": "RENDER 1: three quarter, as painted",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 2: front, as painted",
+     "part": "inner ring edge",
+     "problem": "There is visible texture stretching or artifacting along the inner edge of the ring, especially at the top left quadrant.",
+     "evidence": "RENDER 2: front, as painted",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model is a convincing and original depiction of a ring space station, with the correct overall structure and proportions for its intended use. Minor surface and texture artifacts are visible but do not significantly detract from the asset's usability. No major defects or missing parts are present, so it is ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "1 (three quarter) and 3 (shown face-on, although it is labelled side left)",
+    "part": "inner edge and inner face of the habitat ring, around the whole opening",
+    "problem": "The inner rim is ragged and torn. It has jagged edges, white flecks, and patchy, blotchy texture and geometry that look like scan artifacts, not clean modelled panelling. This is worst on the left inner side in view 1.",
+    "evidence": "none"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 1",
+    "part": "inner rim",
+    "problem": "rough, ragged mesh and geometric noise along interior lip",
+    "evidence": "visible jagged geometry and tearing along the interior circle of the outer ring"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject"
+  ]
+ },
+ "release": false,
+ "glb_sha256": "a3c1039c8d836adea75a5ddf2720ed6b7d3387441bdf7800bad199dc5eb7990f",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
