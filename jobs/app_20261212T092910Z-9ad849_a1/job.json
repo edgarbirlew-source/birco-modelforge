@@ -1,0 +1,69 @@
+{
+ "id": "app_20261212T092910Z-9ad849_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_0.png",
+  "left": "photo_3.png",
+  "back": "photo_1.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261212T092910Z-9ad849: owner's instruction \"make an original ring space station, a circular habitat ring, a central hub, four spokes, painted metal, real-world ring diameter about 30 m. Original fictional design, not a film station.\". Owner-uploaded photos; built from the front, left, back views together.",
+ "app_build": {
+  "id": "20261212T092910Z-9ad849",
+  "name": "Ring Space Station",
+  "kind": "building",
+  "purpose": null,
+  "instruction": "make an original ring space station, a circular habitat ring, a central hub, four spokes, painted metal, real-world ring diameter about 30 m. Original fictional design, not a film station.",
+  "size": {
+   "length_m": 30,
+   "basis": "owner said ring diameter about 30 m, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 0,
+   "left": 3,
+   "back": 1
+  },
+  "attempt": 1,
+  "type": "model",
+  "private": false,
+  "mode": null,
+  "front": null,
+  "material": null,
+  "rig": null,
+  "folder": "PDF 14 Fantasy Prehistoric and Science Fiction/Space Station",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261212T092910Z-9ad849&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261212T092910Z-9ad849&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261212T092910Z-9ad849&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261212T092910Z-9ad849&n=3"
+   }
+  ]
+ }
+}
