@@ -1,12 +1,12 @@
-# STATUS.md: ModelForge snapshot (2026-12-12, about 10:15 AM UTC)
+# STATUS.md: ModelForge snapshot (2026-12-12, about 10:55 AM UTC)
 
 ## State
 - Drive work orders 1-19 were read, except PDF 16. The unbuilt list is `docs/UNBUILT_WORK_ORDERS.md`.
-- December GPU spend is $12.03 after the ring station. Cap $100, hard stop $95. One GPU job at a time. Nothing is approved. Cohen and Comet stay untouched.
+- December GPU spend is $12.08 after the failed outcrop attempt. Cap $100, hard stop $95. One GPU job at a time. Nothing is approved. Cohen and Comet stay untouched.
 - PDF 19 room types, PDF 17's 37 materials, and every PDF 15 period set now have models. PDF 18's remaining rows are motion clips, not meshes.
 
 ## In flight
-- PDF 14 alien rock outcrop `20261212T100846Z-b3b63c`. 300,000 faces requested. On the GPU path. Not in the app yet.
+- PDF 14 alien outcrop retry `20261212T105022Z-4d2f59`. 300,000 faces requested. On the GPU path. Attempt `b3b63c` ($0.0533) did not save a mesh.
 
 ## Already reached this resume
 - Bank vault `8eaf31` and kit `bk-bank`. Workbench `41ea05`, pallet rack `74d539`, kit `bk-factory`. Pew `a75fe8`, altar `406ba6`, kit `bk-church`. Theater seats `511006`, proscenium `fb5438`, kit `bk-theater`. Wine rack `dcd4c5`, sofa `9e7bbe`, kit `bk-residential`. Power loom `ad6437` replaces failed `e79027`.
@@ -24,7 +24,7 @@
 - Compact Crewed Spacecraft `e3a50c`, GPU $0.0964, review incomplete 7/6/9. Cargo Lander `889792`, GPU $0.039, needs correction 7/5/8. Kit `bk-spacecraft`.
 - Futuristic Ground Car `a52b80`, GPU $0.0435, needs correction 6/4/8. Futuristic Cargo Hauler `dedf34`, GPU $0.0512, needs correction 5/5/8. Kit `bk-futuristic-vehicles`.
 - Orbital Space Station `a237f4`, GPU $0.0405, needs correction 4/4/8. Ring Space Station `9ad849`, GPU $0.063, needs correction 5/4/8. Kit `bk-space-stations`.
-- GPU attempts that did not reach the app: proscenium `77b911` ($0.1782), sofa `d81c5f` ($0.0304), diner booth `0883b8` ($0.0177), ground sloth `a0f845` ($0.0392), robot arm `5db9e5` ($0.0209), wheeled robot `e2bcb0` ($0.2614). Each of those was retried and the retry is in the app. Android `bdc6c3` ($0.0339) and `8aba25` ($0.0384) both failed the Hunyuan weight load. No third try.
+- GPU attempts that did not reach the app: proscenium `77b911` ($0.1782), sofa `d81c5f` ($0.0304), diner booth `0883b8` ($0.0177), ground sloth `a0f845` ($0.0392), robot arm `5db9e5` ($0.0209), wheeled robot `e2bcb0` ($0.2614). Each of those was retried and the retry is in the app. Android `bdc6c3` ($0.0339) and `8aba25` ($0.0384) both failed the Hunyuan weight load. Outcrop `b3b63c` ($0.0533) failed the Hunyuan git clone. Its retry is in flight.
 
 ## Next
-- Finish the outcrop, then a second alien environment and its kit, then the rest of PDF 14. Androids stay unbuilt after two identical weight-load failures.
+- Finish the outcrop retry. If it fails the same way, record it and move to the next PDF 14 row. Androids stay unbuilt after two identical weight-load failures.
