@@ -1,0 +1,69 @@
+{
+ "id": "app_20261212T191007Z-adec89_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_0.png",
+  "left": "photo_3.png",
+  "back": "photo_1.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261212T191007Z-adec89: owner's instruction \"make a directional arrow sign, a square blade with a blank face on a round metal pole, real-world blade about 0.6 m square and pole height about 2.4 m. A sign, not a decal sheet.\". Owner-uploaded photos; built from the front, left, back views together.",
+ "app_build": {
+  "id": "20261212T191007Z-adec89",
+  "name": "Directional Arrow Sign",
+  "kind": "object",
+  "purpose": "Roadside directional sign for a racing game track",
+  "instruction": "make a directional arrow sign, a square blade with a blank face on a round metal pole, real-world blade about 0.6 m square and pole height about 2.4 m. A sign, not a decal sheet.",
+  "size": {
+   "length_m": 0.6,
+   "basis": "Owner said blade about 0.6 m square on a pole about 2.4 m tall, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 0,
+   "left": 3,
+   "back": 1
+  },
+  "attempt": 1,
+  "type": "model",
+  "private": false,
+  "mode": null,
+  "front": null,
+  "material": null,
+  "rig": null,
+  "folder": "PDF 13 Signs Graphics and Decals/Directional Sign",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261212T191007Z-adec89&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261212T191007Z-adec89&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261212T191007Z-adec89&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261212T191007Z-adec89&n=3"
+   }
+  ]
+ }
+}
