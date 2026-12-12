@@ -1,0 +1,29 @@
+{
+ "source": "/home/runner/work/birco-modelforge/birco-modelforge/gj/jobs/app_20261211T234013Z-abf48c_a1/out_gpu/app_model.glb",
+ "out": "/home/runner/work/birco-modelforge/birco-modelforge/work/parts_20261211T234013Z-abf48c.glb",
+ "parts": {
+  "main_body": {
+   "triangles": 155335,
+   "surface_pct": 88.82
+  },
+  "part_01_top": {
+   "triangles": 15686,
+   "surface_pct": 8.88
+  },
+  "part_02_top": {
+   "triangles": 3537,
+   "surface_pct": 2.1
+  },
+  "part_03_top": {
+   "triangles": 362,
+   "surface_pct": 0.2
+  }
+ },
+ "count": 4,
+ "triangles": 174920,
+ "seen_pct": 74.9,
+ "info": {
+  "parts_found": 3
+ },
+ "seconds": 158
+}
