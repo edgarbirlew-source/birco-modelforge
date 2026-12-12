@@ -1,0 +1,60 @@
+{
+ "id": "app_20261212T100846Z-b3b63c_a1",
+ "model": "hunyuan3d_2",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261212T100846Z-b3b63c: owner's instruction \"make an original alien rock outcrop, twisted stone spires, low glowing lichen, a dry ground plane, real-world width about 8 m. Original fictional terrain, not a film planet.\". Owner-uploaded photos; the first is the input.",
+ "app_build": {
+  "id": "20261212T100846Z-b3b63c",
+  "name": "Alien Spire Outcrop",
+  "kind": "scenery",
+  "purpose": "Original fictional alien terrain for the racing game",
+  "instruction": "make an original alien rock outcrop, twisted stone spires, low glowing lichen, a dry ground plane, real-world width about 8 m. Original fictional terrain, not a film planet.",
+  "size": {
+   "length_m": 8,
+   "basis": "owner said real-world width about 8 m, not measured"
+  },
+  "faces": 300000,
+  "views": null,
+  "attempt": 1,
+  "type": "model",
+  "private": false,
+  "mode": null,
+  "front": null,
+  "material": null,
+  "rig": null,
+  "folder": "PDF 14 Fantasy Prehistoric and Science Fiction/Alien Environment",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261212T100846Z-b3b63c&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261212T100846Z-b3b63c&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261212T100846Z-b3b63c&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261212T100846Z-b3b63c&n=3"
+   }
+  ]
+ }
+}
