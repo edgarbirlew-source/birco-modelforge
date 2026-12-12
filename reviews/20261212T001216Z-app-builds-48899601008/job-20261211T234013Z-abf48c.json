@@ -1,0 +1,154 @@
+{
+ "id": "job-20261211T234013Z-abf48c",
+ "title": "Crystal Wizard Staff",
+ "at": "2026-12-12T00:12:50.434Z",
+ "sha256": "968781dba69f6d1df610ecb6987658421ac5b1ba51e5a144cb4ad3afc46fee67",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A twisted dark-wood wizard staff with a leather-wrapped collar and four claw prongs holding a pale bluish crystal. It matches the brief well in overall shape.",
+   "problems": [
+    {
+     "view": "1. RENDER 1: three quarter, as painted",
+     "part": "Crystal surface, left and lower edges",
+     "problem": "The crystal texture is broken by scattered black speckles and dark blotches. These read as texture or bake artifacts, not as carved facets or inclusions.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "3. RENDER 3: side left, as painted",
+     "part": "Crystal, mid-height and base where it meets the prongs",
+     "problem": "There is a visible horizontal seam or colour band across the crystal. Its lower edge breaks into jagged white and black pixels against the wood prongs, so the crystal does not sit cleanly in the setting.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "1. RENDER 1: three quarter, as painted",
+     "part": "Wooden prongs around the crystal",
+     "problem": "White crystal colour bleeds onto the dark wood prongs as small white flecks, a texture seam or projection error.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 2: front, as painted",
+     "part": "Crystal edges seen behind the prongs",
+     "problem": "Ragged white slivers of the crystal show at the prong edges with noisy dark pixels, a messy silhouette at the head.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "3. RENDER 3: side left, as painted",
+     "part": "Foot of the staff",
+     "problem": "The bottom ends in a split, rounded fork rather than a flat foot. It may not rest stably upright on the ground plane as the brief asks.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1. RENDER 1: three quarter, as painted",
+     "part": "Shaft wood surface",
+     "problem": "The wood surface is very smooth and uniformly dark, with little oak grain. The twist reads well, but the material looks more like plastic than carved oak.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The staff's shape is good: the twisted shaft, leather wrap and claw head all read clearly as an original wizard staff. The crystal is the focal feature, but it has black speckle artifacts, a visible seam band and ragged texture bleed where it meets the prongs. Clean up the crystal texture and its join with the prongs before this goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "ready",
+   "score": 6,
+   "looks_like": "Wooden wizard staff holding a crystal orb",
+   "problems": [
+    {
+     "view": "Render 1",
+     "part": "Crystal head",
+     "problem": "Texture noise and dark flecks on the crystal surface",
+     "evidence": "Visible dark speckles near contact points with the wooden prongs",
+     "severity": "minor"
+    },
+    {
+     "view": "Render 1",
+     "part": "Staff base",
+     "problem": "Soft, blobby geometry at the bottom fork",
+     "evidence": "Split base lacks defined wood grain or sharp edges",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "Asset matches description with solid proportions. Minor texture noise on the crystal and soft base geometry."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 8,
+   "looks_like": "A fantasy wizard staff with a twisted wooden shaft, leather wrapping, and a crystal held in a claw-like head, matching the intended description well.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "crystal surface",
+     "problem": "The crystal appears to have some visible black specks or artifacts on its surface, which may be unintended texture artifacts.",
+     "evidence": "RENDER 1: three quarter, as painted",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 2: front, as painted",
+     "part": "wooden shaft",
+     "problem": "Slightly faceted appearance on the twisted shaft, which could be smoother for a more polished look.",
+     "evidence": "RENDER 2: front, as painted",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model clearly reads as a wizard staff with a twisted wooden design, leather wrap, and a crystal head. There are minor texture artifacts on the crystal and some faceting on the shaft, but these do not majorly impact the intended use. Overall, the asset is visually strong and ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 2,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "1. RENDER 1: three quarter, as painted",
+    "part": "Crystal surface, left and lower edges",
+    "problem": "The crystal texture is broken by scattered black speckles and dark blotches. These read as texture or bake artifacts, not as carved facets or inclusions.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "3. RENDER 3: side left, as painted",
+    "part": "Crystal, mid-height and base where it meets the prongs",
+    "problem": "There is a visible horizontal seam or colour band across the crystal. Its lower edge breaks into jagged white and black pixels against the wood prongs, so the crystal does not sit cleanly in the setting.",
+    "evidence": "none"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject"
+  ]
+ },
+ "release": false,
+ "glb_sha256": "968781dba69f6d1df610ecb6987658421ac5b1ba51e5a144cb4ad3afc46fee67",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
