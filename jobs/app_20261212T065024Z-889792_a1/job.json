@@ -1,0 +1,71 @@
+{
+ "id": "app_20261212T065024Z-889792_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "left": "photo_0.png",
+  "back": "photo_2.png",
+  "right": "photo_3.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261212T065024Z-889792: owner's instruction \"make an original cargo lander, a squat hull on four landing legs, a cargo ramp, thruster pods, painted metal, real-world width about 8 m. Original fictional design, not a film ship.\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261212T065024Z-889792",
+  "name": "Cargo Lander",
+  "kind": "vehicle",
+  "purpose": "Original fictional cargo lander for the racing game",
+  "instruction": "make an original cargo lander, a squat hull on four landing legs, a cargo ramp, thruster pods, painted metal, real-world width about 8 m. Original fictional design, not a film ship.",
+  "size": {
+   "length_m": 9,
+   "basis": "Owner gave a width of about 8 m; the side views show the hull plus ramp is slightly longer, about 9 m., not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 1,
+   "left": 0,
+   "back": 2,
+   "right": 3
+  },
+  "attempt": 1,
+  "type": "model",
+  "private": false,
+  "mode": null,
+  "front": null,
+  "material": null,
+  "rig": null,
+  "folder": "PDF 14 Fantasy Prehistoric and Science Fiction/Spacecraft",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261212T065024Z-889792&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261212T065024Z-889792&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261212T065024Z-889792&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261212T065024Z-889792&n=3"
+   }
+  ]
+ }
+}
