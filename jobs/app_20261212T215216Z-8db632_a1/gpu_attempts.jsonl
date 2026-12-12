@@ -1,0 +1,1 @@
+{"pod_id": "dt354cyqzptpgc", "gpu": "NVIDIA GeForce RTX 4090", "cloud": "COMMUNITY", "usd_per_hour": 0.34, "pod_lifetime_s": 5419.1, "cost_usd_estimate": 0.5118, "status": "failed", "finished_utc": "2026-12-12T23:34:29Z", "attempt": 1, "error": "pod did not finish within 5400 s"}
