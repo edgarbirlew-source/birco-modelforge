@@ -1,0 +1,86 @@
+{
+ "job": {
+  "id": "app_20261212T011618Z-5db9e5_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_1.png",
+   "left": "photo_0.png",
+   "back": "photo_2.png",
+   "right": "photo_3.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261212T011618Z-5db9e5: owner's instruction \"make an original industrial robot arm on a fixed base, six metal joints, a two-finger gripper, real-world height about 1.8 m, painted steel and black cable covers. A machine, not a film character.\". Owner-uploaded photos; built from the front, left, back, right views together.",
+  "app_build": {
+   "id": "20261212T011618Z-5db9e5",
+   "name": "Industrial Robot Arm",
+   "kind": "object",
+   "purpose": null,
+   "instruction": "make an original industrial robot arm on a fixed base, six metal joints, a two-finger gripper, real-world height about 1.8 m, painted steel and black cable covers. A machine, not a film character.",
+   "size": {
+    "length_m": 1,
+    "basis": "owner said real-world height about 1.8 m; arm reach roughly 1 m, not measured"
+   },
+   "faces": 300000,
+   "views": {
+    "front": 1,
+    "left": 0,
+    "back": 2,
+    "right": 3
+   },
+   "attempt": 1,
+   "type": "model",
+   "private": false,
+   "mode": null,
+   "front": null,
+   "material": null,
+   "rig": null,
+   "folder": "PDF 14 Fantasy Prehistoric and Science Fiction/Robot",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261212T011618Z-5db9e5&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261212T011618Z-5db9e5&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261212T011618Z-5db9e5&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261212T011618Z-5db9e5&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":4.0697577074}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":4.0697577074}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":4.0697577074,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "hkhv0s0iu2bmz6",
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "usd_per_hour": 0.34,
+ "job_uploaded_s": 34.1,
+ "status": "failed",
+ "error": "Traceback (most recent call last):\n  File \"/pod_job.py\", line 202, in <module>\n    main()\n  File \"/pod_job.py\", line 118, in main\n    sh('pip install -q --no-build-isolation .', cwd='/hy/hy3dgen/texgen/custom_rasterizer')\n  File \"/pod_job.py\", line 57, in sh\n    raise RuntimeError('command failed (%d): %s' % (p.returncode, cmd))\nRuntimeError: command failed (1): pip install -q --no-build-isolation .\n",
+ "pod_deleted": true,
+ "pod_lifetime_s": 221.6,
+ "cost_usd_estimate": 0.0209,
+ "finished_utc": "2026-12-12T01:26:36Z"
+}
