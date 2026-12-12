@@ -1,0 +1,71 @@
+{
+ "id": "app_20261212T193649Z-ffd4d3_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_0.png",
+  "left": "photo_3.png",
+  "back": "photo_2.png",
+  "right": "photo_1.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261212T193649Z-ffd4d3: owner's instruction \"make a parking sign, a rectangular blade on a round metal pole, a blank painted face, real-world blade about 0.3 m wide and 0.45 m tall, pole height about 2.1 m. A sign, not a decal sheet.\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261212T193649Z-ffd4d3",
+  "name": "Parking Sign",
+  "kind": "object",
+  "purpose": "Roadside parking sign prop for the racing game",
+  "instruction": "make a parking sign, a rectangular blade on a round metal pole, a blank painted face, real-world blade about 0.3 m wide and 0.45 m tall, pole height about 2.1 m. A sign, not a decal sheet.",
+  "size": {
+   "length_m": 0.45,
+   "basis": "Owner gave blade about 0.3 m wide by 0.45 m tall on a pole about 2.1 m high; the blade in the photos is landscape, so its longest horizontal side is taken as 0., not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 0,
+   "left": 3,
+   "back": 2,
+   "right": 1
+  },
+  "attempt": 1,
+  "type": "model",
+  "private": false,
+  "mode": null,
+  "front": null,
+  "material": null,
+  "rig": null,
+  "folder": "PDF 13 Signs Graphics and Decals/Parking Sign",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261212T193649Z-ffd4d3&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261212T193649Z-ffd4d3&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261212T193649Z-ffd4d3&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261212T193649Z-ffd4d3&n=3"
+   }
+  ]
+ }
+}

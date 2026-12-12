@@ -1,0 +1,105 @@
+{
+ "job": {
+  "id": "app_20261212T193649Z-ffd4d3_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_0.png",
+   "left": "photo_3.png",
+   "back": "photo_2.png",
+   "right": "photo_1.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261212T193649Z-ffd4d3: owner's instruction \"make a parking sign, a rectangular blade on a round metal pole, a blank painted face, real-world blade about 0.3 m wide and 0.45 m tall, pole height about 2.1 m. A sign, not a decal sheet.\". Owner-uploaded photos; built from the front, left, back, right views together.",
+  "app_build": {
+   "id": "20261212T193649Z-ffd4d3",
+   "name": "Parking Sign",
+   "kind": "object",
+   "purpose": "Roadside parking sign prop for the racing game",
+   "instruction": "make a parking sign, a rectangular blade on a round metal pole, a blank painted face, real-world blade about 0.3 m wide and 0.45 m tall, pole height about 2.1 m. A sign, not a decal sheet.",
+   "size": {
+    "length_m": 0.45,
+    "basis": "Owner gave blade about 0.3 m wide by 0.45 m tall on a pole about 2.1 m high; the blade in the photos is landscape, so its longest horizontal side is taken as 0., not measured"
+   },
+   "faces": 300000,
+   "views": {
+    "front": 0,
+    "left": 3,
+    "back": 2,
+    "right": 1
+   },
+   "attempt": 1,
+   "type": "model",
+   "private": false,
+   "mode": null,
+   "front": null,
+   "material": null,
+   "rig": null,
+   "folder": "PDF 13 Signs Graphics and Decals/Parking Sign",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261212T193649Z-ffd4d3&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261212T193649Z-ffd4d3&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261212T193649Z-ffd4d3&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261212T193649Z-ffd4d3&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":1.865123918}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":1.865123918}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":1.865123918,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [
+  "COMMUNITY: graphql create: no instances available (NVIDIA GeForce RTX 3090: graphql: There are no longer any instances available with the requested specifications. Please "
+ ],
+ "cloud": "SECURE",
+ "pod_id": "sge8dbqsvpdm6r",
+ "gpu": "NVIDIA RTX A5000",
+ "usd_per_hour": 0.27,
+ "job_uploaded_s": 34.0,
+ "device": "NVIDIA RTX A5000",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 50.5,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 159.3,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 83585,
+  "faces": 167166,
+  "watertight": true,
+  "components": 1
+ },
+ "texture_s": 154.7,
+ "texture_from": "front view",
+ "pod_total_s": 556.2,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 582.1,
+ "cost_usd_estimate": 0.0437,
+ "finished_utc": "2026-12-12T19:59:21Z"
+}
