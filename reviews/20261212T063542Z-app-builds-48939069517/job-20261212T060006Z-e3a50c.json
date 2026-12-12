@@ -1,0 +1,111 @@
+{
+ "id": "job-20261212T060006Z-e3a50c",
+ "title": "Compact Crewed Spacecraft",
+ "at": "2026-12-12T06:36:16.637Z",
+ "sha256": "24f16bd6e9bba71672ff7d039353eea5d51af8414e293fad0f1883afc5775a66",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 7,
+   "looks_like": "A compact, rounded blue-grey spacecraft with a dark bubble cockpit, side thruster pods and red panel lines; it matches the brief for an original crewed racing ship.",
+   "problems": [
+    {
+     "view": "4. RENDER 4: rear",
+     "part": "Rear thruster cluster",
+     "problem": "The rear has six round nozzle openings: two large pods, two medium upper and two small lower. The brief asks for four thruster bells, so the count and hierarchy are less clear than requested.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 2: front",
+     "part": "Front ends of side pods and lower nozzles",
+     "problem": "The front ends of the pods and the two lower front pieces carry nozzle-like openings with centre spikes that mirror the rear. They read as forward-facing thrusters rather than intakes, which muddles the ship's direction.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "Hull paint and panel lines",
+     "problem": "The red panel lines are soft and smeared, and the white specular streaks look baked into the colour texture. The paint looks blurry and wavy rather than crisp painted metal.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "3. RENDER 3: side left",
+     "part": "Side hull above pod",
+     "problem": "A single diagonal groove or scratch cuts across the side panel at an odd angle and does not line up with the other panel lines.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The ship reads well as a compact, original crewed racer with a clear cockpit, side thruster pods and panel lines, and nothing is broken, floating or missing. The thruster layout shows six rear openings plus nozzle-like fronts rather than a clean four. The painted texture is soft, with baked-in highlights and a stray diagonal groove; these are worth tidying but are not blocking."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "ready",
+   "score": 6,
+   "looks_like": "stylized compact sci-fi racing spacecraft",
+   "problems": [
+    {
+     "view": "RENDER 1",
+     "part": "hull panel lines",
+     "problem": "Painted panel lines appear soft and wobbly",
+     "evidence": "Orange accent lines across the upper chassis lack crisp vector definition",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 3",
+     "part": "side pod junction",
+     "problem": "Indistinct hard-surface seam",
+     "evidence": "Transition between the main chassis and lateral engines appears overly soft",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "Asset successfully captures the requested fictional racing spacecraft design with solid silhouette and complete geometry, showing only minor hand-painted texture softness."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A compact, original crewed spacecraft with a cockpit window and four thruster bells, matching the intended fictional design for a racing game.",
+   "problems": [],
+   "missing_references": [],
+   "summary": "The model presents a cohesive and well-executed original spacecraft design. The hull, cockpit, and thruster arrangement are clear and visually consistent with the brief. No major visible defects or mismatches are present; the painted metal and panel lines are clean. This asset is ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": true,
+ "ready_votes": 3,
+ "gate": {
+  "status": "review incomplete",
+  "passed": false,
+  "majors": [],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject"
+  ]
+ },
+ "release": false,
+ "glb_sha256": "24f16bd6e9bba71672ff7d039353eea5d51af8414e293fad0f1883afc5775a66",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
