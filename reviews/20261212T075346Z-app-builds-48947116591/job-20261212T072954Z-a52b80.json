@@ -1,0 +1,169 @@
+{
+ "id": "job-20261212T072954Z-a52b80",
+ "title": "Futuristic Ground Car",
+ "at": "2026-12-12T07:54:25.275Z",
+ "sha256": "4851f1c5d684f01b54e909e4df89c365b81d871e9cd41cb14b8585993b21079a",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A low, smooth blue four-wheel concept sports car with a tinted glass canopy. It matches the brief for an original futuristic ground car well in overall shape, but its textures and wheels are not up to racing-game standard.",
+   "problems": [
+    {
+     "view": "1. RENDER 1: three quarter; 3. RENDER 3: side left",
+     "part": "Lower side body / side intake between the wheels",
+     "problem": "The paint texture is smeared and streaked into dark blurry patches instead of clean intake geometry or crisp shading. It reads as a baked projection artifact on a prominent surface.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "4. RENDER 4: rear",
+     "part": "Rear diffuser strakes and tail light bar",
+     "problem": "The chrome strakes and light bar show jagged black and white speckle noise and stretched texels rather than clean metal.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 2: front",
+     "part": "Front intakes and headlight strip",
+     "problem": "The intake openings have noisy, ragged dark edges with stray white flecks, and the headlight strip edge is uneven.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1. RENDER 1: three quarter; 3. RENDER 3: side left",
+     "part": "Wheels",
+     "problem": "The tyre and rim are one flat grey material with no tread or sidewall distinction, and the spoke detail is painted on. The wheels look toy-like next to the body.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1. RENDER 1: three quarter; 3. RENDER 3: side left",
+     "part": "Side window",
+     "problem": "The side window is a flat, opaque light-cyan patch that does not match the tinted glass of the rest of the canopy.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "4. RENDER 4: rear",
+     "part": "Rear of glass canopy",
+     "problem": "The back of the canopy has dark irregular cut-outs and lumpy humps that read as unresolved geometry.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The car's silhouette is clean, original and well proportioned for a futuristic racer. However, the side intake area has smeared, streaky texture that stands out in normal gameplay views. The rear and front details are noisy and the wheels lack a tyre/rim distinction, so clean up the textures and the wheel material before library use."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "concept car with soft, melted geometry",
+   "problems": [
+    {
+     "view": "RENDER 1",
+     "part": "canopy",
+     "problem": "blurry material transitions and ill-defined frame borders",
+     "evidence": "greenish glass texture bleeds softly into the blue body panels",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3",
+     "part": "wheels",
+     "problem": "lack of geometric depth and smeared wheel textures",
+     "evidence": "rim spokes and hub details are baked as low-definition 2D imagery onto flat faces",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 4",
+     "part": "rear diffuser and lights",
+     "problem": "asymmetrical and soft surfacing artifacts",
+     "evidence": "vertical fins and light strip exhibit wavy, mushy topology",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The asset displays mushy surface definitions, baked flat wheel graphics, and unresolved material boundaries across the canopy and body."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 8,
+   "looks_like": "A sleek, original futuristic ground car with a low, aerodynamic body, four wheels, and a large glass canopy, matching the intended subject well.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "Wheels",
+     "problem": "Wheels appear to be very simple and lack detail, which may reduce realism for a racing game asset.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 3: side left, as painted",
+     "part": "Body surface",
+     "problem": "Some surface areas appear slightly lumpy or uneven, particularly around the wheel arches and side intakes, which could be smoothed for a more polished look.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model clearly reads as a futuristic ground car and fits the intended use for a racing game. The overall shape, proportions, and materials are appropriate, but the wheels are quite simple and some body surfaces could be smoother. No major defects are visible, so it is ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "1. RENDER 1: three quarter; 3. RENDER 3: side left",
+    "part": "Lower side body / side intake between the wheels",
+    "problem": "The paint texture is smeared and streaked into dark blurry patches instead of clean intake geometry or crisp shading. It reads as a baked projection artifact on a prominent surface.",
+    "evidence": "none"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 1",
+    "part": "canopy",
+    "problem": "blurry material transitions and ill-defined frame borders",
+    "evidence": "greenish glass texture bleeds softly into the blue body panels"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 3",
+    "part": "wheels",
+    "problem": "lack of geometric depth and smeared wheel textures",
+    "evidence": "rim spokes and hub details are baked as low-definition 2D imagery onto flat faces"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject"
+  ]
+ },
+ "release": false,
+ "glb_sha256": "4851f1c5d684f01b54e909e4df89c365b81d871e9cd41cb14b8585993b21079a",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
