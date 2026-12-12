@@ -1,12 +1,12 @@
-# STATUS.md: ModelForge snapshot (2026-12-12, about 3:45 PM UTC)
+# STATUS.md: ModelForge snapshot (2026-12-12, about 4:25 PM UTC)
 
 ## State
 - Drive work orders 1-19 were read, except PDF 16. The unbuilt list is `docs/UNBUILT_WORK_ORDERS.md`.
-- December GPU spend is $12.75 after the workstation. Cap $100, hard stop $95. One GPU job at a time. Nothing is approved. Cohen and Comet stay untouched.
+- December GPU spend is $12.82 after the failed street-sign attempt. Cap $100, hard stop $95. One GPU job at a time. Nothing is approved. Cohen and Comet stay untouched.
 - PDF 19 room types, PDF 17's 37 materials, and every PDF 15 period set now have models. PDF 18's remaining rows are motion clips, not meshes.
 
 ## In flight
-- PDF 13 street-name sign `20261212T153933Z-7d8bf4`. 300,000 faces requested. On the GPU path. Not in the app yet.
+- PDF 13 street-sign retry `20261212T162037Z-88c3fb`. 300,000 faces requested. On the GPU path. Attempt `7d8bf4` ($0.0662) did not save a mesh.
 
 ## Already reached this resume
 - Bank vault `8eaf31` and kit `bk-bank`. Workbench `41ea05`, pallet rack `74d539`, kit `bk-factory`. Pew `a75fe8`, altar `406ba6`, kit `bk-church`. Theater seats `511006`, proscenium `fb5438`, kit `bk-theater`. Wine rack `dcd4c5`, sofa `9e7bbe`, kit `bk-residential`. Power loom `ad6437` replaces failed `e79027`.
@@ -29,4 +29,4 @@
 - GPU attempts that did not reach the app: proscenium `77b911` ($0.1782), sofa `d81c5f` ($0.0304), diner booth `0883b8` ($0.0177), ground sloth `a0f845` ($0.0392), robot arm `5db9e5` ($0.0209), wheeled robot `e2bcb0` ($0.2614). Each of those was retried and the retry is in the app. Android `bdc6c3` ($0.0339) and `8aba25` ($0.0384) both failed the weight load. Outcrop `b3b63c` ($0.0533) and `4d2f59` ($0.1166) both failed before a mesh. No third try.
 
 ## Next
-- Finish the street sign, then the next solid PDF 13 sign. Androids and the alien outcrop stay unbuilt after two failed fetches each.
+- Finish the street-sign retry. If it fails the same way, record it and move to the next solid PDF 13 sign. Androids and the alien outcrop stay unbuilt after two failed fetches each.
