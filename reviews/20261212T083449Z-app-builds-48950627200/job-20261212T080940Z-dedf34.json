@@ -1,0 +1,154 @@
+{
+ "id": "job-20261212T080940Z-dedf34",
+ "title": "Futuristic Cargo Hauler",
+ "at": "2026-12-12T08:35:21.634Z",
+ "sha256": "f882a4dbf58a686a250a8ef28570e3277286c4a811457c2564eda50d0f2cce18",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A futuristic six-wheeled cargo hauler with a white faceted glass cab and a large grey-blue box bed on a dark chassis. It matches the brief well in layout, but the surfaces show scan-like noise.",
+   "problems": [
+    {
+     "view": "4. RENDER 4: rear",
+     "part": "Rear face of the box bed",
+     "problem": "Black and white pixel speckle noise is scattered across the lower half of the rear panel, like baked capture noise, instead of clean painted metal.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "4. RENDER 4: rear",
+     "part": "Rear bumper, under-chassis and tyres",
+     "problem": "Heavy dark speckling and smeared, noisy texture on the rear bumper, axle area and tyre sidewalls. Underbody shapes are mushy and indistinct.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "2. RENDER 2: front",
+     "part": "Front bumper, grille and tyres",
+     "problem": "Dark speckle noise appears on the bumper and both front tyres. The grille is a blurry dark patch rather than defined geometry.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 2: front",
+     "part": "Cab windshield/roof",
+     "problem": "The front glass reads as an opaque flat blue-grey panel, with little glass-like reflection or transparency, which weakens the 'glass cab' requirement.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "Wheels and hubs",
+     "problem": "Tyre tread and hub rims are soft and blurry, lacking crisp edges. The surfaces look lumpy rather than machined.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "3. RENDER 3: side left",
+     "part": "Box bed sides",
+     "problem": "The large box side panels are completely flat and featureless. For a hero racing-game vehicle this reads as unfinished, though it is acceptable as a design choice.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The overall design delivers the brief: six wheels, a box bed and a faceted cab with a clean futuristic silhouette. However, the texture has visible speckle noise, most clearly on the rear box panel and the rear underbody. The details are soft overall. Clean up the noisy textures and sharpen the wheels and bumper areas before this goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Stylized 6-wheeled futuristic delivery truck",
+   "problems": [
+    {
+     "view": "RENDER 4",
+     "part": "cargo box rear",
+     "problem": "Lacks door seams, hardware, or access mechanism, showing flat noisy texturing.",
+     "evidence": "Featureless rear panel with mottled surface artifacts.",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 1",
+     "part": "cab glazing",
+     "problem": "Windows are painted-on textures rather than distinct glass surfaces.",
+     "evidence": "Opaque panels with baked-in highlights.",
+     "severity": "minor"
+    },
+    {
+     "view": "all views",
+     "part": "overall asset",
+     "problem": "Soft, indistinct edge definition and baked texture smearing typical of photogrammetry or generative capture.",
+     "evidence": "Wavy panel edges and uneven texture resolution across the chassis and wheels.",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model matches the basic brief but exhibits soft, melted surface details and baked texture artifacts unsuitable for a clean game vehicle asset."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 8,
+   "looks_like": "A stylized, futuristic six-wheeled cargo hauler with a box bed and glass cab, matching the intended description for a racing game.",
+   "problems": [],
+   "missing_references": [],
+   "summary": "The model clearly reads as a futuristic cargo hauler with six wheels, a boxy cargo bed, and a glass cab. The proportions and design are consistent across all views, and there are no visible defects, floating parts, or major surface issues. The paint and material choices fit a stylized racing game aesthetic. This asset is ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "4. RENDER 4: rear",
+    "part": "Rear face of the box bed",
+    "problem": "Black and white pixel speckle noise is scattered across the lower half of the rear panel, like baked capture noise, instead of clean painted metal.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "4. RENDER 4: rear",
+    "part": "Rear bumper, under-chassis and tyres",
+    "problem": "Heavy dark speckling and smeared, noisy texture on the rear bumper, axle area and tyre sidewalls. Underbody shapes are mushy and indistinct.",
+    "evidence": "none"
+   },
+   {
+    "by": "Gemini",
+    "view": "all views",
+    "part": "overall asset",
+    "problem": "Soft, indistinct edge definition and baked texture smearing typical of photogrammetry or generative capture.",
+    "evidence": "Wavy panel edges and uneven texture resolution across the chassis and wheels."
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject"
+  ]
+ },
+ "release": false,
+ "glb_sha256": "f882a4dbf58a686a250a8ef28570e3277286c4a811457c2564eda50d0f2cce18",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
