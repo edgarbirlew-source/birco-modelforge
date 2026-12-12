@@ -1,0 +1,71 @@
+{
+ "id": "app_20261212T015459Z-e9b6f0_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "left": "photo_2.png",
+  "back": "photo_3.png",
+  "right": "photo_0.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261212T015459Z-e9b6f0: owner's instruction \"make an original industrial robot arm on a fixed base, six metal joints, a two-finger gripper, real-world height about 1.8 m, painted steel and black cable covers. A machine, not a film character.\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261212T015459Z-e9b6f0",
+  "name": "Industrial Robot Arm",
+  "kind": "object",
+  "purpose": null,
+  "instruction": "make an original industrial robot arm on a fixed base, six metal joints, a two-finger gripper, real-world height about 1.8 m, painted steel and black cable covers. A machine, not a film character.",
+  "size": {
+   "length_m": 1.2,
+   "basis": "owner said real-world height about 1.8 m; arm reach roughly 1.2 m horizontally, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 1,
+   "left": 2,
+   "back": 3,
+   "right": 0
+  },
+  "attempt": 1,
+  "type": "model",
+  "private": false,
+  "mode": null,
+  "front": null,
+  "material": null,
+  "rig": null,
+  "folder": "PDF 14 Fantasy Prehistoric and Science Fiction/Robot",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261212T015459Z-e9b6f0&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261212T015459Z-e9b6f0&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261212T015459Z-e9b6f0&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261212T015459Z-e9b6f0&n=3"
+   }
+  ]
+ }
+}
