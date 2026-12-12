@@ -1,6 +1,6 @@
 # Unbuilt work-order items (2026-12-11)
 
-Drive folder `1tEywpT8BZ56_5VlVyhTDr5I-DUgr8gtd` was readable. PDF 16 (audio) is excluded. A listed name counts as present only when a succeeded app build or a library title is that thing. A material master counts for PDF 17. A scenery kit in `host/public/owner-review/numbered-pdfs.json` counts for the models named in that kit. Cohen and Comet are not counted. December GPU spend at this writing is $11.70 of the $95 hard stop.
+Drive folder `1tEywpT8BZ56_5VlVyhTDr5I-DUgr8gtd` was readable. PDF 16 (audio) is excluded. A listed name counts as present only when a succeeded app build or a library title is that thing. A material master counts for PDF 17. A scenery kit in `host/public/owner-review/numbered-pdfs.json` counts for the models named in that kit. Cohen and Comet are not counted. December GPU spend at this writing is $11.79 of the $95 hard stop.
 
 ## PDF 19 Architectural Specialty Interiors
 Present, one or more succeeded builds each: dental, medical clinic, hospital, salon, restaurant, commercial kitchen, grocery, retail, office, school, daycare, gym, hotel, laboratory, bank, warehouse, factory, church, theater, residential specialty rooms, and commercial tenant build-out. The PDF names room types, not extra fixture rows. No unbuilt PDF 19 row remains.
@@ -45,7 +45,9 @@ Industrial Robot Arm `20261212T015459Z-e9b6f0` (GPU $0.0739, needs correction 5/
 
 Android attempts `20261212T044103Z-bdc6c3` ($0.0339) and `20261212T052543Z-8aba25` ($0.0384) both failed the Hunyuan3D-2 weight load and did not reach the app. No third try. Androids stay unbuilt for that reason.
 
-In flight: spacecraft `20261212T060006Z-e3a50c`. Still unbuilt: a second spacecraft, futuristic vehicles, space stations, alien environments, futuristic buildings, technology, and the android pair above.
+Compact Crewed Spacecraft `20261212T060006Z-e3a50c` (GPU $0.0964) is in the app. Its three-reviewer gate is review incomplete (7/6/9, no source photos, technical gate failed). In flight: cargo lander `20261212T065024Z-889792`, its pair. The spacecraft kit waits until the lander is in the app.
+
+Still unbuilt after that pair: futuristic vehicles, space stations, alien environments, futuristic buildings, technology, and the android pair above.
 
 ## PDF 13 Signs, Graphics, and Decals
 Unbuilt: street signs, traffic markings, directional signs, parking signs, storefront signage, billboards, building numbers, wayfinding, safety signs, construction signs, warehouse labels, fictional product labels, vehicle graphics, floor markings, posters, menus, stickers, dirt, scratches, cracks, stains, graffiti-style fictional graphics. No matching library titles.
