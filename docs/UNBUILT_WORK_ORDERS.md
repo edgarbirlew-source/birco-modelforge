@@ -1,6 +1,6 @@
 # Unbuilt work-order items (2026-12-11)
 
-Drive folder `1tEywpT8BZ56_5VlVyhTDr5I-DUgr8gtd` was readable. PDF 16 (audio) is excluded. A listed name counts as present only when a succeeded app build or a library title is that thing. A material master counts for PDF 17. A scenery kit in `host/public/owner-review/numbered-pdfs.json` counts for the models named in that kit. Cohen and Comet are not counted. December GPU spend at this writing is $11.04 of the $95 hard stop.
+Drive folder `1tEywpT8BZ56_5VlVyhTDr5I-DUgr8gtd` was readable. PDF 16 (audio) is excluded. A listed name counts as present only when a succeeded app build or a library title is that thing. A material master counts for PDF 17. A scenery kit in `host/public/owner-review/numbered-pdfs.json` counts for the models named in that kit. Cohen and Comet are not counted. December GPU spend at this writing is $11.11 of the $95 hard stop.
 
 ## PDF 19 Architectural Specialty Interiors
 Present, one or more succeeded builds each: dental, medical clinic, hospital, salon, restaurant, commercial kitchen, grocery, retail, office, school, daycare, gym, hotel, laboratory, bank, warehouse, factory, church, theater, residential specialty rooms, and commercial tenant build-out. The PDF names room types, not extra fixture rows. No unbuilt PDF 19 row remains.
@@ -39,7 +39,9 @@ Fantasy Elf `20261211T210043Z-c3d7ff` (GPU $0.0626, needs correction 5/4/5) and 
 
 Castle Gatehouse `20261211T222044Z-404fed` (GPU $0.0721, needs correction 4/4/6) and Stone Castle Keep `20261211T230041Z-5e3cde` (GPU $0.0406, needs correction 4/4/5) are in the app. Kit `bk-castle`: https://modelforge-web-production.up.railway.app/models/?m=kit-bk-castle
 
-In flight: wizard staff `20261211T234013Z-abf48c`. Still unbuilt: a second magical prop, robots, androids, spacecraft, futuristic vehicles, space stations, alien environments, futuristic buildings, technology.
+Crystal Wizard Staff `20261211T234013Z-abf48c` (GPU $0.0656, needs correction 6/6/8) is in the app. The saved mesh is 174,920 faces, watertight, and textured; the reducer did not report a 300,000-face pass. In flight: treasure chest `20261212T002017Z-af4bbb`, its pair. The prop kit waits until the chest is in the app.
+
+Still unbuilt after that pair: robots, androids, spacecraft, futuristic vehicles, space stations, alien environments, futuristic buildings, technology.
 
 ## PDF 13 Signs, Graphics, and Decals
 Unbuilt: street signs, traffic markings, directional signs, parking signs, storefront signage, billboards, building numbers, wayfinding, safety signs, construction signs, warehouse labels, fictional product labels, vehicle graphics, floor markings, posters, menus, stickers, dirt, scratches, cracks, stains, graffiti-style fictional graphics. No matching library titles.
