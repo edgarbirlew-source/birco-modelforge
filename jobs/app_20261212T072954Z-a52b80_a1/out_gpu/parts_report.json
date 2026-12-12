@@ -1,0 +1,129 @@
+{
+ "source": "/home/runner/work/birco-modelforge/birco-modelforge/gj/jobs/app_20261212T072954Z-a52b80_a1/out_gpu/app_model.glb",
+ "out": "/home/runner/work/birco-modelforge/birco-modelforge/work/parts_20261212T072954Z-a52b80.glb",
+ "parts": {
+  "bumper_front": {
+   "triangles": 7839,
+   "surface_pct": 1.59
+  },
+  "bumper_rear": {
+   "triangles": 6297,
+   "surface_pct": 1.97
+  },
+  "deck_lid": {
+   "triangles": 10266,
+   "surface_pct": 5.64
+  },
+  "door_left": {
+   "triangles": 9211,
+   "surface_pct": 3.7
+  },
+  "door_right": {
+   "triangles": 9390,
+   "surface_pct": 3.88
+  },
+  "exhaust_right": {
+   "triangles": 584,
+   "surface_pct": 0.12
+  },
+  "front_fender_left": {
+   "triangles": 13009,
+   "surface_pct": 3.44
+  },
+  "front_fender_right": {
+   "triangles": 10821,
+   "surface_pct": 2.66
+  },
+  "grille": {
+   "triangles": 3751,
+   "surface_pct": 1.52
+  },
+  "headlamp_left": {
+   "triangles": 1399,
+   "surface_pct": 0.17
+  },
+  "headlamp_right": {
+   "triangles": 1272,
+   "surface_pct": 0.14
+  },
+  "hood": {
+   "triangles": 6747,
+   "surface_pct": 4.42
+  },
+  "interior": {
+   "triangles": 17204,
+   "surface_pct": 4.71
+  },
+  "nose_panel": {
+   "triangles": 4779,
+   "surface_pct": 1.41
+  },
+  "rear_quarter_left": {
+   "triangles": 11860,
+   "surface_pct": 3.21
+  },
+  "rear_quarter_right": {
+   "triangles": 12067,
+   "surface_pct": 3.14
+  },
+  "roof": {
+   "triangles": 29254,
+   "surface_pct": 13.92
+  },
+  "side_glass_left": {
+   "triangles": 3447,
+   "surface_pct": 1.19
+  },
+  "side_glass_right": {
+   "triangles": 4195,
+   "surface_pct": 1.29
+  },
+  "tail_panel": {
+   "triangles": 1440,
+   "surface_pct": 0.26
+  },
+  "trim_rear_right": {
+   "triangles": 461,
+   "surface_pct": 0.13
+  },
+  "underbody": {
+   "triangles": 23590,
+   "surface_pct": 19.74
+  },
+  "wheel_front_left": {
+   "triangles": 25691,
+   "surface_pct": 4.81
+  },
+  "wheel_front_right": {
+   "triangles": 28335,
+   "surface_pct": 5.39
+  },
+  "wheel_rear_left": {
+   "triangles": 27756,
+   "surface_pct": 5.55
+  },
+  "wheel_rear_right": {
+   "triangles": 28278,
+   "surface_pct": 5.56
+  },
+  "windshield": {
+   "triangles": 1057,
+   "surface_pct": 0.41
+  }
+ },
+ "count": 27,
+ "triangles": 300000,
+ "seen_pct": 60.2,
+ "info": {
+  "front_low": true,
+  "axles": [
+   0.221,
+   0.233,
+   0.794,
+   0.794
+  ],
+  "belt": 0.606,
+  "mirrors": 2
+ },
+ "seconds": 664
+}
