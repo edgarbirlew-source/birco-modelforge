@@ -1,0 +1,71 @@
+{
+ "id": "app_20261212T080940Z-dedf34_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "left": "photo_0.png",
+  "back": "photo_2.png",
+  "right": "photo_3.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261212T080940Z-dedf34: owner's instruction \"make an original futuristic cargo hauler, six wheels, a box bed, a glass cab, painted metal, real-world length about 8 m. Original fictional design, not a film vehicle.\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261212T080940Z-dedf34",
+  "name": "Futuristic Cargo Hauler",
+  "kind": "vehicle",
+  "purpose": "Vehicle for a racing game",
+  "instruction": "make an original futuristic cargo hauler, six wheels, a box bed, a glass cab, painted metal, real-world length about 8 m. Original fictional design, not a film vehicle.",
+  "size": {
+   "length_m": 8,
+   "basis": "Owner said real-world length about 8 m, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 1,
+   "left": 0,
+   "back": 2,
+   "right": 3
+  },
+  "attempt": 1,
+  "type": "model",
+  "private": false,
+  "mode": null,
+  "front": null,
+  "material": null,
+  "rig": null,
+  "folder": "PDF 14 Fantasy Prehistoric and Science Fiction/Futuristic Vehicle",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261212T080940Z-dedf34&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261212T080940Z-dedf34&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261212T080940Z-dedf34&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261212T080940Z-dedf34&n=3"
+   }
+  ]
+ }
+}
