@@ -1,6 +1,6 @@
 # Unbuilt work-order items (2026-12-11)
 
-Drive folder `1tEywpT8BZ56_5VlVyhTDr5I-DUgr8gtd` was readable. PDF 16 (audio) is excluded. A listed name counts as present only when a succeeded app build or a library title is that thing. A material master counts for PDF 17. A scenery kit in `host/public/owner-review/numbered-pdfs.json` counts for the models named in that kit. Cohen and Comet are not counted. December GPU spend at this writing is $11.97 of the $95 hard stop.
+Drive folder `1tEywpT8BZ56_5VlVyhTDr5I-DUgr8gtd` was readable. PDF 16 (audio) is excluded. A listed name counts as present only when a succeeded app build or a library title is that thing. A material master counts for PDF 17. A scenery kit in `host/public/owner-review/numbered-pdfs.json` counts for the models named in that kit. Cohen and Comet are not counted. December GPU spend at this writing is $12.03 of the $95 hard stop.
 
 ## PDF 19 Architectural Specialty Interiors
 Present, one or more succeeded builds each: dental, medical clinic, hospital, salon, restaurant, commercial kitchen, grocery, retail, office, school, daycare, gym, hotel, laboratory, bank, warehouse, factory, church, theater, residential specialty rooms, and commercial tenant build-out. The PDF names room types, not extra fixture rows. No unbuilt PDF 19 row remains.
@@ -49,9 +49,9 @@ Compact Crewed Spacecraft `20261212T060006Z-e3a50c` (GPU $0.0964, review incompl
 
 Futuristic Ground Car `20261212T072954Z-a52b80` (GPU $0.0435, needs correction 6/4/8) and Futuristic Cargo Hauler `20261212T080940Z-dedf34` (GPU $0.0512, needs correction 5/5/8) are in the app. Kit `bk-futuristic-vehicles`: https://modelforge-web-production.up.railway.app/models/?m=kit-bk-futuristic-vehicles
 
-Orbital Space Station `20261212T084913Z-a237f4` (GPU $0.0405, needs correction 4/4/8) is in the app. In flight: ring station `20261212T092910Z-9ad849`, its pair. The station kit waits until the ring is in the app.
+Orbital Space Station `20261212T084913Z-a237f4` (GPU $0.0405, needs correction 4/4/8) and Ring Space Station `20261212T092910Z-9ad849` (GPU $0.063, needs correction 5/4/8) are in the app. Kit `bk-space-stations`: https://modelforge-web-production.up.railway.app/models/?m=kit-bk-space-stations
 
-Still unbuilt after that pair: alien environments, futuristic buildings, technology, and the android pair above.
+In flight: alien rock outcrop `20261212T100846Z-b3b63c`. Still unbuilt: a second alien environment, futuristic buildings, technology, and the android pair above.
 
 ## PDF 13 Signs, Graphics, and Decals
 Unbuilt: street signs, traffic markings, directional signs, parking signs, storefront signage, billboards, building numbers, wayfinding, safety signs, construction signs, warehouse labels, fictional product labels, vehicle graphics, floor markings, posters, menus, stickers, dirt, scratches, cracks, stains, graffiti-style fictional graphics. No matching library titles.
