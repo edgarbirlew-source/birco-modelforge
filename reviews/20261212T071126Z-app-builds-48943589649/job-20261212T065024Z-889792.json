@@ -1,0 +1,134 @@
+{
+ "id": "job-20261212T065024Z-889792",
+ "title": "Cargo Lander",
+ "at": "2026-12-12T07:11:55.603Z",
+ "sha256": "92227a752807a950c2f210383c7912e2455a73d89790b4725ae381604286d016",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 7,
+   "looks_like": "A squat, olive-painted cargo lander with four splayed landing legs, two side thruster pods, a lowered front cargo ramp and dark roof panels, matching the brief as an original design.",
+   "problems": [
+    {
+     "view": "1. RENDER 1: three quarter; 3. RENDER 3: side left",
+     "part": "Landing leg knees and struts",
+     "problem": "The leg geometry is soft and mushy at the joints. The leg texture is blotchy, with baked white and blue speckle highlights that read as noise rather than painted metal.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 2: front; 4. RENDER 4: rear",
+     "part": "Thruster pod fans",
+     "problem": "The fan blades inside both pods are dark and smeared, with poorly defined blade edges.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1. RENDER 1: three quarter; 2. RENDER 2: front",
+     "part": "Cargo ramp and bay floor",
+     "problem": "The ramp and floor ribbing carry streaky white texture artefacts, and the interior of the cargo bay is blurry.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "3. RENDER 3: side left",
+     "part": "Roof antennas",
+     "problem": "The thin antenna rods are very slender and slightly smeared, so they may alias or disappear at game distances.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The lander has every part the brief asks for: a squat hull, four legs on flat footpads, a cargo ramp, thruster pods and painted metal. The overall form is coherent, and nothing is floating or missing. The remaining issues are cosmetic: noisy textures on the legs and ramp, and soft detail on the fans. Cleaning these up would raise the quality, but none of them blocks use as a racing-game prop."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Sci-fi cargo lander with open cargo ramp and VTOL thrusters",
+   "problems": [
+    {
+     "view": "side left",
+     "part": "cargo ramp",
+     "problem": "Ramp extends below ground plane defined by landing pads",
+     "evidence": "Ramp tip penetrates lower than the base of the footpads",
+     "severity": "major"
+    },
+    {
+     "view": "all",
+     "part": "landing gear",
+     "problem": "Baked lighting and specular highlights in textures",
+     "evidence": "Bright white baked specular reflections on mechanical leg joints",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model matches the concept, but the extended ramp clips below the landing pad plane and textures contain baked reflections."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 8,
+   "looks_like": "A fictional cargo lander with a squat hull, four articulated landing legs, thruster pods, and a functional cargo ramp, matching the intended original sci-fi design.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "Landing leg surfaces",
+     "problem": "Some surfaces on the landing legs appear slightly lumpy or faceted, lacking smoothness.",
+     "evidence": "RENDER 1: three quarter, as painted",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 2: front, as painted",
+     "part": "Cargo ramp interior",
+     "problem": "The interior texture of the cargo ramp and bay is somewhat flat and less detailed compared to the exterior, reducing realism.",
+     "evidence": "RENDER 2: front, as painted",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model clearly reads as a cargo lander and matches the brief, with all major features present and well-aligned. Minor issues include some lumpy leg surfaces and less detailed ramp interior, but these do not prevent use. Overall, this is a solid asset for the intended purpose."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 2,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Gemini",
+    "view": "side left",
+    "part": "cargo ramp",
+    "problem": "Ramp extends below ground plane defined by landing pads",
+    "evidence": "Ramp tip penetrates lower than the base of the footpads"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject"
+  ]
+ },
+ "release": false,
+ "glb_sha256": "92227a752807a950c2f210383c7912e2455a73d89790b4725ae381604286d016",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
