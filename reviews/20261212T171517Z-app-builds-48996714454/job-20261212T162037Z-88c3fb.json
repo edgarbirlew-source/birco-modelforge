@@ -1,0 +1,220 @@
+{
+ "id": "job-20261212T162037Z-88c3fb",
+ "title": "Street Name Sign",
+ "at": "2026-12-12T17:15:54.565Z",
+ "sha256": "e2956cb523e87b94acc895f7a1538d7545b576b602c62ed171093bc67be94169",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "The model reads as a thick rounded box with a trimmed slot on top, like a tissue box, rather than a roadside street-name sign; it has no pole and is not a thin blade.",
+   "problems": [
+    {
+     "view": "1. RENDER 1: three quarter, as painted",
+     "part": "pole",
+     "problem": "There is no round metal pole in any view. The brief calls for a blade mounted on a pole about 2.4 m tall, and the object is only a free-standing box.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "1. RENDER 1: three quarter, as painted; 3. RENDER 3: side left, as painted",
+     "part": "blade body",
+     "problem": "The blade is a deep, heavily rounded block instead of a thin flat sign plate. Its depth is roughly half its height, so it reads as a container, not a sign blade.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "1. RENDER 1: three quarter, as painted",
+     "part": "top edge",
+     "problem": "The top carries a long recessed slot with dark blue-black beveled trim, like a tissue-box opening. A street sign has no such feature.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "4. RENDER 4: rear, as painted",
+     "part": "rear face",
+     "problem": "There is an oval raised or recessed panel with small marks in the centre of the back. It does not belong on a plain sign blade and looks like leftover scan or product detail.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 2: front, as painted",
+     "part": "front face",
+     "problem": "A visible vertical seam or crease runs down the middle of the blank face. There are also scattered dark speckles across the painted surface.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 2: front, as painted; 4. RENDER 4: rear, as painted",
+     "part": "top/bottom silhouette",
+     "problem": "The dark slot trim pokes out beyond the outline at the top and bottom centre, leaving bumps in the silhouette.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "This file does not match the brief. It is a thick rounded box with a tissue-style slot on top and no pole, not a thin rectangular street-name blade on a round metal pole. It needs to be rebuilt as a flat blade mounted on a pole, with a clean blank face, before it can go into the racing scenery library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "electronic enclosure or battery pack",
+   "problems": [
+    {
+     "view": "overall",
+     "part": "pole",
+     "problem": "Entire mounting pole is missing",
+     "evidence": "No pole structure present in any render",
+     "severity": "major"
+    },
+    {
+     "view": "overall",
+     "part": "sign blade",
+     "problem": "Model does not resemble a street name sign",
+     "evidence": "Geometry is a thick rounded box with recessed features instead of a flat sign blade",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model fails to match the prompt. It lacks the required pole and resembles a handheld plastic enclosure rather than a roadside sign."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "This model resembles a generic rectangular block with some surface detail, but does not match a roadside street-name sign on a pole.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "overall model",
+     "problem": "No visible pole; the model is just a block, not a sign mounted on a round metal pole as described.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 2: front, as painted",
+     "part": "sign face",
+     "problem": "No clear sign face or mounting hardware; the surface is blank and featureless, lacking the typical look of a street sign blade.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3: side left, as painted",
+     "part": "side profile",
+     "problem": "Blocky, thick proportions unlike a thin street sign blade; no indication of attachment to a pole.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 4: rear, as painted",
+     "part": "rear face",
+     "problem": "No mounting bracket or pole visible; rear is just a flat surface with an oval patch, not matching real sign construction.",
+     "evidence": "none",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [
+    "Source photos of a real roadside street-name sign (blade and pole)"
+   ],
+   "summary": "This model does not match the intended subject: it is a block with no pole or recognizable sign features. Please refer to real street-name sign photos and add the pole, thin blade, and mounting details."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "1. RENDER 1: three quarter, as painted",
+    "part": "pole",
+    "problem": "There is no round metal pole in any view. The brief calls for a blade mounted on a pole about 2.4 m tall, and the object is only a free-standing box.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "1. RENDER 1: three quarter, as painted; 3. RENDER 3: side left, as painted",
+    "part": "blade body",
+    "problem": "The blade is a deep, heavily rounded block instead of a thin flat sign plate. Its depth is roughly half its height, so it reads as a container, not a sign blade.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "1. RENDER 1: three quarter, as painted",
+    "part": "top edge",
+    "problem": "The top carries a long recessed slot with dark blue-black beveled trim, like a tissue-box opening. A street sign has no such feature.",
+    "evidence": "none"
+   },
+   {
+    "by": "Gemini",
+    "view": "overall",
+    "part": "pole",
+    "problem": "Entire mounting pole is missing",
+    "evidence": "No pole structure present in any render"
+   },
+   {
+    "by": "Gemini",
+    "view": "overall",
+    "part": "sign blade",
+    "problem": "Model does not resemble a street name sign",
+    "evidence": "Geometry is a thick rounded box with recessed features instead of a flat sign blade"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "overall model",
+    "problem": "No visible pole; the model is just a block, not a sign mounted on a round metal pole as described.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 2: front, as painted",
+    "part": "sign face",
+    "problem": "No clear sign face or mounting hardware; the surface is blank and featureless, lacking the typical look of a street sign blade.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 3: side left, as painted",
+    "part": "side profile",
+    "problem": "Blocky, thick proportions unlike a thin street sign blade; no indication of attachment to a pole.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 4: rear, as painted",
+    "part": "rear face",
+    "problem": "No mounting bracket or pole visible; rear is just a flat surface with an oval patch, not matching real sign construction.",
+    "evidence": "none"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject",
+   "OpenAI: missing reference: Source photos of a real roadside street-name sign (blade and pole)"
+  ]
+ },
+ "release": false,
+ "glb_sha256": "e2956cb523e87b94acc895f7a1538d7545b576b602c62ed171093bc67be94169",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
