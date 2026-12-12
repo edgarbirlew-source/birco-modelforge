@@ -1,6 +1,6 @@
 # Unbuilt work-order items (2026-12-11)
 
-Drive folder `1tEywpT8BZ56_5VlVyhTDr5I-DUgr8gtd` was readable. PDF 16 (audio) is excluded. A listed name counts as present only when a succeeded app build or a library title is that thing. A material master counts for PDF 17. A scenery kit in `host/public/owner-review/numbered-pdfs.json` counts for the models named in that kit. Cohen and Comet are not counted. December GPU spend at this writing is $11.30 of the $95 hard stop.
+Drive folder `1tEywpT8BZ56_5VlVyhTDr5I-DUgr8gtd` was readable. PDF 16 (audio) is excluded. A listed name counts as present only when a succeeded app build or a library title is that thing. A material master counts for PDF 17. A scenery kit in `host/public/owner-review/numbered-pdfs.json` counts for the models named in that kit. Cohen and Comet are not counted. December GPU spend at this writing is $11.57 of the $95 hard stop.
 
 ## PDF 19 Architectural Specialty Interiors
 Present, one or more succeeded builds each: dental, medical clinic, hospital, salon, restaurant, commercial kitchen, grocery, retail, office, school, daycare, gym, hotel, laboratory, bank, warehouse, factory, church, theater, residential specialty rooms, and commercial tenant build-out. The PDF names room types, not extra fixture rows. No unbuilt PDF 19 row remains.
@@ -41,7 +41,7 @@ Castle Gatehouse `20261211T222044Z-404fed` (GPU $0.0721, needs correction 4/4/6)
 
 Crystal Wizard Staff `20261211T234013Z-abf48c` (GPU $0.0656, needs correction 6/6/8) and Iron-Banded Treasure Chest `20261212T002017Z-af4bbb` (GPU $0.1025, needs correction 6/5/9) are in the app. The staff mesh is 174,920 faces. Kit `bk-magical-props`: https://modelforge-web-production.up.railway.app/models/?m=kit-bk-magical-props
 
-Industrial Robot Arm `20261212T015459Z-e9b6f0` (GPU $0.0739, needs correction 5/4/6) is in the app. Attempt `5db9e5` cost $0.0209 and did not reach the app. In flight: wheeled inspection robot `20261212T023003Z-e2bcb0`, its pair. The robot kit waits until that one is in the app.
+Industrial Robot Arm `20261212T015459Z-e9b6f0` (GPU $0.0739, needs correction 5/4/6) is in the app. Attempt `5db9e5` cost $0.0209 and did not reach the app. Wheeled-robot attempt `20261212T023003Z-e2bcb0` cost $0.2614 and did not reach the app (Hunyuan3D-2 weight download failed, no mesh). Retry `20261212T040029Z-3555cd` is on the GPU path. The robot kit waits until that retry is in the app.
 
 Still unbuilt after that pair: androids, spacecraft, futuristic vehicles, space stations, alien environments, futuristic buildings, technology.
 
