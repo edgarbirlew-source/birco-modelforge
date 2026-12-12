@@ -1,0 +1,92 @@
+{
+ "job": {
+  "id": "app_20261211T234013Z-abf48c_a1",
+  "model": "hunyuan3d_2",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261211T234013Z-abf48c: owner's instruction \"make an original wooden wizard staff standing upright, a twisted oak shaft, a carved crystal set in the head, leather wrapping, real-world height about 1.7 m. Original fictional design, not a film prop.\". Owner-uploaded photos; the first is the input.",
+  "app_build": {
+   "id": "20261211T234013Z-abf48c",
+   "name": "Crystal Wizard Staff",
+   "kind": "object",
+   "purpose": null,
+   "instruction": "make an original wooden wizard staff standing upright, a twisted oak shaft, a carved crystal set in the head, leather wrapping, real-world height about 1.7 m. Original fictional design, not a film prop.",
+   "size": {
+    "length_m": 0.15,
+    "basis": "Owner said real-world height about 1.7 m standing upright; footprint about 0.15 m across the head, not measured"
+   },
+   "faces": 300000,
+   "views": null,
+   "attempt": 1,
+   "type": "model",
+   "private": false,
+   "mode": null,
+   "front": null,
+   "material": null,
+   "rig": null,
+   "folder": "PDF 14 Fantasy Prehistoric and Science Fiction/Magical Prop",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261211T234013Z-abf48c&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261211T234013Z-abf48c&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261211T234013Z-abf48c&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261211T234013Z-abf48c&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":4.2453133214}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":4.2453133214}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":4.2453133214,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "m7ny4xtnxzj5h9",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "usd_per_hour": 0.22,
+ "job_uploaded_s": 32.1,
+ "device": "NVIDIA GeForce RTX 3090",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2/hunyuan3d-dit-v2-0",
+ "model_load_s": 199.7,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 105.0,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 87454,
+  "faces": 174920,
+  "watertight": true,
+  "components": 1
+ },
+ "texture_s": 338.9,
+ "texture_from": "the photo",
+ "pod_total_s": 1028.4,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 1073.6,
+ "cost_usd_estimate": 0.0656,
+ "finished_utc": "2026-12-12T00:10:40Z"
+}
