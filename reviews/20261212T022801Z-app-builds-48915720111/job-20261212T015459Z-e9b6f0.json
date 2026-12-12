@@ -1,0 +1,192 @@
+{
+ "id": "job-20261212T015459Z-e9b6f0",
+ "title": "Industrial Robot Arm",
+ "at": "2026-12-12T02:28:35.711Z",
+ "sha256": "39d47fd733b986ca9d07d95abcbc881e3c7e4e212b9e50aa46b0cbc7e32bca41",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "An industrial articulated robot arm on a square bolted pedestal with grey steel links and a black cable hose; it matches the brief overall, but the gripper has four fingers instead of two, and the surfaces carry scan-like texture blotches.",
+   "problems": [
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "End-effector gripper",
+     "problem": "The gripper reads as a four-finger claw (two opposing pairs) rather than the requested two-finger gripper. Two fingers appear in both the front view and the side view, which confirms more than two jaws.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "Grey arm links, upper housing and pedestal",
+     "problem": "Random black speckles and smears are scattered across the painted steel surfaces. These look like baked scan or texture artifacts, not intended paint or wear.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "3. RENDER 3: side left",
+     "part": "Cable hose loop and thin cables at the base",
+     "problem": "Where the black hose loops at the base and the thin grey cables cross it, the surface is lumpy and noisy, with mottled black and white texture. The cable routing at the base is messy and ill-defined.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 2: front",
+     "part": "Gripper fingers and palm",
+     "problem": "The gripper texture is blotchy, with uneven white, grey and black patches. The palm area is lumpy and poorly defined compared with the clean arm links.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "4. RENDER 4: rear",
+     "part": "Lower hose and cable bundle near the shoulder joint",
+     "problem": "The geometry is soft and lumpy, with dark smeared texture where the cables meet the body.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The robot arm's overall shape, pedestal, links and black cable cover read well as an industrial machine. However, the gripper has four fingers instead of the specified two, and the grey steel is covered in black scan-style blotches. Fix the gripper and clean up the textures, especially around the base cables, before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "industrial robot arm",
+   "problems": [
+    {
+     "view": "all renders",
+     "part": "gripper and joints",
+     "problem": "Melted scan geometry and noisy texture artifacts",
+     "evidence": "Distorted surfaces and blotchy dark baked textures on the end effector and joints",
+     "severity": "major"
+    },
+    {
+     "view": "Render 1",
+     "part": "gripper",
+     "problem": "Claw configuration mismatch",
+     "evidence": "Gripper shows three or four distorted prongs rather than a defined two-finger gripper",
+     "severity": "minor"
+    },
+    {
+     "view": "all renders",
+     "part": "external cabling",
+     "problem": "Lumpy and irregular mesh contours",
+     "evidence": "Uneven thickness and scan noise along cable runs",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The asset displays photogrammetric distortion, rough surface definition on mechanical parts, and texture noise across the gripper and joints."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "The model reads as an industrial robot arm with a two-finger gripper, painted in grey with black cable covers, and generally matches the intended description.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "entire model",
+     "problem": "Numerous small black speckles and surface artifacts are visible across the painted steel areas, indicating texture or scan noise that breaks the clean industrial finish expected for a machine of this type.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 2: front, as painted",
+     "part": "joint seams and cable covers",
+     "problem": "Surface transitions at the joints and cable covers are lumpy and uneven, lacking the crisp, machined look typical of industrial robots; this affects realism and perceived quality.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3: side left, as painted",
+     "part": "gripper",
+     "problem": "The two-finger gripper appears slightly melted or deformed, with unclear separation between the fingers and inconsistent surface smoothness.",
+     "evidence": "none",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [
+    "source photos of the real subject"
+   ],
+   "summary": "The model captures the overall form and concept of an industrial robot arm, but the visible surface quality is not up to standard. There are widespread texture artifacts and lumpy transitions that detract from the clean, machined look expected for this type of asset. Please correct the surface noise and improve the definition of the joints and gripper."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "1. RENDER 1: three quarter",
+    "part": "End-effector gripper",
+    "problem": "The gripper reads as a four-finger claw (two opposing pairs) rather than the requested two-finger gripper. Two fingers appear in both the front view and the side view, which confirms more than two jaws.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "1. RENDER 1: three quarter",
+    "part": "Grey arm links, upper housing and pedestal",
+    "problem": "Random black speckles and smears are scattered across the painted steel surfaces. These look like baked scan or texture artifacts, not intended paint or wear.",
+    "evidence": "none"
+   },
+   {
+    "by": "Gemini",
+    "view": "all renders",
+    "part": "gripper and joints",
+    "problem": "Melted scan geometry and noisy texture artifacts",
+    "evidence": "Distorted surfaces and blotchy dark baked textures on the end effector and joints"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "entire model",
+    "problem": "Numerous small black speckles and surface artifacts are visible across the painted steel areas, indicating texture or scan noise that breaks the clean industrial finish expected for a machine of this type.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 2: front, as painted",
+    "part": "joint seams and cable covers",
+    "problem": "Surface transitions at the joints and cable covers are lumpy and uneven, lacking the crisp, machined look typical of industrial robots; this affects realism and perceived quality.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 3: side left, as painted",
+    "part": "gripper",
+    "problem": "The two-finger gripper appears slightly melted or deformed, with unclear separation between the fingers and inconsistent surface smoothness.",
+    "evidence": "none"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject",
+   "OpenAI: missing reference: source photos of the real subject"
+  ]
+ },
+ "release": false,
+ "glb_sha256": "39d47fd733b986ca9d07d95abcbc881e3c7e4e212b9e50aa46b0cbc7e32bca41",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
