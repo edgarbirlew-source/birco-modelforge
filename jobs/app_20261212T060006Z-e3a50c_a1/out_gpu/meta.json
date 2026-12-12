@@ -1,0 +1,104 @@
+{
+ "job": {
+  "id": "app_20261212T060006Z-e3a50c_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_1.png",
+   "left": "photo_0.png",
+   "back": "photo_2.png",
+   "right": "photo_3.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261212T060006Z-e3a50c: owner's instruction \"make an original crewed spacecraft, a compact hull with a cockpit window, four thruster bells, panel lines, painted metal, real-world length about 12 m. Original fictional design, not a film ship.\". Owner-uploaded photos; built from the front, left, back, right views together.",
+  "app_build": {
+   "id": "20261212T060006Z-e3a50c",
+   "name": "Compact Crewed Spacecraft",
+   "kind": "vehicle",
+   "purpose": "Original fictional spacecraft for the racing game",
+   "instruction": "make an original crewed spacecraft, a compact hull with a cockpit window, four thruster bells, panel lines, painted metal, real-world length about 12 m. Original fictional design, not a film ship.",
+   "size": {
+    "length_m": 12,
+    "basis": "Owner said real-world length about 12 m, not measured"
+   },
+   "faces": 300000,
+   "views": {
+    "front": 1,
+    "left": 0,
+    "back": 2,
+    "right": 3
+   },
+   "attempt": 1,
+   "type": "model",
+   "private": false,
+   "mode": null,
+   "front": null,
+   "material": null,
+   "rig": null,
+   "folder": "PDF 14 Fantasy Prehistoric and Science Fiction/Spacecraft",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261212T060006Z-e3a50c&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261212T060006Z-e3a50c&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261212T060006Z-e3a50c&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261212T060006Z-e3a50c&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":3.5626895155}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":3.5626895155}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":3.5626895155,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "lfkgqyet37vlbg",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "usd_per_hour": 0.22,
+ "job_uploaded_s": 31.6,
+ "device": "NVIDIA GeForce RTX 3090",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 443.2,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 128.7,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 761039,
+  "faces": 1522074,
+  "watertight": true,
+  "components": 1
+ },
+ "reduced_faces": 300000,
+ "texture_s": 519.7,
+ "texture_from": "front view",
+ "pod_total_s": 1546.3,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 1577.8,
+ "cost_usd_estimate": 0.0964,
+ "finished_utc": "2026-12-12T06:34:11Z"
+}
