@@ -1,6 +1,6 @@
 # Unbuilt work-order items (2026-12-11)
 
-Drive folder `1tEywpT8BZ56_5VlVyhTDr5I-DUgr8gtd` was readable. PDF 16 (audio) is excluded. A listed name counts as present only when a succeeded app build or a library title is that thing. A material master counts for PDF 17. A scenery kit in `host/public/owner-review/numbered-pdfs.json` counts for the models named in that kit. Cohen and Comet are not counted. December GPU spend at this writing is $15.31 of the $95 hard stop.
+Drive folder `1tEywpT8BZ56_5VlVyhTDr5I-DUgr8gtd` was readable. PDF 16 (audio) is excluded. A listed name counts as present only when a succeeded app build or a library title is that thing. A material master counts for PDF 17. A scenery kit in `host/public/owner-review/numbered-pdfs.json` counts for the models named in that kit. Cohen and Comet are not counted. December GPU spend at this writing is $15.32 of the $95 hard stop. The RunPod balance is below zero, so no further pod will start.
 
 ## PDF 19 Architectural Specialty Interiors
 Present, one or more succeeded builds each: dental, medical clinic, hospital, salon, restaurant, commercial kitchen, grocery, retail, office, school, daycare, gym, hotel, laboratory, bank, warehouse, factory, church, theater, residential specialty rooms, and commercial tenant build-out. The PDF names room types, not extra fixture rows. No unbuilt PDF 19 row remains.
@@ -72,9 +72,9 @@ Safety Warning Sign `20261213T044009Z-f58baf` (GPU $0.0533, needs correction 7/5
 
 Construction Warning Sign `20261213T062912Z-d4dba7` (GPU $0.059, needs correction 7/4/8, saved mesh 233,584 faces) is in the app. Review `reviews/20261213T065930Z-app-builds-49076752942`. Sawhorse Barricade `20261213T070537Z-cfebfc` (GPU $0.0777, needs correction 7/6/6, reduced to 300,000 faces) is in the app. Review `reviews/20261213T074352Z-app-builds-49079888589`. Kit `bk-construction-signs`: https://modelforge-web-production.up.railway.app/models/?m=kit-bk-construction-signs
 
-Warehouse aisle sign `20261213T074739Z-3295c3` cost $0.3345 and did not reach the app. The pod hung while loading the shape model and hit the 90 minute cap. One retry is in flight: `20261213T093537Z-55ddff`.
+Warehouse aisle sign `20261213T074739Z-3295c3` cost $0.3345 and did not reach the app. The pod hung while loading the shape model and hit the 90 minute cap. Retry `20261213T093537Z-55ddff` found no GPU after six tries and added no cost. No third try. Warehouse labels stay unbuilt.
 
-Still unbuilt as solids: a second billboard, a second building-number plate, and warehouse labels (one sign is in flight). Flat graphics stay off the Hunyuan queue: fictional product labels, vehicle graphics, floor markings, posters, menus, stickers, and graffiti-style graphics. Traffic markings, dirt, scratches, cracks, and stains are surface marks, not solid meshes, so they stay off the queue too.
+Still unbuilt as solids, and blocked while the RunPod balance is below zero: a second billboard, a second building-number plate, warehouse labels, and the solid lists in PDFs 12 through 01. Flat graphics stay off the Hunyuan queue: fictional product labels, vehicle graphics, floor markings, posters, menus, stickers, and graffiti-style graphics. Traffic markings, dirt, scratches, cracks, and stains stay off the queue too. Flat graphics stay off the Hunyuan queue: fictional product labels, vehicle graphics, floor markings, posters, menus, stickers, and graffiti-style graphics. Traffic markings, dirt, scratches, cracks, and stains are surface marks, not solid meshes, so they stay off the queue too.
 
 ## PDF 12 Sports, Recreation, and Entertainment
 Present only where a gym build already exists (squat rack, dumbbell rack) under PDF 19, which does not cover this list.
