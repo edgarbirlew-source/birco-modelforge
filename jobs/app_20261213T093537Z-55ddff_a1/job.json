@@ -1,0 +1,60 @@
+{
+ "id": "app_20261213T093537Z-55ddff_a1",
+ "model": "hunyuan3d_2",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261213T093537Z-55ddff: owner's instruction \"make a warehouse aisle sign, a blank rectangular blade hanging from a ceiling bracket, real-world blade about 0.9 m wide and 0.25 m tall. A sign, not a decal sheet.\". Owner-uploaded photos; the first is the input.",
+ "app_build": {
+  "id": "20261213T093537Z-55ddff",
+  "name": "Warehouse Aisle Sign",
+  "kind": "object",
+  "purpose": "Warehouse aisle signage for the racing game scenery",
+  "instruction": "make a warehouse aisle sign, a blank rectangular blade hanging from a ceiling bracket, real-world blade about 0.9 m wide and 0.25 m tall. A sign, not a decal sheet.",
+  "size": {
+   "length_m": 0.9,
+   "basis": "owner said blade about 0.9 m wide and 0.25 m tall, not measured"
+  },
+  "faces": 300000,
+  "views": null,
+  "attempt": 1,
+  "type": "model",
+  "private": false,
+  "mode": null,
+  "front": null,
+  "material": null,
+  "rig": null,
+  "folder": "PDF 13 Signs Graphics and Decals/Warehouse Labels",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261213T093537Z-55ddff&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261213T093537Z-55ddff&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261213T093537Z-55ddff&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261213T093537Z-55ddff&n=3"
+   }
+  ]
+ }
+}
