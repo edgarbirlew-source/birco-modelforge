@@ -1,0 +1,140 @@
+{
+ "id": "job-20261213T020706Z-5ce501",
+ "title": "Wayfinding Directory Kiosk",
+ "at": "2026-12-13T02:44:50.270Z",
+ "sha256": "197f188f8d6226b215e1b03c56f7f8ab67755b9821956d4e33fa8fceff7cd0bf",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A grey freestanding sign with a rounded-rectangle framed panel on a rectangular post and round base plate; it reads as a wayfinding kiosk, but the panel is not blank.",
+   "problems": [
+    {
+     "view": "1. RENDER 1 three quarter; 3. RENDER 3 (actually the front view)",
+     "part": "Panel face, centre",
+     "problem": "A small whitish-blue textured patch, like a photo or decal fragment, sits in the middle of what should be a blank panel. It reads as a stray texture artefact.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "3. RENDER 3 (front) and 1. RENDER 1 three quarter",
+     "part": "Pedestal post",
+     "problem": "The post is about two-thirds of the panel height, so it is tall rather than the short pedestal the brief asks for. The panel sits high off the ground.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1. RENDER 1 three quarter; 2. RENDER 2 (side profile)",
+     "part": "Base disc and frame edges",
+     "problem": "Speckled, noisy, blotchy texture on the base plate rim and the frame edges, which looks like scan noise rather than a clean finish.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 2 and 4. RENDER 4",
+     "part": "View labels",
+     "problem": "Picture 2, labelled front, shows a side profile. Picture 4, labelled rear, is also a side profile. Picture 3, labelled side left, is the front.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [
+    "A true rear render: picture 4 (labelled rear) shows a side profile, so the back face of the panel was never shown",
+    "A side render matching the labels: pictures 2 and 3 appear swapped (2 is a side profile, 3 is the front)"
+   ],
+   "summary": "The overall kiosk form is clean and well proportioned. The panel ratio is close to the requested 1.2 × 1.8 m, and the frame, post and base are connected with no floating parts. However, a stray white texture patch spoils the supposedly blank panel, the pedestal is taller than 'short', and the base has noisy speckling. The rear face was never actually rendered, so it could not be checked."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Freestanding wayfinding sign or kiosk",
+   "problems": [
+    {
+     "view": "front and three quarter",
+     "part": "display panel",
+     "problem": "texture artifact or stray surface decal",
+     "evidence": "discolored light patch floating on the center of the panel face",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [],
+   "summary": "Model has clean base geometry, but an unintended light patch artifact appears on the main panel face."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A generic freestanding sign or kiosk with a blank rectangular panel on a pedestal, matching the described form but not verifiable against the real subject.",
+   "problems": [
+    {
+     "view": "all renders",
+     "part": "entire model",
+     "problem": "Cannot verify shape, proportions, or details against the real object due to lack of source photos.",
+     "evidence": "none",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [
+    "Source photos of the real wayfinding directory kiosk"
+   ],
+   "summary": "The model appears clean and matches the general description of a wayfinding directory kiosk, but without source photos, I cannot confirm its accuracy or spot-check for missing or incorrect details. Please provide reference photos of the real object for a complete review."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "1. RENDER 1 three quarter; 3. RENDER 3 (actually the front view)",
+    "part": "Panel face, centre",
+    "problem": "A small whitish-blue textured patch, like a photo or decal fragment, sits in the middle of what should be a blank panel. It reads as a stray texture artefact.",
+    "evidence": "none"
+   },
+   {
+    "by": "Gemini",
+    "view": "front and three quarter",
+    "part": "display panel",
+    "problem": "texture artifact or stray surface decal",
+    "evidence": "discolored light patch floating on the center of the panel face"
+   },
+   {
+    "by": "OpenAI",
+    "view": "all renders",
+    "part": "entire model",
+    "problem": "Cannot verify shape, proportions, or details against the real object due to lack of source photos.",
+    "evidence": "none"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject",
+   "Anthropic: missing reference: A true rear render: picture 4 (labelled rear) shows a side profile, so the back face of the panel was never shown; A side render matching the labels: pictures 2 and 3 appear swapped (2 is a side profile, 3 is the front)",
+   "OpenAI: missing reference: Source photos of the real wayfinding directory kiosk"
+  ]
+ },
+ "release": false,
+ "glb_sha256": "197f188f8d6226b215e1b03c56f7f8ab67755b9821956d4e33fa8fceff7cd0bf",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
