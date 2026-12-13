@@ -1,0 +1,157 @@
+{
+ "id": "job-20261213T070537Z-cfebfc",
+ "title": "Sawhorse Barricade",
+ "at": "2026-12-13T07:44:28.104Z",
+ "sha256": "3b992eea1c7297756bbda04b27f0e795345997d910a697f116c215f0c8d5646c",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 7,
+   "looks_like": "A solid wooden A-frame sawhorse with one plain board fixed across one face, a top rail, splayed legs and a cross brace, which reads clearly as the requested blank-board sawhorse barricade at a plausible 2:1 width-to-height ratio.",
+   "problems": [
+    {
+     "view": "4. RENDER 4: rear",
+     "part": "Lower end of the board where it meets the leg",
+     "problem": "A pinkish-purple patch shows on the wood texture. It looks like a texture-bake colour artifact.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 2: front and 4. RENDER 4: rear",
+     "part": "Leg and board end grain",
+     "problem": "The texture on the end faces is blurrier and has more speckles than the clean wood grain on the long faces. White and dark specks are scattered over the legs.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 2: front",
+     "part": "Overall orientation",
+     "problem": "The view labelled front shows the narrow end (the A-frame profile), not the board face. The long axis of the barricade seems to run along the depth axis, not the width axis. This may need a rotation so it faces the track as intended.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "3. RENDER 3: side left",
+     "part": "Bottom of the right leg",
+     "problem": "There is a small dark speck or smudge on the foot of the leg.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model is a clean, solid wooden sawhorse barricade with a single blank board, top rail, cross brace and splayed legs. All parts sit together with no floating pieces or holes. Only small texture blemishes on the end faces and a possible facing or orientation issue remain, and none of these blocks use as a trackside obstacle."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "ready",
+   "score": 6,
+   "looks_like": "wooden sawhorse barricade",
+   "problems": [
+    {
+     "view": "RENDER 2",
+     "part": "legs",
+     "problem": "feet ends not cut flush to ground plane",
+     "evidence": "rounded leg bottoms rest on edges rather than sitting flat",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 1",
+     "part": "plank edges",
+     "problem": "soft, rounded edge bevels",
+     "evidence": "perimeter edges appear slightly melted and indistinct",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "Asset matches the requested single-board sawhorse barricade design with intact geometry and reasonable texturing."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This model reads as a wooden sawhorse-style construction barricade and matches the general form expected for such an object.",
+   "problems": [
+    {
+     "view": "RENDER 3: side left, as painted",
+     "part": "Legs and top board",
+     "problem": "The legs appear to merge into the top board with overly rounded, blobby transitions, lacking the crisp separation and joinery expected in a real wooden barricade. This gives an imprecise, almost melted appearance.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "Legs and lower crossbar",
+     "problem": "The lower crossbar and legs have visible smoothing and blending artifacts, with the geometry appearing lumpy and not sharply defined. This detracts from the realism and manufactured look of a construction barricade.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 2: front, as painted",
+     "part": "Overall surface",
+     "problem": "Surface detail is overly smooth and lacks the planar, sharp-edged look of real wood planks. The model appears more like a soft, plastic version than a solid wooden barricade.",
+     "evidence": "none",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [
+    "Source photos of the real subject"
+   ],
+   "summary": "The model has the correct overall shape for a sawhorse barricade, but the transitions between parts are too rounded and lack the crispness of real wood construction. Surfaces are overly smooth and lumpy, reducing realism. Please provide source photos for accurate comparison and refine the geometry for sharper, more defined edges and joins."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 2,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "OpenAI",
+    "view": "RENDER 3: side left, as painted",
+    "part": "Legs and top board",
+    "problem": "The legs appear to merge into the top board with overly rounded, blobby transitions, lacking the crisp separation and joinery expected in a real wooden barricade. This gives an imprecise, almost melted appearance.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "Legs and lower crossbar",
+    "problem": "The lower crossbar and legs have visible smoothing and blending artifacts, with the geometry appearing lumpy and not sharply defined. This detracts from the realism and manufactured look of a construction barricade.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 2: front, as painted",
+    "part": "Overall surface",
+    "problem": "Surface detail is overly smooth and lacks the planar, sharp-edged look of real wood planks. The model appears more like a soft, plastic version than a solid wooden barricade.",
+    "evidence": "none"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject",
+   "OpenAI: missing reference: Source photos of the real subject"
+  ]
+ },
+ "release": false,
+ "glb_sha256": "3b992eea1c7297756bbda04b27f0e795345997d910a697f116c215f0c8d5646c",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
