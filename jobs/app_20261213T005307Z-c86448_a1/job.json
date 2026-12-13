@@ -1,0 +1,67 @@
+{
+ "id": "app_20261213T005307Z-c86448_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_0.png",
+  "back": "photo_1.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261213T005307Z-c86448: owner's instruction \"make a building number plaque, a small rectangular metal plate on a wall mount, a blank face, real-world plate about 0.3 m wide and 0.12 m tall. A sign, not a decal.\". Owner-uploaded photos; built from the front, back views together.",
+ "app_build": {
+  "id": "20261213T005307Z-c86448",
+  "name": "Building Number Plaque",
+  "kind": "object",
+  "purpose": "Building number sign for the racing game scenery",
+  "instruction": "make a building number plaque, a small rectangular metal plate on a wall mount, a blank face, real-world plate about 0.3 m wide and 0.12 m tall. A sign, not a decal.",
+  "size": {
+   "length_m": 0.3,
+   "basis": "owner said plate about 0.3 m wide and 0.12 m tall, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 0,
+   "back": 1
+  },
+  "attempt": 1,
+  "type": "model",
+  "private": false,
+  "mode": null,
+  "front": null,
+  "material": null,
+  "rig": null,
+  "folder": "PDF 13 Signs Graphics and Decals/Building Number",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261213T005307Z-c86448&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261213T005307Z-c86448&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261213T005307Z-c86448&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261213T005307Z-c86448&n=3"
+   }
+  ]
+ }
+}
