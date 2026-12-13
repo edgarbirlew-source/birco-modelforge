@@ -1,0 +1,160 @@
+{
+ "id": "job-20261212T234309Z-8f5e4c",
+ "title": "Roadside Billboard",
+ "at": "2026-12-13T00:13:33.326Z",
+ "sha256": "238803b781f5ab303fa617e8596e08603a54b5ba2fa520ccc34d67065a1be938",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 7,
+   "looks_like": "Reads clearly as a roadside billboard: a wide, blank, framed double-sided panel on two flared-base posts, matching the brief's roughly 2:1 panel on two posts.",
+   "problems": [
+    {
+     "view": "2. RENDER 2 (labelled front, actually a side profile) and 4. RENDER 4 (labelled ",
+     "part": "Panel side edges and frame ends",
+     "problem": "The surface texture has noisy white and dark speckle artefacts across both edge faces of the panel.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1. RENDER 1 (three quarter) and 3. RENDER 3 (labelled side left, actually the fr",
+     "part": "Left post",
+     "problem": "Dark blotches and pitting in the texture make the post look dirty and damaged compared with the clean right post.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1. RENDER 1 (three quarter, lower right corner) and 3. RENDER 3 (labelled side l",
+     "part": "Bottom ledge of the panel",
+     "problem": "A thin lip runs along the bottom of the panel and sticks out past both side edges as small tabs. It reads like a stray piece rather than an intentional lighting shelf.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1. RENDER 1 (three quarter)",
+     "part": "Frame bevels",
+     "problem": "The frame edges are slightly lumpy and soft in places, showing the smoothing left over from the scan.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [
+    "A true rear view of the billboard: render 4 is labelled 'rear' but shows a side profile, so the back face of the panel is never shown."
+   ],
+   "summary": "The billboard shape and proportions fit the brief well: a wide blank double-sided panel on two posts with no floating parts or holes visible. The defects are cosmetic: speckled texture on the panel edges, a blotchy left post, and a small protruding lip under the panel. The render labels are mixed up, and no view shows the back face, so a true rear render is still needed to finish the review."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A double-sided highway or roadside billboard panel mounted on short cylindrical support legs.",
+   "problems": [
+    {
+     "view": "front",
+     "part": "support posts",
+     "problem": "Support legs are significantly shorter than specified relative to panel height.",
+     "evidence": "Leg height is roughly half the board height instead of exceeding it.",
+     "severity": "major"
+    },
+    {
+     "view": "front, side",
+     "part": "frame corner",
+     "problem": "Extraneous geometry tab protruding from bottom corner.",
+     "evidence": "Asymmetrical protrusion visible at the lower right outer edge.",
+     "severity": "minor"
+    },
+    {
+     "view": "side",
+     "part": "board casing",
+     "problem": "Unsealed gap between front and rear panels.",
+     "evidence": "Deep channel running along the perimeter between the board faces.",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model represents a roadside billboard but fails the requested proportions with stubby support posts, alongside minor perimeter modeling defects."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A generic roadside billboard on two posts, matching the intended form but lacking reference for accuracy.",
+   "problems": [
+    {
+     "view": "RENDER 3: side left, as painted",
+     "part": "panel and post connection",
+     "problem": "The connection between the billboard panel and the posts appears imprecise and visually awkward, with the posts not clearly intersecting or supporting the panel in a realistic manner.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 4: rear, as painted",
+     "part": "panel and post connection",
+     "problem": "The rear view shows the posts not properly attached to the billboard panel, with visible gaps and unclear mounting structure.",
+     "evidence": "none",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [
+    "Source photos of the real billboard for shape and detail comparison"
+   ],
+   "summary": "The model has the general shape of a roadside billboard but the way the posts connect to the panel is not convincing or realistic, with visible gaps and unclear support. Additionally, no source photos were provided, so accuracy cannot be confirmed. Please provide reference photos and improve the post-to-panel connection for a more believable structure."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Gemini",
+    "view": "front",
+    "part": "support posts",
+    "problem": "Support legs are significantly shorter than specified relative to panel height.",
+    "evidence": "Leg height is roughly half the board height instead of exceeding it."
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 3: side left, as painted",
+    "part": "panel and post connection",
+    "problem": "The connection between the billboard panel and the posts appears imprecise and visually awkward, with the posts not clearly intersecting or supporting the panel in a realistic manner.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 4: rear, as painted",
+    "part": "panel and post connection",
+    "problem": "The rear view shows the posts not properly attached to the billboard panel, with visible gaps and unclear mounting structure.",
+    "evidence": "none"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject",
+   "Anthropic: missing reference: A true rear view of the billboard: render 4 is labelled 'rear' but shows a side profile, so the back face of the panel is never shown.",
+   "OpenAI: missing reference: Source photos of the real billboard for shape and detail comparison"
+  ]
+ },
+ "release": false,
+ "glb_sha256": "238803b781f5ab303fa617e8596e08603a54b5ba2fa520ccc34d67065a1be938",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
