@@ -27,6 +27,7 @@ import { report as storageReport } from './storage.mjs'; // /api/storage: free s
 import { cleanScanRecord, scanSummary } from './scans.mjs'; // phone scan import (/scan/): the page sends a scan record with the GLB
 import { moderate, mimeOf, blockAndRemove, blockedHash, blockedSession, handleModeration } from './moderation.mjs'; // content safety: every photo, note and build request is checked; flagged items are removed for everyone
 import { uprightPhoto } from './photo-prep.mjs';
+import { groupUploads, readSetNames, saveSetName, cleanSetId, cleanSetName } from './upload-sets.mjs'; // Uploads page: files sent together are one named set
 import { handleOwnerReview } from './release-review.mjs';
 import { handleIssues } from './issues.mjs'; // problem reports with screenshots, tied to the model and view // per-part looks (tap a part: colour, finish, see-through, hide), saved apart from geometry
 
@@ -128,9 +129,9 @@ const stored = name => { if (!/^[0-9TZ-]+_[A-Za-z0-9._-]+$/.test(name || '') || 
 async function listUploads() {
   let names = []; try { names = await readdir(UPLOAD_DIR); } catch { return []; }
   const out = [];
-  for (const n of names) { if (n.endsWith('.meta.json') || n.endsWith('.part')) continue;
+  for (const n of names) { if (n.endsWith('.meta.json') || n.endsWith('.part') || n === 'sets.json') continue;
     let meta = {}; try { meta = JSON.parse(await readFile(join(UPLOAD_DIR, n + '.meta.json'), 'utf8')); } catch {}
-    try { const st = await stat(join(UPLOAD_DIR, n)); out.push({ name: n, original: meta.original || n, note: meta.note || '', type: meta.type || '', size: st.size, uploaded: meta.uploaded || st.mtime.toISOString(), ...(meta.sha256 ? { sha256: meta.sha256 } : {}), ...(meta.scan ? { scan: meta.scan } : {}), ...(meta.scan_source_for ? { scan_source_for: meta.scan_source_for } : {}), ...(meta.private ? { private: true } : {}), ...(meta.capture ? { capture: meta.capture } : {}), ...(meta.moderation ? { moderation: meta.moderation.status } : {}) }); } catch {} }
+    try { const st = await stat(join(UPLOAD_DIR, n)); out.push({ name: n, original: meta.original || n, note: meta.note || '', type: meta.type || '', size: st.size, uploaded: meta.uploaded || st.mtime.toISOString(), ...(meta.sha256 ? { sha256: meta.sha256 } : {}), ...(meta.scan ? { scan: meta.scan } : {}), ...(meta.scan_source_for ? { scan_source_for: meta.scan_source_for } : {}), ...(meta.private ? { private: true } : {}), ...(meta.capture ? { capture: meta.capture } : {}), ...(meta.moderation ? { moderation: meta.moderation.status } : {}), ...(meta.set ? { set: meta.set } : {}) }); } catch {} }
   return out.sort((a, b) => b.uploaded.localeCompare(a.uploaded));
 }
 async function receiveUpload(req, res) {
@@ -149,6 +150,7 @@ async function receiveUpload(req, res) {
   let capture = null; try { const c = JSON.parse(decodeURIComponent(req.headers['x-capture'] || '') || 'null');   // Capture page: where the phone was for this frame
     if (c && /^[A-Za-z0-9-]{6,40}$/.test(c.session || '')) capture = { session: c.session, i: Number.isInteger(c.i) ? c.i : null, heading: c.heading != null && Number.isFinite(+c.heading) ? Math.round(+c.heading * 10) / 10 : null,
       pitch: c.pitch != null && Number.isFinite(+c.pitch) ? Math.round(+c.pitch * 10) / 10 : null, sharp: c.sharp != null && Number.isFinite(+c.sharp) ? Math.round(+c.sharp) : null, view: ['front', 'left', 'back', 'right', 'other'].includes(c.view) ? c.view : null }; } catch {}
+  const set = cleanSetId(req.headers['x-set']);   // Uploads page: every file chosen together shares one set id
   const hash = createHash('sha256');
   let got = 0; req.on('data', c => { got += c.length; hash.update(c); if (got > MAX_UPLOAD) req.destroy(); });
   try { await pipeline(req, createWriteStream(dest + '.part')); await rename(dest + '.part', dest); }
@@ -161,7 +163,7 @@ async function receiveUpload(req, res) {
   let check;
   if (mime) { let buf = await readFile(dest); if (mime === 'image/jpeg') { const u = await uprightPhoto(buf, 1280).catch(() => null); if (u?.changed) buf = u.buf; } check = await moderate({ texts: [note], images: [{ buf, mime }] }); }
   else check = await moderate({ texts: [note] });
-  await writeFile(dest + '.meta.json', JSON.stringify({ original, note, type, uploaded: new Date().toISOString(), sha256, ...(scan ? { scan } : {}), ...(scanSourceFor ? { scan_source_for: scanSourceFor } : {}), ...(isPrivate || capture ? { private: true } : {}), ...(capture ? { capture } : {}),
+  await writeFile(dest + '.meta.json', JSON.stringify({ original, note, type, uploaded: new Date().toISOString(), sha256, ...(scan ? { scan } : {}), ...(scanSourceFor ? { scan_source_for: scanSourceFor } : {}), ...(isPrivate || capture ? { private: true } : {}), ...(capture ? { capture } : {}), ...(set ? { set } : {}),
     moderation: { status: check.status, by: check.by, at: check.at, ...(check.why ? { why: check.why } : {}) } }));
   if (check.status === 'flagged') {
     await blockAndRemove({ what: capture ? 'capture photo' : 'upload', flag: check, uploads: [name], sessions: capture ? [capture.session] : [], hashes: [sha256] });
@@ -253,6 +255,11 @@ const HTTP_SERVER = http.createServer(async (req, res) => {
     if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'bad request' }); // custom header blocks cross-site form posts
     if (path === '/api/uploads' && req.method === 'POST') return receiveUpload(req, res);
     if (path === '/api/uploads' && req.method === 'GET') return json(res, 200, await listUploads());
+    if (path === '/api/uploads/sets' && req.method === 'GET') return json(res, 200, { sets: groupUploads(await listUploads(), await readSetNames(UPLOAD_DIR)) });
+    if (path === '/api/uploads/set-name' && req.method === 'POST') { let b = ''; for await (const c of req) { b += c; if (b.length > 4096) return json(res, 413, { error: 'too large' }); }
+      let d = {}; try { d = JSON.parse(b); } catch {} const id = cleanSetId(d.id); if (!id) return json(res, 400, { error: 'bad set' });
+      try { await mkdir(UPLOAD_DIR, { recursive: true }); await saveSetName(UPLOAD_DIR, id, d.name); } catch { return json(res, 503, { error: 'storage is not attached yet' }); }
+      return json(res, 200, { ok: true, id, name: cleanSetName(d.name) }); }
     if (path === '/api/uploads/file' && req.method === 'GET' && !url.searchParams.has('original') && !url.searchParams.has('download')) { // an accepted edit (Rig it) replaces what the viewer gets, never the uploaded file
       const v = await versionFileFor(ROOT, 'upload', url.searchParams.get('name') || ''); if (v) return serveFile(req, res, path, v);
     }

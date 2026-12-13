@@ -27,6 +27,17 @@ button[disabled]{opacity:.5}
 .build b{display:block}.build small{display:block;color:var(--mute)}.build .st{font-size:13px;font-weight:600}.st.ok{color:var(--ok)}.st.bad{color:var(--bad)}.st.warn{color:var(--accent)}
 .build .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.build .row a,.build .row button{font-size:13px;padding:6px 10px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:6px;background:var(--bg)}
 .build .row a.go{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.set{border:1px solid var(--line);border-radius:6px;margin-top:8px;background:var(--panel)}
+.set>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px}
+.set>summary::-webkit-details-marker{display:none}
+.set>summary .strip{display:flex;gap:3px}.set>summary .strip img,.set>summary .strip span{width:44px;height:44px;border-radius:5px;object-fit:cover;background:var(--bg);display:grid;place-items:center;font-size:10px;color:var(--mute)}
+.set>summary b{display:block;word-break:break-word}.set>summary small{color:var(--mute);display:block}
+.set>summary .chev{color:var(--mute);font-size:18px;transition:transform .15s}.set[open]>summary .chev{transform:rotate(90deg)}
+.set .body{padding:0 10px 6px}.set .tools{display:flex;gap:8px;flex-wrap:wrap;padding:6px 0 4px}.set .tools button{font-size:13px;padding:6px 10px}
+.set.just{border:2px solid var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:9px;background:var(--accent);color:#fff;margin-left:6px;vertical-align:1px}
+.find{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.find input{flex:1 1 180px;font:inherit;padding:8px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.find select{font:inherit;padding:8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.day{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 0}
 .acts{display:flex;flex-direction:column;gap:6px}.acts a,.acts button{font-size:13px;padding:6px 10px;text-align:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:6px}
 </style></head><body>
 <div class="wrap">
@@ -49,9 +60,11 @@ button[disabled]{opacity:.5}
 <button class="primary" id="go" disabled>Upload</button>
 <div class="bar" hidden id="bar"><i></i></div><div id="msg"></div>
 </div>
+<div class="card" id="uploadsCard"><h2 style="font-size:16px;margin:0 0 6px">Your uploads</h2><p class="sub" style="margin:0 0 6px;font-size:13px">Files you send together are kept together as one set, newest first, with its date and pictures. Tap a set to open it, Rename it so it is easy to find, or tick its photos to build from them.</p>
+<div class="find"><input id="q" type="search" placeholder="Find an upload: name, note or file" aria-label="Find an upload"><select id="kind" aria-label="Show"><option value="">Everything</option><option value="photo">Sets with photos</option><option value="model">Sets with 3D models</option><option value="capture">Captures</option></select></div>
+<div id="count" class="sub" style="font-size:13px;margin:0"></div><div id="list"><span class="sub">Loading…</span></div></div>
 <div class="card" id="modCard" hidden><h2 style="font-size:16px;margin:0 0 6px">Blocked for content</h2><p class="sub" style="margin:0 0 6px;font-size:13px">Things the automatic check or the AI reviewers flagged as inappropriate. They were removed for everyone; only this record is kept (never the picture or the words). If one was a mistake, lift the block and upload it again.</p><div id="mod"></div></div>
 <div class="card" id="buildsCard" hidden><h2 style="font-size:16px;margin:0 0 6px">Builds</h2><div id="builds"></div></div>
-<div class="card"><h2 style="font-size:16px;margin:0 0 6px">Uploaded</h2><p class="sub" style="margin:0 0 6px;font-size:13px">Tick photos here to build from files you already uploaded.</p><div id="list"><span class="sub">Loading…</span></div></div>
 </div>
 <script>
 const $ = id => document.getElementById(id);
@@ -101,8 +114,8 @@ $('file').onchange = async e => { files = [...e.target.files]; let heicBad = 0, 
   if (heicBad) $('chosen').innerHTML += ` <b style="color:var(--accent)">${heicBad} photo${heicBad > 1 ? 's are' : ' is'} HEIC, which this browser cannot open, so ${heicBad > 1 ? 'they' : 'it'} cannot be built from. On Samsung: Camera, Settings, Advanced picture options, turn off High efficiency pictures. On iPhone: Settings, Camera, Formats, Most Compatible. Or share the photo as JPEG.</b>`;
   if (files.some(f => /\.(ply|obj|usdz|usdc|gltf)$/i.test(f.name))) $('chosen').innerHTML += ' <b style="color:var(--accent)">This looks like a phone scan: <a href="/scan/" style="color:var(--accent)">import it on the scan page</a> to stand it up, keep its true size and open it in the Workbench.</b>';
   label(); };
-function put(f, note, onp) { return new Promise((ok, bad) => { const x = new XMLHttpRequest(); x.open('POST', '/api/uploads');
-  x.setRequestHeader('X-MF', '1'); x.setRequestHeader('X-Filename', encodeURIComponent(f.name)); x.setRequestHeader('X-Note', encodeURIComponent(note));
+function put(f, note, onp, set) { return new Promise((ok, bad) => { const x = new XMLHttpRequest(); x.open('POST', '/api/uploads');
+  x.setRequestHeader('X-MF', '1'); if (set) x.setRequestHeader('X-Set', set); x.setRequestHeader('X-Filename', encodeURIComponent(f.name)); x.setRequestHeader('X-Note', encodeURIComponent(note));
   if (f.type) x.setRequestHeader('Content-Type', f.type);
   x.upload.onprogress = e => e.lengthComputable && onp(e.loaded / e.total);
   x.onload = () => { let r = {}; try { r = JSON.parse(x.responseText); } catch {} x.status === 200 ? ok(r) : bad(new Error(r.error || ('error ' + x.status))); };
@@ -116,9 +129,10 @@ $('go').onclick = async () => {
   $('go').disabled = true; $('msg').style.color = ''; let done = 0; const names = [];
   const note = $('note').value.trim(), want = storeOnly() ? '' : note;
   try {
-    if (files.length) { $('bar').hidden = false;
+    if (files.length) { $('bar').hidden = false; const set = 's-' + new Date().toISOString().replace(/[:.]/g, '-') + '-' + Math.random().toString(36).slice(2, 8);
+      JUST = set; sessionStorage.setItem('mf-just-set', set);   // the new set is shown first, opened and outlined
       for (const [i, f] of files.entries()) { $('msg').textContent = 'Uploading ' + (i + 1) + ' of ' + files.length + ': ' + f.name;
-        const r = await put(f, note, p => $('bar').firstChild.style.width = Math.round(((i + p) / files.length) * 100) + '%'); done++; if (r.name) names.push(r.name); } }
+        const r = await put(f, note, p => $('bar').firstChild.style.width = Math.round(((i + p) / files.length) * 100) + '%', set); done++; if (r.name) names.push(r.name); } }
     else names.push(...ticked);
     if (want && !names.length && WORDS) {
       $('msg').textContent = 'Starting the build from your words…';
@@ -132,7 +146,7 @@ $('go').onclick = async () => {
     else { $('msg').style.color = 'var(--ok)'; $('msg').textContent = 'Uploaded ' + done + ' file' + (done > 1 ? 's' : '') + (storeOnly() && note ? ' with the note "' + note + '" (stored only, no build).' : '. To have ModelForge build from them, tick them below and type what to make.'); }
     files = []; $('file').value = ''; $('chosen').textContent = ''; $('note').value = ''; $('store').checked = false; ticked.clear(); $('plan').hidden = true;
   } catch (e) { $('msg').style.color = 'var(--bad)'; $('msg').textContent = (done ? 'Uploaded ' + done + ' file(s), then stopped: ' : 'Stopped: ') + e.message; }
-  $('bar').hidden = true; $('bar').firstChild.style.width = '0'; label(); load(); loadBuilds(); loadBlocked();
+  $('bar').hidden = true; $('bar').firstChild.style.width = '0'; label(); scrolled = false; load(); loadBuilds(); loadBlocked();
 };
 const kindPick = b => `<select data-kind="${esc(b.id)}" aria-label="What it is">${[['person', 'A person'], ['object', 'An object'], ['vehicle', 'A vehicle'], ['scene', 'A place']].map(([v, l]) => `<option value="${v}"${(b.mode || 'person') === v ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
 const BST = { preparing: ['Making reference pictures', 'warn'], queued: ['Waiting for the builder', 'warn'], building: ['Building', 'warn'], succeeded: ['Ready', 'ok'], failed: ['Did not finish', 'bad'] };
@@ -186,17 +200,60 @@ async function loadBuilds() {
 // phones freeze background pages: check at once when the page is shown again or the network comes back
 const wake = () => { if (document.visibilityState === 'visible' && Date.now() - buildsChecked > 10000) loadBuilds(); };
 document.addEventListener('visibilitychange', wake); addEventListener('pageshow', wake); addEventListener('focus', wake); addEventListener('online', wake);
-async function load() {
-  const r = await fetch('/api/uploads'); if (r.status === 401) return location.href = '/login';
-  const items = await r.json();
-  $('list').innerHTML = items.length ? items.map(it => { const u = '/api/uploads/file?name=' + encodeURIComponent(it.name); const img = /^image\/(png|jpeg|webp|gif)$/.test(it.type);
-    return `<div class="item">${img ? `<img class="thumb" loading="lazy" alt="" src="${u}">` : `<div class="thumb">${esc((it.original.split('.').pop() || 'file').toUpperCase().slice(0, 5))}</div>`}
+// Uploads in sets (Edgar 2026-12-13: "very difficult to find them ... it needs to be grouped"). Files sent together
+// are one set; older files are grouped by Capture session, or by the same note sent within a few minutes.
+const LINKED = new URLSearchParams(location.search).get('set') || '';
+let JUST = LINKED || sessionStorage.getItem('mf-just-set') || '', SETS = [], opened = new Set(), scrolled = false;
+const dayName = iso => { const d = new Date(iso), t = new Date(), y = new Date(Date.now() - 864e5), same = (a, b) => a.toDateString() === b.toDateString();
+  return same(d, t) ? 'Today' : same(d, y) ? 'Yesterday' : d.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }); };
+const isImg = it => /^image\/(png|jpeg|webp|gif)$/.test(it.type);
+const fileUrl = it => '/api/uploads/file?name=' + encodeURIComponent(it.name);
+function itemHtml(it) { const u = fileUrl(it), img = isImg(it);
+  return `<div class="item">${img ? `<a href="${u}" target="_blank" rel="noopener"><img class="thumb" loading="lazy" alt="" src="${u}"></a>` : `<div class="thumb">${esc((it.original.split('.').pop() || 'file').toUpperCase().slice(0, 5))}</div>`}
     <div><b>${esc(it.original)}</b><small>${size(it.size)} · ${new Date(it.uploaded).toLocaleString()}</small>${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}
     ${isPhoto(it.name) ? `<label class="tick"><input type="checkbox" data-t="${esc(it.name)}"${ticked.has(it.name) ? ' checked' : ''}> Use for a build</label>` : ''}</div>
-    <div class="acts">${/\.glb$/i.test(it.name) ? `<a href="/workbench/?upload=${encodeURIComponent(it.name)}">Open in Workbench</a><a href="/workbench/?upload=${encodeURIComponent(it.name)}&add=1" title="Put this model in a category on the Models page, where you can move it again, rig it and save its looks">Add to library</a>` : ''}<a href="${u}&download">Save</a><button data-n="${esc(it.name)}">Delete</button></div></div>`; }).join('') : '<span class="sub">Nothing uploaded yet.</span>';
+    <div class="acts">${/\.glb$/i.test(it.name) ? `<a href="/workbench/?upload=${encodeURIComponent(it.name)}">Open in Workbench</a><a href="/workbench/?upload=${encodeURIComponent(it.name)}&add=1" title="Put this model in a category on the Models page, where you can move it again, rig it and save its looks">Add to library</a>` : ''}<a href="${u}&download">Save</a><button data-n="${esc(it.name)}">Delete</button></div></div>`; }
+function setHtml(s, i, newest) {
+  const pics = s.items.filter(isImg).slice(0, 4), just = s.id === JUST, open = just || opened.has(s.id) || (i === 0 && !JUST) || !!$('q').value.trim();
+  const what = [s.counts.photo && `${s.counts.photo} photo${s.counts.photo === 1 ? '' : 's'}`, s.counts.model && `${s.counts.model} 3D model${s.counts.model === 1 ? '' : 's'}`, s.counts.file && `${s.counts.file} other file${s.counts.file === 1 ? '' : 's'}`].filter(Boolean).join(', ');
+  const fresh = Date.now() - Date.parse(s.latest) < 864e5;
+  return `<details class="set${just ? ' just' : ''}" id="set-${esc(s.id)}" data-set="${esc(s.id)}"${open ? ' open' : ''}><summary>
+    <div class="strip">${pics.length ? pics.map(it => `<img loading="lazy" alt="" src="${fileUrl(it)}">`).join('') : `<span>${s.counts.model ? '3D' : 'FILE'}</span>`}</div>
+    <div><b>${esc(s.name)}${just ? `<span class="badge">${s.id === LINKED ? 'This set' : 'Just uploaded'}</span>` : newest && fresh ? '<span class="badge">Newest</span>' : ''}</b>
+    <small>${new Date(s.started).toLocaleString()} · ${what}${s.from === 'capture' ? ' · from Capture (private)' : ''}${s.named && s.note && s.note !== s.name ? ' · “' + esc(s.note.slice(0, 80)) + '”' : ''}</small></div><span class="chev">›</span></summary>
+    <div class="body"><div class="tools"><button data-rename="${esc(s.id)}">Rename</button>${s.counts.photo ? `<button data-tickall="${esc(s.id)}">${s.counts.photo === 1 ? 'Use this photo for a build' : `Use all ${s.counts.photo} photos for a build`}</button>` : ''}<button data-link="${esc(s.id)}">Copy link to this set</button></div>
+    ${s.items.map(itemHtml).join('')}</div></details>`; }
+function render() {
+  const q = $('q').value.trim().toLowerCase(), k = $('kind').value;
+  const shown = SETS.filter(s => (!k || (k === 'capture' ? s.from === 'capture' : s.counts[k] > 0))
+    && (!q || [s.name, s.note, s.auto_name, ...s.items.map(x => x.original + ' ' + x.note)].join(' ').toLowerCase().includes(q)));
+  const files = SETS.reduce((n, s) => n + s.count, 0);
+  $('count').textContent = SETS.length ? (shown.length === SETS.length ? `${SETS.length} set${SETS.length === 1 ? '' : 's'}, ${files} file${files === 1 ? '' : 's'}` : `Showing ${shown.length} of ${SETS.length} sets`) : '';
+  let day = '';
+  $('list').innerHTML = !SETS.length ? '<span class="sub">Nothing uploaded yet.</span>' : !shown.length ? '<span class="sub">No upload matches that. Clear the search to see them all.</span>'
+    : shown.map((s, i) => { const d = dayName(s.latest), h = d !== day ? `<div class="day">${esc(d)}</div>` : ''; day = d; return h + setHtml(s, i, SETS[0] === s); }).join('');
+  $('list').querySelectorAll('details.set').forEach(d => d.querySelector('summary').onclick = () => setTimeout(() => d.open ? opened.add(d.dataset.set) : opened.delete(d.dataset.set)));
   $('list').querySelectorAll('input[data-t]').forEach(c => c.onchange = () => { c.checked ? ticked.add(c.dataset.t) : ticked.delete(c.dataset.t); label(); if (c.checked && !$('note').value.trim()) $('note').focus(); });
   $('list').querySelectorAll('button[data-n]').forEach(b => b.onclick = async () => { if (b.dataset.armed) { await fetch('/api/uploads/delete?name=' + encodeURIComponent(b.dataset.n), { method: 'POST', headers: { 'X-MF': '1' } }); ticked.delete(b.dataset.n); load(); } else { b.dataset.armed = 1; b.textContent = 'Tap again'; } });
+  $('list').querySelectorAll('button[data-tickall]').forEach(b => b.onclick = () => { const s = SETS.find(x => x.id === b.dataset.tickall); s.items.filter(x => isPhoto(x.name)).forEach(x => ticked.add(x.name)); render(); label(); $('note').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('note').focus({ preventScroll: true }); });
+  $('list').querySelectorAll('button[data-link]').forEach(b => b.onclick = async () => { const u = location.origin + '/uploads/?set=' + encodeURIComponent(b.dataset.link);
+    try { await navigator.clipboard.writeText(u); b.textContent = 'Link copied'; } catch { prompt('Link to this set:', u); } });
+  $('list').querySelectorAll('button[data-rename]').forEach(b => b.onclick = () => { const s = SETS.find(x => x.id === b.dataset.rename), box = b.parentNode;
+    box.innerHTML = `<input value="${esc(s.named ? s.name : '')}" placeholder="${esc(s.auto_name)}" maxlength="80" aria-label="Set name" style="flex:1 1 180px;font:inherit;padding:6px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"><button class="save">Save name</button><button class="cancel">Cancel</button>`;
+    const inp = box.querySelector('input'); inp.focus();
+    const save = async () => { const r = await fetch('/api/uploads/set-name', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-MF': '1' }, body: JSON.stringify({ id: s.id, name: inp.value }) });
+      if (!r.ok) { box.querySelector('.save').textContent = 'Could not save'; return; } opened.add(s.id); load(); };
+    box.querySelector('.save').onclick = save; inp.onkeydown = e => { if (e.key === 'Enter') save(); if (e.key === 'Escape') render(); }; box.querySelector('.cancel').onclick = render; });
+  if (JUST && !scrolled) { const el = document.getElementById('set-' + JUST); if (el) { scrolled = true; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
 }
+async function load() {
+  const r = await fetch('/api/uploads/sets'); if (r.status === 401) return location.href = '/login';
+  if (!r.ok) { $('list').innerHTML = '<span class="sub">Could not load the uploads. Pull down to try again.</span>'; return; }
+  SETS = (await r.json()).sets || [];
+  if (JUST && !SETS.some(s => s.id === JUST)) JUST = '';
+  render();
+}
+$('q').oninput = render; $('kind').onchange = render;
 loadBuilds(); loadBlocked();
 load();
 async function loadBlocked() {   // content safety audit (2026-12-10): when, what, which check, the categories; never the material
