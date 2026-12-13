@@ -1,0 +1,196 @@
+{
+ "id": "job-20261213T013355Z-f61857",
+ "title": "Wayfinding Sign",
+ "at": "2026-12-13T02:07:26.414Z",
+ "sha256": "66ac07a3a4f5877d10a0a54a879dc70fe40a41b9def4d84e616b656803df249a",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "It reads as a wide two-panel board with a short pin through its middle, not as a tall wayfinding post with two smaller blades mounted on it, so it misses the core shape of the brief.",
+   "problems": [
+    {
+     "view": "Picture 3 (front, though labelled side left) and picture 1 (three quarter)",
+     "part": "Post",
+     "problem": "The post barely extends past the blades: a short stub above the top blade and a small cap below the bottom one. There is no tall post standing on the ground. The brief asks for a post about 2.2 m tall with the blades mounted near the top, but here the blades take up almost the whole height.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "Picture 3 (front) and picture 1 (three quarter)",
+     "part": "Blades vs post proportions",
+     "problem": "Each blade spans the full model width and the pair forms a large near-square slab that dwarfs the post. At about 0.8 m wide, the blades should be small compared with a 2.2 m post. The overall silhouette is wrong for a wayfinding sign.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "Picture 3 (front)",
+     "part": "Base / ground contact",
+     "problem": "The bottom of the model is the lower blade edge plus a tiny cap, so it cannot stand on the ground as a roadside post.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "Picture 1 (three quarter) and picture 3 (front)",
+     "part": "Blade top edge and outer rims",
+     "problem": "The top edge is wavy and uneven rather than straight, and the rounded rims are covered in dark speckled noise like scan artifacts.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "Picture 2 and picture 4 (side views)",
+     "part": "Blade edges and post collar",
+     "problem": "The side rims show blotchy dark speckling, and the post's top rings and cap look lumpy.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model shows two blank blades on a stub of a post, but the brief is a tall roadside post with blades near the top. The post needs to run down to the ground (about 2.2 m) with blades much smaller than the overall height. The wavy blade edges and speckled rim artifacts should also be cleaned up."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A dual-panel sign mounted to a very short post without lower pole clearance.",
+   "problems": [
+    {
+     "view": "front",
+     "part": "post / lower assembly",
+     "problem": "Missing lower pole clearance",
+     "evidence": "The lower blade ends directly at the base flange rather than providing tall ground clearance.",
+     "severity": "major"
+    },
+    {
+     "view": "three quarter",
+     "part": "sign panel edges",
+     "problem": "Rough, noisy perimeter geometry",
+     "evidence": "Visible noise and jagged tessellation along the outer borders and horizontal gap.",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model lacks the tall pole clearance required for a roadside wayfinding sign, and the panel borders exhibit noisy geometry."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A generic wayfinding sign with two blank blades on a post, matching the intended use as a racing game prop but with visible scan and modeling issues.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "edges of both blades",
+     "problem": "Edges are visibly rough, uneven, and lumpy, indicating poor scan smoothing or mesh cleanup.",
+     "evidence": "RENDER 1: three quarter, as painted",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3: side left, as painted",
+     "part": "blade surfaces",
+     "problem": "Surfaces appear slightly wavy and not planar, which is unrealistic for a manufactured sign blade.",
+     "evidence": "RENDER 3: side left, as painted",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "top and bottom of post",
+     "problem": "Top and bottom caps of the post are not cleanly defined and appear to blend into the post, lacking crisp separation.",
+     "evidence": "RENDER 1: three quarter, as painted",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 2: front, as painted",
+     "part": "gap between blades",
+     "problem": "Gap between blades is uneven along its length, which is visually distracting and unrealistic for a sign.",
+     "evidence": "RENDER 2: front, as painted",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model reads clearly as a wayfinding sign, but the blade edges are rough and the surfaces are not flat, which detracts from realism. The gap between blades is uneven, and the post caps lack definition. Please clean up the mesh, flatten the blades, and ensure even spacing for a more polished result."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "Picture 3 (front, though labelled side left) and picture 1 (three quarter)",
+    "part": "Post",
+    "problem": "The post barely extends past the blades: a short stub above the top blade and a small cap below the bottom one. There is no tall post standing on the ground. The brief asks for a post about 2.2 m tall with the blades mounted near the top, but here the blades take up almost the whole height.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "Picture 3 (front) and picture 1 (three quarter)",
+    "part": "Blades vs post proportions",
+    "problem": "Each blade spans the full model width and the pair forms a large near-square slab that dwarfs the post. At about 0.8 m wide, the blades should be small compared with a 2.2 m post. The overall silhouette is wrong for a wayfinding sign.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "Picture 3 (front)",
+    "part": "Base / ground contact",
+    "problem": "The bottom of the model is the lower blade edge plus a tiny cap, so it cannot stand on the ground as a roadside post.",
+    "evidence": "none"
+   },
+   {
+    "by": "Gemini",
+    "view": "front",
+    "part": "post / lower assembly",
+    "problem": "Missing lower pole clearance",
+    "evidence": "The lower blade ends directly at the base flange rather than providing tall ground clearance."
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "edges of both blades",
+    "problem": "Edges are visibly rough, uneven, and lumpy, indicating poor scan smoothing or mesh cleanup.",
+    "evidence": "RENDER 1: three quarter, as painted"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 3: side left, as painted",
+    "part": "blade surfaces",
+    "problem": "Surfaces appear slightly wavy and not planar, which is unrealistic for a manufactured sign blade.",
+    "evidence": "RENDER 3: side left, as painted"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 2: front, as painted",
+    "part": "gap between blades",
+    "problem": "Gap between blades is uneven along its length, which is visually distracting and unrealistic for a sign.",
+    "evidence": "RENDER 2: front, as painted"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject"
+  ]
+ },
+ "release": false,
+ "glb_sha256": "66ac07a3a4f5877d10a0a54a879dc70fe40a41b9def4d84e616b656803df249a",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
