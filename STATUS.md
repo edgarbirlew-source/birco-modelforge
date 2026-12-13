@@ -1,12 +1,12 @@
-# STATUS.md: ModelForge snapshot (2026-12-13, about 2:10 AM UTC)
+# STATUS.md: ModelForge snapshot (2026-12-13, about 2:55 AM UTC)
 
 ## State
 - Drive work orders 1-19 were read, except PDF 16. The unbuilt list is `docs/UNBUILT_WORK_ORDERS.md`.
-- December GPU spend is $14.28 after the wayfinding sign. Cap $100, hard stop $95. One GPU job at a time. Nothing is approved. Cohen and Comet stay untouched.
+- December GPU spend is $14.37 after the wayfinding directory kiosk. Cap $100, hard stop $95. One GPU job at a time. Nothing is approved. Cohen and Comet stay untouched.
 - PDF 19 room types, PDF 17's 37 materials, and every PDF 15 period set now have models. PDF 18's remaining rows are motion clips, not meshes.
 
 ## In flight
-- PDF 13 wayfinding directory kiosk `20261213T020706Z-5ce501`. 300,000 faces requested. Build job is in progress. Not in the app yet.
+- PDF 13 safety warning sign `20261213T025349Z-dbc55f`. 300,000 faces requested. The build job has started the jobs-branch checkout. Not in the app yet.
 
 ## Already reached this resume
 - Bank vault `8eaf31` and kit `bk-bank`. Workbench `41ea05`, pallet rack `74d539`, kit `bk-factory`. Pew `a75fe8`, altar `406ba6`, kit `bk-church`. Theater seats `511006`, proscenium `fb5438`, kit `bk-theater`. Wine rack `dcd4c5`, sofa `9e7bbe`, kit `bk-residential`. Power loom `ad6437` replaces failed `e79027`.
@@ -31,7 +31,8 @@
 - Roadside Billboard `8f5e4c`, GPU $0.0973, needs correction 7/5/6. Attempt `8db632` ($0.5118) did not reach the app.
 - Building Number Plaque `c86448`, GPU $0.0607, needs correction 3/4/4. Reduced to 300,000 faces.
 - Wayfinding Sign `f61857`, GPU $0.0632, needs correction 3/4/6. Reduced to 300,000 faces. The saved mesh is a short post, not the 2.2 m pole in the instruction. It is in the app. No retry for that.
+- Wayfinding Directory Kiosk `5ce501`, GPU $0.086, needs correction 5/4/6. Reduced to 300,000 faces. Kit `bk-wayfinding-signs`.
 - GPU attempts that did not reach the app: proscenium `77b911` ($0.1782), sofa `d81c5f` ($0.0304), diner booth `0883b8` ($0.0177), ground sloth `a0f845` ($0.0392), robot arm `5db9e5` ($0.0209), wheeled robot `e2bcb0` ($0.2614). Each of those was retried and the retry is in the app. Android `bdc6c3` ($0.0339) and `8aba25` ($0.0384) both failed the weight load. Outcrop `b3b63c` ($0.0533) and `4d2f59` ($0.1166) both failed before a mesh. No third try.
 
 ## Next
-- Finish the wayfinding directory kiosk, then kit it with the wayfinding sign. Androids and the alien outcrop stay unbuilt after two failed fetches each.
+- Finish the safety warning sign, then a second safety solid and its kit. Androids and the alien outcrop stay unbuilt after two failed fetches each.

@@ -1,6 +1,6 @@
 # Unbuilt work-order items (2026-12-11)
 
-Drive folder `1tEywpT8BZ56_5VlVyhTDr5I-DUgr8gtd` was readable. PDF 16 (audio) is excluded. A listed name counts as present only when a succeeded app build or a library title is that thing. A material master counts for PDF 17. A scenery kit in `host/public/owner-review/numbered-pdfs.json` counts for the models named in that kit. Cohen and Comet are not counted. December GPU spend at this writing is $14.28 of the $95 hard stop.
+Drive folder `1tEywpT8BZ56_5VlVyhTDr5I-DUgr8gtd` was readable. PDF 16 (audio) is excluded. A listed name counts as present only when a succeeded app build or a library title is that thing. A material master counts for PDF 17. A scenery kit in `host/public/owner-review/numbered-pdfs.json` counts for the models named in that kit. Cohen and Comet are not counted. December GPU spend at this writing is $14.37 of the $95 hard stop.
 
 ## PDF 19 Architectural Specialty Interiors
 Present, one or more succeeded builds each: dental, medical clinic, hospital, salon, restaurant, commercial kitchen, grocery, retail, office, school, daycare, gym, hotel, laboratory, bank, warehouse, factory, church, theater, residential specialty rooms, and commercial tenant build-out. The PDF names room types, not extra fixture rows. No unbuilt PDF 19 row remains.
@@ -66,9 +66,11 @@ Parking Sign `20261212T193649Z-ffd4d3` (GPU $0.0437, needs correction 4/4/6, sav
 
 Roadside Billboard `20261212T234309Z-8f5e4c` (GPU $0.0973, needs correction 7/5/6) is in the app. Attempt `8db632` cost $0.5118 and did not reach the app. Building Number Plaque `20261213T005307Z-c86448` (GPU $0.0607, needs correction 3/4/4, reduced to 300,000 faces) is in the app. Review `reviews/20261213T012529Z-app-builds-49047943552`.
 
-Wayfinding Sign `20261213T013355Z-f61857` (GPU $0.0632, needs correction 3/4/6, reduced to 300,000 faces) is in the app. The mesh is a short post rather than the 2.2 m pole in the instruction. No second GPU try for that. Review `reviews/20261213T020644Z-app-builds-49051630155`. In flight: wayfinding directory kiosk `20261213T020706Z-5ce501`.
+Wayfinding Sign `20261213T013355Z-f61857` (GPU $0.0632, needs correction 3/4/6, reduced to 300,000 faces) is in the app. The mesh is a short post rather than the 2.2 m pole in the instruction. No second GPU try for that. Review `reviews/20261213T020644Z-app-builds-49051630155`. Wayfinding Directory Kiosk `20261213T020706Z-5ce501` (GPU $0.086, needs correction 5/4/6, reduced to 300,000 faces) is in the app. Review `reviews/20261213T024411Z-app-builds-49054549039`. Kit `bk-wayfinding-signs`: https://modelforge-web-production.up.railway.app/models/?m=kit-bk-wayfinding-signs
 
-Still unbuilt as solids: a second billboard, a second building-number plate, the directory kiosk (in flight) before the wayfinding kit, safety signs, construction signs, and warehouse labels. Flat graphics stay off the Hunyuan queue: fictional product labels, vehicle graphics, floor markings, posters, menus, stickers, and graffiti-style graphics. Traffic markings, dirt, scratches, cracks, and stains are surface marks, not solid meshes, so they stay off the queue too.
+In flight: safety warning sign `20261213T025349Z-dbc55f`.
+
+Still unbuilt as solids: a second billboard, a second building-number plate, safety signs (one is in flight), construction signs, and warehouse labels. Flat graphics stay off the Hunyuan queue: fictional product labels, vehicle graphics, floor markings, posters, menus, stickers, and graffiti-style graphics. Traffic markings, dirt, scratches, cracks, and stains are surface marks, not solid meshes, so they stay off the queue too.
 
 ## PDF 12 Sports, Recreation, and Entertainment
 Present only where a gym build already exists (squat rack, dumbbell rack) under PDF 19, which does not cover this list.
