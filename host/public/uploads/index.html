@@ -38,6 +38,17 @@ button[disabled]{opacity:.5}
 .badge{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:9px;background:var(--accent);color:#fff;margin-left:6px;vertical-align:1px}
 .find{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.find input{flex:1 1 180px;font:inherit;padding:8px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.find select{font:inherit;padding:8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .day{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 0}
+.live{border:2px solid var(--accent)}.live h2{display:flex;align-items:center;gap:8px}
+.spin{width:16px;height:16px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:sp 0.9s linear infinite;display:inline-block;flex:none}@keyframes sp{to{transform:rotate(360deg)}}
+.lb{padding:10px 0;border-top:1px solid var(--line)}.lb:first-of-type{border-top:0}.lb b{font-size:16px}.lb small{display:block;color:var(--mute)}
+.pbar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0 4px}.pbar i{display:block;height:100%;background:var(--accent);transition:width .8s}
+.pbar.over i{background:repeating-linear-gradient(45deg,var(--accent) 0 10px,color-mix(in srgb,var(--accent) 60%,#fff) 10px 20px);background-size:28px 28px;animation:mv 1s linear infinite}@keyframes mv{to{background-position:28px 0}}
+.lb.ok .pbar i{background:var(--ok)}.lb.bad .pbar i{background:var(--bad)}
+.steps{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0;font-size:12px}.steps span{padding:2px 8px;border-radius:9px;border:1px solid var(--line);color:var(--mute)}.steps span.done{background:var(--ok);border-color:var(--ok);color:#fff}.steps span.now{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.lb .eta{font-size:14px;font-weight:600;margin-top:2px}.lb .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.lb .row a{font-size:14px;padding:8px 12px;text-decoration:none;border-radius:6px;border:1px solid var(--line);color:var(--ink)}.lb .row a.go{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:700}
+.lb.flash{animation:fl 1.2s ease 3}@keyframes fl{50%{background:color-mix(in srgb,var(--ok) 25%,transparent)}}
+button.primary .spin{border-color:rgba(255,255,255,.4);border-top-color:#fff;vertical-align:-3px;margin-right:8px}
+.badge.ok{background:var(--ok)}
 .acts{display:flex;flex-direction:column;gap:6px}.acts a,.acts button{font-size:13px;padding:6px 10px;text-align:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:6px}
 </style></head><body>
 <div class="wrap">
@@ -60,6 +71,7 @@ button[disabled]{opacity:.5}
 <button class="primary" id="go" disabled>Upload</button>
 <div class="bar" hidden id="bar"><i></i></div><div id="msg"></div>
 </div>
+<div class="card live" id="liveCard" hidden><h2 style="font-size:16px;margin:0 0 4px" id="liveTitle">Building now</h2><div id="live"></div><small class="sub" style="display:block;font-size:12px;margin-top:6px">This updates by itself every few seconds; you can leave the page and come back. Times are estimates from your own past builds. <a href="#buildsCard" style="color:var(--accent)">All builds ↓</a></small></div>
 <div class="card" id="uploadsCard"><h2 style="font-size:16px;margin:0 0 6px">Your uploads</h2><p class="sub" style="margin:0 0 6px;font-size:13px">Files you send together are kept together as one set, newest first, with its date and pictures. Tap a set to open it, Rename it so it is easy to find, or tick its photos to build from them.</p>
 <div class="find"><input id="q" type="search" placeholder="Find an upload: name, note or file" aria-label="Find an upload"><select id="kind" aria-label="Show"><option value="">Everything</option><option value="photo">Sets with photos</option><option value="model">Sets with 3D models</option><option value="capture">Captures</option></select></div>
 <div id="count" class="sub" style="font-size:13px;margin:0"></div><div id="list"><span class="sub">Loading…</span></div></div>
@@ -121,18 +133,23 @@ function put(f, note, onp, set) { return new Promise((ok, bad) => { const x = ne
   x.onload = () => { let r = {}; try { r = JSON.parse(x.responseText); } catch {} x.status === 200 ? ok(r) : bad(new Error(r.error || ('error ' + x.status))); };
   x.onerror = () => bad(new Error('network error')); x.send(f); }); }
 async function startBuild(want, names) {
+  if (PENDING) { PENDING.text = 'Sending it to the builder…'; renderLive(); }
   const r = await fetch('/api/builds', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-MF': '1' }, body: JSON.stringify({ instruction: want, uploads: names, faces: $('faces').value === 'custom' ? $('facesN').value : $('faces').value }) });
   const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || 'could not start the build');
+  if (d.job) { BUILDS = [d.job, ...BUILDS.filter(b => b.id !== d.job.id)]; lastStatus.set(d.job.id, 'active'); PENDING = null; renderLive(); $('liveCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   return d.job;
 }
 $('go').onclick = async () => {
   $('go').disabled = true; $('msg').style.color = ''; let done = 0; const names = [];
   const note = $('note').value.trim(), want = storeOnly() ? '' : note;
+  $('go').innerHTML = '<span class="spin"></span>' + (files.length ? 'Uploading…' : 'Starting the build…');   // something happens the moment it is tapped
+  if (want) { try { if (window.Notification?.permission === 'default') Notification.requestPermission(); } catch {}   // so the phone can say when it is ready
+    PENDING = { name: want.slice(0, 80), text: files.length ? 'Uploading your photos first…' : 'Sending it to the builder…', t: Date.now(), pct: 2 }; renderLive(); $('liveCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   try {
     if (files.length) { $('bar').hidden = false; const set = 's-' + new Date().toISOString().replace(/[:.]/g, '-') + '-' + Math.random().toString(36).slice(2, 8);
       JUST = set; sessionStorage.setItem('mf-just-set', set);   // the new set is shown first, opened and outlined
       for (const [i, f] of files.entries()) { $('msg').textContent = 'Uploading ' + (i + 1) + ' of ' + files.length + ': ' + f.name;
-        const r = await put(f, note, p => $('bar').firstChild.style.width = Math.round(((i + p) / files.length) * 100) + '%', set); done++; if (r.name) names.push(r.name); } }
+        const r = await put(f, note, p => { const v = Math.round(((i + p) / files.length) * 100); $('bar').firstChild.style.width = v + '%'; if (PENDING) { PENDING.text = `Uploading photo ${i + 1} of ${files.length} (${v}%)…`; PENDING.pct = Math.max(2, v / 10); renderLive(); } }, set); done++; if (r.name) names.push(r.name); } }
     else names.push(...ticked);
     if (want && !names.length && WORDS) {
       $('msg').textContent = 'Starting the build from your words…';
@@ -146,6 +163,7 @@ $('go').onclick = async () => {
     else { $('msg').style.color = 'var(--ok)'; $('msg').textContent = 'Uploaded ' + done + ' file' + (done > 1 ? 's' : '') + (storeOnly() && note ? ' with the note "' + note + '" (stored only, no build).' : '. To have ModelForge build from them, tick them below and type what to make.'); }
     files = []; $('file').value = ''; $('chosen').textContent = ''; $('note').value = ''; $('store').checked = false; ticked.clear(); $('plan').hidden = true;
   } catch (e) { $('msg').style.color = 'var(--bad)'; $('msg').textContent = (done ? 'Uploaded ' + done + ' file(s), then stopped: ' : 'Stopped: ') + e.message; }
+  PENDING = null; renderLive();
   $('bar').hidden = true; $('bar').firstChild.style.width = '0'; label(); scrolled = false; load(); loadBuilds(); loadBlocked();
 };
 const kindPick = b => `<select data-kind="${esc(b.id)}" aria-label="What it is">${[['person', 'A person'], ['object', 'An object'], ['vehicle', 'A vehicle'], ['scene', 'A place']].map(([v, l]) => `<option value="${v}"${(b.mode || 'person') === v ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
@@ -159,10 +177,72 @@ const STALL_NOTE = { queued: 'The builder never picked this build up. Tap Start 
   building: 'No word from the builder for over two hours (a Fine build normally takes under 70 minutes). Tap Start the builder again for a new GPU run.' };
 function stalled(b) { const lim = STALL_MIN[b.status]; if (!lim) return null;
   const quiet = (Date.now() - Date.parse(b.updated || b.created)) / 60e3; return quiet > lim ? `Stalled: no progress for ${Math.round(quiet)} minutes` : null; }
+
+// ---- Live build progress (Edgar 2026-12-13: "no way to tell if it's building ... I need an estimated time of completion").
+// Shown right under the upload box: the stage, a progress bar, time so far and an estimate from the owner's own past builds.
+const EST_DEFAULT = { quick: 12, words: 15, fine: 50 };   // minutes, used until there are past builds to go by
+const kindOfBuild = b => b.fine || b.capture?.fine ? 'fine' : b.from_words ? 'words' : 'quick';
+let BUILDS = [], EST = { ...EST_DEFAULT }, ESTN = {}, PENDING = null, JUSTDONE = new Set(), lastStatus = new Map(), liveTick = null;
+function learnEstimates(builds) {
+  for (const k of Object.keys(EST_DEFAULT)) {
+    const m = builds.filter(b => b.status === 'succeeded' && b.finished && kindOfBuild(b) === k)
+      .map(b => (Date.parse(b.finished) - Date.parse(b.created)) / 60e3).filter(x => x > 1 && x < 240).slice(0, 20).sort((a, b) => a - b);
+    if (m.length >= 2) { EST[k] = Math.max(2, Math.round(m[Math.floor(m.length / 2)])); ESTN[k] = m.length; } else { EST[k] = EST_DEFAULT[k]; ESTN[k] = 0; }
+  }
+}
+const finishing = b => b.status === 'succeeded' && b.capture?.fine && (b.smoothed?.running || !b.smoothed);
+const isActive = b => ['preparing', 'queued', 'building'].includes(b.status) || finishing(b);
+function stagesOf(b) {
+  const st = [...(b.from_words ? [['preparing', 'Drawing pictures']] : []), ['queued', 'Waiting for the GPU'], ['building', 'Building on the GPU'], ...(kindOfBuild(b) === 'fine' ? [['finishing', 'Finishing']] : []), ['ready', 'Ready']];
+  const now = b.status === 'failed' ? null : finishing(b) ? 'finishing' : b.status === 'succeeded' ? 'ready' : b.status;
+  const at = st.findIndex(x => x[0] === now);
+  return st.map(([k, l], i) => `<span class="${b.status === 'succeeded' && !finishing(b) || i < at ? 'done' : i === at ? 'now' : ''}">${i < at || (b.status === 'succeeded' && !finishing(b)) ? '✓ ' : ''}${l}</span>`).join('');
+}
+const mins = m => m < 1 ? 'less than a minute' : m < 90 ? Math.round(m) + ' min' : (m / 60).toFixed(1) + ' hours';
+const clock = t => new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+function liveRow(b) {
+  const k = kindOfBuild(b), est = EST[k], t0 = Date.parse(b.created), el = (Date.now() - t0) / 60e3, act = isActive(b), st = act ? stalled(b) : null;
+  const floor = { preparing: 3, queued: 6, building: 15 }[b.status] || (finishing(b) ? 85 : 0);
+  const pct = b.status === 'succeeded' && !finishing(b) ? 100 : b.status === 'failed' ? 100 : Math.max(floor, Math.min(95, el / est * 100));
+  const over = act && el > est;
+  const basis = ESTN[k] ? `from your last ${ESTN[k]} ${k === 'fine' ? 'Fine builds' : k === 'words' ? 'builds from words' : 'photo builds'}` : 'a typical build; it learns from your own builds';
+  const eta = b.status === 'failed' ? `Did not finish after ${mins(((Date.parse(b.finished || b.updated)) - t0) / 60e3)}. ${b.error || ''}`
+    : !act ? `Ready. Took ${mins((Date.parse(b.finished || b.updated) - t0) / 60e3)}.`
+    : st ? st + '. ' + (STALL_NOTE[b.status] || '')
+    : b.status === 'queued' && !INSTANT ? `Waiting for the builder's hourly check, then about ${mins(est)} to build.`
+    : over ? `Taking longer than usual (usually about ${mins(est)}). Still working: last news ${mins((Date.now() - Date.parse(b.updated || b.created)) / 60e3)} ago.`
+    : `About ${mins(est - el)} left · ready around ${clock(t0 + est * 60e3)} (estimate ${basis})`;
+  const wb = b.status === 'succeeded' ? `/workbench/?model=job-${encodeURIComponent(b.id)}` : null;
+  return `<div class="lb ${b.status === 'failed' || st ? 'bad' : !act ? 'ok' : ''}${JUSTDONE.has(b.id) ? ' flash' : ''}"><b>${esc(b.name || 'New build')}</b>
+    <small>“${esc((b.instruction || '').slice(0, 120))}” · started ${clock(t0)}${act ? ` · ${mins(el)} so far` : b.finished ? ` · ${b.status === 'failed' ? 'stopped' : 'finished'} ${clock(b.finished)}` : ''}</small>
+    <div class="steps">${stagesOf(b)}</div>
+    <div class="pbar${over && !st ? ' over' : ''}"><i style="width:${pct.toFixed(1)}%"></i></div>
+    <div class="eta">${act && !st ? `${Math.round(pct)}% · ` : ''}${esc(eta)}</div>${act && b.step ? `<small>${esc(b.step)}</small>` : ''}
+    ${wb ? `<div class="row"><a class="go" href="${wb}">Open in Workbench</a><a href="/models/?m=job-${encodeURIComponent(b.id)}">See on Models</a></div>` : st ? `<div class="row"><a href="#buildsCard">Start the builder again ↓</a></div>` : ''}</div>`;
+}
+function renderLive() {
+  const recent = BUILDS.filter(b => isActive(b) || JUSTDONE.has(b.id) || (Date.now() - Date.parse(b.finished || b.updated || b.created)) < 3 * 3600e3);
+  const rows = (PENDING ? [`<div class="lb"><b>${esc(PENDING.name)}</b><small>${esc(PENDING.text)}</small><div class="pbar over"><i style="width:${PENDING.pct || 2}%"></i></div><div class="eta">Started on your tap, ${clock(PENDING.t)}. ${esc(PENDING.sub || '')}</div></div>`] : []).concat(recent.slice(0, 6).map(liveRow));
+  $('liveCard').hidden = !rows.length;
+  const busy = !!PENDING || recent.some(isActive);
+  $('liveTitle').innerHTML = busy ? '<span class="spin"></span> Building now' : 'Recent builds';
+  $('live').innerHTML = rows.join('');
+  clearTimeout(liveTick); if (busy) liveTick = setTimeout(renderLive, 15000);   // the clocks move even between checks
+}
+function noticeDone(builds) {
+  let changed = false;
+  for (const b of builds) { const was = lastStatus.get(b.id), now = isActive(b) ? 'active' : b.status;
+    if (was === 'active' && now !== 'active') { changed = true; if (now === 'succeeded') { JUSTDONE.add(b.id); document.title = '✓ Ready: ' + (b.name || 'build') + ' · ModelForge'; navigator.vibrate?.([200, 100, 200]);
+      try { if (window.Notification?.permission === 'granted') new Notification('ModelForge: ' + (b.name || 'your build') + ' is ready', { body: 'Tap to open it in the Workbench.', icon: '/icons/icon-192.png' }).onclick = () => location.href = `/workbench/?model=job-${encodeURIComponent(b.id)}`; } catch {} } }
+    if (was && was !== now) changed = true;
+    lastStatus.set(b.id, now); }
+  return changed;
+}
 let buildsChecked = 0;
 async function loadBuilds() {
   let again = true;
   try { const r = await fetch('/api/builds'); if (!r.ok) return; const d = await r.json(); GPU = d.gpu; INSTANT = d.instant;
+    BUILDS = d.builds; learnEstimates(d.builds); const moved = noticeDone(d.builds); if (PENDING && d.builds.some(b => b.id === PENDING.id)) PENDING = null; renderLive(); if (moved && SETS.length) render();
     $('buildsCard').hidden = !d.builds.length;
     // a Fine build counts as complete only once smoothed and gap-filled (2026-12-08)
     // and (2026-12-10) only when the photo check passes its quality gate
@@ -195,7 +275,7 @@ async function loadBuilds() {
     buildsChecked = Date.now();
     again = d.builds.some(b => ['preparing', 'queued', 'building'].includes(b.status) || b.smoothed?.running || (b.capture?.fine && b.status === 'succeeded' && !b.smoothed));
   } catch {}   // offline, asleep or the server restarting: try again shortly instead of stopping for good
-  finally { clearTimeout(buildT); if (again) buildT = setTimeout(loadBuilds, 20000); }
+  finally { clearTimeout(buildT); if (again) buildT = setTimeout(loadBuilds, 8000); }
 }
 // phones freeze background pages: check at once when the page is shown again or the network comes back
 const wake = () => { if (document.visibilityState === 'visible' && Date.now() - buildsChecked > 10000) loadBuilds(); };
@@ -217,11 +297,13 @@ function setHtml(s, i, newest) {
   const pics = s.items.filter(isImg).slice(0, 4), just = s.id === JUST, open = just || opened.has(s.id) || (i === 0 && !JUST) || !!$('q').value.trim();
   const what = [s.counts.photo && `${s.counts.photo} photo${s.counts.photo === 1 ? '' : 's'}`, s.counts.model && `${s.counts.model} 3D model${s.counts.model === 1 ? '' : 's'}`, s.counts.file && `${s.counts.file} other file${s.counts.file === 1 ? '' : 's'}`].filter(Boolean).join(', ');
   const fresh = Date.now() - Date.parse(s.latest) < 864e5;
+  const names = new Set(s.items.map(x => x.name)), bl = BUILDS.find(b => (b.uploads || []).some(n => names.has(n)));
+  const bb = !bl ? '' : isActive(bl) ? '<span class="badge">Building…</span>' : bl.status === 'succeeded' ? '<span class="badge ok">Built</span>' : '';
   return `<details class="set${just ? ' just' : ''}" id="set-${esc(s.id)}" data-set="${esc(s.id)}"${open ? ' open' : ''}><summary>
     <div class="strip">${pics.length ? pics.map(it => `<img loading="lazy" alt="" src="${fileUrl(it)}">`).join('') : `<span>${s.counts.model ? '3D' : 'FILE'}</span>`}</div>
-    <div><b>${esc(s.name)}${just ? `<span class="badge">${s.id === LINKED ? 'This set' : 'Just uploaded'}</span>` : newest && fresh ? '<span class="badge">Newest</span>' : ''}</b>
+    <div><b>${esc(s.name)}${just ? `<span class="badge">${s.id === LINKED ? 'This set' : 'Just uploaded'}</span>` : newest && fresh ? '<span class="badge">Newest</span>' : ''}${bb}</b>
     <small>${new Date(s.started).toLocaleString()} · ${what}${s.from === 'capture' ? ' · from Capture (private)' : ''}${s.named && s.note && s.note !== s.name ? ' · “' + esc(s.note.slice(0, 80)) + '”' : ''}</small></div><span class="chev">›</span></summary>
-    <div class="body"><div class="tools"><button data-rename="${esc(s.id)}">Rename</button>${s.counts.photo ? `<button data-tickall="${esc(s.id)}">${s.counts.photo === 1 ? 'Use this photo for a build' : `Use all ${s.counts.photo} photos for a build`}</button>` : ''}<button data-link="${esc(s.id)}">Copy link to this set</button></div>
+    <div class="body"><div class="tools"><button data-rename="${esc(s.id)}">Rename</button>${s.counts.photo ? `<button data-tickall="${esc(s.id)}">${s.counts.photo === 1 ? 'Use this photo for a build' : `Use all ${s.counts.photo} photos for a build`}</button>` : ''}<button data-link="${esc(s.id)}">Copy link to this set</button>${bl?.status === 'succeeded' ? `<a href="/workbench/?model=job-${encodeURIComponent(bl.id)}" style="font-size:13px;padding:6px 10px;border-radius:6px;background:var(--ok);color:#fff;text-decoration:none;font-weight:600">Open the build in Workbench</a>` : bl && isActive(bl) ? `<a href="#liveCard" style="font-size:13px;padding:6px 10px;color:var(--accent)">See its progress ↑</a>` : ''}</div>
     ${s.items.map(itemHtml).join('')}</div></details>`; }
 function render() {
   const q = $('q').value.trim().toLowerCase(), k = $('kind').value;
