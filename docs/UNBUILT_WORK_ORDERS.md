@@ -1,6 +1,6 @@
 # Unbuilt work-order items (2026-12-11)
 
-Drive folder `1tEywpT8BZ56_5VlVyhTDr5I-DUgr8gtd` was readable. PDF 16 (audio) is excluded. A listed name counts as present only when a succeeded app build or a library title is that thing. A material master counts for PDF 17. A scenery kit in `host/public/owner-review/numbered-pdfs.json` counts for the models named in that kit. Cohen and Comet are not counted. December GPU spend at this writing is $14.16 of the $95 hard stop.
+Drive folder `1tEywpT8BZ56_5VlVyhTDr5I-DUgr8gtd` was readable. PDF 16 (audio) is excluded. A listed name counts as present only when a succeeded app build or a library title is that thing. A material master counts for PDF 17. A scenery kit in `host/public/owner-review/numbered-pdfs.json` counts for the models named in that kit. Cohen and Comet are not counted. December GPU spend at this writing is $14.22 of the $95 hard stop.
 
 ## PDF 19 Architectural Specialty Interiors
 Present, one or more succeeded builds each: dental, medical clinic, hospital, salon, restaurant, commercial kitchen, grocery, retail, office, school, daycare, gym, hotel, laboratory, bank, warehouse, factory, church, theater, residential specialty rooms, and commercial tenant build-out. The PDF names room types, not extra fixture rows. No unbuilt PDF 19 row remains.
@@ -64,9 +64,9 @@ Street Name Sign `20261212T162037Z-88c3fb` (GPU $0.1361, needs correction 2/3/2)
 
 Parking Sign `20261212T193649Z-ffd4d3` (GPU $0.0437, needs correction 4/4/6, saved mesh 167,166 faces) and Hanging Storefront Sign `20261212T205646Z-e7fc53` (GPU $0.0993, needs correction 5/6/6) are in the app. Attempt `c713b8` cost $0.0751 and did not reach the app. Kit `bk-shop-signs`: https://modelforge-web-production.up.railway.app/models/?m=kit-bk-shop-signs
 
-Roadside Billboard `20261212T234309Z-8f5e4c` (GPU $0.0973, needs correction 7/5/6) is in the app. Attempt `8db632` cost $0.5118 and did not reach the app. In flight: building-number plaque `20261213T005307Z-c86448`.
+Roadside Billboard `20261212T234309Z-8f5e4c` (GPU $0.0973, needs correction 7/5/6) is in the app. Attempt `8db632` cost $0.5118 and did not reach the app. Building Number Plaque `20261213T005307Z-c86448` (GPU $0.0607, reduced to 300,000 faces) was sent to the app. Its review score is not in yet. In flight: wayfinding sign `20261213T013355Z-f61857`.
 
-Still unbuilt: traffic markings, billboards, building numbers, wayfinding, safety signs, construction signs, warehouse labels, fictional product labels, vehicle graphics, floor markings, posters, menus, stickers, dirt, scratches, cracks, stains, graffiti-style fictional graphics. Traffic markings, dirt, scratches, cracks, and stains are surface marks, not solid meshes, so they stay off the Hunyuan queue.
+Still unbuilt as solids: a second billboard, a second building-number plate, wayfinding (one sign is in flight), safety signs, construction signs, and warehouse labels. Flat graphics stay off the Hunyuan queue: fictional product labels, vehicle graphics, floor markings, posters, menus, stickers, and graffiti-style graphics. Traffic markings, dirt, scratches, cracks, and stains are surface marks, not solid meshes, so they stay off the queue too.
 
 ## PDF 12 Sports, Recreation, and Entertainment
 Present only where a gym build already exists (squat rack, dumbbell rack) under PDF 19, which does not cover this list.
