@@ -1,0 +1,161 @@
+{
+ "id": "job-20261213T005307Z-c86448",
+ "title": "Building Number Plaque",
+ "at": "2026-12-13T01:26:11.257Z",
+ "sha256": "466294cbfe8075b2748c09761393330ea713919cee50f729a3dc1436132f4b9c",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A thick grey rounded block with bracket tabs at the top and bottom. Its face is covered in garbled pseudo-lettering, so it only loosely reads as a building number plaque and does not meet the 'blank face' requirement.",
+   "problems": [
+    {
+     "view": "1. RENDER 1: three quarter; 3. RENDER 3: side left",
+     "part": "front face of plate",
+     "problem": "The face is meant to be blank, but it carries painted pale-blue garbled glyphs ('JYGI0 8d', 'LLn. IAB7fH'). This is meaningless decal-like text baked into the texture.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "2. RENDER 2: front; 4. RENDER 4: rear",
+     "part": "side/end surfaces texture",
+     "problem": "The grey surfaces are covered in white and dark speckle noise, a dirty baked-texture artifact rather than a clean metal finish.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "2. RENDER 2: front; 4. RENDER 4: rear",
+     "part": "plate body thickness",
+     "problem": "The plate is a deep, chunky block with heavily rounded, bulging edges instead of a thin metal plate.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "top edge and mount tab",
+     "problem": "The top surface is wavy and lumpy along its length. The top tab has an uneven, melted-looking junction with the plate.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 2: front; 4. RENDER 4: rear",
+     "part": "top and bottom mount flanges",
+     "problem": "The mount flanges are blobby and asymmetric, with a dented notch on one side at the top and sagging lower lips. There is no clear wall-mount back plate.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 2: front; 3. RENDER 3: side left",
+     "part": "view labels",
+     "problem": "The view labels do not match the images. 'Front' shows an end-on view and 'side left' shows the face, which makes orientation hard to judge.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The overall plaque shape with top and bottom mount tabs is recognisable. However, the face is covered in garbled fake lettering instead of being blank, and the side surfaces carry heavy speckle noise. Clean the texture to a plain metal finish, remove the glyphs, and slim and tidy the lumpy plate and tabs before this goes into the racing scenery library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "electronic tag or wall sign with pseudo-text glyphs",
+   "problems": [
+    {
+     "view": "front",
+     "part": "front face",
+     "problem": "Unwanted illegible glyphs on face",
+     "evidence": "Front surface displays glowing pseudo-text scribbles despite blank face requirement",
+     "severity": "major"
+    },
+    {
+     "view": "entire model",
+     "part": "materials",
+     "problem": "Heavy speckled texture artifacts",
+     "evidence": "Rear and side surfaces exhibit noisy white stippling",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "Model includes unwanted pseudo-text markings on the front face instead of a blank plate, along with noisy surface textures."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A small rectangular metal plaque with a wall mount, but it has stylized, glowing symbols or numbers on the face instead of being blank as required.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "front face of plaque",
+     "problem": "The face of the plaque has stylized, glowing symbols or numbers, whereas the instructions specify a blank face.",
+     "evidence": "RENDER 2: front, as painted",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model is shaped well for a building number plaque, but the face is not blank as required—it has symbols or numbers. Please remove all markings from the front face to match the intended blank sign description."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "1. RENDER 1: three quarter; 3. RENDER 3: side left",
+    "part": "front face of plate",
+    "problem": "The face is meant to be blank, but it carries painted pale-blue garbled glyphs ('JYGI0 8d', 'LLn. IAB7fH'). This is meaningless decal-like text baked into the texture.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "2. RENDER 2: front; 4. RENDER 4: rear",
+    "part": "side/end surfaces texture",
+    "problem": "The grey surfaces are covered in white and dark speckle noise, a dirty baked-texture artifact rather than a clean metal finish.",
+    "evidence": "none"
+   },
+   {
+    "by": "Gemini",
+    "view": "front",
+    "part": "front face",
+    "problem": "Unwanted illegible glyphs on face",
+    "evidence": "Front surface displays glowing pseudo-text scribbles despite blank face requirement"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "front face of plaque",
+    "problem": "The face of the plaque has stylized, glowing symbols or numbers, whereas the instructions specify a blank face.",
+    "evidence": "RENDER 2: front, as painted"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject"
+  ]
+ },
+ "release": false,
+ "glb_sha256": "466294cbfe8075b2748c09761393330ea713919cee50f729a3dc1436132f4b9c",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
