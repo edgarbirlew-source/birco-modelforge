@@ -1,6 +1,6 @@
 # Unbuilt work-order items (2026-12-11)
 
-Drive folder `1tEywpT8BZ56_5VlVyhTDr5I-DUgr8gtd` was readable. PDF 16 (audio) is excluded. A listed name counts as present only when a succeeded app build or a library title is that thing. A material master counts for PDF 17. A scenery kit in `host/public/owner-review/numbered-pdfs.json` counts for the models named in that kit. Cohen and Comet are not counted. December GPU spend at this writing is $14.66 of the $95 hard stop.
+Drive folder `1tEywpT8BZ56_5VlVyhTDr5I-DUgr8gtd` was readable. PDF 16 (audio) is excluded. A listed name counts as present only when a succeeded app build or a library title is that thing. A material master counts for PDF 17. A scenery kit in `host/public/owner-review/numbered-pdfs.json` counts for the models named in that kit. Cohen and Comet are not counted. December GPU spend at this writing is $14.71 of the $95 hard stop.
 
 ## PDF 19 Architectural Specialty Interiors
 Present, one or more succeeded builds each: dental, medical clinic, hospital, salon, restaurant, commercial kitchen, grocery, retail, office, school, daycare, gym, hotel, laboratory, bank, warehouse, factory, church, theater, residential specialty rooms, and commercial tenant build-out. The PDF names room types, not extra fixture rows. No unbuilt PDF 19 row remains.
@@ -68,7 +68,7 @@ Roadside Billboard `20261212T234309Z-8f5e4c` (GPU $0.0973, needs correction 7/5/
 
 Wayfinding Sign `20261213T013355Z-f61857` (GPU $0.0632, needs correction 3/4/6, reduced to 300,000 faces) is in the app. The mesh is a short post rather than the 2.2 m pole in the instruction. No second GPU try for that. Review `reviews/20261213T020644Z-app-builds-49051630155`. Wayfinding Directory Kiosk `20261213T020706Z-5ce501` (GPU $0.086, needs correction 5/4/6, reduced to 300,000 faces) is in the app. Review `reviews/20261213T024411Z-app-builds-49054549039`. Kit `bk-wayfinding-signs`: https://modelforge-web-production.up.railway.app/models/?m=kit-bk-wayfinding-signs
 
-Safety warning sign `20261213T025349Z-dbc55f` cost $0.2853 and did not reach the app. The pod never became ready and the wait hit 90 minutes. One retry is in flight: `20261213T044009Z-f58baf`.
+Safety Warning Sign `20261213T044009Z-f58baf` (GPU $0.0533, needs correction 7/5/6, saved mesh 233,984 faces) is in the app. Review `reviews/20261213T050958Z-app-builds-49067643390`. Attempt `20261213T025349Z-dbc55f` cost $0.2853 and did not reach the app: the pod never became ready. In flight: safety A-frame floor sign `20261213T052127Z-bd172c`.
 
 Still unbuilt as solids: a second billboard, a second building-number plate, safety signs (one is in flight), construction signs, and warehouse labels. Flat graphics stay off the Hunyuan queue: fictional product labels, vehicle graphics, floor markings, posters, menus, stickers, and graffiti-style graphics. Traffic markings, dirt, scratches, cracks, and stains are surface marks, not solid meshes, so they stay off the queue too.
 
