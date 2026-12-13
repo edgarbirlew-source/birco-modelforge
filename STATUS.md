@@ -1,12 +1,12 @@
-# STATUS.md: ModelForge snapshot (2026-12-13, about 6:30 AM UTC)
+# STATUS.md: ModelForge snapshot (2026-12-13, about 7:06 AM UTC)
 
 ## State
 - Drive work orders 1-19 were read, except PDF 16. The unbuilt list is `docs/UNBUILT_WORK_ORDERS.md`.
-- December GPU spend is $14.84 after the A-frame retry. Cap $100, hard stop $95. One GPU job at a time. Nothing is approved. Cohen and Comet stay untouched.
+- December GPU spend is $14.90 after the construction warning sign. Cap $100, hard stop $95. One GPU job at a time. Nothing is approved. Cohen and Comet stay untouched.
 - PDF 19 room types, PDF 17's 37 materials, and every PDF 15 period set now have models. PDF 18's remaining rows are motion clips, not meshes.
 
 ## In flight
-- PDF 13 construction warning sign `20261213T062912Z-d4dba7`. 300,000 faces requested. Build job is in progress. Not in the app yet.
+- PDF 13 construction barricade `20261213T070537Z-cfebfc`. 300,000 faces requested. Build job is in progress. Not in the app yet.
 
 ## Already reached this resume
 - Bank vault `8eaf31` and kit `bk-bank`. Workbench `41ea05`, pallet rack `74d539`, kit `bk-factory`. Pew `a75fe8`, altar `406ba6`, kit `bk-church`. Theater seats `511006`, proscenium `fb5438`, kit `bk-theater`. Wine rack `dcd4c5`, sofa `9e7bbe`, kit `bk-residential`. Power loom `ad6437` replaces failed `e79027`.
@@ -34,7 +34,8 @@
 - Wayfinding Directory Kiosk `5ce501`, GPU $0.086, needs correction 5/4/6. Reduced to 300,000 faces. Kit `bk-wayfinding-signs`.
 - Safety Warning Sign `f58baf`, GPU $0.0533, needs correction 7/5/6. Saved mesh 233,984 faces. Attempt `dbc55f` ($0.2853) never got a pod.
 - A-Frame Floor Sign `6609fd`, GPU $0.0619, needs correction 5/4/6. Reduced to 300,000 faces. Attempt `bd172c` ($0.0715) failed the texture-tool install. Kit `bk-safety-signs`.
+- Construction Warning Sign `d4dba7`, GPU $0.059, needs correction 7/4/8. Saved mesh 233,584 faces.
 - GPU attempts that did not reach the app: proscenium `77b911` ($0.1782), sofa `d81c5f` ($0.0304), diner booth `0883b8` ($0.0177), ground sloth `a0f845` ($0.0392), robot arm `5db9e5` ($0.0209), wheeled robot `e2bcb0` ($0.2614). Each of those was retried and the retry is in the app. Android `bdc6c3` ($0.0339) and `8aba25` ($0.0384) both failed the weight load. Outcrop `b3b63c` ($0.0533) and `4d2f59` ($0.1166) both failed before a mesh. Safety sign `dbc55f` ($0.2853) waited 90 minutes and the pod never became ready. Its retry `f58baf` is in the app. A-frame `bd172c` ($0.0715) failed the texture-tool install. Its retry `6609fd` is in the app. No third try on the androids or the outcrop.
 
 ## Next
-- Finish the construction warning sign, then a construction barricade and its kit. Androids and the alien outcrop stay unbuilt after two failed fetches each.
+- Finish the construction barricade, then kit it with the construction warning sign. Androids and the alien outcrop stay unbuilt after two failed fetches each.
