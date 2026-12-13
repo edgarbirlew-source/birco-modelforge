@@ -1,0 +1,1 @@
+{"pod_id": "lrcgymhdzy0umo", "gpu": "NVIDIA RTX A4500", "cloud": "COMMUNITY", "usd_per_hour": 0.19, "pod_lifetime_s": 5405.8, "cost_usd_estimate": 0.2853, "status": "failed", "finished_utc": "2026-12-13T04:36:52Z", "attempt": 1, "error": "pod did not finish within 5400 s"}
