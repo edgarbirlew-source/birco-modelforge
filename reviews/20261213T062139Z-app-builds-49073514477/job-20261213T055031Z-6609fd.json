@@ -1,0 +1,185 @@
+{
+ "id": "job-20261213T055031Z-6609fd",
+ "title": "A-Frame Floor Sign",
+ "at": "2026-12-13T06:22:10.269Z",
+ "sha256": "ceec8b3dddbf1587bab5d2186f4724dc1d78914e8dde610e55648e4abd6dc2aa",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A yellow folding A-frame safety floor sign with a top handle and two tapered panels, matching the requested subject in shape, but not with the blank panels the brief asks for, and it carries a leftover ground-surface fragment at the base.",
+   "problems": [
+    {
+     "view": "2. RENDER 2: front, as painted",
+     "part": "Front panel, upper left of the inset area",
+     "problem": "A partial printed graphic (blue/white fragment of a cut-off pictogram) is baked into the texture, so the panel is not blank as the brief requires.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "1. RENDER 1: three quarter, as painted",
+     "part": "Base, between the feet of both panels",
+     "problem": "A flat yellow sheet spans the floor between the legs. It looks like a captured ground-plane fragment fused to the sign rather than part of a folding sign. It also shows as a thin strip joining the feet in the side view.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "3. RENDER 3: side left, as painted",
+     "part": "Bottom edge between the two leg ends",
+     "problem": "A thin horizontal strip connects the bottoms of the legs, so the open A-frame is closed at ground level by stray geometry.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "1. RENDER 1: three quarter, as painted",
+     "part": "Inner face of the rear panel and the lower left leg corner",
+     "problem": "There are dark speckle holes or dots on the inner panel and a grey/white smudge on the lower left leg edge, which are texture or scan artefacts.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 2: front, as painted",
+     "part": "Panel surfaces generally",
+     "problem": "Scattered small dark specks across the yellow surfaces in the front, side and rear views.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1. RENDER 1: three quarter, as painted",
+     "part": "Handle opening inner edges",
+     "problem": "The inner edges of the handle cut-out show dark, smeared shading and slight jagged texturing.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The overall A-frame shape, handle and panel moulding read well as a floor sign. However, the front panel still carries a fragment of a printed pictogram, though the brief asks for blank panels. A flat ground-surface sheet is also fused between the feet. Remove the base sheet, clean the decal and specks from the texture, and resubmit."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A-frame floor sign",
+   "problems": [
+    {
+     "view": "RENDER 3",
+     "part": "base",
+     "problem": "Unremoved ground geometry bridging legs",
+     "evidence": "Thin flat planar mesh connecting the feet along the floor",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 2",
+     "part": "front face",
+     "problem": "Unintended texture artifact",
+     "evidence": "Sticker residue visible on upper portion of blank panel",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "Sign model includes unwanted planar ground mesh bridging the legs and sticker residue on the front panel."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This model reads as a generic A-frame floor sign, matching the intended prop type and overall form, but lacks reference validation.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "front panel",
+     "problem": "Blurry, indistinct logo or sticker; unclear if this is intentional or a texture error.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 2: front, as painted",
+     "part": "front panel",
+     "problem": "Panel surface appears uneven and slightly wavy, which is atypical for the flat, rigid plastic of real safety signs.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 3: side left, as painted",
+     "part": "side edges and legs",
+     "problem": "Some visible black specks and artifacts on the surface, suggesting scan or texture noise.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 4: rear, as painted",
+     "part": "rear panel",
+     "problem": "Same surface waviness and minor black specks as front; overall finish is not as clean as expected for a plastic sign.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [
+    "No source photos of the real subject provided"
+   ],
+   "summary": "The model captures the general shape and function of a safety A-frame floor sign, but there are some surface artifacts and waviness that detract from realism. The blurry logo/sticker may be a texture issue. Most importantly, no source photos were provided, so the model cannot be fully validated against the real object. Please supply reference photos for a complete review and consider cleaning up the surface and textures."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "2. RENDER 2: front, as painted",
+    "part": "Front panel, upper left of the inset area",
+    "problem": "A partial printed graphic (blue/white fragment of a cut-off pictogram) is baked into the texture, so the panel is not blank as the brief requires.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "1. RENDER 1: three quarter, as painted",
+    "part": "Base, between the feet of both panels",
+    "problem": "A flat yellow sheet spans the floor between the legs. It looks like a captured ground-plane fragment fused to the sign rather than part of a folding sign. It also shows as a thin strip joining the feet in the side view.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "3. RENDER 3: side left, as painted",
+    "part": "Bottom edge between the two leg ends",
+    "problem": "A thin horizontal strip connects the bottoms of the legs, so the open A-frame is closed at ground level by stray geometry.",
+    "evidence": "none"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 3",
+    "part": "base",
+    "problem": "Unremoved ground geometry bridging legs",
+    "evidence": "Thin flat planar mesh connecting the feet along the floor"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject",
+   "OpenAI: missing reference: No source photos of the real subject provided"
+  ]
+ },
+ "release": false,
+ "glb_sha256": "ceec8b3dddbf1587bab5d2186f4724dc1d78914e8dde610e55648e4abd6dc2aa",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
