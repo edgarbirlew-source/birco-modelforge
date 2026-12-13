@@ -1,6 +1,6 @@
 # Unbuilt work-order items (2026-12-11)
 
-Drive folder `1tEywpT8BZ56_5VlVyhTDr5I-DUgr8gtd` was readable. PDF 16 (audio) is excluded. A listed name counts as present only when a succeeded app build or a library title is that thing. A material master counts for PDF 17. A scenery kit in `host/public/owner-review/numbered-pdfs.json` counts for the models named in that kit. Cohen and Comet are not counted. December GPU spend at this writing is $14.90 of the $95 hard stop.
+Drive folder `1tEywpT8BZ56_5VlVyhTDr5I-DUgr8gtd` was readable. PDF 16 (audio) is excluded. A listed name counts as present only when a succeeded app build or a library title is that thing. A material master counts for PDF 17. A scenery kit in `host/public/owner-review/numbered-pdfs.json` counts for the models named in that kit. Cohen and Comet are not counted. December GPU spend at this writing is $14.98 of the $95 hard stop.
 
 ## PDF 19 Architectural Specialty Interiors
 Present, one or more succeeded builds each: dental, medical clinic, hospital, salon, restaurant, commercial kitchen, grocery, retail, office, school, daycare, gym, hotel, laboratory, bank, warehouse, factory, church, theater, residential specialty rooms, and commercial tenant build-out. The PDF names room types, not extra fixture rows. No unbuilt PDF 19 row remains.
@@ -70,9 +70,11 @@ Wayfinding Sign `20261213T013355Z-f61857` (GPU $0.0632, needs correction 3/4/6, 
 
 Safety Warning Sign `20261213T044009Z-f58baf` (GPU $0.0533, needs correction 7/5/6, saved mesh 233,984 faces) is in the app. Review `reviews/20261213T050958Z-app-builds-49067643390`. Attempt `20261213T025349Z-dbc55f` cost $0.2853 and did not reach the app: the pod never became ready. A-Frame Floor Sign `20261213T055031Z-6609fd` (GPU $0.0619, needs correction 5/4/6, reduced to 300,000 faces) is in the app. Review `reviews/20261213T062139Z-app-builds-49073514477`. Attempt `20261213T052127Z-bd172c` cost $0.0715 and did not reach the app: the texture-tool install failed before a mesh was saved. Kit `bk-safety-signs`: https://modelforge-web-production.up.railway.app/models/?m=kit-bk-safety-signs
 
-Construction Warning Sign `20261213T062912Z-d4dba7` (GPU $0.059, needs correction 7/4/8, saved mesh 233,584 faces) is in the app. Review `reviews/20261213T065930Z-app-builds-49076752942`. In flight: construction barricade `20261213T070537Z-cfebfc`.
+Construction Warning Sign `20261213T062912Z-d4dba7` (GPU $0.059, needs correction 7/4/8, saved mesh 233,584 faces) is in the app. Review `reviews/20261213T065930Z-app-builds-49076752942`. Sawhorse Barricade `20261213T070537Z-cfebfc` (GPU $0.0777, needs correction 7/6/6, reduced to 300,000 faces) is in the app. Review `reviews/20261213T074352Z-app-builds-49079888589`. Kit `bk-construction-signs`: https://modelforge-web-production.up.railway.app/models/?m=kit-bk-construction-signs
 
-Still unbuilt as solids: a second billboard, a second building-number plate, the barricade (in flight) before the construction kit, and warehouse labels. Flat graphics stay off the Hunyuan queue: fictional product labels, vehicle graphics, floor markings, posters, menus, stickers, and graffiti-style graphics. Traffic markings, dirt, scratches, cracks, and stains are surface marks, not solid meshes, so they stay off the queue too.
+In flight: warehouse aisle sign `20261213T074739Z-3295c3`.
+
+Still unbuilt as solids: a second billboard, a second building-number plate, and warehouse labels (one sign is in flight). Flat graphics stay off the Hunyuan queue: fictional product labels, vehicle graphics, floor markings, posters, menus, stickers, and graffiti-style graphics. Traffic markings, dirt, scratches, cracks, and stains are surface marks, not solid meshes, so they stay off the queue too.
 
 ## PDF 12 Sports, Recreation, and Entertainment
 Present only where a gym build already exists (squat rack, dumbbell rack) under PDF 19, which does not cover this list.
