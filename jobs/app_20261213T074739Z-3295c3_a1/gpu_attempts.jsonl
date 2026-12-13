@@ -1,0 +1,1 @@
+{"pod_id": "uwxrjb9i1j7skx", "gpu": "NVIDIA GeForce RTX 3090", "cloud": "COMMUNITY", "usd_per_hour": 0.22, "pod_lifetime_s": 5473.4, "cost_usd_estimate": 0.3345, "status": "failed", "finished_utc": "2026-12-13T09:32:09Z", "attempt": 1, "error": "pod did not finish within 5400 s"}
