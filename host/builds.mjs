@@ -603,7 +603,7 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
         const [code, out] = await createBuild({ instruction: b.instruction, files, faces: b.faces, category: b.category, rig: b.rig, material: b.material }); return json(res, code, out); }
       if (b.match) { const re = String(b.match).toLowerCase(); let all = []; try { all = await readdir(UPLOAD_DIR); } catch {}
         const hits = [];
-        for (const n of all.sort()) { if (n.endsWith('.meta.json') || n.endsWith('.part')) continue;
+        for (const n of all.sort()) { if (n.endsWith('.meta.json') || n.endsWith('.part') || n === 'sets.json') continue;
           let meta = {}; try { meta = JSON.parse(await readFile(join(UPLOAD_DIR, n + '.meta.json'), 'utf8')); } catch {}
           if ((meta.note || '').toLowerCase().includes(re) || n.toLowerCase().includes(re)) hits.push(n); }
         names = hits; if (!hits.length) return json(res, 400, { error: 'no upload matches ' + JSON.stringify(b.match) }); }
