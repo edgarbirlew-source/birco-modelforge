@@ -112,7 +112,8 @@ jobs:
           MF_RIG_IDS: ${{ github.event.inputs.rig_ids }}
           MF_RIG: ${{ github.event.inputs.rig }}
         run: |
-          git clone -q --depth 1 --branch mf-gen-jobs "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gj
+          # 2026-12-14: one clone broke with "early EOF" and Edgar's build was never picked up; try three times
+          for i in 1 2 3; do rm -rf gj; git clone -q --depth 1 --branch mf-gen-jobs "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gj && break; echo "clone try $i failed"; [ "$i" = 3 ] && exit 1; sleep $((i * 20)); done
           git -C gj config user.name "modelforge-app-builds"
           git -C gj config user.email "modelforge-app-builds@users.noreply.github.com"
           mkdir -p work run
@@ -182,7 +183,8 @@ jobs:
       - run: pip install -q numpy pillow
       - name: Check out mf-gen-jobs
         run: |
-          git clone -q --depth 1 --branch mf-gen-jobs "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gj
+          # 2026-12-14: one clone broke with "early EOF" and Edgar's build was never picked up; try three times
+          for i in 1 2 3; do rm -rf gj; git clone -q --depth 1 --branch mf-gen-jobs "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gj && break; echo "clone try $i failed"; [ "$i" = 3 ] && exit 1; sleep $((i * 20)); done
           git -C gj config user.name "modelforge-app-builds"
           git -C gj config user.email "modelforge-app-builds@users.noreply.github.com"
       - id: repreview
@@ -214,7 +216,8 @@ jobs:
       - run: pip install -q Pillow numpy scipy
       - name: Check out the jobs branch
         run: |
-          git clone -q --depth 1 --branch mf-gen-jobs "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gj
+          # 2026-12-14: one clone broke with "early EOF" and Edgar's build was never picked up; try three times
+          for i in 1 2 3; do rm -rf gj; git clone -q --depth 1 --branch mf-gen-jobs "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gj && break; echo "clone try $i failed"; [ "$i" = 3 ] && exit 1; sleep $((i * 20)); done
           git -C gj config user.name "modelforge-app-builds"
           git -C gj config user.email "modelforge-app-builds@users.noreply.github.com"
       - run: node main/tools/app_builds.mjs resend work gj
@@ -261,7 +264,8 @@ jobs:
       - name: Check out the jobs branch (copies of inputs and outputs, monthly GPU spend)
         if: steps.poll.outputs.count != '0'
         run: |
-          git clone -q --depth 1 --branch mf-gen-jobs "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gj
+          # 2026-12-14: one clone broke with "early EOF" and Edgar's build was never picked up; try three times
+          for i in 1 2 3; do rm -rf gj; git clone -q --depth 1 --branch mf-gen-jobs "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gj && break; echo "clone try $i failed"; [ "$i" = 3 ] && exit 1; sleep $((i * 20)); done
           git -C gj config user.name "modelforge-app-builds"
           git -C gj config user.email "modelforge-app-builds@users.noreply.github.com"
       - id: prep
@@ -345,7 +349,8 @@ jobs:
           MF_SPLIT: ${{ github.event.inputs.split }}
           MF_SAM_WEIGHTS: sam2.1_b.pt
         run: |
-          git clone -q --depth 1 --branch mf-gen-jobs "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gj
+          # 2026-12-14: one clone broke with "early EOF" and Edgar's build was never picked up; try three times
+          for i in 1 2 3; do rm -rf gj; git clone -q --depth 1 --branch mf-gen-jobs "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gj && break; echo "clone try $i failed"; [ "$i" = 3 ] && exit 1; sleep $((i * 20)); done
           git -C gj config user.name "modelforge-app-builds"
           git -C gj config user.email "modelforge-app-builds@users.noreply.github.com"
           mkdir -p work

@@ -49,6 +49,9 @@ button[disabled]{opacity:.5}
 .lb.flash{animation:fl 1.2s ease 3}@keyframes fl{50%{background:color-mix(in srgb,var(--ok) 25%,transparent)}}
 button.primary .spin{border-color:rgba(255,255,255,.4);border-top-color:#fff;vertical-align:-3px;margin-right:8px}
 .badge.ok{background:var(--ok)}
+.lb .state{font-size:19px;font-weight:800;margin-bottom:2px;display:flex;align-items:center;gap:8px}.lb.s-ok .state{color:var(--ok)}.lb.s-bad .state{color:var(--bad)}.lb.s-run .state,.lb.s-wait .state{color:var(--accent)}
+.lb .row .go{font-size:15px;padding:10px 16px;border-radius:6px;font-weight:700;text-decoration:none;border:1px solid var(--accent);background:var(--accent);color:#fff}.lb.s-ok .row .go{background:var(--ok);border-color:var(--ok)}
+.lb .row .quiet{font-size:13px;padding:6px 10px;background:none;border:0;color:var(--mute);text-decoration:underline}
 .acts{display:flex;flex-direction:column;gap:6px}.acts a,.acts button{font-size:13px;padding:6px 10px;text-align:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:6px}
 </style></head><body>
 <div class="wrap">
@@ -154,11 +157,11 @@ $('go').onclick = async () => {
     if (want && !names.length && WORDS) {
       $('msg').textContent = 'Starting the build from your words…';
       const job = await startBuild(want, []);
-      $('msg').style.color = 'var(--ok)'; $('msg').textContent = `Build started: ${job.name}. ${job.step || ''} Follow it under Builds below.`;
+      $('msg').style.color = 'var(--ok)'; $('msg').textContent = `Build started: ${job.name}. Its progress is in the box just below.`;
     } else if (want && names.some(isPhoto)) {
       $('msg').textContent = 'Starting the build…';
       const job = await startBuild(want, names.filter(isPhoto));
-      $('msg').style.color = 'var(--ok)'; $('msg').textContent = (done ? 'Uploaded ' + done + ' file' + (done > 1 ? 's' : '') + '. ' : '') + `Build started: ${job.name}. ${job.step || ''} Follow it under Builds below.`;
+      $('msg').style.color = 'var(--ok)'; $('msg').textContent = (done ? 'Uploaded ' + done + ' file' + (done > 1 ? 's' : '') + '. ' : '') + `Build started: ${job.name}. Its progress is in the box just below.`;
     } else if (want) { $('msg').style.color = 'var(--bad)'; $('msg').textContent = (done ? 'Uploaded ' + done + ' file' + (done > 1 ? 's' : '') + ', but n' : 'N') + 'o build started: a build needs at least one photo (JPEG, PNG or WebP).'; }
     else { $('msg').style.color = 'var(--ok)'; $('msg').textContent = 'Uploaded ' + done + ' file' + (done > 1 ? 's' : '') + (storeOnly() && note ? ' with the note "' + note + '" (stored only, no build).' : '. To have ModelForge build from them, tick them below and type what to make.'); }
     files = []; $('file').value = ''; $('chosen').textContent = ''; $('note').value = ''; $('store').checked = false; ticked.clear(); $('plan').hidden = true;
@@ -205,33 +208,51 @@ function stagesOf(b) {
 }
 const mins = m => m < 1 ? 'less than a minute' : m < 90 ? Math.round(m) + ' min' : (m / 60).toFixed(1) + ' hours';
 const clock = t => new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+// One plain state per build (Edgar 2026-12-14: "This is confusing. Is it building or not"): a big coloured line,
+// one main button, no second message that disagrees with it.
+function stateOf(b) {
+  const act = isActive(b), st = act ? stalled(b) : null;
+  if (b.status === 'failed') return { key: 'failed', label: 'Did not finish', cls: 'bad' };
+  if (st) return { key: 'stuck', label: 'Stuck: tap Start again', cls: 'bad' };
+  if (b.status === 'succeeded' && !finishing(b)) return { key: 'ready', label: 'Ready', cls: 'ok' };
+  if (finishing(b)) return { key: 'finishing', label: 'Finishing', cls: 'run' };
+  if (b.status === 'building') return { key: 'building', label: 'Building on the GPU', cls: 'run' };
+  if (b.status === 'preparing') return { key: 'preparing', label: 'Drawing reference pictures', cls: 'run' };
+  if (b.status === 'queued' && b.nogpu) return { key: 'nogpu', label: 'Waiting for a free GPU', cls: 'wait' };
+  if (b.status === 'queued') return { key: 'queued', label: INSTANT ? 'Starting the builder' : 'Waiting for the builder', cls: 'wait' };
+  return { key: 'old', label: 'No news for hours', cls: 'bad' };
+}
 function liveRow(b) {
-  const k = kindOfBuild(b), est = EST[k], t0 = Date.parse(b.started || b.created), el = (Date.now() - t0) / 60e3, act = isActive(b), st = act ? stalled(b) : null;
-  const floor = { preparing: 3, queued: 6, building: 15 }[b.status] || (finishing(b) ? 85 : 0);
-  const pct = b.status === 'succeeded' && !finishing(b) ? 100 : b.status === 'failed' ? 100 : Math.max(floor, Math.min(95, el / est * 100));
-  const over = act && el > est;
-  const basis = ESTN[k] ? `from your last ${ESTN[k]} ${k === 'fine' ? 'Fine builds' : k === 'words' ? 'builds from words' : 'photo builds'}` : 'a typical build; it learns from your own builds';
-  const eta = b.status === 'failed' ? `Did not finish after ${mins(((Date.parse(b.finished || b.updated)) - t0) / 60e3)}. ${b.error || ''}`
-    : !act ? `Ready. Took ${mins((Date.parse(b.finished || b.updated) - t0) / 60e3)}.`
-    : st ? st + '. ' + (STALL_NOTE[b.status] || '')
-    : b.status === 'queued' && b.nogpu ? `No GPU was free on RunPod yet (nothing charged). Trying again by itself every hour, try ${b.nogpu + 1} of 6; then about ${mins(est)} to build.`
-    : b.status === 'queued' && !INSTANT ? `Waiting for the builder's hourly check, then about ${mins(est)} to build.`
-    : over ? `Taking longer than usual (usually about ${mins(est)}). Still working: last news ${mins((Date.now() - Date.parse(b.updated || b.created)) / 60e3)} ago.`
-    : `About ${mins(est - el)} left · ready around ${clock(t0 + est * 60e3)} (estimate ${basis})`;
+  const k = kindOfBuild(b), est = EST[k], t0 = Date.parse(b.started || b.created), el = (Date.now() - t0) / 60e3, S = stateOf(b);
+  const running = ['building', 'preparing', 'finishing', 'queued', 'nogpu'].includes(S.key);
+  const floor = { preparing: 3, queued: 4, nogpu: 4, building: 15, finishing: 85 }[S.key] || 0;
+  const pct = running ? Math.max(floor, Math.min(95, el / est * 100)) : 100, over = running && el > est;
+  const basis = ESTN[k] ? `estimate from your last ${ESTN[k]} builds like it` : 'estimate; it learns from your builds';
+  const took = () => mins((Date.parse(b.finished || b.updated) - t0) / 60e3);
+  const line = {
+    ready: `Took ${took()}. Finished ${b.finished ? clock(b.finished) : ''}.`,
+    failed: `${(b.error || 'The builder stopped.').replace(/^The GPU builder did not finish: /, '')}`,
+    stuck: b.status === 'building' ? 'The builder went quiet and never sent the model back. Start again for a new GPU run.' : 'The builder never started this build. Start again sends it once more (charged only when it runs).',
+    nogpu: `RunPod had no free GPU (nothing charged). ModelForge tries again by itself every hour (try ${b.nogpu + 1} of 6), then about ${mins(est)} to build.`,
+    queued: INSTANT ? `Sent to the builder ${mins(el)} ago. It usually starts within a few minutes, then about ${mins(est)} to build.` : `The builder checks every hour, then about ${mins(est)} to build.`,
+    old: 'No word from the builder for hours.',
+  }[S.key] || (over ? `Taking longer than usual (usually about ${mins(est)}). Last news ${mins((Date.now() - Date.parse(b.updated || b.created)) / 60e3)} ago.` : `About ${mins(est - el)} left · ready around ${clock(t0 + est * 60e3)} (${basis})`);
   const wb = b.status === 'succeeded' ? `/workbench/?model=job-${encodeURIComponent(b.id)}` : null;
-  return `<div class="lb ${b.status === 'failed' || st ? 'bad' : !act ? 'ok' : ''}${JUSTDONE.has(b.id) ? ' flash' : ''}"><b>${esc(b.name || 'New build')}</b>
-    <small>“${esc((b.instruction || '').slice(0, 120))}” · started ${clock(t0)}${act ? ` · ${mins(el)} so far` : b.finished ? ` · ${b.status === 'failed' ? 'stopped' : 'finished'} ${clock(b.finished)}` : ''}</small>
-    <div class="steps">${stagesOf(b)}</div>
-    <div class="pbar${over && !st ? ' over' : ''}"><i style="width:${pct.toFixed(1)}%"></i></div>
-    <div class="eta">${act && !st ? `${Math.round(pct)}% · ` : ''}${esc(eta)}</div>${act && b.step ? `<small>${esc(b.step)}</small>` : ''}
-    <div class="row">${wb ? `<a class="go" href="${wb}">Open in Workbench</a><a href="/models/?m=job-${encodeURIComponent(b.id)}">See on Models</a>` : st ? `<a href="#buildsCard">Start the builder again ↓</a>` : ''}${b.status === 'failed' || st ? `<button data-again-live="${esc(b.id)}" data-fine="${kindOfBuild(b) === 'fine' ? 1 : 0}" style="font-size:14px;padding:8px 12px;background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700">Try again</button>` : ''}${!act || st ? `<button data-dismiss="${esc(b.id)}" style="font-size:14px;padding:8px 12px">Clear from this box</button>` : ''}</div></div>`;
+  const main = S.key === 'ready' || S.key === 'finishing' ? (wb ? `<a class="go" href="${wb}">Open in Workbench</a>` : '')
+    : S.key === 'failed' ? `<button class="go" data-again-live="${esc(b.id)}" data-fine="${k === 'fine' ? 1 : 0}">Try again</button>`
+    : S.key === 'stuck' || S.key === 'old' ? `<button class="go" data-again-live="${esc(b.id)}" data-fine="${k === 'fine' ? 1 : 0}">Start again</button>` : '';
+  return `<div class="lb s-${S.cls}${JUSTDONE.has(b.id) ? ' flash' : ''}"><div class="state">${running ? '<span class="spin"></span>' : S.cls === 'ok' ? '✓ ' : '! '}${esc(S.label)}</div>
+    <b>${esc(b.name || 'New build')}</b><small>“${esc((b.instruction || '').slice(0, 120))}” · started ${clock(t0)}${running ? ` · ${mins(el)} so far` : ''}</small>
+    ${running ? `<div class="pbar${over ? ' over' : ''}"><i style="width:${pct.toFixed(1)}%"></i></div>` : ''}
+    <div class="eta">${running && !['queued', 'nogpu'].includes(S.key) ? `${Math.round(pct)}% · ` : ''}${esc(line)}</div>
+    ${main || !running ? `<div class="row">${main}${!running ? `<button class="quiet" data-dismiss="${esc(b.id)}">Clear</button>` : ''}</div>` : ''}</div>`;
 }
 function renderLive() {
   const recent = BUILDS.filter(b => !DISMISSED.has(b.id) && (isActive(b) || JUSTDONE.has(b.id) || (!['preparing', 'queued', 'building'].includes(b.status) && (Date.now() - Date.parse(b.finished || b.updated || b.created)) < 3 * 3600e3)));
   const rows = (PENDING ? [`<div class="lb"><b>${esc(PENDING.name)}</b><small>${esc(PENDING.text)}</small><div class="pbar over"><i style="width:${PENDING.pct || 2}%"></i></div><div class="eta">Started on your tap, ${clock(PENDING.t)}. ${esc(PENDING.sub || '')}</div></div>`] : []).concat(recent.slice(0, 6).map(liveRow));
   $('liveCard').hidden = !rows.length;
-  const busy = !!PENDING || recent.some(isActive);
-  $('liveTitle').innerHTML = busy ? '<span class="spin"></span> Building now' : 'Recent builds';
+  const busy = !!PENDING || recent.some(b => ['building', 'preparing', 'finishing', 'queued', 'nogpu'].includes(stateOf(b).key));
+  $('liveTitle').innerHTML = busy ? 'Your builds' : 'Recent builds';
   $('live').innerHTML = rows.join('');
   $('live').querySelectorAll('button[data-dismiss]').forEach(x => x.onclick = () => dismiss(x.dataset.dismiss));
   $('live').querySelectorAll('button[data-again-live]').forEach(x => x.onclick = async () => { const id = x.dataset.againLive, b = BUILDS.find(y => y.id === id);
