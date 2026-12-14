@@ -190,9 +190,9 @@
    "id": "vehicles/van",
    "kind": "vehicle",
    "file": "vehicles/van.glb",
-   "tris": 9982,
-   "bytes": 273744,
-   "sha256": "e03a7aab57a25640f85600eb20799ca6dd1fd878e10ebe10bb7facfbb2d65b93",
+   "tris": 9766,
+   "bytes": 268564,
+   "sha256": "5597ddf86e85a624858d4d4123ddfc24d761999933e100187acd328614dfa34f",
    "parts": [
     "body",
     "accent",
@@ -288,9 +288,9 @@
    "id": "props/tree_round",
    "kind": "prop",
    "file": "props/tree_round.glb",
-   "tris": 4422,
-   "bytes": 118920,
-   "sha256": "0266788675cb49ea790561e998b4cc677f68e260b59612fb6661be20c4c6bccf",
+   "tris": 8070,
+   "bytes": 209936,
+   "sha256": "ba846b31b737b40e45fe240d7f0d58f0a2b4715cde08a5c88956800a5ffd5cf7",
    "parts": [
     "trunk",
     "leaf",
@@ -301,9 +301,9 @@
    "id": "props/tree_tall",
    "kind": "prop",
    "file": "props/tree_tall.glb",
-   "tris": 5430,
-   "bytes": 145128,
-   "sha256": "5f78b5b5836ac1da021ccf26b5bfc1cc5d1e78a4ac419d3a2805f853e3db0819",
+   "tris": 9990,
+   "bytes": 258892,
+   "sha256": "a8a11da04e32ad57108d8621771e2ff557f2be3badebcffb0e6cfdc1a2b3e241",
    "parts": [
     "trunk",
     "leaf",
@@ -349,12 +349,71 @@
    ]
   },
   {
+   "id": "garment/collar_polo",
+   "kind": "garment",
+   "file": "garment/collar_polo.glb",
+   "tris": 828,
+   "bytes": 23576,
+   "sha256": "4376b85a75622ca6cd9698ff365074193895788c00cd5f9d4f0c388cf6262ff0",
+   "parts": [
+    "cloth",
+    "trim"
+   ]
+  },
+  {
+   "id": "garment/collar_shirt",
+   "kind": "garment",
+   "file": "garment/collar_shirt.glb",
+   "tris": 778,
+   "bytes": 21868,
+   "sha256": "8cb9415814f77f0b449d9813a88d6d2767a574841d9f4bcbbe9819485fe52a9d",
+   "parts": [
+    "cloth",
+    "trim"
+   ]
+  },
+  {
+   "id": "garment/lapel",
+   "kind": "garment",
+   "file": "garment/lapel.glb",
+   "tris": 192,
+   "bytes": 6716,
+   "sha256": "b6f584cc239ea357899dbe2e91bf115d2506801c198ccae219a4d54fe9582d43",
+   "parts": [
+    "cloth"
+   ]
+  },
+  {
+   "id": "garment/pocket_kanga",
+   "kind": "garment",
+   "file": "garment/pocket_kanga.glb",
+   "tris": 328,
+   "bytes": 11604,
+   "sha256": "11f56522c7a5432b363ff0bf72cf9f044f7ed37d5d7ef82607a13362225a402d",
+   "parts": [
+    "cloth",
+    "trim"
+   ]
+  },
+  {
+   "id": "garment/pocket_patch",
+   "kind": "garment",
+   "file": "garment/pocket_patch.glb",
+   "tris": 178,
+   "bytes": 7904,
+   "sha256": "4243a3375f0969ab67b8d5a79435ba3e80db8999773970dda03bd3b9664f5d7c",
+   "parts": [
+    "cloth",
+    "trim"
+   ]
+  },
+  {
    "id": "buildings/house",
    "kind": "building",
    "file": "buildings/house.glb",
-   "tris": 17622,
-   "bytes": 498404,
-   "sha256": "85e5130af9c647ef7d41f98cb123c785a38c8121d5714b79442b29cbdd7c843b",
+   "tris": 17598,
+   "bytes": 497612,
+   "sha256": "aa7ec8df0d782f0b036c29d1f05a8f47d6ad92f8e969c59d2d8c1cf2b5fedf39",
    "parts": [
     "wall",
     "trim",

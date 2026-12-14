@@ -98,7 +98,7 @@ function compact(o) {
   if (o.roofL) loft(P.body, o.roofL.map(([z, a, b, w]) => ({ z, hw: hw * w, y0: a, y1: b })), { n: 22, p: 3.4, dz: 0.2, endR: [0.25, 0.22], shade: (y, r_, a) => 0.82 + 0.18 * Math.max(0, Math.sin(a)) });
   [-1, 1].forEach((s) => {
     (o.pillars || []).forEach(([a, b, rad]) => tube(P.body, a.map((q, i) => V(s * q[0], q[1], q[2])).concat(b ? [] : []), rad, [0.9, 0.9, 0.9], 7));
-    if (o.sideGlass) { const g = o.sideGlass; loft(P.glass, [{ z: g[0], hw: 0.05, cx: s * (hw - 0.16), y0: g[2], y1: g[3] }, { z: g[1], hw: 0.05, cx: s * (hw - 0.16), y0: g[2], y1: g[3] }], { n: 14, p: 3.2, dz: 0.3, endR: [0.12, 0.12] }); }
+    if (o.sideGlass) { const g = o.sideGlass; loft(P.glass, [{ z: g[0], hw: 0.05, cx: s * (hw - 0.02), y0: g[2], y1: g[3] }, { z: g[1], hw: 0.05, cx: s * (hw - 0.02), y0: g[2], y1: g[3] }], { n: 14, p: 3.2, dz: 0.3, endR: [0.12, 0.12] }); }
     ball(P.lamp, V(s * o.lampX, o.lampY, L - 0.12), [0.15, 0.15, 0.09], { nu: 12, nv: 8 }); ring(P.trim, V(s * o.lampX, o.lampY, L - 0.08), 0.17, 0.03, 'z');
     ball(P.tail, V(s * (hw - 0.3), o.tailY, -L + 0.04), [0.19, 0.1, 0.06], { nu: 10, nv: 6 });
     ball(P.trim, V(s * (hw + 0.012), o.handleY, o.handleZ), [0.03, 0.04, 0.14], { nu: 8, nv: 5 });
@@ -122,8 +122,8 @@ export function hatchback() {
 export function van() {
   return compact({ L: 4.8, W: 2.1, r: 0.46, ww: 0.3, wz: [1.55, -1.5], roof: 2.9, belt: 1.7, p: 5,
     body: [[-2.4, 2.45, 0.98], [-2.0, 2.78], [1.0, 2.8], [1.7, 2.5], [2.4, 1.78, 0.94]],
-    glass: [[2.2, 1.7, 2.62, 0.8], [1.6, 1.7, 2.55, 0.9], [0.9, 1.7, 2.55, 0.9]],
-    sideGlass: [0.9, 2.1, 1.8, 2.3],
-    lampX: 0.7, lampY: 0.95, tailY: 1.15, handleY: 1.5, handleZ: 0.6, mirrorY: 2.0, mirrorZ: 1.7, seams: [0.9, -1.2] });
+    glass: [[2.1, 2.0, 2.1, 0.78], [2.0, 2.1, 2.22, 0.84], [1.9, 2.22, 2.32, 0.86], [1.76, 2.4, 2.5, 0.88], [1.64, 2.5, 2.58, 0.88]],
+    sideGlass: [0.45, 1.5, 1.8, 2.3],
+    lampX: 0.7, lampY: 0.95, tailY: 1.15, handleY: 1.5, handleZ: 0.6, mirrorY: 1.95, mirrorZ: 1.95, seams: [0.9, -1.2] });
 }
 export const VEHICLES = { pickup, foodtruck: foodTruck, hatchback, van };

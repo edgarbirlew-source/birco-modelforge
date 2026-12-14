@@ -1,0 +1,9 @@
+{
+ "id": "garment/lapel",
+ "job": "MF-UCATE-20261213-RIG",
+ "generator": "modelforge-lifeucate-kit 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "sha256": "b6f584cc239ea357899dbe2e91bf115d2506801c198ccae219a4d54fe9582d43",
+ "tris": 192
+}

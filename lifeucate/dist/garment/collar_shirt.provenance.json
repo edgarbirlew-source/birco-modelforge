@@ -1,0 +1,9 @@
+{
+ "id": "garment/collar_shirt",
+ "job": "MF-UCATE-20261213-RIG",
+ "generator": "modelforge-lifeucate-kit 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "sha256": "8cb9415814f77f0b449d9813a88d6d2767a574841d9f4bcbbe9819485fe52a9d",
+ "tris": 778
+}

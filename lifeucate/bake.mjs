@@ -8,6 +8,7 @@ import { PROPS } from './kit/props.mjs';
 import { hand } from './kit/hand.mjs';
 import { TOWN } from './kit/town.mjs';
 import { BUILDINGS } from './kit/house.mjs';
+import { GARMENTS } from './kit/garment.mjs';
 export const GENERATOR = 'modelforge-lifeucate-kit 1.0.0';
 const out = process.argv[2] || path.join(path.dirname(new URL(import.meta.url).pathname), 'dist'); fs.mkdirSync(out, { recursive: true });
 const manifest = { generator: GENERATOR, spec: 'docs/MODELFORGE-SPEC.md (birco-lifeucate)', assets: [] };
@@ -37,5 +38,6 @@ emit('body/hand', 'body', 'body__hand', hand(), clothMat, { slot: 'hand', frame:
 Object.entries(PROPS).forEach(([id, fn]) => { const parts = fn(), keep = {}; Object.entries(parts).forEach(([k, b]) => { if (b.tris > 0) keep[k] = b; }); emitMulti('props/' + id, 'prop', keep, Object.keys(keep).map((r) => pbr(r, [1, 1, 1], r === 'iron' ? 0.4 : 0.7, 0)), { frame: 'unit prop frame, see kit/props.mjs; roles tinted in game', socket: 'none' }); });
 const keepRoles = (parts) => { const keep = {}; Object.entries(parts).forEach(([k, x]) => { if (x.tris > 0) keep[k] = x; }); return keep; };
 Object.entries(TOWN).forEach(([id, fn]) => { const keep = keepRoles(fn()); emitMulti('props/' + id, 'prop', keep, Object.keys(keep).map((r) => pbr(r, [1, 1, 1], r === 'iron' || r === 'glass' ? 0.4 : 0.8, 0)), { frame: 'ground origin, +Z front, game metres (see kit/town.mjs); roles tinted in game', socket: 'none' }); });
+Object.entries(GARMENTS).forEach(([id, fn]) => { const keep = keepRoles(fn()); emitMulti('garment/' + id, 'garment', keep, Object.keys(keep).map((r) => pbr(r, [1, 1, 1], 0.85, 0)), { frame: 'collars in neck-radius units, lapels and pockets in head-radius units, +Z outward; see kit/garment.mjs', socket: 'none' }); });
 Object.entries(BUILDINGS).forEach(([id, fn]) => { const keep = keepRoles(fn()); emitMulti('buildings/' + id, 'building', keep, Object.keys(keep).map((r) => pbr(r, [1, 1, 1], r === 'glass' ? 0.2 : 0.8, 0)), { frame: 'ground origin at footprint centre, +Z front, game metres (see kit/house.mjs); roles tinted in game', socket: 'none' }); });
 fs.writeFileSync(path.join(out, 'manifest.json'), JSON.stringify(manifest, null, 1));

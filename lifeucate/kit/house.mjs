@@ -83,7 +83,7 @@ export function house() {
   [1, -1].forEach((s) => roofPlane(P.roof, V(-xo, ye, s * (hd + ovm)), V(xo, ye, s * (hd + ovm)), V(-xo, EAVE + RISE, 0), V(xo, EAVE + RISE, 0), { rows: 10, tab: 0.55, seed: s * 3, below: V(0, EAVE, 0), up: V(0, 1, 0) }));
   tube(P.roof, [V(-xo - 0.02, EAVE + RISE + 0.04, 0), V(xo + 0.02, EAVE + RISE + 0.04, 0)], 0.1, [0.8, 0.8, 0.8], 6);
   // fascia along the main eaves and barge boards up the gable ends
-  [1, -1].forEach((s) => { bbox(P.trim, V(0, ye - 0.1, s * (hd + ovm)), [W + 1.04, 0.2, 0.08], 0.02, white, { lo: true }); [1, -1].forEach((e) => tube(P.trim, [V(e * (xo + 0.03), ye - 0.1, s * (hd + ovm)), V(e * (xo + 0.03), EAVE + RISE - 0.02, 0)], 0.075, white, 4)); });
+  [1, -1].forEach((s) => { bbox(P.trim, V(0, ye - 0.1, s * (hd + ovm)), [W + 1.04, 0.2, 0.08], 0.02, white, { lo: true }); [1, -1].forEach((e) => s > 0 && tube(P.trim, [V(e * (xo + 0.03), ye - 0.1, s * (hd + ovm)), V(e * (xo + 0.03), EAVE + RISE - 0.02, 0)], 0.075, white, 4)); });
   // cross gable roof over the door
   const zf = hd + ov, zb = 0.4, ye2 = EAVE - ov * sl, xe = a + ov;
   [1, -1].forEach((s) => roofPlane(P.roof, V(s * xe, ye2, zf), V(s * xe, ye2, zb), V(0, EAVE + RG, zf), V(0, EAVE + RG, zb), { rows: 6, tab: 0.55, seed: 9 + s, below: V(0, EAVE, 1.5), up: V(0, 1, 0) }));

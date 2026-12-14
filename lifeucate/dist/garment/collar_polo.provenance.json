@@ -1,0 +1,9 @@
+{
+ "id": "garment/collar_polo",
+ "job": "MF-UCATE-20261213-RIG",
+ "generator": "modelforge-lifeucate-kit 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "sha256": "4376b85a75622ca6cd9698ff365074193895788c00cd5f9d4f0c388cf6262ff0",
+ "tris": 828
+}
