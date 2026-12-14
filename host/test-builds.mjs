@@ -210,6 +210,18 @@ try {
   res = await fetch(base + '/api/builds/retry?id=' + id2, { method: 'POST', headers: H }); d = await res.json();
   assert.equal(res.status, 200); assert.equal(d.job.status, 'queued');
   d = await (await fetch(base + '/api/inbox/builds' + K)).json(); assert.equal(d.builds[0].attempt, 2, 'retry is a new paid attempt');
+  // no GPU free (2026-12-14): back in the queue with a count, failed after 6 hourly tries, a retry starts the count again
+  const st2 = body => fetch(base + '/api/inbox/builds/status' + K, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: id2, ...body }) });
+  await st2({ status: 'queued', nogpu: true });
+  let j2 = (await (await fetch(base + '/api/builds', { headers: { cookie } })).json()).builds.find(b => b.id === id2);
+  assert.equal(j2.status, 'queued'); assert.equal(j2.nogpu, 1); assert.match(j2.step, /No GPU was free.*try 2 of 6/); assert.ok(j2.started);
+  for (let i = 0; i < 5; i++) await st2({ status: 'queued', nogpu: true });
+  j2 = (await (await fetch(base + '/api/builds', { headers: { cookie } })).json()).builds.find(b => b.id === id2);
+  assert.equal(j2.status, 'failed'); assert.match(j2.error, /No GPU was free on RunPod after 6 tries/);
+  await fetch(base + '/api/builds/retry?id=' + id2, { method: 'POST', headers: H });
+  j2 = (await (await fetch(base + '/api/builds', { headers: { cookie } })).json()).builds.find(b => b.id === id2);
+  assert.equal(j2.status, 'queued'); assert.equal(j2.nogpu, 0);
+  console.log('ok no GPU free: requeued hourly with a count, failed after 6, retry starts again');
   res = await fetch(base + '/api/inbox/builds/create' + K, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ instruction: 'make a bison', match: 'buffalo' }) });
   d = await res.json(); assert.equal(res.status, 200); assert.equal(d.job.images.length, 2, 'builder queues from uploads whose note matches');
   // photos the owner sent in chat: the builder hands them over, they become uploads, and the build uses them

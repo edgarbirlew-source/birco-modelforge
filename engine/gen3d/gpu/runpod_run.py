@@ -11,7 +11,8 @@ API = 'https://rest.runpod.io/v1'
 KEY = os.environ.get('RUNPOD_API_KEY', '').strip()   # a pasted secret can carry a newline or spaces
 IMAGE = 'runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04'
 GPUS = ['NVIDIA GeForce RTX 3090', 'NVIDIA RTX A5000', 'NVIDIA RTX 4000 Ada Generation', 'NVIDIA RTX A4500', 'NVIDIA L4',
-        'NVIDIA GeForce RTX 4090', 'NVIDIA RTX A6000', 'NVIDIA A40', 'NVIDIA L40S']   # cheapest first; all >= 20 GB (shape + texture needs ~16 GB)
+        'NVIDIA GeForce RTX 4090', 'NVIDIA RTX A6000', 'NVIDIA A40', 'NVIDIA L40S',
+        'NVIDIA RTX 6000 Ada Generation', 'NVIDIA L40']   # cheapest first; all >= 20 GB (shape + texture needs ~16 GB); the last two added 2026-12-14 (no GPU free after 6 tries)
 # TRELLIS.2 needs at least 24 GB and runs its 1536 cascade comfortably in 48 GB; 48 GB cards first, then 80 GB
 GPUS_LARGE = ['NVIDIA A40', 'NVIDIA RTX A6000', 'NVIDIA L40S', 'NVIDIA RTX 6000 Ada Generation', 'NVIDIA L40',
               'NVIDIA A100 80GB PCIe']   # all priced under the per-job guard ($2 over 90 min)
@@ -160,7 +161,8 @@ def run(jid, d, cloud=None):
         # GPUs come and go: try secure then community cloud, three rounds a minute apart
         clouds = [body['cloudType']] + [c for c in ('COMMUNITY', 'SECURE') if c != body['cloudType']]
         tries = []
-        for rnd in range(12 if job.get('model') == 'gs2d' else 3):
+        # 2026-12-14: 3 rounds (about 3 minutes) gave up on Edgar's build; now about 15 minutes, waiting longer each round
+        for rnd in range(12 if job.get('model') == 'gs2d' else 8):
             for c in clouds:
                 body['cloudType'] = c
                 try:
@@ -175,7 +177,7 @@ def run(jid, d, cloud=None):
             if job.get('model') != 'gs2d':   # gs2d compiles CUDA code: a machine with an old driver fails ('CUDA unknown error')
                 body.pop('allowedCudaVersions', None)
             body['containerDiskInGb'] = min(body['containerDiskInGb'], 40)
-            time.sleep(60)
+            time.sleep(60 if job.get('model') == 'gs2d' else min(150, 60 + 30 * rnd))
         meta['create_tries'] = tries
         if not pod:
             raise RuntimeError('no GPU available after %d tries' % len(tries))
