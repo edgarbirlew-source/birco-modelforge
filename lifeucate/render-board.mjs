@@ -104,7 +104,7 @@ for (const a of list) {
     ], { stdio: 'ignore' });
     const started = Date.now();
     const timer = setInterval(() => {
-      if (fs.existsSync(shot) && fs.statSync(shot).size > 1000 && Date.now() - started > 3500) {
+      if (fs.existsSync(shot) && fs.statSync(shot).size > 1000 && Date.now() - started > 7000) {
         clearInterval(timer);
         setTimeout(() => { try { p.kill('SIGKILL'); } catch { /* already gone */ } resolve(); }, 400);
       } else if (Date.now() - started > 25000) {

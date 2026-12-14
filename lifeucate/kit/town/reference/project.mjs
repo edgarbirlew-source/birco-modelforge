@@ -34,7 +34,7 @@ export function bakeProjection(mesh, views, cameras, opt = {}) {
   const size = opt.size ?? 64;
   const bias = opt.depthBias ?? 0.05;
   const tol = opt.backgroundTolerance ?? 8;
-  const rgb = Buffer.alloc(size * size * 3, 0);
+  const rgb = opt.rgb || Buffer.alloc(size * size * 3, 0);
   const covered = new Uint8Array(size * size);
   const zbuf = {};
   for (const name of Object.keys(views)) {

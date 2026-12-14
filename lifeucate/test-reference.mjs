@@ -3,7 +3,8 @@ import { encodePNG, decodePNG } from './kit/town/png.mjs';
 import {
   viewCamera, calibrateViews, projectPoint,
   splitSheet, alignViews,
-  viewMasks, fitAxisScale,
+  viewMasks, fitAxisScale, fitConstrained, extentsOf,
+  loadDimensionSpec, partBox, camerasForSpec, roofRise,
   bakeProjection, transferLod,
 } from './kit/town/reference/index.mjs';
 
@@ -124,6 +125,43 @@ const lod = transferLod(cubeMesh([1, 1, 1]), views, cameras, { size: 32 });
 const lx = Math.floor(0.25 * 32), ly = Math.floor(0.25 * 32);
 const li = (ly * 32 + lx) * 3;
 if (Math.abs(lod.rgb[li] - frontCol[0]) > 2) fail('lod transfer drifted');
+
+const dim = loadDimensionSpec({
+  id: 'box', units: 'm', up: 'Y', forward: '+Z', origin: 'ground-center',
+  size: { length: 4, width: 2, height: 1 },
+  parts: [
+    { id: 'door', position: [0, 0.5, 2], size: { width: 0.9, height: 1, length: 0.05 } },
+    { id: 'wheel', position: [0.8, 0.3, 1], size: { diameter: 0.6 } },
+    { id: 'roof', pitch: 0 },
+  ],
+});
+const door = partBox(dim, 'door');
+near(door.center[2], 2, 1e-6, 'door is on the front');
+near(door.size.height, 1, 1e-6, 'door height');
+const wheel = partBox(dim, 'wheel');
+near(wheel.size.width, 0.6, 1e-6, 'wheel diameter');
+near(roofRise(dim), 0, 1e-6, 'flat roof');
+const dimCams = camerasForSpec(dim);
+if (dimCams.front.halfExtent < dim.size.width / 2) fail('front camera is smaller than the width');
+if (dimCams.side.halfExtent < dim.size.length / 2) fail('side camera is smaller than the length');
+near(dimCams.threeQuarter.azimuth, 45, 0, 'spec three-quarter stays at 45');
+const seated = fitConstrained(cubeMesh([1, 1, 1]), dim, viewMasks(scaleToSized(dim), dimCams, 48, 48), dimCams, { width: 48, height: 48, slack: 0.02, samples: 3 });
+const got = extentsOf(seated.mesh).size;
+near(got[0], dim.size.width, 0.05, 'constrained width');
+near(got[1], dim.size.height, 0.05, 'constrained height');
+near(got[2], dim.size.length, 0.05, 'constrained length');
+if (got[0] > dim.size.width * 1.021) fail('fit left the spec width');
+
+function scaleToSized(spec) {
+  const mesh = cubeMesh([1, 1, 1]);
+  const p = mesh.positions;
+  for (let i = 0; i < p.length; i += 3) {
+    p[i] *= spec.size.width;
+    p[i + 1] = (p[i + 1] + 0.5) * spec.size.height;
+    p[i + 2] *= spec.size.length;
+  }
+  return mesh;
+}
 
 console.log('reference views ok');
 console.log('  three-quarter azimuth', q.azimuth, 'elevation', q.elevation);
