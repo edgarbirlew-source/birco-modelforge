@@ -12,6 +12,10 @@
 - tree 1,568; tree_tall 1,568; hedge 330; bench 516; hydrant 408; lamp 352 (tip 3.2 m); bin 384; mailbox 444; planter 360.
 - Motor vehicles are under 6,000 triangles. The house is under 18,000. `node lifeucate/check-town.mjs` enforces the spec budgets.
 
+## Reference views
+- The town models are no longer being pushed forward as hand-built boxes. The next build fits each mesh to front, 45° three-quarter, side and back views of the approved board, then projects those paints into the shared atlas. The tools are `lifeucate/kit/town/reference/` and `node lifeucate/test-reference.mjs`.
+- The view sheets are not here yet. #726, #727 and #729 stay unmerged. #724 on main is the previous bake and will be superseded when a fitted model merges. The art gate is not claimed passed.
+
 ## ModelForge gained
 - Beveled-box and wall-opening builders, a shared PBR atlas, low-poly GLB export with triangle and size checks, and `lifeucate/render-board.mjs` to frame a model beside the style board.
 
