@@ -1,0 +1,1 @@
+{"job":"20261214T210458Z-df4d72","route":"replicate","model":"hyper3d/rodin","tier":"Gen-2","quality":"high","material":"PBR","tapose":true,"views":4,"est_usd":0.8,"character":"Milo","note":"One run, owner approved 2026-12-14 (cap $2.00 for the effort). Ran in-app through /api/gen/jobs by the parent agent. Raw output 10,398,204 bytes, 92,722 tris, one 2048 texture."}
