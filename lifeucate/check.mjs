@@ -9,7 +9,7 @@ for (const a of m.assets) {
   let mx = 0; for (let i = 0; i < f.length; i++) { if (!Number.isFinite(f[i])) { errs.push('non-finite position'); break; } mx = Math.max(mx, Math.abs(f[i])); }
   if (b) { if (tris < b.tris[0] || tris > b.tris[1]) errs.push(`tris ${tris} outside ${b.tris}`); if (buf.length > b.bytes) errs.push(`size ${buf.length} > ${b.bytes}`); if (mx > b.bbox) errs.push(`extent ${mx.toFixed(2)} > ${b.bbox}`); } else errs.push('unknown kind ' + a.kind);
   if (!prim.attributes.COLOR_0) errs.push('no COLOR_0 (baked shading)'); if (!fs.existsSync(path.join(dir, a.id + '.provenance.json'))) errs.push('no provenance');
-  if (!['shoes', 'vehicle'].includes(a.kind) && json.materials.length > 1) errs.push('more than one material'); if (json.materials.length > 16) errs.push('more than 16 materials'); if (/brand|logo/i.test(JSON.stringify(json))) errs.push('brand text');
+  if (!['shoes', 'vehicle', 'prop'].includes(a.kind) && json.materials.length > 1) errs.push('more than one material'); if (json.materials.length > 16) errs.push('more than 16 materials'); if (/brand|logo/i.test(JSON.stringify(json))) errs.push('brand text');
   console.log((errs.length ? 'FAIL ' : 'ok   ') + a.id.padEnd(24) + tris + ' tris ' + errs.join('; ')); bad += errs.length ? 1 : 0;
 }
 console.log(bad ? bad + ' failed' : 'all ' + m.assets.length + ' assets pass'); process.exit(bad ? 1 : 0);

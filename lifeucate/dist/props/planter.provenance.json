@@ -1,0 +1,9 @@
+{
+ "id": "props/planter",
+ "job": "MF-UCATE-20261213-RIG",
+ "generator": "modelforge-lifeucate-kit 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "sha256": "a0a945996a791acf2863cde14fcf46574c42dc4b138465ef7f9d945a2b97142f",
+ "tris": 4366
+}

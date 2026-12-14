@@ -1,0 +1,9 @@
+{
+ "id": "vehicles/hatchback",
+ "job": "MF-UCATE-20261213-RIG",
+ "generator": "modelforge-lifeucate-kit 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "sha256": "035a5719ce1d336f4ee6496f3e4f0efc6f2d6dbf9be6c748658733cb1eb3557e",
+ "tris": 9864
+}

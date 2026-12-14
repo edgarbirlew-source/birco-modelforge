@@ -86,4 +86,44 @@ export function foodTruck() {
   [-1, 1].forEach((s) => wz.forEach((z) => arch(P, s, hw, r, z, ra, 0.1)));
   return P;
 }
-export const VEHICLES = { pickup, foodtruck: foodTruck };
+
+/* Compact cars from one parametric recipe: hatchback and boxy-friendly van. */
+function compact(o) {
+  const P = roles(ROLES), hw = o.W / 2, r = o.r, ra = r * 1.3, L = o.L / 2 - 0.02, wz = o.wz, wx = hw - o.ww / 2 + 0.04;
+  const cut = archCut(wz.map((z) => [z, r]), () => ra - 0.01, hw);
+  const y0 = r * 0.95;
+  loft(P.body, o.body.map(([z, h1, w]) => ({ z, hw: hw * (w || 1), y0, y1: h1 })), { n: 24, p: o.p || 4.4, dz: 0.2, endR: [0.35, 0.3], cut, shade: bodyShade(y0, o.roof) });
+  loft(P.accent, [{ z: -L, hw: hw + 0.008, y0: y0 - 0.14, y1: y0 + 0.28 }, { z: L, hw: hw + 0.008, y0: y0 - 0.14, y1: y0 + 0.28 }], { n: 14, p: 5, dz: 0.2, endR: [0.3, 0.3], cut, shade: bodyShade(y0 - 0.14, y0 + 0.28) });
+  loft(P.glass, o.glass.map(([z, a, b, w]) => ({ z, hw: hw * w, y0: a, y1: b })), { n: 20, p: 4, dz: 0.2, endR: [0.16, 0.12] });
+  if (o.roofL) loft(P.body, o.roofL.map(([z, a, b, w]) => ({ z, hw: hw * w, y0: a, y1: b })), { n: 22, p: 3.4, dz: 0.2, endR: [0.25, 0.22], shade: (y, r_, a) => 0.82 + 0.18 * Math.max(0, Math.sin(a)) });
+  [-1, 1].forEach((s) => {
+    (o.pillars || []).forEach(([a, b, rad]) => tube(P.body, a.map((q, i) => V(s * q[0], q[1], q[2])).concat(b ? [] : []), rad, [0.9, 0.9, 0.9], 7));
+    if (o.sideGlass) { const g = o.sideGlass; loft(P.glass, [{ z: g[0], hw: 0.05, cx: s * (hw - 0.16), y0: g[2], y1: g[3] }, { z: g[1], hw: 0.05, cx: s * (hw - 0.16), y0: g[2], y1: g[3] }], { n: 14, p: 3.2, dz: 0.3, endR: [0.12, 0.12] }); }
+    ball(P.lamp, V(s * o.lampX, o.lampY, L - 0.12), [0.15, 0.15, 0.09], { nu: 12, nv: 8 }); ring(P.trim, V(s * o.lampX, o.lampY, L - 0.08), 0.17, 0.03, 'z');
+    ball(P.tail, V(s * (hw - 0.3), o.tailY, -L + 0.04), [0.19, 0.1, 0.06], { nu: 10, nv: 6 });
+    ball(P.trim, V(s * (hw + 0.012), o.handleY, o.handleZ), [0.03, 0.04, 0.14], { nu: 8, nv: 5 });
+    tube(P.dark, [V(s * (hw - 0.05), o.mirrorY, o.mirrorZ), V(s * (hw + 0.1), o.mirrorY + 0.04, o.mirrorZ - 0.02)], 0.022, [0.5, 0.5, 0.55], 5); ball(P.body, V(s * (hw + 0.13), o.mirrorY + 0.05, o.mirrorZ - 0.03), [0.05, 0.12, 0.09], { nu: 10, nv: 6 });
+    o.seams.forEach((z) => sdl(P.dark, [s * (hw + 0.004), y0 + 0.2, z], [s * (hw + 0.004), o.belt - 0.02, z], 0.011, [0.5, 0.5, 0.55]));
+  });
+  xloft(P.trim, o.W + 0.04, 0.14, y0 - 0.12, y0 + 0.2, L - 0.02); xloft(P.trim, o.W + 0.04, 0.14, y0 - 0.12, y0 + 0.2, -L + 0.02);
+  xloft(P.dark, o.W * 0.5, 0.04, o.lampY - 0.3, o.lampY - 0.2, L - 0.04, 0, { p: 3 });
+  mountWheels(P, [[wx, wz[0]], [-wx, wz[0]], [wx, wz[1]], [-wx, wz[1]]], r, o.ww, hw);
+  [-1, 1].forEach((s) => wz.forEach((z) => arch(P, s, hw, r, z, ra, 0.08)));
+  return P;
+}
+export function hatchback() {
+  return compact({ L: 3.7, W: 1.8, r: 0.42, ww: 0.26, wz: [1.15, -1.15], roof: 1.8, belt: 1.05, p: 4.2,
+    body: [[-1.85, 1.08, 0.97], [-1.5, 1.12], [-0.4, 1.1], [0.6, 1.1], [1.2, 1.0], [1.85, 0.9, 0.96]],
+    glass: [[0.6, 1.0, 1.36, 0.84], [0.2, 1.0, 1.78, 0.86], [-1.0, 1.0, 1.78, 0.86], [-1.6, 1.0, 1.5, 0.8]],
+    roofL: [[0.3, 1.66, 1.82, 0.88], [-0.2, 1.7, 1.86, 0.92], [-1.1, 1.7, 1.86, 0.92], [-1.68, 1.5, 1.66, 0.84]],
+    pillars: [[[[0.74, 1.02, 0.6], [0.78, 1.34, 0.34], [0.79, 1.64, 0.1]], null, 0.055], [[[0.8, 1.02, -0.5], [0.82, 1.4, -0.5], [0.82, 1.7, -0.5]], null, 0.045], [[[0.72, 1.02, -1.45], [0.76, 1.34, -1.4], [0.78, 1.56, -1.3]], null, 0.07]],
+    lampX: 0.6, lampY: 0.84, tailY: 0.9, handleY: 1.0, handleZ: 0.0, mirrorY: 1.2, mirrorZ: 0.55, seams: [0.45, -0.5] });
+}
+export function van() {
+  return compact({ L: 4.8, W: 2.1, r: 0.46, ww: 0.3, wz: [1.55, -1.5], roof: 2.9, belt: 1.7, p: 5,
+    body: [[-2.4, 2.45, 0.98], [-2.0, 2.78], [1.0, 2.8], [1.7, 2.5], [2.4, 1.78, 0.94]],
+    glass: [[2.2, 1.7, 2.62, 0.8], [1.6, 1.7, 2.55, 0.9], [0.9, 1.7, 2.55, 0.9]],
+    sideGlass: [0.9, 2.1, 1.8, 2.3],
+    lampX: 0.7, lampY: 0.95, tailY: 1.15, handleY: 1.5, handleZ: 0.6, mirrorY: 2.0, mirrorZ: 1.7, seams: [0.9, -1.2] });
+}
+export const VEHICLES = { pickup, foodtruck: foodTruck, hatchback, van };

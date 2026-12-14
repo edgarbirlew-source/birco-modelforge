@@ -166,6 +166,115 @@
     "pink",
     "pink2"
    ]
+  },
+  {
+   "id": "vehicles/hatchback",
+   "kind": "vehicle",
+   "file": "vehicles/hatchback.glb",
+   "tris": 9864,
+   "bytes": 274284,
+   "sha256": "035a5719ce1d336f4ee6496f3e4f0efc6f2d6dbf9be6c748658733cb1eb3557e",
+   "parts": [
+    "body",
+    "accent",
+    "trim",
+    "dark",
+    "glass",
+    "tire",
+    "rim",
+    "lamp",
+    "tail"
+   ]
+  },
+  {
+   "id": "vehicles/van",
+   "kind": "vehicle",
+   "file": "vehicles/van.glb",
+   "tris": 9982,
+   "bytes": 273744,
+   "sha256": "e03a7aab57a25640f85600eb20799ca6dd1fd878e10ebe10bb7facfbb2d65b93",
+   "parts": [
+    "body",
+    "accent",
+    "trim",
+    "dark",
+    "glass",
+    "tire",
+    "rim",
+    "lamp",
+    "tail"
+   ]
+  },
+  {
+   "id": "props/awning",
+   "kind": "prop",
+   "file": "props/awning.glb",
+   "tris": 1700,
+   "bytes": 53388,
+   "sha256": "984e6afe78f549c3dc3c2edcf620b98124d27216bd6310a5bd274cc7cdb8fe56",
+   "parts": [
+    "awning",
+    "awning2",
+    "iron"
+   ]
+  },
+  {
+   "id": "props/planter",
+   "kind": "prop",
+   "file": "props/planter.glb",
+   "tris": 4366,
+   "bytes": 130100,
+   "sha256": "a0a945996a791acf2863cde14fcf46574c42dc4b138465ef7f9d945a2b97142f",
+   "parts": [
+    "pot",
+    "soil",
+    "leaf",
+    "bloom",
+    "bloom2",
+    "bloom3",
+    "gold",
+    "trim"
+   ]
+  },
+  {
+   "id": "props/shopsign",
+   "kind": "prop",
+   "file": "props/shopsign.glb",
+   "tris": 1799,
+   "bytes": 48980,
+   "sha256": "4f7bc2999801da94558c9f371f48d413122f6e83e18cfeb3228f0f2f992a63df",
+   "parts": [
+    "iron",
+    "wood",
+    "gold",
+    "board"
+   ]
+  },
+  {
+   "id": "props/signboard",
+   "kind": "prop",
+   "file": "props/signboard.glb",
+   "tris": 720,
+   "bytes": 19760,
+   "sha256": "33fea4a6e99434848cd147d90b9f3a84dac91cf527940d5091a30c15f7af7062",
+   "parts": [
+    "wood",
+    "board"
+   ]
+  },
+  {
+   "id": "props/cupcake",
+   "kind": "prop",
+   "file": "props/cupcake.glb",
+   "tris": 912,
+   "bytes": 29024,
+   "sha256": "3164aed4c3c386ccadce3002d6ee126b3aa2559dd24701c36424107855c3fbaf",
+   "parts": [
+    "leaf",
+    "gold",
+    "pink",
+    "tail"
+   ]
   }
  ]
 }

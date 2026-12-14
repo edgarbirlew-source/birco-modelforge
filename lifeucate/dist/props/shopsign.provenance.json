@@ -1,0 +1,9 @@
+{
+ "id": "props/shopsign",
+ "job": "MF-UCATE-20261213-RIG",
+ "generator": "modelforge-lifeucate-kit 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "sha256": "4f7bc2999801da94558c9f371f48d413122f6e83e18cfeb3228f0f2f992a63df",
+ "tris": 1799
+}
