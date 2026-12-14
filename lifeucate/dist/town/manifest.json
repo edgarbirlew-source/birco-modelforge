@@ -1,0 +1,340 @@
+{
+ "generator": "modelforge-town-kit 2.0.0",
+ "spec": "docs/MODELFORGE-SPEC.md (birco-lifeucate)",
+ "commit": "67036090ecf5b50fe491245294d587d5d89f05a6",
+ "atlas": "atlas/town-atlas.png",
+ "textures": [
+  "brick",
+  "shingle",
+  "clapboard",
+  "paver",
+  "plank",
+  "grass"
+ ],
+ "assets": [
+  {
+   "id": "pickup",
+   "kind": "vehicle",
+   "job": "MF-UCATE-20261213-VEH",
+   "file": "pickup.glb",
+   "tris": 5776,
+   "bytes": 296656,
+   "sha256": "d2c75f4c7c7624fbe6121472d57b1f71cd19748e5a78dad7b150af04fd0fb488",
+   "extras": {
+    "job": "MF-UCATE-20261213-VEH",
+    "atlas": "town-atlas-v1",
+    "size": [
+     5.2,
+     2,
+     1.8
+    ]
+   }
+  },
+  {
+   "id": "hatchback",
+   "kind": "vehicle",
+   "job": "MF-UCATE-20261213-VEH",
+   "file": "hatchback.glb",
+   "tris": 5284,
+   "bytes": 279968,
+   "sha256": "a3c624b4432c626233194c389b6acb8e0617a87f2ad2f6b1f99a1db55c3aa524",
+   "extras": {
+    "job": "MF-UCATE-20261213-VEH",
+    "atlas": "town-atlas-v1",
+    "size": [
+     4,
+     1.8,
+     1.5
+    ]
+   }
+  },
+  {
+   "id": "van",
+   "kind": "vehicle",
+   "job": "MF-UCATE-20261213-VEH",
+   "file": "van.glb",
+   "tris": 5308,
+   "bytes": 282228,
+   "sha256": "8b81e16563ccc7870f89f46da465abf3f052fe345ed84f2b543d0c5fc43712a5",
+   "extras": {
+    "job": "MF-UCATE-20261213-VEH",
+    "atlas": "town-atlas-v1",
+    "size": [
+     5.2,
+     2,
+     2.2
+    ]
+   }
+  },
+  {
+   "id": "bus",
+   "kind": "vehicle",
+   "job": "MF-UCATE-20261213-VEH",
+   "file": "bus.glb",
+   "tris": 5152,
+   "bytes": 296936,
+   "sha256": "ae552c7435119199cfc4f263b62149869942d1545b073005fc720e247dbee16b",
+   "extras": {
+    "job": "MF-UCATE-20261213-VEH",
+    "atlas": "town-atlas-v1",
+    "size": [
+     9.5,
+     2.5,
+     3
+    ]
+   }
+  },
+  {
+   "id": "foodTruck",
+   "kind": "vehicle",
+   "job": "MF-UCATE-20261213-VEH",
+   "file": "foodTruck.glb",
+   "tris": 5828,
+   "bytes": 307604,
+   "sha256": "5906acad6bbc2f0adb37ff48c1362fd6b5db75ae256cdd028c29ccfa88230909",
+   "extras": {
+    "job": "MF-UCATE-20261213-VEH",
+    "atlas": "town-atlas-v1",
+    "size": [
+     6,
+     2.2,
+     2.9
+    ]
+   }
+  },
+  {
+   "id": "bike",
+   "kind": "bike",
+   "job": "MF-UCATE-20261213-VEH",
+   "file": "bike.glb",
+   "tris": 1336,
+   "bytes": 145088,
+   "sha256": "6575aabf3510d2089cc12be6988ca511a0748ac3fa57a176114874c619363f42",
+   "extras": {
+    "job": "MF-UCATE-20261213-VEH",
+    "atlas": "town-atlas-v1",
+    "size": [
+     1.8,
+     0.6,
+     1.1
+    ]
+   }
+  },
+  {
+   "id": "house",
+   "kind": "building",
+   "job": "MF-UCATE-20261213-BLDG",
+   "file": "house.glb",
+   "tris": 10998,
+   "bytes": 609452,
+   "sha256": "644ceb8896bd83bb8fa40097345cf666854e60510deb7b18ed34459cee0e629a",
+   "extras": {
+    "job": "MF-UCATE-20261213-BLDG",
+    "atlas": "town-atlas-v1",
+    "origin": "front-centre",
+    "front": "+Z",
+    "footprint": [
+     9.2,
+     6
+    ]
+   }
+  },
+  {
+   "id": "bakery",
+   "kind": "building",
+   "job": "MF-UCATE-20261213-BLDG",
+   "file": "bakery.glb",
+   "tris": 7196,
+   "bytes": 359132,
+   "sha256": "a4876d7950490a37811d51fa2ff55dfda038e8346a367dbd6fc50cc90f11d768",
+   "extras": {
+    "job": "MF-UCATE-20261213-BLDG",
+    "atlas": "town-atlas-v1",
+    "origin": "front-centre",
+    "front": "+Z",
+    "footprint": [
+     10,
+     7
+    ]
+   }
+  },
+  {
+   "id": "shop",
+   "kind": "building",
+   "job": "MF-UCATE-20261213-BLDG",
+   "file": "shop.glb",
+   "tris": 7032,
+   "bytes": 330368,
+   "sha256": "8be41c80191e018068f5e62637ce98cc8d93d0ccb3531dd25bdc2d7283db70b2",
+   "extras": {
+    "job": "MF-UCATE-20261213-BLDG",
+    "atlas": "town-atlas-v1",
+    "origin": "front-centre",
+    "front": "+Z",
+    "footprint": [
+     8,
+     6
+    ]
+   }
+  },
+  {
+   "id": "shop_teal",
+   "kind": "building",
+   "job": "MF-UCATE-20261213-BLDG",
+   "file": "shop_teal.glb",
+   "tris": 7032,
+   "bytes": 330376,
+   "sha256": "4ae546128c7eaea68a46e4823c57b110b9499b2ff96f352b867ad79a56e49af9",
+   "extras": {
+    "job": "MF-UCATE-20261213-BLDG",
+    "atlas": "town-atlas-v1",
+    "origin": "front-centre",
+    "front": "+Z",
+    "footprint": [
+     8,
+     6
+    ]
+   }
+  },
+  {
+   "id": "shop_coral",
+   "kind": "building",
+   "job": "MF-UCATE-20261213-BLDG",
+   "file": "shop_coral.glb",
+   "tris": 7032,
+   "bytes": 330376,
+   "sha256": "3d3afc18fe20dae6eeea52b0549a661136a3f16f61a016c7cab83d7e973283f9",
+   "extras": {
+    "job": "MF-UCATE-20261213-BLDG",
+    "atlas": "town-atlas-v1",
+    "origin": "front-centre",
+    "front": "+Z",
+    "footprint": [
+     8,
+     6
+    ]
+   }
+  },
+  {
+   "id": "tree",
+   "kind": "tree",
+   "job": "MF-UCATE-20261213-BLDG",
+   "file": "tree.glb",
+   "tris": 1568,
+   "bytes": 133688,
+   "sha256": "3ebb6f1e3b4910aae4c13fd75b3f361b9c79f253551a080760775f9fdc576b32",
+   "extras": {
+    "job": "MF-UCATE-20261213-BLDG",
+    "atlas": "town-atlas-v1",
+    "scale": 1
+   }
+  },
+  {
+   "id": "tree_tall",
+   "kind": "tree",
+   "job": "MF-UCATE-20261213-BLDG",
+   "file": "tree_tall.glb",
+   "tris": 1568,
+   "bytes": 133680,
+   "sha256": "1e85d75b2345e3125fbb8fa441d1d6041cef6038f685ca4cec369989560712d1",
+   "extras": {
+    "job": "MF-UCATE-20261213-BLDG",
+    "atlas": "town-atlas-v1",
+    "scale": 1.25
+   }
+  },
+  {
+   "id": "hedge",
+   "kind": "prop",
+   "job": "MF-UCATE-20261213-BLDG",
+   "file": "hedge.glb",
+   "tris": 330,
+   "bytes": 97072,
+   "sha256": "6d41eb31c43aa795a2d4e8c43c322b48c64b2f3fbbb3ad2864a043a33e587072",
+   "extras": {
+    "job": "MF-UCATE-20261213-BLDG",
+    "atlas": "town-atlas-v1"
+   }
+  },
+  {
+   "id": "bench",
+   "kind": "prop",
+   "job": "MF-UCATE-20261213-BLDG",
+   "file": "bench.glb",
+   "tris": 516,
+   "bytes": 105700,
+   "sha256": "aae39490407aec54d3a07651301932811153029d96c2f544df972e6254c07bad",
+   "extras": {
+    "job": "MF-UCATE-20261213-BLDG",
+    "atlas": "town-atlas-v1",
+    "seat": 0.45
+   }
+  },
+  {
+   "id": "hydrant",
+   "kind": "prop",
+   "job": "MF-UCATE-20261213-BLDG",
+   "file": "hydrant.glb",
+   "tris": 408,
+   "bytes": 104984,
+   "sha256": "d565d9fe681bc27c93a870e7576c7db4703e515fde7872f4c40e88da5151b025",
+   "extras": {
+    "job": "MF-UCATE-20261213-BLDG",
+    "atlas": "town-atlas-v1"
+   }
+  },
+  {
+   "id": "lamp",
+   "kind": "prop",
+   "job": "MF-UCATE-20261213-BLDG",
+   "file": "lamp.glb",
+   "tris": 352,
+   "bytes": 102080,
+   "sha256": "be85a7db49f47158931b54ef5dfeb8015c2036f75ed1804cc43ba5b537489fb8",
+   "extras": {
+    "job": "MF-UCATE-20261213-BLDG",
+    "atlas": "town-atlas-v1",
+    "tip": 3.2
+   }
+  },
+  {
+   "id": "bin",
+   "kind": "prop",
+   "job": "MF-UCATE-20261213-BLDG",
+   "file": "bin.glb",
+   "tris": 384,
+   "bytes": 106416,
+   "sha256": "9954694237923c57470fbdea4c7025b0f9f8f5bdfc6b06970b5c46a3ebc43ace",
+   "extras": {
+    "job": "MF-UCATE-20261213-BLDG",
+    "atlas": "town-atlas-v1"
+   }
+  },
+  {
+   "id": "mailbox",
+   "kind": "prop",
+   "job": "MF-UCATE-20261213-BLDG",
+   "file": "mailbox.glb",
+   "tris": 444,
+   "bytes": 101324,
+   "sha256": "8319b19db141dd04d10a2e96fd1e13553a32c868e0a8c6acbbb44e80263cd6e5",
+   "extras": {
+    "job": "MF-UCATE-20261213-BLDG",
+    "atlas": "town-atlas-v1"
+   }
+  },
+  {
+   "id": "planter",
+   "kind": "prop",
+   "job": "MF-UCATE-20261213-BLDG",
+   "file": "planter.glb",
+   "tris": 360,
+   "bytes": 101348,
+   "sha256": "7e56e1cb0854a4f30010f717ef8981ed7c0ef71a7e2774670c51fe998b7aa7c7",
+   "extras": {
+    "job": "MF-UCATE-20261213-BLDG",
+    "atlas": "town-atlas-v1"
+   }
+  }
+ ]
+}

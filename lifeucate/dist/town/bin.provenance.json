@@ -1,0 +1,13 @@
+{
+ "id": "bin",
+ "job": "MF-UCATE-20261213-BLDG",
+ "generator": "modelforge-town-kit 2.0.0",
+ "seed": 20261214,
+ "inputs": [
+  "lifeucate/kit/town/"
+ ],
+ "paid_services": false,
+ "sha256": "9954694237923c57470fbdea4c7025b0f9f8f5bdfc6b06970b5c46a3ebc43ace",
+ "tris": 384,
+ "commit": "67036090ecf5b50fe491245294d587d5d89f05a6"
+}

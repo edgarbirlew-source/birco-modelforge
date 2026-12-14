@@ -1,0 +1,13 @@
+{
+ "id": "van",
+ "job": "MF-UCATE-20261213-VEH",
+ "generator": "modelforge-town-kit 2.0.0",
+ "seed": 20261214,
+ "inputs": [
+  "lifeucate/kit/town/"
+ ],
+ "paid_services": false,
+ "sha256": "8b81e16563ccc7870f89f46da465abf3f052fe345ed84f2b543d0c5fc43712a5",
+ "tris": 5308,
+ "commit": "67036090ecf5b50fe491245294d587d5d89f05a6"
+}
