@@ -20,14 +20,14 @@ const fake = http.createServer(async (req, res) => {
 await new Promise(r => fake.listen(0, '127.0.0.1', r)); const fp = fake.address().port;
 const port = 19100 + Math.floor(Math.random() * 800), base = `http://127.0.0.1:${port}`;
 const srv = spawn(process.execPath, ['server.mjs'], { env: { ...process.env, PORT: String(port), MF_PASSWORD: 'p', MF_GEN_DIR: gen, MF_UPLOAD_DIR: join(gen, 'up'),
-  REPLICATE_API_TOKEN: 'fake-token', MF_REPLICATE_API: `http://127.0.0.1:${fp}`, MF_SPEND_CAP_USD: '3' }, stdio: 'inherit' });
+  REPLICATE_API_TOKEN: 'fake-token', MF_REPLICATE_API: `http://127.0.0.1:${fp}`, MF_SPEND_CAP_USD: '4', MF_EFFORT_CAP_USD: '1' }, stdio: 'inherit' });
 await new Promise(r => setTimeout(r, 600));
 const ok = (c, m) => { if (!c) { console.error('FAIL', m); srv.kill(); fake.close(); process.exit(1); } console.log('ok', m); };
 try {
   let r = await fetch(base + '/login', { method: 'POST', body: 'password=p', headers: { 'content-type': 'application/x-www-form-urlencoded' }, redirect: 'manual' });
   const cookie = r.headers.get('set-cookie').split(';')[0], H = { cookie, 'X-MF': '1', 'Content-Type': 'application/json' };
   let q = await (await fetch(base + '/api/gen/quote', { headers: { cookie } })).json();
-  ok(q.token_set && q.spent === 1.6 && q.cap === 3 && q.allowed, 'quote with key: $1.60 spent of $3.00');
+  ok(q.token_set && q.spent === 1.6 && q.cap === 4 && q.effort_cap === 1 && q.effort_spent === 0 && q.allowed, 'quote with key: $1.60 prior spend of $4.00, effort cap $1.00 with $0 spent since 2026-12-14');
   const jpg = 'data:image/jpeg;base64,' + Buffer.concat([Buffer.from([0xff, 0xd8, 0xff]), Buffer.alloc(300, 7)]).toString('base64');
   r = await fetch(base + '/api/gen/jobs', { method: 'POST', headers: H, body: JSON.stringify({ images: ['data:text/html;base64,PHA+'], kind: 'object', confirm: { est: .8, spent: 1.6 } }) }); ok(r.status === 400, 'non-JPEG refused');
   r = await fetch(base + '/api/gen/jobs', { method: 'POST', headers: H, body: JSON.stringify({ images: [jpg], kind: 'object', confirm: { est: .8, spent: 1.0 } }) }); ok(r.status === 409 && seen.predictions.length === 0, 'stale confirm (spend changed) refused, nothing sent');
@@ -37,7 +37,7 @@ try {
   ok(d.job.name === 'Test car b', 'name cleaned');
   const L = JSON.parse(readFileSync(join(gen, 'spend.json'), 'utf8')); ok(L.runs.length === 1 && L.runs[0].prediction === 'pred1' && L.runs[0].confirmed_on_screen, 'ledger records the run with its prediction');
   r = await fetch(base + '/api/gen/jobs', { method: 'POST', headers: H, body: JSON.stringify({ images: [jpg], kind: 'character', confirm: { est: .8, spent: 2.4 } }) });
-  ok(r.status === 402 && /REFUSED/.test((await r.json()).error) && seen.predictions.length === 1, 'run over the cap refused before anything is sent');
+  ok(r.status === 402 && /REFUSED.*effort cap/.test((await r.json()).error) && seen.predictions.length === 1, 'run over the effort cap refused before anything is sent (overall cap not yet reached; prior runs do not count toward the effort)');
   let jobs; for (let i = 0; i < 6; i++) { await new Promise(r => setTimeout(r, 4200)); jobs = (await (await fetch(base + '/api/gen/jobs', { headers: { cookie } })).json()).jobs; if (jobs[0].status === 'succeeded') break; }
   ok(jobs.length === 1 && jobs[0].status === 'succeeded' && jobs[0].model, 'job finishes and lands in the model list');
   r = await fetch(base + jobs[0].model, { headers: { cookie } }); ok(r.ok && Buffer.from(await r.arrayBuffer()).equals(GLB) && r.headers.get('content-type') === 'model/gltf-binary', 'model file served');
