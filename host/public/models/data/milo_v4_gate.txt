@@ -1,0 +1,200 @@
+charkit gate: PASS  (190/190 checks pass)  model milo.glb
+
+[structure]
+  PASS  triangles                                      11740                  limit 12000
+  PASS  parts                                          26                     limit >= 8
+  PASS  materials / textures                           1 / 1                  limit 1 / 1
+  PASS  every part tagged mf_layer                     26/26                  limit all
+[clean edge]
+  PASS  material alphaMode                             OPAQUE                 limit OPAQUE
+  PASS  atlas has no alpha channel                     RGB                    limit RGB
+[structure]
+  PASS  skinned + clips                                1 skin, 5 clips        limit 1 skin, >= 2 clips
+  PASS  glb_quality_gate (character)                   PASS                   limit PASS
+[uv]
+  PASS  head stretch p95                               1.04                   limit 1.6
+  PASS  head stretch max                               1.22                   limit 3.0
+  PASS  head texel density                             14.0/14.0              limit +-35%, >= 3.5
+  PASS  ear_l stretch p95                              1.11                   limit 1.6
+  PASS  ear_l stretch max                              1.12                   limit 3.0
+  PASS  ear_l texel density                            12.0/12.0              limit +-35%, >= 3.5
+  PASS  ear_r stretch p95                              1.12                   limit 1.6
+  PASS  ear_r stretch max                              1.14                   limit 3.0
+  PASS  ear_r texel density                            12.0/12.0              limit +-35%, >= 3.5
+  PASS  neck stretch p95                               1.0                    limit 1.6
+  PASS  neck stretch max                               1.0                    limit 3.0
+  PASS  neck texel density                             6.0/6.0                limit +-35%, >= 3.5
+  PASS  torso_body stretch p95                         1.05                   limit 1.6
+  PASS  torso_body stretch max                         1.13                   limit 3.0
+  PASS  torso_body texel density                       4.0/4.0                limit +-35%, >= 3.5
+  PASS  arm_l stretch p95                              1.16                   limit 1.6
+  PASS  arm_l stretch max                              1.24                   limit 3.0
+  PASS  arm_l texel density                            7.0/7.0                limit +-35%, >= 3.5
+  PASS  hand_l stretch p95                             1.08                   limit 1.6
+  PASS  hand_l stretch max                             1.14                   limit 3.0
+  PASS  hand_l texel density                           12.0/12.0              limit +-35%, >= 3.5
+  PASS  thumb_l stretch p95                            1.18                   limit 1.6
+  PASS  thumb_l stretch max                            1.21                   limit 3.0
+  PASS  thumb_l texel density                          12.0/12.0              limit +-35%, >= 3.5
+  PASS  sleeve_l stretch p95                           1.14                   limit 1.6
+  PASS  sleeve_l stretch max                           1.23                   limit 3.0
+  PASS  sleeve_l texel density                         9.0/9.0                limit +-35%, >= 3.5
+  PASS  arm_r stretch p95                              1.09                   limit 1.6
+  PASS  arm_r stretch max                              1.28                   limit 3.0
+  PASS  arm_r texel density                            7.0/7.0                limit +-35%, >= 3.5
+  PASS  hand_r stretch p95                             1.08                   limit 1.6
+  PASS  hand_r stretch max                             1.13                   limit 3.0
+  PASS  hand_r texel density                           12.0/12.0              limit +-35%, >= 3.5
+  PASS  thumb_r stretch p95                            1.18                   limit 1.6
+  PASS  thumb_r stretch max                            1.21                   limit 3.0
+  PASS  thumb_r texel density                          12.0/12.0              limit +-35%, >= 3.5
+  PASS  sleeve_r stretch p95                           1.12                   limit 1.6
+  PASS  sleeve_r stretch max                           1.28                   limit 3.0
+  PASS  sleeve_r texel density                         9.0/9.0                limit +-35%, >= 3.5
+  PASS  leg_l stretch p95                              1.15                   limit 1.6
+  PASS  leg_l stretch max                              1.23                   limit 3.0
+  PASS  leg_l texel density                            7.0/7.0                limit +-35%, >= 3.5
+  PASS  shorts_leg_l stretch p95                       1.23                   limit 1.6
+  PASS  shorts_leg_l stretch max                       1.47                   limit 3.0
+  PASS  shorts_leg_l texel density                     8.0/8.0                limit +-35%, >= 3.5
+  PASS  sock_l stretch p95                             1.16                   limit 1.6
+  PASS  sock_l stretch max                             1.2                    limit 3.0
+  PASS  sock_l texel density                           8.0/8.0                limit +-35%, >= 3.5
+  PASS  leg_r stretch p95                              1.12                   limit 1.6
+  PASS  leg_r stretch max                              1.17                   limit 3.0
+  PASS  leg_r texel density                            7.0/7.0                limit +-35%, >= 3.5
+  PASS  shorts_leg_r stretch p95                       1.13                   limit 1.6
+  PASS  shorts_leg_r stretch max                       1.17                   limit 3.0
+  PASS  shorts_leg_r texel density                     8.0/8.0                limit +-35%, >= 3.5
+  PASS  sock_r stretch p95                             1.16                   limit 1.6
+  PASS  sock_r stretch max                             1.21                   limit 3.0
+  PASS  sock_r texel density                           8.0/8.0                limit +-35%, >= 3.5
+  PASS  shoe_l stretch p95                             1.06                   limit 1.6
+  PASS  shoe_l stretch max                             1.18                   limit 3.0
+  PASS  shoe_l texel density                           10.0/10.0              limit +-35%, >= 3.5
+  PASS  shoe_r stretch p95                             1.1                    limit 1.6
+  PASS  shoe_r stretch max                             1.74                   limit 3.0
+  PASS  shoe_r texel density                           10.0/10.0              limit +-35%, >= 3.5
+  PASS  shorts_pelvis stretch p95                      1.04                   limit 1.6
+  PASS  shorts_pelvis stretch max                      1.12                   limit 3.0
+  PASS  shorts_pelvis texel density                    8.0/8.0                limit +-35%, >= 3.5
+  PASS  hoodie stretch p95                             1.06                   limit 1.6
+  PASS  hoodie stretch max                             1.09                   limit 3.0
+  PASS  hoodie texel density                           9.0/9.0                limit +-35%, >= 3.5
+  PASS  cord_l stretch p95                             1.14                   limit 1.6
+  PASS  cord_l stretch max                             1.19                   limit 3.0
+  PASS  cord_l texel density                           8.0/8.0                limit +-35%, >= 3.5
+  PASS  cord_r stretch p95                             1.14                   limit 1.6
+  PASS  cord_r stretch max                             1.2                    limit 3.0
+  PASS  cord_r texel density                           8.0/8.0                limit +-35%, >= 3.5
+  PASS  hair stretch p95                               1.04                   limit 1.6
+  PASS  hair stretch max                               1.23                   limit 3.0
+  PASS  hair texel density                             11.0/11.0              limit +-35%, >= 3.5
+[tear]
+  PASS  head uv overlap                                0.978                  limit <= 1.06
+  PASS  ear_l uv overlap                               0.949                  limit <= 1.06
+  PASS  ear_r uv overlap                               0.95                   limit <= 1.06
+  PASS  neck uv overlap                                0.975                  limit <= 1.06
+  PASS  torso_body uv overlap                          0.971                  limit <= 1.06
+  PASS  arm_l uv overlap                               0.978                  limit <= 1.06
+  PASS  hand_l uv overlap                              0.978                  limit <= 1.06
+  PASS  thumb_l uv overlap                             0.962                  limit <= 1.06
+  PASS  sleeve_l uv overlap                            0.986                  limit <= 1.06
+  PASS  arm_r uv overlap                               0.975                  limit <= 1.06
+  PASS  hand_r uv overlap                              0.979                  limit <= 1.06
+  PASS  thumb_r uv overlap                             0.964                  limit <= 1.06
+  PASS  sleeve_r uv overlap                            0.983                  limit <= 1.06
+  PASS  leg_l uv overlap                               0.98                   limit <= 1.06
+  PASS  shorts_leg_l uv overlap                        0.989                  limit <= 1.06
+  PASS  sock_l uv overlap                              0.962                  limit <= 1.06
+  PASS  leg_r uv overlap                               0.973                  limit <= 1.06
+  PASS  shorts_leg_r uv overlap                        0.969                  limit <= 1.06
+  PASS  sock_r uv overlap                              0.975                  limit <= 1.06
+  PASS  shoe_l uv overlap                              0.964                  limit <= 1.06
+  PASS  shoe_r uv overlap                              0.963                  limit <= 1.06
+  PASS  shorts_pelvis uv overlap                       0.974                  limit <= 1.06
+  PASS  hoodie uv overlap                              0.987                  limit <= 1.06
+  PASS  cord_l uv overlap                              0.898                  limit <= 1.06
+  PASS  cord_r uv overlap                              0.916                  limit <= 1.06
+  PASS  hair uv overlap                                0.975                  limit <= 1.06
+  PASS  island clearance (2 texels)                    ok                     limit >= 2 texel gutter
+  PASS  unpainted texels used                          0                      limit 0
+  PASS  gutter filled                                  17/334030 empty        limit <= 1%
+  PASS  head specks                                    0.0004                 limit 0.004
+  PASS  ear_l specks                                   0.0                    limit 0.004
+  PASS  ear_r specks                                   0.0                    limit 0.004
+  PASS  neck specks                                    0.0                    limit 0.004
+  PASS  torso_body specks                              0.0                    limit 0.004
+  PASS  arm_l specks                                   0.0                    limit 0.004
+  PASS  hand_l specks                                  0.0                    limit 0.004
+  PASS  thumb_l specks                                 0.0                    limit 0.004
+  PASS  sleeve_l specks                                0.0                    limit 0.004
+  PASS  arm_r specks                                   0.0                    limit 0.004
+  PASS  hand_r specks                                  0.0                    limit 0.004
+  PASS  thumb_r specks                                 0.0                    limit 0.004
+  PASS  sleeve_r specks                                0.0                    limit 0.004
+  PASS  leg_l specks                                   0.0                    limit 0.004
+  PASS  shorts_leg_l specks                            0.0                    limit 0.004
+  PASS  sock_l specks                                  0.0                    limit 0.004
+  PASS  leg_r specks                                   0.0                    limit 0.004
+  PASS  shorts_leg_r specks                            0.0                    limit 0.004
+  PASS  sock_r specks                                  0.0                    limit 0.004
+  PASS  shoe_l specks                                  0.0024                 limit 0.004
+  PASS  shoe_r specks                                  0.0018                 limit 0.004
+  PASS  shorts_pelvis specks                           0.0                    limit 0.004
+  PASS  hoodie specks                                  0.0                    limit 0.004
+  PASS  cord_l specks                                  0.0                    limit 0.004
+  PASS  cord_r specks                                  0.0                    limit 0.004
+  PASS  hair specks                                    0.0                    limit 0.004
+  PASS  head seam colour dE                            p95 0.7 max 7.2        limit p95<=7.0 max<=16.0
+  PASS  ear_l seam colour dE                           p95 0.4 max 1.8        limit p95<=7.0 max<=16.0
+  PASS  ear_r seam colour dE                           p95 0.6 max 4.1        limit p95<=7.0 max<=16.0
+  PASS  neck seam colour dE                            p95 0.0 max 0.1        limit p95<=7.0 max<=16.0
+  PASS  torso_body seam colour dE                      p95 0.2 max 1.0        limit p95<=7.0 max<=16.0
+  PASS  arm_l seam colour dE                           p95 0.4 max 1.2        limit p95<=7.0 max<=16.0
+  PASS  hand_l seam colour dE                          p95 0.9 max 3.5        limit p95<=7.0 max<=16.0
+  PASS  thumb_l seam colour dE                         p95 1.0 max 1.5        limit p95<=7.0 max<=16.0
+  PASS  sleeve_l seam colour dE                        p95 1.1 max 3.4        limit p95<=7.0 max<=16.0
+  PASS  arm_r seam colour dE                           p95 0.4 max 0.8        limit p95<=7.0 max<=16.0
+  PASS  hand_r seam colour dE                          p95 0.7 max 3.1        limit p95<=7.0 max<=16.0
+  PASS  thumb_r seam colour dE                         p95 1.0 max 1.8        limit p95<=7.0 max<=16.0
+  PASS  sleeve_r seam colour dE                        p95 0.5 max 3.2        limit p95<=7.0 max<=16.0
+  PASS  leg_l seam colour dE                           p95 0.7 max 1.4        limit p95<=7.0 max<=16.0
+  PASS  shorts_leg_l seam colour dE                    p95 0.9 max 1.1        limit p95<=7.0 max<=16.0
+  PASS  sock_l seam colour dE                          p95 0.8 max 1.8        limit p95<=7.0 max<=16.0
+  PASS  leg_r seam colour dE                           p95 0.6 max 1.4        limit p95<=7.0 max<=16.0
+  PASS  shorts_leg_r seam colour dE                    p95 2.1 max 3.0        limit p95<=7.0 max<=16.0
+  PASS  sock_r seam colour dE                          p95 0.5 max 1.8        limit p95<=7.0 max<=16.0
+  PASS  shoe_l seam colour dE                          p95 5.4 max 8.8        limit p95<=7.0 max<=16.0
+  PASS  shoe_r seam colour dE                          p95 1.1 max 5.4        limit p95<=7.0 max<=16.0
+  PASS  shorts_pelvis seam colour dE                   p95 0.5 max 1.2        limit p95<=7.0 max<=16.0
+  PASS  hoodie seam colour dE                          p95 2.9 max 7.1        limit p95<=7.0 max<=16.0
+  PASS  cord_l seam colour dE                          p95 1.0 max 1.7        limit p95<=7.0 max<=16.0
+  PASS  cord_r seam colour dE                          p95 0.8 max 1.8        limit p95<=7.0 max<=16.0
+  PASS  hair seam colour dE                            p95 0.6 max 2.5        limit p95<=7.0 max<=16.0
+[silhouette]
+  PASS  front (0 deg)                                  0.929                  limit 0.9
+  PASS  side (90 deg)                                  0.955                  limit 0.9
+  PASS  back (180 deg)                                 0.918                  limit 0.9
+  PASS  side mirrored (270 deg)                        0.955                  limit 0.9
+  PASS  three-quarter (315 deg)                        0.902                  limit 0.88
+  PASS  three-quarter mirrored (45 deg)                0.901                  limit 0.88
+  PASS  inside the sheet hull (135 deg)                0.997                  limit 0.97
+  PASS  inside the sheet hull (225 deg)                0.996                  limit 0.97
+[measured sheet]
+  PASS  mesh + rig dimensions within 5% of the sheet   all pass               limit 0 fail
+[render]
+  PASS  turnaround 0 deg uncropped                     clear                  limit figure fully inside frame
+  PASS  turnaround 45 deg uncropped                    clear                  limit figure fully inside frame
+  PASS  turnaround 90 deg uncropped                    clear                  limit figure fully inside frame
+  PASS  turnaround 135 deg uncropped                   clear                  limit figure fully inside frame
+  PASS  turnaround 180 deg uncropped                   clear                  limit figure fully inside frame
+  PASS  turnaround 225 deg uncropped                   clear                  limit figure fully inside frame
+  PASS  turnaround 270 deg uncropped                   clear                  limit figure fully inside frame
+  PASS  turnaround 315 deg uncropped                   clear                  limit figure fully inside frame
+  PASS  close-up face speck test                       0.0021                 limit 0.006
+  PASS  close-up face three-quarter speck test         0.0017                 limit 0.006
+  PASS  close-up hands speck test                      0.0003                 limit 0.006
+  PASS  close-up back speck test                       0.0001                 limit 0.006
+  PASS  close-up feet speck test                       0.0008                 limit 0.006
+  PASS  close-up neck seam speck test                  0.0004                 limit 0.006
