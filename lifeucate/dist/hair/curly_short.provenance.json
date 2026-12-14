@@ -1,0 +1,9 @@
+{
+ "id": "hair/curly_short",
+ "job": "MF-UCATE-20261213-RIG",
+ "generator": "modelforge-lifeucate-kit 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "sha256": "d8cffcc2ab57f969ddc97b2d61c5a14c3c0476404921c0863e9737fbadcafdf7",
+ "tris": 5640
+}

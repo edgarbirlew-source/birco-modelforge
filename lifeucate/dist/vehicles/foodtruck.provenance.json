@@ -1,0 +1,9 @@
+{
+ "id": "vehicles/foodtruck",
+ "job": "MF-UCATE-20261213-RIG",
+ "generator": "modelforge-lifeucate-kit 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "sha256": "6eea3c1093c0491446f4e21e166427a18976e5333596a87e31448f3bf2e45db3",
+ "tris": 17041
+}

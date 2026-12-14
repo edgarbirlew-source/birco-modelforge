@@ -1,0 +1,9 @@
+{
+ "id": "shoes/sneaker",
+ "job": "MF-UCATE-20261213-RIG",
+ "generator": "modelforge-lifeucate-kit 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "sha256": "9b2a97deb5f3312f9166c3d6155cc05b2a696b1dbdb54ea43bec1b61552a7b8c",
+ "tris": 3220
+}

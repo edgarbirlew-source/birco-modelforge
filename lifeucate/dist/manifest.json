@@ -1,0 +1,280 @@
+{
+ "generator": "modelforge-lifeucate-kit 1.0.0",
+ "spec": "docs/MODELFORGE-SPEC.md (birco-lifeucate)",
+ "assets": [
+  {
+   "id": "hair/buzz",
+   "kind": "hair",
+   "file": "hair/buzz.glb",
+   "tris": 1152,
+   "bytes": 30672,
+   "sha256": "748c898b55334a8b52f9b9a294dc01614590a8954a119382227604a4c07239fb"
+  },
+  {
+   "id": "hair/curly_short",
+   "kind": "hair",
+   "file": "hair/curly_short.glb",
+   "tris": 5640,
+   "bytes": 144752,
+   "sha256": "d8cffcc2ab57f969ddc97b2d61c5a14c3c0476404921c0863e9737fbadcafdf7"
+  },
+  {
+   "id": "hair/afro_big",
+   "kind": "hair",
+   "file": "hair/afro_big.glb",
+   "tris": 5010,
+   "bytes": 128508,
+   "sha256": "33c300eeef5388313b16daacc7c236b45241e280bf8956f99a25808f9a58a5de"
+  },
+  {
+   "id": "hair/braids_long",
+   "kind": "hair",
+   "file": "hair/braids_long.glb",
+   "tris": 7906,
+   "bytes": 199568,
+   "sha256": "f204b89a04cd345c5ed64998d339b1b312271a4a2f61fd57f470e5ba883075b9"
+  },
+  {
+   "id": "hair/bun_top",
+   "kind": "hair",
+   "file": "hair/bun_top.glb",
+   "tris": 3450,
+   "bytes": 88148,
+   "sha256": "1bad9fc25b80b71edb74191c8cbe3dc24ebbc3f7c74b7642431f2137fb9e2f58"
+  },
+  {
+   "id": "hair/bun_gray",
+   "kind": "hair",
+   "file": "hair/bun_gray.glb",
+   "tris": 3750,
+   "bytes": 95424,
+   "sha256": "4d1b7ef2d2d0c1b744ce3a6e5a3074d3542fdd5c6288a93fd3abe465f9174087"
+  },
+  {
+   "id": "hair/wavy_swoop",
+   "kind": "hair",
+   "file": "hair/wavy_swoop.glb",
+   "tris": 5290,
+   "bytes": 134048,
+   "sha256": "ae2709d8d2c549c9f1fbcc8329cf250a8e642ad5e7f3baebd542b0b3f761a0e9"
+  },
+  {
+   "id": "hair/curly_long",
+   "kind": "hair",
+   "file": "hair/curly_long.glb",
+   "tris": 9972,
+   "bytes": 246700,
+   "sha256": "97c8de780566cf3b0cba4315ce634f82d208c0ea99c3dc357cc6682009410853"
+  },
+  {
+   "id": "hair/curly_ginger",
+   "kind": "hair",
+   "file": "hair/curly_ginger.glb",
+   "tris": 9972,
+   "bytes": 246708,
+   "sha256": "ba3d9d8cfb46b9dbfec37a3e4a46ac6659b26a1c18c4a529280392d70f634373"
+  },
+  {
+   "id": "head/turban",
+   "kind": "headwear",
+   "file": "head/turban.glb",
+   "tris": 2778,
+   "bytes": 70872,
+   "sha256": "7275cf5e665299857f6684a361b349d4d5e921980ea28f150e33c5f1f0813543"
+  },
+  {
+   "id": "head/hijab",
+   "kind": "headwear",
+   "file": "head/hijab.glb",
+   "tris": 3894,
+   "bytes": 104852,
+   "sha256": "2f4c1b45f0eab4358bde1e447eb82a48675f3b57f4e10916d6d9a12eafb562b6"
+  },
+  {
+   "id": "facial/mustache",
+   "kind": "facial",
+   "file": "facial/mustache.glb",
+   "tris": 688,
+   "bytes": 19556,
+   "sha256": "1d59f88f601ba5fe6092127b64c15d2a1cb6e69d3f55d336f5e0911bba2bb552"
+  },
+  {
+   "id": "facial/beard",
+   "kind": "facial",
+   "file": "facial/beard.glb",
+   "tris": 1472,
+   "bytes": 40276,
+   "sha256": "74d3e1f623f31cb0a7603eaf501628fb1bf587ed7f6766739d1a9e6232d6e445"
+  },
+  {
+   "id": "shoes/sneaker",
+   "kind": "shoes",
+   "file": "shoes/sneaker.glb",
+   "tris": 3220,
+   "bytes": 91636,
+   "sha256": "9b2a97deb5f3312f9166c3d6155cc05b2a696b1dbdb54ea43bec1b61552a7b8c",
+   "parts": [
+    "sole",
+    "upper",
+    "accent",
+    "tongue",
+    "lace",
+    "collar",
+    "stripe"
+   ]
+  },
+  {
+   "id": "vehicles/pickup",
+   "kind": "vehicle",
+   "file": "vehicles/pickup.glb",
+   "tris": 15634,
+   "bytes": 412736,
+   "sha256": "754aa70eff3653d9b1343fecf3e3a69a16f48b41a3ee2d01c6f1a1f36975c2fc",
+   "parts": [
+    "body",
+    "accent",
+    "trim",
+    "dark",
+    "glass",
+    "tire",
+    "rim",
+    "lamp",
+    "tail"
+   ]
+  },
+  {
+   "id": "vehicles/foodtruck",
+   "kind": "vehicle",
+   "file": "vehicles/foodtruck.glb",
+   "tris": 17041,
+   "bytes": 457680,
+   "sha256": "6eea3c1093c0491446f4e21e166427a18976e5333596a87e31448f3bf2e45db3",
+   "parts": [
+    "body",
+    "accent",
+    "trim",
+    "dark",
+    "glass",
+    "tire",
+    "rim",
+    "lamp",
+    "tail",
+    "awning",
+    "awning2",
+    "wood",
+    "gold",
+    "pink",
+    "pink2"
+   ]
+  },
+  {
+   "id": "vehicles/hatchback",
+   "kind": "vehicle",
+   "file": "vehicles/hatchback.glb",
+   "tris": 9864,
+   "bytes": 274284,
+   "sha256": "035a5719ce1d336f4ee6496f3e4f0efc6f2d6dbf9be6c748658733cb1eb3557e",
+   "parts": [
+    "body",
+    "accent",
+    "trim",
+    "dark",
+    "glass",
+    "tire",
+    "rim",
+    "lamp",
+    "tail"
+   ]
+  },
+  {
+   "id": "vehicles/van",
+   "kind": "vehicle",
+   "file": "vehicles/van.glb",
+   "tris": 9982,
+   "bytes": 273744,
+   "sha256": "e03a7aab57a25640f85600eb20799ca6dd1fd878e10ebe10bb7facfbb2d65b93",
+   "parts": [
+    "body",
+    "accent",
+    "trim",
+    "dark",
+    "glass",
+    "tire",
+    "rim",
+    "lamp",
+    "tail"
+   ]
+  },
+  {
+   "id": "props/awning",
+   "kind": "prop",
+   "file": "props/awning.glb",
+   "tris": 1700,
+   "bytes": 53388,
+   "sha256": "984e6afe78f549c3dc3c2edcf620b98124d27216bd6310a5bd274cc7cdb8fe56",
+   "parts": [
+    "awning",
+    "awning2",
+    "iron"
+   ]
+  },
+  {
+   "id": "props/planter",
+   "kind": "prop",
+   "file": "props/planter.glb",
+   "tris": 4366,
+   "bytes": 130100,
+   "sha256": "a0a945996a791acf2863cde14fcf46574c42dc4b138465ef7f9d945a2b97142f",
+   "parts": [
+    "pot",
+    "soil",
+    "leaf",
+    "bloom",
+    "bloom2",
+    "bloom3",
+    "gold",
+    "trim"
+   ]
+  },
+  {
+   "id": "props/shopsign",
+   "kind": "prop",
+   "file": "props/shopsign.glb",
+   "tris": 1799,
+   "bytes": 48980,
+   "sha256": "4f7bc2999801da94558c9f371f48d413122f6e83e18cfeb3228f0f2f992a63df",
+   "parts": [
+    "iron",
+    "wood",
+    "gold",
+    "board"
+   ]
+  },
+  {
+   "id": "props/signboard",
+   "kind": "prop",
+   "file": "props/signboard.glb",
+   "tris": 720,
+   "bytes": 19760,
+   "sha256": "33fea4a6e99434848cd147d90b9f3a84dac91cf527940d5091a30c15f7af7062",
+   "parts": [
+    "wood",
+    "board"
+   ]
+  },
+  {
+   "id": "props/cupcake",
+   "kind": "prop",
+   "file": "props/cupcake.glb",
+   "tris": 912,
+   "bytes": 29024,
+   "sha256": "3164aed4c3c386ccadce3002d6ee126b3aa2559dd24701c36424107855c3fbaf",
+   "parts": [
+    "leaf",
+    "gold",
+    "pink",
+    "tail"
+   ]
+  }
+ ]
+}

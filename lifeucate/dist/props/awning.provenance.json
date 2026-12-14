@@ -1,0 +1,9 @@
+{
+ "id": "props/awning",
+ "job": "MF-UCATE-20261213-RIG",
+ "generator": "modelforge-lifeucate-kit 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "sha256": "984e6afe78f549c3dc3c2edcf620b98124d27216bd6310a5bd274cc7cdb8fe56",
+ "tris": 1700
+}

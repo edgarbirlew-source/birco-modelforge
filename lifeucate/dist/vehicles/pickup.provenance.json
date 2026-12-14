@@ -1,0 +1,9 @@
+{
+ "id": "vehicles/pickup",
+ "job": "MF-UCATE-20261213-RIG",
+ "generator": "modelforge-lifeucate-kit 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "sha256": "754aa70eff3653d9b1343fecf3e3a69a16f48b41a3ee2d01c6f1a1f36975c2fc",
+ "tris": 15634
+}

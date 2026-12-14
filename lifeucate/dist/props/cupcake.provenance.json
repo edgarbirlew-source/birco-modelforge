@@ -1,0 +1,9 @@
+{
+ "id": "props/cupcake",
+ "job": "MF-UCATE-20261213-RIG",
+ "generator": "modelforge-lifeucate-kit 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "sha256": "3164aed4c3c386ccadce3002d6ee126b3aa2559dd24701c36424107855c3fbaf",
+ "tris": 912
+}

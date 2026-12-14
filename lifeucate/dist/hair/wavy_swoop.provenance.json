@@ -1,0 +1,9 @@
+{
+ "id": "hair/wavy_swoop",
+ "job": "MF-UCATE-20261213-RIG",
+ "generator": "modelforge-lifeucate-kit 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "sha256": "ae2709d8d2c549c9f1fbcc8329cf250a8e642ad5e7f3baebd542b0b3f761a0e9",
+ "tris": 5290
+}

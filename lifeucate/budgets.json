@@ -1,0 +1,7 @@
+{ "hair": { "tris": [1000, 10000], "bytes": 400000, "bbox": 3.4 },
+  "headwear": { "tris": [1500, 6000], "bytes": 250000, "bbox": 3.4 },
+  "facial": { "tris": [400, 2500], "bytes": 100000, "bbox": 2.4 },
+  "shoes": { "tris": [1200, 4000], "bytes": 200000, "bbox": 1.5 },
+  "vehicle": { "tris": [5000, 18000], "bytes": 1500000, "bbox": 9 },
+  "building": { "tris": [7000, 20000], "bytes": 2500000, "bbox": 30 },
+  "prop": { "tris": [300, 4500], "bytes": 200000, "bbox": 3.4 } }
