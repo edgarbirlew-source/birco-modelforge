@@ -1,0 +1,510 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "modelforge.modelsheet/1",
+ "title": "ModelForge measured model sheet spec",
+ "type": "object",
+ "required": [
+  "schema",
+  "kind",
+  "id",
+  "scale",
+  "tolerance"
+ ],
+ "properties": {
+  "schema": {
+   "const": "modelforge.modelsheet/1"
+  },
+  "kind": {
+   "enum": [
+    "character",
+    "vehicle",
+    "building"
+   ]
+  },
+  "id": {
+   "type": "string"
+  },
+  "source": {
+   "type": "object"
+  },
+  "scale": {
+   "type": "object"
+  },
+  "tolerance": {
+   "type": "object",
+   "properties": {
+    "default_pct": {
+     "type": "number"
+    },
+    "abs_floor_cm": {
+     "type": "number"
+    },
+    "rule": {
+     "type": "string"
+    }
+   }
+  }
+ },
+ "definitions": {
+  "item": {
+   "type": "object",
+   "properties": {
+    "cm": {
+     "type": "number"
+    },
+    "m": {
+     "type": "number"
+    },
+    "hu": {
+     "type": "number"
+    },
+    "deg": {
+     "type": "number"
+    },
+    "p_cm": {
+     "type": "array",
+     "items": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "minItems": 3,
+     "maxItems": 3
+    },
+    "tol_pct": {
+     "type": "number",
+     "minimum": 0
+    },
+    "abs_floor_cm": {
+     "type": "number"
+    },
+    "src": {
+     "enum": [
+      "measured",
+      "picked",
+      "estimated",
+      "derived",
+      "design"
+     ]
+    },
+    "view": {
+     "type": "string"
+    },
+    "check": {
+     "enum": [
+      "mesh",
+      "rig",
+      "sheet",
+      "none"
+     ]
+    },
+    "probe": {
+     "$ref": "#/definitions/probe"
+    },
+    "note": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "src",
+    "check"
+   ],
+   "anyOf": [
+    {
+     "required": [
+      "cm"
+     ]
+    },
+    {
+     "required": [
+      "m"
+     ]
+    },
+    {
+     "required": [
+      "deg"
+     ]
+    },
+    {
+     "required": [
+      "p_cm"
+     ]
+    },
+    {
+     "required": [
+      "points"
+     ]
+    }
+   ]
+  },
+  "probe": {
+   "type": "object",
+   "required": [
+    "op"
+   ],
+   "properties": {
+    "op": {
+     "enum": [
+      "span",
+      "min",
+      "max",
+      "profile",
+      "height_range",
+      "feature_y"
+     ]
+    },
+    "axis": {
+     "enum": [
+      "x",
+      "y",
+      "z"
+     ]
+    },
+    "y_cm": {
+     "type": "number"
+    },
+    "sel": {
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "object",
+       "properties": {
+        "node": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "node"
+       ]
+      }
+     ]
+    },
+    "relative_to": {
+     "type": "object"
+    },
+    "name": {
+     "type": "string"
+    }
+   }
+  },
+  "curve": {
+   "type": "object",
+   "required": [
+    "points",
+    "src"
+   ],
+   "properties": {
+    "points": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    },
+    "src": {
+     "$ref": "#/definitions/item/properties/src"
+    }
+   }
+  }
+ },
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "character"
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "landmark_heights",
+     "head",
+     "hair",
+     "body",
+     "clothing"
+    ],
+    "properties": {
+     "scale": {
+      "required": [
+       "total_height_cm",
+       "head_unit_cm",
+       "heads_tall"
+      ]
+     },
+     "landmark_heights": {
+      "type": "object",
+      "additionalProperties": {
+       "$ref": "#/definitions/item"
+      },
+      "required": [
+       "sole",
+       "chin",
+       "eye_line",
+       "shoulder_joint",
+       "elbow",
+       "wrist",
+       "hip_joint",
+       "knee",
+       "ankle",
+       "hair_top"
+      ]
+     },
+     "head": {
+      "type": "object",
+      "required": [
+       "hair_width",
+       "hair_depth",
+       "face_width",
+       "skull_width",
+       "skull_depth",
+       "skull_height",
+       "cranium_curve_side",
+       "jaw_curve_front",
+       "eye_socket_centre",
+       "eye_socket_depth",
+       "eyeball_radius",
+       "iris_diameter",
+       "pupil_diameter",
+       "upper_lid_y",
+       "lower_lid_y",
+       "lash_line_y",
+       "brow_ridge",
+       "nose",
+       "mouth",
+       "cheek_volume",
+       "chin",
+       "jaw_depth",
+       "ear",
+       "neck"
+      ]
+     },
+     "hair": {
+      "type": "object",
+      "required": [
+       "hairline_front",
+       "parting",
+       "volume_offsets_cm",
+       "curl_size_cm",
+       "curl_count_visible",
+       "lock_directions",
+       "sideburn",
+       "nape"
+      ]
+     },
+     "body": {
+      "type": "object",
+      "required": [
+       "shoulder_width_over_sleeves",
+       "shoulder_slope_deg",
+       "torso_depth_profile_side",
+       "waist_width_hoodie_hem",
+       "chest_depth",
+       "hip_width_shorts",
+       "hip_depth_shorts",
+       "arm_length_shoulder_to_wrist",
+       "upper_arm_length",
+       "forearm_length",
+       "hand",
+       "wrist_width",
+       "thigh_length_hip_to_knee",
+       "shin_length_knee_to_ankle",
+       "thigh_width_in_shorts",
+       "knee_width",
+       "calf_width",
+       "ankle_width",
+       "foot_length",
+       "foot_width",
+       "toe_box"
+      ]
+     },
+     "clothing": {
+      "type": "object",
+      "required": [
+       "hoodie",
+       "shorts",
+       "socks",
+       "shoes"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "vehicle"
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "dimensions",
+     "body",
+     "wheels",
+     "doors",
+     "windows"
+    ],
+    "properties": {
+     "scale": {
+      "required": [
+       "unit"
+      ]
+     },
+     "dimensions": {
+      "type": "object",
+      "required": [
+       "length_m",
+       "width_m",
+       "height_m",
+       "wheelbase_m",
+       "track_front_m",
+       "track_rear_m",
+       "ground_clearance_m",
+       "front_overhang_m",
+       "rear_overhang_m"
+      ],
+      "additionalProperties": {
+       "$ref": "#/definitions/item"
+      }
+     },
+     "body": {
+      "type": "object",
+      "required": [
+       "hood_length_m",
+       "cabin_length_m",
+       "roof_height_m",
+       "beltline_height_m",
+       "windshield_rake_deg",
+       "side_profile",
+       "plan_profile"
+      ]
+     },
+     "wheels": {
+      "type": "object",
+      "required": [
+       "count",
+       "diameter_m",
+       "tire_width_m",
+       "sidewall_m",
+       "positions"
+      ]
+     },
+     "doors": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "name",
+        "width_m",
+        "height_m",
+        "sill_height_m"
+       ]
+      }
+     },
+     "windows": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "name",
+        "x_m",
+        "y_m",
+        "width_m",
+        "height_m"
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "building"
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "dimensions",
+     "walls",
+     "roof",
+     "doors",
+     "windows"
+    ],
+    "properties": {
+     "scale": {
+      "required": [
+       "unit"
+      ]
+     },
+     "dimensions": {
+      "type": "object",
+      "required": [
+       "length_m",
+       "width_m",
+       "total_height_m",
+       "eave_height_m",
+       "ridge_height_m",
+       "storeys",
+       "storey_height_m",
+       "foundation_height_m"
+      ],
+      "additionalProperties": {
+       "$ref": "#/definitions/item"
+      }
+     },
+     "walls": {
+      "type": "object",
+      "required": [
+       "thickness_m",
+       "plan_profile"
+      ]
+     },
+     "roof": {
+      "type": "object",
+      "required": [
+       "type",
+       "pitch_deg",
+       "overhang_front_m",
+       "overhang_side_m"
+      ]
+     },
+     "doors": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "name",
+        "wall",
+        "x_m",
+        "width_m",
+        "height_m",
+        "sill_height_m"
+       ]
+      }
+     },
+     "windows": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "name",
+        "wall",
+        "x_m",
+        "y_m",
+        "width_m",
+        "height_m"
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}
