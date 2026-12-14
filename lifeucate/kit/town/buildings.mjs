@@ -29,7 +29,7 @@ function slope(node, tile, x0, x1, z0, z1, y0, y1, thick = 0.12) {
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
   g.setAttribute('normal', new THREE.Float32BufferAttribute(nm, 3));
-  node.add(stamp(g, tile, { mode: 'tile', su: 0.42, sv: 0.3, ao: 'soft' }));
+  node.add(stamp(g, tile, { mode: 'tile', su: 1.15, sv: 0.9, ao: 'soft' }));
 }
 
 function gableFill(node, tile, x, z0, z1, y, rise, thick) {
@@ -67,20 +67,20 @@ function flowers(node, x, y, z, n, spread) {
 
 function porch(paint, W, wallZ) {
   const x0 = -W / 2 + 0.15, x1 = W / 2 - 0.15;
-  paint.solid(W - 0.2, 0.16, 0.95, 0, 0.4, wallZ + 0.5, 'plank', { seg: 1, r: 0.04, ao: 'ground', su: 0.35, sv: 0.2 });
-  const cols = [-4.15, -2.2, 2.2, 4.15];
+  paint.solid(5.7, 0.16, 0.95, -1.45, 0.4, wallZ + 0.5, 'plank', { seg: 1, r: 0.04, ao: 'ground', su: 0.35, sv: 0.2 });
+  const cols = [-4.15, -2.1, 1.35];
   cols.forEach((x) => {
     paint.solid(0.28, 0.1, 0.28, x, 0.52, -0.18, 'white', { seg: 1, r: 0.04, ao: 'soft' });
-    paint.cyl(0.09, 0.11, 2.15, x, 1.62, -0.18, 'white', { seg: 10, ao: 'soft', mode: 'stretch' });
+    paint.cyl(0.13, 0.16, 2.15, x, 1.62, -0.18, 'white', { seg: 8, ao: 'soft', mode: 'stretch' });
     paint.solid(0.26, 0.1, 0.26, x, 2.75, -0.18, 'white', { seg: 1, r: 0.03, ao: 'none' });
   });
-  [[-4.05, -1.15], [1.15, 4.05]].forEach(([a, b]) => {
+  [[-4.05, -0.85], [0.85, 1.25]].forEach(([a, b]) => {
     paint.solid(b - a, 0.08, 0.08, (a + b) / 2, 1.15, -0.18, 'white', { sharp: true, ao: 'soft' });
     paint.solid(b - a, 0.08, 0.08, (a + b) / 2, 0.7, -0.18, 'white', { sharp: true, ao: 'soft' });
     const n = Math.max(2, Math.floor((b - a) / 0.28));
     for (let i = 0; i <= n; i++) paint.cyl(0.03, 0.03, 0.42, a + (i / n) * (b - a), 0.92, -0.18, 'white', { seg: 6, ao: 'none' });
   });
-  paint.solid(W + 0.15, 0.1, 1.15, 0, 2.95, wallZ + 0.55, 'shingle', { rot: [0.12, 0, 0], seg: 1, r: 0.04, ao: 'soft', su: 0.4, sv: 0.3 });
+  paint.solid(5.9, 0.1, 1.15, -1.4, 2.95, wallZ + 0.55, 'shingle', { rot: [0.12, 0, 0], seg: 1, r: 0.04, ao: 'soft', su: 1.1, sv: 0.7 });
   for (let i = 0; i < 3; i++) paint.solid(1.7, 0.12, 0.38, 0, 0.08 + i * 0.12, -0.12 - i * 0.22, 'stone', { sharp: true, ao: 'ground' });
 }
 
@@ -89,7 +89,7 @@ export function house() {
   const glass = new Node('glass', 'glass'), glow = new Node('window_lit', 'window_lit');
   const W = 9.2, D = 6, wallZ = -1.05, back = -D, eave = 5.25, rise = 1.85;
   shell.solid(W, 0.4, D, 0, 0.2, -D / 2, 'stone', { seg: 1, r: 0.05, ao: 'ground', su: 0.55, sv: 0.4 });
-  addWall(shell, 'siding', { axis: 'z', sign: 1, plane: wallZ, u0: -W / 2, u1: W / 2, v0: 0.4, v1: eave, holes: [
+  addWall(shell, 'clapboard', { axis: 'z', sign: 1, plane: wallZ, u0: -W / 2, u1: W / 2, v0: 0.4, v1: eave, holes: [
     { u0: -0.65, u1: 0.65, v0: 0.45, v1: 2.7 },
     { u0: -3.55, u1: -2.35, v0: 1.15, v1: 2.55 },
     { u0: 2.35, u1: 3.55, v0: 1.15, v1: 2.55 },
@@ -97,8 +97,8 @@ export function house() {
     { u0: -0.7, u1: 0.7, v0: 3.6, v1: 4.75 },
     { u0: 2.4, u1: 3.5, v0: 3.55, v1: 4.85 },
   ], ao: 'ground' });
-  addWall(shell, 'siding', { axis: 'z', sign: -1, plane: back, u0: -W / 2, u1: W / 2, v0: 0.4, v1: eave, ao: 'ground' });
-  [-1, 1].forEach((s) => addWall(shell, 'siding', {
+  addWall(shell, 'clapboard', { axis: 'z', sign: -1, plane: back, u0: -W / 2, u1: W / 2, v0: 0.4, v1: eave, ao: 'ground' });
+  [-1, 1].forEach((s) => addWall(shell, 'clapboard', {
     axis: 'x', sign: s, plane: s * W / 2, u0: back + 0.1, u1: wallZ - 0.05, v0: 0.4, v1: eave,
     holes: [{ u0: -4.3, u1: -3.2, v0: 1.3, v1: 2.5 }, { u0: -4.2, u1: -3.15, v0: 3.6, v1: 4.8 }], ao: 'ground',
   }));
@@ -112,16 +112,27 @@ export function house() {
   shell.solid(W + 0.16, 0.14, D - 0.2, 0, eave, -D / 2, 'white', { seg: 1, r: 0.03, ao: 'soft' });
   slope(shell, 'shingle', -W / 2 - 0.12, W / 2 + 0.12, wallZ, (wallZ + back) / 2, eave, eave + rise);
   slope(shell, 'shingle', -W / 2 - 0.12, W / 2 + 0.12, back, (wallZ + back) / 2, eave, eave + rise);
-  gableFill(shell, 'siding', -W / 2 - 0.02, back, wallZ, eave, rise, 0.08);
-  gableFill(shell, 'siding', W / 2 + 0.02, back, wallZ, eave, rise, 0.08);
+  gableFill(shell, 'clapboard', -W / 2 - 0.02, back, wallZ, eave, rise, 0.08);
+  gableFill(shell, 'clapboard', W / 2 + 0.02, back, wallZ, eave, rise, 0.08);
   const dormZ = wallZ - 0.55;
-  shell.solid(1.7, 0.9, 0.9, 0, eave + 0.35, dormZ, 'siding', { seg: 1, r: 0.05, ao: 'soft' });
+  shell.solid(1.7, 0.9, 0.9, 0, eave + 0.35, dormZ, 'clapboard', { seg: 1, r: 0.05, ao: 'soft', su: 1.1, sv: 1.25 });
   slope(shell, 'shingle', -0.95, 0.95, dormZ + 0.5, dormZ, eave + 0.75, eave + 1.35, 0.08);
   slope(shell, 'shingle', -0.95, 0.95, dormZ - 0.5, dormZ, eave + 0.75, eave + 1.35, 0.08);
   addOpening(shell, glass, glow, { plane: dormZ + 0.45, u: 0, v: eave + 0.4, w: 0.7, h: 0.7, frame: 'white' });
-  shell.solid(0.7, 1.7, 0.7, -2.4, eave + 0.7, -2.4, 'brick', { seg: 1, r: 0.05, ao: 'soft', su: 0.28, sv: 0.16 });
-  shell.solid(0.95, 0.16, 0.95, -2.4, eave + 1.6, -2.4, 'stone', { seg: 1, r: 0.04, ao: 'none' });
+  shell.solid(0.72, 2.3, 0.72, -2.5, 6.35, -2.55, 'brick', { seg: 1, r: 0.05, ao: 'soft', su: 0.35, sv: 0.18 });
+  shell.solid(0.95, 0.16, 0.95, -2.5, 7.55, -2.55, 'stone', { seg: 1, r: 0.04, ao: 'none' });
+  const bx = 3.25, bz = -0.32;
+  shell.solid(1.55, 0.12, 0.62, bx, 1.02, bz, 'white', { seg: 1, r: 0.04, ao: 'soft' });
+  shell.solid(1.7, 0.12, 0.72, bx, 2.46, bz, 'shingle', { seg: 1, r: 0.04, ao: 'none', su: 0.8, sv: 0.5 });
+  [-1, 1].forEach((s) => shell.solid(0.12, 1.28, 0.72, bx + s * 0.74, 1.72, bz, 'clapboard', { sharp: true, ao: 'soft', su: 1.1, sv: 1.25 }));
+  glow.solid(1.15, 0.95, 0.05, bx, 1.72, bz - 0.2, 'warmWin', { sharp: true, ao: 'none', mode: 'stretch' });
+  addOpening(shell, glass, glow, { plane: bz + 0.36, u: bx, v: 1.72, w: 1.2, h: 1.05, frame: 'white', bar: 0.08, lit: false });
+  [-1, 1].forEach((s) => shell.solid(0.14, eave - 0.6, 0.14, s * (W / 2 - 0.02), (eave + 0.2) / 2, wallZ + 0.04, 'white', { seg: 1, r: 0.03, ao: 'soft' }));
   porch(porchN, W, wallZ);
+  const far = new Node('lod1', 'paint');
+  far.solid(W, eave - 0.3, D, 0, eave / 2, -D / 2, 'clapboard', { sharp: true, ao: 'ground', su: 1.1, sv: 1.25 });
+  far.solid(W, 0.3, D, 0, eave + 0.7, -D / 2, 'shingle', { sharp: true, ao: 'none' });
+  far.solid(W * 0.8, 0.08, 1.05, 0, 2.85, -0.25, 'shingle', { sharp: true, ao: 'none' });
   [-3.3, 3.3].forEach((x) => {
     shell.solid(1.15, 0.16, 0.28, x, 1.15, wallZ + 0.16, 'wood', { seg: 1, r: 0.03, ao: 'soft' });
     flowers(shell, x, 1.32, wallZ + 0.2, 4, 0.85);
@@ -133,7 +144,7 @@ export function house() {
   yard.solid(1.15, 0.05, 0.9, 0, 0.04, -0.35, 'paver', { sharp: true, ao: 'ground', su: 0.4, sv: 0.4 });
   yard.cyl(0.05, 0.05, 1.05, 3.6, 0.55, -0.15, 'woodDark', { seg: 6, ao: 'soft' });
   yard.solid(0.42, 0.32, 0.28, 3.6, 1.15, -0.15, 'truckBlue', { seg: 1, r: 0.05, ao: 'none' });
-  return asset('house', [shell, porchN, yard, glass, glow], { footprint: [W, D] });
+  return asset('house', [shell, porchN, yard, glass, glow, far], { footprint: [W, D], lod: true });
 }
 
 function awning(paint, axis, sign, plane, u, v, len, depth, stripes, lod) {

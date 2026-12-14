@@ -146,8 +146,9 @@ export function addWall(node, tile, spec) {
     const cu = (r.u0 + r.u1) / 2, cv = (r.v0 + r.v1) / 2;
     const inset = sign * thick * 0.5;
     const big = su > 0.9 && sv > 0.9;
-    const tileU = spec.su || (tile === 'brick' ? 0.4 : 0.32);
-    const tileV = spec.sv || (tile === 'brick' ? 0.16 : 0.13);
+    const lap = tile === 'siding' || tile === 'clapboard';
+    const tileU = spec.su || (tile === 'brick' ? 0.4 : lap ? 1.1 : 0.32);
+    const tileV = spec.sv || (tile === 'brick' ? 0.16 : lap ? 1.25 : 0.13);
     if (axis === 'z') node.solid(su, sv, thick, cu, cv, plane - sign * inset, tile, { sharp: !big, seg: 1, r: 0.05, ao, su: tileU, sv: tileV });
     else node.solid(thick, sv, su, plane - sign * inset, cv, cu, tile, { sharp: !big, seg: 1, r: 0.05, ao, su: tileU, sv: tileV });
   }
