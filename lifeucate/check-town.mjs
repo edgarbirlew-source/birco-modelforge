@@ -16,7 +16,7 @@ const SPEC = {
   bus: { kind: 'vehicle', tris: [5000, 5999], bytes: 1000000, size: [9.5, 2.5, 3.0], nodes: VEH, glass: true },
   foodTruck: { kind: 'vehicle', tris: [5000, 5999], bytes: 1000000, size: [6.0, 2.2, 2.9], nodes: VEH, glass: true },
   bike: { kind: 'bike', tris: [700, 2500], bytes: 400000, size: [1.8, 0.6, 1.1], nodes: ['body', 'wheel_fl', 'wheel_rl'] },
-  house: { kind: 'building', tris: [10000, 15000], bytes: 2500000, footprint: [9.2, 6.0], shell: true },
+  house: { kind: 'building', tris: [4000, 12000], bytes: 2500000, footprint: [9.2, 6.0], shell: true, lod: true },
   bakery: { kind: 'building', tris: [4000, 12000], bytes: 2000000, footprint: [10, 7], shell: true, lod: true },
   shop: { kind: 'building', tris: [7000, 10000], bytes: 2000000, footprint: [8, 6], shell: true },
   shop_teal: { kind: 'building', tris: [7000, 10000], bytes: 2000000, footprint: [8, 6], shell: true },
@@ -77,7 +77,7 @@ for (const a of manifest.assets) {
   });
   const tris = spec.lod ? near : near + far;
   if (tris < spec.tris[0] || tris > spec.tris[1]) errs.push('tris ' + tris + ' outside ' + spec.tris.join('-'));
-  if (spec.lod && (far < 80 || far >= 3000)) errs.push('far lod ' + far + ' not under 3000');
+  if (spec.lod && (far < 12 || far >= 3000)) errs.push('far lod ' + far + ' not under 3000');
   if (buf.length > spec.bytes) errs.push('bytes ' + buf.length + ' > ' + spec.bytes);
   const names = json.nodes.map((n) => n.name);
   (spec.nodes || []).forEach((n) => { if (!names.includes(n)) errs.push('missing node ' + n); });

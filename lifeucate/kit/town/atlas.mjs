@@ -78,7 +78,7 @@ function clapboard(u, v) {
   u = wrap(u); v = wrap(v);
   const rows = 6;
   const fv = (v * rows) % 1;
-  const shade = fv < 0.14 ? 0.78 : 0.96 + 0.06 * fv;
+  const shade = fv < 0.22 ? 0.58 : 1.02;
   const grain = 0.97 + 0.04 * h21(Math.floor(u * 10), Math.floor(v * rows));
   return { rgb: scale(rgb(HEX.clapboard), shade * grain), h: 0.25 + 0.7 * fv, rough: 0.62, metal: 0 };
 }

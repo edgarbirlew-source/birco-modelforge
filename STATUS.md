@@ -2,7 +2,7 @@
 
 ## State
 - Orders MF-UCATE-20261213-VEH and MF-UCATE-20261213-BLDG are not done. #724 is already on main and does not meet the 2026-12-14 art bar. #725 was closed for that reason. The art gate is not passed.
-- Bakery near is 11,612 triangles with a far lod under 3,000. Self-review against the style board: not a pass. Awnings, brick, a cupcake and a chalkboard are present; the shop is still a flat box, the windows barely glow, and the scallops and planters do not match the board.
+- Bakery near 11,612 and house near 11,810, each with a far lod under 3,000. Draft PR https://github.com/edgarbirlew-source/birco-modelforge/pull/726 is not merged. Self-review: neither passes. The house now shows a porch, columns, rails, shutters, a dormer and a shingle roof, and is still flatter and plainer than the board. The bakery has striped awnings and a cupcake, and is still a box.
 - One shared 512 atlas (albedo, roughness-metal, normal) is embedded in every GLB. Tileable brick, shingle, clapboard, paver, plank and grass, each with a normal, are in `lifeucate/dist/town/textures/`.
 - The live Lifeucate game still uses its procedural builders until it loads these GLBs. The art gate is not claimed passed.
 - Cohen v3 is still waiting on Edgar's look. Comet is unchanged. Nothing here overwrites an approved hash.

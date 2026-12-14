@@ -58,6 +58,7 @@ const camera = new THREE.PerspectiveCamera(32, pane.clientWidth / pane.clientHei
 const loader = new GLTFLoader();
 loader.load('/' + id + '.glb', (gltf) => {
   const model = gltf.scene;
+  model.traverse((o) => { if (o.name === 'lod1') o.visible = false; });
   scene.add(model);
   const box = new THREE.Box3().setFromObject(model);
   const sphere = box.getBoundingSphere(new THREE.Sphere());
