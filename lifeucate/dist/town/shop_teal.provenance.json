@@ -1,0 +1,13 @@
+{
+ "id": "shop_teal",
+ "job": "MF-UCATE-20261213-BLDG",
+ "generator": "modelforge-town-kit 2.0.0",
+ "seed": 20261214,
+ "inputs": [
+  "lifeucate/kit/town/"
+ ],
+ "paid_services": false,
+ "sha256": "4ae546128c7eaea68a46e4823c57b110b9499b2ff96f352b867ad79a56e49af9",
+ "tris": 7032,
+ "commit": "67036090ecf5b50fe491245294d587d5d89f05a6"
+}

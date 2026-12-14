@@ -1,0 +1,13 @@
+{
+ "id": "hedge",
+ "job": "MF-UCATE-20261213-BLDG",
+ "generator": "modelforge-town-kit 2.0.0",
+ "seed": 20261214,
+ "inputs": [
+  "lifeucate/kit/town/"
+ ],
+ "paid_services": false,
+ "sha256": "6d41eb31c43aa795a2d4e8c43c322b48c64b2f3fbbb3ad2864a043a33e587072",
+ "tris": 330,
+ "commit": "67036090ecf5b50fe491245294d587d5d89f05a6"
+}
