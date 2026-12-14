@@ -201,28 +201,35 @@ export function bakery() {
     { u0: -0.7, u1: 0.7, v0: 0.35, v1: 2.6 },
     { u0: 1.35, u1: 3.9, v0: 0.85, v1: 2.85 },
   ];
-  shell.solid(W, 0.45, D, 0, 0.22, -D / 2, 'stone', { seg: 1, r: 0.06, ao: 'ground', su: 0.5, sv: 0.35 });
-  addWall(shell, 'brick', { axis: 'z', sign: 1, plane: 0, thick: 0.22, u0: -W / 2, u1: W / 2, v0: 0.4, v1: H - 0.7, holes: frontHoles, ao: 'ground', su: 0.38, sv: 0.15 });
-  addWall(shell, 'brick', { axis: 'z', sign: -1, plane: -D, thick: 0.22, u0: -W / 2, u1: W / 2, v0: 0.4, v1: H - 0.7, ao: 'ground', su: 0.38, sv: 0.15 });
-  addWall(shell, 'brick', { axis: 'x', sign: 1, plane: W / 2, thick: 0.22, u0: -D + 0.1, u1: -0.1, v0: 0.4, v1: H - 0.7, holes: [{ u0: -4.4, u1: -1.5, v0: 0.9, v1: 2.8 }], ao: 'ground', su: 0.38, sv: 0.15 });
-  addWall(shell, 'brick', { axis: 'x', sign: -1, plane: -W / 2, thick: 0.22, u0: -D + 0.1, u1: -0.1, v0: 0.4, v1: H - 0.7, ao: 'ground', su: 0.38, sv: 0.15 });
-  shell.solid(W - 0.15, 0.14, D - 0.15, 0, H - 0.72, -D / 2, 'cream', { seg: 1, r: 0.04, ao: 'none' });
-  shell.solid(W + 0.35, 0.72, 0.32, 0, H - 0.28, 0.02, 'cream', { seg: 2, r: 0.08, ao: 'soft' });
-  shell.solid(0.28, 0.62, D + 0.1, W / 2 + 0.02, H - 0.32, -D / 2, 'cream', { seg: 1, r: 0.05, ao: 'soft' });
-  shell.solid(0.28, 0.62, D + 0.1, -W / 2 - 0.02, H - 0.32, -D / 2, 'cream', { seg: 1, r: 0.05, ao: 'soft' });
-  for (let i = 0; i < 8; i++) trim.solid(0.32, 0.16, 0.14, -3.5 + i, H - 0.78, 0.2, 'cream', { sharp: true, ao: 'none' });
-  [-W / 2, W / 2].forEach((x) => shell.solid(0.28, H - 0.8, 0.28, x, (H - 0.5) / 2, 0.02, 'brick', { seg: 2, r: 0.06, ao: 'ground', su: 0.3, sv: 0.14 }));
-  shopWindow(shell, glass, glow, { plane: 0, u: -2.6, v: 1.85, w: 2.4, h: 1.85, frame: 'woodDark', sill: 'wood', bar: 0.12 });
-  shopWindow(shell, glass, glow, { plane: 0, u: 0, v: 1.45, w: 1.2, h: 2.15, frame: 'woodDark', sill: 'wood', bar: 0.1, skipPastry: true });
-  shopWindow(shell, glass, glow, { plane: 0, u: 2.6, v: 1.85, w: 2.4, h: 1.85, frame: 'woodDark', sill: 'wood', bar: 0.12 });
+  const brickUv = { su: 1.26, sv: 0.52 };
+  shell.solid(W, 0.42, D, 0, 0.22, -D / 2, 'stone', { seg: 2, r: 0.08, ao: 'ground', su: 0.7, sv: 0.45 });
+  addWall(shell, 'brick', { axis: 'z', sign: 1, plane: 0, thick: 0.24, u0: -W / 2, u1: W / 2, v0: 0.38, v1: 3.55, holes: frontHoles, ao: 'ground', ...brickUv });
+  addWall(shell, 'brick', { axis: 'z', sign: -1, plane: -D + 0.12, thick: 0.24, u0: -W / 2, u1: W / 2, v0: 0.38, v1: 3.55, ao: 'ground', ...brickUv });
+  addWall(shell, 'brick', { axis: 'x', sign: 1, plane: W / 2, thick: 0.24, u0: -D + 0.1, u1: -0.1, v0: 0.38, v1: 3.55, holes: [{ u0: -4.4, u1: -1.5, v0: 0.9, v1: 2.8 }], ao: 'ground', ...brickUv });
+  addWall(shell, 'brick', { axis: 'x', sign: -1, plane: -W / 2, thick: 0.24, u0: -D + 0.1, u1: -0.1, v0: 0.38, v1: 3.55, ao: 'ground', ...brickUv });
+  shell.solid(W + 0.16, 0.2, 0.38, 0, 3.62, -0.02, 'stone', { seg: 2, r: 0.06, ao: 'soft' });
+  shell.solid(W + 0.02, 0.7, 0.32, 0, 4.05, -0.04, 'brick', { seg: 2, r: 0.07, ao: 'soft', ...brickUv });
+  shell.solid(3.6, 0.42, 0.16, 0.1, 4.08, 0.1, 'cream', { seg: 2, r: 0.06, ao: 'none' });
+  shell.solid(W + 0.28, 0.18, 0.4, 0, 4.48, -0.02, 'stone', { seg: 2, r: 0.06, ao: 'soft' });
+  [-1, 1].forEach((s) => shell.solid(0.3, 1.15, D - 0.4, s * W / 2, 4.0, -D / 2 + 0.05, 'brick', { seg: 2, r: 0.06, ao: 'soft', ...brickUv }));
+  shell.solid(W - 0.7, 0.12, D - 1.5, 0, 3.78, -D / 2 - 0.15, 'brick', { seg: 1, r: 0.03, ao: 'none', ...brickUv });
+  for (let i = 0; i < 9; i++) trim.solid(0.2, 0.12, 0.14, -3.6 + i * 0.9, 3.5, 0.16, 'brick', { seg: 1, r: 0.03, ao: 'none', ...brickUv });
+  [-W / 2, W / 2].forEach((x) => shell.solid(0.32, 3.3, 0.32, x, 2.05, 0.02, 'brick', { seg: 2, r: 0.08, ao: 'ground', ...brickUv }));
+  shopWindow(shell, glass, glow, { plane: 0, u: -2.6, v: 1.85, w: 2.4, h: 1.85, frame: 'wood', sill: 'wood', bar: 0.1 });
+  addOpening(shell, glass, glow, { plane: 0, u: 0, v: 1.4, w: 1.15, h: 2.15, frame: 'wood', sill: 'stone', bar: 0.09, lit: false });
+  shell.solid(0.78, 0.72, 0.07, 0, 0.85, 0.04, 'wood', { seg: 2, r: 0.05, ao: 'soft' });
+  shell.solid(0.08, 1.7, 0.07, 0, 1.45, 0.04, 'wood', { sharp: true, ao: 'none' });
+  glow.solid(0.55, 0.85, 0.04, 0, 1.9, -0.14, 'warmWin', { sharp: true, ao: 'none', mode: 'stretch' });
+  glass.solid(0.58, 0.82, 0.02, 0, 1.9, -0.02, 'white', { sharp: true, ao: 'none' });
+  shopWindow(shell, glass, glow, { plane: 0, u: 2.6, v: 1.85, w: 2.4, h: 1.85, frame: 'wood', sill: 'wood', bar: 0.1 });
   shopWindow(shell, glass, glow, { axis: 'x', sign: 1, plane: W / 2, u: -2.95, v: 1.85, w: 2.6, h: 1.75, frame: 'woodDark', sill: 'wood', bar: 0.12 });
   awning(trim, 'z', 1, 0, -2.6, 3.2, 2.7, 1.75, 5);
   awning(trim, 'z', 1, 0, 2.6, 3.2, 2.7, 1.75, 5);
   awning(trim, 'x', 1, W / 2, -2.95, 3.2, 2.8, 1.6, 5);
   trim.solid(0.85, 1.15, 0.06, 1.35, 0.7, 1.55, 'woodDark', { rot: [0.5, 0.15, 0], seg: 1, r: 0.03, ao: 'soft' });
   trim.solid(0.68, 0.9, 0.03, 1.35, 0.74, 1.6, 'charcoal', { rot: [0.5, 0.15, 0], sharp: true, ao: 'none' });
-  cupcake(trim, 1.7, H + 0.05, 0.08, 2.35);
-  trim.solid(1.35, 0.42, 0.08, 0, 3.62, 0.24, 'wood', { seg: 2, r: 0.06, ao: 'none' });
+  trim.solid(0.9, 0.22, 0.55, 0.1, 4.68, 0.06, 'stone', { seg: 2, r: 0.08, ao: 'soft' });
+  cupcake(trim, 0.1, 4.82, 0.06, 1.35);
   [[-2.6, 0.55], [2.6, 0.55], [4.7, -1.4]].forEach(([x, z]) => {
     trim.solid(1.2, 0.38, 0.55, x, 0.28, z, 'wood', { seg: 2, r: 0.06, ao: 'ground' });
     trim.solid(1.05, 0.1, 0.42, x, 0.5, z, 'soil', { sharp: true, ao: 'none' });
@@ -232,11 +239,20 @@ export function bakery() {
   });
   trim.solid(W + 1.2, 0.06, 1.6, 0, 0.03, 0.7, 'paver', { sharp: true, ao: 'ground', su: 0.45, sv: 0.45 });
   const far = new Node('lod1', 'paint');
-  far.solid(W, H - 0.6, D, 0, (H - 0.2) / 2, -D / 2, 'brick', { sharp: true, ao: 'ground', su: 0.4, sv: 0.16 });
-  far.solid(W, 0.35, D, 0, H - 0.2, -D / 2, 'cream', { sharp: true, ao: 'none' });
-  far.solid(2.4, 0.1, 1.2, -2.6, 2.9, 0.6, 'awning', { sharp: true, ao: 'none' });
-  far.solid(2.4, 0.1, 1.2, 2.6, 2.9, 0.6, 'awningCream', { sharp: true, ao: 'none' });
-  far.sph(0.4, 3.8, H + 0.3, -0.55, 'flower', { seg: 6, segh: 5, ao: 'none', mode: 'stretch' });
+  far.solid(W, 3.2, D, 0, 1.9, -D / 2, 'brick', { seg: 2, r: 0.1, ao: 'ground', ...brickUv });
+  far.solid(W + 0.2, 0.22, 0.4, 0, 3.65, 0.02, 'stone', { seg: 2, r: 0.05, ao: 'soft' });
+  far.solid(W, 0.3, 0.32, 0, 3.9, 0, 'brick', { seg: 2, r: 0.05, ao: 'none', ...brickUv });
+  far.solid(4.2, 0.4, 0.2, 0.15, 4.25, 0.1, 'cream', { seg: 2, r: 0.05, ao: 'none' });
+  far.solid(W + 0.3, 0.16, 0.4, 0, 4.55, 0.04, 'stone', { seg: 1, r: 0.04, ao: 'none' });
+  far.solid(2.5, 0.12, 1.4, -2.6, 3.05, 0.65, 'awning', { seg: 2, r: 0.04, ao: 'none' });
+  far.solid(2.5, 0.12, 1.4, 2.6, 3.05, 0.65, 'awningCream', { seg: 2, r: 0.04, ao: 'none' });
+  far.solid(2.4, 0.1, 1.2, W / 2, 3.05, -2.9, 'awning', { seg: 1, r: 0.04, ao: 'none' });
+  far.solid(1.6, 1.2, 0.08, -2.6, 1.85, 0.05, 'warmWin', { sharp: true, ao: 'none', mode: 'stretch' });
+  far.solid(1.6, 1.2, 0.08, 2.6, 1.85, 0.05, 'warmWin', { sharp: true, ao: 'none', mode: 'stretch' });
+  far.solid(0.9, 1.8, 0.08, 0, 1.3, 0.06, 'wood', { sharp: true, ao: 'none' });
+  far.cyl(0.35, 0.28, 0.3, 0.2, 5.05, 0.08, 'gold', { seg: 10, ao: 'none', mode: 'stretch' });
+  far.sph(0.42, 0.2, 5.45, 0.08, 'flower', { seg: 10, segh: 8, ao: 'none', mode: 'stretch' });
+  far.sph(0.18, 0.2, 5.85, 0.08, 'awningCream', { seg: 8, segh: 6, ao: 'none', mode: 'stretch' });
   return asset('bakery', [shell, trim, glass, glow, far], { footprint: [W, D], lod: true });
 }
 
