@@ -1,0 +1,13 @@
+{
+ "id": "foodTruck",
+ "job": "MF-UCATE-20261213-VEH",
+ "generator": "modelforge-town-kit 2.0.0",
+ "seed": 20261214,
+ "inputs": [
+  "lifeucate/kit/town/"
+ ],
+ "paid_services": false,
+ "sha256": "5906acad6bbc2f0adb37ff48c1362fd6b5db75ae256cdd028c29ccfa88230909",
+ "tris": 5828,
+ "commit": "67036090ecf5b50fe491245294d587d5d89f05a6"
+}

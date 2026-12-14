@@ -1,0 +1,13 @@
+{
+ "id": "pickup",
+ "job": "MF-UCATE-20261213-VEH",
+ "generator": "modelforge-town-kit 2.0.0",
+ "seed": 20261214,
+ "inputs": [
+  "lifeucate/kit/town/"
+ ],
+ "paid_services": false,
+ "sha256": "d2c75f4c7c7624fbe6121472d57b1f71cd19748e5a78dad7b150af04fd0fb488",
+ "tris": 5776,
+ "commit": "67036090ecf5b50fe491245294d587d5d89f05a6"
+}

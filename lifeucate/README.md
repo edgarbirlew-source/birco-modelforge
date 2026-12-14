@@ -8,6 +8,7 @@ Procedural, deterministic generators for the Lifeucate town, baked to GLB. Every
 - `kit/garment_fx.mjs`: cloth folds, hem flare, valley shading for lathe garments (synced into the game).
 - `kit/vehicle.mjs`, `kit/vehicles.mjs`: lofted vehicle shells with real wheel-arch cut-outs (pickup, food truck, hatchback, van).
 - `kit/props.mjs`: awning, planter, hanging shop sign, signboard, cupcake topper.
+- `kit/town/`: shared atlas, beveled meshes, and the town set for orders MF-UCATE-20261213-VEH and MF-UCATE-20261213-BLDG (pickup, hatchback, van, bus, food truck, bike, house, bakery, shops, trees, props, tileable textures). `node bake-town.mjs` then `node check-town.mjs`. `node render-board.mjs <board.png> <glbDir> <outDir>` frames each model beside the style board.
 
 - `lod.mjs`, `lod.json`: phone-weight pass. Every baked mesh is simplified to the per-asset triangle target in `lod.json` with meshoptimizer (open source, MIT); normals and baked vertex colour shading are weighted so silhouettes and soft shading survive. Raise a target there if a close-up shows faceting.
 

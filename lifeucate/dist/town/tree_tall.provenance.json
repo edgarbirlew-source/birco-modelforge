@@ -1,0 +1,13 @@
+{
+ "id": "tree_tall",
+ "job": "MF-UCATE-20261213-BLDG",
+ "generator": "modelforge-town-kit 2.0.0",
+ "seed": 20261214,
+ "inputs": [
+  "lifeucate/kit/town/"
+ ],
+ "paid_services": false,
+ "sha256": "1e85d75b2345e3125fbb8fa441d1d6041cef6038f685ca4cec369989560712d1",
+ "tris": 1568,
+ "commit": "67036090ecf5b50fe491245294d587d5d89f05a6"
+}

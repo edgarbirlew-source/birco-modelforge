@@ -1,0 +1,13 @@
+{
+ "id": "bakery",
+ "job": "MF-UCATE-20261213-BLDG",
+ "generator": "modelforge-town-kit 2.0.0",
+ "seed": 20261214,
+ "inputs": [
+  "lifeucate/kit/town/"
+ ],
+ "paid_services": false,
+ "sha256": "a4876d7950490a37811d51fa2ff55dfda038e8346a367dbd6fc50cc90f11d768",
+ "tris": 7196,
+ "commit": "67036090ecf5b50fe491245294d587d5d89f05a6"
+}
