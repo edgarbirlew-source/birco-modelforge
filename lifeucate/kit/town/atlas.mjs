@@ -54,9 +54,9 @@ function brick(u, v) {
   const bu = wrap(u + (row % 2) * 0.5);
   const col = Math.floor(bu * cols);
   const fu = (bu * cols) % 1, fv = (v * rows) % 1;
-  const mortar = fu < 0.07 || fu > 0.95 || fv < 0.1 || fv > 0.92;
-  const tint = 0.9 + 0.16 * h21(col + row * 5, row * 3 + 1);
-  const base = mortar ? rgb(HEX.mortar) : scale(rgb(HEX.brick), tint);
+  const mortar = fu < 0.09 || fu > 0.93 || fv < 0.16 || fv > 0.86;
+  const tint = 0.82 + 0.28 * h21(col + row * 5, row * 3 + 1);
+  const base = mortar ? rgb(0xf4efe4) : scale(rgb(0x9a3b2a), tint);
   return { rgb: base, h: mortar ? 0.12 : 0.72 + 0.08 * h21(col, row), rough: mortar ? 0.9 : 0.8, metal: 0 };
 }
 function shingle(u, v) {

@@ -1,7 +1,8 @@
 # STATUS.md: ModelForge snapshot (2026-12-14)
 
 ## State
-- Lifeucate town set is baked in `lifeucate/dist/town/` from `lifeucate/kit/town/` (orders MF-UCATE-20261213-VEH and MF-UCATE-20261213-BLDG). No paid image-to-3D and no RunPod jobs. Provenance names generator commit 67036090. PR: https://github.com/edgarbirlew-source/birco-modelforge/pull/724
+- Orders MF-UCATE-20261213-VEH and MF-UCATE-20261213-BLDG are not done. #724 is already on main and does not meet the 2026-12-14 art bar. #725 was closed for that reason. The art gate is not passed.
+- Bakery near is 11,612 triangles with a far lod under 3,000. Self-review against the style board: not a pass. Awnings, brick, a cupcake and a chalkboard are present; the shop is still a flat box, the windows barely glow, and the scallops and planters do not match the board.
 - One shared 512 atlas (albedo, roughness-metal, normal) is embedded in every GLB. Tileable brick, shingle, clapboard, paver, plank and grass, each with a normal, are in `lifeucate/dist/town/textures/`.
 - The live Lifeucate game still uses its procedural builders until it loads these GLBs. The art gate is not claimed passed.
 - Cohen v3 is still waiting on Edgar's look. Comet is unchanged. Nothing here overwrites an approved hash.

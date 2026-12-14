@@ -146,15 +146,17 @@ export function addWall(node, tile, spec) {
     const cu = (r.u0 + r.u1) / 2, cv = (r.v0 + r.v1) / 2;
     const inset = sign * thick * 0.5;
     const big = su > 0.9 && sv > 0.9;
-    if (axis === 'z') node.solid(su, sv, thick, cu, cv, plane - sign * inset, tile, { sharp: !big, seg: 1, r: 0.04, ao, su: 0.46, sv: 0.22 });
-    else node.solid(thick, sv, su, plane - sign * inset, cv, cu, tile, { sharp: !big, seg: 1, r: 0.04, ao, su: 0.46, sv: 0.22 });
+    const tileU = spec.su || (tile === 'brick' ? 0.4 : 0.32);
+    const tileV = spec.sv || (tile === 'brick' ? 0.16 : 0.13);
+    if (axis === 'z') node.solid(su, sv, thick, cu, cv, plane - sign * inset, tile, { sharp: !big, seg: 1, r: 0.05, ao, su: tileU, sv: tileV });
+    else node.solid(thick, sv, su, plane - sign * inset, cv, cu, tile, { sharp: !big, seg: 1, r: 0.05, ao, su: tileU, sv: tileV });
   }
 }
 
 /** Frame, sill, glass and an emissive pane. Glass sits `inset` metres behind the outer frame. */
 export function addOpening(paint, glass, glow, spec) {
-  const { axis = 'z', sign = 1, plane, u, v, w, h, frame = 'white', sill = 'white', lit = true, inset = 0.08, bar = 0.07 } = spec;
-  const depth = 0.06;
+  const { axis = 'z', sign = 1, plane, u, v, w, h, frame = 'white', sill = 'white', lit = true, inset = 0.08, bar = 0.12 } = spec;
+  const depth = 0.1;
   const outer = plane + sign * 0.012;
   const bars = [
     [u, v + h / 2 - bar / 2, w, bar],

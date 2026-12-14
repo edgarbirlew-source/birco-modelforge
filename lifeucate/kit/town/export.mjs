@@ -24,7 +24,7 @@ function matGlass() {
     alphaMode: 'BLEND',
     doubleSided: true,
     pbrMetallicRoughness: {
-      baseColorFactor: [0.62, 0.8, 0.88, 0.34],
+      baseColorFactor: [0.75, 0.88, 0.95, 0.22],
       roughnessFactor: 0.06,
       metallicFactor: 0,
     },
@@ -46,7 +46,7 @@ function matLamp() {
 function matWindow() {
   return {
     name: 'window_lit',
-    emissiveFactor: [1, 0.78, 0.42],
+    emissiveFactor: [1, 0.62, 0.22],
     emissiveTexture: { index: 0 },
     pbrMetallicRoughness: {
       baseColorTexture: { index: 0 },

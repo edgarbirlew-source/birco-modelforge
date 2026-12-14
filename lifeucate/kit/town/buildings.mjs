@@ -136,17 +136,18 @@ export function house() {
   return asset('house', [shell, porchN, yard, glass, glow], { footprint: [W, D] });
 }
 
-function awning(paint, axis, sign, plane, u, v, len, depth, stripes) {
+function awning(paint, axis, sign, plane, u, v, len, depth, stripes, lod) {
   const w = len / stripes;
+  const seg = lod ? 5 : 6;
   for (let i = 0; i < stripes; i++) {
     const cu = u - len / 2 + (i + 0.5) * w;
     const tile = i % 2 ? 'awningCream' : 'awning';
     if (axis === 'z') {
-      paint.solid(w * 0.96, 0.05, depth, cu, v - depth * 0.18, plane + sign * depth * 0.45, tile, { rot: [-sign * 0.4, 0, 0], sharp: true, ao: 'none', mode: 'stretch' });
-      paint.sph(w * 0.42, cu, v - depth * 0.55, plane + sign * depth * 0.9, tile, { scale: [1, 0.65, 0.5], seg: 7, segh: 5, ao: 'none', mode: 'stretch' });
+      paint.solid(w * 0.98, 0.06, depth, cu, v - depth * 0.22, plane + sign * (depth * 0.48), tile, { rot: [sign * 0.5, 0, 0], seg: 1, r: 0.02, ao: 'none', mode: 'stretch' });
+      if (!lod) paint.sph(w * 0.46, cu, v - depth * 0.62, plane + sign * depth * 0.92, tile, { scale: [1, 0.85, 0.55], seg, segh: 5, ao: 'none', mode: 'stretch' });
     } else {
-      paint.solid(depth, 0.05, w * 0.96, plane + sign * depth * 0.45, v - depth * 0.18, cu, tile, { rot: [0, 0, -sign * 0.4], sharp: true, ao: 'none', mode: 'stretch' });
-      paint.sph(w * 0.42, plane + sign * depth * 0.9, v - depth * 0.55, cu, tile, { scale: [0.5, 0.65, 1], seg: 7, segh: 5, ao: 'none', mode: 'stretch' });
+      paint.solid(depth, 0.06, w * 0.98, plane + sign * (depth * 0.48), v - depth * 0.22, cu, tile, { rot: [0, 0, -sign * 0.42], seg: 1, r: 0.02, ao: 'none', mode: 'stretch' });
+      if (!lod) paint.sph(w * 0.46, plane + sign * depth * 0.92, v - depth * 0.62, cu, tile, { scale: [0.55, 0.85, 1], seg, segh: 5, ao: 'none', mode: 'stretch' });
     }
   }
 }
@@ -182,27 +183,35 @@ export function bakery() {
   holes.forEach((h) => {
     const u = (h.u0 + h.u1) / 2, v = (h.v0 + h.v1) / 2, w = h.u1 - h.u0, hh = h.v1 - h.v0;
     addOpening(shell, glass, glow, { plane: 0, u, v, w: w - 0.08, h: hh - 0.08, frame: 'woodDark', sill: 'wood' });
+    glow.solid((w - 0.3), (hh - 0.3), 0.05, u, v, 0.04, 'warmWin', { sharp: true, ao: 'none', mode: 'stretch' });
     for (let i = 0; i < 4; i++) {
       shell.sph(0.12, u - w * 0.3 + i * w * 0.2, v + 0.15, -0.22, i % 2 ? 'pastry' : 'gold', { seg: 6, segh: 5, ao: 'none', mode: 'stretch' });
       shell.sph(0.1, u - w * 0.28 + i * w * 0.18, v - 0.25, -0.24, 'wood', { scale: [1.2, 0.7, 0.8], seg: 5, segh: 4, ao: 'none', mode: 'stretch' });
     }
   });
   addOpening(shell, glass, glow, { axis: 'x', sign: 1, plane: W / 2, u: -2.9, v: 1.85, w: 2.3, h: 1.7, frame: 'woodDark', sill: 'wood' });
-  awning(trim, 'z', 1, 0, -2.2, 3.15, 2.5, 0.85, 8);
-  awning(trim, 'z', 1, 0, 2.2, 3.15, 2.5, 0.85, 8);
-  awning(trim, 'x', 1, W / 2, -2.9, 3.15, 2.4, 0.8, 7);
-  trim.solid(0.7, 0.9, 0.08, 1.7, 0.85, 0.42, 'charcoal', { seg: 1, r: 0.04, ao: 'soft' });
-  trim.solid(0.86, 1.05, 0.06, 1.7, 0.9, 0.38, 'wood', { sharp: true, ao: 'none' });
-  cupcake(trim, 3.4, H + 0.35, -1.3, 0.85);
+  awning(trim, 'z', 1, 0, -2.2, 2.95, 2.8, 1.35, 9);
+  awning(trim, 'z', 1, 0, 2.2, 2.95, 2.8, 1.35, 9);
+  awning(trim, 'z', 1, 0, 0, 2.7, 1.6, 1.05, 6);
+  awning(trim, 'x', 1, W / 2, -2.9, 2.95, 2.8, 1.25, 8);
+  trim.solid(0.9, 1.15, 0.1, 1.9, 0.85, 0.85, 'woodDark', { seg: 2, r: 0.05, ao: 'soft' });
+  trim.solid(0.72, 0.9, 0.06, 1.9, 0.9, 0.92, 'charcoal', { sharp: true, ao: 'none' });
+  cupcake(trim, 3.5, H + 0.55, -0.9, 1.7);
   shell.solid(3.2, 0.9, 0.45, -2.2, 1.35, -0.55, 'wood', { seg: 2, r: 0.06, ao: 'none' });
   shell.solid(3.2, 0.9, 0.45, 2.2, 1.35, -0.55, 'wood', { seg: 2, r: 0.06, ao: 'none' });
   shell.solid(2.2, 0.8, 0.4, 0, 1.3, -4.6, 'woodDark', { seg: 2, r: 0.05, ao: 'none' });
   [-1.6, 1.6].forEach((x) => {
-    trim.solid(0.55, 0.32, 0.55, x, 0.22, 0.28, 'stone', { seg: 1, r: 0.05, ao: 'ground' });
-    flowers(trim, x, 0.48, 0.28, 3, 0.35);
-    trim.sph(0.18, x, 0.55, 0.28, 'foliage', { seg: 6, segh: 5, ao: 'none', mode: 'stretch' });
+    trim.solid(0.7, 0.42, 0.7, x, 0.28, 0.7, 'stone', { seg: 2, r: 0.08, ao: 'ground' });
+    flowers(trim, x, 0.62, 0.7, 5, 0.5);
+    trim.sph(0.28, x, 0.7, 0.7, 'foliage', { seg: 8, segh: 6, ao: 'none', mode: 'stretch' });
   });
-  return asset('bakery', [shell, trim, glass, glow], { footprint: [W, D] });
+  const far = new Node('lod1', 'paint');
+  far.solid(W, H, D, 0, H / 2 + 0.2, -D / 2, 'brick', { sharp: true, ao: 'ground', su: 0.46, sv: 0.2 });
+  far.solid(W + 0.3, 0.2, D + 0.2, 0, H + 0.15, -D / 2, 'cream', { sharp: true, ao: 'none' });
+  far.solid(2.4, 0.08, 1.0, -2.2, 3.0, 0.5, 'awning', { sharp: true, ao: 'none' });
+  far.solid(2.4, 0.08, 1.0, 2.2, 3.0, 0.5, 'awningCream', { sharp: true, ao: 'none' });
+  far.sph(0.35, 3.6, H + 0.7, -1.1, 'flower', { seg: 6, segh: 5, ao: 'none', mode: 'stretch' });
+  return asset('bakery', [shell, trim, glass, glow, far], { footprint: [W, D], lod: true });
 }
 
 export function shop(id, wall, band, awnA, awnB) {
