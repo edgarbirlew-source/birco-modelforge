@@ -1,4 +1,5 @@
 /* Tests for reference-view intake, camera calibration, silhouette fit and projection bake. */
+import fs from 'node:fs';
 import { encodePNG, decodePNG } from './kit/town/png.mjs';
 import {
   viewCamera, calibrateViews, projectPoint,
@@ -162,6 +163,16 @@ function scaleToSized(spec) {
   }
   return mesh;
 }
+
+const bakery = loadDimensionSpec(JSON.parse(fs.readFileSync(new URL('./refs/dims/bakery.json', import.meta.url), 'utf8')));
+near(bakery.boundingBox[0], 6.06, 0.001, 'bakery box width');
+near(bakery.boundingBox[1], 5.61, 0.001, 'bakery box height');
+near(bakery.boundingBox[2], 5.06, 0.001, 'bakery box depth');
+near(bakery.parapet, 5, 0.001, 'bakery parapet');
+const frontCam = camerasForSpec(bakery).front;
+const ground = projectPoint(frontCam, 0, 0, 0);
+const py = (frontCam.frame.maxY - ground.y) / (frontCam.frame.maxY - frontCam.frame.minY) * bakery.sheet.height;
+near(py, bakery.viewExtents.front.gy, 1.5, 'front camera ground line');
 
 console.log('reference views ok');
 console.log('  three-quarter azimuth', q.azimuth, 'elevation', q.elevation);

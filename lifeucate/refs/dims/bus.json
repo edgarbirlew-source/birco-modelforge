@@ -1,0 +1,643 @@
+{
+ "schema": "modelforge-dims/1",
+ "id": "bus",
+ "name": "Mini city/school bus (yellow)",
+ "category": "vehicle",
+ "units": "m",
+ "axes": "Y-up, +Z = front of vehicle, +X = vehicle left (right side of the front-view image), origin = ground contact centre of the length x body-width box (X=0 on centreline, Z=0 at mid-length)",
+ "source": {
+  "sheet": "views/bus-views.png",
+  "annotated": "dims/bus-views-dimensioned.png",
+  "sheet_size_px": [
+   1280,
+   720
+  ],
+  "view_order": [
+   "front",
+   "three_quarter",
+   "side",
+   "back"
+  ],
+  "side_view_faces": "front of vehicle at image left (vehicle left side, +X, toward camera)"
+ },
+ "anchor": {
+  "dimension": "length",
+  "metres": 6.5,
+  "rationale": "Brief suggested 10-12 m, but the sheet is a stubby mini-bus (H/L=0.59): at 10 m it would be 5.9 m tall with 1.7 m wheels. 6.5 m long gives H 3.8 m, wheel dia 1.08 m, width 2.9 m - plausible for a shuttle bus. Change anchor_L if a longer bus is wanted (everything scales linearly)."
+ },
+ "overall": {
+  "length_z": 6.5,
+  "width_body_x": 2.965,
+  "width_incl_mirrors_x": 3.392,
+  "height_y": 3.809
+ },
+ "overall_notes": "",
+ "scale_px_per_m": {
+  "side": 59.08,
+  "front": 60.99,
+  "back": 60.65
+ },
+ "view_px_extents": {
+  "side": {
+   "front_x": 640,
+   "rear_x": 1024,
+   "ground_y": 485,
+   "roof_y": 260
+  },
+  "front": {
+   "x0": 42.7,
+   "x1": 222.7,
+   "mirror_x0": 23,
+   "mirror_x1": 239,
+   "ground_y": 484,
+   "roof_y": 251.7
+  },
+  "back": {
+   "x0": 1061,
+   "x1": 1241.7,
+   "mirror_x0": 1052.3,
+   "mirror_x1": 1249,
+   "ground_y": 484,
+   "roof_y": 253
+  }
+ },
+ "wheels": {
+  "diameter": 1.092,
+  "tyre_width": 0.442,
+  "track_centre_to_centre": 2.405,
+  "wheelbase": 3.614,
+  "front_axle_z": 1.887,
+  "rear_axle_z": -1.727,
+  "axle_height_y": 0.559,
+  "front_overhang": 1.363,
+  "rear_overhang": 1.523,
+  "ground_clearance_body": 0.508,
+  "positions": [
+   {
+    "name": "front",
+    "x": 1.202,
+    "y": 0.559,
+    "z": 1.887
+   },
+   {
+    "name": "front",
+    "x": -1.202,
+    "y": 0.559,
+    "z": 1.887
+   },
+   {
+    "name": "rear",
+    "x": 1.202,
+    "y": 0.559,
+    "z": -1.727
+   },
+   {
+    "name": "rear",
+    "x": -1.202,
+    "y": 0.559,
+    "z": -1.727
+   }
+  ]
+ },
+ "parts": [
+  {
+   "name": "entry door",
+   "kind": "door",
+   "bounds": {
+    "x": null,
+    "y": [
+     0.999,
+     3.216
+    ],
+    "z": [
+     1.473,
+     2.717
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "side"
+   ],
+   "size_xyz": [
+    null,
+    2.217,
+    1.244
+   ],
+   "center_xyz": [
+    null,
+    2.107,
+    2.095
+   ]
+  },
+  {
+   "name": "cab window",
+   "kind": "window",
+   "bounds": {
+    "x": null,
+    "y": [
+     2.099,
+     3.115
+    ],
+    "z": [
+     1.54,
+     2.488
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "side"
+   ],
+   "size_xyz": [
+    null,
+    1.016,
+    0.948
+   ],
+   "center_xyz": [
+    null,
+    2.607,
+    2.014
+   ]
+  },
+  {
+   "name": "passenger window 1",
+   "kind": "window",
+   "bounds": {
+    "x": null,
+    "y": [
+     2.074,
+     3.157
+    ],
+    "z": [
+     0.33,
+     1.236
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "side"
+   ],
+   "size_xyz": [
+    null,
+    1.083,
+    0.906
+   ],
+   "center_xyz": [
+    null,
+    2.615,
+    0.783
+   ]
+  },
+  {
+   "name": "passenger window 2",
+   "kind": "window",
+   "bounds": {
+    "x": null,
+    "y": [
+     2.074,
+     3.157
+    ],
+    "z": [
+     -0.728,
+     0.178
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "side"
+   ],
+   "size_xyz": [
+    null,
+    1.083,
+    0.906
+   ],
+   "center_xyz": [
+    null,
+    2.615,
+    -0.275
+   ]
+  },
+  {
+   "name": "passenger window 3",
+   "kind": "window",
+   "bounds": {
+    "x": null,
+    "y": [
+     2.074,
+     3.157
+    ],
+    "z": [
+     -1.803,
+     -0.88
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "side"
+   ],
+   "size_xyz": [
+    null,
+    1.083,
+    0.923
+   ],
+   "center_xyz": [
+    null,
+    2.615,
+    -1.341
+   ]
+  },
+  {
+   "name": "passenger window 4",
+   "kind": "window",
+   "bounds": {
+    "x": null,
+    "y": [
+     2.074,
+     3.157
+    ],
+    "z": [
+     -2.844,
+     -1.955
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "side"
+   ],
+   "size_xyz": [
+    null,
+    1.083,
+    0.889
+   ],
+   "center_xyz": [
+    null,
+    2.615,
+    -2.399
+   ]
+  },
+  {
+   "name": "cream stripe",
+   "kind": "trim",
+   "bounds": {
+    "x": null,
+    "y": [
+     1.608,
+     1.964
+    ],
+    "z": [
+     -3.25,
+     3.25
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "side"
+   ],
+   "size_xyz": [
+    null,
+    0.356,
+    6.5
+   ],
+   "center_xyz": [
+    null,
+    1.786,
+    0.0
+   ]
+  },
+  {
+   "name": "destination board",
+   "kind": "sign",
+   "bounds": {
+    "x": [
+     -0.984,
+     0.939
+    ],
+    "y": [
+     3.295,
+     3.661
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    1.923,
+    0.366,
+    null
+   ],
+   "center_xyz": [
+    -0.023,
+    3.478,
+    null
+   ]
+  },
+  {
+   "name": "windshield",
+   "kind": "window",
+   "bounds": {
+    "x": [
+     -1.344,
+     1.312
+    ],
+    "y": [
+     1.967,
+     3.148
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    2.656,
+    1.181,
+    null
+   ],
+   "center_xyz": [
+    -0.016,
+    2.558,
+    null
+   ]
+  },
+  {
+   "name": "grille",
+   "kind": "grille",
+   "bounds": {
+    "x": [
+     -0.733,
+     0.677
+    ],
+    "y": [
+     0.918,
+     1.443
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    1.41,
+    0.525,
+    null
+   ],
+   "center_xyz": [
+    -0.028,
+    1.181,
+    null
+   ]
+  },
+  {
+   "name": "headlight",
+   "kind": "light",
+   "bounds": {
+    "x": [
+     -1.307,
+     -0.848
+    ],
+    "y": [
+     0.967,
+     1.443
+    ],
+    "z": null
+   },
+   "mirrored_x": true,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.459,
+    0.476,
+    null
+   ],
+   "center_xyz": [
+    -1.077,
+    1.205,
+    null
+   ]
+  },
+  {
+   "name": "front bumper",
+   "kind": "bumper",
+   "bounds": {
+    "x": [
+     -1.536,
+     1.476
+    ],
+    "y": [
+     0.426,
+     0.82
+    ],
+    "z": [
+     2.869,
+     3.25
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front",
+    "side"
+   ],
+   "size_xyz": [
+    3.012,
+    0.394,
+    0.381
+   ],
+   "center_xyz": [
+    -0.03,
+    0.623,
+    3.059
+   ]
+  },
+  {
+   "name": "rear bumper",
+   "kind": "bumper",
+   "bounds": {
+    "x": [
+     -1.49,
+     1.505
+    ],
+    "y": [
+     0.429,
+     0.808
+    ],
+    "z": [
+     -3.25,
+     -2.903
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "back",
+    "side"
+   ],
+   "size_xyz": [
+    2.995,
+    0.379,
+    0.347
+   ],
+   "center_xyz": [
+    0.007,
+    0.619,
+    -3.077
+   ]
+  },
+  {
+   "name": "rear window",
+   "kind": "window",
+   "bounds": {
+    "x": [
+     -1.116,
+     1.126
+    ],
+    "y": [
+     2.094,
+     3.182
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "back"
+   ],
+   "size_xyz": [
+    2.242,
+    1.088,
+    null
+   ],
+   "center_xyz": [
+    0.005,
+    2.638,
+    null
+   ]
+  },
+  {
+   "name": "tail light",
+   "kind": "light",
+   "bounds": {
+    "x": [
+     1.044,
+     1.296
+    ],
+    "y": [
+     1.138,
+     1.522
+    ],
+    "z": null
+   },
+   "mirrored_x": true,
+   "measured_in": [
+    "back"
+   ],
+   "size_xyz": [
+    0.252,
+    0.384,
+    null
+   ],
+   "center_xyz": [
+    1.17,
+    1.33,
+    null
+   ]
+  },
+  {
+   "name": "plate recess",
+   "kind": "trim",
+   "bounds": {
+    "x": [
+     -0.567,
+     0.57
+    ],
+    "y": [
+     0.928,
+     1.357
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "back"
+   ],
+   "size_xyz": [
+    1.137,
+    0.429,
+    null
+   ],
+   "center_xyz": [
+    0.002,
+    1.143,
+    null
+   ]
+  },
+  {
+   "name": "side mirror",
+   "kind": "mirror",
+   "bounds": {
+    "x": [
+     -1.799,
+     -1.487
+    ],
+    "y": [
+     2.0,
+     2.492
+    ],
+    "z": null
+   },
+   "mirrored_x": true,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.312,
+    0.492,
+    null
+   ],
+   "center_xyz": [
+    -1.643,
+    2.246,
+    null
+   ]
+  }
+ ],
+ "consistency": {
+  "body_width_front_view_m": 2.951,
+  "body_width_back_view_m": 2.979,
+  "mirror_span_front_m": 3.541,
+  "mirror_span_back_m": 3.243,
+  "track_front_view_m": 2.408,
+  "track_back_view_m": 2.401,
+  "front_view_scale_vs_side": 1.032,
+  "back_view_scale_vs_side": 1.027,
+  "three_quarter_bbox_width_m_at_height_scale": 5.541,
+  "three_quarter_implied_yaw_from_side_deg": 63.5,
+  "three_quarter_check": "ok"
+ },
+ "notes": [
+  "Single entry door just behind the nose, ahead of the front wheel (about Z +2.6 to +1.4 m), with the cab window set into it.",
+  "Cream stripe/trim runs the full length at ~1.9-2.0 m height; cream wheel-arch trim.",
+  "Flat roof, slightly rounded corners; destination board above the windshield."
+ ],
+ "view_disagreements": [
+  "Sheet shows a mini-bus rather than a 10-12 m city bus; anchor changed (see anchor.rationale)."
+ ],
+ "bounding_box_xyz_m": [
+  2.96,
+  3.81,
+  6.5
+ ],
+ "bounding_box_note": "body width excluding mirrors; includes exhaust hood for the food truck",
+ "key_dimensions": {
+  "wheel_diameter": 1.092,
+  "tyre_width": 0.442,
+  "track_centre_to_centre": 2.405,
+  "wheelbase": 3.614,
+  "front_overhang": 1.363,
+  "rear_overhang": 1.523,
+  "ground_clearance_body": 0.508,
+  "axle_height_y": 0.559,
+  "width_incl_mirrors": 3.392
+ }
+}

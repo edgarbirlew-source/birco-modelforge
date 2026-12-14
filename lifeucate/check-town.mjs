@@ -17,7 +17,7 @@ const SPEC = {
   foodTruck: { kind: 'vehicle', tris: [800, 12000], bytes: 1500000, size: [6.0, 2.2, 2.9], nodes: VEH, glass: true, lod: true },
   bike: { kind: 'bike', tris: [700, 2500], bytes: 1200000, size: [1.8, 0.6, 1.1], nodes: ['body', 'wheel_fl', 'wheel_rl'] },
   house: { kind: 'building', tris: [800, 12000], bytes: 2500000, footprint: [9.2, 6.0], shell: true, lod: true },
-  bakery: { kind: 'building', tris: [800, 12000], bytes: 2500000, footprint: [10, 7], shell: true, lod: true },
+  bakery: { kind: 'building', tris: [800, 12000], bytes: 2500000, footprint: [6.063, 5.06], shell: true, lod: true },
   shop: { kind: 'building', tris: [7000, 10000], bytes: 2000000, footprint: [8, 6], shell: true },
   shop_teal: { kind: 'building', tris: [7000, 10000], bytes: 2000000, footprint: [8, 6], shell: true },
   shop_coral: { kind: 'building', tris: [7000, 10000], bytes: 2000000, footprint: [8, 6], shell: true },

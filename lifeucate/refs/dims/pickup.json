@@ -1,0 +1,627 @@
+{
+ "schema": "modelforge-dims/1",
+ "id": "pickup",
+ "name": "Compact pickup (blue extended-cab)",
+ "category": "vehicle",
+ "units": "m",
+ "axes": "Y-up, +Z = front of vehicle, +X = vehicle left (right side of the front-view image), origin = ground contact centre of the length x body-width box (X=0 on centreline, Z=0 at mid-length)",
+ "source": {
+  "sheet": "views/pickup-views.png",
+  "annotated": "dims/pickup-views-dimensioned.png",
+  "sheet_size_px": [
+   1280,
+   720
+  ],
+  "view_order": [
+   "front",
+   "three_quarter",
+   "side",
+   "back"
+  ],
+  "side_view_faces": "front of vehicle at image left (vehicle left side, +X, toward camera)"
+ },
+ "anchor": {
+  "dimension": "length",
+  "metres": 5.3,
+  "rationale": "Compact extended-cab pickup ~5.3 m long as briefed. The sheet is chunky (H/L=0.41) so height is 2.2 m (real ~1.8 m); the sheet proportions are kept."
+ },
+ "overall": {
+  "length_z": 5.3,
+  "width_body_x": 2.269,
+  "width_incl_mirrors_x": 2.405,
+  "height_y": 2.197
+ },
+ "overall_notes": "",
+ "scale_px_per_m": {
+  "side": 75.09,
+  "front": 80.1,
+  "back": 78.55
+ },
+ "view_px_extents": {
+  "side": {
+   "front_x": 636,
+   "rear_x": 1034,
+   "ground_y": 451.5,
+   "roof_y": 286.5
+  },
+  "front": {
+   "x0": 41.7,
+   "x1": 220,
+   "mirror_x0": 34,
+   "mirror_x1": 228.3,
+   "ground_y": 455.3,
+   "roof_y": 279.3
+  },
+  "back": {
+   "x0": 1061.7,
+   "x1": 1243.3,
+   "mirror_x0": 1057.7,
+   "mirror_x1": 1245,
+   "ground_y": 455.3,
+   "roof_y": 282.7
+  }
+ },
+ "wheels": {
+  "diameter": 0.932,
+  "tyre_width": 0.406,
+  "track_centre_to_centre": 1.884,
+  "wheelbase": 3.342,
+  "front_axle_z": 1.744,
+  "rear_axle_z": -1.598,
+  "axle_height_y": 0.459,
+  "front_overhang": 0.906,
+  "rear_overhang": 1.052,
+  "ground_clearance_body": 0.419,
+  "positions": [
+   {
+    "name": "front",
+    "x": 0.942,
+    "y": 0.459,
+    "z": 1.744
+   },
+   {
+    "name": "front",
+    "x": -0.942,
+    "y": 0.459,
+    "z": 1.744
+   },
+   {
+    "name": "rear",
+    "x": 0.942,
+    "y": 0.459,
+    "z": -1.598
+   },
+   {
+    "name": "rear",
+    "x": -0.942,
+    "y": 0.459,
+    "z": -1.598
+   }
+  ]
+ },
+ "parts": [
+  {
+   "name": "hood",
+   "kind": "body",
+   "bounds": {
+    "x": null,
+    "y": [
+     0.419,
+     1.485
+    ],
+    "z": [
+     1.105,
+     2.65
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "side"
+   ],
+   "size_xyz": [
+    null,
+    1.066,
+    1.545
+   ],
+   "center_xyz": [
+    null,
+    0.952,
+    1.877
+   ]
+  },
+  {
+   "name": "cab",
+   "kind": "body",
+   "bounds": {
+    "x": null,
+    "y": [
+     0.419,
+     2.191
+    ],
+    "z": [
+     -0.732,
+     1.105
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "side"
+   ],
+   "size_xyz": [
+    null,
+    1.772,
+    1.837
+   ],
+   "center_xyz": [
+    null,
+    1.305,
+    0.186
+   ]
+  },
+  {
+   "name": "cargo bed",
+   "kind": "body",
+   "bounds": {
+    "x": null,
+    "y": [
+     0.419,
+     1.571
+    ],
+    "z": [
+     -2.65,
+     -0.732
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "side"
+   ],
+   "size_xyz": [
+    null,
+    1.152,
+    1.918
+   ],
+   "center_xyz": [
+    null,
+    0.995,
+    -1.691
+   ]
+  },
+  {
+   "name": "front door",
+   "kind": "door",
+   "bounds": {
+    "x": null,
+    "y": [
+     0.526,
+     2.057
+    ],
+    "z": [
+     0.067,
+     1.198
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "side"
+   ],
+   "size_xyz": [
+    null,
+    1.531,
+    1.131
+   ],
+   "center_xyz": [
+    null,
+    1.292,
+    0.632
+   ]
+  },
+  {
+   "name": "rear half-door",
+   "kind": "door",
+   "bounds": {
+    "x": null,
+    "y": [
+     0.526,
+     2.057
+    ],
+    "z": [
+     -0.732,
+     0.067
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "side"
+   ],
+   "size_xyz": [
+    null,
+    1.531,
+    0.799
+   ],
+   "center_xyz": [
+    null,
+    1.292,
+    -0.333
+   ]
+  },
+  {
+   "name": "front door window",
+   "kind": "window",
+   "bounds": {
+    "x": null,
+    "y": [
+     1.525,
+     2.057
+    ],
+    "z": [
+     0.2,
+     0.906
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "side"
+   ],
+   "size_xyz": [
+    null,
+    0.532,
+    0.706
+   ],
+   "center_xyz": [
+    null,
+    1.791,
+    0.553
+   ]
+  },
+  {
+   "name": "rear door window",
+   "kind": "window",
+   "bounds": {
+    "x": null,
+    "y": [
+     1.525,
+     2.057
+    ],
+    "z": [
+     -0.466,
+     -0.013
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "side"
+   ],
+   "size_xyz": [
+    null,
+    0.532,
+    0.453
+   ],
+   "center_xyz": [
+    null,
+    1.791,
+    -0.24
+   ]
+  },
+  {
+   "name": "windshield",
+   "kind": "window",
+   "bounds": {
+    "x": [
+     -0.8,
+     0.801
+    ],
+    "y": [
+     1.564,
+     2.089
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    1.601,
+    0.525,
+    null
+   ],
+   "center_xyz": [
+    0.001,
+    1.827,
+    null
+   ]
+  },
+  {
+   "name": "rear window",
+   "kind": "window",
+   "bounds": {
+    "x": [
+     -0.754,
+     0.694
+    ],
+    "y": [
+     1.595,
+     2.066
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "back"
+   ],
+   "size_xyz": [
+    1.448,
+    0.471,
+    null
+   ],
+   "center_xyz": [
+    -0.03,
+    1.83,
+    null
+   ]
+  },
+  {
+   "name": "grille",
+   "kind": "grille",
+   "bounds": {
+    "x": [
+     -0.572,
+     0.539
+    ],
+    "y": [
+     0.903,
+     1.29
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    1.111,
+    0.387,
+    null
+   ],
+   "center_xyz": [
+    -0.016,
+    1.097,
+    null
+   ]
+  },
+  {
+   "name": "headlight",
+   "kind": "light",
+   "bounds": {
+    "x": [
+     -0.984,
+     -0.597
+    ],
+    "y": [
+     1.027,
+     1.277
+    ],
+    "z": [
+     2.304,
+     2.543
+    ]
+   },
+   "mirrored_x": true,
+   "measured_in": [
+    "front",
+    "side"
+   ],
+   "size_xyz": [
+    0.387,
+    0.25,
+    0.239
+   ],
+   "center_xyz": [
+    -0.79,
+    1.152,
+    2.423
+   ]
+  },
+  {
+   "name": "front bumper",
+   "kind": "bumper",
+   "bounds": {
+    "x": [
+     -1.071,
+     1.076
+    ],
+    "y": [
+     0.378,
+     0.903
+    ],
+    "z": [
+     2.171,
+     2.65
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front",
+    "side"
+   ],
+   "size_xyz": [
+    2.147,
+    0.525,
+    0.479
+   ],
+   "center_xyz": [
+    0.003,
+    0.641,
+    2.41
+   ]
+  },
+  {
+   "name": "rear bumper",
+   "kind": "bumper",
+   "bounds": {
+    "x": [
+     -1.156,
+     1.156
+    ],
+    "y": [
+     0.513,
+     0.857
+    ],
+    "z": [
+     -2.663,
+     -2.197
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "back",
+    "side"
+   ],
+   "size_xyz": [
+    2.312,
+    0.344,
+    0.466
+   ],
+   "center_xyz": [
+    0.0,
+    0.685,
+    -2.43
+   ]
+  },
+  {
+   "name": "tail light",
+   "kind": "light",
+   "bounds": {
+    "x": [
+     0.897,
+     1.092
+    ],
+    "y": [
+     1.001,
+     1.404
+    ],
+    "z": [
+     -2.583,
+     -2.41
+    ]
+   },
+   "mirrored_x": true,
+   "measured_in": [
+    "back",
+    "side"
+   ],
+   "size_xyz": [
+    0.195,
+    0.403,
+    0.173
+   ],
+   "center_xyz": [
+    0.995,
+    1.202,
+    -2.497
+   ]
+  },
+  {
+   "name": "tailgate",
+   "kind": "body",
+   "bounds": {
+    "x": [
+     -0.901,
+     0.901
+    ],
+    "y": [
+     0.853,
+     1.573
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "back"
+   ],
+   "size_xyz": [
+    1.802,
+    0.72,
+    null
+   ],
+   "center_xyz": [
+    0.0,
+    1.213,
+    null
+   ]
+  },
+  {
+   "name": "side mirror",
+   "kind": "mirror",
+   "bounds": {
+    "x": [
+     -1.208,
+     -0.896
+    ],
+    "y": [
+     1.481,
+     1.718
+    ],
+    "z": [
+     0.786,
+     1.099
+    ]
+   },
+   "mirrored_x": true,
+   "measured_in": [
+    "front",
+    "side"
+   ],
+   "size_xyz": [
+    0.312,
+    0.237,
+    0.313
+   ],
+   "center_xyz": [
+    -1.052,
+    1.599,
+    0.943
+   ]
+  }
+ ],
+ "consistency": {
+  "body_width_front_view_m": 2.226,
+  "body_width_back_view_m": 2.312,
+  "mirror_span_front_m": 2.426,
+  "mirror_span_back_m": 2.384,
+  "track_front_view_m": 1.831,
+  "track_back_view_m": 1.937,
+  "front_view_scale_vs_side": 1.067,
+  "back_view_scale_vs_side": 1.046,
+  "three_quarter_bbox_width_m_at_height_scale": 4.514,
+  "three_quarter_implied_yaw_from_side_deg": 61.5,
+  "three_quarter_check": "ok"
+ },
+ "notes": [
+  "Extended cab: two forward doors plus small rear-hinged half doors.",
+  "Cargo-bed floor depth is not visible on the sheet; assume floor ~0.35 m below the bed-rail top.",
+  "Tyres are large and chunky (dia ~0.93 m) - stylized."
+ ],
+ "view_disagreements": [
+  "Front/back view body widths differ by ~4% (2.23 vs 2.31 m); mean 2.27 m used.",
+  "Front and back views are drawn ~5-7% larger than the side view at equal height (slight perspective); each view was normalized by matching ground-to-roof height."
+ ],
+ "bounding_box_xyz_m": [
+  2.27,
+  2.2,
+  5.3
+ ],
+ "bounding_box_note": "body width excluding mirrors; includes exhaust hood for the food truck",
+ "key_dimensions": {
+  "wheel_diameter": 0.932,
+  "tyre_width": 0.406,
+  "track_centre_to_centre": 1.884,
+  "wheelbase": 3.342,
+  "front_overhang": 0.906,
+  "rear_overhang": 1.052,
+  "ground_clearance_body": 0.419,
+  "axle_height_y": 0.459,
+  "width_incl_mirrors": 2.405
+ }
+}

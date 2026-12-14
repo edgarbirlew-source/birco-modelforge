@@ -14,7 +14,7 @@
 
 ## Reference views
 - Sheets are in `lifeucate/refs/`. Front, side and back paintings are packed into the shared atlas and mapped onto each mesh. `node lifeucate/test-reference.mjs` still checks the cameras, the silhouette fit and the projection.
-- Dimension specs now drive the cameras and cap the silhouette fit. `lifeucate/refs/bakery.dimensions.json` is provisional (footprint 10 m by 7 m) until Edgar's dimension sheet arrives. The bakery still does not pass: it is a box with an awning slab and a cupcake ball. #726, #727, #729 and #730 stay unmerged. The art gate is not claimed passed. QUEUE is still open.
+- Edgar's dimension specs and dimensioned sheets are in `lifeucate/refs/dims/` (metres, Y-up, +Z front, origin at ground centre). `check-dims.mjs` fails a GLB whose box is more than 3% off `bounding_box_xyz_m`. The bakery box is 6.18 x 5.56 x 5.16 against 6.06 x 5.61 x 5.06. The mesh is still a projected box with a pink cupcake sphere, so it does not pass the board. #726, #727, #729 and #730 stay unmerged. The art gate is not claimed passed. QUEUE is still open.
 
 ## ModelForge gained
 - Beveled-box and wall-opening builders, a shared PBR atlas, low-poly GLB export with triangle and size checks, and `lifeucate/render-board.mjs` to frame a model beside the style board.

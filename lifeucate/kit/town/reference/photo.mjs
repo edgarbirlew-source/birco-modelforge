@@ -10,9 +10,24 @@ import { decodePNG, encodePNG } from '../png.mjs';
 import { ATLAS, GRID, uvRect } from '../atlas.mjs';
 import { contentBox } from './intake.mjs';
 import { bakeProjection } from './project.mjs';
-import { loadDimensionSpec, partBox, camerasForSpec } from './dimensions.mjs';
+import { loadDimensionSpec, partBox, camerasForSpec, resolvedBounds } from './dimensions.mjs';
 
 const REFS = path.join(path.dirname(new URL(import.meta.url).pathname), '..', '..', '..', 'refs');
+
+function loadPanels(name) {
+  const img = decodePNG(fs.readFileSync(path.join(REFS, name)));
+  const pw = Math.floor(img.width / 4);
+  const views = {};
+  ['front', 'threeQuarter', 'side', 'back'].forEach((label, i) => {
+    const rgba = Buffer.alloc(pw * img.height * 4);
+    for (let y = 0; y < img.height; y++) {
+      img.rgba.copy(rgba, y * pw * 4, (y * img.width + i * pw) * 4, (y * img.width + i * pw + pw) * 4);
+    }
+    const bg = [rgba[0], rgba[1], rgba[2]];
+    views[label] = { rgba, width: pw, height: img.height, background: bg };
+  });
+  return views;
+}
 
 function loadSheet(name) {
   const img = decodePNG(fs.readFileSync(path.join(REFS, name)));
@@ -269,47 +284,55 @@ function addSphere(parts, r, x, y, z, rect, seg, segh) {
 }
 
 function bakerySpec() {
-  return loadDimensionSpec(JSON.parse(fs.readFileSync(path.join(REFS, 'bakery.dimensions.json'), 'utf8')));
+  return loadDimensionSpec(JSON.parse(fs.readFileSync(path.join(REFS, 'dims', 'bakery.json'), 'utf8')));
 }
 
 function shapedBakery() {
   const spec = bakerySpec();
-  const W = spec.size.width, D = spec.size.length, H = spec.size.height;
-  const y0 = 0, y1 = H, zFront = D / 2, zBack = -D / 2;
+  const W = spec.size.width, D = spec.size.length;
+  // Wall sits inside the 5.06 m depth so the front awning can project ~0.48 m
+  // and the whole building still matches bounding_box_xyz_m.
+  const x0 = -3.031, x1 = 3.031, y0 = 0, y1 = spec.parapet || 5;
+  const z0 = -2.45, z1 = 2.16, zAw = 2.64;
   const front = rectOf(0, 5), side = rectOf(1, 5), back = rectOf(2, 5);
-  const aw = rectOf(5, 7), cup = rectOf(6, 7), prop = rectOf(7, 7);
+  const aw = rectOf(5, 7), cup = rectOf(6, 7);
+  const brick = uvRect('brick');
   const uv = (r, u0, v0, u1, v1) => {
     const du = r.u1 - r.u0, dv = r.v1 - r.v0;
     return [[r.u0 + u0 * du, r.v0 + v0 * dv], [r.u0 + u1 * du, r.v0 + v0 * dv], [r.u0 + u1 * du, r.v0 + v1 * dv], [r.u0 + u0 * du, r.v0 + v1 * dv]];
   };
   const shell = empty();
   const F = uv(front, 0, 0, 1, 1);
-  gridQuad(shell, [-W / 2, y0, zFront], [W / 2, y0, zFront], [W / 2, y1, zFront], [-W / 2, y1, zFront], [0, 0, 1], ...F, 22, 16);
   const S = uv(side, 0, 0, 1, 1);
-  gridQuad(shell, [W / 2, y0, zFront], [W / 2, y0, zBack], [W / 2, y1, zBack], [W / 2, y1, zFront], [1, 0, 0], ...S, 12, 14);
-  gridQuad(shell, [-W / 2, y0, zBack], [-W / 2, y0, zFront], [-W / 2, y1, zFront], [-W / 2, y1, zBack], [-1, 0, 0], ...S, 8, 10);
   const B = uv(back, 0, 0, 1, 1);
-  gridQuad(shell, [W / 2, y0, zBack], [-W / 2, y0, zBack], [-W / 2, y1, zBack], [W / 2, y1, zBack], [0, 0, -1], ...B, 12, 12);
-  const roof = uvRect('cream');
-  const R = uv(roof, 0, 0, 1, 1);
-  gridQuad(shell, [-W / 2, y1, zFront], [W / 2, y1, zFront], [W / 2, y1, zBack], [-W / 2, y1, zBack], [0, 1, 0], ...R, 8, 6);
-  const trim = empty();
   const A = uv(aw, 0, 0, 1, 1);
-  const awning = partBox(spec, 'awning');
-  const doorAwning = partBox(spec, 'doorAwning');
-  gridQuad(trim, [awning.min[0], awning.min[1], awning.max[2]], [awning.max[0], awning.min[1], awning.max[2]], [awning.max[0], awning.max[1], awning.max[2]], [awning.min[0], awning.max[1], awning.max[2]], [0, 0, 1], ...A, 16, 4);
-  gridQuad(trim, [awning.min[0], awning.max[1], awning.max[2]], [awning.max[0], awning.max[1], awning.max[2]], [awning.max[0], awning.max[1], awning.min[2]], [awning.min[0], awning.max[1], awning.min[2]], [0, 1, 0], ...A, 16, 6);
-  gridQuad(trim, [doorAwning.min[0], doorAwning.min[1], doorAwning.max[2]], [doorAwning.max[0], doorAwning.min[1], doorAwning.max[2]], [doorAwning.max[0], doorAwning.max[1], doorAwning.max[2]], [doorAwning.min[0], doorAwning.max[1], doorAwning.max[2]], [0, 0, 1], ...A, 6, 3);
-  const P = uv(prop, 0, 0, 1, 1);
-  gridQuad(trim, [-5.6, 0, 1.9], [5.6, 0, 1.9], [5.6, 0.08, 1.9], [-5.6, 0.08, 1.9], [0, 0, 1], ...P, 4, 2);
-  gridQuad(trim, [-5.6, 0.08, 1.9], [5.6, 0.08, 1.9], [5.6, 0.08, -0.2], [-5.6, 0.08, -0.2], [0, 1, 0], ...P, 10, 4);
-  for (const x of [-4.15, 4.15]) {
-    gridQuad(trim, [x - 0.45, 0.1, 1.15], [x + 0.45, 0.1, 1.15], [x + 0.45, 1.35, 1.15], [x - 0.45, 1.35, 1.15], [0, 0, 1], ...P, 3, 4);
+  const brickUv = uv(brick, 0, 0, 1, 1);
+  const roof = uv(uvRect('cream'), 0, 0, 1, 1);
+  gridQuad(shell, [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], [0, 0, 1], ...F, 24, 18);
+  gridQuad(shell, [x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [1, 0, 0], ...S, 16, 14);
+  gridQuad(shell, [x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0], [-1, 0, 0], ...brickUv, 8, 10);
+  gridQuad(shell, [x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0], [0, 0, -1], ...B, 14, 12);
+  gridQuad(shell, [x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0], [0, 1, 0], ...roof, 8, 6);
+  // Front awning projects toward +Z. Side lip wraps the +X corner.
+  const ay0 = 2.93, ay1 = 4.09;
+  const sx = 3.10;
+  gridQuad(shell, [x0, ay0, zAw], [sx, ay0, zAw], [sx, ay1, zAw], [x0, ay1, zAw], [0, 0, 1], ...A, 20, 6);
+  gridQuad(shell, [x0, ay1, zAw], [sx, ay1, zAw], [sx, ay1, z1], [x0, ay1, z1], [0, 1, 0], ...A, 20, 4);
+  gridQuad(shell, [x0, ay0, z1], [sx, ay0, z1], [sx, ay0, zAw], [x0, ay0, zAw], [0, -1, 0], ...A, 20, 4);
+  gridQuad(shell, [sx, ay0, z1], [sx, ay0, zAw], [sx, ay1, zAw], [sx, ay1, z1], [1, 0, 0], ...A, 4, 4);
+  gridQuad(shell, [x0, ay0, zAw], [x0, ay0, z1], [x0, ay1, z1], [x0, ay1, zAw], [-1, 0, 0], ...A, 4, 4);
+  gridQuad(shell, [sx, 3.00, z1], [sx, 3.00, z0], [sx, 4.15, z0], [sx, 4.15, z1], [1, 0, 0], ...A, 12, 4);
+  gridQuad(shell, [x1, 4.15, z1], [x1, 4.15, z0], [sx, 4.15, z0], [sx, 4.15, z1], [0, 1, 0], ...A, 8, 3);
+  // Cornice and the two parapet caps.
+  gridQuad(shell, [-3.08, 4.10, 2.28], [3.08, 4.10, 2.28], [3.08, 4.30, 2.28], [-3.08, 4.30, 2.28], [0, 0, 1], ...brickUv, 16, 2);
+  for (const cx of [-2.745, 2.745]) {
+    gridQuad(shell, [cx - 0.285, 5.0, 2.16], [cx + 0.285, 5.0, 2.16], [cx + 0.285, 5.26, 2.16], [cx - 0.285, 5.26, 2.16], [0, 0, 1], ...brickUv, 3, 2);
+    gridQuad(shell, [cx - 0.285, 5.26, 2.16], [cx + 0.285, 5.26, 2.16], [cx + 0.285, 5.26, 1.60], [cx - 0.285, 5.26, 1.60], [0, 1, 0], ...brickUv, 3, 2);
   }
-  gridQuad(trim, [0.7, 0.15, 1.35], [1.7, 0.15, 1.35], [1.7, 1.55, 1.35], [0.7, 1.55, 1.35], [0, 0, 1], ...P, 3, 4);
-  const cupcake = partBox(spec, 'cupcake');
-  addSphere(trim, cupcake.size.height * 0.42, cupcake.center[0], cupcake.center[1], cupcake.center[2], cup, 16, 12);
-  addSphere(trim, cupcake.size.height * 0.1, cupcake.center[0], cupcake.max[1], cupcake.center[2], cup, 8, 6);
+  const trim = empty();
+  const cupX = 2.07, cupR = 0.52, cupY = 5.04;
+  addSphere(trim, cupR, cupX, cupY, 2.20, cup, 18, 14);
+  addSphere(trim, 0.12, cupX, cupY + cupR * 0.72, 2.42, uvRect('brick'), 8, 6);
   const shellN = new Node('shell', 'paint');
   shellN.add(geoFrom(shell));
   const trimN = new Node('trim', 'paint');
@@ -317,15 +340,15 @@ function shapedBakery() {
   const glow = new Node('window_lit', 'window_lit');
   const g = empty();
   const lamp = uv(uvRect('lamp'), 0, 0, 1, 1);
-  gridQuad(g, [3.15, 3.55, 0.03], [3.4, 3.55, 0.03], [3.4, 3.85, 0.03], [3.15, 3.85, 0.03], [0, 0, 1], ...lamp, 2, 2);
+  gridQuad(g, [1.7, 2.15, z1 + 0.02], [2.4, 2.15, z1 + 0.02], [2.4, 2.70, z1 + 0.02], [1.7, 2.70, z1 + 0.02], [0, 0, 1], ...lamp, 2, 2);
   glow.add(geoFrom(g));
   const far = new Node('lod1', 'paint');
   const f = empty();
-  gridQuad(f, [-W / 2, y0, zFront], [W / 2, y0, zFront], [W / 2, y1, zFront], [-W / 2, y1, zFront], [0, 0, 1], ...F, 22, 16);
-  gridQuad(f, [W / 2, y0, zFront], [W / 2, y0, zBack], [W / 2, y1, zBack], [W / 2, y1, zFront], [1, 0, 0], ...S, 14, 14);
-  gridQuad(f, [-W / 2, y1, zFront], [W / 2, y1, zFront], [W / 2, y1, zBack], [-W / 2, y1, zBack], [0, 1, 0], ...R, 10, 8);
-  gridQuad(f, [awning.min[0], awning.center[1], awning.max[2]], [awning.max[0], awning.center[1], awning.max[2]], [awning.max[0], awning.max[1], awning.max[2]], [awning.min[0], awning.max[1], awning.max[2]], [0, 0, 1], ...A, 14, 4);
-  addSphere(f, cupcake.size.height * 0.4, cupcake.center[0], cupcake.center[1], cupcake.center[2], cup, 12, 10);
+  gridQuad(f, [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], [0, 0, 1], ...F, 20, 16);
+  gridQuad(f, [x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [1, 0, 0], ...S, 16, 14);
+  gridQuad(f, [x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0], [0, 1, 0], ...roof, 10, 8);
+  gridQuad(f, [x0, ay0, zAw], [x1, ay0, zAw], [x1, ay1, zAw], [x0, ay1, zAw], [0, 0, 1], ...A, 16, 6);
+  addSphere(f, cupR * 0.9, cupX, cupY, 2.20, cup, 12, 10);
   far.add(geoFrom(f));
   const world = empty();
   for (const src of [shell, trim, g]) {
@@ -336,7 +359,7 @@ function shapedBakery() {
   return {
     id: 'bakery', job: 'MF-UCATE-20261213-BLDG', kind: 'building',
     nodes: [shellN, trimN, glow, far],
-    extras: { job: 'MF-UCATE-20261213-BLDG', atlas: 'town-atlas-v1', origin: 'front-centre', front: '+Z', footprint: [W, D], lod: true, reference: true },
+    extras: { job: 'MF-UCATE-20261213-BLDG', atlas: 'town-atlas-v1', origin: 'ground-centre', front: '+Z', footprint: [W, D], lod: true, reference: true },
     world: {
       positions: new Float32Array(world.pos),
       normals: new Float32Array(world.nrm),
@@ -370,19 +393,26 @@ export function paintReferenceAtlas(albedoPng) {
       : building(id, spec.job, spec.size, rects));
   }
   const shaped = shapedBakery();
-  const views = loadSheet('bakery-views.png');
+  const views = loadPanels('bakery-views.png');
   const rgb = rgbOf(image.rgba);
   const dim = bakerySpec();
   const cameras = camerasForSpec(dim);
-  for (const name of ['front', 'side', 'back']) views[name].background = views[name].background || [226, 217, 212];
   const baked = bakeProjection(shaped.world, { front: views.front, side: views.side, back: views.back }, cameras, {
-    size: ATLAS, rgb, depthBias: 0.3, backgroundTolerance: 16,
+    size: ATLAS, rgb, depthBias: 0.06, backgroundTolerance: 18,
   });
   for (let i = 0; i < baked.covered.length; i++) {
     if (!baked.covered[i]) continue;
     image.rgba[i * 4] = rgb[i * 3];
     image.rgba[i * 4 + 1] = rgb[i * 3 + 1];
     image.rgba[i * 4 + 2] = rgb[i * 3 + 2];
+  }
+  // The cupcake is a solid frosting colour. Projecting the sign photo onto a sphere smears it.
+  const cupRect = rectOf(6, 7);
+  for (let y = Math.floor(cupRect.v0 * ATLAS); y < Math.ceil(cupRect.v1 * ATLAS); y++) {
+    for (let x = Math.floor(cupRect.u0 * ATLAS); x < Math.ceil(cupRect.u1 * ATLAS); x++) {
+      const d = (y * ATLAS + x) * 4;
+      image.rgba[d] = 0xf0; image.rgba[d + 1] = 0xb4; image.rgba[d + 2] = 0xc8;
+    }
   }
   delete shaped.world;
   assets.push(shaped);

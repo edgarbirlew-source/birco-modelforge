@@ -39,6 +39,8 @@ jobs:
         working-directory: lifeucate
       - run: node test-reference.mjs
         working-directory: lifeucate
+      - run: node check-dims.mjs /tmp/town-bake
+        working-directory: lifeucate
       - run: npm install --no-save --no-package-lock eslint@9 && node tools/pages_script_check.mjs   # page scripts: no undeclared names (2026-11-23 Models page break)
       - run: python tools/models_check.py   # AI 3D models on /models/ (Recon v5, CCC supercar): file hash, rig or car contract, no failed check
       - run: python tools/test_glb_quality_gate.py   # triangle budget guard + mesh quality gate: a noisy, holey, speckled 300k triangle character must fail (Workbench Curly Haired Girl defect, 2026-12-14)

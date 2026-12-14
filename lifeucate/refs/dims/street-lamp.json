@@ -1,0 +1,340 @@
+{
+ "schema": "modelforge-dims/1",
+ "id": "street-lamp",
+ "name": "Street lamp (cast-iron post, glowing globe)",
+ "category": "prop",
+ "units": "m",
+ "axes": "Y-up, +Z = front/facade side, +X = object left (right side of the front-view image), origin = ground-level centre of the main footprint",
+ "source": {
+  "sheet": "views/props-views.png",
+  "annotated": "dims/props-views-dimensioned.png",
+  "sheet_size_px": [
+   1280,
+   720
+  ],
+  "view_order": [
+   "front",
+   "three_quarter",
+   "side",
+   "back"
+  ],
+  "view_notes": ""
+ },
+ "anchor": {
+  "dimension": "overall height",
+  "metres": 4.0,
+  "rationale": "Pedestrian street lamp ~4 m; globe 0.6 m, post 0.16 m dia, base 0.62 m."
+ },
+ "scale_px_per_m": {
+  "front": 61.25,
+  "side": 61.25,
+  "back": 61.25
+ },
+ "overall": {
+  "height_y": 4.0,
+  "base_diameter": 0.616,
+  "globe_diameter": 0.611,
+  "pole_diameter": 0.163
+ },
+ "key_dimensions": {
+  "globe_centre_height_y": 3.504,
+  "globe_height": 0.588
+ },
+ "view_px_extents": {
+  "front": {
+   "gy": 258.3,
+   "cx": 183.3,
+   "x0": 164,
+   "x1": 201.7,
+   "top": 13.3
+  },
+  "side": {
+   "gy": 258.3,
+   "cx": 781.5,
+   "x0": 761,
+   "x1": 802,
+   "top": 13.3
+  },
+  "back": {
+   "gy": 258.3,
+   "cx": 1089.5,
+   "x0": 1069,
+   "x1": 1110,
+   "top": 13.3
+  }
+ },
+ "parts": [
+  {
+   "name": "finial + cap",
+   "kind": "head",
+   "bounds": {
+    "x": [
+     -0.152,
+     0.142
+    ],
+    "y": [
+     3.781,
+     4.0
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.294,
+    0.219,
+    null
+   ],
+   "center_xyz": [
+    -0.005,
+    3.891,
+    null
+   ]
+  },
+  {
+   "name": "globe",
+   "kind": "light",
+   "bounds": {
+    "x": [
+     -0.31,
+     0.3
+    ],
+    "y": [
+     3.21,
+     3.798
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.61,
+    0.588,
+    null
+   ],
+   "center_xyz": [
+    -0.005,
+    3.504,
+    null
+   ]
+  },
+  {
+   "name": "globe collar",
+   "kind": "trim",
+   "bounds": {
+    "x": [
+     -0.184,
+     0.158
+    ],
+    "y": [
+     3.102,
+     3.21
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.342,
+    0.108,
+    null
+   ],
+   "center_xyz": [
+    -0.013,
+    3.156,
+    null
+   ]
+  },
+  {
+   "name": "neck collar",
+   "kind": "trim",
+   "bounds": {
+    "x": [
+     -0.124,
+     0.109
+    ],
+    "y": [
+     2.857,
+     3.02
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.233,
+    0.163,
+    null
+   ],
+   "center_xyz": [
+    -0.007,
+    2.939,
+    null
+   ]
+  },
+  {
+   "name": "pole",
+   "kind": "post",
+   "bounds": {
+    "x": [
+     -0.082,
+     0.082
+    ],
+    "y": [
+     1.197,
+     2.857
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.164,
+    1.66,
+    null
+   ],
+   "center_xyz": [
+    0.0,
+    2.027,
+    null
+   ]
+  },
+  {
+   "name": "lower collar",
+   "kind": "trim",
+   "bounds": {
+    "x": [
+     -0.136,
+     0.137
+    ],
+    "y": [
+     1.087,
+     1.197
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.273,
+    0.11,
+    null
+   ],
+   "center_xyz": [
+    0.001,
+    1.142,
+    null
+   ]
+  },
+  {
+   "name": "base flare",
+   "kind": "base",
+   "bounds": {
+    "x": [
+     -0.217,
+     0.207
+    ],
+    "y": [
+     0.282,
+     1.006
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.424,
+    0.724,
+    null
+   ],
+   "center_xyz": [
+    -0.005,
+    0.644,
+    null
+   ]
+  },
+  {
+   "name": "plinth ring",
+   "kind": "base",
+   "bounds": {
+    "x": [
+     -0.261,
+     0.261
+    ],
+    "y": [
+     0.163,
+     0.271
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.522,
+    0.108,
+    null
+   ],
+   "center_xyz": [
+    0.0,
+    0.217,
+    null
+   ]
+  },
+  {
+   "name": "base disc",
+   "kind": "base",
+   "bounds": {
+    "x": [
+     -0.315,
+     0.3
+    ],
+    "y": [
+     0.0,
+     0.163
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.615,
+    0.163,
+    null
+   ],
+   "center_xyz": [
+    -0.008,
+    0.082,
+    null
+   ]
+  }
+ ],
+ "notes": [
+  "Rotationally symmetric about the Y axis: all four views identical; side/back confirm round section.",
+  "Globe centre at 3.5 m; globe emissive (warm white)."
+ ],
+ "view_disagreements": [],
+ "bounding_box_xyz_m": [
+  0.62,
+  4.0,
+  0.62
+ ],
+ "bounding_box_note": "overall extents of the object"
+}
