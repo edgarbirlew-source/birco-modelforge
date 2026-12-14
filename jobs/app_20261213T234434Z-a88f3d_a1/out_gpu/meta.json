@@ -1,0 +1,64 @@
+{
+ "job": {
+  "id": "app_20261213T234434Z-a88f3d_a1",
+  "model": "hunyuan3d_2",
+  "images": [
+   "photo_0.png",
+   "photo_1.png"
+  ],
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261213T234434Z-a88f3d: owner's instruction \"This is a game character that needs full rigging.\". Owner-uploaded photos; the first is the input.",
+  "app_build": {
+   "id": "20261213T234434Z-a88f3d",
+   "name": "Curly Haired Girl",
+   "kind": "character",
+   "purpose": "Game character that needs full rigging",
+   "instruction": "This is a game character that needs full rigging.",
+   "size": {
+    "height_m": 1.3,
+    "length_m": null,
+    "basis": "typical child of about 8 to 10 years, no size given by owner, not measured"
+   },
+   "faces": 300000,
+   "views": null,
+   "attempt": 1,
+   "type": "model",
+   "private": false,
+   "mode": null,
+   "front": null,
+   "material": null,
+   "rig": null,
+   "folder": null,
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261213T234434Z-a88f3d&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261213T234434Z-a88f3d&n=1"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":-0.0118993815}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":-0.0118993815}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":-0.0118993815,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [
+  "COMMUNITY: graphql create: no instances available (NVIDIA GeForce RTX 3090: graphql: Your account balance is too low to rent a pod. Please add funds to your account. | NVI",
+  "SECURE: graphql create: no instances available (NVIDIA GeForce RTX 3090: graphql: There are no longer any instances available with the requested specifications. Please ",
+  "COMMUNITY: graphql create: no instances available (NVIDIA GeForce RTX 3090: graphql: Your account balance is too low to rent a pod. Please add funds to your account. | NVI",
+  "SECURE: graphql create: no instances available (NVIDIA GeForce RTX 3090: graphql: There are no longer any instances available with the requested specifications. Please ",
+  "COMMUNITY: graphql create: no instances available (NVIDIA GeForce RTX 3090: graphql: There are no longer any instances available with the requested specifications. Please ",
+  "SECURE: graphql create: no instances available (NVIDIA GeForce RTX 3090: graphql: There are no longer any instances available with the requested specifications. Please "
+ ],
+ "status": "failed",
+ "error": "no GPU available after 6 tries",
+ "pod_lifetime_s": 202.4,
+ "finished_utc": "2026-12-14T00:02:31Z"
+}
