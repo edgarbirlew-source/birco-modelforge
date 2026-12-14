@@ -50,3 +50,22 @@ test('server: X-Set groups an upload batch, sets can be renamed, sets.json is ne
     assert.equal((await fetch(base + '/api/uploads/sets')).status, 401, 'signed out');
   } finally { srv.kill(); }
 });
+
+test('server: builds can be moved to the front and back, newest pin first', async () => {
+  const up = mkdtempSync(join(tmpdir(), 'mf-pins-')), port = 19600 + Math.floor(Math.random() * 90), base = `http://127.0.0.1:${port}`;
+  const srv = spawn(process.execPath, ['server.mjs'], { env: { ...process.env, PORT: String(port), MF_PASSWORD: 'test-pass', MF_UPLOAD_DIR: up }, stdio: 'ignore' });
+  try {
+    await new Promise(r => setTimeout(r, 700));
+    const login = await fetch(base + '/login', { method: 'POST', body: 'password=test-pass', headers: { 'content-type': 'application/x-www-form-urlencoded' }, redirect: 'manual' });
+    const cookie = login.headers.get('set-cookie').split(';')[0], h = { cookie, 'X-MF': '1', 'Content-Type': 'application/json' };
+    const pin = (id, on) => fetch(base + '/api/uploads/pins', { method: 'POST', headers: h, body: JSON.stringify({ id, pin: on }) });
+    await pin('20261213T184400Z-aaaaaa', true); await pin('20261213T150500Z-bbbbbb', true);
+    assert.deepEqual((await (await fetch(base + '/api/uploads/pins', { headers: { cookie } })).json()).pins, ['20261213T150500Z-bbbbbb', '20261213T184400Z-aaaaaa']);
+    await pin('20261213T184400Z-aaaaaa', true);   // pinning again moves it back to the very front
+    assert.equal((await (await fetch(base + '/api/uploads/pins', { headers: { cookie } })).json()).pins[0], '20261213T184400Z-aaaaaa');
+    assert.deepEqual((await (await pin('20261213T150500Z-bbbbbb', false)).json()).pins, ['20261213T184400Z-aaaaaa']);
+    assert.equal((await pin('../x', true)).status, 400);
+    assert.equal((await fetch(base + '/api/uploads/pins', { method: 'POST', headers: { cookie, 'Content-Type': 'application/json' }, body: '{"id":"abcdef"}' })).status, 403);
+    assert.deepEqual(await (await fetch(base + '/api/uploads', { headers: { cookie } })).json(), [], 'build-pins.json is not an upload');
+  } finally { srv.kill(); }
+});

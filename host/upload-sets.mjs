@@ -55,3 +55,17 @@ export async function saveSetName(dir, id, name) {
   await writeFile(file(dir), JSON.stringify(names));
   return true;
 }
+
+// Builds moved to the front (Edgar 2026-12-13: "move the 3d curly head character to the front of the builds").
+// The newest pin comes first. Kept beside sets.json on the volume.
+const PIN_ID = /^[A-Za-z0-9_-]{4,80}$/;
+const pinFile = dir => join(dir, 'build-pins.json');
+export async function readPins(dir) { try { const j = JSON.parse(await readFile(pinFile(dir), 'utf8')); return Array.isArray(j) ? j.filter(x => PIN_ID.test(x)) : []; } catch { return []; } }
+export async function savePin(dir, id, pin) {
+  if (!PIN_ID.test(String(id || ''))) return null;
+  const pins = (await readPins(dir)).filter(x => x !== id);
+  if (pin) pins.unshift(id);
+  await writeFile(pinFile(dir), JSON.stringify(pins.slice(0, 100)));
+  return pins.slice(0, 100);
+}
+export const NOT_UPLOADS = new Set(['sets.json', 'build-pins.json']);

@@ -676,7 +676,8 @@ let pollT = null;
 async function loadJobs() {
   try {
     const r = await fetch('/api/gen/jobs'); if (r.status === 401) { location.href = '/login'; return; }
-    const d = await r.json(); QUOTE = d.quote; JOBS = [...d.jobs.filter(j => !window.mfRemove.has('job-' + j.id) && !FINISHED.has(j.id)).flatMap(j => { try { return [applyMove(jobItem(j))]; } catch (e) { console.warn('build not listed', j?.id, e); return []; } }), ...UPLOADS]; spendLine(); // one odd build never hides the rest or Your uploads
+    let pins = []; try { const pr = await fetch('/api/uploads/pins'); if (pr.ok) pins = (await pr.json()).pins || []; } catch {}   // builds moved to the front on Uploads come first here too
+    const d = await r.json(); d.jobs = d.jobs.map((j, i) => [j, i]).sort((a, b) => ((pins.indexOf(a[0].id) + 1 || 1e9) - (pins.indexOf(b[0].id) + 1 || 1e9)) || a[1] - b[1]).map(x => x[0]); QUOTE = d.quote; JOBS = [...d.jobs.filter(j => !window.mfRemove.has('job-' + j.id) && !FINISHED.has(j.id)).flatMap(j => { try { return [applyMove(jobItem(j))]; } catch (e) { console.warn('build not listed', j?.id, e); return []; } }), ...UPLOADS]; spendLine(); // one odd build never hides the rest or Your uploads
     // a folder tab picked last time comes back once the builds that make it are loaded
     if (!new URLSearchParams(location.search).get('m') && !pollT) { syncCats(); try { const c = sessionStorage.getItem(CAT_KEY); if (c?.startsWith('folder:') && CATS.some(x => x.id === c)) curCat = c; } catch {} }
     renderCats();

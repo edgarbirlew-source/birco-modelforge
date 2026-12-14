@@ -27,7 +27,7 @@ import { report as storageReport } from './storage.mjs'; // /api/storage: free s
 import { cleanScanRecord, scanSummary } from './scans.mjs'; // phone scan import (/scan/): the page sends a scan record with the GLB
 import { moderate, mimeOf, blockAndRemove, blockedHash, blockedSession, handleModeration } from './moderation.mjs'; // content safety: every photo, note and build request is checked; flagged items are removed for everyone
 import { uprightPhoto } from './photo-prep.mjs';
-import { groupUploads, readSetNames, saveSetName, cleanSetId, cleanSetName } from './upload-sets.mjs'; // Uploads page: files sent together are one named set
+import { groupUploads, readSetNames, saveSetName, cleanSetId, cleanSetName, readPins, savePin, NOT_UPLOADS } from './upload-sets.mjs'; // Uploads page: files sent together are one named set
 import { handleOwnerReview } from './release-review.mjs';
 import { handleIssues } from './issues.mjs'; // problem reports with screenshots, tied to the model and view // per-part looks (tap a part: colour, finish, see-through, hide), saved apart from geometry
 
@@ -129,7 +129,7 @@ const stored = name => { if (!/^[0-9TZ-]+_[A-Za-z0-9._-]+$/.test(name || '') || 
 async function listUploads() {
   let names = []; try { names = await readdir(UPLOAD_DIR); } catch { return []; }
   const out = [];
-  for (const n of names) { if (n.endsWith('.meta.json') || n.endsWith('.part') || n === 'sets.json') continue;
+  for (const n of names) { if (n.endsWith('.meta.json') || n.endsWith('.part') || NOT_UPLOADS.has(n)) continue;
     let meta = {}; try { meta = JSON.parse(await readFile(join(UPLOAD_DIR, n + '.meta.json'), 'utf8')); } catch {}
     try { const st = await stat(join(UPLOAD_DIR, n)); out.push({ name: n, original: meta.original || n, note: meta.note || '', type: meta.type || '', size: st.size, uploaded: meta.uploaded || st.mtime.toISOString(), ...(meta.sha256 ? { sha256: meta.sha256 } : {}), ...(meta.scan ? { scan: meta.scan } : {}), ...(meta.scan_source_for ? { scan_source_for: meta.scan_source_for } : {}), ...(meta.private ? { private: true } : {}), ...(meta.capture ? { capture: meta.capture } : {}), ...(meta.moderation ? { moderation: meta.moderation.status } : {}), ...(meta.set ? { set: meta.set } : {}) }); } catch {} }
   return out.sort((a, b) => b.uploaded.localeCompare(a.uploaded));
@@ -256,6 +256,11 @@ const HTTP_SERVER = http.createServer(async (req, res) => {
     if (path === '/api/uploads' && req.method === 'POST') return receiveUpload(req, res);
     if (path === '/api/uploads' && req.method === 'GET') return json(res, 200, await listUploads());
     if (path === '/api/uploads/sets' && req.method === 'GET') return json(res, 200, { sets: groupUploads(await listUploads(), await readSetNames(UPLOAD_DIR)) });
+    if (path === '/api/uploads/pins' && req.method === 'GET') return json(res, 200, { pins: await readPins(UPLOAD_DIR) });
+    if (path === '/api/uploads/pins' && req.method === 'POST') { let b = ''; for await (const c of req) { b += c; if (b.length > 4096) return json(res, 413, { error: 'too large' }); }
+      let d = {}; try { d = JSON.parse(b); } catch {} let pins = null;
+      try { await mkdir(UPLOAD_DIR, { recursive: true }); pins = await savePin(UPLOAD_DIR, d.id, d.pin !== false); } catch { return json(res, 503, { error: 'storage is not attached yet' }); }
+      return pins ? json(res, 200, { ok: true, pins }) : json(res, 400, { error: 'bad build' }); }
     if (path === '/api/uploads/set-name' && req.method === 'POST') { let b = ''; for await (const c of req) { b += c; if (b.length > 4096) return json(res, 413, { error: 'too large' }); }
       let d = {}; try { d = JSON.parse(b); } catch {} const id = cleanSetId(d.id); if (!id) return json(res, 400, { error: 'bad set' });
       try { await mkdir(UPLOAD_DIR, { recursive: true }); await saveSetName(UPLOAD_DIR, id, d.name); } catch { return json(res, 503, { error: 'storage is not attached yet' }); }
