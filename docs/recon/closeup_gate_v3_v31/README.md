@@ -1,0 +1,1 @@
+Close-up gate run on the published Milo v3 and v3.1 (same mesh, v3.1 has a patched atlas). Both are rejected: ears (flat hex disc, ball-like), hands (154 triangles, 2 finger gaps, dark spike tip), UV seam colour jumps on the head and right hand. Sheets show v3 left, v3.1 right, nothing cropped; the approved board is on the face sheet.

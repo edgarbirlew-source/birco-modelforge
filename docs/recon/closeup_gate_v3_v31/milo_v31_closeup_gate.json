@@ -1,0 +1,223 @@
+{
+ "model": "milo_v31.glb",
+ "height": 1.25,
+ "tris": 8608,
+ "layers": [
+  "body"
+ ],
+ "thresholds": {
+  "hole_min_edges": 3,
+  "ray_backface_max": 0.01,
+  "ray_miss_max": 0.01,
+  "neck_dx_max": 0.01,
+  "neck_dz_min": -0.05,
+  "neck_dz_max": 0.015,
+  "neck_tilt_max": 0.008,
+  "neck_bury_min": 0.004,
+  "ear_aspect": [
+   1.15,
+   2.6
+  ],
+  "ear_prot_over_h": [
+   0.1,
+   0.55
+  ],
+  "ear_relief_min": 0.0022,
+  "ear_tris_min": 60,
+  "ear_lr_match": 0.2,
+  "ear_ball_max": 0.62,
+  "hand_tris_min": 250,
+  "hand_valleys_min": 3,
+  "hand_facet_max": 0.1,
+  "hand_spike_max": 0,
+  "hand_dark_max": 0.01,
+  "hand_mirror_max": 0.12,
+  "shoe_mirror_p95": 0.06,
+  "shoe_color_de": 14.0,
+  "shoe_tris_ratio": [
+   0.8,
+   1.25
+  ],
+  "uv_density_ratio": 3.0,
+  "uv_aniso_p95": 2.2,
+  "seam_de_p90": 10.0
+ },
+ "results": [
+  {
+   "check": "holes",
+   "pass": true,
+   "visible_loops": [],
+   "hidden_loops": 9,
+   "nonmanifold": 0,
+   "rays": {
+    "face": {
+     "n": 784,
+     "backface": 0,
+     "miss": 8
+    },
+    "back": {
+     "n": 784,
+     "backface": 0,
+     "miss": 0
+    }
+   },
+   "why": []
+  },
+  {
+   "check": "neck",
+   "pass": true,
+   "dx_mm": -0.7,
+   "dz_mm": -40.9,
+   "tilt_mm": 8.0,
+   "overlap_mm": 11.0,
+   "shells": 11,
+   "why": []
+  },
+  {
+   "check": "ears",
+   "pass": false,
+   "ears": {
+    "l": {
+     "found": true,
+     "height_mm": 76.0,
+     "depth_mm": 72.0,
+     "protrusion_mm": 39.9,
+     "aspect": 1.06,
+     "relief_mm": 1.2,
+     "tris": 148,
+     "ballness": 0.9,
+     "y": 0.973,
+     "z": -0.046
+    },
+    "r": {
+     "found": true,
+     "height_mm": 76.0,
+     "depth_mm": 72.0,
+     "protrusion_mm": 39.9,
+     "aspect": 1.06,
+     "relief_mm": 1.3,
+     "tris": 151,
+     "ballness": 0.9,
+     "y": 0.973,
+     "z": -0.046
+    }
+   },
+   "why": [
+    "ear L: height/depth 1.06 outside (1.15, 2.6)",
+    "ear L: concha relief 1.2 mm (min 2.2), a flat chunk",
+    "ear L: ball-like, ballness 0.90 (max 0.62)",
+    "ear R: height/depth 1.06 outside (1.15, 2.6)",
+    "ear R: concha relief 1.3 mm (min 2.2), a flat chunk",
+    "ear R: ball-like, ballness 0.90 (max 0.62)"
+   ]
+  },
+  {
+   "check": "hands",
+   "pass": false,
+   "hands": {
+    "l": {
+     "found": true,
+     "tris": 154,
+     "finger_valleys": 2,
+     "faceted_share": 0.0,
+     "spikes": 0,
+     "slivers": 0,
+     "dark_share": 0.026,
+     "length_mm": 144.3
+    },
+    "r": {
+     "found": true,
+     "tris": 155,
+     "finger_valleys": 3,
+     "faceted_share": 0.0,
+     "spikes": 0,
+     "slivers": 0,
+     "dark_share": 0.013,
+     "length_mm": 145.2
+    },
+    "mirror_p90": 0.0
+   },
+   "why": [
+    "hand L: 154 triangles (min 250)",
+    "hand L: 2 finger gaps in the silhouette (min 3), reads as a fist or mitten",
+    "hand L: 3% dark triangles (max 1%), dark patch or spike",
+    "hand R: 155 triangles (min 250)",
+    "hand R: 1% dark triangles (max 1%), dark patch or spike"
+   ]
+  },
+  {
+   "check": "shoes",
+   "pass": true,
+   "mirror_p95": 0.026,
+   "colour_de_p75": 9.5,
+   "tris": [
+    532,
+    532
+   ],
+   "why": []
+  },
+  {
+   "check": "uv_stretch",
+   "pass": true,
+   "zones": {
+    "back": {
+     "found": true,
+     "tris": 218,
+     "density_median": 883.0,
+     "density_p95_over_p5": 1.26,
+     "anisotropy_p95": 1.67
+    },
+    "waist": {
+     "found": true,
+     "tris": 108,
+     "density_median": 889.2,
+     "density_p95_over_p5": 1.29,
+     "anisotropy_p95": 1.31
+    }
+   },
+   "why": []
+  },
+  {
+   "check": "seams",
+   "pass": false,
+   "zones": {
+    "head": {
+     "seam_samples": 685,
+     "delta_e_p90": 14.6,
+     "delta_e_median": 1.5
+    },
+    "back": {
+     "seam_samples": 0
+    },
+    "waist": {
+     "seam_samples": 0
+    },
+    "hand_l": {
+     "seam_samples": 20,
+     "delta_e_p90": 1.1,
+     "delta_e_median": 0.6
+    },
+    "hand_r": {
+     "seam_samples": 20,
+     "delta_e_p90": 21.3,
+     "delta_e_median": 3.5
+    },
+    "shoe_l": {
+     "seam_samples": 170,
+     "delta_e_p90": 5.2,
+     "delta_e_median": 1.7
+    },
+    "shoe_r": {
+     "seam_samples": 170,
+     "delta_e_p90": 7.2,
+     "delta_e_median": 1.9
+    }
+   },
+   "why": [
+    "head: colour jumps 15 across UV seams (max 10), visible seam",
+    "hand_r: colour jumps 21 across UV seams (max 10), visible seam"
+   ]
+  }
+ ],
+ "pass": false
+}
