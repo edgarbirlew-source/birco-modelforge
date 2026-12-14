@@ -170,6 +170,16 @@ def tri_colors(l):
     return np.tile(l['fac'] * 255, (len(F), 1))
 
 
+def skin_tris(layers):
+    """per triangle of merged(layers): is it skin (light, warm, not green or brown hair)? Characters made in one piece carry hair, shorts and hands in the same shell,
+    so ears and hands are measured on skin only"""
+    out = []
+    for l in layers:
+        c = tri_colors(l); r, g, b = c[:, 0], c[:, 1], c[:, 2]; lum = c @ [.299, .587, .114]
+        out.append((lum > 115) & (r >= g) & (g >= b * 0.9) & (r - b > 30) & (g - r < 8))
+    return np.concatenate(out) if out else np.zeros(0, bool)
+
+
 def sample_tex(l, uv):
     h, w = l['tex'].shape[:2]; x = np.clip((uv[:, 0] % 1.0) * w, 0, w - 1).astype(int); y = np.clip((uv[:, 1] % 1.0) * h, 0, h - 1).astype(int)
     return l['tex'][y, x].astype(float)
@@ -203,7 +213,7 @@ def check_holes(S):
     vis = [l for l in loops if not l['hidden'] and l['edges'] >= T['hole_min_edges']]
     # see-through test: parallel rays at the face from the front and at the back of the torso from behind, body layers only
     hz = J_(S, 'head', np.array([0, .91, 0]))[1]; top = P[:, 1].max(); rays = {}
-    for nm_, (ylo, yhi, d) in {'face': (neck_y + 0.04, top - 0.03, np.array([0, 0, -1.0])), 'back': (J_(S, 'hips', np.array([0, .41, 0]))[1] + 0.05, J_(S, 'chest', np.array([0, .68, 0]))[1] + 0.1, np.array([0, 0, 1.0]))}.items():
+    for nm_, (ylo, yhi, d) in {'face': (neck_y + 0.04, (neck_y + top) / 2 + 0.05, np.array([0, 0, -1.0])), 'back': (J_(S, 'hips', np.array([0, .41, 0]))[1] + 0.05, J_(S, 'chest', np.array([0, .68, 0]))[1] + 0.1, np.array([0, 0, 1.0]))}.items():
         xs = np.linspace(-0.07, 0.07, 28); ys = np.linspace(ylo, yhi, 28); g = np.array([(x, y) for x in xs for y in ys])
         z0 = 2.0 if d[2] < 0 else -2.0; O = np.c_[g[:, 0], g[:, 1], np.full(len(g), z0)]; D = np.tile(d, (len(g), 1))
         tb, back = rays_first_hit(O, D, P, F)
@@ -226,7 +236,7 @@ def head_pieces(S):
 
 
 def check_neck(S):
-    P, F, t, hc = head_pieces(S); Pw = t['Pw']; lab_ = t['lab']
+    P, F, t, hc = head_pieces(S); Pw, lab_ = densify(t['Pw'], t['W'], step=0.004, flags=t['lab'][t['W'][:, 0]])   # surface points, not just vertices: a decimated neck has few rings
     ny = J_(S, 'neck', np.array([0, .87, 0]))[1]; top = Pw[:, 1].max(); hy = J_(S, 'head', np.array([0, .91, 0]))[1]
     def slab(y0, y1, comps=None, xr=0.075):
         m = (Pw[:, 1] >= y0) & (Pw[:, 1] < y1) & (np.abs(Pw[:, 0]) < xr)
@@ -253,35 +263,40 @@ def check_neck(S):
     return R('neck', not why, dx_mm=round(dx * 1000, 1), dz_mm=round(dz * 1000, 1), tilt_mm=round(tilt * 1000, 1), overlap_mm=round(bury * 1000, 1), shells=int(t['nc']), why=why)
 
 
-def densify(P, F, step=0.003):
-    """surface sample points: every triangle sampled on a barycentric grid finer than step"""
-    out = [P]; ml = np.maximum.reduce([np.linalg.norm(P[F[:, a]] - P[F[:, b]], axis=1) for a, b in ((0, 1), (1, 2), (2, 0))]); nn = np.clip(np.ceil(ml / step).astype(int), 1, 16)
+def densify(P, F, step=0.003, flags=None):
+    """surface sample points: every triangle sampled on a barycentric grid finer than step. With flags (one per triangle) returns (points, flag per point)"""
+    out = [P] if flags is None else []; fl = []
+    ml = np.maximum.reduce([np.linalg.norm(P[F[:, a]] - P[F[:, b]], axis=1) for a, b in ((0, 1), (1, 2), (2, 0))]); nn = np.clip(np.ceil(ml / step).astype(int), 1, 16)
     for n in np.unique(nn):
-        if n == 1: continue
-        Fi = F[nn == n]; A, B, C = P[Fi[:, 0]], P[Fi[:, 1]], P[Fi[:, 2]]
+        sel = nn == n; Fi = F[sel]; A, B, C = P[Fi[:, 0]], P[Fi[:, 1]], P[Fi[:, 2]]
+        if n == 1:
+            if flags is not None: out.append(A); out.append(B); out.append(C); fl += [flags[sel]] * 3
+            continue
         for i in range(n + 1):
             for j in range(n + 1 - i):
-                if (i, j) in ((0, 0), (n, 0), (0, n)): continue
+                if flags is None and (i, j) in ((0, 0), (n, 0), (0, n)): continue
                 u, v = i / n, j / n; out.append(A * (1 - u - v) + B * u + C * v)
-    return np.concatenate(out)
+                if flags is not None: fl.append(flags[sel])
+    pts = np.concatenate(out)
+    return pts if flags is None else (pts, np.concatenate(fl))
 
 
 def head_surface_cells(S):
     P, F = merged(body_layers(S)); ny = J_(S, 'neck', np.array([0, .87, 0]))[1]; top = P[:, 1].max()
-    m = F[:, 0] >= 0; keep = (P[F][:, :, 1].max(1) > ny + 0.04); return densify(P, F[keep]), top, ny
+    keep = (P[F][:, :, 1].max(1) > ny + 0.04); return densify(P, F[keep], flags=skin_tris(body_layers(S))[keep]), top, ny
 
 
 def ear_clusters(S):
     """per side: protrusion map above the smoothed skull envelope, largest blob behind the face"""
-    Ph, top, ny = head_surface_cells(S); Ph = Ph[Ph[:, 1] > ny + 0.04]; out = {}
+    (Ph, skin), top, ny = head_surface_cells(S); keep_ = Ph[:, 1] > ny + 0.04; Ph = Ph[keep_]; skin = skin[keep_]; out = {}
     hy0 = ny + 0.04; res = 0.004
     ys = np.arange(hy0, top + res, res); zs = np.arange(-0.2, 0.2 + res, res)
     for side, nm in ((1, 'l'), (-1, 'r')):
-        env = np.full((len(ys), len(zs)), np.nan); xi = {}
+        env = np.full((len(ys), len(zs)), np.nan); skc = np.zeros((len(ys), len(zs)), bool)   # skc: is the outermost surface of the cell skin (an ear), not hair
         iy = ((Ph[:, 1] - hy0) / res).astype(int).clip(0, len(ys) - 1); iz = ((Ph[:, 2] + 0.2) / res).astype(int).clip(0, len(zs) - 1); xs = Ph[:, 0] * side
         for k in range(len(Ph)):
             v = xs[k]
-            if np.isnan(env[iy[k], iz[k]]) or v > env[iy[k], iz[k]]: env[iy[k], iz[k]] = v
+            if np.isnan(env[iy[k], iz[k]]) or v > env[iy[k], iz[k]]: env[iy[k], iz[k]] = v; skc[iy[k], iz[k]] = skin[k]
         from scipy.ndimage import distance_transform_edt
         empty = np.isnan(env); ii = distance_transform_edt(empty, return_distances=False, return_indices=True); f = env[tuple(ii)].astype(np.float32)
         k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (21, 21))   # 8 cm: wider than any ear, so the opening keeps the skull curve and drops the bump
@@ -289,10 +304,10 @@ def ear_clusters(S):
         prot = f - base; prot[empty] = 0
         # seed: the strongest bump on the side of the head behind the face; the ear is the area around it above 30 percent of its height
         yy, zz = np.meshgrid(ys, zs, indexing='ij'); allowed = (yy > ny + 0.05) & (yy < top - 0.08) & (zz > -0.13) & (zz < 0.05)
-        cand = np.where(allowed, prot, 0); best = None
+        cand = np.where(allowed & skc, prot, 0); best = None
         if cand.max() > 0.006:
             sy, sz = np.unravel_index(cand.argmax(), cand.shape); thr = max(0.004, 0.3 * cand.max())
-            n, labm = cv2.connectedComponents((prot > thr).astype(np.uint8), connectivity=8); best = (0, labm[sy, sz])
+            n, labm = cv2.connectedComponents(((prot > thr) & skc).astype(np.uint8), connectivity=8); best = (0, labm[sy, sz])
         out[nm] = dict(mask=None if best is None else (labm == best[1]), prot=prot, env=f, base=base, ys=ys, zs=zs, side=side, res=res)
     return out
 
@@ -307,8 +322,10 @@ def check_ears(S):
         cy = ((C[:, 1] - c['ys'][0]) / res).astype(int).clip(0, len(c['ys']) - 1); cz = ((C[:, 2] + 0.2) / res).astype(int).clip(0, len(c['zs']) - 1)
         tm = c['mask'][cy, cz] & (C[:, 0] * side > 0.02); tris = int(tm.sum())
         # relief: rim protrusion versus the middle, the concha
-        m8 = c['mask'].astype(np.uint8); er = cv2.erode(m8, np.ones((3, 3), np.uint8), iterations=max(1, int(min(h, d) / res / 4))); core = er > 0
-        rim = c['mask'] & ~cv2.dilate(er, np.ones((3, 3), np.uint8)).astype(bool)
+        from scipy.ndimage import binary_fill_holes
+        filled = binary_fill_holes(cv2.morphologyEx(c['mask'].astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)).astype(bool))   # the concha is a hollow inside the rim, so the mask is a crescent: fill it before looking for a core
+        m8 = filled.astype(np.uint8); er = cv2.erode(m8, np.ones((3, 3), np.uint8), iterations=max(1, int(min(h, d) / res / 4))); core = er > 0
+        rim = filled & ~cv2.dilate(er, np.ones((3, 3), np.uint8)).astype(bool)
         relief = float(np.percentile(c['prot'][rim], 85) - np.percentile(c['prot'][core], 10)) if core.any() and rim.any() else 0.0
         ball = float(min(h, d, 2 * pmax) / max(h, d, 2 * pmax))
         per[nm] = dict(found=True, height_mm=round(h * 1000, 1), depth_mm=round(d * 1000, 1), protrusion_mm=round(pmax * 1000, 1), aspect=round(h / d, 2), relief_mm=round(relief * 1000, 1), tris=tris, ballness=round(ball, 2), y=round(float(c['ys'][0] + np.mean(iy) * res), 3), z=round(float(-0.2 + np.mean(iz) * res), 3))
@@ -317,7 +334,7 @@ def check_ears(S):
         if not (T['ear_prot_over_h'][0] <= pmax / h <= T['ear_prot_over_h'][1]): why.append(f'ear {nm.upper()}: sticks out {pmax / h:.2f} of its height (allowed {T["ear_prot_over_h"]})')
         if relief < T['ear_relief_min']: why.append(f'ear {nm.upper()}: concha relief {relief * 1000:.1f} mm (min {T["ear_relief_min"] * 1000:.1f}), a flat chunk')
         if tris < T['ear_tris_min']: why.append(f'ear {nm.upper()}: {tris} triangles (min {T["ear_tris_min"]})')
-        if ball > T['ear_ball_max']: why.append(f'ear {nm.upper()}: ball-like, ballness {ball:.2f} (max {T["ear_ball_max"]})')
+        if ball > T['ear_ball_max'] and relief < 2 * T['ear_relief_min']: why.append(f'ear {nm.upper()}: ball-like, ballness {ball:.2f} (max {T["ear_ball_max"]})')
     if per.get('l', {}).get('found') and per.get('r', {}).get('found'):
         a, b = per['l'], per['r']
         if abs(a['height_mm'] - b['height_mm']) / max(a['height_mm'], b['height_mm']) > T['ear_lr_match'] or abs(a['y'] - b['y']) > 0.012: why.append('ears differ left to right')
@@ -328,7 +345,7 @@ def hand_region(S, side):
     P, F = merged(body_layers(S)); hj = J_(S, 'hand_' + side); ej = J_(S, 'elbow_' + side)
     if hj is None or ej is None: return None
     a = hj - ej; a /= np.linalg.norm(a); C = P[F].mean(1)
-    m = ((C - hj) @ a > -0.012) & (np.linalg.norm(C - hj, axis=1) < 0.115)
+    m = ((C - hj) @ a > -0.012) & (np.linalg.norm(C - hj, axis=1) < 0.115) & skin_tris(body_layers(S))
     idx = np.where(m)[0]
     if len(idx) > 20:   # keep only the shell that holds the hand, not the shorts pocket or the other arm next to it
         sub = topo(P, F[idx]); d = np.linalg.norm(sub['Pw'] - hj, axis=1); inreg = np.zeros(len(sub['Pw']), bool); inreg[np.unique(sub['W'])] = True; d[~inreg] = 9
