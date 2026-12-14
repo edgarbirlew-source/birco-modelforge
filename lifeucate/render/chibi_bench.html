@@ -12,8 +12,8 @@ if (cfg.mode === 'game') {
   var t = 0; update = (dt) => { t += dt; chars.forEach(([ch, an], i) => { an.update(dt, 1.2); }); };
 } else {
   THREE = await import('/lifeucate/node_modules/three/build/three.module.js'); const { GLTFLoader } = await import('/lifeucate/node_modules/three/examples/jsm/loaders/GLTFLoader.js'); const { clone } = await import('/lifeucate/node_modules/three/examples/jsm/utils/SkeletonUtils.js');
-  scene = new THREE.Scene(); const loader = new GLTFLoader(); const gl = await Promise.all(IDS.map((id) => new Promise((r) => loader.load('/lifeucate/render/' + id + '.glb', r)))); const chars = [];
-  for (let i = 0; i < N; i++) { const o = clone(gl[i % IDS.length].scene); placeAt(o, i); o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.frustumCulled = true; } }); scene.add(o); const B = (n) => o.getObjectByName(n); chars.push({ B, ph: i * 0.13 }); }
+  scene = new THREE.Scene(); const loader = new GLTFLoader(); const gl = await Promise.all((cfg.files || IDS.map((id) => '/lifeucate/render/' + id + '.glb')).map((f) => new Promise((r) => loader.load(f, r)))); const chars = [];
+  for (let i = 0; i < N; i++) { const o = clone(gl[cfg.files ? (Math.floor(i / 5) >= (cfg.lodRow ?? 99) ? 1 : 0) : i % IDS.length].scene); placeAt(o, i); o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.frustumCulled = true; } }); scene.add(o); const B = (n) => o.getObjectByName(n); chars.push({ B, ph: i * 0.13 }); }
   var t = 0; update = (dt) => { t += dt; chars.forEach((c) => { const s = Math.sin((t * 1.6 + c.ph) * Math.PI * 2), co = Math.cos((t * 1.6 + c.ph) * Math.PI * 2), set = (n, x, y, z) => { const b = c.B(n); if (b) b.rotation.set(x || 0, y || 0, z || 0); };
     set('thigh_l', -0.42 * s); set('thigh_r', 0.42 * s); set('knee_l', 0.05 + 0.5 * Math.max(0, co)); set('knee_r', 0.05 + 0.5 * Math.max(0, -co)); set('shoulder_l', 0.4 * s, 0, -0.1); set('shoulder_r', -0.4 * s, 0, 0.1); set('elbow_l', -0.35); set('elbow_r', -0.35); set('spine', 0.05, 0.1 * s); }); };
 }

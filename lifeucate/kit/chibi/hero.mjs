@@ -39,7 +39,7 @@ export function buildHeroBody(spec, o) {
   const fullLen = ARM.upLen + ARM.foLen, aTotal = fullLen + 0.026, SN = LD ? 6 : 10;
   for (const s of [1, -1]) {
     const S = s > 0 ? 'l' : 'r', sh0 = V(ARM.shoulder[0] * s, ARM.shoulder[1], 0), upD = sideV(ARM.up, s), foD = sideV(ARM.fo, s), el = sh0.clone().addScaledVector(upD, ARM.upLen);
-    const rUp = (d) => { const t = d / ARM.upLen; return (0.084 - 0.008 * t) * (0.92 + 0.08 * b) * (1 + 0.04 * Math.exp(-Math.pow((t - 0.95) / 0.1, 2))); };
+    const rUp = (d) => { const t = d / ARM.upLen; return (0.084 + 0.0 * t) * (0.92 + 0.08 * b) * (1 + 0.04 * Math.exp(-Math.pow((t - 0.95) / 0.1, 2))); };
     const U = []; const nU = LD ? 3 : 7; for (let k = 0; k <= nU; k++) { const d = ARM.upLen * (1 - k / nU); U.push({ y: -d, rx: rUp(d) * 1.02, rz: rUp(d) }); }
     const wU = (p) => { const sa = p.clone().sub(sh0).dot(upD), t = sm(ARM.upLen - 0.07, ARM.upLen + 0.02, sa); return t < 0.01 ? [['shoulder_' + S, 1]] : [['shoulder_' + S, 1 - t * 0.55], ['elbow_' + S, t * 0.55]]; };
     const mU = limbM(sh0, upD), Uc = capped(U, 1, 3), aUp = (r) => -r.y;
@@ -48,6 +48,7 @@ export function buildHeroBody(spec, o) {
     const k0 = 0.92 + 0.08 * b, rF = (d0) => { const d = d0 * 0.185 / ARM.foLen; let r = (0.086 - 0.012 * d / ARM.foLen) * k0; if (d > 0.04 && d < 0.148) r += 0.0016 * Math.sin(d * 105 + 0.6) * clamp((d - 0.04) / 0.03) * clamp((0.148 - d) / 0.02); if (d >= 0.15) r = 0.07 * k0; if (d >= 0.184) r = 0.0745 * k0; if (d > 0.208) r -= 0.004 * clamp((d - 0.208) / 0.003); return r; };
     const dF = dec([0, 0.04, 0.08, 0.11, 0.13, 0.146, 0.149, 0.152, 0.17, 0.182, 0.185, 0.19, 0.2, 0.208, 0.211]).map((d) => d * ARM.foLen / 0.185), F = dF.map((d) => ({ y: -d, rx: rF(d), rz: rF(d) * 0.98 }));
     const wF = (p) => { const sa = p.clone().sub(el).dot(foD), tE = sm(0.07, 0.0, sa), tH = sm(ARM.foLen - 0.01, ARM.foLen + 0.02, sa), eb = 'elbow_' + S, sb = 'shoulder_' + S, hb = 'hand_' + S; const wa = tE * 0.5, we = (1 - tE) * (1 - tH) + tE * 0.5, wh = tH; return [[sb, wa], [eb, we], [hb, wh]].filter((x) => x[1] > 0.001); };
+    ball(M, el, [0.084 * k0, 0.082 * k0, 0.084 * k0], 10, 6, { cell: () => 'green', shade: shadeUp(0.84), w: () => [['elbow_' + S, 1]] });                         /* elbow joint cover (hides the polygon seam when the arm bends) */
     const mF = limbM(el, foD), Fc = capped(F, 2, 1);
     tube(M, Fc, SN, { m: mF, uvAt: (i, j) => htUV('sleeve', s > 0 ? i / SN : 1 - i / SN, clamp((ARM.upLen - Fc[j].y) / aTotal, 0, 1)), shade: shadeUp(0.84), w: wF });
   }

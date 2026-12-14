@@ -4,7 +4,7 @@ import { Mesh, V, grid, pipe, clamp, sm, lerp } from './mesh.mjs';
 import { HP, headNormal } from './head.mjs';
 import { htUV } from './paint.mjs';
 const PI = Math.PI, rnd = (k) => { const s = Math.sin(k * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
-const edge = (th) => { const a = Math.abs(th > PI ? th - 2 * PI : th); return 0.8 - 0.64 * sm(0.28, 1.15, a) - 0.5 * sm(1.9, 3.1, a); };
+const edge = (th) => { const a = Math.abs(th > PI ? th - 2 * PI : th); return 0.8 - 0.64 * sm(0.28, 1.15, a) - 0.86 * sm(1.9, 3.1, a); };
 export function heroHair(c, o) {
   o = o || {}; const M = new Mesh(), W = (p) => [['head', 1]];
   const LD = !!o.lod, N = LD ? 16 : 28, NV = LD ? 4 : 6, PN = LD ? 4 : 6, PS = LD ? 4 : 5, eachK = (n, f) => { const st = LD ? 2 : 1; for (let k = 0; k < n; k += st) f(k); };
@@ -22,9 +22,9 @@ export function heroHair(c, o) {
   /* C: temples and sideburn locks that hug the sides above the ears */
   for (const s of [1, -1]) eachK(4, (k) => lock(s * (0.95 + 0.28 * k), 0.78 - 0.1 * k, s * 0.12, -0.34 - 0.06 * k, 0.026, 0.03, 0.016, 0.026, 0.07, 1.0 + 0.4 * k));
   /* D: back locks falling to the nape */
-  eachK(8, (k) => { const th0 = PI + (k - 3.5) * 0.36; lock(th0, 0.72 - 0.08 * (k % 2), 0.1 * (k % 2 ? 1 : -1), -0.62, 0.02, 0.026, 0.026, 0.03, 0.08, 1.3); });
+  eachK(8, (k) => { const th0 = PI + (k - 3.5) * 0.36; lock(th0, 0.8 - 0.08 * (k % 2), 0.1 * (k % 2 ? 1 : -1), -1.5, 0.02, 0.026, 0.026, 0.036, 0.035, 1.1, LD ? 5 : 8); });
   /* E: curl tips: small spirals at the hairline edge */
-  const curls = [[-0.8, 0], [0.6, 1], [1.3, 0], [-1.35, 1], [2.1, 0], [-2.2, 1], [2.8, 1], [-2.9, 0], [0.12, 1]];
+  const curls = [[-0.8, 0], [0.6, 1], [1.3, 0], [-1.35, 1], [2.1, 0], [-2.2, 1], [0.12, 1]];
   curls.forEach(([th, flip], k) => { if (LD && k % 2) return; const e = edge(th), base = HP(th, e + 0.06, 0.02), nrm = headNormal(base), up = V(0, 1, 0), u = up.clone().cross(nrm).normalize(), v = nrm.clone().cross(u).normalize(), path = []; const R0 = 0.022 + 0.006 * rnd(k);
     for (let q = 0; q <= 7; q++) { const t = q / 7, al = t * PI * 1.7 + (flip ? PI * 0.2 : 0), rr = R0 * (1 - 0.35 * t); path.push(base.clone().addScaledVector(nrm, 0.012 + 0.016 * t + rr * 0.35 * Math.sin(al)).addScaledVector(u, (flip ? -1 : 1) * rr * Math.sin(al)).addScaledVector(v, -0.012 - rr * (1 - Math.cos(al)) * 0.9)); }
     pipe(M, path, (t) => 0.014 * (1 - 0.65 * t) + 0.002, 5, { uvAt: (i, j) => htUV('hair', 0.35 + 0.6 * (j / 7), 0.3 + 0.1 * ((i % 5) / 5) + 0.05 * k), shade: () => 1, out: (p, j) => p.clone().sub(path[j]) }); });
