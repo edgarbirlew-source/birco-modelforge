@@ -235,6 +235,8 @@ async function finishOne(b, name, src) {
   if (b.type === 'material') return finishMaterial(b, name, src, meta, cost);
   const file = ['textured.glb', 'mesh.glb'].map(f => join(src, 'out_gpu', f)).find(f => existsSync(f));
   if (meta.status !== 'done' || !file) {
+    // RunPod had no GPU free (nothing ran, nothing charged): back in the queue; the app counts the tries (2026-12-14)
+    if (/no GPU available/i.test(String(meta.error || '')) && !cost) { await status(b.id, { status: 'queued', nogpu: true }); return false; }
     await status(b.id, { status: 'failed', cost, error: whyFailed(meta.error) + (cost ? ` (cost about $${cost.toFixed(2)})` : '') });
     return false;
   }

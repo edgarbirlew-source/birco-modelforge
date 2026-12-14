@@ -175,7 +175,7 @@ const STALL_MIN = { queued: 20, preparing: 20, building: 150 };
 const STALL_NOTE = { queued: 'The builder never picked this build up. Tap Start the builder again (it is only charged when it runs).',
   preparing: 'Making the reference pictures stopped. Tap Start the builder again.',
   building: 'No word from the builder for over two hours (a Fine build normally takes under 70 minutes). Tap Start the builder again for a new GPU run.' };
-function stalled(b) { const lim = STALL_MIN[b.status]; if (!lim) return null;
+function stalled(b) { const lim = b.status === 'queued' && b.nogpu ? 75 : STALL_MIN[b.status]; if (!lim) return null;   // waiting for a free GPU: the next check is up to an hour away
   const quiet = (Date.now() - Date.parse(b.updated || b.created)) / 60e3; return quiet > lim ? `Stalled: no progress for ${Math.round(quiet)} minutes` : null; }
 
 // ---- Live build progress (Edgar 2026-12-13: "no way to tell if it's building ... I need an estimated time of completion").
@@ -186,7 +186,7 @@ let BUILDS = [], EST = { ...EST_DEFAULT }, ESTN = {}, PENDING = null, JUSTDONE =
 function learnEstimates(builds) {
   for (const k of Object.keys(EST_DEFAULT)) {
     const m = builds.filter(b => b.status === 'succeeded' && b.finished && kindOfBuild(b) === k)
-      .map(b => (Date.parse(b.finished) - Date.parse(b.created)) / 60e3).filter(x => x > 1 && x < 240).slice(0, 20).sort((a, b) => a - b);
+      .map(b => (Date.parse(b.finished) - Date.parse(b.started || b.created)) / 60e3).filter(x => x > 1 && x < 240).slice(0, 20).sort((a, b) => a - b);
     if (m.length >= 2) { EST[k] = Math.max(2, Math.round(m[Math.floor(m.length / 2)])); ESTN[k] = m.length; } else { EST[k] = EST_DEFAULT[k]; ESTN[k] = 0; }
   }
 }
@@ -206,7 +206,7 @@ function stagesOf(b) {
 const mins = m => m < 1 ? 'less than a minute' : m < 90 ? Math.round(m) + ' min' : (m / 60).toFixed(1) + ' hours';
 const clock = t => new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 function liveRow(b) {
-  const k = kindOfBuild(b), est = EST[k], t0 = Date.parse(b.created), el = (Date.now() - t0) / 60e3, act = isActive(b), st = act ? stalled(b) : null;
+  const k = kindOfBuild(b), est = EST[k], t0 = Date.parse(b.started || b.created), el = (Date.now() - t0) / 60e3, act = isActive(b), st = act ? stalled(b) : null;
   const floor = { preparing: 3, queued: 6, building: 15 }[b.status] || (finishing(b) ? 85 : 0);
   const pct = b.status === 'succeeded' && !finishing(b) ? 100 : b.status === 'failed' ? 100 : Math.max(floor, Math.min(95, el / est * 100));
   const over = act && el > est;
@@ -214,6 +214,7 @@ function liveRow(b) {
   const eta = b.status === 'failed' ? `Did not finish after ${mins(((Date.parse(b.finished || b.updated)) - t0) / 60e3)}. ${b.error || ''}`
     : !act ? `Ready. Took ${mins((Date.parse(b.finished || b.updated) - t0) / 60e3)}.`
     : st ? st + '. ' + (STALL_NOTE[b.status] || '')
+    : b.status === 'queued' && b.nogpu ? `No GPU was free on RunPod yet (nothing charged). Trying again by itself every hour, try ${b.nogpu + 1} of 6; then about ${mins(est)} to build.`
     : b.status === 'queued' && !INSTANT ? `Waiting for the builder's hourly check, then about ${mins(est)} to build.`
     : over ? `Taking longer than usual (usually about ${mins(est)}). Still working: last news ${mins((Date.now() - Date.parse(b.updated || b.created)) / 60e3)} ago.`
     : `About ${mins(est - el)} left · ready around ${clock(t0 + est * 60e3)} (estimate ${basis})`;
@@ -223,7 +224,7 @@ function liveRow(b) {
     <div class="steps">${stagesOf(b)}</div>
     <div class="pbar${over && !st ? ' over' : ''}"><i style="width:${pct.toFixed(1)}%"></i></div>
     <div class="eta">${act && !st ? `${Math.round(pct)}% · ` : ''}${esc(eta)}</div>${act && b.step ? `<small>${esc(b.step)}</small>` : ''}
-    <div class="row">${wb ? `<a class="go" href="${wb}">Open in Workbench</a><a href="/models/?m=job-${encodeURIComponent(b.id)}">See on Models</a>` : st ? `<a href="#buildsCard">Start the builder again ↓</a>` : ''}${!act || st ? `<button data-dismiss="${esc(b.id)}" style="font-size:14px;padding:8px 12px">Clear from this box</button>` : ''}</div></div>`;
+    <div class="row">${wb ? `<a class="go" href="${wb}">Open in Workbench</a><a href="/models/?m=job-${encodeURIComponent(b.id)}">See on Models</a>` : st ? `<a href="#buildsCard">Start the builder again ↓</a>` : ''}${b.status === 'failed' || st ? `<button data-again-live="${esc(b.id)}" data-fine="${kindOfBuild(b) === 'fine' ? 1 : 0}" style="font-size:14px;padding:8px 12px;background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700">Try again</button>` : ''}${!act || st ? `<button data-dismiss="${esc(b.id)}" style="font-size:14px;padding:8px 12px">Clear from this box</button>` : ''}</div></div>`;
 }
 function renderLive() {
   const recent = BUILDS.filter(b => !DISMISSED.has(b.id) && (isActive(b) || JUSTDONE.has(b.id) || (!['preparing', 'queued', 'building'].includes(b.status) && (Date.now() - Date.parse(b.finished || b.updated || b.created)) < 3 * 3600e3)));
@@ -233,6 +234,12 @@ function renderLive() {
   $('liveTitle').innerHTML = busy ? '<span class="spin"></span> Building now' : 'Recent builds';
   $('live').innerHTML = rows.join('');
   $('live').querySelectorAll('button[data-dismiss]').forEach(x => x.onclick = () => dismiss(x.dataset.dismiss));
+  $('live').querySelectorAll('button[data-again-live]').forEach(x => x.onclick = async () => { const id = x.dataset.againLive, b = BUILDS.find(y => y.id === id);
+    x.disabled = true; x.innerHTML = '<span class="spin"></span>Starting again…';
+    const r = await fetch('/api/builds/retry?id=' + encodeURIComponent(id) + (x.dataset.fine === '1' && b?.mode ? '&mode=' + encodeURIComponent(b.mode) : ''), { method: 'POST', headers: { 'X-MF': '1' } });
+    if (!r.ok) { x.textContent = (await r.json().catch(() => ({}))).error || 'Could not start it'; return; }
+    if (b) { b.status = 'queued'; b.error = null; b.started = b.updated = new Date().toISOString(); b.updated = new Date().toISOString(); b.step = 'Started again: sent to the builder.'; b.finished = null; lastStatus.set(id, 'active'); }
+    renderLive(); loadBuilds(); });
   clearTimeout(liveTick); if (busy) liveTick = setTimeout(renderLive, 15000);   // the clocks move even between checks
 }
 function noticeDone(builds) {

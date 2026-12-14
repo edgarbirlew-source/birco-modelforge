@@ -73,6 +73,7 @@ export function readInstruction(text) {
    size, and pick the photo the 3D builder should use (one clear view of the whole subject). The key stays on the
    server: it is never logged, stored with the build, or sent to the page. Without a key, or if the call fails, the
    word reader above is used and the build still runs. */
+const NOGPU_MAX = 6;   // hourly re-tries when RunPod has no GPU free
 const KINDS = ['creature', 'vehicle', 'building', 'scenery', 'character', 'object'];
 export const VIEWS = ['front', 'back', 'left', 'right', 'three_quarter', 'close_up', 'other'];
 const UNDERSTAND_SCHEMA = { type: 'object', additionalProperties: false,
@@ -672,6 +673,10 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
       if (job.route !== 'gpu' || job.status === 'succeeded') return json(res, 409, { error: 'not a running build' });
       if (['building', 'failed', 'queued'].includes(b.status)) job.status = b.status;
       if (b.step) job.step = String(b.step).slice(0, 300);
+      // no GPU free on RunPod (2026-12-14): back in the queue for the next hourly check, up to NOGPU_MAX times, then failed
+      if (b.nogpu && job.status === 'queued') { job.nogpu = (job.nogpu || 0) + 1;
+        if (job.nogpu >= NOGPU_MAX) { job.status = 'failed'; job.error = `No GPU was free on RunPod after ${job.nogpu} tries over about ${job.nogpu} hours. Nothing was charged. Tap Try again to keep trying.`; job.finished = now(); job.nogpu = 0; }
+        else job.step = `No GPU was free on RunPod at ${new Date().toISOString().slice(11, 16)} UTC (nothing was charged). ModelForge tries again by itself at the next hourly check (try ${job.nogpu + 1} of ${NOGPU_MAX}).`; }
       if (b.status === 'failed') { job.error = String(b.error || b.step || 'the builder stopped').slice(0, 400); job.finished = now(); }
       if (b.cost != null && isFinite(+b.cost)) job.cost = +(+b.cost).toFixed(3);
       if (b.run) job.run = String(b.run).slice(0, 200);
@@ -788,6 +793,7 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
     const lastAt = Date.parse(job.log?.length ? job.log[job.log.length - 1].at : job.created) || 0;
     const stuckQueue = ['queued', 'preparing'].includes(job.status) && Date.now() - lastAt > QUEUE_STALL_MS;
     if (job.route !== 'gpu' || !(['failed', 'building'].includes(job.status) || stuckQueue || again)) return json(res, 409, { error: 'only a failed or stuck build, or a finished Fine build, can be tried again' });
+    job.nogpu = 0; job.started = now();   // the clock on the Uploads page starts again; a fresh round of hourly tries when no GPU is free
     const md = url.searchParams.get('mode');
     if (job.type === 'photogrammetry' && FINE_MODES.includes(md) && md !== job.mode) {
       (job.log ||= []).push({ at: now(), text: `Kind changed from ${job.mode} to ${md} by the owner` });
