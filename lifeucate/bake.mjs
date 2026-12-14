@@ -9,11 +9,12 @@ import { hand } from './kit/hand.mjs';
 import { TOWN } from './kit/town.mjs';
 import { BUILDINGS } from './kit/house.mjs';
 import { GARMENTS } from './kit/garment.mjs';
+import { LOD, simplifyGeo } from './lod.mjs';
 export const GENERATOR = 'modelforge-lifeucate-kit 1.0.0';
 const out = process.argv[2] || path.join(path.dirname(new URL(import.meta.url).pathname), 'dist'); fs.mkdirSync(out, { recursive: true });
 const manifest = { generator: GENERATOR, spec: 'docs/MODELFORGE-SPEC.md (birco-lifeucate)', assets: [] };
 function emit(rel, kind, name, builder, material, extras) {
-  const g = builder.geometry(); const buf = writeGLB([{ name, geometry: g, material: 0, extras }], [material], { kit: GENERATOR });
+  const g = simplifyGeo(builder.geometry(), LOD[rel] || 1e9); const buf = writeGLB([{ name, geometry: g, material: 0, extras }], [material], { kit: GENERATOR });
   const f = path.join(out, rel + '.glb'); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, buf);
   const sha = crypto.createHash('sha256').update(buf).digest('hex'); const tris = g.index.count / 3;
   fs.writeFileSync(path.join(out, rel + '.provenance.json'), JSON.stringify({ id: rel, job: 'MF-UCATE-20261213-RIG', generator: GENERATOR, inputs: [], paid_services: false, sha256: sha, tris }, null, 1));
@@ -24,9 +25,10 @@ Object.entries(HAIR_STYLES).forEach(([id, fn]) => emit('hair/' + id, 'hair', 'ha
 Object.entries(HEADWEAR).forEach(([id, fn]) => emit('head/' + id, 'headwear', 'slot_head__' + id, fn(), clothMat, { slot: 'head', style: id, headRadius: 1, origin: 'head', tint: 'color' }));
 Object.entries(FACIAL).forEach(([id, fn]) => emit('facial/' + id, 'facial', 'facial__' + id, fn(), hairMat, { slot: 'facial', style: id, headRadius: 1, origin: 'head', tint: 'hairColor' }));
 function emitMulti(rel, kind, parts, mats, extras) {
-  const nodes = Object.entries(parts).map(([role, b]) => ({ name: kind + '__' + rel.split('/').pop() + '__' + role, geometry: b.geometry(), material: mats.findIndex((m) => m.name === role), extras: Object.assign({ role }, extras) }));
+  const full = Object.values(parts).reduce((a, b) => a + b.tris, 0), goal = LOD[rel] ? LOD[rel] / full : 1;
+  const nodes = Object.entries(parts).map(([role, b]) => ({ name: kind + '__' + rel.split('/').pop() + '__' + role, geometry: simplifyGeo(b.geometry(), b.tris * goal, 36), material: mats.findIndex((m) => m.name === role), extras: Object.assign({ role }, extras) }));
   const buf = writeGLB(nodes, mats, { kit: GENERATOR }), f = path.join(out, rel + '.glb'); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, buf);
-  const tris = Object.values(parts).reduce((a, b) => a + b.tris, 0), sha = crypto.createHash('sha256').update(buf).digest('hex');
+  const tris = nodes.reduce((a, n) => a + n.geometry.index.count / 3, 0), sha = crypto.createHash('sha256').update(buf).digest('hex');
   fs.writeFileSync(path.join(out, rel + '.provenance.json'), JSON.stringify({ id: rel, job: 'MF-UCATE-20261213-RIG', generator: GENERATOR, inputs: [], paid_services: false, sha256: sha, tris }, null, 1));
   manifest.assets.push({ id: rel, kind, file: rel + '.glb', tris, bytes: buf.length, sha256: sha, parts: Object.keys(parts) }); console.log(rel.padEnd(28), String(tris).padStart(6), 'tris', (buf.length / 1024).toFixed(0) + ' KB');
 }

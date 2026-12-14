@@ -10,6 +10,8 @@ Procedural, deterministic generators for the Lifeucate town, baked to GLB. Every
 - `kit/props.mjs`: awning, planter, hanging shop sign, signboard, cupcake topper.
 - `kit/town/`: shared atlas, beveled meshes, and the town set for orders MF-UCATE-20261213-VEH and MF-UCATE-20261213-BLDG (pickup, hatchback, van, bus, food truck, bike, house, bakery, shops, trees, props, tileable textures). `node bake-town.mjs` then `node check-town.mjs`. `node render-board.mjs <board.png> <glbDir> <outDir>` frames each model beside the style board.
 
+- `lod.mjs`, `lod.json`: phone-weight pass. Every baked mesh is simplified to the per-asset triangle target in `lod.json` with meshoptimizer (open source, MIT); normals and baked vertex colour shading are weighted so silhouettes and soft shading survive. Raise a target there if a close-up shows faceting.
+
 Run `node bake.mjs` (writes `dist/`, provenance JSON and `manifest.json`), then `node check.mjs` (budgets in `budgets.json`). Job id: MF-UCATE-20261213-RIG. Consumed by edgarbirlew-source/birco-lifeucate per its docs/MODELFORGE-SPEC.md.
 - `kit/garment.mjs`: collars (polo, shirt), notch lapel, kangaroo and patch pockets as multi-role garment pieces (pass 7).
 
