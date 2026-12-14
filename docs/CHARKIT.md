@@ -48,3 +48,10 @@ Outputs: `gate_report.txt` and `.json`, `silhouette_overlay.png`, `turnaround.jp
 - The gate checks fit against the measured sheet; the stricter model-sheet validator limit (0.93 overlap) is not required here.
 - The bare base body is a plain stand-in: the legs and hips carry a bulky shape sized for the shorts layer.
 - Outfit variants today are palette swaps plus layer subsets; new garments are new `top`, `bottoms`, `shoes` parts in a spec.
+
+## Likeness gate and image-to-3D route (work in progress, Milo v5)
+
+- `tools/charkit/likeness.py CAND.glb BASE.glb SHEET_DIR OUT` renders front, 3/4, side and back of a candidate and of the baseline (v3), and compares both with the approved sheet: colour bands, layout, edges, shading contrast, head and body detail, face edges, similarity to the baseline. The stretch and coverage gate cannot see likeness; this one can. The published v4 passes the structural gate and fails 16 likeness checks.
+- `tools/charkit/hf_trellis.py` runs the free hosted TRELLIS space on one approved view and logs every run in `docs/recon/trellis_hf_runs.jsonl` (cost 0.0). `trellis_finish.py` scales, smooths, skins to lifeucate-rig-v1 and bakes the result into a GLB.
+- `tools/charkit/transfer.py` (gen.py `--source`) carries the painted look of an earlier build into the per-part UV charts.
+- Nothing from this route is listed in Models yet; v3 stays the look, v4 stays as the fallback.
