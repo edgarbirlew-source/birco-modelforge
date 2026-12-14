@@ -1,7 +1,7 @@
 # STATUS.md: ModelForge snapshot (2026-12-14)
 
 ## State
-- Lifeucate town set is baked in `lifeucate/dist/town/` from `lifeucate/kit/town/` (orders MF-UCATE-20261213-VEH and MF-UCATE-20261213-BLDG). No paid image-to-3D and no RunPod jobs. Provenance names generator commit 67036090.
+- Lifeucate town set is baked in `lifeucate/dist/town/` from `lifeucate/kit/town/` (orders MF-UCATE-20261213-VEH and MF-UCATE-20261213-BLDG). No paid image-to-3D and no RunPod jobs. Provenance names generator commit 67036090. PR: https://github.com/edgarbirlew-source/birco-modelforge/pull/724
 - One shared 512 atlas (albedo, roughness-metal, normal) is embedded in every GLB. Tileable brick, shingle, clapboard, paver, plank and grass, each with a normal, are in `lifeucate/dist/town/textures/`.
 - The live Lifeucate game still uses its procedural builders until it loads these GLBs. The art gate is not claimed passed.
 - Cohen v3 is still waiting on Edgar's look. Comet is unchanged. Nothing here overwrites an approved hash.
