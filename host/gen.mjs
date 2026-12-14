@@ -13,6 +13,8 @@ import { join } from 'node:path';
 const GEN_DIR = process.env.MF_GEN_DIR || '/data/gen'; // Railway volume mounted at /data
 const API = process.env.MF_REPLICATE_API || 'https://api.replicate.com/v1'; // override only for the offline test
 const CAP = +(process.env.MF_SPEND_CAP_USD || 10); // owner's cap (2026-11-23, "Yes, cap $10")
+const EFFORT_CAP = +(process.env.MF_EFFORT_CAP_USD || 2); // per-effort cap (owner, 2026-12-14: hard $2.00 for the Milo character effort), counts only runs logged since EFFORT_SINCE
+const EFFORT_SINCE = process.env.MF_EFFORT_SINCE || '2026-12-14';
 const EST = 0.80; // hyper3d/rodin Gen-2, quality high, about $0.80 a run (engine/ai3d/README.md)
 // Runs made from Claude sessions before this screen existed (Recon v1/v2 and the supercar), counted against the same cap.
 const PRIOR = { usd: 1.60, note: 'image-to-3D runs made from Claude sessions on 2026-11-23 before the on-screen tool (estimate)' };
@@ -27,13 +29,14 @@ async function ledger() {
   try { return JSON.parse(await readFile(join(GEN_DIR, 'spend.json'), 'utf8')); } catch { return { cap: CAP, prior: PRIOR, runs: [] }; }
 }
 const spent = L => +((L.prior?.usd || 0) + L.runs.reduce((a, r) => a + r.est, 0)).toFixed(2);
+const effortSpent = L => +L.runs.filter(r => String(r.at || '') >= EFFORT_SINCE).reduce((a, r) => a + r.est, 0).toFixed(2); // prior (Recon, supercar) runs are not part of the effort
 async function quote() {
   const L = await ledger(), s = spent(L);
   if (!token()) { // no Replicate key: the owner's own GPU builder (the same route as the Uploads screen) makes the model
     const { GPU } = await import('./builds.mjs');
     return { route: 'gpu', engine: 'Hunyuan3D-2 on the ModelForge GPU', est_text: GPU.est, cap: GPU.cap, allowed: true, token_set: false, kinds: Object.keys(KINDS), max_images: MAX_IMG };
   }
-  return { route: 'rodin', est: EST, spent: s, cap: CAP, remaining: +(CAP - s).toFixed(2), allowed: s + EST <= CAP + 1e-9, token_set: true, kinds: Object.keys(KINDS), max_images: MAX_IMG };
+  return { route: 'rodin', est: EST, spent: s, cap: CAP, remaining: +(CAP - s).toFixed(2), effort_cap: EFFORT_CAP, effort_since: EFFORT_SINCE, effort_spent: effortSpent(L), effort_remaining: +(EFFORT_CAP - effortSpent(L)).toFixed(2), allowed: s + EST <= CAP + 1e-9 && effortSpent(L) + EST <= EFFORT_CAP + 1e-9, token_set: true, kinds: Object.keys(KINDS), max_images: MAX_IMG };
 }
 
 async function rep(method, url, body, headers = {}) {
@@ -164,6 +167,7 @@ async function start(req) {
     await mkdir(GEN_DIR, { recursive: true });
     const L = await ledger(), s = spent(L);
     if (s + EST > CAP + 1e-9) return [402, { error: `REFUSED: spend so far $${s.toFixed(2)} + this run $${EST.toFixed(2)} would pass the $${CAP.toFixed(2)} cap. Nothing was run.`, quote: await quote() }];
+    if (effortSpent(L) + EST > EFFORT_CAP + 1e-9) return [402, { error: `REFUSED: effort spend since ${EFFORT_SINCE} $${effortSpent(L).toFixed(2)} + this run $${EST.toFixed(2)} would pass the $${EFFORT_CAP.toFixed(2)} effort cap. Nothing was run.`, quote: await quote() }];
     if (b.confirm.spent !== s) return [409, { error: 'the spend changed since you confirmed; check the new total and confirm again', quote: await quote() }];
     const id = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z') + '-' + randomBytes(3).toString('hex');
     const dir = join(GEN_DIR, id); await mkdir(dir);
@@ -203,5 +207,5 @@ export async function handleGen(req, res, url, { json, security }) {
   if (path === '/api/gen/file' && (req.method === 'GET' || req.method === 'HEAD')) { await sendFile(req, res, url.searchParams.get('id'), url.searchParams.get('f'), security); return true; }
   return false;
 }
-export const GEN = { EST, CAP, PRIOR, KINDS };
+export const GEN = { EST, CAP, EFFORT_CAP, EFFORT_SINCE, PRIOR, KINDS };
 export { GEN_DIR, ID, readJob, saveJob, publicJob };
