@@ -14,7 +14,7 @@ def tab(rs, y, key):
     vs = [r[key] for r in rs][::-1] if rs[0]['y'] > rs[-1]['y'] else [r[key] for r in rs]
     return float(np.interp(y, ys, vs))
 parts = []
-# ring counts tuned to stay inside the 12k hero budget
+# ring counts tuned to stay inside the hero budget (16.5k since 2026-12-14; this script still targets 12k)
 NCAP = dict(head=36, torso_body=28, hoodie=34, shorts_pelvis=28, leg_l=16, leg_r=16, shorts_leg_l=16, shorts_leg_r=16, sock_l=16, sock_r=16, sleeve_l=18, sleeve_r=18, shoe_l=24, shoe_r=24)
 def add(name, layer, skin_as, rings, N, e=2.0, density=9.0, paint=None, **kw):
     N = NCAP.get(name, N)

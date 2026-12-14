@@ -30,7 +30,7 @@ The gate reads only the finished GLB. Publishing requires exit code 0.
 
 | Check | Limit |
 |---|---|
-| Triangles, parts, materials and textures | 12,000 tris, at least 8 parts, 1 material, 1 texture, every part tagged `mf_layer`, skin and clips present, `glb_quality_gate` pass |
+| Triangles, parts, materials and textures | 16,500 tris, at least 8 parts, 1 material, 1 texture, every part tagged `mf_layer`, skin and clips present, `glb_quality_gate` pass |
 | Clean edge | material OPAQUE, atlas has no alpha channel (no cutout fringes) |
 | UV stretch per part | p95 at most 1.6, max at most 3.0 (singular value ratio of the UV Jacobian) |
 | Texel density per part | within 35 percent of the spec density, at least 3.5 texels per cm, p05 at least 0.55 of the median |

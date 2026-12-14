@@ -25,7 +25,7 @@ T = dict(
     hole_min_edges=3,                      # a visible open loop of this many edges or more is a hole
     ray_backface_max=0.01, ray_miss_max=0.01,  # share of face / back rays that see a back face or nothing inside the silhouette
     neck_dx_max=0.010, neck_dz_min=-0.050, neck_dz_max=0.015, neck_tilt_max=0.008, neck_bury_min=0.004,
-    ear_aspect=(1.15, 2.6), ear_prot_over_h=(0.10, 0.55), ear_relief_min=0.0022, ear_tris_min=60, ear_lr_match=0.20, ear_ball_max=0.62,
+    ear_aspect=(1.15, 2.6), ear_prot_over_h=(0.10, 0.55), ear_relief_min=0.0022, ear_tris_min=60, ear_lr_match=0.20, ear_ball_max=0.62, shard_edge=0.03, shard_ratio=9.0, shard_max=0, ear_relief_over_prot=0.25,
     hand_tris_min=250, hand_valleys_min=3, hand_facet_max=0.10, hand_spike_max=0, hand_dark_max=0.01, hand_mirror_max=0.12,
     shoe_mirror_p95=0.06, shoe_color_de=14.0, shoe_tris_ratio=(0.8, 1.25),
     uv_density_ratio=3.0, uv_aniso_p95=2.2,
@@ -85,14 +85,18 @@ def load(path):
                 Ph = np.concatenate([P, np.ones((len(P), 1))], 1); out = np.zeros_like(P)
                 for c in range(4): out += WT[:, c:c + 1] * np.einsum('nij,nj->ni', jm[JI[:, c]], Ph)[:, :3]
                 P = out
+                jn = [nodes[j].get('name') for j in sk['joints']]; jw = {}
+                for hk in ('hand_l', 'hand_r'):
+                    cols = [k for k, nm in enumerate(jn) if nm in ALIAS[hk]]; jw[hk] = sum((WT[:, c] * np.isin(JI[:, c], cols)) for c in range(4)) if cols else None
             else:
+                jw = {}
                 M = world(i); P = P @ M[:3, :3].T + M[:3, 3]
             F = glbio.acc(J, bn, pr['indices']).reshape(-1, 3).astype(int) if 'indices' in pr else np.arange(len(P)).reshape(-1, 3)
             uv = glbio.acc(J, bn, at['TEXCOORD_0']).astype(float) if 'TEXCOORD_0' in at else None
             col = glbio.acc(J, bn, at['COLOR_0']).astype(float) if 'COLOR_0' in at else None
             tx, fac = tex(pr.get('material', 0)) if J.get('materials') else (None, np.ones(3))
             ex = n.get('extras', {}) or {}
-            layers.append(dict(name=n.get('name', f'mesh{i}'), layer=ex.get('mf_layer', 'body'), P=P, F=F, UV=uv, col=col, tex=tx, fac=fac))
+            layers.append(dict(jw=jw, name=n.get('name', f'mesh{i}'), layer=ex.get('mf_layer', 'body'), P=P, F=F, UV=uv, col=col, tex=tx, fac=fac))
     allP = np.concatenate([l['P'] for l in layers]); H = allP[:, 1].max() - allP[:, 1].min()
     return dict(layers=layers, joints=joints, H=H, ymin=allP[:, 1].min(), path=path)
 
@@ -289,25 +293,27 @@ def head_surface_cells(S):
 def ear_clusters(S):
     """per side: protrusion map above the smoothed skull envelope, largest blob behind the face"""
     (Ph, skin), top, ny = head_surface_cells(S); keep_ = Ph[:, 1] > ny + 0.04; Ph = Ph[keep_]; skin = skin[keep_]; out = {}
-    hy0 = ny + 0.04; res = 0.004
+    hy0 = ny + 0.04; res = 0.004; kk = 0.004 / res   # 4 mm cells (2 mm cells were tried: the hair curls then dominate the map)
     ys = np.arange(hy0, top + res, res); zs = np.arange(-0.2, 0.2 + res, res)
     for side, nm in ((1, 'l'), (-1, 'r')):
         env = np.full((len(ys), len(zs)), np.nan); skc = np.zeros((len(ys), len(zs)), bool)   # skc: is the outermost surface of the cell skin (an ear), not hair
         iy = ((Ph[:, 1] - hy0) / res).astype(int).clip(0, len(ys) - 1); iz = ((Ph[:, 2] + 0.2) / res).astype(int).clip(0, len(zs) - 1); xs = Ph[:, 0] * side
-        for k in range(len(Ph)):
-            v = xs[k]
-            if np.isnan(env[iy[k], iz[k]]) or v > env[iy[k], iz[k]]: env[iy[k], iz[k]] = v; skc[iy[k], iz[k]] = skin[k]
+        flat = iy * len(zs) + iz; ev = np.full(env.size, -np.inf); np.maximum.at(ev, flat, xs); top_pt = xs >= ev[flat] - 1e-12   # outermost point of each cell
+        sk_ = np.zeros(env.size, bool); sk_[flat[top_pt]] = skin[top_pt]; env = np.where(np.isinf(ev), np.nan, ev).reshape(env.shape); skc = sk_.reshape(env.shape)
         from scipy.ndimage import distance_transform_edt
         empty = np.isnan(env); ii = distance_transform_edt(empty, return_distances=False, return_indices=True); f = env[tuple(ii)].astype(np.float32)
-        k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (21, 21))   # 8 cm: wider than any ear, so the opening keeps the skull curve and drops the bump
-        base = cv2.GaussianBlur(cv2.morphologyEx(f, cv2.MORPH_OPEN, k), (15, 15), 0)
+        k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(21 * kk) | 1, int(21 * kk) | 1))   # 8 cm: wider than any ear, so the opening keeps the skull curve and drops the bump
+        base = cv2.GaussianBlur(cv2.morphologyEx(f, cv2.MORPH_OPEN, k), (int(15 * kk) | 1, int(15 * kk) | 1), 0)
         prot = f - base; prot[empty] = 0
         # seed: the strongest bump on the side of the head behind the face; the ear is the area around it above 30 percent of its height
         yy, zz = np.meshgrid(ys, zs, indexing='ij'); allowed = (yy > ny + 0.05) & (yy < top - 0.08) & (zz > -0.13) & (zz < 0.05)
-        cand = np.where(allowed & skc, prot, 0); best = None
+        # the cheek and jaw also stand out from the skull envelope, as a broad smooth slope that joins the ear and used to leak into its mask.
+        # An ear is a narrow rim: measure it by its contrast with the surroundings (protrusion minus the same map blurred over about 10 cm), which a wide slope scores about zero
+        con = prot - cv2.GaussianBlur(prot.astype(np.float32), (0, 0), 12 * kk)
+        cand = np.where(allowed & skc, con, 0); best = None
         if cand.max() > 0.006:
-            sy, sz = np.unravel_index(cand.argmax(), cand.shape); thr = max(0.004, 0.3 * cand.max())
-            n, labm = cv2.connectedComponents(((prot > thr) & skc).astype(np.uint8), connectivity=8); best = (0, labm[sy, sz])
+            sy, sz = np.unravel_index(cand.argmax(), cand.shape); thr = max(0.004, 0.25 * cand.max())   # 25 percent of the rim contrast: at 30 the thin helix top and lobe drop out (a 4 mm cell changes the height by 6 percent), at 20 the cheek joins
+            n, labm = cv2.connectedComponents(((con > thr) & (prot > 0.004) & skc).astype(np.uint8), connectivity=8); best = (0, labm[sy, sz])
         out[nm] = dict(mask=None if best is None else (labm == best[1]), prot=prot, env=f, base=base, ys=ys, zs=zs, side=side, res=res)
     return out
 
@@ -321,18 +327,23 @@ def check_ears(S):
         # triangles whose centre lies over the ear cells and beyond the skull envelope
         cy = ((C[:, 1] - c['ys'][0]) / res).astype(int).clip(0, len(c['ys']) - 1); cz = ((C[:, 2] + 0.2) / res).astype(int).clip(0, len(c['zs']) - 1)
         tm = c['mask'][cy, cz] & (C[:, 0] * side > 0.02); tris = int(tm.sum())
-        # relief: rim protrusion versus the middle, the concha
-        from scipy.ndimage import binary_fill_holes
-        filled = binary_fill_holes(cv2.morphologyEx(c['mask'].astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)).astype(bool))   # the concha is a hollow inside the rim, so the mask is a crescent: fill it before looking for a core
-        m8 = filled.astype(np.uint8); er = cv2.erode(m8, np.ones((3, 3), np.uint8), iterations=max(1, int(min(h, d) / res / 4))); core = er > 0
-        rim = filled & ~cv2.dilate(er, np.ones((3, 3), np.uint8)).astype(bool)
-        relief = float(np.percentile(c['prot'][rim], 85) - np.percentile(c['prot'][core], 10)) if core.any() and rim.any() else 0.0
+        # relief: the concha is the hollow inside the rim.  Take the convex hull of the ear mask (the crescent of the rim and lobe); cells of the hull that are not
+        # in the mask are the hollow, and relief is how far the rim stands above the hollow floor.  A solid blob has no hollow, so its relief is zero.
+        m8 = c['mask'].astype(np.uint8); cn, _ = cv2.findContours(m8, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); hull = np.zeros_like(m8)
+        if cn: cv2.fillConvexPoly(hull, cv2.convexHull(np.concatenate(cn)), 1)
+        hollow = (hull > 0) & ~c['mask'] & (cv2.erode(hull, np.ones((3, 3), np.uint8)) > 0)
+        relief = float(np.percentile(c['prot'][c['mask']], 85) - np.median(c['prot'][hollow])) if hollow.sum() >= 6 else 0.0
+        # how far the ear stands off the head right around it: its outer surface against the skull in a ring just outside the mask (the global envelope
+        # drops away where the head narrows at the jaw, which overstates a low ear)
+        ring = cv2.dilate(m8, np.ones((3, 3), np.uint8), iterations=4).astype(bool) & ~cv2.dilate(m8, np.ones((3, 3), np.uint8), iterations=1).astype(bool) & ~np.isnan(c['env']) & (c['env'] > 0.02)
+        local = float(c['env'][c['mask']].max() - np.median(c['env'][ring])) if ring.sum() > 8 else pmax
         ball = float(min(h, d, 2 * pmax) / max(h, d, 2 * pmax))
-        per[nm] = dict(found=True, height_mm=round(h * 1000, 1), depth_mm=round(d * 1000, 1), protrusion_mm=round(pmax * 1000, 1), aspect=round(h / d, 2), relief_mm=round(relief * 1000, 1), tris=tris, ballness=round(ball, 2), y=round(float(c['ys'][0] + np.mean(iy) * res), 3), z=round(float(-0.2 + np.mean(iz) * res), 3))
+        per[nm] = dict(found=True, height_mm=round(h * 1000, 1), depth_mm=round(d * 1000, 1), protrusion_mm=round(pmax * 1000, 1), local_protrusion_mm=round(local * 1000, 1), hollow_cells=int(hollow.sum()), aspect=round(h / d, 2), relief_mm=round(relief * 1000, 1), tris=tris, ballness=round(ball, 2), y=round(float(c['ys'][0] + np.mean(iy) * res), 3), z=round(float(-0.2 + np.mean(iz) * res), 3))
         e = per[nm]
         if not (T['ear_aspect'][0] <= e['aspect'] <= T['ear_aspect'][1]): why.append(f'ear {nm.upper()}: height/depth {e["aspect"]} outside {T["ear_aspect"]}')
-        if not (T['ear_prot_over_h'][0] <= pmax / h <= T['ear_prot_over_h'][1]): why.append(f'ear {nm.upper()}: sticks out {pmax / h:.2f} of its height (allowed {T["ear_prot_over_h"]})')
+        if not (T['ear_prot_over_h'][0] <= local / h <= T['ear_prot_over_h'][1]): why.append(f'ear {nm.upper()}: sticks out {local / h:.2f} of its height (allowed {T["ear_prot_over_h"]})')
         if relief < T['ear_relief_min']: why.append(f'ear {nm.upper()}: concha relief {relief * 1000:.1f} mm (min {T["ear_relief_min"] * 1000:.1f}), a flat chunk')
+        if local > 0 and relief / local < T['ear_relief_over_prot']: why.append(f'ear {nm.upper()}: hollow is only {relief / local:.0%} of the ear stand-off (min {T["ear_relief_over_prot"]:.0%}), a solid lump')
         if tris < T['ear_tris_min']: why.append(f'ear {nm.upper()}: {tris} triangles (min {T["ear_tris_min"]})')
         if ball > T['ear_ball_max'] and relief < 2 * T['ear_relief_min']: why.append(f'ear {nm.upper()}: ball-like, ballness {ball:.2f} (max {T["ear_ball_max"]})')
     if per.get('l', {}).get('found') and per.get('r', {}).get('found'):
@@ -346,6 +357,11 @@ def hand_region(S, side):
     if hj is None or ej is None: return None
     a = hj - ej; a /= np.linalg.norm(a); C = P[F].mean(1)
     m = ((C - hj) @ a > -0.012) & (np.linalg.norm(C - hj, axis=1) < 0.115) & skin_tris(body_layers(S))
+    # the hand is the skin the rig binds to the hand bone, not whatever lies within a ball (a hand resting at the hip would drag thigh triangles in)
+    bl = body_layers(S); jw = (bl[0].get('jw') or {}).get('hand_' + side) if bl else None
+    if jw is not None and len(bl) == 1:
+        tw = jw[F].mean(1); mw = m & (tw > 0.5)
+        if mw.sum() >= 60: m = mw
     idx = np.where(m)[0]
     if len(idx) > 20:   # keep only the shell that holds the hand, not the shorts pocket or the other arm next to it
         sub = topo(P, F[idx]); d = np.linalg.norm(sub['Pw'] - hj, axis=1); inreg = np.zeros(len(sub['Pw']), bool); inreg[np.unique(sub['W'])] = True; d[~inreg] = 9
@@ -378,9 +394,10 @@ def hand_metrics(S, side):
     ang = np.degrees(np.arccos(np.clip((n[i0] * n[i1]).sum(1), -1, 1))); facet = float((ang > 50).mean()) if len(ang) else 0.0
     nbr = [[] for _ in range(len(Pw))]
     for e in sub['ue']: nbr[e[0]].append(e[1]); nbr[e[1]].append(e[0])
+    ukey, uinv = np.unique(key, axis=0, return_inverse=True); open_edges = ukey[np.bincount(uinv.ravel()) == 1]; on_cut = np.zeros(len(Pw), bool); on_cut[np.unique(open_edges)] = True   # the cut of the region (wrist, bone-weight edge) hides part of a vertex's neighbours, so a spike cannot be judged there
     spikes = 0; el = np.linalg.norm(Pw[sub['ue'][:, 0]] - Pw[sub['ue'][:, 1]], axis=1).mean() if len(sub['ue']) else 1
     for v in range(len(Pw)):
-        if len(nbr[v]) < 3: continue
+        if len(nbr[v]) < 3 or on_cut[v]: continue
         cn_ = Pw[nbr[v]].mean(0); dv = np.linalg.norm(Pw[v] - cn_)
         if dv > 2.4 * el and dv > 0.012: spikes += 1
     ed = np.stack([np.linalg.norm(Pw[Fw[:, a]] - Pw[Fw[:, b]], axis=1) for a, b in ((0, 1), (1, 2), (2, 0))], 1); height = 2 * a / np.maximum(ed.max(1), 1e-9)
@@ -491,6 +508,17 @@ def check_uv(S):
     return R('uv_stretch', not why, zones=per, why=why)
 
 
+def check_head_shards(S):
+    """long thin triangles around the ears (hair included): the decimator turns a curl or a sideburn into a flat shard several centimetres long that
+    shows as a dark or skin coloured spike beside the ear and under the lobe"""
+    bl = body_layers(S); P, F = merged(bl); ny = J_(S, 'neck', np.array([0, .87, 0]))[1]; C = P[F].mean(1)
+    m = (C[:, 1] > ny - 0.02) & (np.abs(C[:, 0]) > 0.07) & (np.abs(C[:, 1] - 0.99) < 0.07) & (np.abs(C[:, 2] + 0.045) < 0.08)   # the side of the head around each ear
+    ed = np.stack([np.linalg.norm(P[F[:, i]] - P[F[:, j]], axis=1) for i, j in ((0, 1), (1, 2), (2, 0))], 1); n_, a = tri_normals(P, F); h = 2 * a / np.maximum(ed.max(1), 1e-9)
+    sel = m & (ed.max(1) > T['shard_edge']) & (ed.max(1) / np.maximum(h, 1e-9) > T['shard_ratio']); k = int(sel.sum())
+    why = [f'head: {k} long thin triangles (longer than {T["shard_edge"] * 1000:.0f} mm, ratio over {T["shard_ratio"]:.0f}), shards beside the ears (max {T["shard_max"]})'] if k > T['shard_max'] else []
+    return R('head_shards', not why, count=k, longest_mm=round(float(ed.max(1)[sel].max() * 1000), 0) if k else 0, why=why)
+
+
 def check_seams(S):
     per = {}; why = []
     for z in ('head', 'back', 'waist', 'hand_l', 'hand_r', 'shoe_l', 'shoe_r'):
@@ -516,7 +544,7 @@ def check_seams(S):
     return R('seams', not why, zones=per, why=why)
 
 
-CHECKS = [check_holes, check_neck, check_ears, check_hands, check_shoes, check_uv, check_seams]
+CHECKS = [check_holes, check_neck, check_ears, check_hands, check_head_shards, check_shoes, check_uv, check_seams]
 
 
 def run(glb):

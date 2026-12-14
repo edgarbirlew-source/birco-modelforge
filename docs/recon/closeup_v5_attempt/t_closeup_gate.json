@@ -1,0 +1,219 @@
+{
+ "model": "milo_v5.glb",
+ "height": 1.25,
+ "tris": 16462,
+ "layers": [
+  "body",
+  "bottoms",
+  "shoes",
+  "top"
+ ],
+ "thresholds": {
+  "hole_min_edges": 3,
+  "ray_backface_max": 0.01,
+  "ray_miss_max": 0.01,
+  "neck_dx_max": 0.01,
+  "neck_dz_min": -0.05,
+  "neck_dz_max": 0.015,
+  "neck_tilt_max": 0.008,
+  "neck_bury_min": 0.004,
+  "ear_aspect": [
+   1.15,
+   2.6
+  ],
+  "ear_prot_over_h": [
+   0.1,
+   0.55
+  ],
+  "ear_relief_min": 0.0022,
+  "ear_tris_min": 60,
+  "ear_lr_match": 0.2,
+  "ear_ball_max": 0.62,
+  "ear_relief_over_prot": 0.25,
+  "hand_tris_min": 250,
+  "hand_valleys_min": 3,
+  "hand_facet_max": 0.1,
+  "hand_spike_max": 0,
+  "hand_dark_max": 0.01,
+  "hand_mirror_max": 0.12,
+  "shoe_mirror_p95": 0.06,
+  "shoe_color_de": 14.0,
+  "shoe_tris_ratio": [
+   0.8,
+   1.25
+  ],
+  "uv_density_ratio": 3.0,
+  "uv_aniso_p95": 2.2,
+  "seam_de_p90": 10.0
+ },
+ "results": [
+  {
+   "check": "holes",
+   "pass": true,
+   "visible_loops": [],
+   "hidden_loops": 0,
+   "nonmanifold": 0,
+   "rays": {
+    "face": {
+     "n": 784,
+     "backface": 0,
+     "miss": 1
+    },
+    "back": {
+     "n": 784,
+     "backface": 0,
+     "miss": 0
+    }
+   },
+   "why": []
+  },
+  {
+   "check": "neck",
+   "pass": true,
+   "dx_mm": 0.1,
+   "dz_mm": -8.5,
+   "tilt_mm": 3.4,
+   "overlap_mm": 1000.0,
+   "shells": 1,
+   "why": []
+  },
+  {
+   "check": "ears",
+   "pass": true,
+   "ears": {
+    "l": {
+     "found": true,
+     "height_mm": 68.0,
+     "depth_mm": 48.0,
+     "protrusion_mm": 38.9,
+     "local_protrusion_mm": 36.3,
+     "hollow_cells": 19,
+     "aspect": 1.42,
+     "relief_mm": 28.2,
+     "tris": 142,
+     "ballness": 0.62,
+     "y": 0.978,
+     "z": -0.051
+    },
+    "r": {
+     "found": true,
+     "height_mm": 68.0,
+     "depth_mm": 52.0,
+     "protrusion_mm": 39.6,
+     "local_protrusion_mm": 37.3,
+     "hollow_cells": 30,
+     "aspect": 1.31,
+     "relief_mm": 29.5,
+     "tris": 146,
+     "ballness": 0.66,
+     "y": 0.979,
+     "z": -0.051
+    }
+   },
+   "why": []
+  },
+  {
+   "check": "hands",
+   "pass": true,
+   "hands": {
+    "l": {
+     "found": true,
+     "tris": 479,
+     "finger_valleys": 6,
+     "faceted_share": 0.037,
+     "spikes": 0,
+     "slivers": 0,
+     "dark_share": 0.0,
+     "length_mm": 139.4
+    },
+    "r": {
+     "found": true,
+     "tris": 473,
+     "finger_valleys": 6,
+     "faceted_share": 0.042,
+     "spikes": 0,
+     "slivers": 0,
+     "dark_share": 0.0,
+     "length_mm": 127.8
+    },
+    "mirror_p90": 0.044
+   },
+   "why": []
+  },
+  {
+   "check": "shoes",
+   "pass": true,
+   "mirror_p95": 0.028,
+   "colour_de_p75": 4.3,
+   "tris": [
+    456,
+    456
+   ],
+   "why": []
+  },
+  {
+   "check": "uv_stretch",
+   "pass": true,
+   "zones": {
+    "back": {
+     "found": true,
+     "tris": 463,
+     "density_median": 775.8,
+     "density_p95_over_p5": 1.84,
+     "anisotropy_p95": 1.11
+    },
+    "waist": {
+     "found": true,
+     "tris": 289,
+     "density_median": 667.8,
+     "density_p95_over_p5": 1.95,
+     "anisotropy_p95": 1.13
+    }
+   },
+   "why": []
+  },
+  {
+   "check": "seams",
+   "pass": true,
+   "zones": {
+    "head": {
+     "seam_samples": 8735,
+     "delta_e_p90": 4.0,
+     "delta_e_median": 1.0
+    },
+    "back": {
+     "seam_samples": 215,
+     "delta_e_p90": 1.9,
+     "delta_e_median": 0.4
+    },
+    "waist": {
+     "seam_samples": 175,
+     "delta_e_p90": 2.3,
+     "delta_e_median": 0.7
+    },
+    "hand_l": {
+     "seam_samples": 555,
+     "delta_e_p90": 3.2,
+     "delta_e_median": 1.1
+    },
+    "hand_r": {
+     "seam_samples": 555,
+     "delta_e_p90": 3.8,
+     "delta_e_median": 1.0
+    },
+    "shoe_l": {
+     "seam_samples": 900,
+     "delta_e_p90": 3.6,
+     "delta_e_median": 0.8
+    },
+    "shoe_r": {
+     "seam_samples": 915,
+     "delta_e_p90": 3.5,
+     "delta_e_median": 0.7
+    }
+   },
+   "why": []
+  }
+ ],
+ "pass": true
+}

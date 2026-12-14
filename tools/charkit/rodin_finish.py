@@ -75,14 +75,108 @@ def decimate(P, F, target, detail=2.6, r0=6.0, r1=17.0):
     return np.asarray(m2.vertices), np.asarray(m2.faces)
 
 
-def unwrap_bake(P, F, tree, col, res, pad=6, cost=2.0):
+def _tri_min_angle(a, b, c):
+    def ang(p, q, r):
+        u = q - p; v = r - p; return np.arccos(np.clip(u @ v / max(np.linalg.norm(u) * np.linalg.norm(v), 1e-12), -1, 1))
+    return min(ang(a, b, c), ang(b, c, a), ang(c, a, b))
+
+
+def clean_region(P, F, centres, radius, flips=12, smooth=6, lam=0.5, mu=-0.53):
+    """mesh hygiene inside the given balls: (1) flip edges that make thin sliver triangles (the flip must raise the smallest angle and keep the surface
+    within about 25 degrees of both old faces), then (2) Taubin smoothing (shrink-free) of the vertices, weighted to fade out at the ball edge.
+    The decimator keeps long thin triangles along fingers; this turns them into fat ones without changing the silhouette."""
+    P = P.copy(); F = F.copy(); inb = np.zeros(len(P), bool); wt = np.zeros(len(P))
+    for c in centres:
+        d = np.linalg.norm(P - c, axis=1); inb |= d < radius; wt = np.maximum(wt, np.clip((radius - d) / (0.35 * radius), 0, 1))
+    nflip = 0
+    for _ in range(flips):
+        ed = {}
+        for fi, f in enumerate(F):
+            for k in range(3):
+                a, b = f[k], f[(k + 1) % 3]; ed.setdefault((min(a, b), max(a, b)), []).append((fi, f[(k + 2) % 3]))
+        done = set(); moved = 0
+        for (a, b), L in ed.items():
+            if len(L) != 2 or not (inb[a] and inb[b]): continue
+            (f1, c), (f2, d) = L
+            if f1 in done or f2 in done or c == d or (min(c, d), max(c, d)) in ed: continue
+            t1 = F[f1]; t2 = F[f2]
+            # orient: the new triangles must keep the winding of the old ones
+            def oriented(t, x, y, z):   # (x,y,z) cyclic with t?
+                i = list(t).index(x); return t[(i + 1) % 3] == y
+            n1 = np.cross(P[F[f1, 1]] - P[F[f1, 0]], P[F[f1, 2]] - P[F[f1, 0]]); n2 = np.cross(P[F[f2, 1]] - P[F[f2, 0]], P[F[f2, 2]] - P[F[f2, 0]])
+            if np.linalg.norm(n1) < 1e-14 or np.linalg.norm(n2) < 1e-14: continue
+            # t1 contains a->b or b->a; build new faces (c,d,x) with the same winding as the old pair
+            if oriented(t1, a, b, c): na = (c, a, d); nb = (d, b, c)   # t1 = a b c ; t2 = b a d
+            else: na = (c, b, d); nb = (d, a, c)
+            qa = np.cross(P[na[1]] - P[na[0]], P[na[2]] - P[na[0]]); qb = np.cross(P[nb[1]] - P[nb[0]], P[nb[2]] - P[nb[0]])
+            if np.linalg.norm(qa) < 1e-14 or np.linalg.norm(qb) < 1e-14: continue
+            cs = lambda u, v: float(u @ v / (np.linalg.norm(u) * np.linalg.norm(v)))
+            if min(cs(qa, n1), cs(qa, n2), cs(qb, n1), cs(qb, n2)) < 0.9: continue
+            old = min(_tri_min_angle(*P[t1]), _tri_min_angle(*P[t2])); new = min(_tri_min_angle(*P[list(na)]), _tri_min_angle(*P[list(nb)]))
+            if new > old * 1.05: F[f1] = na; F[f2] = nb; done.add(f1); done.add(f2); moved += 1
+        nflip += moved
+        if not moved: break
+    # Taubin smoothing on the interior (non-boundary) vertices
+    nb_ = [set() for _ in range(len(P))]
+    for f in F:
+        for k in range(3): nb_[f[k]].add(f[(k + 1) % 3]); nb_[f[k]].add(f[(k + 2) % 3])
+    idx = np.where(inb)[0]
+    for it in range(smooth):
+        for s_ in (lam, mu):
+            Pn = P.copy()
+            for v in idx:
+                if nb_[v]: Pn[v] = P[v] + s_ * wt[v] * (P[list(nb_[v])].mean(0) - P[v])
+            P = Pn
+    return P, F, nflip
+
+
+def split_slivers(P, F, centres, radius, tree, ratio=6.0, min_edge=1.0, max_len=5.0, rounds=1, snap=0.35, aux=None):
+    """long thin triangles (longest edge over height above ratio) inside the balls get their longest edge bisected, the neighbour across that edge too.
+    New vertices are pulled onto the source surface (nearest sample within snap cm), so a long finger strip regains its roundness instead of staying flat."""
+    P = [p for p in P]; F = [tuple(f) for f in F]; added = 0; A = None if aux is None else [p for p in aux]   # aux: a second position set (the un-tucked body) that follows the same splits
+    cs = np.array(centres)
+    for _ in range(rounds):
+        Pa = np.array(P); tri = np.array(F); a, b, c = Pa[tri[:, 0]], Pa[tri[:, 1]], Pa[tri[:, 2]]
+        ed = np.stack([np.linalg.norm(b - a, axis=1), np.linalg.norm(c - b, axis=1), np.linalg.norm(a - c, axis=1)], 1); area = np.linalg.norm(np.cross(b - a, c - a), axis=1) / 2
+        h = 2 * area / np.maximum(ed.max(1), 1e-9); cen = (a + b + c) / 3
+        near = (np.linalg.norm(cen[:, None] - cs[None], axis=2) < radius).any(1)
+        bad = near & (((ed.max(1) / np.maximum(h, 1e-9) > ratio) & (ed.max(1) > min_edge)) | (ed.max(1) > max_len))
+        if not bad.any(): break
+        # edges to split: longest edge of each bad triangle
+        split = {}
+        for t in np.where(bad)[0]:
+            k = int(ed[t].argmax()); u, v = tri[t][k], tri[t][(k + 1) % 3]; split[(min(u, v), max(u, v))] = None
+        for (u, v) in list(split):
+            m = (Pa[u] + Pa[v]) / 2; d, i = tree.query(m)
+            if d < snap: m = tree.data[i]
+            P.append(m); split[(u, v)] = len(P) - 1
+            if A is not None: A.append((A[u] + A[v]) / 2)
+        newF = []
+        for f in F:
+            f = tuple(f); cut = [(k, split.get((min(f[k], f[(k + 1) % 3]), max(f[k], f[(k + 1) % 3])))) for k in range(3)]; cut = [(k, m) for k, m in cut if m is not None]
+            if not cut: newF.append(f); continue
+            # split along the first cut edge only; the other cut edges are handled next round (keeps the mesh conforming across rounds)
+            # a triangle with several cut edges is re-expressed: apply all cuts by recursion on sub-triangles
+            stack = [f]
+            while stack:
+                t = stack.pop(); done = True
+                for k in range(3):
+                    u, v = t[k], t[(k + 1) % 3]; m = split.get((min(u, v), max(u, v)))
+                    if m is not None:
+                        w = t[(k + 2) % 3]; stack += [(u, m, w), (m, v, w)]; done = False; break
+                if done: newF.append(t)
+        F = newF; added += len(split)
+    return (np.array(P), np.array(F, dtype=np.int64), added) if A is None else (np.array(P), np.array(F, dtype=np.int64), added, np.array(A))
+
+
+def unwrap_bake(P, F, tree, col, res, pad=6, cost=2.0, Psrc=None):
     """xatlas charts for the decimated body, baked into a res x res image (colour of the nearest original surface point)"""
     import xatlas
     atlas = xatlas.Atlas(); atlas.add_mesh(P.astype(np.float32), F.astype(np.uint32))
     co = xatlas.ChartOptions(); co.max_cost = cost; co.max_iterations = 4; po = xatlas.PackOptions(); po.resolution = res; po.padding = pad; po.bilinear = True; po.create_image = False
     atlas.generate(co, po)
     vm, idx, uv = atlas.get_mesh(0); vm = np.asarray(vm).astype(np.int64); idx = np.asarray(idx).astype(np.int64).reshape(-1, 3)
-    P2 = P[vm]; uv = np.asarray(uv, dtype=np.float64)
+    P2 = P[vm]; uv = np.asarray(uv, dtype=np.float64); Q2 = (P if Psrc is None else Psrc)[vm]   # charts follow P; colours are read at Psrc
     img = np.zeros((res, res, 3), np.float32); cov = np.zeros((res, res), bool)
     px = uv * res  # texel space, v down
     for t in idx:
@@ -94,7 +188,7 @@ def unwrap_bake(P, F, tree, col, res, pad=6, cost=2.0):
         l1 = ((b[1] - c[1]) * (g[:, 0] - c[0]) + (c[0] - b[0]) * (g[:, 1] - c[1])) / d; l2 = ((c[1] - a[1]) * (g[:, 0] - c[0]) + (a[0] - c[0]) * (g[:, 1] - c[1])) / d; l3 = 1 - l1 - l2
         ok = (l1 >= -0.02) & (l2 >= -0.02) & (l3 >= -0.02)
         if not ok.any(): continue
-        w = np.stack([l1, l2, l3], 1)[ok]; pos = w[:, 0:1] * P2[t[0]] + w[:, 1:2] * P2[t[1]] + w[:, 2:3] * P2[t[2]]
+        w = np.stack([l1, l2, l3], 1)[ok]; pos = w[:, 0:1] * Q2[t[0]] + w[:, 1:2] * Q2[t[1]] + w[:, 2:3] * Q2[t[2]]
         _, ii = tree.query(pos, workers=-1); gi = g[ok].astype(int) - 0
         gi = np.floor(g[ok]).astype(int); img[gi[:, 1], gi[:, 0]] = col[ii]; cov[gi[:, 1], gi[:, 0]] = True
     from scipy.ndimage import distance_transform_edt
@@ -146,7 +240,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('raw'); ap.add_argument('out'); ap.add_argument('id')
     ap.add_argument('--spec', default=os.path.join(ROOT, 'tools', 'charkit', 'specs', 'milo.charkit.json')); ap.add_argument('--layers', default='top,bottoms,shoes')
     ap.add_argument('--height', type=float, default=125.0); ap.add_argument('--body-tris', type=int, default=7000); ap.add_argument('--dz', type=float, default=-3.0)
-    ap.add_argument("--chart-cost", type=float, default=0.45); ap.add_argument('--no-tuck', action='store_true'); a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
+    ap.add_argument("--chart-cost", type=float, default=0.45); ap.add_argument('--no-tuck', action='store_true'); ap.add_argument('--clean', type=float, default=0.0, help='mesh hygiene radius (cm) around the hands'); ap.add_argument('--smooth', type=int, default=6); a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
     # 1 outfit pieces, separate meshes, own atlas rows
     od = os.path.join(a.out, '_outfit')
     subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'charkit', 'gen.py'), a.spec, od, '--skip-gate', '--layers', a.layers], check=True, capture_output=True)
@@ -157,8 +251,17 @@ def main():
     P, F, UV, tex = load_raw(a.raw, a.height, a.dz); print('raw', len(F), 'tris')
     tree, col = sample_colours(P, F, UV, tex)
     Pd, Fd = decimate(P, F, a.body_tris); print('decimated', len(Fd), 'tris')
-    Pb, Ib, vm, uvb, img, cov = unwrap_bake(Pd, Fd, tree, col, res, cost=a.chart_cost)   # colours looked up on the un-tucked surface
-    # 3 tuck the body under the garments (on the welded mesh, so UV seam copies of a vertex move together and nothing cracks)
+    if a.clean:
+        hc = _hand_centres(Pd)
+        for _ in range(7):
+            Pd, Fd, nf = clean_region(Pd, Fd, hc, a.clean, smooth=0); Pd, Fd, ns = split_slivers(Pd, Fd, hc, a.clean, tree); print('hand clean: flipped', nf, 'split', ns)
+        Pd, Fd, nf = clean_region(Pd, Fd, hc, a.clean, smooth=a.smooth); print('hand clean: flipped', nf, 'tris', len(Fd))
+        ec = _ear_neck_centres(Pd)[:2]   # ears: the decimator leaves flat shards of hair and lobe several centimetres long beside them
+        for _ in range(10):
+            Pd, Fd, nf = clean_region(Pd, Fd, ec, 10.0, smooth=0); Pd, Fd, ns = split_slivers(Pd, Fd, ec, 10.0, tree, ratio=5.0, max_len=3.0, snap=0.8); print('ear clean: flipped', nf, 'split', ns)
+            if ns == 0: break
+    # 3 tuck the body under the garments first (on the welded mesh, so nothing cracks), then unwrap the tucked shape so the charts match
+    #   the geometry that is shown; colours are still read from the un-tucked surface
     if not a.no_tuck:
         gar = []
         for p in ox['parts']:
@@ -166,6 +269,13 @@ def main():
                 gp = np.array(p['pos']).reshape(-1, 3) * 100; gn = np.array(p['nrm']).reshape(-1, 3); gi = np.array(p['idx']).reshape(-1, 3); gar.append((gp, gi, gn))
         Pt, nmv = tuck_under(Pd, Fd, gar); print('tucked', nmv, 'body samples')
     else: Pt = Pd
+    Psrc = Pd
+    if a.clean and not a.no_tuck:   # tucking moves the hip but not the hand, which stretches the triangles that join them: flip and split them again
+        hc = _hand_centres(Pd)
+        for _ in range(14):
+            Pt, Fd, nf = clean_region(Pt, Fd, hc, a.clean, smooth=0); Pt, Fd, ns, Psrc = split_slivers(Pt, Fd, hc, a.clean, tree, snap=0.0, aux=Psrc); print('post-tuck clean: flipped', nf, 'split', ns)
+            if ns == 0: break
+    Pb, Ib, vm, uvb, img, cov = unwrap_bake(Pt, Fd, tree, col, res, cost=a.chart_cost, Psrc=Psrc)
     Pb = Pt[vm]; Nb = vertex_normals(Pt, vm[Ib])[vm]   # normals on the welded surface: no shading seam at a UV cut
     inv, nw = tf.weld(Pb)
     wj = tf.smooth_weights(tf.weights(Pb, tf.arm_membership(Pb, Ib, inv, nw)), Ib, inv, nw)
