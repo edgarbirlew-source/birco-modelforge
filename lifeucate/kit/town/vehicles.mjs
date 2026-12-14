@@ -99,30 +99,34 @@ function asset(id, nodes, extras) {
 
 export function pickup() {
   const body = new Node('body', 'paint'), glass = new Node('glass', 'glass');
-  const r = 0.34, xw = 0.82, zf = 1.52, zr = -1.52;
-  body.solid(1.82, 0.34, 4.85, 0, 0.58, 0, 'silver', { seg: 1, r: 0.06, ...SOFT });
-  body.solid(1.74, 0.36, 2.15, 0, 0.95, 1.15, 'truckBlue', { seg: 1, r: 0.08, ...SOFT });
-  body.solid(1.7, 0.16, 1.7, 0, 1.16, 1.2, 'truckBlue', { seg: 2, r: 0.06, ...SOFT });
-  body.solid(1.66, 0.58, 1.65, 0, 1.4, -0.2, 'truckBlue', { seg: 2, r: 0.12, ...SOFT });
-  body.solid(1.5, 0.08, 1.4, 0, 1.72, -0.22, 'truckBlue', { seg: 1, r: 0.04, ...SOFT });
-  body.solid(1.5, 0.08, 1.85, 0, 0.96, -1.65, 'charcoal', { sharp: true, ao: 'soft' });
-  [-0.78, 0.78].forEach((x) => body.solid(0.08, 0.32, 1.8, x, 1.16, -1.62, 'truckBlue', { seg: 1, r: 0.03, ...SOFT }));
-  body.solid(1.52, 0.34, 0.08, 0, 1.14, -2.48, 'truckBlue', { seg: 1, r: 0.03, ...SOFT });
-  body.solid(1.52, 0.36, 0.08, 0, 1.16, -0.95, 'truckBlue', { seg: 1, r: 0.03, ...SOFT });
-  body.solid(1.9, 0.2, 0.18, 0, 0.5, 2.42, 'steel', { seg: 1, r: 0.05, ao: 'soft' });
-  body.solid(1.9, 0.18, 0.16, 0, 0.48, -2.46, 'steel', { seg: 1, r: 0.04, ao: 'soft' });
-  body.solid(0.7, 0.1, 0.06, 0, 0.78, 2.46, 'charcoal', { sharp: true, ao: 'none' });
+  const r = 0.42, xw = 0.78, zf = 1.55, zr = -1.48;
+  body.solid(1.72, 0.32, 4.55, 0, 0.58, 0.05, 'silver', { seg: 2, r: 0.08, ...SOFT });
+  body.solid(1.64, 0.28, 1.75, 0, 1.02, 1.22, 'truckBlue', { seg: 2, r: 0.12, ...SOFT, rot: [-0.12, 0, 0] });
   [-1, 1].forEach((s) => {
-    body.solid(0.04, 0.08, 0.16, s * 0.86, 1.15, 0.15, 'steel', { sharp: true, ao: 'none' });
-    body.solid(0.08, 0.1, 0.16, s * 0.9, 1.55, 0.35, 'truckBlue', { seg: 1, r: 0.02, ao: 'none' });
-    body.solid(0.14, 0.08, 0.08, s * 0.98, 1.52, 0.42, 'charcoal', { sharp: true, ao: 'none' });
+    body.solid(0.42, 0.36, 0.95, s * 0.8, 0.78, zf, 'truckBlue', { seg: 2, r: 0.12, ...SOFT });
+    body.solid(0.38, 0.32, 0.9, s * 0.8, 0.74, zr, 'truckBlue', { seg: 2, r: 0.1, ...SOFT });
   });
+  body.solid(1.66, 0.78, 1.25, 0, 1.22, -0.05, 'truckBlue', { seg: 2, r: 0.14, ...SOFT });
+  body.solid(1.52, 0.14, 1.15, 0, 1.74, -0.12, 'truckBlue', { seg: 2, r: 0.06, ...SOFT });
+  body.solid(1.58, 0.08, 2.05, 0, 0.9, -1.65, 'charcoal', { sharp: true, ao: 'soft' });
+  [-1, 1].forEach((s) => body.solid(0.1, 0.46, 1.95, s * 0.78, 1.14, -1.65, 'truckBlue', { seg: 1, r: 0.04, ...SOFT }));
+  body.solid(1.58, 0.46, 0.1, 0, 1.14, -2.62, 'truckBlue', { seg: 1, r: 0.04, ...SOFT });
+  body.solid(1.5, 0.42, 0.08, 0, 1.12, -0.72, 'truckBlue', { seg: 1, r: 0.03, ...SOFT });
+  body.solid(1.96, 0.28, 0.26, 0, 0.5, 2.42, 'steel', { seg: 2, r: 0.08, ao: 'soft' });
+  body.solid(1.9, 0.24, 0.2, 0, 0.48, -2.58, 'steel', { seg: 2, r: 0.06, ao: 'soft' });
+  body.solid(0.55, 0.08, 0.05, 0, 0.72, 2.5, 'charcoal', { sharp: true, ao: 'none' });
   arches(body, xw, zf, zr, r);
-  bezels(body, 0.62, 0.95, 2.5, 0.12);
-  cabGlass(glass, 1.35, 1.42, 0.62, -0.95, 0.46);
-  seats(body, 1.08, -0.15);
-  const nodes = [body, glass, ...wheels(xw, zf, zr, r, 0.2), ...lamps(0.62, 0.95, 2.55, 0.95, -2.52, 0.1)];
-  return asset('pickup', nodes, { size: [5.2, 2.0, 1.8] });
+  bezels(body, 0.62, 0.78, 2.48, 0.14);
+  glass.solid(1.42, 0.62, 0.04, 0, 1.32, 0.62, 'white', { sharp: true, ao: 'none', rot: [-0.62, 0, 0] });
+  [-1, 1].forEach((s) => glass.solid(0.04, 0.42, 0.72, s * 0.82, 1.32, -0.05, 'white', { sharp: true, ao: 'none' }));
+  glass.solid(1.2, 0.36, 0.04, 0, 1.38, -0.7, 'white', { sharp: true, ao: 'none', rot: [0.4, 0, 0] });
+  seats(body, 0.95, -0.05);
+  const far = new Node('lod1', 'paint');
+  far.solid(1.7, 0.45, 4.6, 0, 0.7, 0.05, 'silver', { sharp: true, ao: 'ground' });
+  far.solid(1.55, 0.7, 1.3, 0, 1.25, 0.1, 'truckBlue', { sharp: true, ao: 'none' });
+  far.solid(1.5, 0.35, 1.9, 0, 1.05, -1.6, 'truckBlue', { sharp: true, ao: 'none' });
+  const nodes = [body, glass, far, ...wheels(xw, zf, zr, r, 0.22), ...lamps(0.62, 0.78, 2.52, 0.85, -2.62, 0.12)];
+  return asset('pickup', nodes, { size: [5.2, 2.0, 1.8], lod: true });
 }
 
 export function hatchback() {
