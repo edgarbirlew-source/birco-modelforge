@@ -1,0 +1,9 @@
+{
+ "id": "body/hand",
+ "job": "MF-UCATE-20261213-RIG",
+ "generator": "modelforge-lifeucate-kit 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "sha256": "7950e7b5931518beebccf60de9f6847603b297934b5c629477b7ca1c12ad6894",
+ "tris": 1352
+}

@@ -206,6 +206,14 @@
    ]
   },
   {
+   "id": "body/hand",
+   "kind": "body",
+   "file": "body/hand.glb",
+   "tris": 1352,
+   "bytes": 36176,
+   "sha256": "7950e7b5931518beebccf60de9f6847603b297934b5c629477b7ca1c12ad6894"
+  },
+  {
    "id": "props/awning",
    "kind": "prop",
    "file": "props/awning.glb",

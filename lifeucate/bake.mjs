@@ -5,6 +5,7 @@ import { HAIR_STYLES, HEADWEAR, FACIAL } from './kit/hair.mjs';
 import { sneaker } from './kit/shoes.mjs';
 import { VEHICLES } from './kit/vehicles.mjs';
 import { PROPS } from './kit/props.mjs';
+import { hand } from './kit/hand.mjs';
 export const GENERATOR = 'modelforge-lifeucate-kit 1.0.0';
 const out = process.argv[2] || path.join(path.dirname(new URL(import.meta.url).pathname), 'dist'); fs.mkdirSync(out, { recursive: true });
 const manifest = { generator: GENERATOR, spec: 'docs/MODELFORGE-SPEC.md (birco-lifeucate)', assets: [] };
@@ -30,5 +31,6 @@ const shoeRoles = ['sole', 'upper', 'accent', 'tongue', 'lace', 'collar', 'strip
 emitMulti('shoes/sneaker', 'shoes', sneaker(), shoeRoles.map((r) => pbr(r, [1, 1, 1], r === 'sole' ? 0.35 : 0.8, 0)), { frame: 'unit shoe: scale by (width, height, length), sole bottom at y=0, heel z=-0.3, toe z=0.7', socket: 'foot' });
 const VMAT = { body: [1, 1, 1, 0.45], accent: [1, 1, 1, 0.5], trim: [1, 1, 1, 0.3], dark: [1, 1, 1, 0.8], glass: [1, 1, 1, 0.1], tire: [1, 1, 1, 0.9], rim: [1, 1, 1, 0.3], lamp: [1, 1, 1, 0.3], tail: [1, 1, 1, 0.4], awning: [1, 1, 1, 0.8], awning2: [1, 1, 1, 0.8], wood: [1, 1, 1, 0.7], gold: [1, 1, 1, 0.5], pink: [1, 1, 1, 0.7], pink2: [1, 1, 1, 0.7] };
 Object.entries(VEHICLES).forEach(([id, fn]) => { const parts = fn(), keep = {}; Object.entries(parts).forEach(([k, b]) => { if (b.tris > 0) keep[k] = b; }); emitMulti('vehicles/' + id, 'vehicle', keep, Object.keys(keep).map((r) => pbr(r, [1, 1, 1], VMAT[r][3], 0)), { frame: 'ground origin, +Z forward, X across; roles tinted in game; wheelbase centre at 0', socket: 'none' }); });
+emit('body/hand', 'body', 'body__hand', hand(), clothMat, { slot: 'hand', frame: 'unit hand scale s, wrist y=+0.04, fingers -y, palm +Z, thumb +X (left); mirror x for right', tint: 'skin' });
 Object.entries(PROPS).forEach(([id, fn]) => { const parts = fn(), keep = {}; Object.entries(parts).forEach(([k, b]) => { if (b.tris > 0) keep[k] = b; }); emitMulti('props/' + id, 'prop', keep, Object.keys(keep).map((r) => pbr(r, [1, 1, 1], r === 'iron' ? 0.4 : 0.7, 0)), { frame: 'unit prop frame, see kit/props.mjs; roles tinted in game', socket: 'none' }); });
 fs.writeFileSync(path.join(out, 'manifest.json'), JSON.stringify(manifest, null, 1));
