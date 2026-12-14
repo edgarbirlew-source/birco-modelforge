@@ -5,6 +5,6 @@
  "inputs": [],
  "paid_services": false,
  "image_to_3d": false,
- "sha256": "6e385881d0942f44c7659f80bb0c8077b1eb277f461d46c5a1126de06427caac",
- "tris": 4472
+ "sha256": "cca1ddfe4eb3d3f249ca5e7707d95c1a20e8bdc6d1d6b6e03ed0005ccbd0f16b",
+ "tris": 4448
 }

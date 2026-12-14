@@ -17,12 +17,12 @@ export function buildBody(spec) {
   const { top, bottom, skin } = spec.outfit, sk = 'skin' + spec.skin, b = spec.build || 1, bl = 1 + (b - 1) * 0.55, M = new Mesh();
   const topC = top.color, topStripe = top.stripe;
   /* ---------------- torso ---------------- */
-  const hemY = top.hemY === undefined ? 0.7 : top.hemY, grow = top.grow || 0, ys = [0.56, 0.6, 0.64, hemY - 0.002, hemY + 0.04, 0.8, 0.87, 0.93, 0.97, 1.0, 1.03, 1.09].filter((v, i, a) => i === 0 || v > a[i - 1] + 0.001);
+  const hemY = top.hemY === undefined ? 0.7 : top.hemY, grow = top.grow || 0, ys = [0.6, 0.64, hemY - 0.002, hemY + 0.04, 0.8, 0.87, 0.93, 0.97, 1.0, 1.03, 1.09].filter((v, i, a) => i === 0 || v > a[i - 1] + 0.001);
   const rings = ys.map((y) => { const [rx, rz] = lin(TORSO, y), g = y >= hemY - 0.004 ? 1 + grow * sm(hemY - 0.01, hemY + 0.12, y) : 1; return { y, rx: rx * b * g * 1.05, rz: rz * (1 + (b - 1) * 0.6) * g }; });
   const torsoCell = (j, i) => { const y = (ys[j] + ys[j + 1]) / 2; if (y > 1.0) return y < 1.03 && top.collar ? top.collar : sk; if (y < hemY - 0.003) return bottom.color; if (y < hemY + 0.04 && top.hem) return top.hem; if (top.tile && y > hemY && !(top.collar && y < 1.03)) return null; const ang = (i / 12) * 360; if (topStripe && topStripe.torso && y > hemY && (Math.abs(ang - 90) < 31 || Math.abs(ang - 270) < 31)) return topStripe.color; return topC; };
   const tile = top.tile ? (name) => name : null;
   const rep = top.rep || 1;
-  tube(M, rings, 12, { cell: (j, i) => torsoCell(j, i), uvAt: top.tile ? (i, j) => tileUV(top.tile, (i / 12) * rep, clamp((rings[j].y - 0.6) / 0.5) * rep) : undefined, shade: sh(0.78), w: wTorso });
+  tube(M, rings, 12, { cell: (j, i) => torsoCell(j, i), uvAt: top.tile ? (i, j) => tileUV(top.tile, (i / 12) * rep, clamp((rings[j].y - 0.6) / 0.5) * rep) : undefined, shade: (p, n) => (p.y < 0.66 ? 0.84 : sh(0.78)(p, n)), w: wTorso }); /* pelvis underside is lit like the legs, so no dark V seam from behind */
   /* ---------------- legs ---------------- */
   const wide = bottom.wide || 1, cuffY = 0.125;
   for (const s of [1, -1]) {

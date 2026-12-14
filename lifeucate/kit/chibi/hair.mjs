@@ -23,7 +23,8 @@ export const HAIR = {
     const bead = (o && o.bead) || 'gold'; const strands = [[1.5, 0.1, 1, 1], [1.7, -0.15, 1, 0.9], [-1.5, 0.1, 1, 1], [-1.7, -0.15, 1, 0.9], [2.5, -0.1, 0, 1], [-2.5, -0.1, 0, 1], [0.9, 0.6, 1, 0.8], [-0.9, 0.6, 1, 0.8]];
     strands.forEach(([th, ph, front, len], k) => {
       const p0 = HP(th, ph, 0.014), sx = Math.sign(th) || 1, zf = front ? 0.136 : -0.134, ax = front ? 0.15 + 0.02 * k % 3 * 0.1 : 0.12;
-      const pts = [p0, V(sx * (AX + 0.03), -0.06, p0.z * 0.6 + (front ? 0.05 : -0.05)), V(sx * (ax + 0.04), -0.2, zf * 0.9), V(sx * ax, -0.38 * len - 0.05, zf), V(sx * ax * 0.96, -0.56 * len - 0.07, zf * 1.02), V(sx * ax * 0.94, -0.66 * len - 0.09, zf * 1.03)];
+      const pts = front ? [p0, V(sx * (AX + 0.03), -0.06, p0.z * 0.6 + 0.05), V(sx * (ax + 0.04), -0.2, zf * 0.9), V(sx * ax, -0.38 * len - 0.05, zf), V(sx * ax * 0.96, -0.56 * len - 0.07, zf * 1.02), V(sx * ax * 0.94, -0.66 * len - 0.09, zf * 1.03)]
+        : [p0, V(sx * 0.15, p0.y - 0.1, p0.z - 0.03), V(sx * 0.13, -0.17, -0.15), V(sx * 0.12, -0.38 * len - 0.05, -0.145), V(sx * 0.115, -0.56 * len - 0.07, -0.142), V(sx * 0.113, -0.66 * len - 0.09, -0.142)]; /* back braids fall straight behind the shoulders (no outward kink) */
       const path = new THREE.CatmullRomCurve3(pts).getPoints(10); pipe(M, path, (t) => 0.024 * (0.9 + 0.1 * Math.cos(t * 44)) * (1 - 0.3 * t) * (t > 0.96 ? 0.6 : 1), 6, { cell: (j) => (j >= 8 ? bead : c), shade: (p, n) => 0.82 + 0.18 * clamp(n.y * 0.5 + 0.6) });
     });
     return M;
