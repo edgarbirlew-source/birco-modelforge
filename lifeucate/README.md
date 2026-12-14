@@ -10,3 +10,4 @@ Procedural, deterministic generators for the Lifeucate town, baked to GLB. Every
 - `kit/props.mjs`: awning, planter, hanging shop sign, signboard, cupcake topper.
 
 Run `node bake.mjs` (writes `dist/`, provenance JSON and `manifest.json`), then `node check.mjs` (budgets in `budgets.json`). Job id: MF-UCATE-20261213-RIG. Consumed by edgarbirlew-source/birco-lifeucate per its docs/MODELFORGE-SPEC.md.
+- `kit/garment.mjs`: collars (polo, shirt), notch lapel, kangaroo and patch pockets as multi-role garment pieces (pass 7).

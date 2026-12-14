@@ -7,10 +7,10 @@ import { tube } from './vehicle.mjs';
 
 /* ---------------------------------------------------------------- tree */
 function clump(B, c, r, o) {
-  o = o || {}; const sx = o.sx || 1, sy = o.sy || 0.86, sd = o.seed || 0, NU = 14, NV = 9;
+  o = o || {}; const sx = o.sx || 1, sy = o.sy || 0.86, sd = o.seed || 0, NU = 20, NV = 12;
   gridO(B, NU, NV, (u, v) => {
     const th = v * Math.PI, ph = u * Math.PI * 2, d = V(Math.sin(th) * Math.cos(ph), Math.cos(th), Math.sin(th) * Math.sin(ph));
-    const k = 1 + 0.09 * noise3(d.x * 1.6 + sd, d.y * 1.6, d.z * 1.6 + sd * 0.7) + 0.05 * Math.sin(ph * 5 + sd) * Math.sin(th * 2);
+    const k = 1 + 0.07 * noise3(d.x * 1.4 + sd, d.y * 1.6, d.z * 1.6 + sd * 0.7) + 0.035 * Math.sin(ph * 5 + sd) * Math.sin(th * 2);
     return V(c.x + d.x * r * sx * k, c.y + d.y * r * sy * k, c.z + d.z * r * sx * k);
   }, { closeU: true, ref: c, col: (u, v) => { const th = v * Math.PI, ny = Math.cos(th), g = 0.5 + 0.5 * sm(-1, 0.75, ny) + (o.lift || 0); return [g, g, g]; } });
 }

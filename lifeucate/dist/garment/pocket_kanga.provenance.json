@@ -1,0 +1,9 @@
+{
+ "id": "garment/pocket_kanga",
+ "job": "MF-UCATE-20261213-RIG",
+ "generator": "modelforge-lifeucate-kit 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "sha256": "11f56522c7a5432b363ff0bf72cf9f044f7ed37d5d7ef82607a13362225a402d",
+ "tris": 328
+}

@@ -1,0 +1,9 @@
+{
+ "id": "garment/pocket_patch",
+ "job": "MF-UCATE-20261213-RIG",
+ "generator": "modelforge-lifeucate-kit 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "sha256": "4243a3375f0969ab67b8d5a79435ba3e80db8999773970dda03bd3b9664f5d7c",
+ "tris": 178
+}

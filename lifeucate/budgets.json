@@ -4,5 +4,6 @@
   "shoes": { "tris": [1200, 4000], "bytes": 200000, "bbox": 1.5 },
   "vehicle": { "tris": [5000, 18000], "bytes": 1500000, "bbox": 9 },
   "building": { "tris": [7000, 24000], "bytes": 3000000, "bbox": 30 },
-  "prop": { "tris": [300, 6000], "bytes": 200000, "bbox": 6.5 },
+  "prop": { "tris": [300, 11000], "bytes": 360000, "bbox": 6.5 },
+  "garment": { "tris": [100, 2000], "bytes": 80000, "bbox": 5 },
   "body": { "tris": [300, 3000], "bytes": 120000, "bbox": 1.5 } }
