@@ -77,6 +77,8 @@ def create_pod(body):
                 return {'id': pod['id'], 'costPerHr': pod.get('costPerHr'), 'gpuTypeId': g}
             errs.append(g + ': empty answer')
         except RuntimeError as e:
+            if 'balance is too low' in str(e).lower():   # 2026-12-14: this was hidden inside 'no instances available'
+                raise RuntimeError('the RunPod account balance is too low to rent a GPU. Add credit on runpod.io (Billing), then tap Try again')
             errs.append(g + ': ' + str(e)[:120])
     raise RuntimeError('graphql create: no instances available (%s)' % ' | '.join(errs)[:900])
 
