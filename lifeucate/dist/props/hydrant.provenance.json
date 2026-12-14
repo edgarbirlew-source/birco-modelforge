@@ -1,0 +1,9 @@
+{
+ "id": "props/hydrant",
+ "job": "MF-UCATE-20261213-RIG",
+ "generator": "modelforge-lifeucate-kit 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "sha256": "11d5e348f27cb40f730027f8bc870d1fb690e858444c0cfb822fd66cb2c00cf2",
+ "tris": 1448
+}

@@ -19,14 +19,14 @@ const faceZone = (az, el, faceAz, faceEl) => Math.abs(az) < faceAz && el < faceE
 function curl(B, az, el, o) {
   const s = surfacePoint(az, el, o.R || 1, o.push === undefined ? 0.02 : o.push), n = s.normal, len = o.len, n_ = o.n || 9;
   const P = []; for (let i = 0; i < n_; i++) { const t = i / (n_ - 1); P.push(s.pos.clone().addScaledVector(n, len * t).add(V(0, -(o.droop || 0.18) * len * t * t, 0))); }
-  const H = helix(P, o.turns || 1.5, (t) => o.r * (1 - 0.3 * t), o.phase || 0, V(0, 1, 0.01));
-  const base = o.col || rc; sweep(B, H, { sides: o.sides || 6, w: (t) => o.tr * (t < 0.15 ? 0.7 + 2 * t : 1) * (1 - 0.55 * Math.pow(t, 1.8)) + 0.004, col: (t) => { const c = base(0.25 + 0.75 * t); return c; }, n0: n });
+  const H = spline(helix(P, o.turns || 1.5, (t) => o.r * (1 - 0.3 * t), o.phase || 0, V(0, 1, 0.01)), Math.round(n_ * 1.6));
+  const base = o.col || rc; sweep(B, H, { sides: o.sides || 7, w: (t) => o.tr * (t < 0.15 ? 0.7 + 2 * t : 1) * (1 - 0.55 * Math.pow(t, 1.8)) + 0.004, col: (t) => { const c = base(0.25 + 0.75 * t); return c; }, n0: n });
 }
 /* A cascading ringlet strand: flows from the scalp and falls, with a helix of fixed pitch around it. */
 function strand(B, az, el, o) {
   const s = surfacePoint(az, el, 1, 0.02), dir = s.normal.clone().multiplyScalar(0.7).add(V(0, -0.25, 0)).add(V(Math.sin(az * Math.PI / 180) * 0.25, 0, Math.cos(az * Math.PI / 180) * 0.1));
   const path = spline(flow(s.pos, dir, { steps: o.steps, step: o.step, g: o.g || 0.2, clear: 0.14, yMin: o.yMin, curl: 0.02, ph: o.ph }), o.n), len = o.steps * o.step;
-  const H = helix(path, Math.max(2, len / (o.pitch || 0.3)), (t) => o.r * (0.85 + 0.25 * Math.sin(t * 5)) * (1 - 0.2 * t), o.ph || 0, s.normal);
+  const H = spline(helix(path, Math.max(2, len / (o.pitch || 0.3)), (t) => o.r * (0.85 + 0.25 * Math.sin(t * 5)) * (1 - 0.2 * t), o.ph || 0, s.normal), Math.round(path.length * 1.35));
   sweep(B, H, { sides: 6, w: (t) => o.tr * (t < 0.1 ? 0.7 + 3 * t : 1) * (1 - 0.5 * Math.pow(t, 2)) + 0.004, col: (t) => rc(0.15 + 0.85 * t), n0: s.normal });
 }
 function lock(B, path, w, th, o) { sweep(B, path, Object.assign({ sides: 6, w: (t) => w * (t < 0.12 ? 0.55 + t * 3.7 : 1) * (1 - Math.pow(t, 3) * 0.96) + 0.003, th: (t) => th * (1 - Math.pow(t, 2.5) * 0.9) + 0.003, col: (t) => rc(t) }, o || {})); }

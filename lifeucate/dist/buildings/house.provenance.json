@@ -1,0 +1,9 @@
+{
+ "id": "buildings/house",
+ "job": "MF-UCATE-20261213-RIG",
+ "generator": "modelforge-lifeucate-kit 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "sha256": "85e5130af9c647ef7d41f98cb123c785a38c8121d5714b79442b29cbdd7c843b",
+ "tris": 17622
+}

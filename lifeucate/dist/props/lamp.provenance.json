@@ -1,0 +1,9 @@
+{
+ "id": "props/lamp",
+ "job": "MF-UCATE-20261213-RIG",
+ "generator": "modelforge-lifeucate-kit 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "sha256": "4d3afb2cae2c0a2717d2ce902c4c4eedbbe91ff41d396fe5ab80815945d71180",
+ "tris": 1070
+}
