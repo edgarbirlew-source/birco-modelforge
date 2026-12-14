@@ -2,7 +2,7 @@
    Origin: ground at the wheelbase centre. +Z forward, +X is the vehicle's left.
    Sizes are the Lifeucate spec (length x width x height, metres). */
 import * as THREE from 'three';
-import { Node, stamp, put } from './mesh.mjs';
+import { Node, stamp, put, loftTube } from './mesh.mjs';
 
 const JOB = 'MF-UCATE-20261213-VEH';
 const SOFT = { ao: 'soft', mode: 'stretch' };
@@ -211,33 +211,37 @@ function awning(paint, xInner, y, z0, z1, depth) {
 
 export function foodTruck() {
   const body = new Node('body', 'paint'), glass = new Node('glass', 'glass');
-  const r = 0.38, xw = 0.72, zf = 1.75, zr = -1.7;
-  body.solid(1.78, 0.62, 5.45, 0, 0.78, 0, 'teal', { seg: 1, r: 0.08, ...SOFT });
-  body.solid(1.74, 1.48, 5.3, 0, 1.86, -0.05, 'cream', { seg: 2, r: 0.12, ...SOFT });
-  body.solid(1.8, 0.08, 5.15, 0, 1.2, 0, 'teal', { seg: 1, r: 0.03, ...SOFT });
-  body.solid(1.6, 0.08, 3.2, 0, 2.62, -0.4, 'teal', { seg: 1, r: 0.03, ...SOFT });
-  body.solid(1.84, 0.18, 0.18, 0, 0.5, 2.82, 'steel', { seg: 1, r: 0.05, ao: 'soft' });
-  body.solid(1.84, 0.18, 0.16, 0, 0.48, -2.82, 'steel', { seg: 1, r: 0.04, ao: 'soft' });
-  body.cyl(0.12, 0.12, 0.14, -0.35, 2.72, -1.2, 'steel', { seg: 8, ao: 'none', mode: 'stretch' });
-  body.solid(0.32, 0.07, 0.32, 0.15, 2.68, -0.25, 'gold', { seg: 1, r: 0.02, ao: 'none' });
-  body.sph(0.12, 0.15, 2.78, -0.25, 'flower', { scale: [1, 0.7, 1], seg: 7, segh: 5, ao: 'none', mode: 'stretch' });
-  body.sph(0.045, 0.15, 2.88, -0.25, 'hydrant', { seg: 6, segh: 4, ao: 'none', mode: 'stretch' });
-  glass.solid(1.55, 0.7, 0.04, 0, 1.85, 2.55, 'white', { ...SOFT, rot: [-0.18, 0, 0], sharp: true });
-  glass.solid(0.04, 0.55, 0.7, 0.95, 1.9, 1.85, 'white', { sharp: true, ao: 'none' });
-  glass.solid(0.04, 0.55, 0.7, -1.02, 1.9, 1.85, 'white', { sharp: true, ao: 'none' });
-  glass.solid(0.03, 0.62, 1.55, 0.88, 1.75, -0.35, 'white', { sharp: true, ao: 'none' });
-  body.solid(0.06, 0.7, 0.06, 0, 1.75, 2.55, 'cream', { sharp: true, ao: 'none' });
-  body.solid(0.32, 0.06, 1.7, 1.02, 1.38, -0.35, 'wood', { seg: 1, r: 0.02, ao: 'none', su: 0.4, sv: 0.2 });
+  const r = 0.38, xw = 0.72, zf = 1.55, zr = -1.7;
+  // Step van: tall rounded cargo box, lower cab, and a short curved roof dropping into a sloped windshield.
+  body.solid(1.9, 0.72, 5.75, 0, 0.86, 0, 'teal', { seg: 1, r: 0.16, ...SOFT });
+  body.solid(1.82, 1.28, 3.85, 0, 1.9, -0.9, 'cream', { seg: 1, r: 0.2, ...SOFT });
+  body.solid(1.72, 0.72, 1.75, 0, 1.4, 1.85, 'cream', { seg: 1, r: 0.16, ...SOFT });
+  loftTube(body, 'cream', [
+    { z: 0.7, hw: 0.86, y0: 2.15, y1: 2.55 },
+    { z: 1.35, hw: 0.84, y0: 1.85, y1: 2.35 },
+    { z: 1.9, hw: 0.8, y0: 1.6, y1: 1.9 },
+  ], { samples: 12, power: 4, outY: 2.1, stamp: { mode: 'stretch', ao: 'soft' } });
+  glass.solid(1.45, 0.7, 0.04, 0, 1.7, 2.45, 'white', { ...SOFT, rot: [-0.28, 0, 0], sharp: true });
+  glass.solid(0.04, 0.48, 0.7, 0.84, 1.55, 1.7, 'white', { sharp: true, ao: 'none' });
+  glass.solid(0.04, 0.48, 0.7, -0.84, 1.55, 1.7, 'white', { sharp: true, ao: 'none' });
+  body.solid(0.08, 0.7, 0.06, 0, 1.7, 2.05, 'cream', { sharp: true, ao: 'none' });
+  body.solid(1.7, 0.16, 0.14, 0, 0.52, 2.86, 'steel', { seg: 1, r: 0.04, ao: 'soft' });
+  body.solid(1.7, 0.16, 0.14, 0, 0.5, -2.86, 'steel', { seg: 1, r: 0.04, ao: 'soft' });
+  bezels(body, 0.48, 1.05, 2.7, 0.1);
+  body.cyl(0.1, 0.1, 0.12, -0.3, 2.62, -0.8, 'steel', { seg: 8, ao: 'none', mode: 'stretch' });
+  body.solid(0.28, 0.06, 0.28, 0.15, 2.58, -0.2, 'gold', { seg: 1, r: 0.02, ao: 'none' });
+  body.sph(0.1, 0.15, 2.68, -0.2, 'flower', { scale: [1, 0.7, 1], seg: 7, segh: 5, ao: 'none', mode: 'stretch' });
+  body.sph(0.04, 0.15, 2.78, -0.2, 'hydrant', { seg: 6, segh: 4, ao: 'none', mode: 'stretch' });
+  body.solid(0.32, 0.06, 1.6, 0.98, 1.32, -0.4, 'wood', { seg: 1, r: 0.02, ao: 'none', su: 0.35, sv: 0.18 });
   for (let i = 0; i < 5; i++) {
     const tile = ['gold', 'awning', 'leaf', 'cream', 'coral'][i];
-    body.cyl(0.05, 0.045, 0.18, 1.05, 1.5, -1.0 + i * 0.32, tile, { seg: 7, ao: 'none', mode: 'stretch' });
+    body.cyl(0.045, 0.04, 0.16, 1.02, 1.44, -0.95 + i * 0.3, tile, { seg: 7, ao: 'none', mode: 'stretch' });
   }
-  awning(body, 0.88, 2.15, -1.15, 0.45, 0.36);
-  body.solid(0.06, 0.85, 0.55, 1.04, 1.7, -1.55, 'charcoal', { sharp: true, ao: 'none' });
+  awning(body, 0.86, 2.05, -1.2, 0.35, 0.34);
+  body.solid(0.05, 0.7, 0.5, 0.9, 1.65, -1.45, 'charcoal', { sharp: true, ao: 'none' });
   arches(body, xw, zf, zr, r);
-  bezels(body, 0.7, 1.05, 2.85, 0.12);
-  seats(body, 1.15, 1.2);
-  const nodes = [body, glass, ...wheels(xw, zf, zr, r, 0.22), ...lamps(0.7, 1.05, 2.9, 1.05, -2.88, 0.11)];
+  seats(body, 1.2, 1.15);
+  const nodes = [body, glass, ...wheels(xw, zf, zr, r, 0.2), ...lamps(0.48, 1.05, 2.75, 1.0, -2.8, 0.09)];
   return asset('foodTruck', nodes, { size: [6.0, 2.2, 2.9] });
 }
 

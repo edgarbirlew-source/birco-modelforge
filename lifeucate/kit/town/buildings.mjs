@@ -65,23 +65,46 @@ function flowers(node, x, y, z, n, spread) {
   }
 }
 
-function porch(paint, W, wallZ) {
-  const x0 = -W / 2 + 0.15, x1 = W / 2 - 0.15;
-  paint.solid(W - 0.2, 0.16, 0.95, 0, 0.4, wallZ + 0.5, 'plank', { seg: 1, r: 0.04, ao: 'ground', su: 0.35, sv: 0.2 });
-  const cols = [-4.15, -2.2, 2.2, 4.15];
-  cols.forEach((x) => {
-    paint.solid(0.28, 0.1, 0.28, x, 0.52, -0.18, 'white', { seg: 1, r: 0.04, ao: 'soft' });
-    paint.cyl(0.09, 0.11, 2.15, x, 1.62, -0.18, 'white', { seg: 10, ao: 'soft', mode: 'stretch' });
-    paint.solid(0.26, 0.1, 0.26, x, 2.75, -0.18, 'white', { seg: 1, r: 0.03, ao: 'none' });
-  });
-  [[-4.05, -1.15], [1.15, 4.05]].forEach(([a, b]) => {
-    paint.solid(b - a, 0.08, 0.08, (a + b) / 2, 1.15, -0.18, 'white', { sharp: true, ao: 'soft' });
-    paint.solid(b - a, 0.08, 0.08, (a + b) / 2, 0.7, -0.18, 'white', { sharp: true, ao: 'soft' });
-    const n = Math.max(2, Math.floor((b - a) / 0.28));
-    for (let i = 0; i <= n; i++) paint.cyl(0.03, 0.03, 0.42, a + (i / n) * (b - a), 0.92, -0.18, 'white', { seg: 6, ao: 'none' });
-  });
-  paint.solid(W + 0.15, 0.1, 1.15, 0, 2.95, wallZ + 0.55, 'shingle', { rot: [0.12, 0, 0], seg: 1, r: 0.04, ao: 'soft', su: 0.4, sv: 0.3 });
-  for (let i = 0; i < 3; i++) paint.solid(1.7, 0.12, 0.38, 0, 0.08 + i * 0.12, -0.12 - i * 0.22, 'stone', { sharp: true, ao: 'ground' });
+function railRun(paint, x0, z0, x1, z1) {
+  const len = Math.hypot(x1 - x0, z1 - z0);
+  if (len < 0.3) return;
+  const mx = (x0 + x1) / 2, mz = (z0 + z1) / 2;
+  const ang = Math.atan2(x1 - x0, z1 - z0);
+  paint.solid(0.08, 0.08, len, mx, 1.15, mz, 'white', { rot: [0, ang, 0], sharp: true, ao: 'soft' });
+  paint.solid(0.08, 0.08, len, mx, 0.7, mz, 'white', { rot: [0, ang, 0], sharp: true, ao: 'soft' });
+  const n = Math.max(2, Math.floor(len / 0.28));
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    paint.cyl(0.035, 0.035, 0.42, x0 + (x1 - x0) * t, 0.92, z0 + (z1 - z0) * t, 'white', { seg: 6, ao: 'none' });
+  }
+}
+function post(paint, x, z) {
+  paint.solid(0.32, 0.12, 0.32, x, 0.52, z, 'white', { seg: 2, r: 0.06, ao: 'soft' });
+  paint.cyl(0.1, 0.13, 2.05, x, 1.6, z, 'white', { seg: 10, ao: 'soft', mode: 'stretch' });
+  paint.solid(0.3, 0.12, 0.3, x, 2.7, z, 'white', { seg: 2, r: 0.05, ao: 'none' });
+}
+/** Full-width porch that returns along both sides, with chunky columns and railings. */
+function wrapPorch(paint, W, wallZ) {
+  paint.solid(W - 0.3, 0.18, 1.05, 0, 0.42, wallZ + 0.55, 'plank', { seg: 2, r: 0.05, ao: 'ground', su: 0.28, sv: 0.16 });
+  const frontZ = -0.16;
+  const posts = [[-4.15, frontZ], [-2.3, frontZ], [1.15, frontZ], [4.15, frontZ], [-4.35, -0.55], [4.35, -0.55]];
+  posts.forEach(([x, z]) => post(paint, x, z));
+  railRun(paint, -4.05, frontZ, -2.45, frontZ);
+  railRun(paint, 1.35, frontZ, 4.05, frontZ);
+  railRun(paint, -4.15, frontZ, -4.35, -0.55);
+  railRun(paint, 4.15, frontZ, 4.35, -0.55);
+  paint.solid(W + 0.2, 0.12, 1.25, 0, 2.92, wallZ + 0.5, 'shingle', { rot: [0.14, 0, 0], seg: 2, r: 0.05, ao: 'soft', su: 0.35, sv: 0.22 });
+  for (let i = 0; i < 3; i++) paint.solid(1.8, 0.12, 0.4, 0, 0.08 + i * 0.12, -0.08 - i * 0.2, 'stone', { seg: 1, r: 0.03, ao: 'ground' });
+}
+/** Projecting bay: three faces, chunky casing, its own little roof. */
+function bay(shell, glass, glow, wallZ) {
+  const x = 2.7, z0 = wallZ, depth = 0.55, y = 1.7, w = 1.7, h = 1.35;
+  shell.solid(w + 0.2, 0.12, depth + 0.08, x, y - h / 2 - 0.02, z0 + depth / 2, 'white', { seg: 2, r: 0.04, ao: 'soft' });
+  shell.solid(w + 0.28, 0.14, depth + 0.16, x, y + h / 2 + 0.08, z0 + depth / 2 + 0.04, 'shingle', { seg: 2, r: 0.04, ao: 'none', su: 0.3, sv: 0.2 });
+  addOpening(shell, glass, glow, { plane: z0 + depth, u: x, v: y, w: w - 0.15, h: h - 0.15, frame: 'white', bar: 0.12 });
+  addOpening(shell, glass, glow, { axis: 'x', sign: 1, plane: x + w / 2, u: z0 + depth / 2, v: y, w: depth - 0.08, h: h - 0.2, frame: 'white', bar: 0.1 });
+  addOpening(shell, glass, glow, { axis: 'x', sign: -1, plane: x - w / 2, u: z0 + depth / 2, v: y, w: depth - 0.08, h: h - 0.2, frame: 'white', bar: 0.1 });
+  [-1, 1].forEach((s) => shell.solid(0.1, h + 0.15, 0.1, x + s * (w / 2 + 0.02), y, z0 + depth, 'white', { seg: 2, r: 0.03, ao: 'soft' }));
 }
 
 export function house() {
@@ -108,8 +131,13 @@ export function house() {
     shutters(shell, x, y, wallZ, 1.15);
   });
   [-1, 1].forEach((s) => [1.9, 4.2].forEach((y) => addOpening(shell, glass, glow, { axis: 'x', sign: s, plane: s * W / 2, u: -3.75, v: y, w: 0.9, h: 1.1, frame: 'white' })));
-  shell.solid(W + 0.25, 0.16, 0.2, 0, 2.95, wallZ + 0.02, 'white', { seg: 1, r: 0.04, ao: 'soft' });
-  shell.solid(W + 0.16, 0.14, D - 0.2, 0, eave, -D / 2, 'white', { seg: 1, r: 0.03, ao: 'soft' });
+  shell.solid(W + 0.28, 0.22, 0.22, 0, 2.95, wallZ + 0.04, 'white', { seg: 1, r: 0.05, ao: 'soft' });
+  shell.solid(W + 0.22, 0.2, D - 0.15, 0, eave, -D / 2, 'white', { seg: 1, r: 0.04, ao: 'soft' });
+  [-1, 1].forEach((sx) => [-1, 1].forEach((sz) => {
+    const x = sx * (W / 2 + 0.04), z = sz > 0 ? wallZ : back;
+    shell.solid(0.18, eave - 0.3, 0.18, x, eave / 2, z, 'white', { seg: 1, r: 0.04, ao: 'soft' });
+  }));
+  bay(shell, glass, glow, wallZ);
   slope(shell, 'shingle', -W / 2 - 0.12, W / 2 + 0.12, wallZ, (wallZ + back) / 2, eave, eave + rise);
   slope(shell, 'shingle', -W / 2 - 0.12, W / 2 + 0.12, back, (wallZ + back) / 2, eave, eave + rise);
   gableFill(shell, 'siding', -W / 2 - 0.02, back, wallZ, eave, rise, 0.08);
@@ -121,7 +149,7 @@ export function house() {
   addOpening(shell, glass, glow, { plane: dormZ + 0.45, u: 0, v: eave + 0.4, w: 0.7, h: 0.7, frame: 'white' });
   shell.solid(0.7, 1.7, 0.7, -2.4, eave + 0.7, -2.4, 'brick', { seg: 1, r: 0.05, ao: 'soft', su: 0.28, sv: 0.16 });
   shell.solid(0.95, 0.16, 0.95, -2.4, eave + 1.6, -2.4, 'stone', { seg: 1, r: 0.04, ao: 'none' });
-  porch(porchN, W, wallZ);
+  wrapPorch(porchN, W, wallZ);
   [-3.3, 3.3].forEach((x) => {
     shell.solid(1.15, 0.16, 0.28, x, 1.15, wallZ + 0.16, 'wood', { seg: 1, r: 0.03, ao: 'soft' });
     flowers(shell, x, 1.32, wallZ + 0.2, 4, 0.85);
@@ -234,6 +262,8 @@ export function shop(id, wall, band, awnA, awnB) {
   shell.solid(W * 0.5, 0.7, 0.35, -1.4, 1.15, -3.4, 'woodDark', { seg: 2, r: 0.05, ao: 'none' });
   shell.solid(W * 0.5, 0.7, 0.35, 1.4, 1.15, -3.4, 'woodDark', { seg: 2, r: 0.05, ao: 'none' });
   shell.solid(1.4, 0.55, 0.4, 0, 0.85, -2.2, 'wood', { seg: 2, r: 0.05, ao: 'none' });
+  shell.solid(1.3, 0.7, 0.4, 0, 1.15, -2.9, 'wood', { seg: 2, r: 0.05, ao: 'none' });
+  shell.solid(0.9, 0.8, 0.35, 2.2, 1.2, -1.6, 'cream', { seg: 2, r: 0.04, ao: 'none' });
   shell.solid(1.05, 0.85, 0.4, 0, 1.35, -4.5, 'wood', { seg: 2, r: 0.05, ao: 'none' });
   shell.solid(0.7, 1.05, 0.35, -2.5, 1.25, -1.8, 'cream', { seg: 2, r: 0.04, ao: 'none' });
   for (let i = 0; i < 5; i++) shell.sph(0.11, -1.1 + i * 0.55, 1.65, -0.85, i % 2 ? 'pastry' : 'gold', { seg: 6, segh: 5, ao: 'none', mode: 'stretch' });

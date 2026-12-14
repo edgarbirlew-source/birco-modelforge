@@ -64,6 +64,55 @@ export function put(geo, x, y, z, rot) {
   return geo;
 }
 
+/** Loft a rounded (superellipse) tube through stations { z, hw, y0, y1 }. Outward faces. Step-van noses and other curved shells use this. */
+export function loftTube(node, tile, stations, opt = {}) {
+  const n = opt.samples || 16;
+  const pow = opt.power || 3.2;
+  const rings = stations.map((s) => {
+    const hw = s.hw, hh = Math.max(0.04, (s.y1 - s.y0) / 2), cy = (s.y0 + s.y1) / 2;
+    const ring = [];
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2;
+      const c = Math.cos(a), sn = Math.sin(a);
+      ring.push(new THREE.Vector3(
+        hw * Math.sign(c || 1) * Math.abs(c) ** (2 / pow),
+        cy + hh * Math.sign(sn || 1) * Math.abs(sn) ** (2 / pow),
+        s.z,
+      ));
+    }
+    return ring;
+  });
+  const pos = [], nm = [];
+  const tri = (a, b, c, outward) => {
+    let nn = new THREE.Vector3().subVectors(b, a).cross(new THREE.Vector3().subVectors(c, a));
+    if (nn.dot(outward) < 0) { const t = b; b = c; c = t; nn = new THREE.Vector3().subVectors(b, a).cross(new THREE.Vector3().subVectors(c, a)); }
+    if (nn.lengthSq() < 1e-12) return;
+    nn.normalize();
+    for (const q of [a, b, c]) { pos.push(q.x, q.y, q.z); nm.push(nn.x, nn.y, nn.z); }
+  };
+  for (let s = 0; s < rings.length - 1; s++) {
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      const mid = new THREE.Vector3().copy(rings[s][i]).add(rings[s][j]).add(rings[s + 1][i]).multiplyScalar(1 / 3);
+      const outward = new THREE.Vector3(mid.x, mid.y - (opt.outY || 1.2), 0);
+      tri(rings[s][i], rings[s][j], rings[s + 1][j], outward);
+      tri(rings[s][i], rings[s + 1][j], rings[s + 1][i], outward);
+    }
+  }
+  if (opt.cap !== false) {
+    const cap = (ring, zSign) => {
+      const c = ring.reduce((a, p) => a.add(p), new THREE.Vector3()).multiplyScalar(1 / ring.length);
+      for (let i = 0; i < n; i++) tri(c, ring[i], ring[(i + 1) % n], new THREE.Vector3(0, 0, zSign));
+    };
+    cap(rings[0], -1);
+    cap(rings[rings.length - 1], 1);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(nm, 3));
+  node.add(stamp(g, tile, opt.stamp || { mode: 'tile', su: 0.45, sv: 0.28, ao: 'soft' }));
+}
+
 export function roundedBox(w, h, d, r = 0.08, seg = 2) {
   const lim = Math.min(w, h, d) * 0.5 - 1e-4;
   const rad = Math.min(Math.max(r, 0.001), Math.max(lim, 0.001));
@@ -145,16 +194,17 @@ export function addWall(node, tile, spec) {
     const su = r.u1 - r.u0, sv = r.v1 - r.v0;
     const cu = (r.u0 + r.u1) / 2, cv = (r.v0 + r.v1) / 2;
     const inset = sign * thick * 0.5;
-    const big = su > 0.9 && sv > 0.9;
-    if (axis === 'z') node.solid(su, sv, thick, cu, cv, plane - sign * inset, tile, { sharp: !big, seg: 1, r: 0.04, ao, su: 0.46, sv: 0.22 });
-    else node.solid(thick, sv, su, plane - sign * inset, cv, cu, tile, { sharp: !big, seg: 1, r: 0.04, ao, su: 0.46, sv: 0.22 });
+    const big = su > 1.2 && sv > 1.2;
+    const suv = spec.su || 0.32, svv = spec.sv || 0.14;
+    if (axis === 'z') node.solid(su, sv, thick, cu, cv, plane - sign * inset, tile, { sharp: !big, seg: 1, r: 0.05, ao, su: suv, sv: svv });
+    else node.solid(thick, sv, su, plane - sign * inset, cv, cu, tile, { sharp: !big, seg: 1, r: 0.05, ao, su: suv, sv: svv });
   }
 }
 
 /** Frame, sill, glass and an emissive pane. Glass sits `inset` metres behind the outer frame. */
 export function addOpening(paint, glass, glow, spec) {
-  const { axis = 'z', sign = 1, plane, u, v, w, h, frame = 'white', sill = 'white', lit = true, inset = 0.08, bar = 0.07 } = spec;
-  const depth = 0.06;
+  const { axis = 'z', sign = 1, plane, u, v, w, h, frame = 'white', sill = 'white', lit = true, inset = 0.08, bar = 0.11 } = spec;
+  const depth = 0.1;
   const outer = plane + sign * 0.012;
   const bars = [
     [u, v + h / 2 - bar / 2, w, bar],
