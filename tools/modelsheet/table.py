@@ -12,14 +12,25 @@ def row(name, d):
     elif "p_cm" in d: val = "x %s, y %s, z %s" % tuple(d["p_cm"]); hu = ""
     else: return None
     return f"| {name} | {val} | {hu} | {d.get('tol_pct','')} | {d.get('src','')} | {d.get('check','')} | {d.get('note','')} |"
+META = {"src", "tol_pct", "check", "note", "view", "offset_src", "probe", "hu"}
+def flat(v, top=True):
+    if isinstance(v, dict):
+        return ", ".join(f"{k.replace('_cm','').replace('_deg',' deg')} {flat(x, False)}" for k, x in v.items() if k not in META and not (top and False))
+    if isinstance(v, list):
+        if v and isinstance(v[0], dict): return "; ".join(flat(p, False) for p in v)
+        return "[" + ", ".join(str(x) for x in v) + "]"
+    return str(v)
 def compound(name, d):
-    keys = [k for k, v in d.items() if isinstance(v, (int, float)) and k.endswith(("_cm", "_deg"))]
-    parts = ", ".join(f"{k.replace('_cm','')} {d[k]}" for k in keys)
     pts = d.get("points")
-    if pts: parts = f"{len(pts)} points: " + "; ".join(", ".join(f"{k.replace('_cm','')} {v}" for k, v in p.items()) for p in pts[:3]) + " ..."
-    for k in ("corner_left_cm", "corner_right_cm"):
-        if k in d: parts += f", {k.replace('_cm','')} {d[k]}"
-    return f"| {name} | {parts} | | {d.get('tol_pct','')} | {d.get('src','')} | {d.get('check','')} | {d.get('note','')} |"
+    if pts: parts = f"{len(pts)} points: " + "; ".join(flat(p, False) for p in pts)
+    else:
+        parts = flat({k: v for k, v in d.items() if k not in META}).replace("{", "").replace("}", "")
+        parts = parts.replace("(", "").replace(")", "")
+        for k, v in d.items():
+            if isinstance(v, dict) and k not in META: parts = parts.replace(flat(v, False), "(" + flat(v, False) + ")")
+    parts = parts.replace("|", "/")
+    src = d.get("src", "")
+    return f"| {name} | {parts} | | {d.get('tol_pct','')} | {src} | {d.get('check','')} | {d.get('note','')} |"
 def block(title, d):
     out.append(f"\n## {title}\n"); out.append("| item | cm | head units | tol % | src | check | note |"); out.append("|---|---|---|---|---|---|---|")
     for k, v in d.items():
