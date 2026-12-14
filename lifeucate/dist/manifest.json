@@ -122,6 +122,50 @@
     "collar",
     "stripe"
    ]
+  },
+  {
+   "id": "vehicles/pickup",
+   "kind": "vehicle",
+   "file": "vehicles/pickup.glb",
+   "tris": 15634,
+   "bytes": 412736,
+   "sha256": "754aa70eff3653d9b1343fecf3e3a69a16f48b41a3ee2d01c6f1a1f36975c2fc",
+   "parts": [
+    "body",
+    "accent",
+    "trim",
+    "dark",
+    "glass",
+    "tire",
+    "rim",
+    "lamp",
+    "tail"
+   ]
+  },
+  {
+   "id": "vehicles/foodtruck",
+   "kind": "vehicle",
+   "file": "vehicles/foodtruck.glb",
+   "tris": 17041,
+   "bytes": 457680,
+   "sha256": "6eea3c1093c0491446f4e21e166427a18976e5333596a87e31448f3bf2e45db3",
+   "parts": [
+    "body",
+    "accent",
+    "trim",
+    "dark",
+    "glass",
+    "tire",
+    "rim",
+    "lamp",
+    "tail",
+    "awning",
+    "awning2",
+    "wood",
+    "gold",
+    "pink",
+    "pink2"
+   ]
   }
  ]
 }
