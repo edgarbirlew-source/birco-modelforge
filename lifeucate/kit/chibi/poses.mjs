@@ -20,7 +20,16 @@ export function walk(phase, speed = 1) {
 }
 /* breathing: tiny chest and head motion, t in seconds */
 export function breathe(t) { const b = Math.sin(t * 1.9); return { chest: [0.012 * b, 0, 0], head: [-0.008 * b, 0, 0] }; }
-export function wave(t) { const w = Math.sin(t * 9); return { shoulder_r: [0, 0, 2.5], elbow_r: [-0.2, 0.0, 0.5 * w], hand_r: [0, 0, 0.3 * w] }; }
+/* emotes: k is 0..1 blend, t seconds since start. Right arm abducts with negative z, left with positive z (see the sign note above). */
+export const EMOTES = {
+  wave: (t, k) => ({ shoulder_r: [0, 0, -2.2 * k], elbow_r: [-0.2 * k, 0, -0.5 * k * Math.sin(t * 11)], hand_r: [0, 0, 0.3 * k * Math.sin(t * 11)] }),
+  cheer: (t, k) => ({ shoulder_l: [0, 0, 2.3 * k], shoulder_r: [0, 0, -2.3 * k], elbow_l: [-0.25 * k, 0, 0.2 * k * Math.sin(t * 12)], elbow_r: [-0.25 * k, 0, -0.2 * k * Math.sin(t * 12)] }),
+  clap: (t, k) => { const c = 0.18 * Math.sin(t * 14); return { shoulder_l: [-1.0 * k, 0, (-0.15 + c) * k], shoulder_r: [-1.0 * k, 0, (0.15 - c) * k], elbow_l: [-1.05 * k, 0, -0.5 * k], elbow_r: [-1.05 * k, 0, 0.5 * k] }; },
+  thumbs: (t, k) => ({ shoulder_r: [-1.2 * k, 0, 0.1 * k], elbow_r: [-1.1 * k, 0, 0.3 * k], hand_r: [0, 0, 0] }),
+  think: (t, k) => ({ shoulder_r: [-1.2 * k, 0, 0.2 * k], elbow_r: [-1.9 * k, 0, 0.4 * k], head: [0.05 * k, 0, 0.12 * k] }),
+  shrug: (t, k) => ({ shoulder_l: [0, 0, 0.3 * k], shoulder_r: [0, 0, -0.3 * k], elbow_l: [-0.9 * k, 0, -0.4 * k], elbow_r: [-0.9 * k, 0, 0.4 * k], head: [0, 0, 0.08 * k] }),
+};
+export const EMOTE_LEN = { wave: 1.6, clap: 1.4, cheer: 1.2, thumbs: 1.4, think: 1.8, shrug: 1.0 };
 /* merge poses: later ones add to earlier rotations */
 export function mix(...ps) { const o = {}; for (const p of ps) for (const [k, v] of Object.entries(p)) { const q = o[k] || [0, 0, 0]; o[k] = [q[0] + v[0], q[1] + v[1], q[2] + v[2]]; } return o; }
 /* apply to anything with getObjectByName-style lookup. b(name) returns an object with .rotation.set(x,y,z) and optionally .userData.rest */
