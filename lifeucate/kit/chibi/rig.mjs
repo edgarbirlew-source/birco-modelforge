@@ -19,6 +19,8 @@ function boneTable() {
 }
 export const BONES = boneTable(); export const BONE_IDX = Object.fromEntries(BONES.filter((b) => !b.name.startsWith('sock_')).map((b, i) => [b.name, i]));
 export const SKIN_BONES = BONES.filter((b) => !b.name.startsWith('sock_'));
+/* hero variant: shorter arms so hands land on the pockets. Mutates ARM, BONES and SKIN_BONES in place (same bone names and order), call before building a hero and reset after. */
+export function setArmLen(up, fo) { ARM.upLen = up; ARM.foLen = fo; BONES.splice(0, BONES.length, ...boneTable()); SKIN_BONES.splice(0, SKIN_BONES.length, ...BONES.filter((b) => !b.name.startsWith('sock_'))); }
 export const bonePos = (n) => BONES.find((b) => b.name === n).pos.clone();
 /* build GLB. mesh: Mesh (skinned optional). opts: { name, texture: PNG Buffer|null, extras, skeleton: bool, scale } */
 export function writeChibiGLB(parts, opts) {

@@ -58,7 +58,7 @@ function heroEyes(M, spec, ws) {
       { uvAt: (i, j) => { const ang = (i / N) * Math.PI * 2, X = Math.cos(ang), e = almond(X), Y = Math.sin(ang) >= 0 ? e.yu : e.yl, r = j / R; return htUV('eyea_' + col, 0.5 + 0.5 * X * r, 0.5 - (Y * r) / 1.4); }, shade: () => 1, w: ws, out: (p) => headNormal(p) });
     const crease = [], flick = []; for (let k = 0; k <= 8; k++) { const t = k / 8, X = -0.95 + 1.9 * t, e = almond(X); crease.push(at(X, e.yu + 0.15 + 0.05 * Math.sin(t * Math.PI), 0.0032)); }
     strip(M, crease, (t) => 0.0032 * Math.sin(Math.PI * t) + 0.0006, () => V(0, 1, 0), { name: 'hair_darkbrown', shade: () => 0.95, w: ws, out: (p) => headNormal(p) });
-    for (let k = 0; k <= 3; k++) { const t = k / 3; flick.push(at(0.88 + 0.32 * t, almond(0.88).yu + 0.02 + 0.22 * t * t + 0.1 * t, 0.0034)); }
+    for (let k = 0; k <= 6; k++) { const t = k / 6; flick.push(at(0.88 + 0.32 * t, almond(0.88).yu + 0.02 + 0.22 * t * t + 0.1 * t, 0.0034)); }
     strip(M, flick, (t) => 0.0068 * (1 - t) + 0.0004, () => V(0, 1, 0), { name: 'black', shade: () => 1, w: ws, out: (p) => headNormal(p) });
   }
 }

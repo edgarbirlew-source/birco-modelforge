@@ -8,7 +8,7 @@ const dir = process.argv[2] || path.join(path.dirname(new URL(import.meta.url).p
 const man = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
 const BONES = ['root', 'hips', 'spine', 'chest', 'neck', 'head', ...['shoulder', 'elbow', 'hand', 'thigh', 'knee', 'foot'].flatMap((b) => [b + '_l', b + '_r'])];
 const SOCKETS = ['sock_hand_l', 'sock_hand_r', 'sock_head_top', 'sock_back', 'sock_hip_l', 'sock_hip_r', 'sock_ear_l', 'sock_ear_r', 'sock_seat'];
-export const LIMITS = { tris: 6000, texture: 1024, sharpShare: 0.09, tinyShell: 12, tinyShellMax: 0, backfaceShare: 0.02, flipShare: 0.01, degenerate: 0, nonManifold: 0 };
+export const LIMITS = { tris: 6000, heroTris: 12000, texture: 1024, sharpShare: 0.09, tinyShell: 12, tinyShellMax: 0, backfaceShare: 0.02, flipShare: 0.01, degenerate: 0, nonManifold: 0 };
 function parse(buf) {
   const jl = buf.readUInt32LE(12), json = JSON.parse(buf.slice(20, 20 + jl).toString()), bin = buf.slice(20 + jl + 8);
   const rd = (ai) => { const a = json.accessors[ai], bv = json.bufferViews[a.bufferView], n = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 }[a.type], off = (bv.byteOffset || 0) + (a.byteOffset || 0);
@@ -52,7 +52,7 @@ for (const a of man.assets) {
   const buf = fs.readFileSync(path.join(dir, a.file)), errs = [], { json, rd } = parse(buf);
   if (crypto.createHash('sha256').update(buf).digest('hex') !== a.sha256) errs.push('sha256 differs from manifest');
   const pf = path.join(dir, a.id + '.provenance.json'); if (!fs.existsSync(pf)) errs.push('no provenance'); else { const p = JSON.parse(fs.readFileSync(pf, 'utf8')); if (p.paid_services !== false || p.image_to_3d !== false) errs.push('provenance must declare no paid services and no image-to-3D'); if (!p.job) errs.push('provenance has no job id'); }
-  const isChar = a.kind === 'character', isStatic = a.kind === 'character_static', isChibi = isChar || isStatic;
+  const isChar = a.kind === 'character' || a.kind === 'character_lod1', isStatic = a.kind === 'character_static', isChibi = isChar || isStatic;
   if (json.extensionsUsed && json.extensionsUsed.some((e) => /draco|meshopt/i.test(e))) errs.push('Draco/meshopt not allowed');
   let tris = 0; const q = [];
   for (const m of json.meshes) for (const pr of m.primitives) {
@@ -62,7 +62,7 @@ for (const a of man.assets) {
     q.push(meshQuality(pos, idx, nrm));
   }
   if (isChibi) {
-    if (tris >= LIMITS.tris) errs.push(`tris ${tris} >= ${LIMITS.tris}`); if (json.materials.length !== 1 || json.materials[0].name !== 'lifeucate_atlas') errs.push('needs exactly one material named lifeucate_atlas'); if (json.meshes.length !== 1) errs.push('needs one mesh (one draw call)');
+    const cap = a.tier === 'hero' ? LIMITS.heroTris : LIMITS.tris; if (tris >= cap) errs.push(`tris ${tris} >= ${cap}`); if (json.materials.length !== 1 || json.materials[0].name !== 'lifeucate_atlas') errs.push('needs exactly one material named lifeucate_atlas'); if (json.meshes.length !== 1) errs.push('needs one mesh (one draw call)');
     if (isChar) { if ((json.textures || []).length !== 1) errs.push('needs exactly one embedded texture'); const names = json.nodes.map((n) => n.name); for (const b of [...BONES, ...SOCKETS]) if (!names.includes(b)) errs.push('missing node ' + b); if (!json.skins || json.skins[0].joints.length !== BONES.length) errs.push('skin must have the 18 rig-v1 bones'); }
     const image = json.images && json.images[0]; if (isChar && !image) errs.push('texture not embedded'); if (isChar && man.atlas.size > LIMITS.texture) errs.push('atlas too large');
   } else if (a.tris > 3000 || tris > 3000) errs.push(`part tris ${tris} > 3000`);

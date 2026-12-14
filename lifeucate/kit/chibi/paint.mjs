@@ -19,7 +19,7 @@ const soft = (d, w, f = 1.6) => 1 - sm(w * 0.5, w * f, d); /* 1 on the stroke, s
 /* wrap-aware a distance: returns shortest signed a delta in [-0.5, 0.5] */
 const da = (a, a0) => { let d = a - a0; d -= Math.round(d); return d; };
 const rgbA = (c) => [c[0], c[1], c[2]];
-export const HERO_COLORS = { hoodie: [58, 108, 78], hoodieHi: [100, 156, 112], hoodieLo: [36, 72, 54], tee: [240, 230, 208], teeLo: [196, 184, 160], jeans: [78, 120, 172], jeansHi: [128, 166, 208], jeansLo: [52, 84, 128], cuff: [130, 154, 192], cuffLo: [92, 114, 156], charcoal: [46, 48, 56] };
+export const HERO_COLORS = { hoodie: [76, 112, 86], hoodieHi: [112, 150, 118], hoodieLo: [46, 74, 58], tee: [240, 230, 208], teeLo: [196, 184, 160], jeans: [66, 100, 146], jeansHi: [106, 138, 180], jeansLo: [42, 66, 106], cuff: [118, 142, 180], cuffLo: [84, 106, 146], charcoal: [46, 48, 56] };
 /* ---------------- torso hoodie, open zip front over a cream tee. Image y 0 = collar (world y 1.0), 1 = hem bottom (world y 0.62) ---------------- */
 export function torsoTile(K) {
   K = Object.assign({}, HERO_COLORS, K || {});

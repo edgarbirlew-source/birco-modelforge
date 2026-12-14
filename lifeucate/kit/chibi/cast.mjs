@@ -12,7 +12,7 @@ const hairCellOf = (s) => s.hair.color;
 export const headMatrix = (hs) => new THREE.Matrix4().makeTranslation(0, 1.05, 0).multiply(new THREE.Matrix4().makeScale(hs, hs, hs)).multiply(new THREE.Matrix4().makeTranslation(0, HEAD_C, 0));
 export const handMatrix = (side) => { const s = side === 'l' ? 1 : -1, wr = bonePos('hand_' + side), foD = V(ARM.fo.x * s, ARM.fo.y, ARM.fo.z); return new THREE.Matrix4().compose(wr, new THREE.Quaternion().setFromUnitVectors(V(0, -1, 0), foD), V(1.4, 1.4, 1.4)); };
 export function partsOf(spec) {
-  const out = []; const hc = spec.hair && spec.hair.style !== 'none' ? HAIR[spec.hair.style](spec.hair.color, spec.hair) : null;
+  const out = []; const hc = spec.hair && spec.hair.style !== 'none' ? HAIR[spec.hair.style](spec.hair.color, Object.assign({ lod: spec.lod }, spec.hair)) : null;
   if (hc) out.push({ slot: 'hair', id: spec.hair.style, mesh: hc, bone: 'head', frame: 'head' });
   if (spec.headwear) out.push({ slot: 'head', id: spec.headwear.style, mesh: HEADWEAR[spec.headwear.style](spec.headwear.color, spec.headwear.color2), bone: 'head', frame: 'head' });
   if (spec.facial) out.push({ slot: 'facial', id: spec.facial.style, mesh: FACIAL[spec.facial.style](spec.facial.color), bone: 'head', frame: 'head' });
@@ -21,14 +21,14 @@ export function partsOf(spec) {
 export function compose(spec) {
   const M = new Mesh(), hm = headMatrix(spec.headS || 1), skin = 'skin' + spec.skin;
   if (!spec.browCell) spec.browCell = spec.hair && spec.hair.color || 'hair_darkbrown';
-  if (spec.hero) M.add(buildHeroBody(spec, spec.sdfOpt)); else M.add(buildBody(spec));
+  if (spec.hero) M.add(buildHeroBody(spec, { lod: spec.lod })); else M.add(buildBody(spec));
   const ob = { color: null, b: spec.build || 1, grow: spec.outfit.top.grow || 0, skin, wide: spec.outfit.bottom.wide };
   (spec.hero ? [] : (spec.outfit.extras || [])).forEach((e) => { const [name, color, opt] = Array.isArray(e) ? e : [e, null]; const x = new Mesh(); EXTRAS[name](x, Object.assign({}, ob, { color: color || spec.outfit.top.color }, opt || {})); M.add(x); });
   M.add(buildHead(spec, 'head'), hm, 'head');
   const parts = partsOf(spec); parts.forEach((p) => M.add(p.mesh, hm, 'head'));
   const handM = buildHand({ cell: skin });
   M.add(handM, handMatrix('l'), 'hand_l'); M.add(mirrorX(handM), handMatrix('r'), 'hand_r');
-  if (spec.hero) { const shoe = buildChunkyShoe({ upper: 'green', sole: 'sole', accent: 'cream' }); const sm4 = (x) => new THREE.Matrix4().makeTranslation(x, 0, 0).multiply(new THREE.Matrix4().makeScale(1.0, 1.0, 1.0)); M.add(shoe, sm4(0.098), 'foot_l'); M.add(mirrorX(shoe), sm4(-0.098), 'foot_r'); } else { const [style, cols] = shoeDefs[spec.outfit.shoes]; const shoe = buildShoe(style, cols);
+  if (spec.hero) { const shoe = buildChunkyShoe({ upper: 'green', sole: 'sole', accent: 'cream' }, spec.lod); const sm4 = (x) => new THREE.Matrix4().makeTranslation(x, 0, 0).multiply(new THREE.Matrix4().makeScale(1.16, 1.2, 1.24)); M.add(shoe, sm4(0.098), 'foot_l'); M.add(mirrorX(shoe), sm4(-0.098), 'foot_r'); } else { const [style, cols] = shoeDefs[spec.outfit.shoes]; const shoe = buildShoe(style, cols);
   const sm4 = (x) => new THREE.Matrix4().makeTranslation(x, 0, 0).multiply(new THREE.Matrix4().makeScale(1.42, 1.38, 1.5)); M.add(shoe, sm4(LEG.x), 'foot_l'); M.add(mirrorX(shoe), sm4(-LEG.x), 'foot_r'); }
   return { mesh: M, parts };
 }
@@ -48,4 +48,5 @@ export const VARIANTS = [
   { id: 'marcus', name: 'Marcus (gardener, straw hat)', role: 'gardener', skin: 10, eyes: 'brown', mouth: 'smile', scale: 1.09, headS: 0.92, build: 1.3, hair: { style: 'buzz', color: 'hair_black' }, facial: { style: 'beard', color: 'hair_black' }, headwear: { style: 'straw', color: 'straw', color2: 'leather_dark' },
     outfit: { top: { color: 'red', tile: 'plaid_red', rep: 1, armRep: 1, cuff: 'red_dark', grow: 0.08, sleeveGrow: 0.1, sleeve: 0.9 }, bottom: { color: 'denim', wide: 1.2, cuff: 'denim_light', sock: 'white' }, shoes: 'boot_brown', extras: [['bib', 'denim']] } },
 ];
+export const HERO2 = Object.assign({}, HERO, { id: 'milo', name: 'Milo (hero v2, painted)', hero: true, skin: 3, headS: 0.72, mouth: 'smile', armLen: [0.17, 0.15], hair: { style: 'hero_wavy', color: 'hair_darkbrown' } });
 export const CAST = [HERO, ...VARIANTS];

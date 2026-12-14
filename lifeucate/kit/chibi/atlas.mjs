@@ -12,7 +12,7 @@ SKIN.forEach((s, i) => PAL.push(['skin' + i, s]));
 SKIN.forEach((s, i) => PAL.push(['blush' + i, '#' + mix(hex(s), [226, 112, 110], 0.38).map((v) => v.toString(16).padStart(2, '0')).join('')]));
 SKIN.forEach((s, i) => PAL.push(['lip' + i, '#' + mix(hex(s), [150, 60, 62], 0.55).map((v) => v.toString(16).padStart(2, '0')).join('')]));
 [['hair_black', '#1d1513'], ['hair_darkbrown', '#38221a'], ['hair_brown', '#5b3a26'], ['hair_auburn', '#8a3e20'], ['hair_ginger', '#c4602b'], ['hair_blonde', '#d9b46c'], ['hair_gray', '#bdb8b2'], ['hair_white', '#ece9e4'],
-  ['green', '#37694a'], ['green_dark', '#27513a'], ['green_light', '#5d8f68'], ['cream', '#efe6d2'], ['white', '#f5f2ec'], ['offwhite', '#e3ddd0'], ['denim', '#4e78a9'], ['denim_dark', '#3d628f'], ['denim_light', '#7fa4cd'],
+  ['green', '#4a6e55'], ['green_dark', '#34513f'], ['green_light', '#6c9276'], ['cream', '#efe6d2'], ['white', '#f5f2ec'], ['offwhite', '#e3ddd0'], ['denim', '#4e78a9'], ['denim_dark', '#3d628f'], ['denim_light', '#7fa4cd'],
   ['orange', '#e8782f'], ['orange_light', '#f4a15f'], ['purple', '#7b4bb3'], ['purple_dark', '#5a3592'], ['purple_light', '#a583d0'], ['gold', '#e3b23a'], ['rose', '#a8666f'], ['rose_dark', '#8a4f59'], ['rose_light', '#c98d93'],
   ['khaki', '#c7a878'], ['khaki_dark', '#a98a5c'], ['olive', '#6d7848'], ['olive_dark', '#555f37'], ['navy', '#2b3659'], ['navy_dark', '#1d2542'], ['scrub', '#3f77cc'], ['scrub_dark', '#2f5ea8'], ['scrub_light', '#6a9be0'],
   ['hivis', '#f48a1f'], ['silver', '#d6dadd'], ['grey', '#6b707a'], ['grey_light', '#9a9fa8'], ['charcoal', '#3a3d46'], ['black', '#1b191a'], ['hat_yellow', '#f3c21f'], ['hat_yellow_dark', '#cf9f10'],
