@@ -15,15 +15,18 @@ const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(
 scene.add(new THREE.HemisphereLight(0xdfeaff, 0xf3e4cf, 0.9));
 const key = new THREE.DirectionalLight(0xfff1dd, 2.2); key.position.set(-2.2, 4.2, 3.2); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.camera.left = -3; key.shadow.camera.right = 3; key.shadow.camera.top = 3; key.shadow.camera.bottom = -1; key.shadow.bias = -0.0004; key.shadow.radius = 5; scene.add(key);
 const rim = new THREE.DirectionalLight(0xcfe0ff, 0.9); rim.position.set(3, 2.5, -3); scene.add(rim);
+/* soft toon ramp: 5 steps eased, bright warm top, cool shadow floor */
+function toonMat(old) { const w = 32, d = new Uint8Array(w * 4); for (let i = 0; i < w; i++) { const t = i / (w - 1), e = t * t * (3 - 2 * t), s = Math.round(255 * (0.46 + 0.54 * (0.35 * t + 0.65 * Math.min(1, Math.floor(t * 4 + 0.5) / 3)) * 1)); d[i * 4] = s; d[i * 4 + 1] = s; d[i * 4 + 2] = s; d[i * 4 + 3] = 255; }
+  const g = new THREE.DataTexture(d, w, 1, THREE.RGBAFormat); g.minFilter = g.magFilter = THREE.LinearFilter; g.needsUpdate = true; const m = new THREE.MeshToonMaterial({ map: old.map, vertexColors: true, gradientMap: g }); return m; }
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.22 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 const loader = new GLTFLoader(); const n = cfg.glbs.length, gap = cfg.gap || 0.62, grp = new THREE.Group(); scene.add(grp); let tris = 0;
 await Promise.all(cfg.glbs.map((f, i) => new Promise((res) => loader.load('/'+f, (gl) => {
   const o = gl.scene; o.position.x = (i - (n - 1) / 2) * gap; o.rotation.y = (cfg.yaw ?? 0.45) * (cfg.alt && i % 2 ? -1 : 1);
   if (cfg.pose) { const P = cfg.pose, ph = (P.phase ?? 0) + (cfg.alt ? 0.13 * i : 0), nm = (x) => o.getObjectByName(x);
     const flip = (cfg.alt && i % 2) ? -1 : 1;
-    const pose = P.mode === 'walk' ? walk(ph, 1) : mix(POSES[(P.names && P.names[i]) || P.name || 'relaxed'], stance(flip, 0.8));
+    const pose = P.pose ? mix(P.pose, stance(flip, P.stance ?? 0.8)) : P.mode === 'walk' ? walk(ph, 1) : mix(POSES[(P.names && P.names[i]) || P.name || 'relaxed'], stance(flip, 0.8));
     applyPose(nm, pose); if (P.mode === 'walk') { const h = nm('hips'); if (h) h.position.y += 0.012 * Math.abs(Math.cos(ph * Math.PI * 2)); } }
-  o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = false; m.frustumCulled = false; tris += m.geometry.index.count / 3; if (cfg.wire) m.material = new THREE.MeshBasicMaterial({ wireframe: true, color: 0x223344 }); } }); grp.add(o); res();
+  o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = false; m.frustumCulled = false; tris += m.geometry.index.count / 3; if (cfg.mat === 'toon') m.material = toonMat(m.material); if (cfg.wire) m.material = new THREE.MeshBasicMaterial({ wireframe: true, color: 0x223344 }); } }); grp.add(o); res();
 }, undefined, (e) => { console.error(f, e); res(); }))));
 const cam = new THREE.PerspectiveCamera(cfg.fov || 24, W / H, 0.1, 50); cam.position.set(cfg.cx ?? 0, cfg.cy ?? 0.85, cfg.cz ?? 7); cam.lookAt(cfg.tx ?? 0, cfg.ty ?? 0.78, 0); renderer.render(scene, cam);
 document.title = 'done:' + tris;

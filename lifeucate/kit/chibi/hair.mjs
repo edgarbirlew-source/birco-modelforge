@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { Mesh, V, grid, tube, ball, strip, pipe, clamp, sm, lerp } from './mesh.mjs';
 import { HP, AX, AY, AZ, headNormal } from './head.mjs';
+import { heroHair } from './herohair.mjs';
 const PI = Math.PI, hashf = (a) => { const s = Math.sin(a * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 const hairShade = (R = 0.21) => (p, n) => clamp(0.7 + 0.3 * sm(0.9, 1.3, p.length() / R), 0.6, 1) * (0.9 + 0.1 * clamp(n.y * 0.5 + 0.5));
 /* scalp cap: from the crown down to edge(theta) elevation */
@@ -13,6 +14,7 @@ const clump = (M, col, th, ph, push, r, sx = 1, sy = 1) => ball(M, HP(th, ph, pu
 export const hairEdgeDefault = (th) => 0.74 - 0.62 * sm(0.25, 1.7, Math.abs(th)) - 0.95 * sm(1.7, PI, Math.abs(th));
 const rows = (M, col, list) => list.forEach(([ph, n, push, r, o]) => { o = o || {}; for (let k = 0; k < n; k++) { const th = (k / n) * PI * 2 + (o.off || 0) + (hashf(k + ph * 13) - 0.5) * 0.3; const t = th > PI ? th - 2 * PI : th; if (o.skip && o.skip(t)) continue; clump(M, col, t, ph + (hashf(k * 3 + ph * 7) - 0.5) * 0.18, push + (hashf(k + 9) - 0.5) * 0.01, r * (0.92 + 0.16 * hashf(k + ph)), o.sx, o.sy); } });
 export const HAIR = {
+  hero_wavy: (c, o) => heroHair(c, o),
   curly_short: (c) => { const M = new Mesh(); cap(M, c, hairEdgeDefault, 0.012); rows(M, c, [[1.42, 3, 0.04, 0.08, { off: 0.4 }], [1.05, 6, 0.032, 0.082, { skip: (t) => Math.abs(t) < 0.35 }], [0.6, 6, 0.022, 0.07, { skip: (t) => Math.abs(t) < 0.95 }], [0.15, 4, 0.016, 0.064, { skip: (t) => Math.abs(t) < 1.6, off: 0.2 }]]); clump(M, c, 0.15, 0.98, 0.05, 0.085, 1.2, 0.85); clump(M, c, 0.7, 0.9, 0.04, 0.07); clump(M, c, -0.55, 0.92, 0.04, 0.07); return M; },
   curly_big: (c) => { const M = new Mesh(); cap(M, c, hairEdgeDefault, 0.016); rows(M, c, [[1.45, 4, 0.05, 0.085], [1.1, 7, 0.05, 0.088, { skip: (t) => Math.abs(t) < 0.2 }], [0.68, 7, 0.036, 0.078, { skip: (t) => Math.abs(t) < 0.9 }], [0.22, 6, 0.026, 0.066, { skip: (t) => Math.abs(t) < 1.5 }]]); clump(M, c, 0.0, 1.0, 0.055, 0.088, 1.25, 0.85); return M; },
   buzz: (c) => { const M = new Mesh(); cap(M, c, hairEdgeDefault, 0.006, 20, 6); return M; },

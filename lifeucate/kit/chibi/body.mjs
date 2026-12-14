@@ -5,13 +5,13 @@ import * as THREE from 'three';
 import { Mesh, V, grid, tube, tubeZ, ball, capped, pipe, strip, clamp, sm, lerp } from './mesh.mjs';
 import { ARM, LEG, bonePos } from './rig.mjs';
 import { tileUV } from './atlas.mjs';
-const lin = (keys, y) => { if (y <= keys[0][0]) return keys[0].slice(1); for (let i = 1; i < keys.length; i++) if (y <= keys[i][0]) { const t = (y - keys[i - 1][0]) / (keys[i][0] - keys[i - 1][0]), a = keys[i - 1], b = keys[i]; return [lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; } return keys[keys.length - 1].slice(1); };
+export const lin = (keys, y) => { if (y <= keys[0][0]) return keys[0].slice(1); for (let i = 1; i < keys.length; i++) if (y <= keys[i][0]) { const t = (y - keys[i - 1][0]) / (keys[i][0] - keys[i - 1][0]), a = keys[i - 1], b = keys[i]; return [lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; } return keys[keys.length - 1].slice(1); };
 /* torso half-widths (rx, rz) by height */
 export const TORSO = [[0.54, 0.05, 0.03], [0.6, 0.15, 0.085], [0.66, 0.165, 0.098], [0.73, 0.15, 0.1], [0.8, 0.13, 0.098], [0.87, 0.142, 0.106], [0.93, 0.158, 0.11], [0.97, 0.166, 0.104], [1.0, 0.116, 0.078], [1.03, 0.058, 0.054], [1.09, 0.054, 0.052]];
 const sh = (a = 0.8) => (p, n) => clamp(a + (1 - a) * clamp(n.y * 0.5 + 0.5), 0.55, 1);
-const wTorso = (p) => { const y = p.y; if (y < 0.7) return [['hips', 1]]; if (y < 0.78) { const t = sm(0.7, 0.78, y); return [['hips', 1 - t], ['spine', t]]; } if (y < 0.8) return [['spine', 1]]; if (y < 0.9) { const t = sm(0.8, 0.9, y); return [['spine', 1 - t], ['chest', t]]; } if (y < 1.02) return [['chest', 1]]; if (y < 1.07) { const t = sm(1.02, 1.07, y); return [['chest', 1 - t], ['neck', t]]; } return [['neck', 1]]; };
-const wLeg = (s) => (p) => { const y = p.y, S = s > 0 ? 'l' : 'r'; if (y > 0.4) return [['thigh_' + S, 1]]; if (y > 0.33) { const t = sm(0.4, 0.33, y); return [['thigh_' + S, t], ['knee_' + S, 1 - t]]; } if (y > 0.15) return [['knee_' + S, 1]]; const t = sm(0.15, 0.1, y); return [['knee_' + S, 1 - t], ['foot_' + S, t]]; };
-const limbM = (origin, dir) => new THREE.Matrix4().compose(origin, new THREE.Quaternion().setFromUnitVectors(V(0, -1, 0), dir), V(1, 1, 1));
+export const wTorso = (p) => { const y = p.y; if (y < 0.7) return [['hips', 1]]; if (y < 0.78) { const t = sm(0.7, 0.78, y); return [['hips', 1 - t], ['spine', t]]; } if (y < 0.8) return [['spine', 1]]; if (y < 0.9) { const t = sm(0.8, 0.9, y); return [['spine', 1 - t], ['chest', t]]; } if (y < 1.02) return [['chest', 1]]; if (y < 1.07) { const t = sm(1.02, 1.07, y); return [['chest', 1 - t], ['neck', t]]; } return [['neck', 1]]; };
+export const wLeg = (s) => (p) => { const y = p.y, S = s > 0 ? 'l' : 'r'; if (y > 0.4) return [['thigh_' + S, 1]]; if (y > 0.33) { const t = sm(0.4, 0.33, y); return [['thigh_' + S, t], ['knee_' + S, 1 - t]]; } if (y > 0.15) return [['knee_' + S, 1]]; const t = sm(0.15, 0.1, y); return [['knee_' + S, 1 - t], ['foot_' + S, t]]; };
+export const limbM = (origin, dir) => new THREE.Matrix4().compose(origin, new THREE.Quaternion().setFromUnitVectors(V(0, -1, 0), dir), V(1, 1, 1));
 const sideV = (v, s) => V(v.x * s, v.y, v.z);
 export function buildBody(spec) {
   const { top, bottom, skin } = spec.outfit, sk = 'skin' + spec.skin, b = spec.build || 1, bl = 1 + (b - 1) * 0.55, M = new Mesh();

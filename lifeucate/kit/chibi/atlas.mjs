@@ -17,7 +17,7 @@ SKIN.forEach((s, i) => PAL.push(['lip' + i, '#' + mix(hex(s), [150, 60, 62], 0.5
   ['khaki', '#c7a878'], ['khaki_dark', '#a98a5c'], ['olive', '#6d7848'], ['olive_dark', '#555f37'], ['navy', '#2b3659'], ['navy_dark', '#1d2542'], ['scrub', '#3f77cc'], ['scrub_dark', '#2f5ea8'], ['scrub_light', '#6a9be0'],
   ['hivis', '#f48a1f'], ['silver', '#d6dadd'], ['grey', '#6b707a'], ['grey_light', '#9a9fa8'], ['charcoal', '#3a3d46'], ['black', '#1b191a'], ['hat_yellow', '#f3c21f'], ['hat_yellow_dark', '#cf9f10'],
   ['leather', '#7b4e2e'], ['leather_dark', '#573620'], ['boot_tan', '#b78443'], ['straw', '#dcbb74'], ['straw_dark', '#b8914d'], ['red', '#b6322c'], ['red_dark', '#8a2420'], ['teal', '#2f9a97'], ['sole', '#f1ecdf'], ['sole_grey', '#cfc9ba'],
-  ['mouth', '#5a1f22'], ['tongue', '#d56f72'], ['teeth', '#fbf8f0'], ['iris_stethoscope', '#2a2c30'], ['metal', '#9aa0a8'], ['metal_dark', '#6a7078'], ['pink', '#e88aa2'], ['sky', '#8ec5ee'], ['yellow', '#f4d03f'], ['brown', '#6a4529']].forEach(([n, h]) => PAL.push([n, h]));
+  ['mouth', '#5a1f22'], ['tongue', '#d56f72'], ['teeth', '#fbf8f0'], ['iris_stethoscope', '#2a2c30'], ['metal', '#9aa0a8'], ['metal_dark', '#6a7078'], ['pink', '#e88aa2'], ['sky', '#8ec5ee'], ['yellow', '#f4d03f'], ['brown', '#6a4529'], ['pure', '#ffffff']].forEach(([n, h]) => PAL.push([n, h]));
 export const PALETTE = PAL; const CELLIDX = new Map(PAL.map((p, i) => [p[0], i]));
 if (PAL.length > COLS * 8) throw new Error('palette too large for 8 swatch rows');
 export const cellUV = (name) => { const i = CELLIDX.get(name); if (i === undefined) throw new Error('unknown palette cell ' + name); return [((i % COLS) * CELL + CELL / 2) / SIZE, (Math.floor(i / COLS) * CELL + CELL / 2) / SIZE]; };
@@ -53,11 +53,13 @@ function floral(u, v) {
 }
 function denim(u, v) { const w = ((Math.floor(u * 64) + Math.floor(v * 64)) % 2) ? 1 : 0.95, n = 0.96 + 0.08 * Math.sin(u * 190 + v * 40) * Math.sin(v * 170); return rgb('denim').map((q) => Math.min(255, q * w * n)); }
 function stripe(u, v) { return Math.floor(v * 8) % 2 ? rgb('orange') : rgb('cream'); }
+import { paintRect, torsoTile, sleeveTile, jeansTile, hairTile, eyeAlmondTile } from './paint.mjs';
 export function buildAtlas() {
   const buf = new Uint8Array(SIZE * SIZE * 4); for (let i = 0; i < buf.length; i += 4) { buf[i] = 236; buf[i + 1] = 236; buf[i + 2] = 236; buf[i + 3] = 255; }
   PAL.forEach(([, h], i) => { const c = hex(h), x0 = (i % COLS) * CELL, y0 = Math.floor(i / COLS) * CELL; for (let y = 0; y < CELL; y++) for (let x = 0; x < CELL; x++) { const o = ((y0 + y) * SIZE + x0 + x) * 4; buf[o] = c[0]; buf[o + 1] = c[1]; buf[o + 2] = c[2]; buf[o + 3] = 255; } });
   paintTile(buf, 'eye_brown', eye([150, 92, 52], [88, 50, 28])); paintTile(buf, 'eye_green', eye([120, 168, 96], [52, 100, 62])); paintTile(buf, 'eye_hazel', eye([176, 140, 72], [104, 76, 40])); paintTile(buf, 'eye_blue', eye([120, 176, 226], [52, 100, 168]));
   paintTile(buf, 'plaid_red', plaid); paintTile(buf, 'floral_cream', floral); paintTile(buf, 'denim_weave', denim); paintTile(buf, 'stripe_orange', stripe);
+  paintRect(buf, 'torso', torsoTile()); paintRect(buf, 'sleeve', sleeveTile()); paintRect(buf, 'jeans', jeansTile()); paintRect(buf, 'hair', hairTile()); paintRect(buf, 'eyea_brown', eyeAlmondTile([158, 98, 56], [84, 48, 28])); paintRect(buf, 'eyea_green', eyeAlmondTile([124, 172, 98], [50, 98, 60])); paintRect(buf, 'eyea_hazel', eyeAlmondTile([184, 146, 74], [100, 72, 38])); paintRect(buf, 'eyea_blue', eyeAlmondTile([126, 182, 230], [48, 98, 170]));
   return { width: SIZE, height: SIZE, rgba: buf };
 }
 function crcTable() { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; }
