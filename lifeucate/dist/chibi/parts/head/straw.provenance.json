@@ -1,0 +1,10 @@
+{
+ "id": "parts/head/straw",
+ "job": "MF-UCATE-20261214-CHIBI",
+ "generator": "modelforge-lifeucate-chibi 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "image_to_3d": false,
+ "sha256": "45573ee41ea2b53fd90425a43428681ed5e8ba3ec2c3aa1a2d8bf47dabe1114b",
+ "tris": 336
+}

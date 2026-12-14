@@ -1,0 +1,10 @@
+{
+ "id": "parts/shoes/sneaker_white",
+ "job": "MF-UCATE-20261214-CHIBI",
+ "generator": "modelforge-lifeucate-chibi 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "image_to_3d": false,
+ "sha256": "74f2b16c0571876ee91560482cfdfa33ec2eece1eae47279c357c71e76b02d27",
+ "tris": 488
+}

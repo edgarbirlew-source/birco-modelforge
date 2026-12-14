@@ -1,0 +1,10 @@
+{
+ "id": "chars/mei",
+ "job": "MF-UCATE-20261214-CHIBI",
+ "generator": "modelforge-lifeucate-chibi 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "image_to_3d": false,
+ "sha256": "9898ed7c914027f7f6d4239c0f903d450b236dc97c812d06606c59982cc1d974",
+ "tris": 4285
+}

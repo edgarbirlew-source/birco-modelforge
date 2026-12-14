@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}</style><script type="importmap">{"imports":{"three":"/lifeucate/node_modules/three/build/three.module.js","three/addons/":"/lifeucate/node_modules/three/examples/jsm/"}}</script></head><body><script type="module">
+/* Frame-cost benchmark: N characters on screen, game kit (public/src/character) vs chibi GLBs. Page is served from a root holding public -> birco-lifeucate/public and lifeucate -> ModelForge lifeucate.
+   Software GL, so absolute ms are CPU-raster numbers; compare the two modes, and read draw calls and triangles as the device-independent cost. cfg in URL hash: { mode:'game'|'chibi', n, w, h, frames, shadows } */
+const cfg = JSON.parse(decodeURIComponent(location.hash.slice(1))); const N = cfg.n || 20, W = cfg.w || 390, H = cfg.h || 844, FR = cfg.frames || 40;
+const IDS = ['milo', 'imani', 'teo', 'amira', 'mei', 'rosa', 'marcus'];
+let THREE, scene, update = () => {}, loadMs = 0;
+const t00 = performance.now();
+if (cfg.mode === 'game') {
+  const g = await import('/public/src/character/geo.js'); THREE = g.THREE; const { createCharacter, CAST } = await import('/public/src/character/character.js'); const { createAnimator } = await import('/public/src/character/anim.js');
+  scene = new THREE.Scene(); const chars = [];
+  for (let i = 0; i < N; i++) { const d = CAST[i % CAST.length]; const ch = createCharacter(d.id); placeAt(ch.root, i); scene.add(ch.root); const an = createAnimator(ch); chars.push([ch, an]); }
+  var t = 0; update = (dt) => { t += dt; chars.forEach(([ch, an], i) => { an.update(dt, 1.2); }); };
+} else {
+  THREE = await import('/lifeucate/node_modules/three/build/three.module.js'); const { GLTFLoader } = await import('/lifeucate/node_modules/three/examples/jsm/loaders/GLTFLoader.js'); const { clone } = await import('/lifeucate/node_modules/three/examples/jsm/utils/SkeletonUtils.js');
+  scene = new THREE.Scene(); const loader = new GLTFLoader(); const gl = await Promise.all(IDS.map((id) => new Promise((r) => loader.load('/lifeucate/render/' + id + '.glb', r)))); const chars = [];
+  for (let i = 0; i < N; i++) { const o = clone(gl[i % IDS.length].scene); placeAt(o, i); o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.frustumCulled = true; } }); scene.add(o); const B = (n) => o.getObjectByName(n); chars.push({ B, ph: i * 0.13 }); }
+  var t = 0; update = (dt) => { t += dt; chars.forEach((c) => { const s = Math.sin((t * 1.6 + c.ph) * Math.PI * 2), co = Math.cos((t * 1.6 + c.ph) * Math.PI * 2), set = (n, x, y, z) => { const b = c.B(n); if (b) b.rotation.set(x || 0, y || 0, z || 0); };
+    set('thigh_l', -0.42 * s); set('thigh_r', 0.42 * s); set('knee_l', 0.05 + 0.5 * Math.max(0, co)); set('knee_r', 0.05 + 0.5 * Math.max(0, -co)); set('shoulder_l', 0.4 * s, 0, -0.1); set('shoulder_r', -0.4 * s, 0, 0.1); set('elbow_l', -0.35); set('elbow_r', -0.35); set('spine', 0.05, 0.1 * s); }); };
+}
+loadMs = performance.now() - t00;
+function placeAt(o, i) { const cols = 5, r = Math.floor(i / cols), c = i % cols; o.position.set((c - 2) * 0.75, 0, -r * 0.9); }
+const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(1); renderer.setSize(W, H); document.body.appendChild(renderer.domElement);
+renderer.shadowMap.enabled = cfg.shadows !== false; scene.add(new THREE.HemisphereLight(0xdde8ff, 0xe9c9a0, 1.2)); const k = new THREE.DirectionalLight(0xfff0d8, 2.2); k.position.set(-3, 5, 4); k.castShadow = true; k.shadow.mapSize.set(1024, 1024); Object.assign(k.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 15 }); scene.add(k);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ color: 0xb9cdb0 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const cam = new THREE.PerspectiveCamera(40, W / H, 0.1, 60); cam.position.set(0, 3.2, 5.2); cam.lookAt(0, 0.9, -1.4);
+const gl = renderer.getContext(); const ts = [], us = []; let last = performance.now();
+for (let f = 0; f < FR + 5; f++) { const a = performance.now(); update(1 / 60); const b = performance.now(); renderer.render(scene, cam); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); const c = performance.now(); if (f >= 5) { ts.push(c - a); us.push(b - a); } await new Promise((r) => requestAnimationFrame(r)); }
+ts.sort((x, y) => x - y); const avg = ts.reduce((s, x) => s + x, 0) / ts.length, ui = renderer.info;
+window.RESULT = { mode: cfg.mode, n: N, viewport: W + 'x' + H, drawCalls: ui.render.calls, triangles: ui.render.triangles, geometries: ui.memory.geometries, textures: ui.memory.textures, programs: (ui.programs || []).length, frameMsAvg: +avg.toFixed(1), frameMsP95: +ts[Math.floor(ts.length * 0.95)].toFixed(1), animateMsAvg: +(us.reduce((s, x) => s + x, 0) / us.length).toFixed(2), setupMs: +loadMs.toFixed(0) };
+document.title = 'done';
+</script></body></html>
