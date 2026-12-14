@@ -1,0 +1,9 @@
+{
+ "id": "facial/beard",
+ "job": "MF-UCATE-20261213-RIG",
+ "generator": "modelforge-lifeucate-kit 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "sha256": "74d3e1f623f31cb0a7603eaf501628fb1bf587ed7f6766739d1a9e6232d6e445",
+ "tris": 1472
+}

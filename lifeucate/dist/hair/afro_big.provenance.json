@@ -1,0 +1,9 @@
+{
+ "id": "hair/afro_big",
+ "job": "MF-UCATE-20261213-RIG",
+ "generator": "modelforge-lifeucate-kit 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "sha256": "33c300eeef5388313b16daacc7c236b45241e280bf8956f99a25808f9a58a5de",
+ "tris": 5010
+}

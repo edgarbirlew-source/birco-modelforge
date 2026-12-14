@@ -1,0 +1,9 @@
+{
+ "id": "head/turban",
+ "job": "MF-UCATE-20261213-RIG",
+ "generator": "modelforge-lifeucate-kit 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "sha256": "7275cf5e665299857f6684a361b349d4d5e921980ea28f150e33c5f1f0813543",
+ "tris": 2778
+}

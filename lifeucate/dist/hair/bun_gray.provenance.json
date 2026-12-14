@@ -1,0 +1,9 @@
+{
+ "id": "hair/bun_gray",
+ "job": "MF-UCATE-20261213-RIG",
+ "generator": "modelforge-lifeucate-kit 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "sha256": "4d1b7ef2d2d0c1b744ce3a6e5a3074d3542fdd5c6288a93fd3abe465f9174087",
+ "tris": 3750
+}

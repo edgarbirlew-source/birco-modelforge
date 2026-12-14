@@ -1,0 +1,9 @@
+{
+ "id": "head/hijab",
+ "job": "MF-UCATE-20261213-RIG",
+ "generator": "modelforge-lifeucate-kit 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "sha256": "2f4c1b45f0eab4358bde1e447eb82a48675f3b57f4e10916d6d9a12eafb562b6",
+ "tris": 3894
+}

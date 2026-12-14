@@ -1,0 +1,9 @@
+{
+ "id": "hair/buzz",
+ "job": "MF-UCATE-20261213-RIG",
+ "generator": "modelforge-lifeucate-kit 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "sha256": "748c898b55334a8b52f9b9a294dc01614590a8954a119382227604a4c07239fb",
+ "tris": 1152
+}
