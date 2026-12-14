@@ -261,7 +261,7 @@ def main():
         print('sneakers', len(pl['idx']) // 3, 'tris each')
     if 'top' in a.layers.split(','):   # ribbed knit cuffs at the sleeve ends (own meshes, mirrored), same colour swatch block as the sneakers
         import shoes as shoes_mod
-        spec = json.load(open(a.spec)); cl, cr, cshells = shoes_mod.build_cuffs(spec, (1296, y0 + 8)); ox['parts'] += [cl, cr]; shells = list(shells) + cshells
+        spec = json.load(open(a.spec)); cl, cr, cshells = shoes_mod.build_cuffs(spec, (1296, y0 + 8)); ox['parts'] += [cl, cr]   # the wrist is thinner than the cuff, so the cuffs take no part in the body tuck (tucking them pulled the wrist skin and stretched the hand mesh)
         if 'shoes' not in a.layers.split(','):
             oat = oat.copy(); sim = shoes_mod.paint_swatch(spec['palette']); oat[y0 + 8:y0 + 8 + sim.shape[0], 1296:1296 + sim.shape[1]] = sim
         print('cuffs', len(cl['idx']) // 3, 'tris each')
@@ -269,15 +269,30 @@ def main():
     P, F, UV, tex = load_raw(a.raw, a.height, a.dz); print('raw', len(F), 'tris')
     tree, col = sample_colours(P, F, UV, tex)
     Pd, Fd = decimate(P, F, a.body_tris); print('decimated', len(Fd), 'tris')
+    # the quadric decimator sometimes leaves a vertex floating off the source (a skin dagger under the lobe): bring any vertex near the ears that is further than 5 mm from the source surface back onto it
+    zc = [np.array([14.5, 99.0, -4.5]), np.array([-14.5, 99.0, -4.5]), np.array([10.5, 90.0, -3.0]), np.array([-10.5, 90.0, -3.0])]; zr = [11.0, 11.0, 7.0, 7.0]
+    dd, ii = tree.query(Pd); near = np.zeros(len(Pd), bool)
+    for c, rr_ in zip(zc, zr): near |= np.linalg.norm(Pd - c, axis=1) < rr_
+    far = near & (dd > 0.5); Pd = Pd.copy(); Pd[far] = tree.data[ii[far]]; print('reprojected', int(far.sum()), 'floating ear vertices onto the source')
+    # Rodin's ears stand 0.61 of their height off the skull (child ears sit near 0.45-0.55, the gate allows 0.55): lay them back by 18 % of the stand-off, hair around them follows smoothly
+    for sg in (1, -1):
+        c = np.array([sg * 14.5, 99.0, -4.5]); rr_ = np.linalg.norm(Pd - c, axis=1); w = 1 - np.clip((rr_ - 4.0) / 3.0, 0, 1); w = w * w * (3 - 2 * w)
+        ax = sg * Pd[:, 0]; x0 = 11.3; Pd[:, 0] = np.where(ax > x0, sg * (x0 + (ax - x0) * (1 - float(os.environ.get('EAR_PULL', '0.18')) * w)), Pd[:, 0])
     if a.clean:
         hc = _hand_centres(Pd)
         for _ in range(7):
             Pd, Fd, nf = clean_region(Pd, Fd, hc, a.clean, smooth=0); Pd, Fd, ns = split_slivers(Pd, Fd, hc, a.clean, tree); print('hand clean: flipped', nf, 'split', ns)
         Pd, Fd, nf = clean_region(Pd, Fd, hc, a.clean, smooth=a.smooth); print('hand clean: flipped', nf, 'tris', len(Fd))
-        ec = _ear_neck_centres(Pd)[:2]   # ears: the decimator leaves flat shards of hair and lobe several centimetres long beside them
-        for _ in range(10):
-            Pd, Fd, nf = clean_region(Pd, Fd, ec, 10.0, smooth=0); Pd, Fd, ns = split_slivers(Pd, Fd, ec, 10.0, tree, ratio=7.0, min_edge=2.0, max_len=99.0, snap=0.5); print('ear clean: flipped', nf, 'split', ns)
-            if ns == 0: break
+        for _pass in range(3):
+            ec = _ear_neck_centres(Pd)[:2]   # ears: the decimator leaves flat shards of hair and lobe several centimetres long beside them
+            for _ in range(10):
+                Pd, Fd, nf = clean_region(Pd, Fd, ec, 10.0, smooth=0); Pd, Fd, ns = split_slivers(Pd, Fd, ec, 10.0, tree, ratio=7.0, min_edge=2.0, max_len=99.0, snap=0.5); print('ear clean: flipped', nf, 'split', ns)
+                if ns == 0: break
+            lc = [np.array([14.0, 94.5, -4.5]), np.array([-14.0, 94.5, -4.5])]   # under the lobe: skin only, so split at a lower ratio than around the hair
+            for _ in range(10):
+                Pd, Fd, nf = clean_region(Pd, Fd, lc, 6.0, smooth=0); Pd, Fd, ns = split_slivers(Pd, Fd, lc, 6.0, tree, ratio=4.0, min_edge=2.0, max_len=99.0, snap=0.5); print('lobe clean: flipped', nf, 'split', ns)
+                if ns == 0: break
+            if _pass and ns == 0: break
     # 3 tuck the body under the garments first (on the welded mesh, so nothing cracks), then unwrap the tucked shape so the charts match
     #   the geometry that is shown; colours are still read from the un-tucked surface
     if not a.no_tuck:
@@ -294,6 +309,10 @@ def main():
         for _ in range(14):
             Pt, Fd, nf = clean_region(Pt, Fd, hc, a.clean, smooth=0); Pt, Fd, ns, Psrc = split_slivers(Pt, Fd, hc, a.clean, tree, snap=0.0, aux=Psrc); print('post-tuck clean: flipped', nf, 'split', ns)
             if ns == 0: break
+    # a flip or split can leave two triangles on the same three vertices with opposite winding (a fold-over): they close nothing, and the pair makes a non-manifold edge, so both go
+    _, winv = np.unique(np.round(Pt, 3), axis=0, return_inverse=True); winv = winv.ravel(); key = np.sort(winv[Fd], axis=1); _, ki, kc = np.unique(key, axis=0, return_inverse=True, return_counts=True)
+    drop = (kc[ki.ravel()] > 1) | (key[:, 0] == key[:, 1]) | (key[:, 1] == key[:, 2])
+    if drop.any(): print('dropped', int(drop.sum()), 'fold-over / degenerate triangles'); Fd = Fd[~drop]
     Pb, Ib, vm, uvb, img, cov = unwrap_bake(Pt, Fd, tree, col, res, cost=a.chart_cost, Psrc=Psrc)
     Pb = Pt[vm]; Nb = vertex_normals(Pt, vm[Ib])[vm]   # normals on the welded surface: no shading seam at a UV cut
     inv, nw = tf.weld(Pb)

@@ -25,7 +25,7 @@ T = dict(
     hole_min_edges=3,                      # a visible open loop of this many edges or more is a hole
     ray_backface_max=0.01, ray_miss_max=0.01,  # share of face / back rays that see a back face or nothing inside the silhouette
     neck_dx_max=0.010, neck_dz_min=-0.050, neck_dz_max=0.015, neck_tilt_max=0.008, neck_bury_min=0.004,
-    ear_aspect=(1.15, 2.6), ear_prot_over_h=(0.10, 0.55), ear_relief_min=0.0022, ear_tris_min=60, ear_lr_match=0.20, ear_ball_max=0.62, shard_edge=0.03, shard_ratio=9.0, shard_max=0, ear_relief_over_prot=0.25,
+    ear_aspect=(1.15, 2.6), ear_prot_over_h=(0.10, 0.55), ear_relief_min=0.0022, ear_tris_min=60, ear_lr_match=0.20, ear_ball_max=0.62, shard_edge=0.03, shard_ratio=9.0, shard_low_y=0.975, shard_low_ratio=5.0, shard_max=0, ear_relief_over_prot=0.25,
     hand_tris_min=250, hand_valleys_min=3, hand_facet_max=0.10, hand_spike_max=0, hand_dark_max=0.01, hand_mirror_max=0.12,
     shoe_mirror_p95=0.06, shoe_color_de=14.0, shoe_tris_ratio=(0.8, 1.25),
     uv_density_ratio=3.0, uv_aniso_p95=2.2,
@@ -314,7 +314,12 @@ def ear_clusters(S):
         if cand.max() > 0.006:
             sy, sz = np.unravel_index(cand.argmax(), cand.shape); thr = max(0.004, 0.25 * cand.max())   # 25 percent of the rim contrast: at 30 the thin helix top and lobe drop out (a 4 mm cell changes the height by 6 percent), at 20 the cheek joins
             n, labm = cv2.connectedComponents(((con > thr) & (prot > 0.004) & skc).astype(np.uint8), connectivity=8); best = (0, labm[sy, sz])
-        out[nm] = dict(mask=None if best is None else (labm == best[1]), prot=prot, env=f, base=base, ys=ys, zs=zs, side=side, res=res)
+        ext = None
+        if best is not None:   # sub-cell extents: the same contrast test on the map upsampled 4x (bilinear), so one 4 mm cell flickering at the edge moves the height by about 1 mm, not 4
+            u = 4; cu = cv2.resize(con.astype(np.float32), None, fx=u, fy=u, interpolation=cv2.INTER_LINEAR); pu = cv2.resize(prot.astype(np.float32), None, fx=u, fy=u, interpolation=cv2.INTER_LINEAR); su = cv2.resize(skc.astype(np.uint8), None, fx=u, fy=u, interpolation=cv2.INTER_NEAREST) > 0
+            nu_, lu = cv2.connectedComponents(((cu > thr) & (pu > 0.004) & su).astype(np.uint8), connectivity=8); seed = lu[min(sy * u + u // 2, lu.shape[0] - 1), min(sz * u + u // 2, lu.shape[1] - 1)]
+            if seed > 0: iyu, izu = np.where(lu == seed); ext = ((np.ptp(iyu) + 1) / u * res, (np.ptp(izu) + 1) / u * res)
+        out[nm] = dict(ext=ext, mask=None if best is None else (labm == best[1]), prot=prot, env=f, base=base, ys=ys, zs=zs, side=side, res=res)
     return out
 
 
@@ -323,7 +328,9 @@ def check_ears(S):
     for nm in 'lr':
         c = cl[nm]; side = c['side']; res = c['res']
         if c['mask'] is None: per[nm] = dict(found=False); why.append(f'ear {nm.upper()}: no ear shape found'); continue
-        iy, iz = np.where(c['mask']); h = (np.ptp(iy) + 1) * res; d = (np.ptp(iz) + 1) * res; pr = c['prot'][c['mask']]; pmax = float(pr.max())
+        iy, iz = np.where(c['mask']); h = (np.ptp(iy) + 1) * res; d = (np.ptp(iz) + 1) * res
+        if c.get('ext'): h, d = c['ext']
+        pr = c['prot'][c['mask']]; pmax = float(pr.max())
         # triangles whose centre lies over the ear cells and beyond the skull envelope
         cy = ((C[:, 1] - c['ys'][0]) / res).astype(int).clip(0, len(c['ys']) - 1); cz = ((C[:, 2] + 0.2) / res).astype(int).clip(0, len(c['zs']) - 1)
         tm = c['mask'][cy, cz] & (C[:, 0] * side > 0.02); tris = int(tm.sum())
@@ -514,8 +521,9 @@ def check_head_shards(S):
     bl = body_layers(S); P, F = merged(bl); ny = J_(S, 'neck', np.array([0, .87, 0]))[1]; C = P[F].mean(1)
     m = (C[:, 1] > ny - 0.02) & (np.abs(C[:, 0]) > 0.07) & (np.abs(C[:, 1] - 0.99) < 0.07) & (np.abs(C[:, 2] + 0.045) < 0.08)   # the side of the head around each ear
     ed = np.stack([np.linalg.norm(P[F[:, i]] - P[F[:, j]], axis=1) for i, j in ((0, 1), (1, 2), (2, 0))], 1); n_, a = tri_normals(P, F); h = 2 * a / np.maximum(ed.max(1), 1e-9)
-    sel = m & (ed.max(1) > T['shard_edge']) & (ed.max(1) / np.maximum(h, 1e-9) > T['shard_ratio']); k = int(sel.sum())
-    why = [f'head: {k} long thin triangles (longer than {T["shard_edge"] * 1000:.0f} mm, ratio over {T["shard_ratio"]:.0f}), shards beside the ears (max {T["shard_max"]})'] if k > T['shard_max'] else []
+    ratio = ed.max(1) / np.maximum(h, 1e-9); low = (C[:, 1] < T['shard_low_y']) & (np.abs(C[:, 0]) > 0.115) & (np.abs(C[:, 2] + 0.045) < 0.05)   # under the ear (lobe, jaw hinge) there is only skin, no hair curls, so a lower ratio already is a spike
+    sel = m & (ed.max(1) > T['shard_edge']) & (ratio > np.where(low, T['shard_low_ratio'], T['shard_ratio'])); k = int(sel.sum())
+    why = [f'head: {k} long thin triangles (longer than {T["shard_edge"] * 1000:.0f} mm, ratio over {T["shard_ratio"]:.0f}, or over {T["shard_low_ratio"]:.0f} under the lobe), shards beside the ears (max {T["shard_max"]})'] if k > T['shard_max'] else []
     return R('head_shards', not why, count=k, longest_mm=round(float(ed.max(1)[sel].max() * 1000), 0) if k else 0, why=why)
 
 

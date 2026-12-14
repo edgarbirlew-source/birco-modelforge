@@ -111,7 +111,7 @@ def patch(ft, ys, ts, off_fn, lift=0.07):
 
 
 def piece_toe(ft):
-    ys = np.linspace(ft.ymin + 0.3, 6.3, 7); ts = np.linspace(np.pi / 2 - 1.0, np.pi / 2 + 1.0, 11)
+    ys = np.linspace(2.65, 6.2, 6); ts = np.linspace(np.pi / 2 - 0.85, np.pi / 2 + 0.85, 11)
     def off(i, j):
         wy = np.sin(np.pi * (i / (len(ys) - 1))) ** 0.6 if 0 < i < len(ys) - 1 else 0.0; wt = np.sin(np.pi * j / (len(ts) - 1)) ** 0.6 if 0 < j < len(ts) - 1 else 0.0
         return 0.38 * wy * wt
@@ -119,7 +119,7 @@ def piece_toe(ft):
 
 
 def piece_tongue(ft):
-    ys = np.linspace(6.6, 11.85, 8); ts = np.linspace(np.pi / 2 - 0.42, np.pi / 2 + 0.42, 7)
+    ys = np.linspace(6.9, 11.85, 8); ts = np.linspace(np.pi / 2 - 0.42, np.pi / 2 + 0.42, 7)
     def off(i, j):
         wt = np.sin(np.pi * j / (len(ts) - 1)) ** 0.5 if 0 < j < len(ts) - 1 else 0.0; flap = 0.85 * np.clip((ys[i] - 10.2) / 1.65, 0, 1) ** 1.5
         return 0.16 * wt * (1 if i > 0 else 0) + flap * (0.35 + 0.65 * wt)
@@ -141,9 +141,9 @@ def prism(path, up, side, w, h):
 
 def piece_laces(ft):
     out = []
-    for y in (7.0, 8.1, 9.2, 10.3):
-        ts = np.linspace(np.pi / 2 - 0.42, np.pi / 2 + 0.42, 5); path = np.array([ft.pt(y, t, out=0.40) for t in ts]); side = np.gradient(path, axis=0); side /= np.linalg.norm(side, axis=1, keepdims=True)
-        upv = np.tile([0, 1.0, 0], (len(ts), 1)); out.append(prism(path, upv, side, 0.62, 0.52))
+    for y in (7.5, 8.4, 9.3, 10.2):
+        ts = np.linspace(np.pi / 2 - 0.5, np.pi / 2 + 0.5, 6); path = np.array([ft.pt(y, t, out=0.40) for t in ts]); side = np.gradient(path, axis=0); side /= np.linalg.norm(side, axis=1, keepdims=True)
+        upv = np.tile([0, 1.0, 0], (len(ts), 1)); out.append(prism(path, upv, side, 0.7, 0.6))
     return merge(out)
 
 
@@ -177,10 +177,17 @@ def vertex_normals(V, F):
     N = acc[inv]; return N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-12)
 
 
+def vamp_warp(V, y0=2.5, z0=4.5, z1=12.5, drop=0.42):
+    """lower the toe box: above the sole, heights are squashed more and more towards the toe, so the loft's vertical toe wall becomes a rounded, sloping vamp"""
+    V = V.copy(); t = np.clip((V[:, 2] - z0) / (z1 - z0), 0, 1); f = 1 - drop * (t * t * (3 - 2 * t)); up = V[:, 1] > y0
+    V[up, 1] = y0 + (V[up, 1] - y0) * f[up]; return V
+
+
 def build_left(rings, pal, swatch_xy, atlas_size=2048, n=20):
     """returns dict(pos, nrm, uv, idx, wj, name, layer) for shoe_l, plus the upper shell (cm) for the tucking test"""
     ft = Foot(rings, n=n); built = [('upper',) + piece_upper(ft), ('sole',) + piece_sole(ft), ('toe',) + piece_toe(ft), ('tongue',) + piece_tongue(ft),
                                    ('lace',) + piece_laces(ft), ('collar',) + piece_collar(ft)]
+    built = [(nm, vamp_warp(v) if nm != 'sole' else v, f) for nm, v, f in built]
     V = []; F = []; N = []; UV = []; o = 0; sx, sy = swatch_xy
     for nm, v, f in built:
         k = PIECES.index(nm); nn = vertex_normals(v, f); lo, hi = v[:, 1].min(), v[:, 1].max(); vv = np.clip((v[:, 1] - lo) / max(hi - lo, 1e-6), 0.04, 0.96)
@@ -207,12 +214,13 @@ def build_pair(spec, swatch_xy, atlas_size=2048):
 
 
 # ---------------------------------------------------------------- sleeve cuffs
-CUFF_ROWS = [(53.0, 2.15, 2.45), (53.2, 2.42, 2.72), (53.6, 2.35, 2.65), (53.9, 2.47, 2.77), (54.3, 2.38, 2.68), (54.6, 2.5, 2.8), (55.0, 2.6, 2.9), (55.5, 2.8, 3.05)]
-CUFF_INNER = [(55.5, 1.95, 2.25), (53.0, 1.95, 2.25)]
+CUFF_ROWS = [(53.0, 2.15, 2.45), (53.2, 2.42, 2.72), (53.6, 2.35, 2.65), (53.9, 2.47, 2.77), (54.3, 2.38, 2.68), (54.6, 2.5, 2.8), (55.0, 2.6, 2.9), (55.5, 2.5, 2.78)]
+CUFF_INNER = [(55.5, 2.1, 2.35), (53.0, 2.1, 2.35)]
 
 
 def cuff_axis(y):
-    return 19.05 - 0.37 * (y - 54.0), -1.0 - 0.65 * (y - 54.0)
+    k = float(np.clip((55.5 - y) / 2.5, 0, 1))   # the wrist runs a little inboard of the sleeve axis; the cuff follows it and meets the sleeve opening on the sleeve axis
+    return 19.05 - 0.37 * (y - 54.0) + 0.35 * k, -1.0 - 0.65 * (y - 54.0) + 0.2 * k
 
 
 def build_cuff_left(n=16):
