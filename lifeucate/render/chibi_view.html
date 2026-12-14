@@ -14,10 +14,11 @@ const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(
 scene.add(new THREE.HemisphereLight(0xdfeaff, 0xf3e4cf, 0.9));
 const key = new THREE.DirectionalLight(0xfff1dd, 2.2); key.position.set(-2.2, 4.2, 3.2); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.camera.left = -3; key.shadow.camera.right = 3; key.shadow.camera.top = 3; key.shadow.camera.bottom = -1; key.shadow.bias = -0.0004; key.shadow.radius = 5; scene.add(key);
 const rim = new THREE.DirectionalLight(0xcfe0ff, 0.9); rim.position.set(3, 2.5, -3); scene.add(rim);
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.22 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.22 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; floor.visible = !cfg.noshadow; scene.add(floor);
 const loader = new GLTFLoader(); const n = cfg.glbs.length, gap = cfg.gap || 0.62, grp = new THREE.Group(); scene.add(grp); let tris = 0;
 await Promise.all(cfg.glbs.map((f, i) => new Promise((res) => loader.load('/'+f, (gl) => {
   const o = gl.scene; o.position.x = (i - (n - 1) / 2) * gap; o.rotation.y = (cfg.yaw ?? 0.45) * (cfg.alt && i % 2 ? -1 : 1);
+  if (cfg.clip) { const mx = new THREE.AnimationMixer(o), cl = gl.animations.find((a) => a.name === cfg.clip); if (cl) { mx.clipAction(cl).play(); mx.setTime((cfg.t ?? 0) * cl.duration); } else console.error('no clip', cfg.clip); }
   if (cfg.pose) { const B = (nm) => o.getObjectByName(nm), P = cfg.pose, ph = (P.phase ?? 0) + (cfg.alt ? 0.13 * i : 0);
     const set = (nm, x, y, z) => { const b = B(nm); if (b) b.rotation.set(x || 0, y || 0, z || 0); };
     if (P.mode === 'walk') { const s = Math.sin(ph * Math.PI * 2), c = Math.cos(ph * Math.PI * 2);
@@ -25,6 +26,11 @@ await Promise.all(cfg.glbs.map((f, i) => new Promise((res) => loader.load('/'+f,
       set('shoulder_l', 0.4 * s, 0, -0.1); set('shoulder_r', -0.4 * s, 0, 0.1); set('elbow_l', -0.35 - 0.15 * Math.max(0, s)); set('elbow_r', -0.35 - 0.15 * Math.max(0, -s));
       set('spine', 0.05, 0.1 * s); set('head', 0, -0.1 * s); const h = B('hips'); if (h) { h.rotation.y = -0.12 * s; h.position.y += 0.012 * Math.abs(c); } }
     else { set('shoulder_l', 0, 0, -0.12); set('shoulder_r', 0, 0, 0.12); set('elbow_l', -0.22); set('elbow_r', -0.22); set('head', 0.03, 0.12 * (i % 2 ? -1 : 1), 0.04 * (i % 2 ? 1 : -1)); set('spine', 0.02); set('thigh_l', 0, 0, -0.02); set('thigh_r', 0, 0, 0.02); } }
+  if (cfg.mat === 'painted') o.traverse((m) => { if (m.isMesh) { const src = m.material, ramp = new THREE.DataTexture(new Uint8Array([200, 200, 200, 255, 232, 232, 232, 255, 255, 255, 255, 255]), 3, 1, THREE.RGBAFormat); ramp.needsUpdate = true; ramp.minFilter = ramp.magFilter = THREE.NearestFilter;
+    const mt = new THREE.MeshToonMaterial({ map: src.map, gradientMap: ramp, color: 0xffffff }); if (src.map) { src.map.anisotropy = 4; }
+    /* toon ramp + rim light: fresnel term added to the lit colour */
+    mt.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', 'float rimF = pow(1.0 - clamp(dot(normalize(vViewPosition), normal), 0.0, 1.0), 3.0); outgoingLight += vec3(0.62, 0.74, 1.0) * rimF * ' + (cfg.rim ?? 0.22).toFixed(3) + ';\n#include <opaque_fragment>'); };
+    m.material = mt; } });
   o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = false; m.frustumCulled = false; tris += m.geometry.index.count / 3; if (cfg.wire) m.material = new THREE.MeshBasicMaterial({ wireframe: true, color: 0x223344 }); } }); grp.add(o); res();
 }, undefined, (e) => { console.error(f, e); res(); }))));
 const cam = new THREE.PerspectiveCamera(cfg.fov || 24, W / H, 0.1, 50); cam.position.set(cfg.cx ?? 0, cfg.cy ?? 0.85, cfg.cz ?? 7); cam.lookAt(cfg.tx ?? 0, cfg.ty ?? 0.78, 0); renderer.render(scene, cam);

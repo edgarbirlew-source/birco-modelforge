@@ -157,7 +157,8 @@ window.__mfview = { camera: cam, controls: ctl };
 const looks = new PartLooks({ canvas: R.domElement, camera: cam, controls: ctl, mount: $('mfp-slot'), pinEl: $('view') }); window.__mfLooks = looks;
 function size() { const w = view.clientWidth, h = view.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
 new ResizeObserver(size).observe(view); size();
-(function loop() { const dt = clock.getDelta(); if (mixer) mixer.update(dt); ctl.update(); R.render(scene, cam); requestAnimationFrame(loop); })();
+let rigOv = null;   // bone and socket overlay (Show rig); declared before the loop that draws it
+(function loop() { const dt = clock.getDelta(); if (mixer) mixer.update(dt); updateRig(); ctl.update(); R.render(scene, cam); requestAnimationFrame(loop); })();
 
 async function loadModel(url) {
   if (cache[url]) return cache[url];
@@ -175,11 +176,33 @@ async function loadModel(url) {
   holder.add(g.scene); g.holder = holder;
   return cache[url] = g;
 }
+/* Rig view (Edgar 2026-12-14): "Rig" shows the bones as lines and joints, and the sockets (hand, head top, back, hip, ear, seat) as orange dots, drawn over the model and following every move.
+   Works for any skinned model; sockets are nodes whose glTF extras say socket. Read-only: it never changes the model. */
+function clearRig() { if (rigOv) { scene.remove(rigOv); rigOv.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); }); rigOv = null; } }
+function buildRig(g) {
+  clearRig(); const bones = [], socks = [];
+  g.scene.traverse(o => { if (o.isBone) bones.push(o); else if (o.userData?.socket) socks.push(o); });
+  if (!bones.length) return false;
+  const grp = new THREE.Group(); grp.renderOrder = 999;
+  const mk = (c) => new THREE.MeshBasicMaterial({ color: c, depthTest: false, depthWrite: false, transparent: true });
+  const box = boxOf(g.scene), r = Math.max(0.004, box.getSize(new THREE.Vector3()).y * 0.014);
+  const cg = new THREE.CylinderGeometry(1, 1, 1, 8); cg.translate(0, 0.5, 0);
+  const sticks = bones.filter(b => b.parent?.isBone).map(o => { const m = new THREE.Mesh(cg, mk(0x00e5ff)); m.renderOrder = 998; m.frustumCulled = false; grp.add(m); return { o, m }; });
+  const dots = [...bones.map(o => ({ o, sock: false })), ...socks.map(o => ({ o, sock: true }))].map(({ o, sock }) => { const m = new THREE.Mesh(new THREE.SphereGeometry(sock ? r * 1.25 : r, 10, 8), mk(sock ? 0xff8a00 : 0xffffff)); m.renderOrder = 1000; m.frustumCulled = false; grp.add(m); return { o, m }; });
+  grp.userData = { bones, sticks, dots, r }; scene.add(grp); rigOv = grp; grp.visible = false; return true;
+}
+const _rv = new THREE.Vector3(), _rv2 = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0);
+function updateRig() {
+  if (!rigOv || !rigOv.visible) return; const { sticks, dots, r } = rigOv.userData;
+  scene.updateMatrixWorld(true);
+  for (const { o, m } of sticks) { o.parent.getWorldPosition(_rv); m.position.copy(_rv); o.getWorldPosition(_rv2); _rv2.sub(m.position); const len = _rv2.length(); m.visible = len > 1e-5; if (len > 1e-5) { m.quaternion.setFromUnitVectors(_up, _rv2.normalize()); m.scale.set(r * 0.35, len, r * 0.35); } }
+  for (const { o, m } of dots) { o.getWorldPosition(_rv); m.position.copy(_rv); }
+}
 function playMove(g, name) {
   if (action) action.stop();
   const clip = g.animations.find(a => a.name === name); if (!clip) return;
   action = mixer.clipAction(clip); action.reset().play();
-  document.querySelectorAll('#moves button').forEach(b => b.classList.toggle('on', b.dataset.m === name));
+  document.querySelectorAll('#moves button').forEach(b => { if (!b.dataset.rig) b.classList.toggle('on', b.dataset.m === name); });
 }
 let sel = null, selectionRequest = 0;
 const kitAssets = new Map(), kitLoads = new Map();
@@ -257,13 +280,14 @@ async function show(item) {
     let g = await (item.kit ? loadKit(glb) : loadModel(glb)); if (request !== selectionRequest || sel !== item) return;
     if (item.kit) g = isolateKitMember(g, item);
     if (item.candidate && g.sourceSHA !== revisionHash) throw new Error('The export does not match this candidate revision. Reload Models.');
-    if (shown) scene.remove(shown); shown = g.holder; scene.add(shown);
+    clearRig(); if (shown) scene.remove(shown); shown = g.holder; scene.add(shown);
     mixer = g.animations.length ? new THREE.AnimationMixer(g.scene) : null; action = null;
     const moves = $('moves');
-    if (g.animations.length) {
-      moves.innerHTML = '<span class="note">Moves:</span> ' + g.animations.map(a => `<button data-m="${esc(a.name)}">${esc(a.name[0].toUpperCase() + a.name.slice(1))}</button>`).join('') + '<button data-m="">Stand</button>';
-      moves.hidden = false; moves.onclick = e => { const m = e.target.dataset?.m; if (m === undefined) return; if (m === '') { mixer.stopAllAction(); action = null; g.scene.traverse(o => { if (o.isSkinnedMesh) o.skeleton.pose(); }); moves.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === '')); } else playMove(g, m); };
-      playMove(g, g.animations.some(a => a.name === 'idle') ? 'idle' : g.animations[0].name);
+    const hasRig = buildRig(g);
+    if (g.animations.length || hasRig) {
+      moves.innerHTML = '<span class="note">Moves:</span> ' + g.animations.map(a => `<button data-m="${esc(a.name)}">${esc(a.name[0].toUpperCase() + a.name.slice(1))}</button>`).join('') + (g.animations.length ? '<button data-m="">Stand</button>' : '') + (hasRig ? '<button data-rig="1" aria-pressed="false">Show rig</button>' : '');
+      moves.hidden = false; moves.onclick = e => { if (e.target.dataset?.rig) { rigOv.visible = !rigOv.visible; e.target.classList.toggle('on', rigOv.visible); e.target.setAttribute('aria-pressed', String(rigOv.visible)); e.target.textContent = rigOv.visible ? 'Hide rig' : 'Show rig'; return; } const m = e.target.dataset?.m; if (m === undefined) return; if (m === '') { mixer.stopAllAction(); action = null; g.scene.traverse(o => { if (o.isSkinnedMesh) o.skeleton.pose(); }); moves.querySelectorAll('button').forEach(b => { if (!b.dataset.rig) b.classList.toggle('on', b.dataset.m === ''); }); } else playMove(g, m); };
+      if (g.animations.length) playMove(g, g.animations.some(a => a.name === 'idle') ? 'idle' : g.animations[0].name);
     } else moves.hidden = true;
     frame(shown); $('loading').hidden = true;
     const asset = src && g.sourceSHA ? {source:src,id:src==='generated'?item.key.slice(4):item.key,title:item.title,sha256:g.sourceSHA} : null;

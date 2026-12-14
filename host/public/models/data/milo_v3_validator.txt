@@ -1,0 +1,117 @@
+PASS  rig   landmark_heights.neck_base                                 spec     87.50  mesh     87.0  err -0.50  tol 1.75 cm joint neck
+PASS  mesh  landmark_heights.shoulder                                  spec     82.50  mesh     84.0  err +1.50  tol 1.65 cm 
+PASS  rig   landmark_heights.elbow                                     spec     61.88  mesh     61.9  err +0.02  tol 1.24 cm joint elbow_l
+PASS  rig   landmark_heights.wrist                                     spec     50.00  mesh     50.0  err +0.00  tol 1.00 cm joint hand_l
+PASS  rig   landmark_heights.knee                                      spec     23.75  mesh    23.75  err +0.00  tol 0.48 cm joint knee_l
+PASS  rig   landmark_heights.ankle                                     spec     10.00  mesh     10.0  err +0.00  tol 0.30 cm joint foot_l
+PASS  rig   landmark_heights.shoulder_joint                            spec     78.12  mesh     78.1  err -0.02  tol 1.56 cm joint shoulder_l
+PASS  mesh  landmark_heights.shoe_collar                               spec     11.88  mesh     11.9  err +0.02  tol 0.30 cm 
+PASS  rig   landmark_heights.hip_joint                                 spec     41.25  mesh    41.25  err +0.00  tol 0.83 cm joint hips
+PASS  mesh  landmark_heights.sole                                      spec      0.00  mesh      0.0  err +0.00  tol 0.30 cm 
+PASS  mesh  landmark_heights.hair_top                                  spec    125.00  mesh    125.0  err +0.00  tol 2.50 cm 
+PASS  rig   landmark_heights.hand_tip                                  spec     38.50  mesh     37.8  err -0.70  tol 1.16 cm lowest hand vertex
+PASS  mesh  head.hair_width                                            spec     35.07  mesh    35.03  err -0.04  tol 1.75 cm 
+PASS  mesh  head.hair_depth                                            spec     35.20  mesh    34.88  err -0.32  tol 1.76 cm 
+FAIL  mesh  head.cranium_curve_side@y100.0.z_front                     spec     12.61  mesh    13.52  err +0.91  tol 0.63 cm 
+PASS  mesh  head.cranium_curve_side@y100.0.z_back                      spec    -18.14  mesh   -18.32  err -0.18  tol 0.91 cm 
+PASS  mesh  head.cranium_curve_side@y103.13.z_front                    spec     11.97  mesh    12.03  err +0.06  tol 0.60 cm 
+PASS  mesh  head.cranium_curve_side@y103.13.z_back                     spec    -18.14  mesh   -18.24  err -0.10  tol 0.91 cm 
+PASS  mesh  head.cranium_curve_side@y106.25.z_front                    spec     12.34  mesh    12.85  err +0.51  tol 0.62 cm 
+PASS  mesh  head.cranium_curve_side@y106.25.z_back                     spec    -19.05  mesh   -19.04  err +0.01  tol 0.95 cm 
+PASS  mesh  head.cranium_curve_side@y109.38.z_front                    spec     14.42  mesh    14.98  err +0.56  tol 0.72 cm 
+PASS  mesh  head.cranium_curve_side@y109.38.z_back                     spec    -18.41  mesh    -18.9  err -0.49  tol 0.92 cm 
+PASS  mesh  head.cranium_curve_side@y112.5.z_front                     spec     16.24  mesh    16.31  err +0.07  tol 0.81 cm 
+PASS  mesh  head.cranium_curve_side@y112.5.z_back                      spec    -17.05  mesh   -17.81  err -0.76  tol 0.85 cm 
+PASS  mesh  head.cranium_curve_side@y115.63.z_front                    spec     15.87  mesh    16.05  err +0.18  tol 0.79 cm 
+PASS  mesh  head.cranium_curve_side@y115.63.z_back                     spec    -16.33  mesh   -16.37  err -0.04  tol 0.82 cm 
+PASS  mesh  head.cranium_curve_side@y118.75.z_front                    spec     14.15  mesh    14.43  err +0.28  tol 0.71 cm 
+FAIL  mesh  head.cranium_curve_side@y118.75.z_back                     spec    -12.34  mesh   -14.06  err -1.72  tol 0.62 cm 
+PASS  mesh  head.nose.tip_projection                                   spec      2.90  mesh     2.71  err -0.19  tol 0.30 cm tip z minus face plane z at the eye line
+PASS  mesh  head.neck.width                                            spec      8.22  mesh      7.9  err -0.32  tol 0.82 cm 
+PASS  mesh  body.shoulder_width_over_sleeves                           spec     26.84  mesh    27.05  err +0.21  tol 1.34 cm 
+PASS  mesh  body.elbow_span_width                                      spec     44.20  mesh    44.14  err -0.06  tol 2.21 cm 
+PASS  mesh  body.torso_depth_profile_side@y33.75.z_front               spec      8.07  mesh     7.98  err -0.09  tol 0.40 cm 
+PASS  mesh  body.torso_depth_profile_side@y33.75.z_back                spec     -8.53  mesh    -8.45  err +0.08  tol 0.43 cm 
+PASS  mesh  body.torso_depth_profile_side@y36.25.z_front               spec      8.07  mesh     8.06  err -0.01  tol 0.40 cm 
+PASS  mesh  body.torso_depth_profile_side@y36.25.z_back                spec     -8.35  mesh    -8.34  err +0.01  tol 0.42 cm 
+PASS  mesh  body.torso_depth_profile_side@y38.75.z_front               spec      8.25  mesh     8.24  err -0.01  tol 0.41 cm 
+PASS  mesh  body.torso_depth_profile_side@y38.75.z_back                spec     -8.25  mesh    -8.22  err +0.03  tol 0.41 cm 
+PASS  mesh  body.torso_depth_profile_side@y41.25.z_front               spec      8.25  mesh     8.27  err +0.02  tol 0.41 cm 
+PASS  mesh  body.torso_depth_profile_side@y41.25.z_back                spec     -8.07  mesh     -8.1  err -0.03  tol 0.40 cm 
+PASS  mesh  body.torso_depth_profile_side@y43.75.z_front               spec      8.44  mesh     8.42  err -0.02  tol 0.42 cm 
+PASS  mesh  body.torso_depth_profile_side@y43.75.z_back                spec     -7.89  mesh    -7.98  err -0.09  tol 0.39 cm 
+PASS  mesh  body.torso_depth_profile_side@y46.25.z_front               spec      8.62  mesh     8.57  err -0.05  tol 0.43 cm 
+PASS  mesh  body.torso_depth_profile_side@y46.25.z_back                spec     -8.62  mesh    -8.71  err -0.09  tol 0.43 cm 
+PASS  mesh  body.torso_depth_profile_side@y48.75.z_front               spec      8.89  mesh     8.94  err +0.05  tol 0.44 cm 
+PASS  mesh  body.torso_depth_profile_side@y48.75.z_back                spec     -9.25  mesh    -9.21  err +0.04  tol 0.46 cm 
+PASS  mesh  body.torso_depth_profile_side@y51.25.z_front               spec      9.25  mesh     9.51  err +0.26  tol 0.46 cm 
+PASS  mesh  body.torso_depth_profile_side@y51.25.z_back                spec     -9.43  mesh    -9.69  err -0.26  tol 0.47 cm 
+PASS  mesh  body.torso_depth_profile_side@y53.75.z_front               spec     10.07  mesh    10.15  err +0.08  tol 0.50 cm 
+PASS  mesh  body.torso_depth_profile_side@y53.75.z_back                spec    -10.07  mesh   -10.32  err -0.25  tol 0.50 cm 
+PASS  mesh  body.torso_depth_profile_side@y56.25.z_front               spec     10.61  mesh    10.74  err +0.13  tol 0.53 cm 
+PASS  mesh  body.torso_depth_profile_side@y56.25.z_back                spec    -11.07  mesh    -11.0  err +0.07  tol 0.55 cm 
+PASS  mesh  body.torso_depth_profile_side@y58.75.z_front               spec     11.79  mesh     11.7  err -0.09  tol 0.59 cm 
+PASS  mesh  body.torso_depth_profile_side@y58.75.z_back                spec    -11.43  mesh   -11.37  err +0.06  tol 0.57 cm 
+PASS  mesh  body.torso_depth_profile_side@y61.25.z_front               spec     11.34  mesh    11.32  err -0.02  tol 0.57 cm 
+PASS  mesh  body.torso_depth_profile_side@y61.25.z_back                spec    -10.43  mesh    -10.6  err -0.17  tol 0.52 cm 
+PASS  mesh  body.torso_depth_profile_side@y63.75.z_front               spec     10.52  mesh    10.59  err +0.07  tol 0.53 cm 
+PASS  mesh  body.torso_depth_profile_side@y63.75.z_back                spec    -10.25  mesh   -10.28  err -0.03  tol 0.51 cm 
+PASS  mesh  body.torso_depth_profile_side@y66.25.z_front               spec      9.80  mesh     9.92  err +0.12  tol 0.49 cm 
+PASS  mesh  body.torso_depth_profile_side@y66.25.z_back                spec    -10.25  mesh   -10.25  err -0.00  tol 0.51 cm 
+PASS  mesh  body.torso_depth_profile_side@y68.75.z_front               spec      9.43  mesh     9.56  err +0.13  tol 0.47 cm 
+PASS  mesh  body.torso_depth_profile_side@y68.75.z_back                spec    -10.25  mesh   -10.24  err +0.01  tol 0.51 cm 
+PASS  mesh  body.torso_depth_profile_side@y71.25.z_front               spec      9.52  mesh     9.55  err +0.03  tol 0.48 cm 
+PASS  mesh  body.torso_depth_profile_side@y71.25.z_back                spec    -10.16  mesh    -10.4  err -0.24  tol 0.51 cm 
+PASS  mesh  body.torso_depth_profile_side@y73.75.z_front               spec      9.16  mesh     9.17  err +0.01  tol 0.46 cm 
+FAIL  mesh  body.torso_depth_profile_side@y73.75.z_back                spec    -11.61  mesh   -12.25  err -0.64  tol 0.58 cm 
+PASS  mesh  body.torso_depth_profile_side@y76.25.z_front               spec      8.53  mesh      8.6  err +0.07  tol 0.43 cm 
+PASS  mesh  body.torso_depth_profile_side@y76.25.z_back                spec    -14.42  mesh   -14.14  err +0.28  tol 0.72 cm 
+PASS  mesh  body.torso_depth_profile_side@y78.75.z_front               spec      7.89  mesh     7.85  err -0.04  tol 0.39 cm 
+PASS  mesh  body.torso_depth_profile_side@y78.75.z_back                spec    -14.79  mesh   -14.68  err +0.11  tol 0.74 cm 
+PASS  mesh  body.torso_depth_profile_side@y81.25.z_front               spec      6.80  mesh     6.97  err +0.17  tol 0.34 cm 
+PASS  mesh  body.torso_depth_profile_side@y81.25.z_back                spec    -14.42  mesh   -14.68  err -0.26  tol 0.72 cm 
+PASS  mesh  body.torso_depth_profile_side@y83.75.z_front               spec      5.53  mesh     5.59  err +0.06  tol 0.30 cm 
+PASS  mesh  body.torso_depth_profile_side@y83.75.z_back                spec    -15.06  mesh    -15.1  err -0.04  tol 0.75 cm 
+FAIL  mesh  body.torso_depth_profile_side@y86.25.z_front               spec      2.63  mesh     3.14  err +0.51  tol 0.30 cm 
+PASS  mesh  body.torso_depth_profile_side@y86.25.z_back                spec    -15.33  mesh   -15.31  err +0.02  tol 0.77 cm 
+PASS  mesh  body.waist_width_hoodie_hem                                spec     23.14  mesh    23.55  err +0.41  tol 1.16 cm 
+PASS  mesh  body.waist_depth_hoodie_hem                                spec     18.69  mesh    19.52  err +0.83  tol 0.93 cm 
+PASS  mesh  body.chest_depth                                           spec     19.59  mesh    20.32  err +0.73  tol 0.98 cm 
+PASS  mesh  body.hip_width_shorts                                      spec     28.65  mesh     28.6  err -0.05  tol 1.43 cm 
+PASS  mesh  body.hip_depth_shorts                                      spec     16.51  mesh    16.47  err -0.04  tol 0.83 cm 
+PASS  rig   body.arm_length_shoulder_to_wrist                          spec     28.30  mesh     28.1  err -0.20  tol 1.42 cm vertical joint distance
+PASS  rig   body.upper_arm_length                                      spec     16.25  mesh     16.2  err -0.05  tol 0.81 cm vertical joint distance
+PASS  rig   body.forearm_length                                        spec     11.87  mesh     11.9  err +0.03  tol 0.59 cm vertical joint distance
+PASS  mesh  body.hand.length                                           spec     11.50  mesh     12.2  err +0.70  tol 1.15 cm height range of hand-weighted vertices
+PASS  rig   body.thigh_length_hip_to_knee                              spec     17.50  mesh     17.5  err +0.00  tol 0.88 cm vertical joint distance
+PASS  rig   body.shin_length_knee_to_ankle                             spec     13.75  mesh    13.75  err +0.00  tol 0.69 cm vertical joint distance
+PASS  mesh  body.thigh_width_in_shorts                                 spec     13.20  mesh    13.26  err +0.06  tol 0.66 cm 
+PASS  mesh  body.knee_width                                            spec      8.36  mesh     8.38  err +0.02  tol 0.42 cm 
+PASS  mesh  body.calf_width                                            spec      7.86  mesh     7.72  err -0.14  tol 0.39 cm 
+PASS  mesh  body.ankle_width                                           spec      7.95  mesh     8.25  err +0.30  tol 0.40 cm 
+PASS  mesh  body.knee_depth                                            spec      9.71  mesh     9.76  err +0.05  tol 0.49 cm 
+PASS  mesh  body.calf_depth                                            spec      9.43  mesh     9.23  err -0.20  tol 0.47 cm 
+PASS  mesh  body.foot_length                                           spec     23.77  mesh    23.62  err -0.15  tol 1.19 cm 
+PASS  mesh  body.foot_width                                            spec     15.27  mesh     15.4  err +0.13  tol 0.76 cm 
+PASS  sheet silhouette overlap front                                   limit  0.93  value  0.943
+PASS  sheet silhouette overlap side                                    limit  0.93  value  0.963
+PASS  sheet silhouette overlap back                                    limit  0.93  value  0.931
+FAIL  sheet silhouette overlap threequarter                            limit  0.93  value  0.909
+PASS  sheet colour window front: left eye                              limit  0.12  value  0.014
+PASS  sheet colour window front: right eye                             limit  0.12  value  0.015
+PASS  sheet colour window front: mouth                                 limit  0.12  value  0.004
+PASS  sheet colour window front: nose                                  limit  0.12  value  0.003
+PASS  sheet colour window front: brows                                 limit  0.12  value  0.009
+PASS  sheet colour window front: hoodie pocket                         limit  0.12  value  0.007
+PASS  sheet colour window front: hoodie hem band                       limit  0.12  value  0.022
+PASS  sheet colour window front: left sock stripe                      limit  0.12  value  0.065
+PASS  sheet colour window front: left shoe                             limit  0.12  value  0.099
+PASS  sheet colour window front: right shoe                            limit  0.12  value  0.078
+PASS  sheet colour window front: left cargo pocket                     limit  0.12  value  0.046
+PASS  sheet colour window side: ear                                    limit  0.12  value  0.031
+FAIL  sheet colour window side: eye                                    limit  0.12  value  0.225
+PASS  sheet colour window back: hood                                   limit  0.12  value  0.018
+PASS  sheet colour window back: hair crown                             limit  0.12  value  0.007
+PASS  sheet colour window back: back pockets                           limit  0.12  value  0.006
+
+summary: mesh checks 82, rig checks 13, sheet checks 20, failures 6, tris 8608, verts 4898
