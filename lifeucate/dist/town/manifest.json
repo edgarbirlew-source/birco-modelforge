@@ -1,7 +1,7 @@
 {
  "generator": "modelforge-town-kit 2.0.0",
  "spec": "docs/MODELFORGE-SPEC.md (birco-lifeucate)",
- "commit": "1b50705a07c9b18fb7dc9b098473ef2800882e8e",
+ "commit": "b7d13dc14af28606d647fc01097501d883df5c94",
  "atlas": "atlas/town-atlas.png",
  "textures": [
   "brick",
@@ -125,9 +125,9 @@
    "kind": "building",
    "job": "MF-UCATE-20261213-BLDG",
    "file": "house.glb",
-   "tris": 11846,
-   "bytes": 635260,
-   "sha256": "df32adf7f9a7965d9cd36373ef01f28d6a1f6712f20c6a4b22d725a0d016917f",
+   "tris": 10998,
+   "bytes": 608156,
+   "sha256": "1422eb76d111975029963eb0d9e79e6540d64e8da6a7fb95d4d94c4bc558576e",
    "extras": {
     "job": "MF-UCATE-20261213-BLDG",
     "atlas": "town-atlas-v1",
@@ -136,8 +136,7 @@
     "footprint": [
      9.2,
      6
-    ],
-    "lod": true
+    ]
    }
   },
   {
@@ -145,9 +144,9 @@
    "kind": "building",
    "job": "MF-UCATE-20261213-BLDG",
    "file": "bakery.glb",
-   "tris": 11708,
-   "bytes": 476816,
-   "sha256": "93923ac7e7fcabcd5111306b46bf0e76b15f9ae46af1874d93faf4a852682218",
+   "tris": 9766,
+   "bytes": 426624,
+   "sha256": "e31cb5edd1d4c67bff088739fe2cd17d9c4228490690e8a10536eb7a9d0472e7",
    "extras": {
     "job": "MF-UCATE-20261213-BLDG",
     "atlas": "town-atlas-v1",
@@ -167,7 +166,7 @@
    "file": "shop.glb",
    "tris": 7032,
    "bytes": 329116,
-   "sha256": "d94f3c9ca40aa6c70b9fb8eee316c4ee0344c334e46796c2e18e1d67d27ae282",
+   "sha256": "8eae259e6466b369f56e91724f68e88d59bb498f2601297f881940030d5cdb9d",
    "extras": {
     "job": "MF-UCATE-20261213-BLDG",
     "atlas": "town-atlas-v1",
@@ -185,8 +184,8 @@
    "job": "MF-UCATE-20261213-BLDG",
    "file": "shop_teal.glb",
    "tris": 7032,
-   "bytes": 329120,
-   "sha256": "9f8b177a4491c9e4a5c4b16126540f9d7100744489ca91adc30b2850e2cdea75",
+   "bytes": 329124,
+   "sha256": "91518e7eee7c4fc3047f690e01aab301bc27132e450c2d01fcd37351aab79e73",
    "extras": {
     "job": "MF-UCATE-20261213-BLDG",
     "atlas": "town-atlas-v1",
@@ -204,8 +203,8 @@
    "job": "MF-UCATE-20261213-BLDG",
    "file": "shop_coral.glb",
    "tris": 7032,
-   "bytes": 329120,
-   "sha256": "eda24b5338ede638dc0c415724959221ab1d332b72a89cd28171a0dd2839df32",
+   "bytes": 329124,
+   "sha256": "5e45694ec9af4e5ce79676e3da2485ca2a2177c4c0d7c7a0e3fc5d7001088103",
    "extras": {
     "job": "MF-UCATE-20261213-BLDG",
     "atlas": "town-atlas-v1",

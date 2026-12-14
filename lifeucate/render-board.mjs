@@ -60,10 +60,11 @@ loader.load('/' + id + '.glb', (gltf) => {
   const model = gltf.scene;
   model.traverse((o) => { if (o.name === 'lod1') o.visible = false; });
   scene.add(model);
-  const box = new THREE.Box3().setFromObject(model);
+  const box = new THREE.Box3();
+  model.traverse((o) => { if (o.visible && o.geometry) box.expandByObject(o); });
   const sphere = box.getBoundingSphere(new THREE.Sphere());
-  const dist = sphere.radius / Math.sin(THREE.MathUtils.degToRad(16)) * 1.12;
-  camera.position.copy(sphere.center).add(new THREE.Vector3(dist * 0.85, dist * 0.42, dist * 0.9));
+  const dist = sphere.radius / Math.sin(THREE.MathUtils.degToRad(16)) * 0.92;
+  camera.position.copy(sphere.center).add(new THREE.Vector3(dist * 0.48, dist * 0.18, dist * 1.02));
   camera.near = Math.max(0.01, dist / 200);
   camera.far = dist * 8;
   camera.lookAt(sphere.center);
