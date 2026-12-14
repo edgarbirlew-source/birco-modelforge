@@ -49,8 +49,16 @@ export function writeChibiGLB(parts, opts) {
     const ibm = new Float32Array(SKIN_BONES.length * 16); SKIN_BONES.forEach((b, i) => { const m = new THREE.Matrix4().makeTranslation(-b.pos.x * scale, -b.pos.y * scale, -b.pos.z * scale); m.toArray(ibm, i * 16); });
     skins = [{ name: 'lifeucate-rig-v1', skeleton: idxOf.root, joints: SKIN_BONES.map((b) => idxOf[b.name]), inverseBindMatrices: acc(ibm, 'MAT4', 5126, SKIN_BONES.length) }];
   }
+  let animations;
+  if (opts.skeleton && opts.clips) {
+    animations = opts.clips.map((c) => ({ name: c.name, channels: c.tracks.map((t) => ({ sampler: 0, target: { node: idxOf[t.bone], path: t.path } })), samplers: [] }));
+    animations.forEach((a, ci) => { const c = opts.clips[ci]; a.channels.forEach((ch, ti) => { const t = c.tracks[ti]; const nd = nodes[idxOf[t.bone]]; const vals = t.path === 'translation' ? t.values.map((v, k) => v + (nd.translation[k % 3])) : t.values;
+      const inp = acc(new Float32Array(t.times), 'SCALAR', 5126, t.times.length, undefined, [[t.times[0]], [t.times[t.times.length - 1]]]), out = acc(new Float32Array(vals), t.path === 'translation' ? 'VEC3' : 'VEC4', 5126, t.times.length);
+      a.samplers.push({ input: inp, output: out, interpolation: 'LINEAR' }); ch.sampler = a.samplers.length - 1; }); });
+  }
   const roots = opts.skeleton ? [idxOf.root, ...meshNodes] : meshNodes;
   const json = { asset: { version: '2.0', generator: 'BIRCO ModelForge lifeucate chibi kit', extras: opts.extras }, scene: 0, scenes: [{ nodes: roots }], nodes, meshes, materials: mats, accessors: accs, bufferViews: views, buffers: [{ byteLength: len }] };
+  if (animations) json.animations = animations;
   if (skins) json.skins = skins; if (textures) { json.textures = textures; json.images = images; json.samplers = samplers; }
   let js = Buffer.from(JSON.stringify(json)); const jp = pad4(js.length) - js.length; if (jp) js = Buffer.concat([js, Buffer.alloc(jp, 0x20)]); const bb = Buffer.concat(bin), total = 12 + 8 + js.length + 8 + bb.length;
   const h = Buffer.alloc(12); h.writeUInt32LE(0x46546c67, 0); h.writeUInt32LE(2, 4); h.writeUInt32LE(total, 8); const jh = Buffer.alloc(8); jh.writeUInt32LE(js.length, 0); jh.writeUInt32LE(0x4e4f534a, 4); const bh = Buffer.alloc(8); bh.writeUInt32LE(bb.length, 0); bh.writeUInt32LE(0x004e4942, 4);

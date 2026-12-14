@@ -74,8 +74,14 @@ def main(views, out, ppcm_head=12.0, ppcm=8.5, W=2048, band=0.2):
             wgt = np.clip((q - (qmax - band)) / band, 0, 1) * (q > 0)
             wgt = wgt * (1 - lock) if ci else np.maximum(wgt, lock * (q > 0))
             acc += col * wgt[..., None]; ws += wgt
+        if p.name == 'neck':
+            fqq, fcol = cand[0]; good = fqq > 0.4
+            skin = np.array([95, 138, 214], np.float32); fcol = 0.5 * fcol + 0.5 * skin
+            t = np.clip((fqq - 0.25) / 0.3, 0, 1)[..., None]
+            acc = (fcol * t + skin * (1 - t)); ws = np.ones_like(ws)
         ok = ws > 1e-3
         img = np.where(ok[..., None], acc / np.maximum(ws, 1e-6)[..., None], 0)
+        if p.name == 'neck': img = acc
         # fill holes: iterative blur-in from valid
         miss = ~ok
         if miss.any():

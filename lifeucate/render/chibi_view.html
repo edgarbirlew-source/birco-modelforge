@@ -18,6 +18,7 @@ const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMa
 const loader = new GLTFLoader(); const n = cfg.glbs.length, gap = cfg.gap || 0.62, grp = new THREE.Group(); scene.add(grp); let tris = 0;
 await Promise.all(cfg.glbs.map((f, i) => new Promise((res) => loader.load('/'+f, (gl) => {
   const o = gl.scene; o.position.x = (i - (n - 1) / 2) * gap; o.rotation.y = (cfg.yaw ?? 0.45) * (cfg.alt && i % 2 ? -1 : 1);
+  if (cfg.clip) { const mx = new THREE.AnimationMixer(o), cl = gl.animations.find((a) => a.name === cfg.clip); if (cl) { mx.clipAction(cl).play(); mx.setTime((cfg.t ?? 0) * cl.duration); } else console.error('no clip', cfg.clip); }
   if (cfg.pose) { const B = (nm) => o.getObjectByName(nm), P = cfg.pose, ph = (P.phase ?? 0) + (cfg.alt ? 0.13 * i : 0);
     const set = (nm, x, y, z) => { const b = B(nm); if (b) b.rotation.set(x || 0, y || 0, z || 0); };
     if (P.mode === 'walk') { const s = Math.sin(ph * Math.PI * 2), c = Math.cos(ph * Math.PI * 2);

@@ -1,0 +1,1328 @@
+{
+ "schema": "modelforge.modelsheet/1",
+ "kind": "character",
+ "id": "milo",
+ "source": {
+  "sheet": "ref/milo_sheet4.png",
+  "views": [
+   "front",
+   "threequarter",
+   "side",
+   "back"
+  ],
+  "method": "silhouette and colour masks of the approved turnaround, normalised to equal figure height and baseline"
+ },
+ "scale": {
+  "total_height_cm": 125,
+  "head_unit_cm": 30.69,
+  "heads_tall": 4.073,
+  "head_unit_definition": "chin to the top of the hair mass (stray tufts ignored)",
+  "total_height_definition": "sole to the highest hair tuft",
+  "total_height_src": "design"
+ },
+ "tolerance": {
+  "default_pct": 5,
+  "abs_floor_cm": 0.3,
+  "rule": "pass when |mesh - spec| <= max(tol_pct/100 * spec, abs_floor_cm)"
+ },
+ "landmark_heights": {
+  "chin": {
+   "cm": 90.88,
+   "hu": 2.961,
+   "tol_pct": 2,
+   "src": "picked",
+   "view": "front/side",
+   "check": "sheet"
+  },
+  "mouth": {
+   "cm": 93.82,
+   "hu": 3.057,
+   "tol_pct": 2,
+   "src": "measured",
+   "view": "front/side",
+   "check": "sheet"
+  },
+  "nose_base": {
+   "cm": 96.0,
+   "hu": 3.128,
+   "tol_pct": 2,
+   "src": "picked",
+   "view": "front/side",
+   "check": "sheet"
+  },
+  "nose_tip": {
+   "cm": 97.25,
+   "hu": 3.169,
+   "tol_pct": 2,
+   "src": "picked",
+   "view": "front/side",
+   "check": "sheet"
+  },
+  "eye_line": {
+   "cm": 101.77,
+   "hu": 3.316,
+   "tol_pct": 2,
+   "src": "measured",
+   "view": "front/side",
+   "check": "sheet"
+  },
+  "brow": {
+   "cm": 107.29,
+   "hu": 3.496,
+   "tol_pct": 2,
+   "src": "measured",
+   "view": "front/side",
+   "check": "sheet"
+  },
+  "hairline": {
+   "cm": 109.75,
+   "hu": 3.576,
+   "tol_pct": 2,
+   "src": "picked",
+   "view": "front/side",
+   "check": "sheet"
+  },
+  "ear_top": {
+   "cm": 101.25,
+   "hu": 3.299,
+   "tol_pct": 2,
+   "src": "picked",
+   "view": "front/side",
+   "check": "sheet"
+  },
+  "ear_bottom": {
+   "cm": 93.75,
+   "hu": 3.055,
+   "tol_pct": 2,
+   "src": "picked",
+   "view": "front/side",
+   "check": "sheet"
+  },
+  "neck_base": {
+   "cm": 87.5,
+   "hu": 2.851,
+   "tol_pct": 2,
+   "src": "picked",
+   "view": "front/side",
+   "check": "rig",
+   "probe": {
+    "op": "feature_y",
+    "name": "neck_base"
+   }
+  },
+  "shoulder": {
+   "cm": 82.5,
+   "hu": 2.688,
+   "tol_pct": 2,
+   "src": "picked",
+   "view": "front/side",
+   "check": "mesh",
+   "probe": {
+    "op": "feature_y",
+    "name": "shoulder"
+   }
+  },
+  "armpit": {
+   "cm": 71.88,
+   "hu": 2.342,
+   "tol_pct": 2,
+   "src": "picked",
+   "view": "front/side",
+   "check": "sheet"
+  },
+  "elbow": {
+   "cm": 61.88,
+   "hu": 2.016,
+   "tol_pct": 2,
+   "src": "picked",
+   "view": "front/side",
+   "check": "rig",
+   "probe": {
+    "op": "feature_y",
+    "name": "elbow"
+   }
+  },
+  "wrist": {
+   "cm": 50.0,
+   "hu": 1.629,
+   "tol_pct": 2,
+   "src": "picked",
+   "view": "front/side",
+   "check": "rig",
+   "probe": {
+    "op": "feature_y",
+    "name": "wrist"
+   }
+  },
+  "hoodie_hem_top": {
+   "cm": 53.12,
+   "hu": 1.731,
+   "tol_pct": 2,
+   "src": "picked",
+   "view": "front/side",
+   "check": "sheet"
+  },
+  "hoodie_hem": {
+   "cm": 50.62,
+   "hu": 1.65,
+   "tol_pct": 2,
+   "src": "picked",
+   "view": "front/side",
+   "check": "sheet"
+  },
+  "pocket_top": {
+   "cm": 61.88,
+   "hu": 2.016,
+   "tol_pct": 2,
+   "src": "picked",
+   "view": "front/side",
+   "check": "sheet"
+  },
+  "pocket_bottom": {
+   "cm": 57.75,
+   "hu": 1.882,
+   "tol_pct": 2,
+   "src": "picked",
+   "view": "front/side",
+   "check": "sheet"
+  },
+  "crotch": {
+   "cm": 33.75,
+   "hu": 1.1,
+   "tol_pct": 2,
+   "src": "picked",
+   "view": "front/side",
+   "check": "sheet"
+  },
+  "shorts_hem": {
+   "cm": 30.62,
+   "hu": 0.998,
+   "tol_pct": 2,
+   "src": "picked",
+   "view": "front/side",
+   "check": "sheet"
+  },
+  "cargo_top": {
+   "cm": 44.38,
+   "hu": 1.446,
+   "tol_pct": 2,
+   "src": "picked",
+   "view": "front/side",
+   "check": "sheet"
+  },
+  "cargo_bottom": {
+   "cm": 34.0,
+   "hu": 1.108,
+   "tol_pct": 2,
+   "src": "picked",
+   "view": "front/side",
+   "check": "sheet"
+  },
+  "knee": {
+   "cm": 23.75,
+   "hu": 0.774,
+   "tol_pct": 2,
+   "src": "picked",
+   "view": "front/side",
+   "check": "rig",
+   "probe": {
+    "op": "feature_y",
+    "name": "knee"
+   }
+  },
+  "sock_top": {
+   "cm": 18.5,
+   "hu": 0.603,
+   "tol_pct": 2,
+   "src": "picked",
+   "view": "front/side",
+   "check": "sheet"
+  },
+  "sock_stripe": {
+   "cm": 16.0,
+   "hu": 0.521,
+   "tol_pct": 2,
+   "src": "picked",
+   "view": "front/side",
+   "check": "sheet"
+  },
+  "ankle": {
+   "cm": 10.0,
+   "hu": 0.326,
+   "tol_pct": 2,
+   "src": "picked",
+   "view": "front/side",
+   "check": "rig",
+   "probe": {
+    "op": "feature_y",
+    "name": "ankle"
+   }
+  },
+  "sole_top": {
+   "cm": 3.5,
+   "hu": 0.114,
+   "tol_pct": 2,
+   "src": "picked",
+   "view": "front/side",
+   "check": "sheet"
+  },
+  "toe_box_top": {
+   "cm": 8.5,
+   "hu": 0.277,
+   "tol_pct": 2,
+   "src": "picked",
+   "view": "front/side",
+   "check": "sheet"
+  },
+  "shoulder_joint": {
+   "cm": 78.12,
+   "hu": 2.546,
+   "tol_pct": 2,
+   "src": "picked",
+   "view": "front/side",
+   "check": "rig",
+   "probe": {
+    "op": "feature_y",
+    "name": "shoulder_joint"
+   }
+  },
+  "shoe_collar": {
+   "cm": 11.88,
+   "hu": 0.387,
+   "tol_pct": 2,
+   "src": "picked",
+   "view": "front/side",
+   "check": "mesh",
+   "probe": {
+    "op": "feature_y",
+    "name": "shoe_collar"
+   }
+  },
+  "hip_joint": {
+   "cm": 41.25,
+   "hu": 1.344,
+   "tol_pct": 2,
+   "src": "picked",
+   "view": "front/side",
+   "check": "rig",
+   "probe": {
+    "op": "feature_y",
+    "name": "hip_joint"
+   }
+  },
+  "sole": {
+   "cm": 0.0,
+   "hu": 0.0,
+   "tol_pct": 5,
+   "src": "measured",
+   "view": "all",
+   "check": "mesh",
+   "probe": {
+    "op": "min",
+    "axis": "y",
+    "sel": "all"
+   }
+  },
+  "hair_top": {
+   "cm": 125.0,
+   "hu": 4.073,
+   "tol_pct": 2,
+   "src": "measured",
+   "view": "front",
+   "check": "mesh",
+   "probe": {
+    "op": "max",
+    "axis": "y",
+    "sel": "all"
+   }
+  },
+  "hair_crown": {
+   "cm": 121.56,
+   "hu": 3.961,
+   "tol_pct": 2,
+   "src": "measured",
+   "view": "front",
+   "check": "none"
+  },
+  "hand_tip": {
+   "cm": 38.5,
+   "hu": 1.255,
+   "tol_pct": 3,
+   "src": "measured",
+   "view": "front",
+   "check": "rig"
+  }
+ },
+ "head": {
+  "hair_width": {
+   "cm": 35.07,
+   "hu": 1.143,
+   "tol_pct": 5,
+   "src": "measured",
+   "view": "front",
+   "check": "mesh",
+   "probe": {
+    "op": "span",
+    "axis": "x",
+    "y_cm": 111.0,
+    "sel": "head"
+   },
+   "note": "max silhouette width of the hair mass; probe at the widest hair row"
+  },
+  "hair_depth": {
+   "cm": 35.2,
+   "hu": 1.147,
+   "tol_pct": 5,
+   "src": "measured",
+   "view": "side",
+   "check": "mesh",
+   "probe": {
+    "op": "span",
+    "axis": "z",
+    "y_cm": 111.0,
+    "sel": "head"
+   }
+  },
+  "head_height_with_hair": {
+   "cm": 30.69,
+   "hu": 1.0,
+   "tol_pct": 5,
+   "src": "derived",
+   "view": "front/side",
+   "check": "none",
+   "note": "equals 1 head unit"
+  },
+  "face_width_with_ears": {
+   "cm": 28.65,
+   "hu": 0.934,
+   "tol_pct": 5,
+   "src": "measured",
+   "view": "front",
+   "check": "sheet",
+   "note": "skin run at cheek height, includes the ears"
+  },
+  "face_width": {
+   "cm": 22.0,
+   "hu": 0.717,
+   "tol_pct": 5,
+   "src": "picked",
+   "view": "front",
+   "check": "sheet",
+   "note": "between the ear roots, skin only"
+  },
+  "skull_width": {
+   "cm": 22.0,
+   "hu": 0.717,
+   "tol_pct": 5,
+   "src": "estimated",
+   "view": "front",
+   "check": "none",
+   "note": "skull under the hair, taken as the ear root spacing"
+  },
+  "skull_depth": {
+   "cm": 24.2,
+   "hu": 0.789,
+   "tol_pct": 5,
+   "src": "estimated",
+   "view": "side",
+   "check": "none",
+   "note": "1.1 x skull width"
+  },
+  "skull_height": {
+   "cm": 20.69,
+   "hu": 0.674,
+   "tol_pct": 5,
+   "src": "estimated",
+   "view": "side",
+   "check": "none",
+   "note": "chin to skull crown: 1.9 x (eye line - chin), eyes sit a little below the middle of a child skull"
+  },
+  "cranium_curve_side": {
+   "points": [
+    {
+     "y_cm": 100.0,
+     "z_front_cm": 12.61,
+     "z_back_cm": -18.14
+    },
+    {
+     "y_cm": 103.13,
+     "z_front_cm": 11.97,
+     "z_back_cm": -18.14
+    },
+    {
+     "y_cm": 106.25,
+     "z_front_cm": 12.34,
+     "z_back_cm": -19.05
+    },
+    {
+     "y_cm": 109.38,
+     "z_front_cm": 14.42,
+     "z_back_cm": -18.41
+    },
+    {
+     "y_cm": 112.5,
+     "z_front_cm": 16.24,
+     "z_back_cm": -17.05
+    },
+    {
+     "y_cm": 115.63,
+     "z_front_cm": 15.87,
+     "z_back_cm": -16.33
+    },
+    {
+     "y_cm": 118.75,
+     "z_front_cm": 14.15,
+     "z_back_cm": -12.34
+    }
+   ],
+   "src": "measured",
+   "view": "side",
+   "tol_pct": 5,
+   "check": "mesh",
+   "probe": {
+    "op": "profile",
+    "axis": "z",
+    "sel": "head"
+   },
+   "note": "hair silhouette depth at head heights"
+  },
+  "jaw_curve_front": {
+   "points": [
+    {
+     "y_cm": 91.38,
+     "half_width_cm": 7.77
+    },
+    {
+     "y_cm": 92.38,
+     "half_width_cm": 8.63
+    },
+    {
+     "y_cm": 93.38,
+     "half_width_cm": 9.31
+    }
+   ],
+   "src": "measured",
+   "view": "front",
+   "tol_pct": 5,
+   "check": "sheet",
+   "note": "face skin half width from chin to ear bottom"
+  },
+  "eye_socket_centre": {
+   "p_cm": [
+    5.14,
+    101.77,
+    11.97
+   ],
+   "p_hu": [
+    0.167,
+    3.316,
+    0.39
+   ],
+   "tol_pct": 5,
+   "src": "measured",
+   "view": "front",
+   "check": "sheet",
+   "note": "x is the offset of each eye from the centre line (both eyes, mirrored); z is the face plane at eye height"
+  },
+  "eye_socket_depth": {
+   "cm": 0.5,
+   "hu": 0.016,
+   "tol_pct": 5,
+   "src": "estimated",
+   "view": "side",
+   "check": "none",
+   "note": "how far the eyeball sits behind the brow and cheek plane; painted look, the mesh keeps the face plane"
+  },
+  "eyeball_radius": {
+   "cm": 2.62,
+   "hu": 0.085,
+   "tol_pct": 5,
+   "src": "measured",
+   "view": "front",
+   "check": "sheet",
+   "note": "half of the visible eye opening (white to white)"
+  },
+  "iris_diameter": {
+   "cm": 3.7,
+   "hu": 0.12,
+   "tol_pct": 5,
+   "src": "measured",
+   "view": "front",
+   "check": "sheet"
+  },
+  "pupil_diameter": {
+   "cm": 2.25,
+   "hu": 0.073,
+   "tol_pct": 5,
+   "src": "measured",
+   "view": "front",
+   "check": "sheet"
+  },
+  "upper_lid_y": {
+   "cm": 103.76,
+   "hu": 3.381,
+   "tol_pct": 5,
+   "src": "measured",
+   "view": "front",
+   "check": "sheet"
+  },
+  "lower_lid_y": {
+   "cm": 99.78,
+   "hu": 3.252,
+   "tol_pct": 5,
+   "src": "measured",
+   "view": "front",
+   "check": "sheet"
+  },
+  "lash_line_y": {
+   "cm": 104.13,
+   "hu": 3.393,
+   "tol_pct": 5,
+   "src": "picked",
+   "view": "front",
+   "check": "sheet",
+   "note": "dark upper lash line sits just above the upper lid"
+  },
+  "brow_ridge": {
+   "y_cm": 107.29,
+   "x_inner_cm": 2.89,
+   "x_outer_cm": 9.67,
+   "length_cm": 6.78,
+   "thickness_cm": 1.27,
+   "arch_cm": 2.4,
+   "src": "measured",
+   "view": "front",
+   "tol_pct": 15,
+   "check": "sheet"
+  },
+  "nose": {
+   "bridge_top_y_cm": 101.27,
+   "tip_y_cm": 97.25,
+   "base_y_cm": 96.0,
+   "tip_projection_cm": 2.9,
+   "width_cm": 5.25,
+   "nostril_width_cm": 3.5,
+   "src": "measured",
+   "view": "side",
+   "tol_pct": 10,
+   "check": "mesh",
+   "probe": {
+    "op": "max",
+    "axis": "z",
+    "y_cm": 97.25,
+    "sel": "head",
+    "relative_to": {
+     "op": "median_z",
+     "y_cm": 101.77
+    }
+   },
+   "note": "projection is the nose tip z minus the face plane z at the eye line; widths picked from the front view"
+  },
+  "mouth": {
+   "width_cm": 8.77,
+   "y_cm": 93.82,
+   "corner_left_cm": [
+    -4.38,
+    94.45
+   ],
+   "corner_right_cm": [
+    4.38,
+    94.45
+   ],
+   "lip_fullness_cm": 0.9,
+   "lip_fullness_src": "estimated",
+   "mouth_z_projection_cm": 0.73,
+   "src": "measured",
+   "view": "front",
+   "tol_pct": 10,
+   "check": "sheet"
+  },
+  "cheek_volume": {
+   "cm": 16.38,
+   "hu": 0.534,
+   "tol_pct": 5,
+   "src": "estimated",
+   "view": "front",
+   "check": "none",
+   "note": "cheek width beyond the mouth corners; painted shading carries most of it"
+  },
+  "chin": {
+   "y_cm": 90.88,
+   "z_relative_to_face_plane_cm": -0.09,
+   "src": "measured",
+   "view": "side",
+   "tol_pct": 15,
+   "check": "sheet",
+   "note": "negative means the chin recedes behind the forehead plane"
+  },
+  "jaw_depth": {
+   "cm": 14.88,
+   "hu": 0.485,
+   "tol_pct": 10,
+   "src": "measured",
+   "view": "side",
+   "check": "sheet",
+   "note": "skin depth front to back at the lower jaw, 2 percent of height above the chin"
+  },
+  "ear": {
+   "y_top_cm": 101.25,
+   "y_bottom_cm": 93.75,
+   "height_cm": 7.5,
+   "width_cm": 4.63,
+   "thickness_cm": 0.5,
+   "thickness_src": "estimated",
+   "distance_behind_jaw_cm": 16.28,
+   "angle_off_head_deg": 18,
+   "angle_src": "estimated",
+   "src": "picked",
+   "view": "front/side",
+   "tol_pct": 10,
+   "check": "sheet",
+   "width_side_cm": 6.98,
+   "centre_z_cm": -4.4,
+   "distance_definition": "horizontal distance from the chin tip to the ear centre in the side view"
+  },
+  "neck": {
+   "width_cm": 8.22,
+   "depth_cm": 8.16,
+   "length_cm": 3.38,
+   "src": "measured",
+   "view": "front/side",
+   "tol_pct": 10,
+   "check": "mesh",
+   "probe": {
+    "op": "span",
+    "axis": "x",
+    "y_cm": 89.12,
+    "sel": "neck"
+   }
+  }
+ },
+ "hair": {
+  "hairline_front": {
+   "points": [
+    {
+     "x_cm": -10.0,
+     "y_cm": 106.56
+    },
+    {
+     "x_cm": -6.25,
+     "y_cm": 106.74
+    },
+    {
+     "x_cm": -3.12,
+     "y_cm": 106.83
+    },
+    {
+     "x_cm": 0.0,
+     "y_cm": 113.25
+    },
+    {
+     "x_cm": 3.12,
+     "y_cm": 112.98
+    },
+    {
+     "x_cm": 6.25,
+     "y_cm": 112.26
+    },
+    {
+     "x_cm": 10.0,
+     "y_cm": 113.79
+    }
+   ],
+   "src": "measured",
+   "view": "front",
+   "tol_pct": 5,
+   "check": "sheet",
+   "note": "first skin row from the top, per column; curve of the forehead edge under the fringe"
+  },
+  "parting": {
+   "type": "none (swept curls, fringe falls to the viewer's right)",
+   "src": "estimated",
+   "check": "none"
+  },
+  "volume_offsets_cm": {
+   "front": 4.44,
+   "top": 10.0,
+   "sides": 6.44,
+   "back": 6.73,
+   "src": "estimated",
+   "tol_pct": 20,
+   "check": "none",
+   "note": "offsets of the hair shell from the skull; skull modelled as width = ear root spacing, depth = 1.1 x width, top = chin + 1.9 x (eye line - chin); so these are estimates"
+  },
+  "curl_size_cm": {
+   "cm": 3.0,
+   "hu": 0.098,
+   "tol_pct": 30,
+   "src": "estimated",
+   "view": "front/side",
+   "check": "none",
+   "note": "typical curl lock diameter read from the painted hair"
+  },
+  "curl_count_visible": {
+   "front": 14,
+   "side": 18,
+   "back": 26,
+   "src": "estimated",
+   "check": "none"
+  },
+  "lock_directions": {
+   "front": "swept up and over to the viewer's right",
+   "sides": "curling outward and down over the ears",
+   "back": "clockwise curls radiating from the crown",
+   "src": "estimated",
+   "check": "none"
+  },
+  "sideburn": {
+   "length_cm": 3.75,
+   "width_cm": 1.2,
+   "src": "estimated",
+   "check": "none"
+  },
+  "nape": {
+   "y_cm": 95.25,
+   "src": "estimated",
+   "check": "none",
+   "note": "lowest hair at the back"
+  }
+ },
+ "body": {
+  "shoulder_width_over_sleeves": {
+   "cm": 26.84,
+   "hu": 0.875,
+   "tol_pct": 5,
+   "src": "measured",
+   "view": "front",
+   "check": "mesh",
+   "probe": {
+    "op": "span",
+    "axis": "x",
+    "y_cm": 81.25,
+    "sel": "all"
+   }
+  },
+  "elbow_span_width": {
+   "cm": 44.2,
+   "hu": 1.44,
+   "tol_pct": 5,
+   "src": "measured",
+   "view": "front",
+   "check": "mesh",
+   "probe": {
+    "op": "span",
+    "axis": "x",
+    "y_cm": 61.88,
+    "sel": "all"
+   },
+   "note": "outside of the rolled sleeves"
+  },
+  "shoulder_slope_deg": {
+   "tol_pct": 20,
+   "src": "measured",
+   "view": "front",
+   "check": "none",
+   "note": "angle of the shoulder line (collar to shoulder cap) below the horizontal, from silhouette rows at the neck base and below the shoulder",
+   "unit": "deg",
+   "deg": 56.9
+  },
+  "torso_depth_profile_side": {
+   "points": [
+    {
+     "y_cm": 33.75,
+     "z_front_cm": 8.07,
+     "z_back_cm": -8.53,
+     "depth_cm": 16.6
+    },
+    {
+     "y_cm": 36.25,
+     "z_front_cm": 8.07,
+     "z_back_cm": -8.35,
+     "depth_cm": 16.42
+    },
+    {
+     "y_cm": 38.75,
+     "z_front_cm": 8.25,
+     "z_back_cm": -8.25,
+     "depth_cm": 16.51
+    },
+    {
+     "y_cm": 41.25,
+     "z_front_cm": 8.25,
+     "z_back_cm": -8.07,
+     "depth_cm": 16.33
+    },
+    {
+     "y_cm": 43.75,
+     "z_front_cm": 8.44,
+     "z_back_cm": -7.89,
+     "depth_cm": 16.33
+    },
+    {
+     "y_cm": 46.25,
+     "z_front_cm": 8.62,
+     "z_back_cm": -8.62,
+     "depth_cm": 17.24
+    },
+    {
+     "y_cm": 48.75,
+     "z_front_cm": 8.89,
+     "z_back_cm": -9.25,
+     "depth_cm": 18.14
+    },
+    {
+     "y_cm": 51.25,
+     "z_front_cm": 9.25,
+     "z_back_cm": -9.43,
+     "depth_cm": 18.69
+    },
+    {
+     "y_cm": 53.75,
+     "z_front_cm": 10.07,
+     "z_back_cm": -10.07,
+     "depth_cm": 20.14
+    },
+    {
+     "y_cm": 56.25,
+     "z_front_cm": 10.61,
+     "z_back_cm": -11.07,
+     "depth_cm": 21.68
+    },
+    {
+     "y_cm": 58.75,
+     "z_front_cm": 11.79,
+     "z_back_cm": -11.43,
+     "depth_cm": 23.22
+    },
+    {
+     "y_cm": 61.25,
+     "z_front_cm": 11.34,
+     "z_back_cm": -10.43,
+     "depth_cm": 21.77
+    },
+    {
+     "y_cm": 63.75,
+     "z_front_cm": 10.52,
+     "z_back_cm": -10.25,
+     "depth_cm": 20.77
+    },
+    {
+     "y_cm": 66.25,
+     "z_front_cm": 9.8,
+     "z_back_cm": -10.25,
+     "depth_cm": 20.05
+    },
+    {
+     "y_cm": 68.75,
+     "z_front_cm": 9.43,
+     "z_back_cm": -10.25,
+     "depth_cm": 19.68
+    },
+    {
+     "y_cm": 71.25,
+     "z_front_cm": 9.52,
+     "z_back_cm": -10.16,
+     "depth_cm": 19.68
+    },
+    {
+     "y_cm": 73.75,
+     "z_front_cm": 9.16,
+     "z_back_cm": -11.61,
+     "depth_cm": 20.77
+    },
+    {
+     "y_cm": 76.25,
+     "z_front_cm": 8.53,
+     "z_back_cm": -14.42,
+     "depth_cm": 22.95
+    },
+    {
+     "y_cm": 78.75,
+     "z_front_cm": 7.89,
+     "z_back_cm": -14.79,
+     "depth_cm": 22.68
+    },
+    {
+     "y_cm": 81.25,
+     "z_front_cm": 6.8,
+     "z_back_cm": -14.42,
+     "depth_cm": 21.23
+    },
+    {
+     "y_cm": 83.75,
+     "z_front_cm": 5.53,
+     "z_back_cm": -15.06,
+     "depth_cm": 20.59
+    },
+    {
+     "y_cm": 86.25,
+     "z_front_cm": 2.63,
+     "z_back_cm": -15.33,
+     "depth_cm": 17.96
+    }
+   ],
+   "src": "measured",
+   "view": "side",
+   "tol_pct": 5,
+   "check": "mesh",
+   "probe": {
+    "op": "profile",
+    "axis": "z",
+    "sel": "torso_arms"
+   },
+   "note": "chest, waist and hip depth profile; includes the hoodie volume"
+  },
+  "waist_width_hoodie_hem": {
+   "cm": 23.14,
+   "hu": 0.754,
+   "tol_pct": 5,
+   "src": "measured",
+   "view": "front",
+   "check": "mesh",
+   "probe": {
+    "op": "span",
+    "axis": "x",
+    "y_cm": 51.88,
+    "sel": "torso"
+   }
+  },
+  "waist_depth_hoodie_hem": {
+   "cm": 18.69,
+   "hu": 0.609,
+   "tol_pct": 5,
+   "src": "measured",
+   "view": "side",
+   "check": "mesh",
+   "probe": {
+    "op": "span",
+    "axis": "z",
+    "y_cm": 51.88,
+    "sel": "torso"
+   }
+  },
+  "chest_depth": {
+   "cm": 19.59,
+   "hu": 0.638,
+   "tol_pct": 5,
+   "src": "measured",
+   "view": "side",
+   "check": "mesh",
+   "probe": {
+    "op": "span",
+    "axis": "z",
+    "y_cm": 71.88,
+    "sel": "torso_arms"
+   },
+   "note": "includes the sleeves and the hood fabric at the back"
+  },
+  "hip_width_shorts": {
+   "cm": 28.65,
+   "hu": 0.934,
+   "tol_pct": 5,
+   "src": "measured",
+   "view": "front",
+   "check": "mesh",
+   "probe": {
+    "op": "span",
+    "axis": "x",
+    "y_cm": 38.75,
+    "sel": "torso_legs"
+   },
+   "note": "shorts at the hip"
+  },
+  "hip_depth_shorts": {
+   "cm": 16.51,
+   "hu": 0.538,
+   "tol_pct": 5,
+   "src": "measured",
+   "view": "side",
+   "check": "mesh",
+   "probe": {
+    "op": "span",
+    "axis": "z",
+    "y_cm": 38.75,
+    "sel": "torso_legs"
+   }
+  },
+  "chest_width_estimated": {
+   "cm": 25.62,
+   "hu": 0.835,
+   "tol_pct": 10,
+   "src": "estimated",
+   "view": "front",
+   "check": "none",
+   "note": "torso between the armpit creases; sleeves hide the true torso edge"
+  },
+  "arm_length_shoulder_to_wrist": {
+   "cm": 28.3,
+   "hu": 0.922,
+   "tol_pct": 5,
+   "src": "derived",
+   "view": "front",
+   "check": "rig",
+   "note": "shoulder joint to wrist joint, straight line along the arm"
+  },
+  "upper_arm_length": {
+   "cm": 16.25,
+   "hu": 0.53,
+   "tol_pct": 5,
+   "src": "derived",
+   "view": "front",
+   "check": "rig"
+  },
+  "forearm_length": {
+   "cm": 11.87,
+   "hu": 0.387,
+   "tol_pct": 5,
+   "src": "derived",
+   "view": "front",
+   "check": "rig"
+  },
+  "hand": {
+   "length_cm": 11.5,
+   "width_cm": 5.5,
+   "thickness_cm": 2.6,
+   "src": "measured",
+   "view": "front",
+   "tol_pct": 10,
+   "check": "mesh",
+   "width_thickness_src": "estimated",
+   "finger_lengths_cm": {
+    "thumb": 3.0,
+    "index": 3.5,
+    "middle": 3.9,
+    "ring": 3.5,
+    "pinky": 2.8
+   },
+   "finger_thickness_cm": 1.1,
+   "finger_src": "estimated",
+   "probe": {
+    "op": "height_range",
+    "axis": "y",
+    "sel": "hand"
+   }
+  },
+  "wrist_width": {
+   "cm": 6.33,
+   "hu": 0.206,
+   "tol_pct": 10,
+   "src": "measured",
+   "view": "front",
+   "check": "sheet",
+   "probe": {
+    "op": "span",
+    "axis": "x",
+    "y_cm": 48.75,
+    "sel": "hand_l_only"
+   }
+  },
+  "thigh_length_hip_to_knee": {
+   "cm": 17.5,
+   "hu": 0.57,
+   "tol_pct": 5,
+   "src": "derived",
+   "view": "front",
+   "check": "rig",
+   "note": "hip joint to knee joint"
+  },
+  "shin_length_knee_to_ankle": {
+   "cm": 13.75,
+   "hu": 0.448,
+   "tol_pct": 5,
+   "src": "derived",
+   "view": "front",
+   "check": "rig"
+  },
+  "thigh_width_in_shorts": {
+   "cm": 13.2,
+   "hu": 0.43,
+   "tol_pct": 5,
+   "src": "measured",
+   "view": "front",
+   "check": "mesh",
+   "probe": {
+    "op": "span",
+    "axis": "x",
+    "y_cm": 33.12,
+    "sel": "leg_l_only"
+   },
+   "note": "one leg inside the shorts"
+  },
+  "knee_width": {
+   "cm": 8.36,
+   "hu": 0.272,
+   "tol_pct": 5,
+   "src": "measured",
+   "view": "front",
+   "check": "mesh",
+   "probe": {
+    "op": "span",
+    "axis": "x",
+    "y_cm": 23.75,
+    "sel": "leg_l_only"
+   }
+  },
+  "calf_width": {
+   "cm": 7.86,
+   "hu": 0.256,
+   "tol_pct": 5,
+   "src": "measured",
+   "view": "front",
+   "check": "mesh",
+   "probe": {
+    "op": "span",
+    "axis": "x",
+    "y_cm": 18.75,
+    "sel": "leg_l_only"
+   }
+  },
+  "ankle_width": {
+   "cm": 7.95,
+   "hu": 0.259,
+   "tol_pct": 5,
+   "src": "measured",
+   "view": "front",
+   "check": "mesh",
+   "probe": {
+    "op": "span",
+    "axis": "x",
+    "y_cm": 13.5,
+    "sel": "leg_l_only"
+   }
+  },
+  "knee_depth": {
+   "cm": 9.71,
+   "hu": 0.316,
+   "tol_pct": 5,
+   "src": "measured",
+   "view": "side",
+   "check": "mesh",
+   "probe": {
+    "op": "span",
+    "axis": "z",
+    "y_cm": 23.75,
+    "sel": "leg_both"
+   }
+  },
+  "calf_depth": {
+   "cm": 9.43,
+   "hu": 0.307,
+   "tol_pct": 5,
+   "src": "measured",
+   "view": "side",
+   "check": "mesh",
+   "probe": {
+    "op": "span",
+    "axis": "z",
+    "y_cm": 18.75,
+    "sel": "leg_both"
+   }
+  },
+  "foot_length": {
+   "cm": 23.77,
+   "hu": 0.774,
+   "tol_pct": 5,
+   "src": "measured",
+   "view": "side",
+   "check": "mesh",
+   "probe": {
+    "op": "span",
+    "axis": "z",
+    "y_cm": 1.5,
+    "sel": "foot_both"
+   },
+   "note": "shoe length, the foot inside is not visible"
+  },
+  "foot_width": {
+   "cm": 15.27,
+   "hu": 0.498,
+   "tol_pct": 5,
+   "src": "measured",
+   "view": "front",
+   "check": "mesh",
+   "probe": {
+    "op": "span",
+    "axis": "x",
+    "y_cm": 3.75,
+    "sel": "foot_l_only"
+   },
+   "note": "shoe width at the ball of the foot, includes toe-out splay seen in the front view"
+  },
+  "toe_box": {
+   "height_cm": 8.5,
+   "width_cm": 14.51,
+   "src": "measured",
+   "view": "side",
+   "tol_pct": 10,
+   "check": "sheet"
+  }
+ },
+ "clothing": {
+  "hoodie": {
+   "body_thickness_offset_cm": 0.9,
+   "sleeve_thickness_offset_cm": 0.7,
+   "offset_src": "estimated (fabric over skin)",
+   "hem_band_height_cm": 2.5,
+   "hem_y_cm": 50.62,
+   "sleeve_cuff_roll_height_cm": 5.0,
+   "sleeve_cuff_roll_y_cm": 61.88,
+   "pocket": {
+    "width_cm": 17.5,
+    "height_cm": 4.12,
+    "top_y_cm": 61.88,
+    "src": "picked"
+   },
+   "hood": {
+    "width_cm": 23.75,
+    "overhang_behind_torso_cm": 3.72,
+    "top_y_cm": 87.5,
+    "hang_bottom_y_cm": 71.88,
+    "src": "measured/picked",
+    "note": "hood rests down on the back and shoulders"
+   },
+   "drawstring": {
+    "length_cm": 9.38,
+    "spacing_cm": 11.88,
+    "top_y_cm": 80.0,
+    "src": "picked"
+   },
+   "src": "picked",
+   "tol_pct": 10,
+   "check": "sheet"
+  },
+  "shorts": {
+   "length_cm": 20.0,
+   "hem_y_cm": 30.62,
+   "cuff_roll_height_cm": 3.12,
+   "leg_opening_width_cm": 13.24,
+   "cargo_pocket": {
+    "width_cm": 6.25,
+    "height_cm": 10.37,
+    "top_y_cm": 44.38
+   },
+   "src": "measured/picked",
+   "tol_pct": 10,
+   "check": "sheet"
+  },
+  "socks": {
+   "top_y_cm": 18.5,
+   "height_cm": 14.75,
+   "stripe_y_cm": 16.0,
+   "src": "picked",
+   "tol_pct": 10,
+   "check": "sheet"
+  },
+  "shoes": {
+   "length_cm": 23.77,
+   "width_cm": 15.27,
+   "sole_thickness_cm": 3.5,
+   "sole_src": "picked",
+   "collar_height_cm": 11.88,
+   "toe_cap_height_cm": 8.5,
+   "no_logo": true,
+   "src": "measured/picked",
+   "tol_pct": 10,
+   "check": "sheet"
+  }
+ }
+}

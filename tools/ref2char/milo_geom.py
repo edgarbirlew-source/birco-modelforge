@@ -1,6 +1,7 @@
 import numpy as np, sys
 from r2c import *
 
+COLLAR = [(87.6, 7.6, -4.2, 8.2), (88.3, 6.2, -4.4, 6.9), (88.3, 5.0, -3.4, 5.3), (87.4, 4.2, -1.8, 4.2), (86.4, 3.6, -0.8, 3.5)]
 def build_parts(E):
     fr, sd = E.fr, E.sd
     parts = []
@@ -61,16 +62,17 @@ def build_parts(E):
         yy = min(max(y, 34.5), 87.0); zb, zf = E.zext(yy)
         if y <= 34.5: zb, zf = E.zext(34.5)
         return zb, zf
-    trows = [33.6, 34.5, 36, 38.5, 41, 44, 47, 50, 53, 56, 59, 62, 65, 68, 71, 74, 77, 80, 82, 84, 86, 87.3, 88.2, 88.8]
+    trows = [33.6, 34.5, 36, 38.5, 41, 44, 47, 50, 53, 56, 59, 62, 65, 68, 71, 74, 77, 80, 82, 84, 86, 87.0]
     r = []
     zsm = smooth_env(np.arange(34, 88.01, 0.25), [E.zext(y)[1] for y in np.arange(34, 88.01, 0.25)], 0.25, 0.8)
     zbs = smooth_env(np.arange(34, 88.01, 0.25), [-E.zext(y)[0] for y in np.arange(34, 88.01, 0.25)], 0.25, 0.8)
     for y in trows:
         yy = min(max(y, 34.5), 87.6); zf, zb = float(zsm(yy)), -float(zbs(yy))
-        if y > 87.0: zf = zf - (y - 87.0) * 1.0
         a = thw(y)[0]
-        if y <= 33.6 or y >= 88.79: a = 0.0
+        if y <= 33.6: a = 0.0
         r.append(dict(y=y, cx=0, cz=(zf + zb) / 2, a=a, b=max((zf - zb) / 2 if a > 0 else 0.0, 0.0)))
+    # collar: hood rim around the neck, then an inner wall running back down onto the neck (inward facing)
+    for y, a, cz, b in COLLAR: r.append(dict(y=y, cx=0, cz=cz, a=a, b=b))
     parts.append(Part('torso', r, 40, e=2.3))
     # ---------- arms ----------
     A = [  # y, x_outer, a, z_c, b
