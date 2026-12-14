@@ -17,11 +17,13 @@ import argparse, json, mimetypes, os, sys, time, urllib.request
 API = 'https://api.replicate.com/v1'
 
 def call(method, url, token, body=None, headers=None, raw=None):
+    # httpx honours HTTPS_PROXY, including the https:// credential proxy that urllib cannot tunnel through
+    import httpx
     h = {'Authorization': 'Bearer ' + token, **(headers or {})}
-    data = raw if raw is not None else (json.dumps(body).encode() if body is not None else None)
-    if body is not None and raw is None: h['Content-Type'] = 'application/json'
-    req = urllib.request.Request(url, data=data, method=method, headers=h)
-    with urllib.request.urlopen(req, timeout=120) as r: return json.loads(r.read() or b'{}')
+    kw = {'content': raw} if raw is not None else {'json': body} if body is not None else {}
+    r = httpx.request(method, url, headers=h, timeout=120, follow_redirects=True, **kw)
+    r.raise_for_status()
+    return r.json() if r.content else {}
 
 def upload(path, token):  # Replicate file store (files expire after a day)
     b = 'mfboundary' + str(int(time.time() * 1000)); name = os.path.basename(path); ct = mimetypes.guess_type(path)[0] or 'application/octet-stream'
