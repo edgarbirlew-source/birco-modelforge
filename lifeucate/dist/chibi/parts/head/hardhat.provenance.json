@@ -1,0 +1,10 @@
+{
+ "id": "parts/head/hardhat",
+ "job": "MF-UCATE-20261214-CHIBI",
+ "generator": "modelforge-lifeucate-chibi 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "image_to_3d": false,
+ "sha256": "873f2a338a5ce0fb80467dfb9ce0f4a0afd7f491b199ffe7bccda7e7f59f5a36",
+ "tris": 412
+}

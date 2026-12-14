@@ -1,0 +1,10 @@
+{
+ "id": "parts/head/toque",
+ "job": "MF-UCATE-20261214-CHIBI",
+ "generator": "modelforge-lifeucate-chibi 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "image_to_3d": false,
+ "sha256": "5f4e613b3859c3597584ee48efc8049d7ad0a06a240904bec7a9af977684918d",
+ "tris": 408
+}

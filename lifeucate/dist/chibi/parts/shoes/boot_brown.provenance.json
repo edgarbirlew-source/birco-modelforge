@@ -1,0 +1,10 @@
+{
+ "id": "parts/shoes/boot_brown",
+ "job": "MF-UCATE-20261214-CHIBI",
+ "generator": "modelforge-lifeucate-chibi 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "image_to_3d": false,
+ "sha256": "ece69138aa762d56549ef11a0b8aea4b2bb5723cb1eac0539c4b605728345e5c",
+ "tris": 464
+}

@@ -1,0 +1,10 @@
+{
+ "id": "chars/marcus.static",
+ "job": "MF-UCATE-20261214-CHIBI",
+ "generator": "modelforge-lifeucate-chibi 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "image_to_3d": false,
+ "sha256": "d4ee5ef19235e905e0f6cbef8da445989e3bd8a05ddb7138a2a53489f6fdfcf2",
+ "tris": 4440
+}

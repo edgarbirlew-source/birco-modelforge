@@ -1,0 +1,10 @@
+{
+ "id": "parts/head/hijab",
+ "job": "MF-UCATE-20261214-CHIBI",
+ "generator": "modelforge-lifeucate-chibi 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "image_to_3d": false,
+ "sha256": "6547b9011f1f66e1989a82325eb2653eafd3e3afc4af858178545c9112cf0798",
+ "tris": 540
+}

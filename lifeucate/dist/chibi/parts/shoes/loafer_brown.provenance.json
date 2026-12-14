@@ -1,0 +1,10 @@
+{
+ "id": "parts/shoes/loafer_brown",
+ "job": "MF-UCATE-20261214-CHIBI",
+ "generator": "modelforge-lifeucate-chibi 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "image_to_3d": false,
+ "sha256": "a06a82177b6c629689a4e51f0963004d18dbe4e602ec62e47d17b65a2f5ac3cc",
+ "tris": 372
+}
