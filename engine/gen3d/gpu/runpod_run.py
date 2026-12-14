@@ -24,6 +24,7 @@ HY_COMMIT = 'f8db63096c8282cb27354314d896feba5ba6ff8a'   # same Hunyuan3D-2 sour
 MAX_POD_S = 5400                                           # hard lifetime: 90 min, then the pod removes itself
 UA = 'birco-modelforge-gen3d/1.0'   # Cloudflare in front of RunPod rejects the default Python-urllib agent (error 1010)
 KEY_CHECK = ''
+BALANCE = None   # the RunPod account's credit in USD, read once per run (2026-12-14: at -$0.01 every pod create failed as 'no instances')
 SPEND_GUARD_USD = float(os.environ.get('SPEND_GUARD_USD', '2.0'))   # never start a job priced above this
 
 
@@ -158,6 +159,8 @@ def run(jid, d, cloud=None):
                 'ports': ['8000/http'],
                 'env': env,
                 'dockerStartCmd': ['bash', '-c', 'echo "$POD_PY_B64" | base64 -d > /pod_job.py && python /pod_job.py']}
+        if BALANCE is not None and BALANCE < 0.25:   # RunPod starts no pod on an empty account; say so instead of 'no GPU available'
+            raise RuntimeError('the RunPod account has $%.2f of credit, so RunPod will not start a GPU. Add credit on runpod.io (Billing), then tap Try again' % BALANCE)
         # GPUs come and go: try secure then community cloud, three rounds a minute apart
         clouds = [body['cloudType']] + [c for c in ('COMMUNITY', 'SECURE') if c != body['cloudType']]
         tries = []
@@ -292,7 +295,10 @@ def main():
                                    headers={'Content-Type': 'application/json', 'User-Agent': UA, 'Authorization': 'Bearer ' + KEY},
                                    data=json.dumps({'query': 'query { myself { clientBalance spendLimit currentSpendPerHr } }'}).encode())
         with urllib.request.urlopen(r, timeout=60) as x:
-            KEY_CHECK += '; account: ' + x.read().decode()[:200].replace(KEY, '***')
+            t = x.read().decode(); KEY_CHECK += '; account: ' + t[:200].replace(KEY, '***')
+        global BALANCE
+        try: BALANCE = float(json.loads(t)['data']['myself']['clientBalance'])
+        except Exception: BALANCE = None
     except Exception as e:
         KEY_CHECK += '; account check failed: ' + str(e)[:150].replace(KEY, '***')
     print(KEY_CHECK)
