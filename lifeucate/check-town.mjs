@@ -77,7 +77,7 @@ for (const a of manifest.assets) {
   });
   const tris = spec.lod ? near : near + far;
   if (tris < spec.tris[0] || tris > spec.tris[1]) errs.push('tris ' + tris + ' outside ' + spec.tris.join('-'));
-  if (spec.lod && (far < 12 || far >= 3000)) errs.push('far lod ' + far + ' not under 3000');
+  if (spec.lod && (far < 1500 || far >= 3000)) errs.push('far lod ' + far + ' outside 1500-2999');
   if (buf.length > spec.bytes) errs.push('bytes ' + buf.length + ' > ' + spec.bytes);
   const names = json.nodes.map((n) => n.name);
   (spec.nodes || []).forEach((n) => { if (!names.includes(n)) errs.push('missing node ' + n); });

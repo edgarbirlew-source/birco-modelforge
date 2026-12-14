@@ -46,7 +46,7 @@ function matLamp() {
 function matWindow() {
   return {
     name: 'window_lit',
-    emissiveFactor: [1.5, 0.82, 0.28],
+    emissiveFactor: [1.8, 0.95, 0.32],
     emissiveTexture: { index: 0 },
     pbrMetallicRoughness: {
       baseColorTexture: { index: 0 },
