@@ -14,11 +14,18 @@ The deeper vehicle check that runs the game's own loader is engine/ai3d/vehicle/
     python tools/models_check.py
 """
 import hashlib, json, os, struct, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import glb_quality_gate
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 LIB = os.path.join(ROOT, 'host', 'public', 'models')
 BONES = ['hips', 'spine', 'chest', 'neck', 'head'] + [f'{p}.{s}' for p in ('upperarm', 'forearm', 'hand', 'thigh', 'shin', 'foot') for s in 'LR'] + ['tail1', 'tail2', 'tail3']
 CLIPS = {'cheer', 'idle', 'interact', 'point', 'run', 'sit', 'walk'}
 CAR_EXT_OK = {'KHR_materials_unlit', 'KHR_texture_transform', 'KHR_materials_emissive_strength', 'EXT_texture_webp', 'KHR_materials_specular', 'KHR_materials_ior'}
+
+# characters that predate the quality gate: they get the triangle budget only. Anything not listed gets the full mesh gate.
+LEGACY_CHARACTERS = {'recon_v7', 'chip_v3', 'doda', 'soy_v2', 'cohen', 'cohen_talk_v1', 'cohen_talk_v2', 'cohen_full13_talk_fixed', 'cohen_avatar_v6', 'cohen_layers_v1', 'dumpy_v2', 'elijah_v2'}
+# heavy people avatars that are shown in the viewer only (not placed in a game); a new one needs `tri_waiver` in library.json instead
+LEGACY_TRI_WAIVER = {'cohen_full13_talk_fixed': 'viewer-only avatar, not used in a game', 'cohen_avatar_v6': 'viewer-only avatar, not used in a game', 'cohen_layers_v1': 'viewer-only layered avatar, not used in a game'}
 
 
 def gltf(path):
@@ -105,6 +112,21 @@ def main():
     for m in lib['models']:
         if m.get('kind') == 'character' and m.get('use') == 'viewer' and not any('Full-detail character' in c[0] for c in m.get('checks', [])):
             fails.append(f"{m['id']}: a full-detail (viewer) character must say so in its checks")
+    # 2026-12-14 (MF-UCATE-20261214-CHIBI): triangle budget guard and quality gate. The first Workbench test character (Curly Haired Girl,
+    # 300,000 triangles, noisy lumpy hair, holes, speckles, blank face) was too heavy for a phone and unreadable. A character that is not
+    # viewer-only or preview must be under the character budget (60,000 triangles). Characters added after this date also pass the mesh
+    # quality gate (non-manifold, speckle shells, noisy surface, holes; tools/glb_quality_gate.py). A waiver is a `tri_waiver` string in the
+    # library entry (why it is allowed to be heavy) and is reviewed like any other change.
+    for m in lib['models']:
+        if m.get('kind') != 'character': continue
+        if m.get('use') in ('viewer', 'preview'): continue
+        waiver = m.get('tri_waiver') or LEGACY_TRI_WAIVER.get(m['id'])
+        p = os.path.join(LIB, m['glb'])
+        if not os.path.isfile(p): continue
+        errs, info = glb_quality_gate.check(p, 'character', waiver=waiver)
+        if m['id'] in LEGACY_CHARACTERS: errs = [e for e in errs if 'budget' in e]  # budget only for the 12 characters that predate the gate
+        for e in errs: fails.append(f"{m['id']}: quality gate: {e}")
+        print(('PASS ' if not errs else 'FAIL ') + f"gate {m['id']}: {info['tris']:,} triangles" + (' (waived: ' + waiver + ')' if waiver else ''))
     # categories: every library model sits in a known category
     cats = {c['id'] for c in lib.get('categories', [])}
     for m in lib['models']:

@@ -1,0 +1,10 @@
+{
+ "id": "parts/hair/buzz",
+ "job": "MF-UCATE-20261214-CHIBI",
+ "generator": "modelforge-lifeucate-chibi 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "image_to_3d": false,
+ "sha256": "2734600c91c85923a0f26981a0a7b88d85c3368ed19e543fdb691773456d77c5",
+ "tris": 220
+}

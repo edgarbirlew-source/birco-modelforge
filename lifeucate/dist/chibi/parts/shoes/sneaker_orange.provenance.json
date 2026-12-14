@@ -1,0 +1,10 @@
+{
+ "id": "parts/shoes/sneaker_orange",
+ "job": "MF-UCATE-20261214-CHIBI",
+ "generator": "modelforge-lifeucate-chibi 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "image_to_3d": false,
+ "sha256": "e294e3c2c20c7e5847d267049b9424a915de87c2795167d732cb5802de5d8820",
+ "tris": 488
+}

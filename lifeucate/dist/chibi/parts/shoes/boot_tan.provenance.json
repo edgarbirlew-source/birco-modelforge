@@ -1,0 +1,10 @@
+{
+ "id": "parts/shoes/boot_tan",
+ "job": "MF-UCATE-20261214-CHIBI",
+ "generator": "modelforge-lifeucate-chibi 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "image_to_3d": false,
+ "sha256": "bc874bc3e1c0c5c8cb5406d1107db01a41821e2ccf59c9f421e2c2871113c222",
+ "tris": 464
+}

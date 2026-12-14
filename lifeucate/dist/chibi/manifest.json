@@ -1,0 +1,308 @@
+{
+ "generator": "modelforge-lifeucate-chibi 1.0.0",
+ "job": "MF-UCATE-20261214-CHIBI",
+ "spec": "docs/MODELFORGE-SPEC.md (birco-lifeucate) with the chibi addendum in lifeucate/CHIBI.md",
+ "rig": "lifeucate-rig-v1",
+ "atlas": {
+  "file": "atlas.png",
+  "size": 1024,
+  "bytes": 67212,
+  "sha256": "dd254770cbdd6c6275d5ac5cb5c82164f5db28de460704fc9057534bf6d9c4bf",
+  "material": "lifeucate_atlas"
+ },
+ "assets": [
+  {
+   "id": "chars/milo",
+   "kind": "character",
+   "file": "chars/milo.glb",
+   "tris": 5140,
+   "bytes": 315784,
+   "sha256": "aba767a259a41c68d548806c5cc580bcdd88b82eb5d48b559fccadf9eaafa2d9",
+   "role": "hero",
+   "name": "Milo (hero)"
+  },
+  {
+   "id": "chars/milo.static",
+   "kind": "character_static",
+   "file": "chars/milo.static.glb",
+   "tris": 5140,
+   "bytes": 168860,
+   "sha256": "de00f6535f145d705d48336748e2be80ce8bc13b2c9f9e9d35ec2a3ad8d4a1ab",
+   "role": "hero"
+  },
+  {
+   "id": "chars/imani",
+   "kind": "character",
+   "file": "chars/imani.glb",
+   "tris": 5240,
+   "bytes": 326796,
+   "sha256": "67a635da75a6b18a587aaf0e9a667b7b3f192ea4bb9bb7f469bd98ccbd63480c",
+   "role": "student",
+   "name": "Imani (track set, braids)"
+  },
+  {
+   "id": "chars/imani.static",
+   "kind": "character_static",
+   "file": "chars/imani.static.glb",
+   "tris": 5240,
+   "bytes": 176108,
+   "sha256": "3b3aa523dc45ec2794016b8a16b717ead20690723f3ba26ee7dc5b250dfd98fb",
+   "role": "student"
+  },
+  {
+   "id": "chars/teo",
+   "kind": "character",
+   "file": "chars/teo.glb",
+   "tris": 4861,
+   "bytes": 306060,
+   "sha256": "50d8618f81a1a4f8ce908638cc5213bc80456c144a5bb68845bfecbeeb29dff1",
+   "role": "student",
+   "name": "Teo (varsity jacket)"
+  },
+  {
+   "id": "chars/teo.static",
+   "kind": "character_static",
+   "file": "chars/teo.static.glb",
+   "tris": 4861,
+   "bytes": 162016,
+   "sha256": "16886c8f463f62489b201d29e078e9011da929f50576da571827833eebd742f1",
+   "role": "student"
+  },
+  {
+   "id": "chars/amira",
+   "kind": "character",
+   "file": "chars/amira.glb",
+   "tris": 4472,
+   "bytes": 281208,
+   "sha256": "753b4591a83ec59c6765b2c1860fae9e03df46906b83b605770b96366a05b452",
+   "role": "student",
+   "name": "Amira (hijab, floral tunic)"
+  },
+  {
+   "id": "chars/amira.static",
+   "kind": "character_static",
+   "file": "chars/amira.static.glb",
+   "tris": 4472,
+   "bytes": 145160,
+   "sha256": "6e385881d0942f44c7659f80bb0c8077b1eb277f461d46c5a1126de06427caac",
+   "role": "student"
+  },
+  {
+   "id": "chars/mei",
+   "kind": "character",
+   "file": "chars/mei.glb",
+   "tris": 4285,
+   "bytes": 275604,
+   "sha256": "9898ed7c914027f7f6d4239c0f903d450b236dc97c812d06606c59982cc1d974",
+   "role": "nurse",
+   "name": "Mei (nurse scrubs)"
+  },
+  {
+   "id": "chars/mei.static",
+   "kind": "character_static",
+   "file": "chars/mei.static.glb",
+   "tris": 4285,
+   "bytes": 141088,
+   "sha256": "ceb355e83eb2102ed9438409666b7b7ed96d290f2ecbb9a39ba87644f7d04409",
+   "role": "nurse"
+  },
+  {
+   "id": "chars/rosa",
+   "kind": "character",
+   "file": "chars/rosa.glb",
+   "tris": 5228,
+   "bytes": 316124,
+   "sha256": "c2da06589a7f4fc7d885d29f2cdaa65309522dae586b3f6e93a71bd530bda3d3",
+   "role": "builder",
+   "name": "Rosa (site lead, hard hat)"
+  },
+  {
+   "id": "chars/rosa.static",
+   "kind": "character_static",
+   "file": "chars/rosa.static.glb",
+   "tris": 5228,
+   "bytes": 169172,
+   "sha256": "89dcb54304d56135d90ce8db2366410ba5bae79f83be000047acfe46f5fa6928",
+   "role": "builder"
+  },
+  {
+   "id": "chars/marcus",
+   "kind": "character",
+   "file": "chars/marcus.glb",
+   "tris": 4440,
+   "bytes": 275268,
+   "sha256": "d75da65a7576029194a66c0ab830fefa1eff8637c861aedf53856fbf268335c7",
+   "role": "gardener",
+   "name": "Marcus (gardener, straw hat)"
+  },
+  {
+   "id": "chars/marcus.static",
+   "kind": "character_static",
+   "file": "chars/marcus.static.glb",
+   "tris": 4440,
+   "bytes": 141244,
+   "sha256": "d4ee5ef19235e905e0f6cbef8da445989e3bd8a05ddb7138a2a53489f6fdfcf2",
+   "role": "gardener"
+  },
+  {
+   "id": "parts/hair/curly_short",
+   "kind": "hair",
+   "file": "parts/hair/curly_short.glb",
+   "tris": 1044,
+   "bytes": 38308,
+   "sha256": "b809c227a82cf63c3d9cdd0c4f2161077a00b87423e7564e5030c7ecdb182754"
+  },
+  {
+   "id": "parts/hair/curly_big",
+   "kind": "hair",
+   "file": "parts/hair/curly_big.glb",
+   "tris": 1092,
+   "bytes": 40032,
+   "sha256": "aecd5a68fa950b4c9707a34797a9a724a2322b17b5d26234cca4f7615b34b971"
+  },
+  {
+   "id": "parts/hair/buzz",
+   "kind": "hair",
+   "file": "parts/hair/buzz.glb",
+   "tris": 220,
+   "bytes": 8128,
+   "sha256": "2734600c91c85923a0f26981a0a7b88d85c3368ed19e543fdb691773456d77c5"
+  },
+  {
+   "id": "parts/hair/bun",
+   "kind": "hair",
+   "file": "parts/hair/bun.glb",
+   "tris": 404,
+   "bytes": 14992,
+   "sha256": "7a833626287653981efce07fdd52072a92b062c6b39dadad4d99e8ea1486cd20"
+  },
+  {
+   "id": "parts/hair/curly_long",
+   "kind": "hair",
+   "file": "parts/hair/curly_long.glb",
+   "tris": 804,
+   "bytes": 29664,
+   "sha256": "1e02b49d22c0da164951783e67fddf2f75b3024cf202645bd9df8b80d9241929"
+  },
+  {
+   "id": "parts/hair/braids_long",
+   "kind": "hair",
+   "file": "parts/hair/braids_long.glb",
+   "tris": 1476,
+   "bytes": 45800,
+   "sha256": "64662bc86149077523e9df220e9679bca664ef614cd2eaf6475cf9d365c667f9"
+  },
+  {
+   "id": "parts/head/hardhat",
+   "kind": "headwear",
+   "file": "parts/head/hardhat.glb",
+   "tris": 412,
+   "bytes": 13452,
+   "sha256": "873f2a338a5ce0fb80467dfb9ce0f4a0afd7f491b199ffe7bccda7e7f59f5a36"
+  },
+  {
+   "id": "parts/head/straw",
+   "kind": "headwear",
+   "file": "parts/head/straw.glb",
+   "tris": 336,
+   "bytes": 11764,
+   "sha256": "45573ee41ea2b53fd90425a43428681ed5e8ba3ec2c3aa1a2d8bf47dabe1114b"
+  },
+  {
+   "id": "parts/head/toque",
+   "kind": "headwear",
+   "file": "parts/head/toque.glb",
+   "tris": 408,
+   "bytes": 15220,
+   "sha256": "5f4e613b3859c3597584ee48efc8049d7ad0a06a240904bec7a9af977684918d"
+  },
+  {
+   "id": "parts/head/hijab",
+   "kind": "headwear",
+   "file": "parts/head/hijab.glb",
+   "tris": 540,
+   "bytes": 17020,
+   "sha256": "6547b9011f1f66e1989a82325eb2653eafd3e3afc4af858178545c9112cf0798"
+  },
+  {
+   "id": "parts/facial/beard",
+   "kind": "facial",
+   "file": "parts/facial/beard.glb",
+   "tris": 112,
+   "bytes": 5044,
+   "sha256": "c1f539a201cda8987ac3410857b1261752e1e987c7d483902b2670a423f0600d"
+  },
+  {
+   "id": "parts/facial/mustache",
+   "kind": "facial",
+   "file": "parts/facial/mustache.glb",
+   "tris": 96,
+   "bytes": 4204,
+   "sha256": "c5f7fcaad8ccd04da6d538b89dd8748782e4a86be0d0deb45a40d18039f30c95"
+  },
+  {
+   "id": "parts/hands/hand_l",
+   "kind": "hand",
+   "file": "parts/hands/hand_l.glb",
+   "tris": 360,
+   "bytes": 13140,
+   "sha256": "9c8df76f90de0cf03fc5830b4d8d4b886f57b04373eb2e84e6eba7fbd0eddd75"
+  },
+  {
+   "id": "parts/shoes/sneaker_green",
+   "kind": "shoes",
+   "file": "parts/shoes/sneaker_green.glb",
+   "tris": 488,
+   "bytes": 19132,
+   "sha256": "6fe6bbe55ab2950b44f4eaa7aa178ca11d050d25d47e74c189fd4e3eba13c3d4"
+  },
+  {
+   "id": "parts/shoes/sneaker_white",
+   "kind": "shoes",
+   "file": "parts/shoes/sneaker_white.glb",
+   "tris": 488,
+   "bytes": 19132,
+   "sha256": "74f2b16c0571876ee91560482cfdfa33ec2eece1eae47279c357c71e76b02d27"
+  },
+  {
+   "id": "parts/shoes/sneaker_purple",
+   "kind": "shoes",
+   "file": "parts/shoes/sneaker_purple.glb",
+   "tris": 488,
+   "bytes": 19136,
+   "sha256": "3d661efbf8e14ec37dd6bbf6f2cc83668cfc258b18edcfd2d9b1339d62b6b17b"
+  },
+  {
+   "id": "parts/shoes/sneaker_orange",
+   "kind": "shoes",
+   "file": "parts/shoes/sneaker_orange.glb",
+   "tris": 488,
+   "bytes": 19136,
+   "sha256": "e294e3c2c20c7e5847d267049b9424a915de87c2795167d732cb5802de5d8820"
+  },
+  {
+   "id": "parts/shoes/boot_tan",
+   "kind": "shoes",
+   "file": "parts/shoes/boot_tan.glb",
+   "tris": 464,
+   "bytes": 16660,
+   "sha256": "bc874bc3e1c0c5c8cb5406d1107db01a41821e2ccf59c9f421e2c2871113c222"
+  },
+  {
+   "id": "parts/shoes/boot_brown",
+   "kind": "shoes",
+   "file": "parts/shoes/boot_brown.glb",
+   "tris": 464,
+   "bytes": 16668,
+   "sha256": "ece69138aa762d56549ef11a0b8aea4b2bb5723cb1eac0539c4b605728345e5c"
+  },
+  {
+   "id": "parts/shoes/loafer_brown",
+   "kind": "shoes",
+   "file": "parts/shoes/loafer_brown.glb",
+   "tris": 372,
+   "bytes": 13172,
+   "sha256": "a06a82177b6c629689a4e51f0963004d18dbe4e602ec62e47d17b65a2f5ac3cc"
+  }
+ ]
+}

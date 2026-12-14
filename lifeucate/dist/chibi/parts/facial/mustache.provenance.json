@@ -1,0 +1,10 @@
+{
+ "id": "parts/facial/mustache",
+ "job": "MF-UCATE-20261214-CHIBI",
+ "generator": "modelforge-lifeucate-chibi 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "image_to_3d": false,
+ "sha256": "c5f7fcaad8ccd04da6d538b89dd8748782e4a86be0d0deb45a40d18039f30c95",
+ "tris": 96
+}

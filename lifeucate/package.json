@@ -1,4 +1,4 @@
 { "name": "modelforge-lifeucate-kit", "version": "1.0.0", "private": true, "type": "module",
   "description": "ModelForge procedural toon kit for Lifeucate: hair, shoes, vehicles, buildings baked to GLB per docs/MODELFORGE-SPEC.md (Lifeucate repo). No paid services.",
-  "scripts": { "bake": "node bake.mjs", "check": "node check.mjs", "bake-town": "node bake-town.mjs", "check-town": "node check-town.mjs" },
+  "scripts": { "bake": "node bake.mjs", "check": "node check.mjs", "bake-town": "node bake-town.mjs", "check-town": "node check-town.mjs", "bake:chibi": "node bake_chibi.mjs", "check:chibi": "node check_chibi.mjs" },
   "dependencies": { "three": "0.170.0" } }

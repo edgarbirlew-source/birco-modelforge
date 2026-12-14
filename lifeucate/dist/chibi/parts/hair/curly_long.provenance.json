@@ -1,0 +1,10 @@
+{
+ "id": "parts/hair/curly_long",
+ "job": "MF-UCATE-20261214-CHIBI",
+ "generator": "modelforge-lifeucate-chibi 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "image_to_3d": false,
+ "sha256": "1e02b49d22c0da164951783e67fddf2f75b3024cf202645bd9df8b80d9241929",
+ "tris": 804
+}

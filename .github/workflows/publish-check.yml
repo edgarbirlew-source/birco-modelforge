@@ -39,6 +39,11 @@ jobs:
         working-directory: lifeucate
       - run: npm install --no-save --no-package-lock eslint@9 && node tools/pages_script_check.mjs   # page scripts: no undeclared names (2026-11-23 Models page break)
       - run: python tools/models_check.py   # AI 3D models on /models/ (Recon v5, CCC supercar): file hash, rig or car contract, no failed check
+      - run: python tools/test_glb_quality_gate.py   # triangle budget guard + mesh quality gate: a noisy, holey, speckled 300k triangle character must fail (Workbench Curly Haired Girl defect, 2026-12-14)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node lifeucate/check_chibi.mjs   # Lifeucate chibi kit: under 6k triangles per character, one atlas material, bones and sockets, mesh quality, provenance and hashes
       - run: python tools/animal_registry.py --check   # Animal Asset Library: no duplicate animal ids/names; warns when the registry needs a refresh
 
   # Issue #72: the web server's smoke test, including the read-only QC access (public GETs stay public,
