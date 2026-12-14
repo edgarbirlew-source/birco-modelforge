@@ -7,7 +7,7 @@ def read(path):
 
 def acc(J, bn, i):
     a = J['accessors'][i]; bv = J['bufferViews'][a['bufferView']]; o = bv.get('byteOffset', 0) + a.get('byteOffset', 0)
-    T = {5126: np.float32, 5123: np.uint16, 5125: np.uint32}[a['componentType']]; n = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3}[a['type']]
+    T = {5126: np.float32, 5123: np.uint16, 5125: np.uint32, 5121: np.uint8}[a['componentType']]; n = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}[a['type']]
     return np.frombuffer(bytes(bn[o:o + a['count'] * n * np.dtype(T).itemsize]), T).reshape(-1, n)
 
 def write(J, bn, path):

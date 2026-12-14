@@ -1,0 +1,60 @@
+{
+ "islands": {
+  "1": "head",
+  "2": "head",
+  "3": "head",
+  "4": "neck",
+  "5": "chest",
+  "6": "shoulder_l",
+  "7": "shoulder_r",
+  "8": "thigh_l",
+  "9": "thigh_r",
+  "10": "foot_l",
+  "11": "foot_r"
+ },
+ "leak_texels": 29256,
+ "filtered": [
+  {
+   "island": 5,
+   "bone": "chest",
+   "changed_texels": 21543,
+   "of": 375197
+  },
+  {
+   "island": 6,
+   "bone": "shoulder_l",
+   "changed_texels": 4023,
+   "of": 92698
+  },
+  {
+   "island": 7,
+   "bone": "shoulder_r",
+   "changed_texels": 3696,
+   "of": 93760
+  },
+  {
+   "island": 8,
+   "bone": "thigh_l",
+   "changed_texels": 381,
+   "of": 110160
+  },
+  {
+   "island": 9,
+   "bone": "thigh_r",
+   "changed_texels": 368,
+   "of": 110160
+  },
+  {
+   "island": 10,
+   "bone": "foot_l",
+   "changed_texels": 486,
+   "of": 91128
+  },
+  {
+   "island": 11,
+   "bone": "foot_r",
+   "changed_texels": 611,
+   "of": 91125
+  }
+ ]
+}
