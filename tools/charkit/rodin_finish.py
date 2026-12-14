@@ -146,9 +146,14 @@ def split_slivers(P, F, centres, radius, tree, ratio=6.0, min_edge=1.0, max_len=
         split = {}
         for t in np.where(bad)[0]:
             k = int(ed[t].argmax()); u, v = tri[t][k], tri[t][(k + 1) % 3]; split[(min(u, v), max(u, v))] = None
+        from scipy.spatial import cKDTree as _KD
+        vt = _KD(Pa); fresh = []   # a snapped point must not land on an existing vertex or on another new one: duplicates make non-manifold edges
         for (u, v) in list(split):
             m = (Pa[u] + Pa[v]) / 2; d, i = tree.query(m)
-            if d < snap: m = tree.data[i]
+            if d < snap:
+                q = tree.data[i]
+                if vt.query(q)[0] > 0.12 and all(np.linalg.norm(q - f_) > 0.12 for f_ in fresh): m = q
+            fresh.append(m)
             P.append(m); split[(u, v)] = len(P) - 1
             if A is not None: A.append((A[u] + A[v]) / 2)
         newF = []
@@ -247,6 +252,19 @@ def main():
     ox = json.load(open(os.path.join(od, 'export.json'))); oat = cv2.imread(os.path.join(od, 'atlas.png'))[:, :, ::-1]
     used = np.where((np.abs(oat.astype(int) - oat[-1, -1].astype(int)).sum(2) > 6).any(1))[0].max() + 1   # empty atlas colour is the bottom-right fill
     y0 = int(used + 10); res = min(2048 - y0, 2048) // 16 * 16; print('outfit rows', used, 'body block', res)
+    shells = []
+    if 'shoes' in a.layers.split(','):   # the sneaker is modelled (shoes.py), not the plain loft block of the outfit generator
+        import shoes as shoes_mod
+        spec = json.load(open(a.spec)); sw = (1296, y0 + 8); pl, pr, shells = shoes_mod.build_pair(spec, sw)
+        ox['parts'] = [p for p in ox['parts'] if not p['name'].startswith('shoe_')] + [pl, pr]
+        oat = oat.copy(); sim = shoes_mod.paint_swatch(spec['palette']); oat[sw[1]:sw[1] + sim.shape[0], sw[0]:sw[0] + sim.shape[1]] = sim
+        print('sneakers', len(pl['idx']) // 3, 'tris each')
+    if 'top' in a.layers.split(','):   # ribbed knit cuffs at the sleeve ends (own meshes, mirrored), same colour swatch block as the sneakers
+        import shoes as shoes_mod
+        spec = json.load(open(a.spec)); cl, cr, cshells = shoes_mod.build_cuffs(spec, (1296, y0 + 8)); ox['parts'] += [cl, cr]; shells = list(shells) + cshells
+        if 'shoes' not in a.layers.split(','):
+            oat = oat.copy(); sim = shoes_mod.paint_swatch(spec['palette']); oat[y0 + 8:y0 + 8 + sim.shape[0], 1296:1296 + sim.shape[1]] = sim
+        print('cuffs', len(cl['idx']) // 3, 'tris each')
     # 2 body
     P, F, UV, tex = load_raw(a.raw, a.height, a.dz); print('raw', len(F), 'tris')
     tree, col = sample_colours(P, F, UV, tex)
@@ -258,15 +276,16 @@ def main():
         Pd, Fd, nf = clean_region(Pd, Fd, hc, a.clean, smooth=a.smooth); print('hand clean: flipped', nf, 'tris', len(Fd))
         ec = _ear_neck_centres(Pd)[:2]   # ears: the decimator leaves flat shards of hair and lobe several centimetres long beside them
         for _ in range(10):
-            Pd, Fd, nf = clean_region(Pd, Fd, ec, 10.0, smooth=0); Pd, Fd, ns = split_slivers(Pd, Fd, ec, 10.0, tree, ratio=5.0, max_len=3.0, snap=0.8); print('ear clean: flipped', nf, 'split', ns)
+            Pd, Fd, nf = clean_region(Pd, Fd, ec, 10.0, smooth=0); Pd, Fd, ns = split_slivers(Pd, Fd, ec, 10.0, tree, ratio=7.0, min_edge=2.0, max_len=99.0, snap=0.5); print('ear clean: flipped', nf, 'split', ns)
             if ns == 0: break
     # 3 tuck the body under the garments first (on the welded mesh, so nothing cracks), then unwrap the tucked shape so the charts match
     #   the geometry that is shown; colours are still read from the un-tucked surface
     if not a.no_tuck:
         gar = []
         for p in ox['parts']:
-            if p.get('layer') in a.layers.split(','):
+            if p.get('layer') in a.layers.split(',') and not p['name'].startswith(('shoe_', 'cuff_')):
                 gp = np.array(p['pos']).reshape(-1, 3) * 100; gn = np.array(p['nrm']).reshape(-1, 3); gi = np.array(p['idx']).reshape(-1, 3); gar.append((gp, gi, gn))
+        gar += list(shells)
         Pt, nmv = tuck_under(Pd, Fd, gar); print('tucked', nmv, 'body samples')
     else: Pt = Pd
     Psrc = Pd
