@@ -19,10 +19,10 @@ export const TILES = {
 
 const HEX = {
   truckBlue: 0x61889c, silver: 0xc5ccd4, coral: 0xe8765e, teal: 0x3f7578, cream: 0xf4e6cd, mustard: 0xfeb642, siding: 0xe5c895, white: 0xf7f1ea,
-  brick: 0xb8573e, mortar: 0xe7d7c6, stone: 0xe9d8bc, shingle: 0x3c4456, clapboard: 0xe5c895, paver: 0xe0d2bf, plank: 0xcdb89a, grass: 0x6aa84a, grassDark: 0x4f8a3a, asphalt: 0x585d68,
+  brick: 0xc56b3e, mortar: 0xe4cba8, stone: 0xe9d8bc, shingle: 0x3c4456, clapboard: 0xe5c895, paver: 0xe0d2bf, plank: 0xcdb89a, grass: 0x6aa84a, grassDark: 0x4f8a3a, asphalt: 0x585d68,
   rubber: 0x2c3038, steel: 0xd5dae2, charcoal: 0x3a3d48, lamp: 0xffe2a8, lampRed: 0xd04545, interior: 0xf4c27a, wood: 0x9b6b3f, woodDark: 0x6b4528,
   foliage: 0x5da24c, foliageLite: 0x7cc060, foliageDark: 0x3d7a38, awning: 0xe36849, awningCream: 0xfbefe8, hydrant: 0xd0341d, flower: 0xf2a1b8, soil: 0x6b4a33,
-  navy: 0x2d3e63, gold: 0xe0b04a, shutter: 0x2c3a4a, bench: 0x8a5a32, iron: 0x3a3f4a, pastry: 0xf2c9a0, warmWin: 0xf6c97a, leaf: 0x4f9a46,
+  navy: 0x2d3e63, gold: 0xe0b04a, shutter: 0x2c3a4a, bench: 0x8a5a32, iron: 0x3a3f4a, pastry: 0xf2c9a0, warmWin: 0xffb15a, leaf: 0x4f9a46,
 };
 
 function rgb(hex) { return [(hex >> 16) & 255, (hex >> 8) & 255, hex & 255]; }
@@ -34,6 +34,7 @@ function h21(i, j) {
   return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
 }
 const wrap = (t) => (t % 1 + 1) % 1;
+const clamp01 = (t) => t < 0 ? 0 : t > 1 ? 1 : t;
 
 function paint(hex) {
   const base = rgb(hex);
@@ -49,15 +50,16 @@ function flat(hex, rough, metal, h = 0.5) {
 }
 function brick(u, v) {
   u = wrap(u); v = wrap(v);
-  const rows = 4, cols = 2;
+  const rows = 8, cols = 6;
   const row = Math.floor(v * rows);
   const bu = wrap(u + (row % 2) * 0.5);
   const col = Math.floor(bu * cols);
   const fu = (bu * cols) % 1, fv = (v * rows) % 1;
-  const mortar = fu < 0.09 || fu > 0.93 || fv < 0.16 || fv > 0.86;
-  const tint = 0.82 + 0.28 * h21(col + row * 5, row * 3 + 1);
-  const base = mortar ? rgb(0xf4efe4) : scale(rgb(0x9a3b2a), tint);
-  return { rgb: base, h: mortar ? 0.12 : 0.72 + 0.08 * h21(col, row), rough: mortar ? 0.9 : 0.8, metal: 0 };
+  const mortar = fu < 0.04 || fu > 0.96 || fv < 0.07 || fv > 0.93;
+  const bulge = Math.sin(clamp01(fu) * Math.PI) * Math.sin(clamp01(fv) * Math.PI);
+  const tint = (0.94 + 0.08 * h21(col + row * 3, row + 2)) * (0.93 + 0.1 * bulge);
+  const base = mortar ? rgb(0xe4cba8) : scale(rgb(0xc56b3e), tint);
+  return { rgb: base, h: mortar ? 0.18 : 0.48 + 0.45 * bulge, rough: mortar ? 0.9 : 0.68, metal: 0 };
 }
 function shingle(u, v) {
   u = wrap(u); v = wrap(v);
@@ -70,8 +72,8 @@ function shingle(u, v) {
   const lip = fv < 0.16;
   const tint = 0.86 + 0.22 * h21(col + 2, row + 4);
   let c = scale(rgb(HEX.shingle), tint);
-  if (gap) c = scale(c, 0.7);
-  if (lip) c = scale(c, 0.62);
+  if (gap) c = scale(c, 0.5);
+  if (lip) c = scale(c, 0.42);
   return { rgb: c, h: lip || gap ? 0.2 : 0.55 + 0.35 * fv, rough: 0.74, metal: 0.02 };
 }
 function clapboard(u, v) {

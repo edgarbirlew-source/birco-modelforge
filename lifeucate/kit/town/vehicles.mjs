@@ -122,9 +122,18 @@ export function pickup() {
   glass.solid(1.2, 0.36, 0.04, 0, 1.38, -0.7, 'white', { sharp: true, ao: 'none', rot: [0.4, 0, 0] });
   seats(body, 0.95, -0.05);
   const far = new Node('lod1', 'paint');
-  far.solid(1.7, 0.45, 4.6, 0, 0.7, 0.05, 'silver', { sharp: true, ao: 'ground' });
-  far.solid(1.55, 0.7, 1.3, 0, 1.25, 0.1, 'truckBlue', { sharp: true, ao: 'none' });
-  far.solid(1.5, 0.35, 1.9, 0, 1.05, -1.6, 'truckBlue', { sharp: true, ao: 'none' });
+  far.solid(1.7, 0.4, 4.5, 0, 0.65, 0.05, 'silver', { seg: 2, r: 0.08, ao: 'ground' });
+  far.solid(1.6, 0.32, 1.6, 0, 1.0, 1.2, 'truckBlue', { seg: 2, r: 0.1, ao: 'none' });
+  far.solid(1.55, 0.75, 1.25, 0, 1.28, 0, 'truckBlue', { seg: 2, r: 0.12, ao: 'none' });
+  far.solid(1.5, 0.42, 1.9, 0, 1.05, -1.6, 'truckBlue', { seg: 2, r: 0.08, ao: 'none' });
+  far.solid(1.9, 0.24, 0.26, 0, 0.5, 2.4, 'steel', { seg: 2, r: 0.06, ao: 'none' });
+  far.solid(1.2, 0.4, 0.04, 0, 1.3, 0.55, 'white', { sharp: true, ao: 'none' });
+  [-1, 1].forEach((s) => {
+    far.cyl(0.4, 0.4, 0.22, s * 0.8, 0.42, 1.55, 'rubber', { axis: 'x', seg: 12, ao: 'none' });
+    far.cyl(0.4, 0.4, 0.22, s * 0.8, 0.42, -1.48, 'rubber', { axis: 'x', seg: 12, ao: 'none' });
+    far.cyl(0.22, 0.22, 0.08, s * 0.8, 0.42, 1.55, 'steel', { axis: 'x', seg: 10, ao: 'none' });
+    far.cyl(0.22, 0.22, 0.08, s * 0.8, 0.42, -1.48, 'steel', { axis: 'x', seg: 10, ao: 'none' });
+  });
   const nodes = [body, glass, far, ...wheels(xw, zf, zr, r, 0.22), ...lamps(0.62, 0.78, 2.52, 0.85, -2.62, 0.12)];
   return asset('pickup', nodes, { size: [5.2, 2.0, 1.8], lod: true });
 }

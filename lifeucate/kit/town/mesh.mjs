@@ -45,9 +45,9 @@ export function stamp(geo, tile, opt = {}) {
     uv[i * 2] = rect.u0 + u * (rect.u1 - rect.u0);
     uv[i * 2 + 1] = rect.v0 + v * (rect.v1 - rect.v0);
     let ao = 1;
-    if (ground) ao *= 0.55 + 0.45 * clamp01(y / ground);
+    if (ground) ao *= 0.78 + 0.22 * clamp01(y / ground);
     const ny = nrm.getY(i);
-    ao *= 0.8 + 0.2 * (ny * 0.5 + 0.5);
+    ao *= 0.66 + 0.34 * (ny * 0.5 + 0.5);
     if (opt.under && ny < 0.2) ao *= opt.under;
     const c = Math.min(1, Math.max(0.32, ao));
     col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = c;
@@ -147,8 +147,8 @@ export function addWall(node, tile, spec) {
     const inset = sign * thick * 0.5;
     const big = su > 0.9 && sv > 0.9;
     const lap = tile === 'siding' || tile === 'clapboard';
-    const tileU = spec.su || (tile === 'brick' ? 0.4 : lap ? 1.1 : 0.32);
-    const tileV = spec.sv || (tile === 'brick' ? 0.16 : lap ? 1.25 : 0.13);
+    const tileU = spec.su || (tile === 'brick' ? 1.26 : lap ? 1.1 : 0.32);
+    const tileV = spec.sv || (tile === 'brick' ? 0.52 : lap ? 1.25 : 0.13);
     if (axis === 'z') node.solid(su, sv, thick, cu, cv, plane - sign * inset, tile, { sharp: !big, seg: 1, r: 0.05, ao, su: tileU, sv: tileV });
     else node.solid(thick, sv, su, plane - sign * inset, cv, cu, tile, { sharp: !big, seg: 1, r: 0.05, ao, su: tileU, sv: tileV });
   }
