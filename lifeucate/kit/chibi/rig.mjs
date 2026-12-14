@@ -56,3 +56,10 @@ export function writeChibiGLB(parts, opts) {
   const h = Buffer.alloc(12); h.writeUInt32LE(0x46546c67, 0); h.writeUInt32LE(2, 4); h.writeUInt32LE(total, 8); const jh = Buffer.alloc(8); jh.writeUInt32LE(js.length, 0); jh.writeUInt32LE(0x4e4f534a, 4); const bh = Buffer.alloc(8); bh.writeUInt32LE(bb.length, 0); bh.writeUInt32LE(0x004e4942, 4);
   return Buffer.concat([h, jh, js, bh, bb]);
 }
+/* Override the rest positions of the lifeucate-rig-v1 joints and sockets for a character built from a measured model sheet.
+   table: { boneName: [x, y, z] } in the units of the authored mesh (the shipped scale is applied by writeChibiGLB). Names and hierarchy stay exactly as the spec. */
+export function setBones(table) {
+  for (const b of BONES) { const p = table[b.name]; if (p) b.pos.set(p[0], p[1], p[2]); }
+  for (const s of ['l', 'r']) { const h = BONES.find((b) => b.name === 'hand_' + s), k = BONES.find((b) => b.name === 'sock_hand_' + s); if (h && k && !table['sock_hand_' + s]) k.pos.copy(h.pos); }
+  return BONES;
+}
