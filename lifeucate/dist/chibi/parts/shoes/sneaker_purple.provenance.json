@@ -1,0 +1,10 @@
+{
+ "id": "parts/shoes/sneaker_purple",
+ "job": "MF-UCATE-20261214-CHIBI",
+ "generator": "modelforge-lifeucate-chibi 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "image_to_3d": false,
+ "sha256": "3d661efbf8e14ec37dd6bbf6f2cc83668cfc258b18edcfd2d9b1339d62b6b17b",
+ "tris": 488
+}

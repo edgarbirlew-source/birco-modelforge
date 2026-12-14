@@ -1,0 +1,10 @@
+{
+ "id": "parts/hair/bun",
+ "job": "MF-UCATE-20261214-CHIBI",
+ "generator": "modelforge-lifeucate-chibi 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "image_to_3d": false,
+ "sha256": "7a833626287653981efce07fdd52072a92b062c6b39dadad4d99e8ea1486cd20",
+ "tris": 404
+}

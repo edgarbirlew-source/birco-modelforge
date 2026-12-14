@@ -1,0 +1,10 @@
+{
+ "id": "chars/imani.static",
+ "job": "MF-UCATE-20261214-CHIBI",
+ "generator": "modelforge-lifeucate-chibi 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "image_to_3d": false,
+ "sha256": "3b3aa523dc45ec2794016b8a16b717ead20690723f3ba26ee7dc5b250dfd98fb",
+ "tris": 5240
+}

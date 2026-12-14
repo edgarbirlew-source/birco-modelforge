@@ -1,0 +1,10 @@
+{
+ "id": "parts/hair/braids_long",
+ "job": "MF-UCATE-20261214-CHIBI",
+ "generator": "modelforge-lifeucate-chibi 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "image_to_3d": false,
+ "sha256": "64662bc86149077523e9df220e9679bca664ef614cd2eaf6475cf9d365c667f9",
+ "tris": 1476
+}

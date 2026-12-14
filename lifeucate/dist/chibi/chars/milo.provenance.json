@@ -1,0 +1,10 @@
+{
+ "id": "chars/milo",
+ "job": "MF-UCATE-20261214-CHIBI",
+ "generator": "modelforge-lifeucate-chibi 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "image_to_3d": false,
+ "sha256": "aba767a259a41c68d548806c5cc580bcdd88b82eb5d48b559fccadf9eaafa2d9",
+ "tris": 5140
+}

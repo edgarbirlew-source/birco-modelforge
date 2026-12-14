@@ -1,0 +1,10 @@
+{
+ "id": "parts/hands/hand_l",
+ "job": "MF-UCATE-20261214-CHIBI",
+ "generator": "modelforge-lifeucate-chibi 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "image_to_3d": false,
+ "sha256": "9c8df76f90de0cf03fc5830b4d8d4b886f57b04373eb2e84e6eba7fbd0eddd75",
+ "tris": 360
+}

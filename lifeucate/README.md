@@ -11,3 +11,7 @@ Procedural, deterministic generators for the Lifeucate town, baked to GLB. Every
 
 Run `node bake.mjs` (writes `dist/`, provenance JSON and `manifest.json`), then `node check.mjs` (budgets in `budgets.json`). Job id: MF-UCATE-20261213-RIG. Consumed by edgarbirlew-source/birco-lifeucate per its docs/MODELFORGE-SPEC.md.
 - `kit/garment.mjs`: collars (polo, shirt), notch lapel, kangaroo and patch pockets as multi-role garment pieces (pass 7).
+
+## Chibi hero kit (MF-UCATE-20261214-CHIBI)
+
+Phone-weight characters: one skinned mesh, one atlas material, under 6k triangles each, painted readable faces, swappable hair, head, hands and shoes parts. `npm run bake:chibi` writes `dist/chibi/`, `npm run check:chibi` is the CI gate. See `CHIBI.md` for the GLB contract, the spec addendum and what is not done yet.

@@ -1,0 +1,10 @@
+{
+ "id": "chars/amira.static",
+ "job": "MF-UCATE-20261214-CHIBI",
+ "generator": "modelforge-lifeucate-chibi 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "image_to_3d": false,
+ "sha256": "6e385881d0942f44c7659f80bb0c8077b1eb277f461d46c5a1126de06427caac",
+ "tris": 4472
+}

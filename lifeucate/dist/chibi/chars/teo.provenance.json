@@ -1,0 +1,10 @@
+{
+ "id": "chars/teo",
+ "job": "MF-UCATE-20261214-CHIBI",
+ "generator": "modelforge-lifeucate-chibi 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "image_to_3d": false,
+ "sha256": "50d8618f81a1a4f8ce908638cc5213bc80456c144a5bb68845bfecbeeb29dff1",
+ "tris": 4861
+}

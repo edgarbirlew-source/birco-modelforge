@@ -1,0 +1,10 @@
+{
+ "id": "chars/rosa",
+ "job": "MF-UCATE-20261214-CHIBI",
+ "generator": "modelforge-lifeucate-chibi 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "image_to_3d": false,
+ "sha256": "c2da06589a7f4fc7d885d29f2cdaa65309522dae586b3f6e93a71bd530bda3d3",
+ "tris": 5228
+}
