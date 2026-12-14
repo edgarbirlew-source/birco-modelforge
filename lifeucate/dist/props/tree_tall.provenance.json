@@ -1,0 +1,9 @@
+{
+ "id": "props/tree_tall",
+ "job": "MF-UCATE-20261213-RIG",
+ "generator": "modelforge-lifeucate-kit 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "sha256": "5f78b5b5836ac1da021ccf26b5bfc1cc5d1e78a4ac419d3a2805f853e3db0819",
+ "tris": 5430
+}

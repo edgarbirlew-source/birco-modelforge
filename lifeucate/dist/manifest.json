@@ -14,9 +14,9 @@
    "id": "hair/curly_short",
    "kind": "hair",
    "file": "hair/curly_short.glb",
-   "tris": 5640,
-   "bytes": 144752,
-   "sha256": "d8cffcc2ab57f969ddc97b2d61c5a14c3c0476404921c0863e9737fbadcafdf7"
+   "tris": 10084,
+   "bytes": 252200,
+   "sha256": "f24312cb6a9d2ee203d83c0d29952cdb9f5264afd7e86d2c0b08bc59c6634b7f"
   },
   {
    "id": "hair/afro_big",
@@ -30,49 +30,49 @@
    "id": "hair/braids_long",
    "kind": "hair",
    "file": "hair/braids_long.glb",
-   "tris": 7906,
-   "bytes": 199568,
-   "sha256": "f204b89a04cd345c5ed64998d339b1b312271a4a2f61fd57f470e5ba883075b9"
+   "tris": 8411,
+   "bytes": 211780,
+   "sha256": "c73f3473dcfcf739342d283a771129d3dd858d886a5ce27ae625b1f64ee88e68"
   },
   {
    "id": "hair/bun_top",
    "kind": "hair",
    "file": "hair/bun_top.glb",
-   "tris": 3450,
-   "bytes": 88148,
-   "sha256": "1bad9fc25b80b71edb74191c8cbe3dc24ebbc3f7c74b7642431f2137fb9e2f58"
+   "tris": 4056,
+   "bytes": 102800,
+   "sha256": "6078e0263a441c5f6946a1685a19b210b776b0055a554eea58edfd5f88a8ac2e"
   },
   {
    "id": "hair/bun_gray",
    "kind": "hair",
    "file": "hair/bun_gray.glb",
-   "tris": 3750,
-   "bytes": 95424,
-   "sha256": "4d1b7ef2d2d0c1b744ce3a6e5a3074d3542fdd5c6288a93fd3abe465f9174087"
+   "tris": 4558,
+   "bytes": 114960,
+   "sha256": "97288cfa5e6937ebb9c6bf655b7dd2b31d95ad3d0235546a93f3934b4d81d548"
   },
   {
    "id": "hair/wavy_swoop",
    "kind": "hair",
    "file": "hair/wavy_swoop.glb",
-   "tris": 5290,
-   "bytes": 134048,
-   "sha256": "ae2709d8d2c549c9f1fbcc8329cf250a8e642ad5e7f3baebd542b0b3f761a0e9"
+   "tris": 7108,
+   "bytes": 178004,
+   "sha256": "5e9186863a25c5106daf9e79c5d8047ccd1b5f6b39d35d556c2402f8bfe3df1d"
   },
   {
    "id": "hair/curly_long",
    "kind": "hair",
    "file": "hair/curly_long.glb",
-   "tris": 9972,
-   "bytes": 246700,
-   "sha256": "97c8de780566cf3b0cba4315ce634f82d208c0ea99c3dc357cc6682009410853"
+   "tris": 13572,
+   "bytes": 333104,
+   "sha256": "f92a73e2c972379de2966d39b9ffdc5ce5580fab0f3dfeda3cdbff2e1d6e8428"
   },
   {
    "id": "hair/curly_ginger",
    "kind": "hair",
    "file": "hair/curly_ginger.glb",
-   "tris": 9972,
-   "bytes": 246708,
-   "sha256": "ba3d9d8cfb46b9dbfec37a3e4a46ac6659b26a1c18c4a529280392d70f634373"
+   "tris": 13572,
+   "bytes": 333108,
+   "sha256": "b9c33eba4bebf451de885c822075ac2604a41ece6e3362f9f78a228422baf957"
   },
   {
    "id": "head/turban",
@@ -282,6 +282,91 @@
     "gold",
     "pink",
     "tail"
+   ]
+  },
+  {
+   "id": "props/tree_round",
+   "kind": "prop",
+   "file": "props/tree_round.glb",
+   "tris": 4422,
+   "bytes": 118920,
+   "sha256": "0266788675cb49ea790561e998b4cc677f68e260b59612fb6661be20c4c6bccf",
+   "parts": [
+    "trunk",
+    "leaf",
+    "leaf2"
+   ]
+  },
+  {
+   "id": "props/tree_tall",
+   "kind": "prop",
+   "file": "props/tree_tall.glb",
+   "tris": 5430,
+   "bytes": 145128,
+   "sha256": "5f78b5b5836ac1da021ccf26b5bfc1cc5d1e78a4ac419d3a2805f853e3db0819",
+   "parts": [
+    "trunk",
+    "leaf",
+    "leaf2"
+   ]
+  },
+  {
+   "id": "props/bench",
+   "kind": "prop",
+   "file": "props/bench.glb",
+   "tris": 1630,
+   "bytes": 43812,
+   "sha256": "09b5f6231b54353f39b89db2912af67d9b8ed991abc8cf4255f6657cfecbaf17",
+   "parts": [
+    "wood",
+    "iron"
+   ]
+  },
+  {
+   "id": "props/hydrant",
+   "kind": "prop",
+   "file": "props/hydrant.glb",
+   "tris": 1448,
+   "bytes": 42236,
+   "sha256": "11d5e348f27cb40f730027f8bc870d1fb690e858444c0cfb822fd66cb2c00cf2",
+   "parts": [
+    "body",
+    "cap",
+    "dark"
+   ]
+  },
+  {
+   "id": "props/lamp",
+   "kind": "prop",
+   "file": "props/lamp.glb",
+   "tris": 1070,
+   "bytes": 33056,
+   "sha256": "4d3afb2cae2c0a2717d2ce902c4c4eedbbe91ff41d396fe5ab80815945d71180",
+   "parts": [
+    "iron",
+    "glass",
+    "trim"
+   ]
+  },
+  {
+   "id": "buildings/house",
+   "kind": "building",
+   "file": "buildings/house.glb",
+   "tris": 17622,
+   "bytes": 498404,
+   "sha256": "85e5130af9c647ef7d41f98cb123c785a38c8121d5714b79442b29cbdd7c843b",
+   "parts": [
+    "wall",
+    "trim",
+    "roof",
+    "brick",
+    "stone",
+    "door",
+    "glass",
+    "shutter",
+    "wood",
+    "brass",
+    "iron"
    ]
   }
  ]

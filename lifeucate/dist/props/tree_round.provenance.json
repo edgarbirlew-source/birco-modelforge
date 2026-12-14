@@ -1,0 +1,9 @@
+{
+ "id": "props/tree_round",
+ "job": "MF-UCATE-20261213-RIG",
+ "generator": "modelforge-lifeucate-kit 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "sha256": "0266788675cb49ea790561e998b4cc677f68e260b59612fb6661be20c4c6bccf",
+ "tris": 4422
+}

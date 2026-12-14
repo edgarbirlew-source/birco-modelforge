@@ -1,0 +1,9 @@
+{
+ "id": "props/bench",
+ "job": "MF-UCATE-20261213-RIG",
+ "generator": "modelforge-lifeucate-kit 1.0.0",
+ "inputs": [],
+ "paid_services": false,
+ "sha256": "09b5f6231b54353f39b89db2912af67d9b8ed991abc8cf4255f6657cfecbaf17",
+ "tris": 1630
+}
