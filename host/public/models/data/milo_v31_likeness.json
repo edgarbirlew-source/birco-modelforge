@@ -1,0 +1,245 @@
+{
+ "pass_": true,
+ "results": [
+  {
+   "view": "front",
+   "metric": "colour bands",
+   "value": 0.674,
+   "baseline": 0.673,
+   "floor": 0.572,
+   "ok": true
+  },
+  {
+   "view": "front",
+   "metric": "layout",
+   "value": 0.364,
+   "baseline": 0.365,
+   "floor": 0.31,
+   "ok": true
+  },
+  {
+   "view": "front",
+   "metric": "edges",
+   "value": 0.952,
+   "baseline": 0.952,
+   "floor": 0.809,
+   "ok": true
+  },
+  {
+   "view": "front",
+   "metric": "shading contrast",
+   "value": 0.953,
+   "baseline": 0.952,
+   "floor": 0.924,
+   "ok": true
+  },
+  {
+   "view": "front",
+   "metric": "head detail",
+   "value": 0.908,
+   "baseline": 0.904,
+   "floor": 0.877,
+   "ok": true
+  },
+  {
+   "view": "front",
+   "metric": "body detail",
+   "value": 0.744,
+   "baseline": 0.744,
+   "floor": 0.721,
+   "ok": true
+  },
+  {
+   "view": "front",
+   "metric": "face edges",
+   "value": 0.998,
+   "baseline": 0.998,
+   "floor": 0.848,
+   "ok": true
+  },
+  {
+   "view": "front",
+   "metric": "similar to v3",
+   "value": 1.0,
+   "baseline": 1.0,
+   "floor": 0.6,
+   "ok": true
+  },
+  {
+   "view": "three-quarter",
+   "metric": "colour bands",
+   "value": 0.727,
+   "baseline": 0.718,
+   "floor": 0.503,
+   "ok": true
+  },
+  {
+   "view": "three-quarter",
+   "metric": "layout",
+   "value": 0.255,
+   "baseline": 0.254,
+   "floor": 0.178,
+   "ok": true
+  },
+  {
+   "view": "three-quarter",
+   "metric": "edges",
+   "value": 0.885,
+   "baseline": 0.885,
+   "floor": 0.62,
+   "ok": true
+  },
+  {
+   "view": "three-quarter",
+   "metric": "shading contrast",
+   "value": 0.965,
+   "baseline": 0.968,
+   "floor": 0.871,
+   "ok": true
+  },
+  {
+   "view": "three-quarter",
+   "metric": "head detail",
+   "value": 0.962,
+   "baseline": 0.964,
+   "floor": 0.868,
+   "ok": true
+  },
+  {
+   "view": "three-quarter",
+   "metric": "body detail",
+   "value": 0.724,
+   "baseline": 0.736,
+   "floor": 0.663,
+   "ok": true
+  },
+  {
+   "view": "three-quarter",
+   "metric": "face edges",
+   "value": 0.971,
+   "baseline": 0.971,
+   "floor": 0.68,
+   "ok": true
+  },
+  {
+   "view": "three-quarter",
+   "metric": "similar to v3",
+   "value": 0.99,
+   "baseline": 1.0,
+   "floor": 0.6,
+   "ok": true
+  },
+  {
+   "view": "side",
+   "metric": "colour bands",
+   "value": 0.697,
+   "baseline": 0.699,
+   "floor": 0.594,
+   "ok": true
+  },
+  {
+   "view": "side",
+   "metric": "layout",
+   "value": 0.33,
+   "baseline": 0.331,
+   "floor": 0.282,
+   "ok": true
+  },
+  {
+   "view": "side",
+   "metric": "edges",
+   "value": 0.966,
+   "baseline": 0.966,
+   "floor": 0.821,
+   "ok": true
+  },
+  {
+   "view": "side",
+   "metric": "shading contrast",
+   "value": 0.919,
+   "baseline": 0.918,
+   "floor": 0.89,
+   "ok": true
+  },
+  {
+   "view": "side",
+   "metric": "head detail",
+   "value": 0.943,
+   "baseline": 0.943,
+   "floor": 0.914,
+   "ok": true
+  },
+  {
+   "view": "side",
+   "metric": "body detail",
+   "value": 0.828,
+   "baseline": 0.84,
+   "floor": 0.815,
+   "ok": true
+  },
+  {
+   "view": "side",
+   "metric": "similar to v3",
+   "value": 0.997,
+   "baseline": 1.0,
+   "floor": 0.6,
+   "ok": true
+  },
+  {
+   "view": "back",
+   "metric": "colour bands",
+   "value": 0.759,
+   "baseline": 0.759,
+   "floor": 0.532,
+   "ok": true
+  },
+  {
+   "view": "back",
+   "metric": "layout",
+   "value": 0.367,
+   "baseline": 0.373,
+   "floor": 0.261,
+   "ok": true
+  },
+  {
+   "view": "back",
+   "metric": "edges",
+   "value": 0.935,
+   "baseline": 0.96,
+   "floor": 0.672,
+   "ok": true
+  },
+  {
+   "view": "back",
+   "metric": "shading contrast",
+   "value": 0.938,
+   "baseline": 0.938,
+   "floor": 0.844,
+   "ok": true
+  },
+  {
+   "view": "back",
+   "metric": "head detail",
+   "value": 0.868,
+   "baseline": 0.864,
+   "floor": 0.778,
+   "ok": true
+  },
+  {
+   "view": "back",
+   "metric": "body detail",
+   "value": 0.874,
+   "baseline": 0.899,
+   "floor": 0.809,
+   "ok": true
+  },
+  {
+   "view": "back",
+   "metric": "similar to v3",
+   "value": 0.994,
+   "baseline": 1.0,
+   "floor": 0.6,
+   "ok": true
+  }
+ ]
+}

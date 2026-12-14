@@ -1,0 +1,1 @@
+PASS milo_v31.glb {"tris": 8608, "class": "character", "degenerate_share": 0.0, "non_manifold": 0, "tiny_shells": 0, "sharp_share": 0.0067, "boundary_share": 0.0166, "mesh_checked": true}

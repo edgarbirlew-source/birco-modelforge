@@ -4,7 +4,7 @@ usage: gen.py SPEC.json OUTDIR [--skip-gate] [--density-scale S]"""
 import sys, os, json, subprocess, time, argparse
 import numpy as np, cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import loft, paint, rigweights
+import loft, paint, rigweights, transfer
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 G = 4   # gutter texels around every island
 
@@ -32,16 +32,20 @@ def pack(L, W=2048, H=2048):
         m = cells(c.mask(G)); occ[cy:cy + m.shape[0], cx:cx + m.shape[1]] = np.maximum(occ[cy:cy + m.shape[0], cx:cx + m.shape[1]], m); pos[i] = (cx * CELL, cy * CELL); top = max(top, bt * CELL)
     return pos, top, occ.mean()
 
-def build(spec, density_scale=1.0, views=None, layers=None):
+def build(spec, density_scale=1.0, views=None, layers=None, source=None):
     L = loft.build(spec)
     if layers: L = [p for p in L if p.layer in layers]      # outfit swap: any subset of layers over the same base body
     face, skin = paint.make_face(spec, views)
     X = paint.Ctx(spec, face); X.pal['skin'] = np.array(skin, np.float32); X.pal['skin_shade'] = X.pal['skin'] * np.array([0.88, 0.78, 0.74], np.float32)
     L = [c for p in L for c in loft.make_charts(p, p.density * density_scale)]
+    src = transfer.Source(source) if source else None; pal0 = {k: np.array(v, np.float32) for k, v in spec.get('palette0', spec['palette']).items()}; tcfg = spec.get('transfer', {}).get('defaults', {})
     pos, top, fill = pack(L, 2048, 2048); Hh = 2048; print('pack: used height', top, 'cell fill %.2f' % fill)
     atlas = np.zeros((Hh, 2048, 3), np.uint8); atlas[:] = (200, 200, 200)
     for p, (x0, y0) in zip(L, pos):
         T = p.texels(G, ss=2); col = paint.PAINTERS[p.paint](T, X, p)
+        if src is not None and p.paint in tcfg:
+            col, _ = transfer.apply(src, T, X.pal, pal0, tcfg[p.paint], col)
+            col = transfer.unsharp(col, spec.get('transfer', {}).get('sharpen', 0.6))     # resampling the source texture softens it; give the detail back
         col = np.clip(col, 0, 255).astype(np.float32); col = cv2.resize(col, (p.w + 2 * G, p.h + 2 * G), interpolation=cv2.INTER_AREA)
         m = p.mask(G); sub = atlas[y0:y0 + p.h + 2 * G, x0:x0 + p.w + 2 * G]; sub[m] = np.clip(col + 0.5, 0, 255).astype(np.uint8)[m]
         p.org = (x0 + G, y0 + G)
@@ -63,10 +67,11 @@ def export(L, atlas, spec, out):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('spec'); ap.add_argument('out'); ap.add_argument('--skip-gate', action='store_true'); ap.add_argument('--density-scale', type=float, default=1.0)
-    ap.add_argument('--views', default=None); ap.add_argument('--layers', default=None, help='comma list of layers to build, e.g. body,hair,top'); ap.add_argument('--palette', action='append', default=[], help='name=r,g,b override (outfit variant)'); a = ap.parse_args()
+    ap.add_argument('--views', default=None); ap.add_argument('--source', default=None, help='GLB whose painted look is carried into every part (appearance transfer)'); ap.add_argument('--layers', default=None, help='comma list of layers to build, e.g. body,hair,top'); ap.add_argument('--palette', action='append', default=[], help='name=r,g,b override (outfit variant)'); a = ap.parse_args()
     spec = json.load(open(a.spec)); os.makedirs(a.out, exist_ok=True); t0 = time.time()
+    spec['palette0'] = dict(spec['palette'])
     for kv in a.palette: k, v = kv.split('='); spec['palette'][k] = [int(x) for x in v.split(',')]
-    L, atlas, X = build(spec, a.density_scale, a.views, a.layers.split(',') if a.layers else None); cv2.imwrite(os.path.join(a.out, 'atlas.png'), atlas[:, :, ::-1])
+    L, atlas, X = build(spec, a.density_scale, a.views, a.layers.split(',') if a.layers else None, a.source); cv2.imwrite(os.path.join(a.out, 'atlas.png'), atlas[:, :, ::-1])
     export(L, atlas, spec, a.out)
     r = subprocess.run(['node', os.path.join(ROOT, 'lifeucate', 'bake_parts.mjs'), os.path.join(a.out, 'export.json'), os.path.join(a.out, 'atlas.png'), a.out, spec['id']], capture_output=True, text=True, cwd=os.path.join(ROOT, 'lifeucate'))
     print(r.stdout.strip(), r.stderr.strip()[-300:]); print('atlas', atlas.shape, 'parts', len(L), 'sec', round(time.time() - t0, 1))

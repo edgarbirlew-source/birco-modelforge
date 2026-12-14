@@ -48,3 +48,14 @@ Outputs: `gate_report.txt` and `.json`, `silhouette_overlay.png`, `turnaround.jp
 - The gate checks fit against the measured sheet; the stricter model-sheet validator limit (0.93 overlap) is not required here.
 - The bare base body is a plain stand-in: the legs and hips carry a bulky shape sized for the shorts layer.
 - Outfit variants today are palette swaps plus layer subsets; new garments are new `top`, `bottoms`, `shoes` parts in a spec.
+
+## Likeness gate and image-to-3D route (work in progress, Milo v5)
+
+- `tools/charkit/likeness.py CAND.glb BASE.glb SHEET_DIR OUT` renders front, 3/4, side and back of a candidate and of the baseline (v3), and compares both with the approved sheet: colour bands, layout, edges, shading contrast, head and body detail, face edges, similarity to the baseline. The stretch and coverage gate cannot see likeness; this one can. The published v4 passes the structural gate and fails 16 likeness checks.
+- `tools/charkit/hf_trellis.py` runs the free hosted TRELLIS space on one approved view and logs every run in `docs/recon/trellis_hf_runs.jsonl` (cost 0.0). `trellis_finish.py` scales, smooths, skins to lifeucate-rig-v1 and bakes the result into a GLB.
+- `tools/charkit/transfer.py` (gen.py `--source`) carries the painted look of an earlier build into the per-part UV charts.
+- Nothing from this route is listed in Models yet; v3 stays the look, v4 stays as the fallback.
+
+### Atlas patch (Milo v3.1)
+
+`patch_atlas.py IN.glb OUT.glb --report DIR` repairs a published character's atlas without touching mesh, UVs, rig or weights. It (1) fills background-leak texels (near-white, neutral) left by cut-out halos, using row-wise fill on the torso island and inpainting elsewhere, then (2) runs a palette-class filter (green, cream, khaki, skin) per island that removes colour spikes at hood, sleeve and hem seams; changed texels are repainted from the nearest same-class texel. Front-facing texels (normal z at or above 0.45) and anything above the hem line on the torso are never changed, and foot islands are only touched on the back-facing heel band. The output GLB gets the new PNG and a compacted binary. Milo v3.1 is v3 passed through this tool: likeness gate 30 of 30 against v3 and the approved sheet, mesh identical. The result is a modest cleanup; a few waist and hood-sleeve notches remain where arm and torso geometry overlap in the atlas.
