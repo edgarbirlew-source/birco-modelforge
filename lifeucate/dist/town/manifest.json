@@ -1,7 +1,7 @@
 {
  "generator": "modelforge-town-kit 2.0.0",
  "spec": "docs/MODELFORGE-SPEC.md (birco-lifeucate)",
- "commit": "67036090ecf5b50fe491245294d587d5d89f05a6",
+ "commit": "f1458ee2df8c9713eb32bb90cdd5198ba2f9e647",
  "atlas": "atlas/town-atlas.png",
  "textures": [
   "brick",
@@ -18,8 +18,8 @@
    "job": "MF-UCATE-20261213-VEH",
    "file": "pickup.glb",
    "tris": 5776,
-   "bytes": 296656,
-   "sha256": "d2c75f4c7c7624fbe6121472d57b1f71cd19748e5a78dad7b150af04fd0fb488",
+   "bytes": 296648,
+   "sha256": "101f760732de982e05106d69ae8334bbc2c789f5b886ac10c48b9a9f4981047b",
    "extras": {
     "job": "MF-UCATE-20261213-VEH",
     "atlas": "town-atlas-v1",
@@ -36,8 +36,8 @@
    "job": "MF-UCATE-20261213-VEH",
    "file": "hatchback.glb",
    "tris": 5284,
-   "bytes": 279968,
-   "sha256": "a3c624b4432c626233194c389b6acb8e0617a87f2ad2f6b1f99a1db55c3aa524",
+   "bytes": 279960,
+   "sha256": "4f2d8c716ad09d9622e1b227c7389f0789b2f39860cd9304ca49492d817d4a07",
    "extras": {
     "job": "MF-UCATE-20261213-VEH",
     "atlas": "town-atlas-v1",
@@ -54,8 +54,8 @@
    "job": "MF-UCATE-20261213-VEH",
    "file": "van.glb",
    "tris": 5308,
-   "bytes": 282228,
-   "sha256": "8b81e16563ccc7870f89f46da465abf3f052fe345ed84f2b543d0c5fc43712a5",
+   "bytes": 282220,
+   "sha256": "3bfc35ec8708550660d4059e4656a289f3bf8383e4eba1fab81fa2e2b5378d41",
    "extras": {
     "job": "MF-UCATE-20261213-VEH",
     "atlas": "town-atlas-v1",
@@ -72,8 +72,8 @@
    "job": "MF-UCATE-20261213-VEH",
    "file": "bus.glb",
    "tris": 5152,
-   "bytes": 296936,
-   "sha256": "ae552c7435119199cfc4f263b62149869942d1545b073005fc720e247dbee16b",
+   "bytes": 296928,
+   "sha256": "7c71781311243dddbd2c703b2d4ac26ba1e26a1dbfa0c99882971e1a580fb736",
    "extras": {
     "job": "MF-UCATE-20261213-VEH",
     "atlas": "town-atlas-v1",
@@ -89,9 +89,9 @@
    "kind": "vehicle",
    "job": "MF-UCATE-20261213-VEH",
    "file": "foodTruck.glb",
-   "tris": 5828,
-   "bytes": 307604,
-   "sha256": "5906acad6bbc2f0adb37ff48c1362fd6b5db75ae256cdd028c29ccfa88230909",
+   "tris": 5588,
+   "bytes": 305892,
+   "sha256": "cf48d68e30cabe94c5c0a9e2e2ad5a06a7c9aaeed3600bb2ccf9e1088fafb174",
    "extras": {
     "job": "MF-UCATE-20261213-VEH",
     "atlas": "town-atlas-v1",
@@ -108,8 +108,8 @@
    "job": "MF-UCATE-20261213-VEH",
    "file": "bike.glb",
    "tris": 1336,
-   "bytes": 145088,
-   "sha256": "6575aabf3510d2089cc12be6988ca511a0748ac3fa57a176114874c619363f42",
+   "bytes": 145080,
+   "sha256": "0bbfc80fce957bab94dfa233ebea5b25ec001110e3885adf13800223aacf2cfa",
    "extras": {
     "job": "MF-UCATE-20261213-VEH",
     "atlas": "town-atlas-v1",
@@ -125,9 +125,9 @@
    "kind": "building",
    "job": "MF-UCATE-20261213-BLDG",
    "file": "house.glb",
-   "tris": 10998,
-   "bytes": 609452,
-   "sha256": "644ceb8896bd83bb8fa40097345cf666854e60510deb7b18ed34459cee0e629a",
+   "tris": 14690,
+   "bytes": 744068,
+   "sha256": "88e32134843e72561322570e1f6b77655feed5698cd724a8e0520351f7b3a028",
    "extras": {
     "job": "MF-UCATE-20261213-BLDG",
     "atlas": "town-atlas-v1",
@@ -145,8 +145,8 @@
    "job": "MF-UCATE-20261213-BLDG",
    "file": "bakery.glb",
    "tris": 7196,
-   "bytes": 359132,
-   "sha256": "a4876d7950490a37811d51fa2ff55dfda038e8346a367dbd6fc50cc90f11d768",
+   "bytes": 359108,
+   "sha256": "14b5c7f3e60567c293a79db4205243b71a5cf7a1f2129fc31278546f6b8847d6",
    "extras": {
     "job": "MF-UCATE-20261213-BLDG",
     "atlas": "town-atlas-v1",
@@ -163,9 +163,9 @@
    "kind": "building",
    "job": "MF-UCATE-20261213-BLDG",
    "file": "shop.glb",
-   "tris": 7032,
-   "bytes": 330368,
-   "sha256": "8be41c80191e018068f5e62637ce98cc8d93d0ccb3531dd25bdc2d7283db70b2",
+   "tris": 7152,
+   "bytes": 337464,
+   "sha256": "b2ac5c9d0bab15098b24a77a9fa73ec5151230ed04f22ecff6e225f895ef769b",
    "extras": {
     "job": "MF-UCATE-20261213-BLDG",
     "atlas": "town-atlas-v1",
@@ -182,9 +182,9 @@
    "kind": "building",
    "job": "MF-UCATE-20261213-BLDG",
    "file": "shop_teal.glb",
-   "tris": 7032,
-   "bytes": 330376,
-   "sha256": "4ae546128c7eaea68a46e4823c57b110b9499b2ff96f352b867ad79a56e49af9",
+   "tris": 7152,
+   "bytes": 337472,
+   "sha256": "15fdf27bb08c94f5583b6c9e92a58453893c0cc02f3423ab50dc388448113183",
    "extras": {
     "job": "MF-UCATE-20261213-BLDG",
     "atlas": "town-atlas-v1",
@@ -201,9 +201,9 @@
    "kind": "building",
    "job": "MF-UCATE-20261213-BLDG",
    "file": "shop_coral.glb",
-   "tris": 7032,
-   "bytes": 330376,
-   "sha256": "3d3afc18fe20dae6eeea52b0549a661136a3f16f61a016c7cab83d7e973283f9",
+   "tris": 7152,
+   "bytes": 337472,
+   "sha256": "36fc2106a23af4a46a8cdfcb08ee1cf0055b1346f13e7bc4055ce5bf96b737c5",
    "extras": {
     "job": "MF-UCATE-20261213-BLDG",
     "atlas": "town-atlas-v1",
@@ -221,8 +221,8 @@
    "job": "MF-UCATE-20261213-BLDG",
    "file": "tree.glb",
    "tris": 1568,
-   "bytes": 133688,
-   "sha256": "3ebb6f1e3b4910aae4c13fd75b3f361b9c79f253551a080760775f9fdc576b32",
+   "bytes": 133680,
+   "sha256": "36ff1cdfcd3e9df93a33821be7d3b5d477d69581b1e3102f6aed8d3ea3d5639f",
    "extras": {
     "job": "MF-UCATE-20261213-BLDG",
     "atlas": "town-atlas-v1",
@@ -235,8 +235,8 @@
    "job": "MF-UCATE-20261213-BLDG",
    "file": "tree_tall.glb",
    "tris": 1568,
-   "bytes": 133680,
-   "sha256": "1e85d75b2345e3125fbb8fa441d1d6041cef6038f685ca4cec369989560712d1",
+   "bytes": 133672,
+   "sha256": "e1ece48e6e84747611424eaf44fa994d4885f85c2ee1b230841cb3103d076f69",
    "extras": {
     "job": "MF-UCATE-20261213-BLDG",
     "atlas": "town-atlas-v1",
@@ -249,8 +249,8 @@
    "job": "MF-UCATE-20261213-BLDG",
    "file": "hedge.glb",
    "tris": 330,
-   "bytes": 97072,
-   "sha256": "6d41eb31c43aa795a2d4e8c43c322b48c64b2f3fbbb3ad2864a043a33e587072",
+   "bytes": 97064,
+   "sha256": "ca753a40f7e4d6f0d3d88dd79c12ddd469b3a50cdf6cc9533eb119c1e728265c",
    "extras": {
     "job": "MF-UCATE-20261213-BLDG",
     "atlas": "town-atlas-v1"
@@ -262,8 +262,8 @@
    "job": "MF-UCATE-20261213-BLDG",
    "file": "bench.glb",
    "tris": 516,
-   "bytes": 105700,
-   "sha256": "aae39490407aec54d3a07651301932811153029d96c2f544df972e6254c07bad",
+   "bytes": 105692,
+   "sha256": "3be2b0cc60c93d5b58ff55a94e839b7854458de66daa0fabedbe375506db3129",
    "extras": {
     "job": "MF-UCATE-20261213-BLDG",
     "atlas": "town-atlas-v1",
@@ -276,8 +276,8 @@
    "job": "MF-UCATE-20261213-BLDG",
    "file": "hydrant.glb",
    "tris": 408,
-   "bytes": 104984,
-   "sha256": "d565d9fe681bc27c93a870e7576c7db4703e515fde7872f4c40e88da5151b025",
+   "bytes": 104976,
+   "sha256": "7c346e4461298e232da114a171a6007a29a18f846f74ee63e98823e167e29a72",
    "extras": {
     "job": "MF-UCATE-20261213-BLDG",
     "atlas": "town-atlas-v1"
@@ -289,8 +289,8 @@
    "job": "MF-UCATE-20261213-BLDG",
    "file": "lamp.glb",
    "tris": 352,
-   "bytes": 102080,
-   "sha256": "be85a7db49f47158931b54ef5dfeb8015c2036f75ed1804cc43ba5b537489fb8",
+   "bytes": 102072,
+   "sha256": "cde56dbc3573fb4d45ef258809f578dcf1094cfbd735138f58e8421782b5f70f",
    "extras": {
     "job": "MF-UCATE-20261213-BLDG",
     "atlas": "town-atlas-v1",
@@ -303,8 +303,8 @@
    "job": "MF-UCATE-20261213-BLDG",
    "file": "bin.glb",
    "tris": 384,
-   "bytes": 106416,
-   "sha256": "9954694237923c57470fbdea4c7025b0f9f8f5bdfc6b06970b5c46a3ebc43ace",
+   "bytes": 106408,
+   "sha256": "7672cd0894af97312c41f8057ddf85676a8812bdc991b1f028b6c71e4cf22f85",
    "extras": {
     "job": "MF-UCATE-20261213-BLDG",
     "atlas": "town-atlas-v1"
@@ -316,8 +316,8 @@
    "job": "MF-UCATE-20261213-BLDG",
    "file": "mailbox.glb",
    "tris": 444,
-   "bytes": 101324,
-   "sha256": "8319b19db141dd04d10a2e96fd1e13553a32c868e0a8c6acbbb44e80263cd6e5",
+   "bytes": 101316,
+   "sha256": "df5cf239803f04accefff26c4a2c06e157efe5386fc3643347136cb9211e22b5",
    "extras": {
     "job": "MF-UCATE-20261213-BLDG",
     "atlas": "town-atlas-v1"
@@ -329,8 +329,8 @@
    "job": "MF-UCATE-20261213-BLDG",
    "file": "planter.glb",
    "tris": 360,
-   "bytes": 101348,
-   "sha256": "7e56e1cb0854a4f30010f717ef8981ed7c0ef71a7e2774670c51fe998b7aa7c7",
+   "bytes": 101340,
+   "sha256": "1505f709b9e4345da315183ccd89d708a7102d8ee42af720cbdec8bd6ca8575b",
    "extras": {
     "job": "MF-UCATE-20261213-BLDG",
     "atlas": "town-atlas-v1"
