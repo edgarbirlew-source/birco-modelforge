@@ -51,7 +51,8 @@ export function decide(reviews, { sha256, sources = 0, renders = 0 } = {}) {
   const majors = (reviews || []).filter(r => r && !r.error).flatMap(r => (r.problems || []).filter(p => p.severity === 'major')
     .map(p => ({ by: r.by, view: p.view, part: p.part, problem: p.problem, evidence: p.evidence })));
   const incomplete = reasons.length > 0;
-  const status = majors.length ? 'needs correction' : incomplete ? 'review incomplete' : 'passed';
+  const decline = (reviews || []).some(r => !r?.error && r?.verdict === 'fix first' && !r.missing_references?.length);
+  const status = majors.length ? 'needs correction' : incomplete ? 'review incomplete' : decline ? 'needs correction' : 'passed';
   return { status, passed: status === 'passed', majors, reasons };
 }
 

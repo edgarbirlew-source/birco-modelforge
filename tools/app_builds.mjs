@@ -26,6 +26,7 @@ import { mkdir, writeFile, readFile, readdir, cp, stat, mkdtemp, rm } from 'node
 import { existsSync, appendFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
+import { validCharacterPlan } from '../host/character-worker-plan.mjs';
 
 const APP = process.env.MF_APP_URL || 'https://modelforge-web-production.up.railway.app';
 const CAP = +(process.env.GPU_CAP_USD || 100), RESERVE = 0.5; // a build is not started unless $0.50 of the month's cap is left
@@ -119,7 +120,17 @@ async function prepare() {
   for (const b of list) {
     const need = b.type === 'photogrammetry' ? FINE_RESERVE : RESERVE;
     if (spent + need > CAP) { await status(b.id, { status: 'failed', error: `Not started: the GPU builder has used $${spent.toFixed(2)} of its $${CAP} monthly cap. Nothing was charged.` }); continue; }
-    const name = jobName(b), job = gpuJob(b, name), photos = job.images;
+    const name = jobName(b);
+    let job;
+    try {
+      job = gpuJob(b, name);
+      if (b.characterPlan && !validCharacterPlan(b.characterPlan, await readFile(join(WORK, b.id, job.images[0])))) throw new Error('input mismatch');
+    } catch (error) {
+      if (!b.characterPlan) throw error;
+      await status(b.id, { status: 'failed', error: 'The worker input did not match the approved character plan. No GPU was started.' });
+      continue;
+    }
+    const photos = job.images;
     // Photos go only to this run's folder, never to the mf-gen-jobs copy: the repository is public and owners' photos
     // (people, children) must never be committed (AGENTS.md privacy rule, 2026-12-06). The kept copy holds job.json.
     for (const dir of [join(GJ, 'jobs', name), join(RUN, name)]) {
@@ -144,10 +155,14 @@ async function prepare() {
 export function gpuJob(b, name) {
   if (b.type === 'material') return materialJob(b, name);
   if (b.type === 'photogrammetry') return fineJob(b, name);
+  if (b.characterPlan && (!validCharacterPlan(b.characterPlan) || b.photos.length !== 1 ||
+      b.photos[0].n !== 0 || b.photos[0].ext !== 'jpg' || Object.keys(b.views || {}).length)) {
+    throw new Error('Invalid single-character worker plan');
+  }
   const photos = b.photos.map(p => `photo_${p.n}.${p.ext}`), file = n => { const p = b.photos.find(q => q.n === n); return p ? `photo_${p.n}.${p.ext}` : null; };
   const views = {}; for (const [k, n] of Object.entries(b.views || {})) { const f = file(n); if (f && ['front', 'left', 'back', 'right'].includes(k)) views[k] = f; }
   const mv = Object.keys(views).length >= 2, faces = Math.min(+b.faces || 150000, 400000);
-  return { id: name, model: mv ? 'hunyuan3d_2mv' : 'hunyuan3d_2', images: photos, ...(mv ? { views } : {}), device: 'gpu', texture: true, gpu_attempt: 1,
+  return { id: name, model: mv ? 'hunyuan3d_2mv' : 'hunyuan3d_2', images: photos, ...(mv ? { views } : {}), ...(b.characterPlan ? { character_plan: b.characterPlan } : {}), device: 'gpu', texture: true, gpu_attempt: 1,
     gpu_max_faces: faces, ...(faces >= 300000 ? { gpu_octree_resolution: 512 } : {}), seed: 1234,
     source: b.private ? `Private ModelForge capture build ${b.id}; ` + (mv ? `built from the ${Object.keys(views).join(', ')} views together.` : 'the first photo is the input.')
       : `ModelForge app build ${b.id}: owner's instruction "${b.instruction}". Owner-uploaded photos; ` + (mv ? `built from the ${Object.keys(views).join(', ')} views together.` : 'the first is the input.'),
@@ -229,7 +244,10 @@ async function finishOne(b, name, src) {
   const keep = join(GJ, 'jobs', name);
   // a private build keeps only its cost record on the public branch: the model (a person's likeness) goes to the app only
   if (b.private) { await mkdir(join(keep, 'out_gpu'), { recursive: true }); for (const f of ['out_gpu/meta.json', 'gpu_attempts.jsonl']) if (existsSync(join(src, f)) && resolve(src) !== resolve(keep)) await cp(join(src, f), join(keep, f)); }
-  else if (resolve(src) !== resolve(keep)) for (const f of ['out_gpu', 'gpu_attempts.jsonl']) if (existsSync(join(src, f))) await cp(join(src, f), join(keep, f), { recursive: true });
+  else if (resolve(src) !== resolve(keep)) for (const f of ['out_gpu', 'gpu_attempts.jsonl']) if (existsSync(join(src, f))) {
+    // Worker conditioning can contain owner reference pixels. Keep that evidence on the app volume, not in git.
+    await cp(join(src, f), join(keep, f), { recursive: true, filter: path => !b.characterPlan || !/input_seen[^/]*\.png$/.test(path) });
+  }
   let meta = {}; try { meta = JSON.parse(await readFile(join(src, 'out_gpu', 'meta.json'), 'utf8')); } catch {}
   const cost = meta.cost_usd_estimate ?? null;
   if (b.type === 'material') return finishMaterial(b, name, src, meta, cost);
@@ -240,6 +258,10 @@ async function finishOne(b, name, src) {
     await status(b.id, { status: 'failed', cost, error: whyFailed(meta.error) + (cost ? ` (cost about $${cost.toFixed(2)})` : '') });
     return false;
   }
+  if (b.characterPlan && (!validCharacterPlan(b.characterPlan) || meta.character_input_sha256 !== b.characterPlan.sha256)) {
+    await status(b.id, { status: 'failed', cost, error: 'GPU input receipt did not match this build’s approved reference. Candidate not accepted.' });
+    return false;
+  }
   let glb = await readFile(file), scaled = 0, smooth = null;
   // Scan finishing, every Fine build (Edgar 2026-12-08: "This needs to happen every time before the product is complete")
   // and (2026-12-10) checked against the build's own photos: engine/gen3d/scan_finish.py (cameras from the pod's meta)
@@ -248,7 +270,17 @@ async function finishOne(b, name, src) {
   if (meta.scale_by === 'marker') console.log(b.id, 'true size from the printed size sheet', JSON.stringify(meta.capture_mesh?.dims || null));
   else if (b.size?.length_m || b.size?.height_m) { const r = scaleGlb(glb, b.size); if (r) { glb = r.glb; scaled = 1; console.log(b.id, 'scaled by ' + r.by + ' x' + r.scale.toFixed(3), 'size m', r.size.map(v => v.toFixed(2)).join(' x '), r.lying ? 'WARNING: wider than tall' : ''); } }
   if (!b.private) { await mkdir(join(keep, 'out_gpu'), { recursive: true }); await writeFile(join(keep, 'out_gpu', 'app_model.glb'), glb); }
-  await app(`/api/inbox/builds/result?id=${encodeURIComponent(b.id)}&scaled=${scaled}${cost != null ? '&cost=' + cost : ''}${meta.scale_by === 'marker' && meta.capture_mesh?.dims ? '&measured=' + meta.capture_mesh.dims.join(',') : ''}`, { method: 'POST', headers: { 'Content-Type': 'model/gltf-binary' }, body: glb });
+  await app(`/api/inbox/builds/result?id=${encodeURIComponent(b.id)}&scaled=${scaled}${cost != null ? '&cost=' + cost : ''}${meta.scale_by === 'marker' && meta.capture_mesh?.dims ? '&measured=' + meta.capture_mesh.dims.join(',') : ''}`, { method: 'POST', headers: { 'Content-Type': 'model/gltf-binary', ...(b.characterPlan ? {
+    'X-MF-Input-Sha256': meta.character_input_sha256, 'X-MF-Build-Attempt': String(b.attempt || 1)
+  } : {}) }, body: glb });
+  if (b.characterPlan && existsSync(join(src, 'out_gpu', 'input_seen.png'))) {
+    const input = await readFile(join(src, 'out_gpu', 'input_seen.png'));
+    if (createHash('sha256').update(input).digest('hex') === meta.character_seen_sha256) {
+      await app('/api/inbox/builds/file?id=' + encodeURIComponent(b.id) + '&f=gpu_input.png', {
+        method: 'POST', headers: { 'Content-Type': 'image/png', 'X-MF-Build-Attempt': String(b.attempt || 1) }, body: input
+      }).catch(() => console.log(b.id, 'worker conditioning not saved; review remains incomplete'));
+    }
+  }
   console.log(b.id, 'model sent to the app', glb.length, 'bytes', textured(file) ? '(textured)' : '(shape only)');
   if (smooth) await sendSmoothReport(b.id, raw, smooth);
   if (smooth?.previews) await app('/api/inbox/builds/file?id=' + encodeURIComponent(b.id) + '&f=finish_previews.jpg', { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: smooth.previews }).catch(e => console.log(b.id, 'previews not sent:', e.message));

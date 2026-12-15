@@ -150,7 +150,9 @@ export async function reviewModel({ id, title, about, pics, sources = [], sha256
     `${all.length} picture${all.length > 1 ? 's' : ''} attached, in this order: ${all.map((p, i) => `${i + 1}. ${p.label}`).join('; ')}.\n` +
     (sources.length ? 'Compare the renders with the source photos. ' : 'No source photos of the real subject were sent. ') +
     (library ? 'Review the visible quality of this ModelForge library candidate.' : 'Review it for release into the game.');
-  const system = (library ? LIBRARY_SYSTEM : SYSTEM) + (sources.length ? SOURCE_RULES : '') + REVIEWER_CONTEXT;   // docs/AI_OPERATING_GUIDE.md
+  const character = sources.some(p => p.label === 'Original character reference');
+  const characterRules = ' Check the actual GPU conditioning against the original character reference, then check the 3D renders for one intact head-to-toe body, no sheet labels, no repeated heads or limbs, no fragments, and no merged figures. The GPU image is evidence of what the generator saw, not a substitute for the original. Mark fix first unless all evidence is present and consistent.';
+  const system = (library ? LIBRARY_SYSTEM : SYSTEM) + (sources.length ? (character ? characterRules : SOURCE_RULES) : '') + REVIEWER_CONTEXT;   // docs/AI_OPERATING_GUIDE.md
   const names = ['claude', 'gemini', 'openai'];
   const out = await Promise.all(names.map(n => ask[n](user, all, system).then(r => r?.error ? r : strictAnswer(r, r?.by || { claude: 'Claude', gemini: 'Gemini', openai: 'OpenAI' }[n], r?.model))
     .catch(e => ({ by: { claude: 'Claude', gemini: 'Gemini', openai: 'OpenAI' }[n], error: String(e?.status || e?.name || 'error').slice(0, 60) }))));
@@ -182,9 +184,16 @@ export async function recordBuildReview(id, result) {
   const given = (typeof result?.sha256 === 'string' && /^[0-9a-f]{64}$/.test(result.sha256)) ? result.sha256
     : (typeof result?.glb_sha256 === 'string' && /^[0-9a-f]{64}$/.test(result.glb_sha256) ? result.glb_sha256 : null);
   const sha256 = given || job.rigged?.sha256 || job.sha256 || null;
+  if (job.characterWorker && (sha256 !== (job.rigged?.sha256 || job.sha256) || !result.characterEvidence)) return null;
   const stored = publicReview({ ...result, sha256, at: result?.at || new Date().toISOString() });
   if (!stored) return null;
   job.review = stored;
+  if (job.characterWorker) {
+    job.characterWorker.state = stored.passed ? 'review_passed' : stored.status === 'needs correction' ? 'needs_correction' : 'review_incomplete';
+    job.step = stored.passed ? 'The three reviewers passed this model. Open Workbench for your final decision.' :
+      stored.status === 'needs correction' ? 'Needs correction. The reviewers found defects; no GPU retry was started.' :
+      'Review incomplete. ModelForge has not cleared this character.';
+  }
   (job.log ||= []).push({ at: new Date().toISOString(), text: stored.passed
     ? `AI review passed ${stored.ready_votes} of 3`
     : `AI review: ${stored.ready_votes} of 3 ready` });
@@ -238,6 +247,8 @@ export async function handleReleaseReview(req, res, url, opts) {
   if (req.method === 'GET') return sendBuildForReview(res, url, { json, send, buildEdit });
   let b; try { b = JSON.parse(await readBody(req, 30 * 1024 * 1024)); } catch { return json(res, 400, { error: 'Bad request' }); }
   if (b && b.record === true) {
+    const id = jobIdOf(b.id);
+    if (id && (await readJob(id).catch(() => null))?.characterWorker) return json(res, 409, { error: 'Managed character results need worker evidence' });
     if (!b.id || !Array.isArray(b.reviews)) return json(res, 400, { error: 'record needs id and reviews' });
     const saved = await recordBuildReview(b.id, b);
     if (!saved) return json(res, 404, { error: 'Finished build not found' });
@@ -270,8 +281,15 @@ export async function handleReleaseReview(req, res, url, opts) {
     }
   }
   console.log(`release review: ${r.id}, ${r.sources.length} source photo(s), ${r.pics.length} render(s)`);
-  const result = await reviewModel(r, opts.ask);
-  if (missingSources.length) { result.gate.reasons.push('source photos not found: ' + missingSources.join(', ')); if (result.gate.status === 'passed') { result.gate.status = 'review incomplete'; result.gate.passed = false; result.release = false; } }
+  const buildId = jobIdOf(r.id);
+  const build = buildId ? await readJob(buildId).catch(() => null) : null;
+  const scopedSources = build?.characterWorker ? await characterEvidence(build) : null;
+  if (scopedSources && (!r.sha256 || r.sha256 !== (build.rigged?.sha256 || build.sha256))) return json(res, 409, { error: 'Renders do not match the current character file' });
+  if (scopedSources) { r.sources = scopedSources; r.target = 'library'; r.about = [build.instruction, build.purpose, build.kind].filter(Boolean).join('\n'); }
+  if (scopedSources && !scopedSources.length) return json(res, 409, { error: 'Missing original reference or actual GPU input. Review incomplete.' });
+  const result = await reviewModel(r, scopedSources ? protectedCharacterAsk(opts.ask || ASK) : opts.ask);
+  if (scopedSources) result.characterEvidence = true;
+  if (missingSources.length && !scopedSources) { result.gate.reasons.push('source photos not found: ' + missingSources.join(', ')); if (result.gate.status === 'passed') { result.gate.status = 'review incomplete'; result.gate.passed = false; result.release = false; } }
   await removeFlagged(r.id, result);
   if (result.removed) return json(res, 200, result);
   if (r.sha256) { try { await saveGate(r.id, result); } catch (e) { console.log('release review: could not save gate result: ' + String(e?.message || e).slice(0, 200)); } }
@@ -296,6 +314,23 @@ async function removeFlagged(id, result) {
    owner has confirmed the Gemini key is on the paid tier (MF_GEMINI_PAID_TIER=1): on Google's free tier the pictures may be
    used to improve Google's products. Without it the review says Gemini was not sent and the gate stays incomplete.
    Edgar confirmed paid tier 2026-12-10 01:42Z ("Yes it's paid"); the variable is set on Railway modelforge-web. */
+async function characterEvidence(job) {
+  const source = await readFile(join(GEN_DIR, job.id, 'character_reference.jpg')).catch(() => null);
+  const seen = await readFile(join(GEN_DIR, job.id, 'gpu_input.png')).catch(() => null);
+  if (!source?.length || source.length > MAX_BYTES || !seen?.length || seen.length > MAX_BYTES ||
+      createHash('sha256').update(seen).digest('hex') !== job.files?.['gpu_input.png']?.sha256) return [];
+  return [
+    { mime: 'image/jpeg', data: source.toString('base64'), label: 'Original character reference' },
+    { mime: 'image/png', data: seen.toString('base64'), label: 'Actual GPU conditioning after worker preprocessing' }
+  ];
+}
+
+function protectedCharacterAsk(ask) {
+  return process.env.MF_GEMINI_PAID_TIER === '1' ? ask : { ...ask, gemini: async () => ({
+    by: 'Gemini', error: 'Paid-tier privacy setting not confirmed'
+  }) };
+}
+
 export async function handleOwnerReview(req, res, url, { json, buildEdit, ask = ASK }) {
   let b; try { b = JSON.parse(await readBody(req, 30 * 1024 * 1024)); } catch { return json(res, 400, { error: 'Bad request' }); }
   const id = jobIdOf(b?.id); if (!id) return json(res, 400, { error: 'Pick a finished build first.' });
@@ -321,7 +356,10 @@ export async function handleOwnerReview(req, res, url, { json, buildEdit, ask = 
   const askNow = job.private && !paidGemini ? { ...ask, gemini: async () => ({ by: 'Gemini', error: 'not sent: the Gemini key is not confirmed as paid tier (free-tier pictures may be used by Google); set MF_GEMINI_PAID_TIER=1 once checked' }) } : ask;
   const about = [job.instruction, job.purpose, job.kind && `kind: ${job.kind}`, job.type === 'photogrammetry' && 'built by photogrammetry from a phone walk-round capture'].filter(Boolean).join('\n').slice(0, 1500);
   console.log(`owner review: build ${id}, ${sources.length} source photo(s), ${pics.length} render(s)`);
-  const result = await reviewModel({ id: 'job-' + id, title: String(job.name || id).slice(0, 120), about, pics, sources, sha256, target: 'library' }, askNow);
+  const scopedSources = job.characterWorker ? await characterEvidence(job) : null;
+  if (scopedSources && !scopedSources.length) return json(res, 409, { error: 'Missing original reference or actual GPU input. Review incomplete.' });
+  const result = await reviewModel({ id: 'job-' + id, title: String(job.name || id).slice(0, 120), about, pics, sources: scopedSources || sources, sha256, target: 'library' }, scopedSources ? protectedCharacterAsk(askNow) : askNow);
+  if (scopedSources) result.characterEvidence = true;
   await removeFlagged('job-' + id, result);
   if (result.removed) return json(res, 200, { removed: true, error: 'The AI reviewers flagged this build as inappropriate, so it has been removed for everyone. The owner can see the record on the Uploads page.' });
   try { await recordBuildReview('job-' + id, result); } catch (e) { console.log('owner review: could not save on the build: ' + String(e?.message || e).slice(0, 200)); }
