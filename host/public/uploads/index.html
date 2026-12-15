@@ -407,7 +407,9 @@ function setHtml(s, i, newest) {
   const what = [s.counts.photo && `${s.counts.photo} photo${s.counts.photo === 1 ? '' : 's'}`, s.counts.model && `${s.counts.model} 3D model${s.counts.model === 1 ? '' : 's'}`, s.counts.file && `${s.counts.file} other file${s.counts.file === 1 ? '' : 's'}`].filter(Boolean).join(', ');
   const fresh = Date.now() - Date.parse(s.latest) < 864e5;
   const names = new Set(s.items.map(x => x.name)), bl = BUILDS.find(b => (b.uploads || []).some(n => names.has(n)));
-  const bb = !bl ? '' : isActive(bl) ? '<span class="badge">Building…</span>' : bl.status === 'succeeded' ? '<span class="badge ok">Built</span>' : '';
+  // The upload and Recent builds cards describe the same job, not separate clocks.
+  const state = bl && stateOf(bl);
+  const bb = state ? `<span class="badge${state.key === 'ready' ? ' ok' : ''}">${esc(state.label)}</span>` : '';
   return `<details class="set${just ? ' just' : ''}" id="set-${esc(s.id)}" data-set="${esc(s.id)}"${open ? ' open' : ''}><summary>
     <div class="strip">${pics.length ? pics.map(it => `<img loading="lazy" alt="" src="${fileUrl(it)}">`).join('') : `<span>${s.counts.model ? '3D' : 'FILE'}</span>`}</div>
     <div><b>${esc(s.name)}${just ? `<span class="badge">${s.id === LINKED ? 'This set' : 'Just uploaded'}</span>` : newest && fresh ? '<span class="badge">Newest</span>' : ''}${bb}</b>
