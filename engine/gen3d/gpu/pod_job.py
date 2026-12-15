@@ -57,6 +57,21 @@ def sh(cmd, cwd=None):
         raise RuntimeError('command failed (%d): %s' % (p.returncode, cmd))
 
 
+def check_hunyuan_gpu():
+    # Use a child process so the probe does not import Torch before dependencies are pinned.
+    probe = 'import torch; torch.cuda.init(); torch.ones(1, device="cuda").add_(1); torch.cuda.synchronize()'
+    p = subprocess.run([sys.executable, '-c', probe], stdout=subprocess.PIPE,
+                       stderr=subprocess.STDOUT, text=True, timeout=45)
+    if p.returncode == 0:
+        return
+    log(p.stdout[-4000:])
+    # The orchestrator already retries a flagged community machine once. Don't
+    # classify arbitrary import, installation, or compiler failures as hardware.
+    if 'CUDA unknown error' in p.stdout and 'torch._C._cuda_init()' in p.stdout:
+        raise RuntimeError('BAD_GPU_MACHINE: CUDA initialization failed in Hunyuan preflight')
+    raise RuntimeError('Hunyuan CUDA preflight failed; see worker log')
+
+
 def watchdog(limit_s):
     # Second line of defence against cost: the Action deletes the pod, but if it never does, the pod removes itself.
     time.sleep(limit_s)
@@ -105,6 +120,8 @@ def main():
         return
     commit = os.environ.get('HY_COMMIT', 'main')
 
+    status('checking Hunyuan GPU')
+    check_hunyuan_gpu()
     status('installing Hunyuan3D-2')
     sh('git clone https://github.com/Tencent/Hunyuan3D-2 /hy && git -C /hy checkout %s' % commit)
     # same library versions as the CPU runs; newer diffusers needs a newer torch than the pod image has
