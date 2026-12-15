@@ -1,0 +1,42 @@
+{
+ "id": "app_20261215T012053Z-ccab44_a1",
+ "model": "hunyuan3d_2",
+ "images": [
+  "photo_0.png"
+ ],
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 18500,
+ "seed": 1234,
+ "source": "ModelForge app build 20261215T012053Z-ccab44: owner's instruction \"Lifeucate Curly Hair Character test 2\". Owner-uploaded photos; the first is the input.",
+ "app_build": {
+  "id": "20261215T012053Z-ccab44",
+  "name": "Curly Hair Girl",
+  "kind": "character",
+  "purpose": "Lifeucate character test",
+  "instruction": "Lifeucate Curly Hair Character test 2",
+  "size": {
+   "height_m": 1.35,
+   "length_m": null,
+   "basis": "stylised young girl around 9 to 10 years old, typical height about 1.35 m, not measured"
+  },
+  "faces": 18500,
+  "views": null,
+  "attempt": 1,
+  "type": "model",
+  "private": false,
+  "mode": null,
+  "front": null,
+  "material": null,
+  "rig": null,
+  "folder": null,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261215T012053Z-ccab44&n=0"
+   }
+  ]
+ }
+}
