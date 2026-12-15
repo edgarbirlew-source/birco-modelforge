@@ -5,10 +5,11 @@
 // Nothing runs without REPLICATE_API_TOKEN on the service, and nothing runs without the on-screen confirm.
 import { decide } from './review-gate.mjs';
 import { randomBytes } from 'node:crypto';
-import { readFile, writeFile, mkdir, readdir, stat, rename } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, readdir, stat, rename, unlink } from 'node:fs/promises';
 import { createReadStream, createWriteStream } from 'node:fs';
 import { pipeline } from 'node:stream/promises';
 import { join } from 'node:path';
+import { configuredTurnaroundClient, firstTurnaroundCrop, writeTurnaroundJpeg } from './turnaround_preprocessor.mjs';
 
 const GEN_DIR = process.env.MF_GEN_DIR || '/data/gen'; // Railway volume mounted at /data
 const API = process.env.MF_REPLICATE_API || 'https://api.replicate.com/v1'; // override only for the offline test
@@ -160,7 +161,7 @@ async function start(req) {
   if (!token()) { // Rodin stays dormant until REPLICATE_API_TOKEN is set; the GPU builder takes the run
     if (!b.confirm || b.confirm.route !== 'gpu') return [409, { error: 'confirm on screen first', quote: await quote() }];
     const { createFromImages } = await import('./builds.mjs');
-    const [code, out] = await createFromImages({ images: bufs, kind, name: String(b.name || '').trim() ? name : '', prompt });
+    const [code, out] = await createFromImages({ images: bufs, kind, name: String(b.name || '').trim() ? name : '', prompt, privateBuild: b.private === true });
     return [code, { ...out, quote: await quote() }];
   }
   if (!b.confirm || b.confirm.est !== EST) return [409, { error: 'confirm the cost on screen first', quote: await quote() }];
@@ -174,9 +175,29 @@ async function start(req) {
     if (b.confirm.spent !== s) return [409, { error: 'the spend changed since you confirmed; check the new total and confirm again', quote: await quote() }];
     const id = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z') + '-' + randomBytes(3).toString('hex');
     const dir = join(GEN_DIR, id); await mkdir(dir);
-    for (let i = 0; i < bufs.length; i++) await writeFile(join(dir, `input_${i}.jpg`), bufs[i]);
+    let providerImages = bufs;
+    if (kind === 'character' && b.private !== true) {
+      const client = await configuredTurnaroundClient();
+      if (client) {
+        const originals = [];
+        try {
+          for (const [i, buf] of bufs.entries()) {
+            const source = join(dir, `turnaround_source_${i}.jpg`);
+            await writeFile(source, buf, { mode: 0o600, flag: 'wx' }); originals.push(source);
+          }
+          const crop = await firstTurnaroundCrop(id, originals, client);
+          if (crop && await writeTurnaroundJpeg(crop.path, join(dir, 'input_0.jpg')))
+            providerImages = [await readFile(join(dir, 'input_0.jpg'))];
+        } catch {
+          // The original request remains usable if optional preprocessing fails.
+        } finally {
+          await Promise.all(originals.map(path => unlink(path).catch(() => {})));
+        }
+      }
+    }
+    for (let i = 0; i < providerImages.length; i++) await writeFile(join(dir, `input_${i}.jpg`), providerImages[i]);
     const urls = [];
-    for (let i = 0; i < bufs.length; i++) { const fd = new FormData(); fd.append('content', new Blob([bufs[i]], { type: 'image/jpeg' }), `${id}_${i}.jpg`);
+    for (let i = 0; i < providerImages.length; i++) { const fd = new FormData(); fd.append('content', new Blob([providerImages[i]], { type: 'image/jpeg' }), `${id}_${i}.jpg`);
       urls.push((await rep('POST', '/files', fd)).urls.get); }
     const input = { images: urls, tier: 'Gen-2', quality: 'high', material: 'PBR', mesh_mode: KINDS[kind].mesh_mode, geometry_file_format: 'glb', tapose: KINDS[kind].tapose, ...(prompt ? { prompt } : {}) };
     // Ledger first: the run counts against the cap the moment it is sent, even if the server stops right after.
@@ -185,7 +206,7 @@ async function start(req) {
     try { p = await rep('POST', '/models/hyper3d/rodin/predictions', { input }); }
     catch (e) { L.runs.pop(); await writeFile(join(GEN_DIR, 'spend.json'), JSON.stringify(L, null, 1)); throw e; } // not started, not charged
     L.runs[L.runs.length - 1].prediction = p.id; await writeFile(join(GEN_DIR, 'spend.json'), JSON.stringify(L, null, 1));
-    const job = { id, name, kind, prompt, status: p.status || 'starting', prediction: p.id, created: new Date().toISOString(), est: EST, images: bufs.map((_, i) => `/api/gen/file?id=${id}&f=input_${i}.jpg`), input: { ...input, images: bufs.length } };
+    const job = { id, name, kind, prompt, status: p.status || 'starting', prediction: p.id, created: new Date().toISOString(), est: EST, images: providerImages.map((_, i) => `/api/gen/file?id=${id}&f=input_${i}.jpg`), input: { ...input, images: providerImages.length } };
     await saveJob(job);
     return [200, { ok: true, job: publicJob(job), quote: await quote() }];
   } catch (e) { return [502, { error: String(e.message || e).slice(0, 300) }]; }
