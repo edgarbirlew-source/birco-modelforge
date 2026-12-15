@@ -1,0 +1,97 @@
+{
+ "job": {
+  "id": "app_20261215T201411Z-858b23_a1",
+  "model": "hunyuan3d_2",
+  "images": [
+   "photo_0.jpg"
+  ],
+  "character_plan": {
+   "version": 1,
+   "recipe": "single_character",
+   "sha256": "56bd7f48f73bfb37680c658aba267dabb79131df07eafdbcc02a97d23c298ace",
+   "reviewers": [
+    "Claude",
+    "Gemini",
+    "OpenAI"
+   ]
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 80000,
+  "seed": 1234,
+  "source": "ModelForge app build 20261215T201411Z-858b23: owner's instruction \"Make one character using the reference sheet\". Owner-uploaded photos; the first is the input.",
+  "app_build": {
+   "id": "20261215T201411Z-858b23",
+   "name": "Curly-Hair Girl",
+   "kind": "character",
+   "purpose": "Character for the racing game",
+   "instruction": "Make one character using the reference sheet",
+   "size": {
+    "height_m": 1.45,
+    "length_m": null,
+    "basis": "Young girl, reference sheet states height 145 cm, not measured"
+   },
+   "faces": 80000,
+   "views": null,
+   "characterPlan": {
+    "version": 1,
+    "recipe": "single_character",
+    "sha256": "56bd7f48f73bfb37680c658aba267dabb79131df07eafdbcc02a97d23c298ace",
+    "reviewers": [
+     "Claude",
+     "Gemini",
+     "OpenAI"
+    ]
+   },
+   "attempt": 1,
+   "type": "model",
+   "private": false,
+   "mode": null,
+   "front": null,
+   "material": null,
+   "rig": null,
+   "folder": null,
+   "photos": [
+    {
+     "n": 0,
+     "ext": "jpg",
+     "url": "/api/inbox/builds/photo?id=20261215T201411Z-858b23&n=0"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":49.3730984018}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":49.3730984018}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":49.3730984018,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "cb31uc9ey1iobw",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "usd_per_hour": 0.22,
+ "job_uploaded_s": 39.7,
+ "device": "NVIDIA GeForce RTX 3090",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2/hunyuan3d-dit-v2-0",
+ "model_load_s": 155.6,
+ "character_input_sha256": "56bd7f48f73bfb37680c658aba267dabb79131df07eafdbcc02a97d23c298ace",
+ "character_seen_sha256": "b19b7cbb6addb9ec29822bc59d72fa169e3c7435152c6472d76d90b527ad0851",
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 53.7,
+ "steps": 50,
+ "octree_resolution": 384,
+ "mesh": {
+  "vertices": 355266,
+  "faces": 711540,
+  "watertight": true,
+  "components": 3
+ },
+ "reduced_faces": 80000,
+ "texture_s": 1537.7,
+ "texture_from": "the photo",
+ "pod_total_s": 2077.1,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 2132.5,
+ "cost_usd_estimate": 0.1303,
+ "finished_utc": "2026-12-15T21:33:02Z"
+}
