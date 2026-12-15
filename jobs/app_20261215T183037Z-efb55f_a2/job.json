@@ -1,0 +1,62 @@
+{
+ "id": "app_20261215T183037Z-efb55f_a2",
+ "model": "hunyuan3d_2",
+ "images": [
+  "photo_0.jpg"
+ ],
+ "character_plan": {
+  "version": 1,
+  "recipe": "single_character",
+  "sha256": "56bd7f48f73bfb37680c658aba267dabb79131df07eafdbcc02a97d23c298ace",
+  "reviewers": [
+   "Claude",
+   "Gemini",
+   "OpenAI"
+  ]
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 80000,
+ "seed": 1234,
+ "source": "ModelForge app build 20261215T183037Z-efb55f: owner's instruction \"Build one full body character using the attached reference sheet.\". Owner-uploaded photos; the first is the input.",
+ "app_build": {
+  "id": "20261215T183037Z-efb55f",
+  "name": "Curly-Hair Girl",
+  "kind": "character",
+  "purpose": "Full body character for the racing game",
+  "instruction": "Build one full body character using the attached reference sheet.",
+  "size": {
+   "height_m": 1.45,
+   "length_m": null,
+   "basis": "Young girl, reference sheet states height 145 cm, not measured"
+  },
+  "faces": 80000,
+  "views": null,
+  "characterPlan": {
+   "version": 1,
+   "recipe": "single_character",
+   "sha256": "56bd7f48f73bfb37680c658aba267dabb79131df07eafdbcc02a97d23c298ace",
+   "reviewers": [
+    "Claude",
+    "Gemini",
+    "OpenAI"
+   ]
+  },
+  "attempt": 2,
+  "type": "model",
+  "private": false,
+  "mode": null,
+  "front": null,
+  "material": null,
+  "rig": null,
+  "folder": null,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261215T183037Z-efb55f&n=0"
+   }
+  ]
+ }
+}
