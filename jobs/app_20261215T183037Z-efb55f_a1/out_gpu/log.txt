@@ -1,0 +1,11 @@
+[    0.0] STATUS running unpacking job
+[    0.0] STATUS running waiting for job upload
+[   30.0] STATUS running unpacking job
+[   30.0] Traceback (most recent call last):
+  File "/pod_job.py", line 236, in <module>
+    main()
+  File "/pod_job.py", line 128, in main
+    raise RuntimeError('Invalid single-character worker plan')
+RuntimeError: Invalid single-character worker plan
+
+[   30.0] STATUS failed error
