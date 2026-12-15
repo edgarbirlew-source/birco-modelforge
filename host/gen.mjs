@@ -3,6 +3,7 @@
 // screen, and the server starts the Replicate run. The result GLB lands in the model list on /models/.
 // Spend guard: every run is written to the ledger BEFORE it is sent; a run that would pass the cap is refused.
 // Nothing runs without REPLICATE_API_TOKEN on the service, and nothing runs without the on-screen confirm.
+import { historicalIntakeMessage } from './character-worker-plan.mjs';
 import { decide } from './review-gate.mjs';
 import { randomBytes } from 'node:crypto';
 import { readFile, writeFile, mkdir, readdir, stat, rename, unlink } from 'node:fs/promises';
@@ -92,7 +93,7 @@ export function publicReview(r) {
 
 async function readJob(id) { return JSON.parse(await readFile(join(GEN_DIR, id, 'job.json'), 'utf8')); }
 async function saveJob(job) { const p = join(GEN_DIR, job.id, 'job.json'); await writeFile(p + '.tmp', JSON.stringify(job, null, 1)); await rename(p + '.tmp', p); }
-const publicJob = j => ({ id: j.id, name: j.name, kind: j.kind, status: j.status, created: j.created, updated: j.log?.length ? j.log[j.log.length - 1].at : j.created, finished: j.finished || null, error: j.error || null, nogpu: j.nogpu || 0, poll_error: j.poll_error ? String(j.poll_error).slice(0, 200) : null, est: j.est,
+const publicJob = j => ({ id: j.id, name: j.name, kind: j.kind, status: j.status, created: j.created, updated: j.log?.length ? j.log[j.log.length - 1].at : j.created, finished: j.finished || null, error: historicalIntakeMessage(j) || j.error || null, nogpu: j.nogpu || 0, poll_error: j.poll_error ? String(j.poll_error).slice(0, 200) : null, est: j.est,
   images: j.images, model: j.model ? `/api/gen/file?id=${j.id}&f=model.glb` : null, bytes: j.bytes || null,
   // builds started from the Uploads screen (builds.mjs): the owner's own words and the builder's progress
   route: j.route || 'replicate', instruction: j.instruction || null, purpose: j.purpose || null, step: j.step || null, cost: j.cost ?? null, size: j.size || null, engine: j.engine || null, summary: j.summary || null, photo_reason: j.photo_reason || null, understood_by: j.understood_by || null, faces: j.faces || null, views: j.views ? Object.keys(j.views) : null, from_words: !!j.from_words, private: !!j.private, capture: j.capture || null, flip_photos: j.flip_photos || null, coverage: j.coverage || null, mode: j.mode || null, refs: j.refs ? { by: j.refs.by, cost: j.refs.cost } : null, uploads: Array.isArray(j.inputs) ? j.inputs.map(x => x?.upload).filter(x => typeof x === 'string').slice(0, 300) : null, fine: j.type === 'photogrammetry', nogpu: j.nogpu || 0, started: j.started || j.created,
