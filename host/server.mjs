@@ -9,6 +9,7 @@ import { join, normalize, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { handleConnect } from './connect.mjs'; // BIRCO-APPLINK-HUB v1 + BIRCO-ASK v1
 import { handleGen } from './gen.mjs'; // on-screen image to 3D (AI 3D pipeline step 1)
+import { handleProviders } from './providers.mjs'; // funding and stall indicator for RunPod and Replicate
 import { handleCorrections, versionFileFor, libraryIdForPath } from './corrections.mjs';
 import { handleWardrobe } from './wardrobe.mjs'; // closet: dress from a photo or words with ModelForge's AI readers
 import { handleAppearance } from './appearance.mjs';
@@ -363,6 +364,7 @@ const HTTP_SERVER = http.createServer(async (req, res) => {
       const v = await versionFileFor(ROOT, 'generated', (url.searchParams.get('id') || '') + '~parts'); if (v) return serveFile(req, res, path, v);
     }
     if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'bad request' });
+    if (await handleProviders(req, res, url, { json })) return;
     if (await handleGen(req, res, url, { json, security })) return;
     return json(res, 404, { error: 'not found' });
   }
