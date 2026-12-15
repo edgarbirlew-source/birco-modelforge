@@ -187,3 +187,45 @@ test('character intake adds blank margin without importing tightly spaced neighb
   assert.deepEqual([...clean.subarray(0, 3)], [255, 255, 255]);
   assert.deepEqual([...clean.subarray((16 * 132 + 6) * 3, (16 * 132 + 7) * 3)], [0, 170, 0]);
 });
+
+test('transparent hero-sheet isolation removes detached ruler ink, labels and other views', async t => {
+  const { isolateTurnaroundSilhouette } = await import('./turnaround-silhouette.mjs');
+  const { createHash } = await import('node:crypto');
+  const { planCharacter } = await import('./character-worker-plan.mjs');
+  const fixture = await folder(t);
+  const svg = Buffer.from(`<svg width="600" height="900" xmlns="http://www.w3.org/2000/svg">
+    <path fill="#118855" d="M260 60H345V148L360 158V251H345V352H315V250H291V352H261V251H245V158L260 148Z"/>
+    <path fill="#ff0000" d="M238 110H258V117H238Z M171 198H237V284H171Z M215 12H393V40H215Z M19 365H104V400H19Z M87 405H167V608H87Z M240 405H320V608H240Z M411 405H491V608H411Z"/>
+  </svg>`);
+  const path = join(fixture, 'sheet.png');
+  const original = await sharp(svg).png().toBuffer();
+  await sharp(original).toFile(path);
+  const isolated = await isolateTurnaroundSilhouette(path);
+  assert.ok(isolated);
+  const image = await sharp(isolated).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  assert.deepEqual([...image.data.subarray(0, 3)], [255, 255, 255]);
+  let red = 0, green = 0;
+  for (let i = 0; i < image.data.length; i += 3) {
+    const [r, g, b] = image.data.subarray(i, i+3);
+    if (r > 135 && r > g + 35 && r > b + 35) red++;
+    if (g > r + 30 && g > b + 15) green++;
+  }
+  assert.equal(red, 0);
+  assert.ok(green > 15000);
+  const checked = [];
+  const names = { claude: 'Claude', gemini: 'Gemini', openai: 'OpenAI' };
+  const result = await planCharacter({
+    source: original, instruction: 'Single full front view.',
+    makeCandidate: () => ({ bytes: isolated, source: 'crop' }),
+    review(key, _, pics) { checked.push(key); assert.deepEqual(Buffer.from(pics[1].data, 'base64'), isolated);
+      return { by: names[key], verdict: 'ready', problems: [], missing_references: [] }; }
+  });
+  assert.equal(checked.length, 3);
+  assert.equal(result.plan.sha256, createHash('sha256').update(isolated).digest('hex'));
+  const flat = join(fixture, 'flat.jpeg');
+  await sharp(original).flatten({ background: '#ffffff' }).jpeg().toFile(flat);
+  assert.equal(await isolateTurnaroundSilhouette(flat), null);
+  const one = join(fixture, 'single.png');
+  await sharp(original).extract({ left: 245, top: 60, width: 115, height: 292 }).png().toFile(one);
+  assert.equal(await isolateTurnaroundSilhouette(one), null);
+});
