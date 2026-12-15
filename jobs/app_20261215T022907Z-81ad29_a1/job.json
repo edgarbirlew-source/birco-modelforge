@@ -1,0 +1,48 @@
+{
+ "id": "app_20261215T022907Z-81ad29_a1",
+ "model": "hunyuan3d_2",
+ "images": [
+  "photo_0.png",
+  "photo_1.png"
+ ],
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 80000,
+ "seed": 1234,
+ "source": "ModelForge app build 20261215T022907Z-81ad29: owner's instruction \"[CRITICAL PIPELINE INSTRUCTION: SINGLE CHARACTER TURNAROUND - DO NOT DUPLICATE] SUBJECT: This image shows a SINGLE individual character (\"Curly Hair Girl\") viewed from multiple camera angles / turnaround perspectives (Front, 3/4 View, Side, Back). This is NOT a group, NOT a lineup, and NOT multiple people. TASK: Generate ONE single, centered, fully 3D character mesh. - DO NOT duplicate the character. DO NOT generate an array, sequence, or row of multiple bodies. - Output ONLY ONE isolated 3D model in the center of the world origin. - Use the multiple image perspectives to construct a unified, \". Owner-uploaded photos; the first is the input.",
+ "app_build": {
+  "id": "20261215T022907Z-81ad29",
+  "name": "Curly Hair Girl",
+  "kind": "character",
+  "purpose": "Single 3D character model for the racing game, built from a turnaround sheet",
+  "instruction": "[CRITICAL PIPELINE INSTRUCTION: SINGLE CHARACTER TURNAROUND - DO NOT DUPLICATE] SUBJECT: This image shows a SINGLE individual character (\"Curly Hair Girl\") viewed from multiple camera angles / turnaround perspectives (Front, 3/4 View, Side, Back). This is NOT a group, NOT a lineup, and NOT multiple people. TASK: Generate ONE single, centered, fully 3D character mesh. - DO NOT duplicate the character. DO NOT generate an array, sequence, or row of multiple bodies. - Output ONLY ONE isolated 3D model in the center of the world origin. - Use the multiple image perspectives to construct a unified, ",
+  "size": {
+   "height_m": 1.3,
+   "length_m": null,
+   "basis": "typical young girl around 8 to 10 years old, no size given by owner, not measured"
+  },
+  "faces": 80000,
+  "views": null,
+  "attempt": 1,
+  "type": "model",
+  "private": false,
+  "mode": null,
+  "front": null,
+  "material": null,
+  "rig": null,
+  "folder": null,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261215T022907Z-81ad29&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261215T022907Z-81ad29&n=1"
+   }
+  ]
+ }
+}
