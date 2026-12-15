@@ -170,3 +170,20 @@ test('Node falls back to Pillow when sharp cannot be imported', async t => {
   assert.notEqual(output, input);
   assert.deepEqual(dimensions(await sharp(output).metadata()), { width: 132, height: 352 });
 });
+
+test('character intake adds blank margin without importing tightly spaced neighboring ink', async t => {
+  const dir = await folder(t), input = join(dir, 'tight-sheet.png');
+  const before = await sharp({create: {width: 600, height: 400, channels: 3, background: '#00aa00'}})
+    .composite([{ input: {create: {width: 450, height: 400, channels: 3, background: '#ff0000'}}, left: 150, top: 0 }])
+    .png().toFile(input);
+  assert.equal(before.width, 600);
+  const expanded = await preprocessTurnaroundInput('normal_margin', input, client(async () => reply(hit)));
+  const isolated = await preprocessTurnaroundInput('isolated_margin', input, client(async () => reply(hit)), { isolate: true });
+  const raw = async path => sharp(path).removeAlpha().raw().toBuffer();
+  const hasRed = buf => buf.some((r, i) => i % 3 === 0 && r === 255 && buf[i+1] === 0 && buf[i+2] === 0);
+  assert.equal(hasRed(await raw(expanded)), true);
+  const clean = await raw(isolated);
+  assert.equal(hasRed(clean), false);
+  assert.deepEqual([...clean.subarray(0, 3)], [255, 255, 255]);
+  assert.deepEqual([...clean.subarray((16 * 132 + 6) * 3, (16 * 132 + 7) * 3)], [0, 170, 0]);
+});
