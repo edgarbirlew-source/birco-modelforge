@@ -6,7 +6,7 @@ import unittest
 
 from PIL import Image
 
-from turnaround_preprocessor import coordinates, preprocess_turnaround_image
+from turnaround_preprocessor import coordinates, preprocess_turnaround_image, write_crop
 
 
 class FakeVision:
@@ -54,6 +54,17 @@ class CropTests(unittest.TestCase):
         with Image.open(output) as im:
             self.assertEqual(im.size, (132, 352))
             self.assertTrue(all(g > r for r, g, b, a in zip(*[iter(im.tobytes())] * 4)))
+
+    def test_isolation_keeps_margin_off_neighboring_pixels(self):
+        im = Image.new("RGBA", (600, 400), "#00aa00")
+        im.paste("red", (150, 0, 600, 400))
+        out = Path(self.work.name) / "isolated.png"
+        self.assertTrue(write_crop(im, self.box, out, isolate=True))
+        with Image.open(out) as cropped:
+            self.assertEqual(cropped.size, (132, 352))
+            self.assertEqual(cropped.getpixel((0, 0)), (255, 255, 255, 255))
+            self.assertEqual(cropped.getpixel((125, 16)), (0, 170, 0, 255))
+            self.assertNotIn((255, 0, 0, 255), [color for _, color in cropped.getcolors()])
 
     def test_fallback(self):
         for fake in (FakeVision({"is_turnaround": False}), FakeVision(fail=True),

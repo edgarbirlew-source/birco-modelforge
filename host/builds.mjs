@@ -380,7 +380,7 @@ async function prepareCharacter(job, dir, source) {
   const { ASK } = await import('./release-review.mjs');
   const result = await planCharacter({ source: sourceBytes, instruction: job.instruction,
     async makeCandidate({ i, feedback }) {
-      const path = await preprocessTurnaroundInput(job.id + '_plan_' + i, original, vision, { feedback, signal: AbortSignal.timeout(16_000) });
+      const path = await preprocessTurnaroundInput(job.id + '_plan_' + i, original, vision, { feedback, isolate: true, signal: AbortSignal.timeout(16_000) });
       if (path === original) return { bytes: sourceBytes, source: 'original' };
       if (!await writeTurnaroundJpeg(path, candidate)) return null;
       const bytes = await readFile(candidate);
