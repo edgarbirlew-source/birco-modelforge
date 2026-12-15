@@ -5,7 +5,7 @@ A job is a GPU job when job.json has "device": "gpu". Results go to jobs/<id>/ou
 The API key comes only from the RUNPOD_API_KEY secret and is never printed. The pod is deleted in every case.
 Cost is recorded from the pod's own hourly price and its lifetime.
 """
-import base64, io, json, os, secrets, sys, tarfile, time, urllib.request, urllib.error
+import base64, hashlib, io, json, os, secrets, sys, tarfile, time, urllib.request, urllib.error
 
 API = 'https://rest.runpod.io/v1'
 KEY = os.environ.get('RUNPOD_API_KEY', '').strip()   # a pasted secret can carry a newline or spaces
@@ -113,8 +113,29 @@ def pack_raw(d):
 def pack(d):
     # Images are re-encoded as WebP (alpha kept) at most 768 px on the long side; the models condition on ~518 px.
     # This keeps the job small enough to travel in the pod's environment. job.json is rewritten to the new names.
+    with open(os.path.join(d, 'job.json'), 'rb') as source:
+        manifest = source.read()
+    job = json.loads(manifest)
+    plan = job.get('character_plan')
+    if plan is not None:
+        # The three reviewers approved the exact JPEG bytes, not a visually similar WebP.
+        if (not isinstance(plan, dict) or plan.get('version') != 1 or
+                plan.get('recipe') != 'single_character' or
+                plan.get('reviewers') != ['Claude', 'Gemini', 'OpenAI'] or job.get('views') or
+                job.get('model') != 'hunyuan3d_2' or job.get('images') != ['photo_0.jpg']):
+            raise RuntimeError('Invalid single-character worker plan')
+        with open(os.path.join(d, 'photo_0.jpg'), 'rb') as source:
+            approved = source.read()
+        if hashlib.sha256(approved).hexdigest() != plan.get('sha256'):
+            raise RuntimeError('Character reference differs from the approved worker input')
+        b = io.BytesIO()
+        with tarfile.open(fileobj=b, mode='w:gz') as tf:
+            for name, data in (('photo_0.jpg', approved), ('job.json', manifest)):
+                entry = tarfile.TarInfo(name)
+                entry.size = len(data)
+                tf.addfile(entry, io.BytesIO(data))
+        return base64.b64encode(b.getvalue()).decode()
     from PIL import Image, ImageOps
-    job = json.load(open(os.path.join(d, 'job.json')))
     ren = {}
     b = io.BytesIO()
     with tarfile.open(fileobj=b, mode='w:gz') as tf:
