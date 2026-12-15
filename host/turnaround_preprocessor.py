@@ -41,7 +41,7 @@ def load_image(path):
             return ImageOps.exif_transpose(im).convert("RGBA")
 
 
-def coordinates(box, width, height):
+def coordinates(box, width, height, margin=.05):
     if not isinstance(box, dict):
         return None
     values = [box.get(k) for k in ("xmin", "ymin", "xmax", "ymax")]
@@ -53,10 +53,10 @@ def coordinates(box, width, height):
     if w < 16 or h < 32:
         return None
     return (
-        max(0, math.floor(xmin * width / 1000 - w * .05)),
-        max(0, math.floor(ymin * height / 1000 - h * .05)),
-        min(width, math.ceil(xmax * width / 1000 + w * .05)),
-        min(height, math.ceil(ymax * height / 1000 + h * .05)),
+        max(0, math.floor(xmin * width / 1000 - w * margin)),
+        max(0, math.floor(ymin * height / 1000 - h * margin)),
+        min(width, math.ceil(xmax * width / 1000 + w * margin)),
+        min(height, math.ceil(ymax * height / 1000 + h * margin)),
     )
 
 
@@ -71,8 +71,8 @@ def jpeg(im, resize=False):
         return out.getvalue()
 
 
-def write_crop(im, box, output):
-    coords = coordinates(box, im.width, im.height)
+def write_crop(im, box, output, *, isolate=False):
+    coords = coordinates(box, im.width, im.height, margin=0 if isolate else .05)
     if coords is None:
         return False
     output = Path(output)
@@ -80,7 +80,11 @@ def write_crop(im, box, output):
     try:
         with tempfile.NamedTemporaryFile(dir=output.parent, prefix=".turnaround-", delete=False) as stream:
             tmp = Path(stream.name)
-            im.crop(coords).save(stream, format="PNG")
+            cropped = im.crop(coords)
+            if isolate:
+                x, y = math.ceil(cropped.width * .05), math.ceil(cropped.height * .05)
+                cropped = ImageOps.expand(cropped, border=(x, y, x, y), fill="white")
+            cropped.save(stream, format="PNG")
         os.replace(tmp, output)
         return True
     finally:
@@ -122,8 +126,8 @@ def main(argv):
     if len(argv) == 2 and argv[0] in {"preview", "jpeg"}:
         sys.stdout.buffer.write(jpeg(load_image(argv[1]), resize=argv[0] == "preview"))
         return 0
-    if len(argv) == 4 and argv[0] == "crop":
-        if write_crop(load_image(argv[1]), json.loads(argv[2]), argv[3]):
+    if argv[:1] == ["crop"] and (len(argv) == 4 or len(argv) == 5 and argv[4] == "isolate"):
+        if write_crop(load_image(argv[1]), json.loads(argv[2]), argv[3], isolate=len(argv) == 5):
             print("ok")
         return 0
     return 2
