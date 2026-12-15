@@ -20,6 +20,7 @@ import { withStall } from './providers.mjs';
 import { GEN_DIR, ID, readJob, saveJob, publicJob, publicReview } from './gen.mjs';
 import { verifyActionsToken } from './issues.mjs';
 import { uprightPhoto } from './photo-prep.mjs';
+import { isolateTurnaroundSilhouette } from './turnaround-silhouette.mjs';
 import { configuredTurnaroundClient, firstTurnaroundCrop, preprocessTurnaroundInput, writeTurnaroundJpeg } from './turnaround_preprocessor.mjs';
 import { drawReferences, canDraw, REF_COST_PER_VIEW } from './references.mjs';
 import { moderate, blockAndRemove, blockedHash, blockedSession } from './moderation.mjs';
@@ -380,6 +381,13 @@ async function prepareCharacter(job, dir, source) {
   const { ASK } = await import('./release-review.mjs');
   const result = await planCharacter({ source: sourceBytes, instruction: job.instruction,
     async makeCandidate({ i, feedback }) {
+      if (i === 0 && ['png', 'webp'].includes(source.ext)) {
+        const isolated = await isolateTurnaroundSilhouette(source.file);
+        if (isolated?.length && isolated.length <= 4 * 1024 * 1024) {
+          await writeFile(candidate, isolated);
+          return { bytes: isolated, source: 'crop' };
+        }
+      }
       const path = await preprocessTurnaroundInput(job.id + '_plan_' + i, original, vision, { feedback, isolate: true, signal: AbortSignal.timeout(16_000) });
       if (path === original) return { bytes: sourceBytes, source: 'original' };
       if (!await writeTurnaroundJpeg(path, candidate)) return null;
