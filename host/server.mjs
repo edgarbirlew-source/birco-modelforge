@@ -345,6 +345,10 @@ const HTTP_SERVER = http.createServer(async (req, res) => {
       return json(res, 503, { error: 'Candidate review is temporarily unavailable.' });
     }
   }
+  if (path === '/api/providers') { // funding and stall indicator (providers.mjs): signed-in owner only; keys never leave the server
+    if (!authed(req)) return json(res, 401, { error: 'Sign in first.' });
+    if (await handleProviders(req, res, url, { json })) return;
+  }
   if (path === '/api/removed' || path.startsWith('/api/removed/')) { // Delete button (models move to Deleted models; nothing is erased)
     if (!authed(req)) return json(res, 401, { error: 'Sign in to delete or restore models.' });
     if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
@@ -364,7 +368,6 @@ const HTTP_SERVER = http.createServer(async (req, res) => {
       const v = await versionFileFor(ROOT, 'generated', (url.searchParams.get('id') || '') + '~parts'); if (v) return serveFile(req, res, path, v);
     }
     if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'bad request' });
-    if (await handleProviders(req, res, url, { json })) return;
     if (await handleGen(req, res, url, { json, security })) return;
     return json(res, 404, { error: 'not found' });
   }

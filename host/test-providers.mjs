@@ -130,3 +130,25 @@ test('fake mode needs the env var, shows every state without any network call', 
   delete process.env.MF_PROVIDER_FAKE;
   assert.deepEqual(hits, before);
 });
+
+test('through the real server: sign-in required, chips and a stall reason on the build, fake overrides only in fake mode', async () => {
+  const { spawn } = await import('node:child_process'), { mkdirSync, writeFileSync } = await import('node:fs');
+  const gen = join(dir, 'srv'), mins = m => new Date(Date.now() - m * 60000).toISOString(), id = new Date(Date.now() - 20 * 60000).toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '') + '-a1b2c3';
+  mkdirSync(join(gen, id), { recursive: true }); mkdirSync(join(dir, 'up'), { recursive: true });
+  writeFileSync(join(gen, id, 'job.json'), JSON.stringify({ id, name: 'Barn', kind: 'object', status: 'building', route: 'gpu', created: mins(20), started: mins(20), instruction: 'a barn', step: 'GPU pod started', log: [{ at: mins(12), msg: 'x' }], inputs: [] }));
+  const port = 19800 + Math.floor(Math.random() * 90), base = 'http://127.0.0.1:' + port;
+  const env = { ...process.env, PORT: String(port), MF_PASSWORD: 'p', MF_INBOX_KEY: 'k', MF_UPLOAD_DIR: join(dir, 'up'), MF_GEN_DIR: gen, MF_PROVIDER_FAKE: '1' };
+  const child = spawn('node', ['server.mjs'], { env, stdio: 'ignore' });
+  try {
+    for (let i = 0; i < 40; i++) { try { if ((await fetch(base + '/healthz')).ok) break; } catch {} await new Promise(r => setTimeout(r, 250)); }
+    assert.equal((await fetch(base + '/api/providers')).status, 401);
+    const r = await fetch(base + '/login', { method: 'POST', body: 'password=p', headers: { 'content-type': 'application/x-www-form-urlencoded' }, redirect: 'manual' });
+    const cookie = r.headers.get('set-cookie').split(';')[0], H = { cookie };
+    const p = await (await fetch(base + '/api/providers?fake=runpod=out,replicate=low', { headers: H })).json();
+    assert.deepEqual(p.providers.map(x => x.state), ['out_of_credit', 'low_balance']);
+    const b = await (await fetch(base + '/api/builds?fake=runpod=out', { headers: H })).json();
+    assert.equal(b.builds[0].stall.reason, 'RunPod out of credit'); assert.equal(b.builds[0].stall.add_money_url, 'https://console.runpod.io/user/billing');
+    const c = await (await fetch(base + '/api/builds?fake=runpod=ok', { headers: H })).json();
+    assert.match(c.builds[0].stall.reason, /endpoint cold or no workers/);
+  } finally { child.kill(); }
+});
