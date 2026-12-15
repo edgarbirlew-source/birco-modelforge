@@ -68,7 +68,7 @@ jobs:
         working-directory: host
       - run: node test-gen.mjs   # on-screen image to 3D against a fake Replicate API (no paid runs): confirm, cap, ledger, result
         working-directory: host
-      - run: node --test test-turnaround.mjs && python3 test_turnaround_preprocessor.py  # two provider paths with synthetic images only
+      - run: node --test test-phone-upload.mjs test-turnaround.mjs && python3 test_turnaround_preprocessor.py  # two provider paths with synthetic images only
         working-directory: host
       - run: node test-providers.mjs   # funding and stall indicator: RunPod balance and Replicate credit states, thresholds, stall reasons, cache, fake mode, no key in output
         working-directory: host

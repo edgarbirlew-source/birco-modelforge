@@ -89,21 +89,22 @@ button.primary .spin{border-color:rgba(255,255,255,.4);border-top-color:#fff;ver
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const size = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
-let files = [], ticked = new Set(), GPU = null, INSTANT = false;
+let files = [], ticked = new Set(), GPU = null, INSTANT = false, uploadBusy = false;
 const isPhoto = n => /\.(jpe?g|png|webp)$/i.test(n);
 const storeOnly = () => $('store').checked;   // 2026-12-04: reference photos (e.g. note "comet source") are kept with their note and never start a build
 function label() {
   const want = storeOnly() ? '' : $('note').value.trim();
   if (files.length) $('go').textContent = want ? 'Upload and build' : 'Upload';
   else $('go').textContent = ticked.size ? `Build from ${ticked.size} ticked photo${ticked.size > 1 ? 's' : ''}` : want && WORDS ? 'Build from my words' : 'Upload';
-  $('go').disabled = !(files.length || (ticked.size && want) || (want && WORDS));
+  $('go').disabled = uploadBusy || !(files.length || (ticked.size && want) || (want && WORDS));
 }
 $('faces').onchange = () => { $('facesN').hidden = $('faces').value !== 'custom'; if (!$('facesN').hidden) $('facesN').focus(); };
 let planT = null;
 async function plan() {
   const want = storeOnly() ? '' : $('note').value.trim(); label();
+  clearTimeout(planT);
   if (!want) { $('plan').hidden = true; return; }
-  clearTimeout(planT); planT = setTimeout(async () => {
+  planT = setTimeout(async () => {
     try { const r = await (await fetch('/api/builds/read?text=' + encodeURIComponent(want))).json();
       WORDS = !!r.words; label();
       const size = r.size?.height_m ? `, about ${r.size.height_m} m tall` : r.size?.length_m ? `, about ${r.size.length_m} m long (typical size, not measured)` : '';
@@ -132,13 +133,52 @@ $('file').onchange = async e => { files = [...e.target.files]; let heicBad = 0, 
   if (heicOk) $('chosen').textContent += ` · ${heicOk} HEIC photo${heicOk > 1 ? 's' : ''} turned into JPEG.`;
   if (heicBad) $('chosen').innerHTML += ` <b style="color:var(--accent)">${heicBad} photo${heicBad > 1 ? 's are' : ' is'} HEIC, which this browser cannot open, so ${heicBad > 1 ? 'they' : 'it'} cannot be built from. On Samsung: Camera, Settings, Advanced picture options, turn off High efficiency pictures. On iPhone: Settings, Camera, Formats, Most Compatible. Or share the photo as JPEG.</b>`;
   if (files.some(f => /\.(ply|obj|usdz|usdc|gltf)$/i.test(f.name))) $('chosen').innerHTML += ' <b style="color:var(--accent)">This looks like a phone scan: <a href="/scan/" style="color:var(--accent)">import it on the scan page</a> to stand it up, keep its true size and open it in the Workbench.</b>';
-  label(); };
-function put(f, note, onp, set) { return new Promise((ok, bad) => { const x = new XMLHttpRequest(); x.open('POST', '/api/uploads');
-  x.setRequestHeader('X-MF', '1'); if (set) x.setRequestHeader('X-Set', set); x.setRequestHeader('X-Filename', encodeURIComponent(f.name)); x.setRequestHeader('X-Note', encodeURIComponent(note));
-  if (f.type) x.setRequestHeader('Content-Type', f.type);
-  x.upload.onprogress = e => e.lengthComputable && onp(e.loaded / e.total);
-  x.onload = () => { let r = {}; try { r = JSON.parse(x.responseText); } catch {} x.status === 200 ? ok(r) : bad(new Error(r.error || ('error ' + x.status))); };
-  x.onerror = () => bad(new Error('network error')); x.send(f); }); }
+  plan(); };
+function uploadHeader(value, maxBytes) {
+  let safe = '';
+  for (const c of String(value || '')) {
+    const unit = encodeURIComponent(c.length === 1 && /[\uD800-\uDFFF]/.test(c) ? '\uFFFD' : c);
+    if (safe.length + unit.length > maxBytes) break;
+    safe += unit;
+  }
+  return safe;
+}
+function uploadFault(kind, status, bytes) {
+  // Diagnostics only: no filename, note, or file contents.
+  try { fetch('/api/client-log', { method: 'POST', keepalive: true, headers: {
+    'X-MF': '1', 'Content-Type': 'text/plain'
+  }, body: JSON.stringify({ page: '/uploads/', step: 'photo-upload', msg: kind + ' status=' + status + ' bytes=' + bytes }) }).catch(() => {}); } catch {}
+}
+async function put(f, note, onp, set) {
+  let bytes = f;
+  if (typeof f.arrayBuffer === 'function' && f.size <= 12 * 1024 * 1024 && /\.(jpe?g|png|webp)$/i.test(f.name)) {
+    try { bytes = new Blob([await f.arrayBuffer()], { type: f.type }); }
+    catch { uploadFault('source-read', 0, f.size); throw new Error('Chrome could not read the selected photo. Pick the file again. No build was started.'); }
+  }
+  return new Promise((ok, bad) => {
+    const x = new XMLHttpRequest();
+    x.open('POST', '/api/uploads');
+    x.timeout = 120000;
+    x.setRequestHeader('X-MF', '1');
+    if (set) x.setRequestHeader('X-Set', set);
+    x.setRequestHeader('X-Filename', uploadHeader(f.name, 768));
+    if (note) x.setRequestHeader('X-Note', uploadHeader(note, 2048));
+    if (f.type) x.setRequestHeader('Content-Type', f.type);
+    x.upload.onprogress = e => e.lengthComputable && onp(e.loaded / e.total);
+    x.onload = () => {
+      let r = {}; try { r = JSON.parse(x.responseText); } catch {}
+      if (x.status === 200 && r.ok === true && typeof r.name === 'string' && r.name) return ok(r);
+      uploadFault('response', x.status, f.size);
+      if (x.status === 401) return bad(new Error('Sign back in before uploading the photo.'));
+      if (x.status === 200) return bad(new Error('ModelForge did not confirm the upload. No build was started.'));
+      bad(new Error(r.error || ('Photo upload failed (HTTP ' + x.status + ').')));
+    };
+    x.onerror = () => { uploadFault('network', x.status, f.size); bad(new Error('The photo upload lost its connection. No build was started.')); };
+    x.ontimeout = () => { uploadFault('timeout', x.status, f.size); bad(new Error('The photo upload timed out. No build was started.')); };
+    x.onabort = () => bad(new Error('The photo upload was cancelled. No build was started.'));
+    x.send(bytes);
+  });
+}
 async function startBuild(want, names) {
   if (PENDING) { PENDING.text = 'Sending it to the builder…'; renderLive(); }
   const r = await fetch('/api/builds', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-MF': '1' }, body: JSON.stringify({ instruction: want, uploads: names, faces: $('faces').value === 'custom' ? $('facesN').value : $('faces').value }) });
@@ -147,18 +187,21 @@ async function startBuild(want, names) {
   return d.job;
 }
 $('go').onclick = async () => {
+  if (uploadBusy) return;
+  uploadBusy = true;
   $('go').disabled = true; $('msg').style.color = ''; let done = 0; const names = [];
   const note = $('note').value.trim(), want = storeOnly() ? '' : note;
+  const picked = [...files], selected = [...ticked];
   $('go').innerHTML = '<span class="spin"></span>' + (files.length ? 'Uploading…' : 'Starting the build…');   // something happens the moment it is tapped
   if (want) { try { if (window.Notification?.permission === 'default') Notification.requestPermission(); } catch {}   // so the phone can say when it is ready
     PENDING = { name: want.slice(0, 80), text: files.length ? 'Uploading your photos first…' : 'Sending it to the builder…', t: Date.now(), pct: 2 }; renderLive(); $('liveCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   try {
-    if (files.length) { $('bar').hidden = false; const set = 's-' + new Date().toISOString().replace(/[:.]/g, '-') + '-' + Math.random().toString(36).slice(2, 8);
+    if (picked.length) { $('bar').hidden = false; const set = 's-' + new Date().toISOString().replace(/[:.]/g, '-') + '-' + Math.random().toString(36).slice(2, 8);
       JUST = set; sessionStorage.setItem('mf-just-set', set);   // the new set is shown first, opened and outlined
-      for (const [i, f] of files.entries()) { $('msg').textContent = 'Uploading ' + (i + 1) + ' of ' + files.length + ': ' + f.name;
-        const r = await put(f, note, p => { const v = Math.round(((i + p) / files.length) * 100); $('bar').firstChild.style.width = v + '%'; if (PENDING) { PENDING.text = `Uploading photo ${i + 1} of ${files.length} (${v}%)…`; PENDING.pct = Math.max(2, v / 10); renderLive(); } }, set); done++; if (r.name) names.push(r.name); } }
-    else names.push(...ticked);
-    if (want && !names.length && WORDS) {
+      for (const [i, f] of picked.entries()) { $('msg').textContent = 'Uploading ' + (i + 1) + ' of ' + picked.length + ': ' + f.name;
+        const r = await put(f, want ? '' : note, p => { const v = Math.round(((i + p) / picked.length) * 100); $('bar').firstChild.style.width = v + '%'; if (PENDING) { PENDING.text = `Uploading photo ${i + 1} of ${picked.length} (${v}%)…`; PENDING.pct = Math.max(2, v / 10); renderLive(); } }, set); done++; if (r.name) names.push(r.name); } }
+    else names.push(...selected);
+    if (want && !picked.length && !selected.length && !names.length && WORDS) {
       $('msg').textContent = 'Starting the build from your words…';
       const job = await startBuild(want, []);
       $('msg').style.color = 'var(--ok)'; $('msg').textContent = `Build started: ${job.name}. Its progress is in the box just below.`;
@@ -170,6 +213,7 @@ $('go').onclick = async () => {
     else { $('msg').style.color = 'var(--ok)'; $('msg').textContent = 'Uploaded ' + done + ' file' + (done > 1 ? 's' : '') + (storeOnly() && note ? ' with the note "' + note + '" (stored only, no build).' : '. To have ModelForge build from them, tick them below and type what to make.'); }
     files = []; $('file').value = ''; $('chosen').textContent = ''; $('note').value = ''; $('store').checked = false; ticked.clear(); $('plan').hidden = true;
   } catch (e) { $('msg').style.color = 'var(--bad)'; $('msg').textContent = (done ? 'Uploaded ' + done + ' file(s), then stopped: ' : 'Stopped: ') + e.message; }
+  finally { uploadBusy = false; }
   PENDING = null; renderLive();
   $('bar').hidden = true; $('bar').firstChild.style.width = '0'; label(); scrolled = false; load(); loadBuilds(); loadBlocked();
 };
