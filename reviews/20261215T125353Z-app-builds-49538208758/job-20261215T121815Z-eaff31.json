@@ -1,0 +1,374 @@
+{
+ "id": "job-20261215T121815Z-eaff31",
+ "title": "Curly-Hair Girl",
+ "at": "2026-12-15T12:54:21.494Z",
+ "sha256": "72405438fd44732b7a95c94c7af6efbd8a733ee0d87e0816d54036c3bf9166ae",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 1,
+   "looks_like": "Not a single A-posed girl but a broken generation that looks like a 2D turnaround/reference sheet of several partial girl figures (legs only at top, sliced bodies behind white label frames) extruded into a thin flat slab, nowhere near the described character.",
+   "problems": [
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "Whole model",
+     "problem": "Instead of one unified character there are multiple fragmentary figures stacked vertically: a disembodied pair of legs and hips at top, two half-bodies with afro hair in the middle, and two more partial figures at the bottom.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "White frames with text labels",
+     "problem": "White rectangular sheet borders with blurred label text (reference-sheet UI) are baked into the geometry and slice through the figures.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "2. RENDER 2: front",
+     "part": "Entire mesh depth",
+     "problem": "Model is essentially a flat slab; figures are cut in half along a vertical plane with the white board running through them, so there is no full 3D body.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "3. RENDER 3: side left",
+     "part": "Top figure",
+     "problem": "Top figure is only legs and hips with no torso, arms or head; hands from another figure grip the white bar.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "3. RENDER 3: side left",
+     "part": "Middle and lower figures",
+     "problem": "Faces and bodies are hidden or chopped by the frames; no visible friendly face, no A-pose, arms not at 35° outward.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "4. RENDER 4: rear",
+     "part": "Lower figure",
+     "problem": "Lower figure is truncated and fused into the slab; feet float or stack on heads of figures below rather than standing on the ground.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "Texture on frames and seams",
+     "problem": "Skin and hair colour smears and speckles bleed onto white frame edges and cut seams.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "This file is a failed generation: it reconstructs a multi-view reference sheet as a flat, stacked collage of partial figures with the sheet's white frames and labels baked in. There is no single complete girl character in an A-pose standing on the ground. It needs to be regenerated from a single clean character image before it can be used in the racing game."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "unassembled model kit sprue parts of a stylized character",
+   "problems": [
+    {
+     "view": "all renders",
+     "part": "entire model",
+     "problem": "mesh is broken into sprue frame components instead of an assembled unified character in A-pose",
+     "evidence": "character limbs, torso, and head are disconnected and attached to white runners",
+     "severity": "major"
+    },
+    {
+     "view": "renders 1, 2, 4",
+     "part": "lower sections",
+     "problem": "inverted and duplicate torso/head parts on runner frames",
+     "evidence": "upside-down head and body sections mounted to runner structures",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [],
+   "summary": "Model consists of unassembled plastic kit parts on runners rather than a single unified character mesh in neutral A-pose."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A stylized young girl with a large curly afro, but the model is incomplete and has major visible issues.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "Arms and hands",
+     "problem": "Both arms and hands are missing below the shoulders, replaced by a white bar held at the shoulders.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 2: front, as painted",
+     "part": "Arms and hands",
+     "problem": "Both arms and hands are missing below the shoulders, replaced by a white bar held at the shoulders.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3: side left, as painted",
+     "part": "Arms and hands",
+     "problem": "Both arms and hands are missing below the shoulders, replaced by a white bar held at the shoulders.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 4: rear, as painted",
+     "part": "Arms and hands",
+     "problem": "Both arms and hands are missing below the shoulders, replaced by a white bar held at the shoulders.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "Surface quality (legs, torso, arms)",
+     "problem": "Surfaces are visibly faceted and lumpy, not smooth as required for a high-poly subdivision mesh.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 2: front, as painted",
+     "part": "Surface quality (legs, torso, arms)",
+     "problem": "Surfaces are visibly faceted and lumpy, not smooth as required for a high-poly subdivision mesh.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3: side left, as painted",
+     "part": "Surface quality (legs, torso, arms)",
+     "problem": "Surfaces are visibly faceted and lumpy, not smooth as required for a high-poly subdivision mesh.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 4: rear, as painted",
+     "part": "Surface quality (legs, torso, arms)",
+     "problem": "Surfaces are visibly faceted and lumpy, not smooth as required for a high-poly subdivision mesh.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "Hair",
+     "problem": "Hair lacks distinct curl texture and volumetric detail; appears as a simple, lumpy mass.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 2: front, as painted",
+     "part": "Hair",
+     "problem": "Hair lacks distinct curl texture and volumetric detail; appears as a simple, lumpy mass.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3: side left, as painted",
+     "part": "Hair",
+     "problem": "Hair lacks distinct curl texture and volumetric detail; appears as a simple, lumpy mass.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 4: rear, as painted",
+     "part": "Hair",
+     "problem": "Hair lacks distinct curl texture and volumetric detail; appears as a simple, lumpy mass.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 2: front, as painted",
+     "part": "Face",
+     "problem": "Facial features are not clearly visible or detailed; expression and eye detail are missing or indistinct.",
+     "evidence": "none",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [
+    "No source photos of the real subject were provided."
+   ],
+   "summary": "The model is missing both arms and hands, which are replaced by a white bar, making it incomplete for a character asset. Surfaces are lumpy and faceted, not smooth as required for a high-poly mesh. The hair lacks the required curl detail and volume, and the face is not clearly defined. Please address these major issues and provide source photos for accurate review."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "1. RENDER 1: three quarter",
+    "part": "Whole model",
+    "problem": "Instead of one unified character there are multiple fragmentary figures stacked vertically: a disembodied pair of legs and hips at top, two half-bodies with afro hair in the middle, and two more partial figures at the bottom.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "1. RENDER 1: three quarter",
+    "part": "White frames with text labels",
+    "problem": "White rectangular sheet borders with blurred label text (reference-sheet UI) are baked into the geometry and slice through the figures.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "2. RENDER 2: front",
+    "part": "Entire mesh depth",
+    "problem": "Model is essentially a flat slab; figures are cut in half along a vertical plane with the white board running through them, so there is no full 3D body.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "3. RENDER 3: side left",
+    "part": "Top figure",
+    "problem": "Top figure is only legs and hips with no torso, arms or head; hands from another figure grip the white bar.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "3. RENDER 3: side left",
+    "part": "Middle and lower figures",
+    "problem": "Faces and bodies are hidden or chopped by the frames; no visible friendly face, no A-pose, arms not at 35° outward.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "4. RENDER 4: rear",
+    "part": "Lower figure",
+    "problem": "Lower figure is truncated and fused into the slab; feet float or stack on heads of figures below rather than standing on the ground.",
+    "evidence": "none"
+   },
+   {
+    "by": "Gemini",
+    "view": "all renders",
+    "part": "entire model",
+    "problem": "mesh is broken into sprue frame components instead of an assembled unified character in A-pose",
+    "evidence": "character limbs, torso, and head are disconnected and attached to white runners"
+   },
+   {
+    "by": "Gemini",
+    "view": "renders 1, 2, 4",
+    "part": "lower sections",
+    "problem": "inverted and duplicate torso/head parts on runner frames",
+    "evidence": "upside-down head and body sections mounted to runner structures"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "Arms and hands",
+    "problem": "Both arms and hands are missing below the shoulders, replaced by a white bar held at the shoulders.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 2: front, as painted",
+    "part": "Arms and hands",
+    "problem": "Both arms and hands are missing below the shoulders, replaced by a white bar held at the shoulders.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 3: side left, as painted",
+    "part": "Arms and hands",
+    "problem": "Both arms and hands are missing below the shoulders, replaced by a white bar held at the shoulders.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 4: rear, as painted",
+    "part": "Arms and hands",
+    "problem": "Both arms and hands are missing below the shoulders, replaced by a white bar held at the shoulders.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "Surface quality (legs, torso, arms)",
+    "problem": "Surfaces are visibly faceted and lumpy, not smooth as required for a high-poly subdivision mesh.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 2: front, as painted",
+    "part": "Surface quality (legs, torso, arms)",
+    "problem": "Surfaces are visibly faceted and lumpy, not smooth as required for a high-poly subdivision mesh.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 3: side left, as painted",
+    "part": "Surface quality (legs, torso, arms)",
+    "problem": "Surfaces are visibly faceted and lumpy, not smooth as required for a high-poly subdivision mesh.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 4: rear, as painted",
+    "part": "Surface quality (legs, torso, arms)",
+    "problem": "Surfaces are visibly faceted and lumpy, not smooth as required for a high-poly subdivision mesh.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "Hair",
+    "problem": "Hair lacks distinct curl texture and volumetric detail; appears as a simple, lumpy mass.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 2: front, as painted",
+    "part": "Hair",
+    "problem": "Hair lacks distinct curl texture and volumetric detail; appears as a simple, lumpy mass.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 3: side left, as painted",
+    "part": "Hair",
+    "problem": "Hair lacks distinct curl texture and volumetric detail; appears as a simple, lumpy mass.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 4: rear, as painted",
+    "part": "Hair",
+    "problem": "Hair lacks distinct curl texture and volumetric detail; appears as a simple, lumpy mass.",
+    "evidence": "none"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 2: front, as painted",
+    "part": "Face",
+    "problem": "Facial features are not clearly visible or detailed; expression and eye detail are missing or indistinct.",
+    "evidence": "none"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject",
+   "OpenAI: missing reference: No source photos of the real subject were provided."
+  ]
+ },
+ "release": false,
+ "glb_sha256": "72405438fd44732b7a95c94c7af6efbd8a733ee0d87e0816d54036c3bf9166ae",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
