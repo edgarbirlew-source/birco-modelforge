@@ -1,0 +1,214 @@
+{
+ "id": "job-20261215T012053Z-ccab44",
+ "title": "Curly Hair Girl",
+ "at": "2026-12-15T02:22:27.042Z",
+ "sha256": "536a1a3b81eb9d2ae45b8080ae74ee10867b01688e8231c254ff919ddae147aa",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A stylised doll-like girl with a large curly afro, white T-shirt, olive shorts and white sneakers; it reads clearly as the intended character, but the surface and texture quality is rough.",
+   "problems": [
+    {
+     "view": "2. RENDER 2: front, as painted and 4. RENDER 4: rear, as painted",
+     "part": "Whole model texture",
+     "problem": "Dense dark and white pixel speckle noise is spread over the skin, shirt, shorts, hair and shoes. This looks like baked noise or texture artefacts.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "1. RENDER 1: three quarter, as painted (third figure) and 3. RENDER 3: side left",
+     "part": "Right side of T-shirt and shoes",
+     "problem": "Brown and orange blotches are smeared onto the white shirt, and brown stains appear on the white sneakers. This looks like skin or hair colour projected onto the wrong surfaces.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "2. RENDER 2: front, as painted",
+     "part": "Face",
+     "problem": "The face is blurry and faceted, with only smudged shadows for the eyes and no defined mouth. Features are barely readable.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "4. RENDER 4: rear, as painted and 1. RENDER 1: three quarter, as painted",
+     "part": "Hair",
+     "problem": "The hair is heavily faceted and jagged, with sharp triangular shards. Small white and light-coloured fragments show at its edges, especially in the top and side areas.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 2: front, as painted and 4. RENDER 4: rear, as painted",
+     "part": "Hands, legs and shoes",
+     "problem": "The hands are shapeless blobs, and the legs and shoes are lumpy and faceted. The two feet merge into a single slab base at the rear.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 2: front, as painted",
+     "part": "Shirt and shorts seam",
+     "problem": "There is a hard horizontal colour band at the shirt hem and a soft, blurry colour transition at the neck and shoulders.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [
+    "Owner's front photo or concept of the Lifeucate curly-hair character",
+    "Owner's side and rear photos or concept to confirm hair volume, outfit and shoe design",
+    "Close-up of the face to confirm intended eyes, nose and mouth"
+   ],
+   "summary": "The character is recognisable and complete, with no floating parts. However, the texture is covered in speckle noise, has skin and hair colour stains on the white shirt and shoes, and the face is too blurry to read. Clean up the texture bake and sharpen the face before library use, and please send reference photos so the shape can be checked."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "Low-poly stylized girl character with afro hair, duplicated across multiple instances.",
+   "problems": [
+    {
+     "view": "entire model",
+     "part": "scene layout",
+     "problem": "Asset contains six duplicate character instances arranged in a line instead of a single centered model.",
+     "evidence": "Renders 1 and 3 show multiple identical characters placed consecutively along the ground plane.",
+     "severity": "major"
+    },
+    {
+     "view": "front and rear",
+     "part": "textures",
+     "problem": "Severe stippling and noise artifacts across clothing, skin, and hair.",
+     "evidence": "Renders 2 and 4 show dense black and white speckling covering the body and head surfaces.",
+     "severity": "major"
+    },
+    {
+     "view": "front",
+     "part": "face",
+     "problem": "Facial features are smudged and poorly defined.",
+     "evidence": "Eyes and brows appear as blurry texture smears across faceted low-poly geometry in Render 2.",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [
+    "Original character concept art or turnaround reference sheet"
+   ],
+   "summary": "Model file contains multiple duplicate figures in a row with noisy textures and unresolved facial features."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A stylized, low-poly girl character with curly hair, wearing a white shirt, green skirt, and white shoes.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "Face and body",
+     "problem": "Surface appears heavily speckled and noisy, likely due to texture or material issues, which reduces clarity and quality.",
+     "evidence": "all renders",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 2: front, as painted",
+     "part": "Face",
+     "problem": "Facial features are indistinct and blurred, making the expression and character identity unclear.",
+     "evidence": "all renders",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "Shoes",
+     "problem": "Shoes have visible color bleeding and lack clear separation from the ground, making them look unfinished.",
+     "evidence": "all renders",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [
+    "No source photos of the real subject were provided."
+   ],
+   "summary": "The model has a strong stylized shape and reads as a curly-haired girl, but the textures are extremely noisy and the facial features are not clear. This makes the character's identity and appeal difficult to read. Please address the texture noise and clarify the face for better quality. Source photos are also required for a full review."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "2. RENDER 2: front, as painted and 4. RENDER 4: rear, as painted",
+    "part": "Whole model texture",
+    "problem": "Dense dark and white pixel speckle noise is spread over the skin, shirt, shorts, hair and shoes. This looks like baked noise or texture artefacts.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "1. RENDER 1: three quarter, as painted (third figure) and 3. RENDER 3: side left",
+    "part": "Right side of T-shirt and shoes",
+    "problem": "Brown and orange blotches are smeared onto the white shirt, and brown stains appear on the white sneakers. This looks like skin or hair colour projected onto the wrong surfaces.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "2. RENDER 2: front, as painted",
+    "part": "Face",
+    "problem": "The face is blurry and faceted, with only smudged shadows for the eyes and no defined mouth. Features are barely readable.",
+    "evidence": "none"
+   },
+   {
+    "by": "Gemini",
+    "view": "entire model",
+    "part": "scene layout",
+    "problem": "Asset contains six duplicate character instances arranged in a line instead of a single centered model.",
+    "evidence": "Renders 1 and 3 show multiple identical characters placed consecutively along the ground plane."
+   },
+   {
+    "by": "Gemini",
+    "view": "front and rear",
+    "part": "textures",
+    "problem": "Severe stippling and noise artifacts across clothing, skin, and hair.",
+    "evidence": "Renders 2 and 4 show dense black and white speckling covering the body and head surfaces."
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "Face and body",
+    "problem": "Surface appears heavily speckled and noisy, likely due to texture or material issues, which reduces clarity and quality.",
+    "evidence": "all renders"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 2: front, as painted",
+    "part": "Face",
+    "problem": "Facial features are indistinct and blurred, making the expression and character identity unclear.",
+    "evidence": "all renders"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject",
+   "Anthropic: missing reference: Owner's front photo or concept of the Lifeucate curly-hair character; Owner's side and rear photos or concept to confirm hair volume, outfit and shoe design; Close-up of the face to confirm intended eyes, nose and mouth",
+   "Gemini: missing reference: Original character concept art or turnaround reference sheet",
+   "OpenAI: missing reference: No source photos of the real subject were provided."
+  ]
+ },
+ "release": false,
+ "glb_sha256": "536a1a3b81eb9d2ae45b8080ae74ee10867b01688e8231c254ff919ddae147aa",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
