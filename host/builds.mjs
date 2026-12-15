@@ -19,6 +19,7 @@ import { withStall } from './providers.mjs';
 import { GEN_DIR, ID, readJob, saveJob, publicJob, publicReview } from './gen.mjs';
 import { verifyActionsToken } from './issues.mjs';
 import { uprightPhoto } from './photo-prep.mjs';
+import { configuredTurnaroundClient, firstTurnaroundCrop } from './turnaround_preprocessor.mjs';
 import { drawReferences, canDraw, REF_COST_PER_VIEW } from './references.mjs';
 import { moderate, blockAndRemove, blockedHash, blockedSession } from './moderation.mjs';
 
@@ -233,7 +234,7 @@ export function pickViews(per) {
   return Object.keys(v).length >= 2 ? v : null;
 }
 const padBox = b => { const w = b[2] - b[0], h = b[3] - b[1], m = 0.08; return [b[0] - w * m, b[1] - h * m, b[2] + w * m, b[3] + h * m]; };
-async function intake(id, dir, instruction, use, { from, labels, privateBuild } = {}) {
+async function intake(id, dir, instruction, use, { from, labels, privateBuild, kindHint } = {}) {
   const src = [];
   for (const [i, p] of use.entries()) {
     const up = await uprightPhoto(await readFile(p.file), PHOTO_SIDE).catch(() => ({ changed: false }));
@@ -247,6 +248,26 @@ async function intake(id, dir, instruction, use, { from, labels, privateBuild } 
   // where the phone was better than a guess from the picture.
   const r = await understand(instruction, src);
   if (r.content_concern) await refuse(id, use.map(p => p.name), 'Claude, reading the photos');
+  if (!privateBuild && from !== 'drawn' && (kindHint || r.kind) === 'character') {
+    const client = await configuredTurnaroundClient();
+    const cropped = await firstTurnaroundCrop(id, src.map(p => p.file), client);
+    if (cropped) {
+      const front = join(dir, 'input_0.png');
+      try {
+        await copyFile(cropped.path, front);
+        await Promise.all(src.map(p => unlink(p.file).catch(() => {})));
+        const p = src[cropped.index];
+        return {
+          r, inputs: [{ n: 0, ext: 'png', view: 'front',
+            ...(p.name ? { upload: p.name } : {}), ...(from ? { from } : {}) }],
+          images: [`/api/gen/file?id=${id}&f=input_0.png`], views: null
+        };
+      } catch {
+        await unlink(front).catch(() => {});
+        // If staging the crop fails, continue through normal intake.
+      }
+    }
+  }
   if (privateBuild) r.best_photo = 0;   // the Capture page put the front view first; keep the compass order
   const per = (!privateBuild && r.photos) || src.map((_, i) => ({ view: labels?.[i] || 'other', whole: true, box: null })); // drawn views keep the view they were drawn as
   const order = [r.best_photo > 0 ? r.best_photo : 0, ...src.map((_, i) => i).filter(i => i !== (r.best_photo > 0 ? r.best_photo : 0))];
@@ -313,7 +334,7 @@ async function createBuildChecked({ instruction, uploads, faces, category, rig, 
   const use = photos.slice(0, MAX_PHOTOS);
   const id = newId(), dir = join(GEN_DIR, id); await mkdir(dir, { recursive: true });
   const lab = Array.isArray(labels) && labels.length ? labels.slice(0, use.length).map(v => LABELS.includes(v) ? v : 'other') : null;
-  const { r, inputs, images, views } = await intake(id, dir, instruction, use, { labels: lab, privateBuild: !!privateBuild });
+  const { r, inputs, images, views } = await intake(id, dir, instruction, use, { labels: lab, privateBuild: !!(privateBuild || capture) });
   const started = await dispatch();
   const job = { id, route: 'gpu', engine: 'Hunyuan3D-2 on the ModelForge GPU', name: r.name, kind: r.kind, purpose: r.purpose, instruction: r.instruction, size: r.size,
     ...(privateBuild ? { private: true } : {}),
@@ -458,19 +479,20 @@ async function wordsJob(job) {
 /* The Models page "Make a 3D model" card (2026-11-28): with no Replicate key its pictures go to the GPU builder too.
    Claude (or the word reader) reads the name and description and picks the clearest picture, which the builder uses. */
 const KIND_OF = { character: 'character', vehicle: 'vehicle', object: 'object' };
-export async function createFromImages({ images, kind, name, prompt }) {
-  try { return await createFromImagesChecked({ images, kind, name, prompt }); }
+export async function createFromImages({ images, kind, name, prompt, privateBuild = false }) {
+  try { return await createFromImagesChecked({ images, kind, name, prompt, privateBuild }); }
   catch (e) { if (e?.code === 'blocked') return [422, { error: BLOCKED_MSG, blocked: true }]; throw e; }
 }
-async function createFromImagesChecked({ images, kind, name, prompt }) {
+async function createFromImagesChecked({ images, kind, name, prompt, privateBuild }) {
   const id = newId(), dir = join(GEN_DIR, id); await mkdir(dir, { recursive: true });
   const tmp = []; for (const [i, b] of images.slice(0, MAX_PHOTOS).entries()) { const f = join(dir, `pick_${i}.jpg`); await writeFile(f, b); tmp.push({ file: f, ext: 'jpg' }); }
   const words = [name, prompt].filter(Boolean).join(': ') || 'a ' + kind;
-  const { r, inputs, images: urls, views } = await intake(id, dir, /^\s*(make|build|create)\b/i.test(words) ? words : 'make ' + words, tmp, { from: 'models-page' });
+  const { r, inputs, images: urls, views } = await intake(id, dir, /^\s*(make|build|create)\b/i.test(words) ? words : 'make ' + words, tmp, { from: 'models-page', kindHint: kind, privateBuild });
   for (const t of tmp) await unlink(t.file).catch(() => {});
   const started = await dispatch();
   const job = { id, route: 'gpu', engine: 'Hunyuan3D-2 on the ModelForge GPU', name: (name || r.name).slice(0, 60), kind: KIND_OF[kind] || r.kind, purpose: r.purpose, instruction: prompt || r.instruction,
     size: r.size, understood_by: r.by, summary: r.summary || null, photo_reason: r.photo_reason || null, prompt, views,
+    ...(privateBuild ? { private: true } : {}),
     status: 'queued', step: nextRunNote(started), created: now(), attempt: 1, images: urls, inputs,
     log: [{ at: now(), text: 'Queued from the Models page' + (started ? '; builder started' : '') }] };
   await saveJob(job);
@@ -500,7 +522,7 @@ export async function rebuildFrom(genId, { instruction, brief }) {
   const words = String(instruction || '').replace(/\s+/g, ' ').trim().slice(0, 300);
   // the photos are read again (upright, views, size), so a rebuild of an older model gets the multi-view build too
   const old_files = files.map(n => ({ file: join(GEN_DIR, genId, n), ext: n.split('.').pop() }));
-  const { r, inputs, images, views } = await intake(id, dir, `make ${old.name || 'the model'}: ${old.instruction || ''}. ${words}`.slice(0, 600), old_files, { from: genId });
+  const { r, inputs, images, views } = await intake(id, dir, `make ${old.name || 'the model'}: ${old.instruction || ''}. ${words}`.slice(0, 600), old_files, { from: genId, kindHint: old.kind });
   const started = await dispatch();
   const job = { id, route: 'gpu', engine: 'Hunyuan3D-2 on the ModelForge GPU', name: String(old.name || 'Model').slice(0, 50) + ' (rebuilt)', kind: old.kind || 'object', purpose: old.purpose || '',
     instruction: words, size: r.by === 'Claude' && r.size ? r.size : old.size || null, views, understood_by: 'Claude', summary: String(brief || '').slice(0, 300) || null, rebuild_of: genId, faces: facesOf(null, instruction) || 300000, folder: old.folder || null, rig: old.rig || null,
