@@ -1,0 +1,279 @@
+{
+ "id": "job-20261215T183037Z-efb55f",
+ "title": "Curly-Hair Girl",
+ "at": "2026-12-15T20:38:20.880Z",
+ "sha256": "3d64abd969b9a49d47f0b27cab010e3fb8a2b91c3b4f58e7188fcfbdee1d017e",
+ "inputs": {
+  "sources": [
+   "SOURCE PHOTO 1: Original character reference",
+   "SOURCE PHOTO 2: Actual GPU conditioning after worker preprocessing"
+  ],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A single intact, cartoon-style girl with a large curly afro, a cream tank top and olive shorts; it broadly matches the reference, but it has texture and seam defects on the face and hair, the wrong eye colour, and hair that swallows the face in profile.",
+   "problems": [
+    {
+     "view": "Renders 1-4 (as labelled)",
+     "part": "View set / labels",
+     "problem": "The render labels do not match the content. Render 2 'front' is a side profile, render 3 'side left' is the front view, and render 4 'rear' is the opposite side profile. No back view of the model was supplied.",
+     "evidence": "Source photo 1 'Back 180'",
+     "severity": "major"
+    },
+    {
+     "view": "Render 3 (labelled side left, actually front) and Render 1 three-quarter",
+     "part": "Eyes",
+     "problem": "The irises are rendered grey-blue. The reference clearly shows warm brown eyes.",
+     "evidence": "Source photo 1 'Front 0' and Source photo 2",
+     "severity": "major"
+    },
+    {
+     "view": "Render 3 (front) and Render 1 three-quarter",
+     "part": "Chin / neck seam",
+     "problem": "A pale whitish-grey band runs along the underside of the jaw and chin, and the chin edge looks cut off. This is a texture and geometry seam between the head and neck.",
+     "evidence": "Source photo 1 'Front 0'",
+     "severity": "major"
+    },
+    {
+     "view": "Renders 1-4",
+     "part": "Hair",
+     "problem": "Orange skin-coloured specks and small holes are scattered through the hair volume, especially on its lower edges and sides. The surface is also lumpy and blobby rather than reading as defined curls.",
+     "evidence": "Source photo 1 'Back-right 135', 'Back 180'",
+     "severity": "major"
+    },
+    {
+     "view": "Render 2 (labelled front, actually right profile)",
+     "part": "Hair vs face in profile",
+     "problem": "The hair mass wraps forward over the cheek and most of the face, so only the nose and lips poke out. In the reference profile, the whole face and ear sit clearly in front of the hair.",
+     "evidence": "Source photo 1 'Right 90' and 'Left 270'",
+     "severity": "major"
+    },
+    {
+     "view": "Render 1 three-quarter",
+     "part": "Face",
+     "problem": "The face looks smeared and asymmetric from the three-quarter angle. The nose and mouth texture are distorted compared with the clean reference face.",
+     "evidence": "Source photo 1 'Front-right 45'",
+     "severity": "minor"
+    },
+    {
+     "view": "Render 3 (front) and Render 1",
+     "part": "Ears / earrings / hearing aid",
+     "problem": "The gold hoop earrings and the light-blue ear device are reduced to pinkish-white smudges and are not readable as distinct shapes.",
+     "evidence": "Source photo 1 'Front 0'",
+     "severity": "minor"
+    },
+    {
+     "view": "Render 1 three-quarter",
+     "part": "Shorts, left hip",
+     "problem": "A lighter brownish blotch appears on the olive shorts at the hip, which looks like texture bleed.",
+     "evidence": "Source photo 1 'Front-right 45'",
+     "severity": "minor"
+    },
+    {
+     "view": "Renders 1 and 3",
+     "part": "Hands",
+     "problem": "The fingers are fused into mitten-like blobs with ragged, splayed tips.",
+     "evidence": "Source photo 1 'Front 0'",
+     "severity": "minor"
+    },
+    {
+     "view": "Renders 1-4",
+     "part": "Tank top",
+     "problem": "The top shows visibly faceted, patchy shading.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [
+    "A true rear (back 180) render of the model: the render labelled 'rear' (render 4) is actually a right-side profile, so the back of the hair, back, and calves cannot be checked against source photo 1 '"
+   ],
+   "summary": "The model is one complete, correctly proportioned figure with no sheet labels, duplicated limbs or loose fragments. However, it has blue eyes instead of brown, a pale seam under the chin, skin specks showing through the hair, and side-profile hair that hides the face. The render set is also mislabelled and has no back view, so the back cannot be verified; fix the textures and hair, then supply correct front, side and rear renders."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Stylized girl character with voluminous curly hair",
+   "problems": [
+    {
+     "view": "front",
+     "part": "chin and neck",
+     "problem": "White texture and mesh artifact along jawline",
+     "evidence": "Visible white outline bridging chin and neck",
+     "severity": "major"
+    },
+    {
+     "view": "all",
+     "part": "hands",
+     "problem": "Poor finger separation",
+     "evidence": "Fingers appear fused and blocky",
+     "severity": "minor"
+    },
+    {
+     "view": "side",
+     "part": "ears",
+     "problem": "Hearing aid accessory lacks definition",
+     "evidence": "Ear accessories appear blurred and distorted",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "Model captures the general proportions but displays noticeable artifacts under the chin, unresolved hand topology, and loss of accessory detail."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "This is a stylized 3D model of a curly-haired girl, matching the intended reference in overall pose and outfit, but with significant loss of facial detail and paint quality.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "Face (eyes, mouth, nose, eyebrows)",
+     "problem": "Facial features are overly simplified and lack the expressiveness, detail, and clarity of the reference; eyes are especially flat and lack the defined iris and sclera separation.",
+     "evidence": "SOURCE PHOTO 1: Original character reference",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "Skin and clothing paint",
+     "problem": "Painted textures are blotchy and lack the smooth, clean look of the reference; color transitions are rough and shading is inconsistent.",
+     "evidence": "SOURCE PHOTO 1: Original character reference",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "Earrings and hearing aid",
+     "problem": "Earrings and hearing aid are missing or not clearly visible, which are distinctive features in the reference.",
+     "evidence": "SOURCE PHOTO 1: Original character reference",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 2: front, as painted",
+     "part": "Hair",
+     "problem": "Hair shape is generally correct but lacks the tight, well-defined curls and volume of the reference, appearing more lumpy and less stylized.",
+     "evidence": "SOURCE PHOTO 1: Original character reference",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3: side left, as painted",
+     "part": "Profile (nose, lips, ear)",
+     "problem": "Profile features are not as pronounced or accurate as in the reference, especially the nose and lips, which lose their stylized shape.",
+     "evidence": "SOURCE PHOTO 1: Original character reference",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model captures the basic proportions and pose of the reference character, but key details are missing or poorly represented. Facial features, hair, and accessories need significant improvement for a closer match. Please refine the face, hair, and add the missing earrings and hearing aid for a higher quality result."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "Renders 1-4 (as labelled)",
+    "part": "View set / labels",
+    "problem": "The render labels do not match the content. Render 2 'front' is a side profile, render 3 'side left' is the front view, and render 4 'rear' is the opposite side profile. No back view of the model was supplied.",
+    "evidence": "Source photo 1 'Back 180'"
+   },
+   {
+    "by": "Claude",
+    "view": "Render 3 (labelled side left, actually front) and Render 1 three-quarter",
+    "part": "Eyes",
+    "problem": "The irises are rendered grey-blue. The reference clearly shows warm brown eyes.",
+    "evidence": "Source photo 1 'Front 0' and Source photo 2"
+   },
+   {
+    "by": "Claude",
+    "view": "Render 3 (front) and Render 1 three-quarter",
+    "part": "Chin / neck seam",
+    "problem": "A pale whitish-grey band runs along the underside of the jaw and chin, and the chin edge looks cut off. This is a texture and geometry seam between the head and neck.",
+    "evidence": "Source photo 1 'Front 0'"
+   },
+   {
+    "by": "Claude",
+    "view": "Renders 1-4",
+    "part": "Hair",
+    "problem": "Orange skin-coloured specks and small holes are scattered through the hair volume, especially on its lower edges and sides. The surface is also lumpy and blobby rather than reading as defined curls.",
+    "evidence": "Source photo 1 'Back-right 135', 'Back 180'"
+   },
+   {
+    "by": "Claude",
+    "view": "Render 2 (labelled front, actually right profile)",
+    "part": "Hair vs face in profile",
+    "problem": "The hair mass wraps forward over the cheek and most of the face, so only the nose and lips poke out. In the reference profile, the whole face and ear sit clearly in front of the hair.",
+    "evidence": "Source photo 1 'Right 90' and 'Left 270'"
+   },
+   {
+    "by": "Gemini",
+    "view": "front",
+    "part": "chin and neck",
+    "problem": "White texture and mesh artifact along jawline",
+    "evidence": "Visible white outline bridging chin and neck"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "Face (eyes, mouth, nose, eyebrows)",
+    "problem": "Facial features are overly simplified and lack the expressiveness, detail, and clarity of the reference; eyes are especially flat and lack the defined iris and sclera separation.",
+    "evidence": "SOURCE PHOTO 1: Original character reference"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "Skin and clothing paint",
+    "problem": "Painted textures are blotchy and lack the smooth, clean look of the reference; color transitions are rough and shading is inconsistent.",
+    "evidence": "SOURCE PHOTO 1: Original character reference"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "Earrings and hearing aid",
+    "problem": "Earrings and hearing aid are missing or not clearly visible, which are distinctive features in the reference.",
+    "evidence": "SOURCE PHOTO 1: Original character reference"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 2: front, as painted",
+    "part": "Hair",
+    "problem": "Hair shape is generally correct but lacks the tight, well-defined curls and volume of the reference, appearing more lumpy and less stylized.",
+    "evidence": "SOURCE PHOTO 1: Original character reference"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 3: side left, as painted",
+    "part": "Profile (nose, lips, ear)",
+    "problem": "Profile features are not as pronounced or accurate as in the reference, especially the nose and lips, which lose their stylized shape.",
+    "evidence": "SOURCE PHOTO 1: Original character reference"
+   }
+  ],
+  "reasons": [
+   "Anthropic: missing reference: A true rear (back 180) render of the model: the render labelled 'rear' (render 4) is actually a right-side profile, so the back of the hair, back, and calves cannot be checked against source photo 1 '"
+  ]
+ },
+ "release": false,
+ "characterEvidence": true,
+ "glb_sha256": "3d64abd969b9a49d47f0b27cab010e3fb8a2b91c3b4f58e7188fcfbdee1d017e",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
