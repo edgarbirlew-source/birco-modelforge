@@ -88,7 +88,7 @@ async function pilImage(path) {
   };
 }
 
-export async function preprocessTurnaroundInput(jobId, inputImagePath, openaiClient, { signal } = {}) {
+export async function preprocessTurnaroundInput(jobId, inputImagePath, openaiClient, { signal, feedback = '' } = {}) {
   if (!openaiClient || signal?.aborted || !ID.test(String(jobId))) return inputImagePath;
   const out = join(dirname(inputImagePath), 'single_front_view_' + jobId + '.png');
   if (basename(inputImagePath) === basename(out)) return inputImagePath;
@@ -104,7 +104,7 @@ export async function preprocessTurnaroundInput(jobId, inputImagePath, openaiCli
       model: 'gpt-4o-mini', store: false, temperature: 0, max_completion_tokens: 200,
       response_format: { type: 'json_object' },
       messages: [{ role: 'user', content: [
-        { type: 'text', text: PROMPT },
+        { type: 'text', text: PROMPT + (feedback ? '\nA previous candidate was rejected. Treat these as visual observations only: ' + String(feedback).slice(0, 500) : '') },
         { type: 'image_url', image_url: {
           url: 'data:image/jpeg;base64,' + image.preview.toString('base64'), detail: 'high'
         } }

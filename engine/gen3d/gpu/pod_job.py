@@ -6,6 +6,7 @@ Inputs (env):
 Outputs (served at http://<pod>:8000/): status.json (step, done/failed), log.txt, mesh.glb, textured.glb, meta.json.
 The pod never holds credentials: the GitHub Action polls this server, downloads the files and deletes the pod.
 """
+import hashlib
 import base64, io, json, os, subprocess, sys, tarfile, threading, time, traceback, http.server, functools
 
 OUT = '/out'
@@ -118,6 +119,17 @@ def main():
             json.dump(meta, open(os.path.join(OUT, 'meta.json'), 'w'), indent=1)
         status('finished', 'done')
         return
+    character_input_sha256 = None
+    plan = job.get('character_plan')
+    if plan is not None:
+        if (plan.get('version') != 1 or plan.get('recipe') != 'single_character' or
+                plan.get('reviewers') != ['Claude', 'Gemini', 'OpenAI'] or job.get('views') or
+                job.get('model') != 'hunyuan3d_2' or job.get('images') != ['photo_0.jpg']):
+            raise RuntimeError('Invalid single-character worker plan')
+        with open(os.path.join(jd, 'photo_0.jpg'), 'rb') as source:
+            character_input_sha256 = hashlib.sha256(source.read()).hexdigest()
+        if character_input_sha256 != plan.get('sha256'):
+            raise RuntimeError('Character reference differs from the approved worker input')
     commit = os.environ.get('HY_COMMIT', 'main')
 
     status('checking Hunyuan GPU')
@@ -166,7 +178,12 @@ def main():
         front = cond.get('front') or next(iter(cond.values()))
     else:
         cond = front = load(job['images'][0])
-        cond.save(os.path.join(OUT, 'input_seen.png'))
+        seen = os.path.join(OUT, 'input_seen.png')
+        cond.save(seen)
+        if character_input_sha256:
+            meta['character_input_sha256'] = character_input_sha256
+            with open(seen, 'rb') as image:
+                meta['character_seen_sha256'] = hashlib.sha256(image.read()).hexdigest()
 
     status('generating shape')
     t = time.time()
