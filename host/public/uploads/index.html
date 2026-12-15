@@ -53,10 +53,14 @@ button.primary .spin{border-color:rgba(255,255,255,.4);border-top-color:#fff;ver
 .lb .row .go{font-size:15px;padding:10px 16px;border-radius:6px;font-weight:700;text-decoration:none;border:1px solid var(--accent);background:var(--accent);color:#fff}.lb.s-ok .row .go{background:var(--ok);border-color:var(--ok)}
 .lb .row .quiet{font-size:13px;padding:6px 10px;background:none;border:0;color:var(--mute);text-decoration:underline}
 .acts{display:flex;flex-direction:column;gap:6px}.acts a,.acts button{font-size:13px;padding:6px 10px;text-align:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:6px}
+.prov{display:flex;flex-direction:column;gap:8px}.prov h2{font-size:15px;margin:0}.pchip{border:1px solid var(--line);border-left-width:6px;border-radius:6px;padding:8px 10px;font-size:14px;line-height:1.35}.pchip b{font-size:15px}.pchip .ps{font-weight:700}.pchip small{display:block;color:var(--mute);font-size:12.5px}.pchip a{display:inline-block;margin-top:4px;font-weight:600;color:var(--accent);overflow-wrap:anywhere}
+.pchip.ok{border-left-color:var(--ok)}.pchip.ok .ps{color:var(--ok)}.pchip.low_balance{border-left-color:var(--accent)}.pchip.low_balance .ps{color:var(--accent)}.pchip.out_of_credit,.pchip.key_invalid{border-left-color:var(--bad)}.pchip.out_of_credit .ps,.pchip.key_invalid .ps{color:var(--bad)}.pchip.unknown{border-left-color:var(--mute)}
+.lb .stall{margin-top:6px;padding:6px 8px;border-radius:6px;border:1px solid var(--line);font-size:13.5px;line-height:1.35}.lb .stall.warn{border-color:var(--accent)}.lb .stall.bad{border-color:var(--bad)}.lb .stall b{display:block}.lb .stall small{display:block;color:var(--mute)}.lb .stall a{font-weight:600;color:var(--accent);overflow-wrap:anywhere}
 </style></head><body>
 <div class="wrap">
 <h1>Uploads</h1>
 <p class="sub">Send photos, reference sheets or model files to ModelForge, and type what you want made. ModelForge starts the build itself and puts the model in the Workbench. Files are kept on the ModelForge server, never on GitHub. Every photo, note and request is checked automatically for inappropriate content; anything flagged is removed for everyone.</p>
+<div class="card prov" id="provCard"><h2>Provider status</h2><div id="prov"><small style="color:var(--mute)">Checking RunPod and Replicate…</small></div></div>
 <div class="card">
 <label class="pick">Choose photos or files<small>Camera roll, camera, or any file, up to 200 MB each</small><input id="file" type="file" multiple hidden></label>
 <div id="chosen"></div>
@@ -222,6 +226,23 @@ function stateOf(b) {
   if (b.status === 'queued') return { key: 'queued', label: INSTANT ? 'Starting the builder' : 'Waiting for the builder', cls: 'wait' };
   return { key: 'old', label: 'No news for hours', cls: 'bad' };
 }
+const FAKEQ = new URLSearchParams(location.search).get('fake');   // only does anything on a server started in fake provider mode
+const fq = () => FAKEQ ? '?fake=' + encodeURIComponent(FAKEQ) : '';
+function stallHtml(b) {   // why a quiet build is quiet (server: providers.mjs); never just a spinner
+  const s = b.stall; if (!s) return '';
+  return `<div class="stall ${esc(s.severity)}"><b>No news for ${esc(s.minutes)} min: ${esc(s.reason)}</b>${s.last ? `<small>Last message: ${esc(s.last)}</small>` : ''}${s.add_money_url ? `<a href="${esc(s.add_money_url)}" target="_blank" rel="noopener noreferrer">Add money at ${esc(s.add_money_text)}</a>` : ''}</div>`;
+}
+function provHtml(p) {
+  const bal = typeof p.balance_usd === 'number' ? ` · $${p.balance_usd.toFixed(2)}` : '';
+  const lf = p.last_failure ? `Last failure ${clock(p.last_failure.at)}${p.last_failure.message ? ': ' + p.last_failure.message : ''}` : '', ls = p.last_success ? `Last success ${clock(p.last_success.at)}` : '';
+  return `<div class="pchip ${esc(p.state)}"><b>${esc(p.name)}</b> <span class="ps">${esc(p.label)}${bal}</span><small>${esc(p.detail || '')}</small><small>Last checked ${clock(p.checked_at)}${ls ? ' · ' + esc(ls) : ''}</small>${lf ? `<small>${esc(lf)}</small>` : ''}${p.add_money ? `<a href="${esc(p.billing_url)}" target="_blank" rel="noopener noreferrer">Add money at ${esc(p.billing_text)}</a>` : ''}</div>`;
+}
+async function loadProviders() {
+  try { const r = await fetch('/api/providers' + fq(), { cache: 'no-store' }); if (!r.ok) throw 0; const d = await r.json();
+    $('prov').innerHTML = (d.providers || []).map(p => provHtml({ ...p, checked_at: p.checked_at || d.checked_at })).join('') || '<small style="color:var(--mute)">Provider status is not available.</small>'; }
+  catch { $('prov').innerHTML = '<small style="color:var(--mute)">Could not check provider status just now. Trying again in a minute.</small>'; }
+}
+loadProviders(); setInterval(loadProviders, 60000);
 function liveRow(b) {
   const k = kindOfBuild(b), est = EST[k], t0 = Date.parse(b.started || b.created), el = (Date.now() - t0) / 60e3, S = stateOf(b);
   const running = ['building', 'preparing', 'finishing', 'queued', 'nogpu'].includes(S.key);
@@ -245,6 +266,7 @@ function liveRow(b) {
     <b>${esc(b.name || 'New build')}</b><small>“${esc((b.instruction || '').slice(0, 120))}” · started ${clock(t0)}${running ? ` · ${mins(el)} so far` : ''}</small>
     ${running ? `<div class="pbar${over ? ' over' : ''}"><i style="width:${pct.toFixed(1)}%"></i></div>` : ''}
     <div class="eta">${running && !['queued', 'nogpu'].includes(S.key) ? `${Math.round(pct)}% · ` : ''}${esc(line)}</div>
+    ${running ? stallHtml(b) : ''}
     ${main || !running ? `<div class="row">${main}${!running ? `<button class="quiet" data-dismiss="${esc(b.id)}">Clear</button>` : ''}</div>` : ''}</div>`;
 }
 function renderLive() {
@@ -275,7 +297,7 @@ function noticeDone(builds) {
 let buildsChecked = 0;
 async function loadBuilds() {
   let again = true;
-  try { const [r, rm, pn] = await Promise.all([fetch('/api/builds'), fetch('/api/removed').catch(() => null), fetch('/api/uploads/pins').catch(() => null)]); if (!r.ok) return; const d = await r.json(); GPU = d.gpu; INSTANT = d.instant;
+  try { const [r, rm, pn] = await Promise.all([fetch('/api/builds' + fq()), fetch('/api/removed').catch(() => null), fetch('/api/uploads/pins').catch(() => null)]); if (!r.ok) return; const d = await r.json(); GPU = d.gpu; INSTANT = d.instant;
     try { if (pn?.ok) PINS = (await pn.json()).pins || []; } catch {}
     try { if (rm?.ok) REMOVED = new Set(Object.keys((await rm.json()).removed || {})); } catch {}
     // a build deleted on Models (moved to Archive, Deleted models) leaves the Uploads page too (Edgar 2026-12-13)

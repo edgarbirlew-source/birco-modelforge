@@ -15,6 +15,7 @@ import { readFile, writeFile, mkdir, readdir, stat, rename, copyFile, unlink } f
 import { createReadStream, createWriteStream, existsSync } from 'node:fs';
 import { pipeline } from 'node:stream/promises';
 import { join, extname } from 'node:path';
+import { withStall } from './providers.mjs';
 import { GEN_DIR, ID, readJob, saveJob, publicJob, publicReview } from './gen.mjs';
 import { verifyActionsToken } from './issues.mjs';
 import { uprightPhoto } from './photo-prep.mjs';
@@ -721,7 +722,7 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
   // owner routes
   if (!authed(req)) return json(res, 401, { error: 'signed out' });
   if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'bad request' });
-  if (p === '/api/builds' && req.method === 'GET') return json(res, 200, { builds: (await gpuJobs()).map(publicJob), gpu: GPU, instant: !!process.env.MF_GITHUB_TOKEN });
+  if (p === '/api/builds' && req.method === 'GET') return json(res, 200, { builds: await withStall((await gpuJobs()).map(publicJob), 'gpu', { fake: url.searchParams.get('fake') || '' }), gpu: GPU, instant: !!process.env.MF_GITHUB_TOKEN });
   if (p === '/api/builds/read' && req.method === 'GET') return json(res, 200, { ...readInstruction(url.searchParams.get('text')), smart: !!process.env.ANTHROPIC_API_KEY,
     words: canDraw() ? { by: process.env.GEMINI_API_KEY ? 'Gemini' : 'OpenAI', cost: +(4 * REF_COST_PER_VIEW).toFixed(2) } : null });
   if (p === '/api/builds' && req.method === 'POST') {

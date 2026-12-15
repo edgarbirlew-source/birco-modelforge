@@ -9,6 +9,7 @@ import { join, normalize, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { handleConnect } from './connect.mjs'; // BIRCO-APPLINK-HUB v1 + BIRCO-ASK v1
 import { handleGen } from './gen.mjs'; // on-screen image to 3D (AI 3D pipeline step 1)
+import { handleProviders } from './providers.mjs'; // funding and stall indicator for RunPod and Replicate
 import { handleCorrections, versionFileFor, libraryIdForPath } from './corrections.mjs';
 import { handleWardrobe } from './wardrobe.mjs'; // closet: dress from a photo or words with ModelForge's AI readers
 import { handleAppearance } from './appearance.mjs';
@@ -343,6 +344,10 @@ const HTTP_SERVER = http.createServer(async (req, res) => {
       console.error('candidate review:', error.message);
       return json(res, 503, { error: 'Candidate review is temporarily unavailable.' });
     }
+  }
+  if (path === '/api/providers') { // funding and stall indicator (providers.mjs): signed-in owner only; keys never leave the server
+    if (!authed(req)) return json(res, 401, { error: 'Sign in first.' });
+    if (await handleProviders(req, res, url, { json })) return;
   }
   if (path === '/api/removed' || path.startsWith('/api/removed/')) { // Delete button (models move to Deleted models; nothing is erased)
     if (!authed(req)) return json(res, 401, { error: 'Sign in to delete or restore models.' });

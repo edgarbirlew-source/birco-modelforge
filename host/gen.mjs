@@ -39,11 +39,14 @@ async function quote() {
   return { route: 'rodin', est: EST, spent: s, cap: CAP, remaining: +(CAP - s).toFixed(2), effort_cap: EFFORT_CAP, effort_since: EFFORT_SINCE, effort_spent: effortSpent(L), effort_remaining: +(EFFORT_CAP - effortSpent(L)).toFixed(2), allowed: s + EST <= CAP + 1e-9 && effortSpent(L) + EST <= EFFORT_CAP + 1e-9, token_set: true, kinds: Object.keys(KINDS), max_images: MAX_IMG };
 }
 
+import { recordReplicate, withStall } from './providers.mjs';
 async function rep(method, url, body, headers = {}) {
   const r = await fetch(url.startsWith('http') ? url : API + url, { method, headers: { Authorization: 'Bearer ' + token(), ...(body && !(body instanceof FormData) ? { 'Content-Type': 'application/json' } : {}), ...headers },
     body: body instanceof FormData ? body : body ? JSON.stringify(body) : undefined });
   const t = await r.text(); let j = {}; try { j = JSON.parse(t || '{}'); } catch {}
-  if (!r.ok) throw new Error(`Replicate ${r.status}: ${(j.detail || j.title || t).toString().slice(0, 200)}`);
+  const msg = (j.detail || j.title || t).toString().slice(0, 200);
+  if (!r.ok) { recordReplicate({ ok: false, status: r.status, message: msg }); throw new Error(`Replicate ${r.status}: ${msg}`); }   // feeds the funding chip on the Uploads page
+  if (/\/predictions/.test(url)) recordReplicate({ ok: true });   // a prediction create or poll went through, so credit is fine
   return j;
 }
 
@@ -88,7 +91,7 @@ export function publicReview(r) {
 
 async function readJob(id) { return JSON.parse(await readFile(join(GEN_DIR, id, 'job.json'), 'utf8')); }
 async function saveJob(job) { const p = join(GEN_DIR, job.id, 'job.json'); await writeFile(p + '.tmp', JSON.stringify(job, null, 1)); await rename(p + '.tmp', p); }
-const publicJob = j => ({ id: j.id, name: j.name, kind: j.kind, status: j.status, created: j.created, updated: j.log?.length ? j.log[j.log.length - 1].at : j.created, finished: j.finished || null, error: j.error || null, est: j.est,
+const publicJob = j => ({ id: j.id, name: j.name, kind: j.kind, status: j.status, created: j.created, updated: j.log?.length ? j.log[j.log.length - 1].at : j.created, finished: j.finished || null, error: j.error || null, nogpu: j.nogpu || 0, poll_error: j.poll_error ? String(j.poll_error).slice(0, 200) : null, est: j.est,
   images: j.images, model: j.model ? `/api/gen/file?id=${j.id}&f=model.glb` : null, bytes: j.bytes || null,
   // builds started from the Uploads screen (builds.mjs): the owner's own words and the builder's progress
   route: j.route || 'replicate', instruction: j.instruction || null, purpose: j.purpose || null, step: j.step || null, cost: j.cost ?? null, size: j.size || null, engine: j.engine || null, summary: j.summary || null, photo_reason: j.photo_reason || null, understood_by: j.understood_by || null, faces: j.faces || null, views: j.views ? Object.keys(j.views) : null, from_words: !!j.from_words, private: !!j.private, capture: j.capture || null, flip_photos: j.flip_photos || null, coverage: j.coverage || null, mode: j.mode || null, refs: j.refs ? { by: j.refs.by, cost: j.refs.cost } : null, uploads: Array.isArray(j.inputs) ? j.inputs.map(x => x?.upload).filter(x => typeof x === 'string').slice(0, 300) : null, fine: j.type === 'photogrammetry', nogpu: j.nogpu || 0, started: j.started || j.created,
@@ -202,7 +205,8 @@ async function sendFile(req, res, id, f, security) {
 export async function handleGen(req, res, url, { json, security }) {
   const path = url.pathname;
   if (path === '/api/gen/quote' && req.method === 'GET') { json(res, 200, await quote()); return true; }
-  if (path === '/api/gen/jobs' && req.method === 'GET') { json(res, 200, { jobs: await listJobs(), quote: await quote() }); return true; }
+  if (path === '/api/gen/jobs' && req.method === 'GET') { const all = await listJobs(), fake = url.searchParams.get('fake') || '';
+    json(res, 200, { jobs: [...await withStall(all.filter(j => j.route !== 'gpu'), 'replicate', { fake }), ...await withStall(all.filter(j => j.route === 'gpu'), 'gpu', { fake })].sort((a, b) => (b.id > a.id) - (b.id < a.id)), quote: await quote() }); return true; }
   if (path === '/api/gen/jobs' && req.method === 'POST') { const [code, out] = await start(req); json(res, code, out); return true; }
   if (path === '/api/gen/file' && (req.method === 'GET' || req.method === 'HEAD')) { await sendFile(req, res, url.searchParams.get('id'), url.searchParams.get('f'), security); return true; }
   return false;
