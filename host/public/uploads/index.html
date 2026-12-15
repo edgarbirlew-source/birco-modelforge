@@ -222,11 +222,10 @@ const BST = { preparing: ['Making reference pictures', 'warn'], queued: ['Waitin
 let buildT = null;
 // A build that has gone quiet far longer than normal is called stalled, never "starting now" forever (2026-12-10:
 // a page left open on the phone stopped checking and showed "Waiting for the builder" for an hour after the build was done).
-const STALL_MIN = { queued: 20, preparing: 20, building: 150 };
-const STALL_NOTE = { queued: 'The builder never picked this build up. Tap Start the builder again (it is only charged when it runs).',
-  preparing: 'Making the reference pictures stopped. Tap Start the builder again.',
+const STALL_MIN = { preparing: 20, building: 150 };
+const STALL_NOTE = { preparing: 'Making the reference pictures stopped. Tap Start the builder again.',
   building: 'No word from the builder for over two hours (a Fine build normally takes under 70 minutes). Tap Start the builder again for a new GPU run.' };
-function stalled(b) { const lim = b.status === 'queued' && b.nogpu ? 75 : STALL_MIN[b.status]; if (!lim) return null;   // waiting for a free GPU: the next check is up to an hour away
+function stalled(b) { const lim = STALL_MIN[b.status]; if (!lim) return null;  // queue age does not prove a GPU failure
   const quiet = (Date.now() - Date.parse(b.updated || b.created)) / 60e3; return quiet > lim ? `Stalled: no progress for ${Math.round(quiet)} minutes` : null; }
 
 // ---- Live build progress (Edgar 2026-12-13: "no way to tell if it's building ... I need an estimated time of completion").
@@ -267,7 +266,7 @@ function stateOf(b) {
   if (b.status === 'building') return { key: 'building', label: 'Building on the GPU', cls: 'run' };
   if (b.status === 'preparing') return { key: 'preparing', label: 'Drawing reference pictures', cls: 'run' };
   if (b.status === 'queued' && b.nogpu) return { key: 'nogpu', label: 'Waiting for a free GPU', cls: 'wait' };
-  if (b.status === 'queued') return { key: 'queued', label: INSTANT ? 'Starting the builder' : 'Waiting for the builder', cls: 'wait' };
+  if (b.status === 'queued') return { key: 'queued', label: 'Waiting in queue', cls: 'wait' };
   return { key: 'old', label: 'No news for hours', cls: 'bad' };
 }
 const FAKEQ = new URLSearchParams(location.search).get('fake');   // only does anything on a server started in fake provider mode
@@ -291,7 +290,8 @@ function liveRow(b) {
   const k = kindOfBuild(b), est = EST[k], t0 = Date.parse(b.started || b.created), el = (Date.now() - t0) / 60e3, S = stateOf(b);
   const running = ['building', 'preparing', 'finishing', 'queued', 'nogpu'].includes(S.key);
   const floor = { preparing: 3, queued: 4, nogpu: 4, building: 15, finishing: 85 }[S.key] || 0;
-  const pct = running ? Math.max(floor, Math.min(95, el / est * 100)) : 100, over = running && el > est;
+  const waiting = ['queued', 'nogpu'].includes(S.key);
+  const pct = waiting ? floor : running ? Math.max(floor, Math.min(95, el / est * 100)) : 100, over = running && !waiting && el > est;
   const basis = ESTN[k] ? `estimate from your last ${ESTN[k]} builds like it` : 'estimate; it learns from your builds';
   const took = () => mins((Date.parse(b.finished || b.updated) - t0) / 60e3);
   const line = {
@@ -299,7 +299,7 @@ function liveRow(b) {
     failed: `${(b.error || 'The builder stopped.').replace(/^The GPU builder did not finish: /, '')}`,
     stuck: b.status === 'building' ? 'The builder went quiet and never sent the model back. Start again for a new GPU run.' : 'The builder never started this build. Start again sends it once more (charged only when it runs).',
     nogpu: `RunPod had no free GPU (nothing charged). ModelForge tries again by itself every hour (try ${b.nogpu + 1} of 6), then about ${mins(est)} to build.`,
-    queued: INSTANT ? `Sent to the builder ${mins(el)} ago. It usually starts within a few minutes, then about ${mins(est)} to build.` : `The builder checks every hour, then about ${mins(est)} to build.`,
+    queued: `Waiting ${mins(el)} for the builder. Queue time is separate from the build estimate (about ${mins(est)} after pickup). No need to start again.`,
     old: 'No word from the builder for hours.',
   }[S.key] || (over ? `Taking longer than usual (usually about ${mins(est)}). Last news ${mins((Date.now() - Date.parse(b.updated || b.created)) / 60e3)} ago.` : `About ${mins(est - el)} left · ready around ${clock(t0 + est * 60e3)} (${basis})`);
   const wb = b.status === 'succeeded' ? `/workbench/?model=job-${encodeURIComponent(b.id)}` : null;
@@ -407,7 +407,9 @@ function setHtml(s, i, newest) {
   const what = [s.counts.photo && `${s.counts.photo} photo${s.counts.photo === 1 ? '' : 's'}`, s.counts.model && `${s.counts.model} 3D model${s.counts.model === 1 ? '' : 's'}`, s.counts.file && `${s.counts.file} other file${s.counts.file === 1 ? '' : 's'}`].filter(Boolean).join(', ');
   const fresh = Date.now() - Date.parse(s.latest) < 864e5;
   const names = new Set(s.items.map(x => x.name)), bl = BUILDS.find(b => (b.uploads || []).some(n => names.has(n)));
-  const bb = !bl ? '' : isActive(bl) ? '<span class="badge">Building…</span>' : bl.status === 'succeeded' ? '<span class="badge ok">Built</span>' : '';
+  // The upload and Recent builds cards describe the same job, not separate clocks.
+  const state = bl && stateOf(bl);
+  const bb = state ? `<span class="badge${state.key === 'ready' ? ' ok' : ''}">${esc(state.label)}</span>` : '';
   return `<details class="set${just ? ' just' : ''}" id="set-${esc(s.id)}" data-set="${esc(s.id)}"${open ? ' open' : ''}><summary>
     <div class="strip">${pics.length ? pics.map(it => `<img loading="lazy" alt="" src="${fileUrl(it)}">`).join('') : `<span>${s.counts.model ? '3D' : 'FILE'}</span>`}</div>
     <div><b>${esc(s.name)}${just ? `<span class="badge">${s.id === LINKED ? 'This set' : 'Just uploaded'}</span>` : newest && fresh ? '<span class="badge">Newest</span>' : ''}${bb}</b>

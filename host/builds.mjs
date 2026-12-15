@@ -880,11 +880,12 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
     // 2026-12-08: a finished Fine build can be built again from its kept photos (a newer clean-up, or the right kind:
     // ?mode=object for a capture left on "A person"). A new GPU attempt; the old model is replaced when it comes back.
     const again = job.type === 'photogrammetry' && job.status === 'succeeded';
-    // a build still "Waiting for the builder" long after it was queued (a lost start, 2026-12-10) may be started again;
-    // a fresh one may not, or two builders could take the same paid job
+    // A queued job may be waiting behind an active GPU run; age is not a failure receipt.
+    if (job.status === 'queued') return json(res, 409, { error: 'This build is already queued. It does not need to be started again.' });
+    // An interrupted reference preparation still has a recovery path.
     const lastAt = Date.parse(job.log?.length ? job.log[job.log.length - 1].at : job.created) || 0;
-    const stuckQueue = ['queued', 'preparing'].includes(job.status) && Date.now() - lastAt > QUEUE_STALL_MS;
-    if (job.route !== 'gpu' || !(['failed', 'building'].includes(job.status) || stuckQueue || again)) return json(res, 409, { error: 'only a failed or stuck build, or a finished Fine build, can be tried again' });
+    const stuckPreparation = job.status === 'preparing' && Date.now() - lastAt > QUEUE_STALL_MS;
+    if (job.route !== 'gpu' || !(['failed', 'building'].includes(job.status) || stuckPreparation || again)) return json(res, 409, { error: 'only a failed or stuck build, or a finished Fine build, can be tried again' });
     if (job.characterWorker && !validCharacterPlan(job.characterWorker.plan)) return json(res, 409,
       { error: 'No input was approved. Start a new build with a single complete front-facing image.' });
     job.nogpu = 0; job.started = now();   // the clock on the Uploads page starts again; a fresh round of hourly tries when no GPU is free
