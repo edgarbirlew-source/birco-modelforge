@@ -226,19 +226,42 @@ try {
   d = await res.json(); assert.equal(res.status, 200); assert.equal(d.job.images.length, 2, 'builder queues from uploads whose note matches');
   // photos the owner sent in chat: the builder hands them over, they become uploads, and the build uses them
   res = await fetch(base + '/api/inbox/builds/create' + K, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ instruction: 'make a boy, 1.5 m tall', faces: 400000, note: 'Cohen', photos: [{ name: 'c1.jpg', ext: 'jpg', data: jpg.toString('base64') }, { name: '../x.exe', ext: 'exe', data: 'AAAA' }] }) });
-  d = await res.json(); assert.equal(res.status, 200, JSON.stringify(d)); assert.equal(d.job.images.length, 1, 'only photos are kept'); assert.equal(d.job.faces, 400000); assert.equal(d.job.size.height_m, 1.5);
+    body: JSON.stringify({ instruction: 'make a bison', faces: 400000, note: 'Bison sample', photos: [{ name: 'c1.jpg', ext: 'jpg', data: jpg.toString('base64') }, { name: '../x.exe', ext: 'exe', data: 'AAAA' }] }) });
+  d = await res.json(); assert.equal(res.status, 200, JSON.stringify(d)); assert.equal(d.job.images.length, 1, 'only photos are kept'); assert.equal(d.job.faces, 400000); assert.equal(d.job.size.length_m, 3);
   const ups = await (await fetch(base + '/api/uploads', { headers: { cookie } })).json();
-  assert.ok((ups.files || ups.uploads || ups).some?.(u => u.note === 'Cohen' && u.original === 'c1.jpg'), 'shows on the Uploads screen');
+  assert.ok((ups.files || ups.uploads || ups).some?.(u => u.note === 'Bison sample' && u.original === 'c1.jpg'), 'shows on the Uploads screen');
   // a builder can reuse the photos kept with an earlier build (Uploads copies gone): match "build:<id>[:n,n]"
   const kid = d.job.id;
-  res = await fetch(base + '/api/inbox/builds/create' + K, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ instruction: 'make a boy, 1.5 m tall', match: 'build:' + kid }) });
+  res = await fetch(base + '/api/inbox/builds/create' + K, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ instruction: 'make a bison', match: 'build:' + kid }) });
   d = await res.json(); assert.equal(res.status, 200, JSON.stringify(d)); assert.equal(d.job.images.length, 1, 'kept photos of the earlier build are reused');
-  res = await fetch(base + '/api/inbox/builds/create' + K, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ instruction: 'make a boy', match: 'build:' + kid + ':7' }) });
+  res = await fetch(base + '/api/inbox/builds/create' + K, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ instruction: 'make a bison', match: 'build:' + kid + ':7' }) });
   assert.equal(res.status, 400, 'a pick with no such photo is refused');
-  res = await fetch(base + '/api/inbox/builds/create' + K, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ instruction: 'make a boy', match: 'build:../etc' }) });
+  res = await fetch(base + '/api/inbox/builds/create' + K, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ instruction: 'make a bison', match: 'build:../etc' }) });
   assert.equal(res.status, 400, 'bad ids are refused');
   console.log('ok retry and builder-queued builds');
+  // A fresh single-character upload takes the reviewed intake path instead of entering the paid queue.
+  const { default: sharp } = await import('sharp');
+  const refPng = await sharp({ create: { width: 100, height: 160, channels: 3, background: '#6484a2' } }).png().toBuffer();
+  const uploaded = await up('one-character.png', 'image/png', refPng);
+  assert.ok(uploaded);
+  res = await fetch(base + '/api/builds', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ instruction: 'make a boy, 1.5 m tall', uploads: [uploaded], faces: 80000 }) });
+  const planned = (await res.json()).job;
+  assert.equal(res.status, 200); assert.equal(planned.status, 'preparing');
+  assert.equal(planned.characterWorker.state, 'planning');
+  assert.equal(planned.faces, 80000); assert.equal(planned.size.height_m, 1.5);
+  const queued = await (await fetch(base + '/api/inbox/builds' + K)).json();
+  assert.ok(!queued.builds.some(x => x.id === planned.id), 'unreviewed character never enters worker queue');
+  let blocked;
+  for (let i = 0; i < 40; i++) {
+    const list = await (await fetch(base + '/api/builds', { headers: { cookie } })).json();
+    blocked = list.builds.find(x => x.id === planned.id);
+    if (blocked?.status === 'failed') break;
+    await new Promise(r => setTimeout(r, 50));
+  }
+  assert.equal(blocked?.characterWorker?.state, 'blocked');
+  assert.match(blocked?.error, /No GPU was started/);
+  console.log('ok single-character upload stops before queue when the reviewers are unavailable');
   // 2026-12-08 (pink slide): a finished Fine build can be built again from its kept photos, and its kind changed; a
   // capture left on "A person" loses the avatar words, the People folder and the humanoid rig, and its old rigged copy
   const fid = '20261207T231817Z-abc123', fdir = join(tmp, 'gen', fid); mkdirSync(fdir, { recursive: true });
