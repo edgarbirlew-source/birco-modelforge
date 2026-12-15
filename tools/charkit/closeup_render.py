@@ -100,9 +100,36 @@ def compare(base, bdir, cand, cdir, min_ratio=0.9):
     return dict(min_ratio=min_ratio, views=out, **{'pass': ok})
 
 
+SPIKE_VIEWS = ('ear_l', 'ear_r', 'neck_side', 'neck_back', 'face_q3')
+
+
+def spikes(im, r=7, min_area=70, min_elong=3.5):
+    """thin dark needles in a close-up: dark (hair) pixels that survive no opening with a disc of radius r px (about 1.5 mm at the 22 cm views),
+    grouped, kept when long and thin. A torn hair tip or a sliver triangle shows as such a needle; a curl, a full lock or a smooth silhouette does not."""
+    g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY); hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV)
+    dark = ((g < 105) | ((hsv[:, :, 1] < 70) & (g < 150) & (hsv[:, :, 0] > 90) & (hsv[:, :, 0] < 135))).astype(np.uint8)   # hair, plus its blue-grey grazing highlight, but not the sky (light) or the skin (orange)
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1)); thin = dark & ~cv2.dilate(cv2.morphologyEx(dark, cv2.MORPH_OPEN, k), np.ones((3, 3), np.uint8))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(thin, connectivity=8); out = []
+    for i in range(1, n):
+        a = st[i, cv2.CC_STAT_AREA]
+        if a < min_area: continue
+        ys, xs = np.where(lab == i); c = np.cov(np.stack([xs, ys])) if len(xs) > 2 else np.eye(2); ev = np.sort(np.linalg.eigvalsh(c))[::-1]; el = float(np.sqrt(ev[0] / max(ev[1], 1e-6)))
+        if el >= min_elong and 4 * np.sqrt(ev[0]) > 30: out.append((int(xs.mean()), int(ys.mean()), int(a), round(el, 1)))
+    return out
+
+
+def spike_check(name, d, max_spikes=0):
+    res = {}
+    for vn in SPIKE_VIEWS:
+        im = cv2.imread(f'{d}/{name}_{vn}.png'); res[vn] = [] if im is None else spikes(im)
+    tot = sum(len(v) for v in res.values()); return dict(spikes=res, total=tot, max=max_spikes, **{'pass': tot <= max_spikes})
+
+
 if __name__ == '__main__':
     if sys.argv[1] == '--compare':
         r = compare(*sys.argv[2:6]); print(json.dumps(r)); sys.exit(0 if r['pass'] else 1)
+    elif sys.argv[1] == '--spikes':
+        r = spike_check(sys.argv[2], sys.argv[3]); print(json.dumps(r)); sys.exit(0 if r['pass'] else 1)
     elif sys.argv[1] == '--sheet':
         out = sys.argv[2]; board = sys.argv[4] if sys.argv[3] == '--board' else None; rest = sys.argv[5:] if board else sys.argv[3:]
         print(sheets(out, board, [tuple(a.split('=', 1)) for a in rest]))

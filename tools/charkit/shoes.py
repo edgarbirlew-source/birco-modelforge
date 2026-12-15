@@ -9,7 +9,7 @@ import numpy as np
 E = 2.15
 SWATCH_W, SWATCH_H = 8, 64
 # piece -> (colour at the bottom of the piece, colour at the top); palette names are those of the spec
-PIECES = ['upper', 'sole', 'toe', 'lace', 'tongue', 'collar', 'eyelet']
+PIECES = ['upper', 'sole', 'toe', 'lace', 'tongue', 'collar', 'eyelet', 'tread']
 
 
 def swatch_colours(pal):
@@ -21,7 +21,8 @@ def swatch_colours(pal):
         'lace': (g('lace') * 0.96, g('lace')),
         'tongue': (g('green') * 1.02, g('green_hi')),
         'collar': (g('green_dk'), g('green') * 0.97),
-        'eyelet': (g('stitch'), g('stitch')),
+        'eyelet': (g('stitch'), g('stitch') * 1.1),
+        'tread': (g('cream_dk') * 0.78, g('cream_dk') * 0.92),
     }
 
 
@@ -183,11 +184,71 @@ def vamp_warp(V, y0=2.5, z0=4.5, z1=12.5, drop=0.42):
     V[up, 1] = y0 + (V[up, 1] - y0) * f[up]; return V
 
 
+def tube(path, w, h, ref=(0.0, 1.0, 0.6)):
+    """4-sided tube along a path (K,3) with a rounded-by-shading rectangular section; frames follow the path"""
+    path = np.asarray(path, float); tg = np.gradient(path, axis=0); tg /= np.maximum(np.linalg.norm(tg, axis=1, keepdims=True), 1e-9)
+    r = np.tile(np.asarray(ref, float) / np.linalg.norm(ref), (len(path), 1)); side = np.cross(tg, r); side /= np.maximum(np.linalg.norm(side, axis=1, keepdims=True), 1e-9)
+    up = np.cross(side, tg); up /= np.maximum(np.linalg.norm(up, axis=1, keepdims=True), 1e-9); return prism(path, up, side, w, h)
+
+
+def piece_midsole(ft):
+    n = ft.n; ts = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    prof = [(0.75, 0.22), (1.6, 0.40), (2.5, 0.12)]   # cream midsole wall, bulging a little, then turned in under the upper
+    rows = []
+    for y, o in prof: r = ft.pt(max(y, ft.ymin), ts, out=o); r[:, 1] = y; rows.append(r)
+    V = np.array(rows).reshape(-1, 3); F = grid_faces(len(prof), n, wrap=True)
+    V, F = cap(V, F, np.arange(n), up=False); V, F = cap(V, F, np.arange((len(prof) - 1) * n, len(prof) * n), up=True); return V, fix_closed(V, F)
+
+
+def piece_tread(ft, n=36):
+    """outsole band with a lugged edge: every second segment stands out, so the tread reads from every side"""
+    ts = np.linspace(0, 2 * np.pi, n, endpoint=False); lug = np.where(np.arange(n) % 2 == 0, 0.0, 0.2)
+    prof = [(0.0, -0.18), (0.14, 0.04), (0.78, 0.06)]; rows = []
+    for y, o in prof:
+        r = np.array([ft.pt(max(y, ft.ymin), t, out=o + (lug[j] if y > 0.1 else 0.0)) for j, t in enumerate(ts)]); r[:, 1] = y; rows.append(r)
+    V = np.array(rows).reshape(-1, 3); F = grid_faces(len(prof), n, wrap=True)
+    V, F = cap(V, F, np.arange(n), up=False); V, F = cap(V, F, np.arange((len(prof) - 1) * n, len(prof) * n), up=True); return V, fix_closed(V, F)
+
+
+def piece_tongue2(ft):
+    """padded tongue: a thick strip over the instep that rises above the collar and leans back"""
+    ys = np.linspace(7.0, 11.9, 6); pts = [ft.pt(y, np.pi / 2, out=0.42) for y in ys]
+    top = pts[-1]
+    for k, dy in enumerate((0.9, 1.7), 1): pts.append(top + np.array([0.0, dy, -0.35 * dy * 1.2 - 0.1 * k]))
+    path = np.array(pts); K = len(path); tg = np.gradient(path, axis=0); tg /= np.linalg.norm(tg, axis=1, keepdims=True)
+    side = np.tile([1.0, 0, 0], (K, 1)); up = np.cross(side, tg); up /= np.linalg.norm(up, axis=1, keepdims=True)
+    return prism(path, up, side, 3.4, 0.72)
+
+
+def piece_laces2(ft):
+    """criss-cross laces with thickness between four eyelet rows, a knot, two loops and two tails"""
+    ys = (7.6, 8.55, 9.5, 10.4); dt = 0.5; out = []
+    L = lambda y: ft.pt(y, np.pi / 2 + dt, out=0.95); Rr = lambda y: ft.pt(y, np.pi / 2 - dt, out=0.95)
+    for a, b in zip(ys[:-1], ys[1:]):
+        for p, q in ((L(a), Rr(b)), (Rr(a), L(b))):
+            m = (p + q) / 2 + np.array([0, 0.05, 0.0]); out.append(tube(np.array([p, m, q]), 0.5, 0.42))
+    kn = ft.pt(11.0, np.pi / 2, out=1.0)
+    out.append(tube(np.array([L(ys[-1]), (L(ys[-1]) + kn) / 2, kn]), 0.5, 0.42)); out.append(tube(np.array([Rr(ys[-1]), (Rr(ys[-1]) + kn) / 2, kn]), 0.5, 0.42))
+    for sg in (1, -1):   # loops: an ellipse standing in the plane of the instep, to each side of the knot
+        ph = np.linspace(0, 2 * np.pi, 8, endpoint=False); lp = np.array([kn + np.array([sg * (0.9 + 0.9 * np.cos(a)), 0.9 * np.sin(a) * 0.9 + 0.35, -0.15 * (1 + np.cos(a))]) for a in ph])
+        lp = np.vstack([lp, lp[:1]]); out.append(tube(lp, 0.42, 0.4, ref=(0, 0, 1)))
+        out.append(tube(np.array([kn, kn + np.array([sg * 0.9, -0.9, 0.2]), kn + np.array([sg * 1.3, -2.0, 0.35])]), 0.42, 0.34))
+    return merge(out)
+
+
+def piece_stitches(ft):
+    """raised stitch lines: along the toe cap edge and along each side seam"""
+    out = []; ts = np.linspace(np.pi / 2 - 0.85, np.pi / 2 + 0.85, 9); out.append(tube(np.array([ft.pt(6.2, t, out=0.42) for t in ts]), 0.2, 0.14, ref=(0, 1, 0.3)))
+    ts2 = np.linspace(np.pi / 2 + 1.05, 3 * np.pi / 2 - 0.15, 9); out.append(tube(np.array([ft.pt(5.0 + 0.0 * t, t, out=0.1) for t in ts2]), 0.2, 0.14, ref=(0, 1, 0)))
+    ts3 = np.linspace(np.pi / 2 - 1.05, -np.pi / 2 + 0.15, 9); out.append(tube(np.array([ft.pt(5.0 + 0.0 * t, t, out=0.1) for t in ts3]), 0.2, 0.14, ref=(0, 1, 0)))
+    return merge(out)
+
+
 def build_left(rings, pal, swatch_xy, atlas_size=2048, n=20):
     """returns dict(pos, nrm, uv, idx, wj, name, layer) for shoe_l, plus the upper shell (cm) for the tucking test"""
-    ft = Foot(rings, n=n); built = [('upper',) + piece_upper(ft), ('sole',) + piece_sole(ft), ('toe',) + piece_toe(ft), ('tongue',) + piece_tongue(ft),
-                                   ('lace',) + piece_laces(ft), ('collar',) + piece_collar(ft)]
-    built = [(nm, vamp_warp(v) if nm != 'sole' else v, f) for nm, v, f in built]
+    ft = Foot(rings, n=n); built = [('upper',) + piece_upper(ft), ('sole',) + piece_midsole(ft), ('tread',) + piece_tread(ft), ('toe',) + piece_toe(ft), ('tongue',) + piece_tongue2(ft),
+                                   ('lace',) + piece_laces2(ft), ('eyelet',) + piece_stitches(ft), ('collar',) + piece_collar(ft)]
+    built = [(nm, vamp_warp(v) if nm not in ('sole', 'tread') else v, f) for nm, v, f in built]
     V = []; F = []; N = []; UV = []; o = 0; sx, sy = swatch_xy
     for nm, v, f in built:
         k = PIECES.index(nm); nn = vertex_normals(v, f); lo, hi = v[:, 1].min(), v[:, 1].max(); vv = np.clip((v[:, 1] - lo) / max(hi - lo, 1e-6), 0.04, 0.96)

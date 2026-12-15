@@ -214,7 +214,14 @@ def p_cord(T, X, part):
     pal = X.pal; y = T['y']; aa = T['aa']; col = pal['cream'] * (0.93 + 0.07 * np.sin(y * 9.0))[..., None]
     tip = sstep(72.3, 71.7, y); return mix(col, pal['cream_dk'] * 0.75, tip)
 
-PAINTERS = dict(skin=p_skin, ear=p_ear, head=face_decal, hand=p_hand, hair=p_hair, hoodie=p_hoodie, sleeve=p_sleeve, shorts=lambda T, X, p: p_shorts(T, X, p), shorts_pelvis=lambda T, X, p: p_shorts(T, X, p, True), sock=p_sock, shoe=p_shoe, cord=p_cord)
+def p_spandex(T, X, part, pelvis=False):
+    """fitted stretch shorts: plain colour, a little shade on the underside, a darker waistband on the pelvis piece, a hem band on the legs"""
+    pal = X.pal; P = T['P']; N = T['N']; y = T['y']; aa = T['aa']
+    col = mix(pal['khaki'], pal['khaki_dk'], 0.22 * (1 - sstep(-0.3, 0.8, N[..., 1])) + 0.05 * nz(P, 0.8, 7))
+    if pelvis: col = mix(col, pal['khaki_dk'], 0.55 * sstep(-0.2, 0.2, y - 50.3))
+    else: col = mix(col, pal['khaki_dk'], 0.4 * sstep(-0.2, 0.2, 31.2 - y))
+    return shade(col, T, 0.08)
+PAINTERS = dict(spandex=lambda T, X, p: p_spandex(T, X, p), spandex_pelvis=lambda T, X, p: p_spandex(T, X, p, True), skin=p_skin, ear=p_ear, head=face_decal, hand=p_hand, hair=p_hair, hoodie=p_hoodie, sleeve=p_sleeve, shorts=lambda T, X, p: p_shorts(T, X, p), shorts_pelvis=lambda T, X, p: p_shorts(T, X, p, True), sock=p_sock, shoe=p_shoe, cord=p_cord)
 
 def make_face(spec, views_dir=None):
     """face decal source: detail = front art minus its low-frequency colour (so the face colours stay the flat skin tone and only eyes/brows/mouth/nose carry over)"""

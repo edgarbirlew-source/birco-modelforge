@@ -61,7 +61,7 @@ def load(path):
     def world(i):
         if i not in W: W[i] = (world(par[i]) if i in par else np.eye(4)) @ _mat(nodes[i])
         return W[i]
-    byname = {n.get('name'): i for i, n in enumerate(nodes)}
+    byname = {n.get('name'): i for i, n in enumerate(nodes) if 'mesh' not in n}   # bones only: a mesh part may share a bone's name (the neck)
     joints = {}
     for k, al in ALIAS.items():
         for a in al:

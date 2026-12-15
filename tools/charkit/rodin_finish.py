@@ -60,6 +60,32 @@ def _ear_neck_centres(P):
     return [np.array([14.5, 99.0, -4.5]), np.array([-14.5, 99.0, -4.5]), np.array([0.0, 87.0, -1.5])]
 
 
+def remesh_head(P, F, y0, closing, vox):
+    """body below the neck plane untouched; everything above it replaced by a voxel-closed, smoothed head joined by a zipped neck ring"""
+    import head_remesh as H, scipy.sparse as sp
+    (Pb, Fb), _ = H.split_plane(P, F, y0)[0], None
+    (Pb, Fb) = H.split_plane(P, F, y0)[0]
+    v, f, leak = H.head_solid(P, F, y0, vox=vox, closing=closing); print('head solid', len(f), 'tris, interior leak voxels', leak)
+    (Pm, Fm) = H.split_plane(v, f, y0)[1]
+    ring = np.abs(Pm[:, 1] - y0) < 1e-6
+    n = len(Pm); E = np.vstack([Fm[:, [0, 1]], Fm[:, [1, 2]], Fm[:, [2, 0]]]); A = sp.coo_matrix((np.ones(len(E)), (E[:, 0], E[:, 1])), shape=(n, n)).tocsr(); A = ((A + A.T) > 0).astype(float)
+    deg = np.asarray(A.sum(1)).ravel(); Ln = sp.diags(1 / np.maximum(deg, 1)) @ A; free = ~ring
+    for _ in range(10):   # Taubin: smooth the voxel stair-steps, no shrink; the neck ring stays put
+        for lam in (0.5, -0.53):
+            Pm = np.where(free[:, None], Pm + lam * (Ln @ Pm - Pm), Pm)
+    la = [l for l in H.boundary_loops(Pb, Fb, y0) if len(l) > 10]; lb = [l for l in H.boundary_loops(Pm, Fm, y0) if len(l) > 10]; print('neck rings', len(la), len(lb), [len(x) for x in la], [len(x) for x in lb])
+    V = np.vstack([Pb, Pm]); Fall = np.vstack([Fb, Fm + len(Pb)])
+    zips = []
+    for A_, B_ in zip(la, lb): zips.append(H.zip_rings(V, A_, B_ + len(Pb)))
+    Z = np.vstack(zips)
+    def bad(Fx):
+        e = np.vstack([Fx[:, [0, 1]], Fx[:, [1, 2]], Fx[:, [2, 0]]]); k = e[:, 0] * len(V) + e[:, 1]; return int(len(np.intersect1d(k, k)) and (np.bincount(np.unique(k, return_counts=True)[1]) [2:].sum() if True else 0))
+    def dup(Fx):   # directed edges used twice = inconsistent winding
+        e = np.vstack([Fx[:, [0, 1]], Fx[:, [1, 2]], Fx[:, [2, 0]]]); k = e[:, 0].astype(np.int64) * len(V) + e[:, 1]; return int(len(k) - len(np.unique(k)))
+    d1 = dup(np.vstack([Fall, Z])); d2 = dup(np.vstack([Fall, Z[:, ::-1]])); Z = Z if d1 <= d2 else Z[:, ::-1]; print('zip winding conflicts', min(d1, d2))
+    return V, np.vstack([Fall, Z])
+
+
 def decimate(P, F, target, detail=2.6, r0=6.0, r1=17.0):
     import fast_simplification as fs, trimesh
     m = trimesh.Trimesh(P, F, process=False); m.merge_vertices(); m.update_faces(m.nondegenerate_faces()); m.remove_unreferenced_vertices()
@@ -194,8 +220,7 @@ def unwrap_bake(P, F, tree, col, res, pad=6, cost=2.0, Psrc=None):
         ok = (l1 >= -0.02) & (l2 >= -0.02) & (l3 >= -0.02)
         if not ok.any(): continue
         w = np.stack([l1, l2, l3], 1)[ok]; pos = w[:, 0:1] * Q2[t[0]] + w[:, 1:2] * Q2[t[1]] + w[:, 2:3] * Q2[t[2]]
-        _, ii = tree.query(pos, workers=-1); gi = g[ok].astype(int) - 0
-        gi = np.floor(g[ok]).astype(int); img[gi[:, 1], gi[:, 0]] = col[ii]; cov[gi[:, 1], gi[:, 0]] = True
+        _, ii = tree.query(pos, k=5, workers=-1); gi = np.floor(g[ok]).astype(int); img[gi[:, 1], gi[:, 0]] = col[ii].mean(1); cov[gi[:, 1], gi[:, 0]] = True   # mean of the 5 nearest source samples: no stair-stepped colour edges
     from scipy.ndimage import distance_transform_edt
     _, (iy, ix) = distance_transform_edt(~cov, return_indices=True); img = img[iy, ix]   # bleed colour into the gutters
     return P2, idx, vm, uv, np.clip(img, 0, 255).astype(np.uint8), cov
@@ -245,7 +270,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('raw'); ap.add_argument('out'); ap.add_argument('id')
     ap.add_argument('--spec', default=os.path.join(ROOT, 'tools', 'charkit', 'specs', 'milo.charkit.json')); ap.add_argument('--layers', default='top,bottoms,shoes')
     ap.add_argument('--height', type=float, default=125.0); ap.add_argument('--body-tris', type=int, default=7000); ap.add_argument('--dz', type=float, default=-3.0)
-    ap.add_argument("--chart-cost", type=float, default=0.45); ap.add_argument('--no-tuck', action='store_true'); ap.add_argument('--clean', type=float, default=0.0, help='mesh hygiene radius (cm) around the hands'); ap.add_argument('--smooth', type=int, default=6); a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
+    ap.add_argument("--chart-cost", type=float, default=0.45); ap.add_argument('--no-tuck', action='store_true'); ap.add_argument('--remesh-head', type=float, default=0.0, help='neck plane y (cm): rebuild everything above it as a clean closed solid'); ap.add_argument('--closing', type=int, default=3); ap.add_argument('--hand-detail', type=float, default=2.6); ap.add_argument('--vox', type=float, default=0.12); ap.add_argument('--clean', type=float, default=0.0, help='mesh hygiene radius (cm) around the hands'); ap.add_argument('--smooth', type=int, default=6); a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
     # 1 outfit pieces, separate meshes, own atlas rows
     od = os.path.join(a.out, '_outfit')
     subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'charkit', 'gen.py'), a.spec, od, '--skip-gate', '--layers', a.layers], check=True, capture_output=True)
@@ -268,22 +293,43 @@ def main():
     # 2 body
     P, F, UV, tex = load_raw(a.raw, a.height, a.dz); print('raw', len(F), 'tris')
     tree, col = sample_colours(P, F, UV, tex)
-    Pd, Fd = decimate(P, F, a.body_tris); print('decimated', len(Fd), 'tris')
+    if a.remesh_head:
+        P, F = remesh_head(P, F, a.remesh_head, a.closing, a.vox)
+    Pd, Fd = decimate(P, F, a.body_tris, detail=a.hand_detail); print('decimated', len(Fd), 'tris')
+    if a.remesh_head:   # even out the head: flip sliver triangles, then relax the vertices along the closed surface (3 rounds)
+        import head_remesh as H
+        from scipy.spatial import cKDTree
+        surf = cKDTree(P[P[:, 1] > a.remesh_head + 0.5]); hc = [np.array([0, 100.0, -2.0]), np.array([0, 112.0, -2.0])]
+        for _ in range(3):
+            Pd, Fd, nf = clean_region(Pd, Fd, hc, 16.0, flips=12, smooth=0); Pd = H.relax(Pd, Fd, Pd[:, 1] > a.remesh_head + 5.5, surf, iters=12); print('head relax: flipped', nf)
+        lc2 = [np.array([14.0, 94.0, -3.5]), np.array([-14.0, 94.0, -3.5])]   # jaw hinge and lobe: broad skin triangles several centimetres long are split to a sensible size
+        for _ in range(8):
+            Pd, Fd, nf = clean_region(Pd, Fd, lc2, 8.5, smooth=0); Pd, Fd, ns = split_slivers(Pd, Fd, lc2, 8.5, surf, ratio=4.0, min_edge=2.0, max_len=99.0, snap=0.5); print('jaw clean: flipped', nf, 'split', ns)
+            if ns == 0: break
+        for sg in (1, -1):   # round off the lobe tips the decimator leaves as thin skin teeth
+            Pd = H.round_tips(Pd, Fd, np.array([sg * 14.0, 94.2, -4.5]), 3.2, iters=3)
     # the quadric decimator sometimes leaves a vertex floating off the source (a skin dagger under the lobe): bring any vertex near the ears that is further than 5 mm from the source surface back onto it
     zc = [np.array([14.5, 99.0, -4.5]), np.array([-14.5, 99.0, -4.5]), np.array([10.5, 90.0, -3.0]), np.array([-10.5, 90.0, -3.0])]; zr = [11.0, 11.0, 7.0, 7.0]
     dd, ii = tree.query(Pd); near = np.zeros(len(Pd), bool)
     for c, rr_ in zip(zc, zr): near |= np.linalg.norm(Pd - c, axis=1) < rr_
-    far = near & (dd > 0.5); Pd = Pd.copy(); Pd[far] = tree.data[ii[far]]; print('reprojected', int(far.sum()), 'floating ear vertices onto the source')
+    nape = (Pd[:, 1] > 80) & (Pd[:, 1] < 106) & (Pd[:, 2] < -1.0) & (np.abs(Pd[:, 0]) < 17)   # back and nape of the head: hair tips and neck back
+    far = ((near & (dd > 0.5)) | (nape & (dd > 0.35))) & (not a.remesh_head); Pd = Pd.copy(); Pd[far] = tree.data[ii[far]]; print('reprojected', int(far.sum()), 'floating ear vertices onto the source')
     # Rodin's ears stand 0.61 of their height off the skull (child ears sit near 0.45-0.55, the gate allows 0.55): lay them back by 18 % of the stand-off, hair around them follows smoothly
     for sg in (1, -1):
         c = np.array([sg * 14.5, 99.0, -4.5]); rr_ = np.linalg.norm(Pd - c, axis=1); w = 1 - np.clip((rr_ - 4.0) / 3.0, 0, 1); w = w * w * (3 - 2 * w)
         ax = sg * Pd[:, 0]; x0 = 11.3; Pd[:, 0] = np.where(ax > x0, sg * (x0 + (ax - x0) * (1 - float(os.environ.get('EAR_PULL', '0.18')) * w)), Pd[:, 0])
+    sq = float(os.environ.get('WRIST_SQ', '0'))
+    if sq > 0:   # round the wrist: draw the broad heel of the hand (the slab between the cuff and the fingers) in towards the arm axis
+        ss = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))
+        for sg in (1, -1):
+            x = sg * Pd[:, 0]; w = ss((Pd[:, 1] - 43) / 3) * (1 - ss((Pd[:, 1] - 52) / 3)) * ss((x - 13.5) / 2.5) * (x < 20.4)
+            Pd[:, 0] = np.where(w > 0, sg * (20.4 - (20.4 - x) * (1 - sq * w)), Pd[:, 0])
     if a.clean:
         hc = _hand_centres(Pd)
         for _ in range(7):
             Pd, Fd, nf = clean_region(Pd, Fd, hc, a.clean, smooth=0); Pd, Fd, ns = split_slivers(Pd, Fd, hc, a.clean, tree); print('hand clean: flipped', nf, 'split', ns)
         Pd, Fd, nf = clean_region(Pd, Fd, hc, a.clean, smooth=a.smooth); print('hand clean: flipped', nf, 'tris', len(Fd))
-        for _pass in range(3):
+        for _pass in range(0 if a.remesh_head else 3):
             ec = _ear_neck_centres(Pd)[:2]   # ears: the decimator leaves flat shards of hair and lobe several centimetres long beside them
             for _ in range(10):
                 Pd, Fd, nf = clean_region(Pd, Fd, ec, 10.0, smooth=0); Pd, Fd, ns = split_slivers(Pd, Fd, ec, 10.0, tree, ratio=7.0, min_edge=2.0, max_len=99.0, snap=0.5); print('ear clean: flipped', nf, 'split', ns)
@@ -291,6 +337,10 @@ def main():
             lc = [np.array([14.0, 94.5, -4.5]), np.array([-14.0, 94.5, -4.5])]   # under the lobe: skin only, so split at a lower ratio than around the hair
             for _ in range(10):
                 Pd, Fd, nf = clean_region(Pd, Fd, lc, 6.0, smooth=0); Pd, Fd, ns = split_slivers(Pd, Fd, lc, 6.0, tree, ratio=4.0, min_edge=2.0, max_len=99.0, snap=0.5); print('lobe clean: flipped', nf, 'split', ns)
+                if ns == 0: break
+            nc = [np.array([0.0, 92.0, -8.0]), np.array([8.0, 91.0, -6.0]), np.array([-8.0, 91.0, -6.0])]   # nape and back of the neck: long thin hair triangles split, then flipped
+            for _ in range(8):
+                Pd, Fd, nf = clean_region(Pd, Fd, nc, 8.0, smooth=0); Pd, Fd, ns = split_slivers(Pd, Fd, nc, 8.0, tree, ratio=5.0, min_edge=1.5, max_len=99.0, snap=0.5); print('nape clean: flipped', nf, 'split', ns)
                 if ns == 0: break
             if _pass and ns == 0: break
     # 3 tuck the body under the garments first (on the welded mesh, so nothing cracks), then unwrap the tucked shape so the charts match
