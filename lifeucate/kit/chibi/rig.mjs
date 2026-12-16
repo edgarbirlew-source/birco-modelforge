@@ -44,7 +44,9 @@ export function writeChibiGLB(parts, opts) {
       attrs.JOINTS_0 = acc(J, 'VEC4', 5121, n, 34962); attrs.WEIGHTS_0 = acc(W, 'VEC4', 5126, n, 34962);
     }
     const ia = M.idx, idx = acc(new Uint16Array(ia), 'SCALAR', 5123, ia.length, 34963); if (n > 65535) throw new Error('too many vertices');
-    meshes.push({ name: pt.name, primitives: [{ attributes: attrs, indices: idx, material: 0 }] }); const node = { name: pt.name, mesh: meshes.length - 1, extras: pt.extras }; if (pt.skin) node.skin = 0; if (pt.translation) node.translation = pt.translation.map((v) => v * scale); nodes.push(node); meshNodes.push(nodes.length - 1);
+    const material = opts.embeddedLayerOptions ? mats.length : 0;
+    if (opts.embeddedLayerOptions) mats.push({ ...structuredClone(mats[0]), name: 'part_' + pt.name });
+    meshes.push({ name: pt.name, primitives: [{ attributes: attrs, indices: idx, material }] }); const node = { name: pt.name, mesh: meshes.length - 1, extras: pt.extras }; if (pt.skin) node.skin = 0; if (pt.translation) node.translation = pt.translation.map((v) => v * scale); nodes.push(node); meshNodes.push(nodes.length - 1);
   });
   if (opts.skeleton) {
     const ibm = new Float32Array(SKIN_BONES.length * 16); SKIN_BONES.forEach((b, i) => { const m = new THREE.Matrix4().makeTranslation(-b.pos.x * scale, -b.pos.y * scale, -b.pos.z * scale); m.toArray(ibm, i * 16); });
