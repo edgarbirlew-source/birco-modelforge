@@ -1,0 +1,13 @@
+{
+ "about": "Edgar's own Lifeucate master character sheet for the chef ('Mustache Man', 175 cm), from the Lifeucate Drive folder Master Character Reference Sheets (chef_master_profile.png). It is cartoon reference art, not a photo of a person, so it is kept in the repo and sent as the source.",
+ "reference_files": [
+  {
+   "file": "ref_chef_master_profile.ref.jpg",
+   "label": "chef master profile sheet: 8 views, 175 cm"
+  },
+  {
+   "file": "ref_chef_face.ref.jpg",
+   "label": "chef master profile sheet: head and face, front"
+  }
+ ]
+}

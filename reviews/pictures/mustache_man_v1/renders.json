@@ -1,0 +1,29 @@
+{
+ "sha256": "b87114435e8ea39c2870354bdf6f9aa600853d6998f95f3e1add4eb0bde420e8",
+ "files": [
+  {
+   "file": "detail_face_front.render.jpg",
+   "label": "face, front, close"
+  },
+  {
+   "file": "detail_face_three_quarter.render.jpg",
+   "label": "face, three-quarter, close"
+  },
+  {
+   "file": "detail_head_back.render.jpg",
+   "label": "back of the head and neck"
+  },
+  {
+   "file": "detail_hands.render.jpg",
+   "label": "hands and tank top"
+  },
+  {
+   "file": "detail_feet.render.jpg",
+   "label": "bare feet"
+  },
+  {
+   "file": "detail_shorts_hem_back.render.jpg",
+   "label": "shorts hem from behind"
+  }
+ ]
+}
