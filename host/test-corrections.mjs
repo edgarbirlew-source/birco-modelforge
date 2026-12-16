@@ -2,10 +2,11 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createHash, randomUUID } from 'node:crypto';
 import { spawn } from 'node:child_process';
-import { mkdtemp, mkdir, readdir, readFile, rm, writeFile, copyFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readdir, readFile, rm, writeFile, copyFile, symlink } from 'node:fs/promises';
 import { once } from 'node:events';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createServer } from 'node:net';
 
 function openFixture() {
@@ -23,6 +24,8 @@ function openFixture() {
 test('signed-in ModelForge performs an isolated edit, preserves source and refuses unsupported or stale requests', async t => {
  const root=await mkdtemp(join(tmpdir(),'mf-correction-test-'));
  t.after(()=>rm(root,{recursive:true,force:true}));
+ // The isolated server imports the project's pinned sharp dependency (ESM ignores NODE_PATH).
+ await symlink(fileURLToPath(new URL('./node_modules/', import.meta.url)), join(root,'node_modules'), 'dir');
  const serverPath=join(root,'server.mjs'), asset=join(root,'public/models/data/test.glb');
  for(const name of ['server.mjs','corrections.mjs','wardrobe.mjs','connect.mjs','gen.mjs','turnaround_preprocessor.mjs','turnaround-silhouette.mjs','character-worker-plan.mjs','providers.mjs','mesh-repair.mjs','edit-engine.mjs','edit-plan.mjs','edit-understand.mjs','rig.mjs','appearance.mjs','issues.mjs','builds.mjs','photo-prep.mjs','moderation.mjs','references.mjs','removed.mjs','categories.mjs','sounds.mjs','sound-listen.mjs','audiocom.mjs','release-review.mjs','review-gate.mjs','reviewer-guide.mjs','face-review.mjs','model-candidates.mjs','candidate-kit-pack.mjs','build-kits.mjs','touchup.mjs','say.mjs','voice-providers.mjs','storage.mjs','scans.mjs','upload-sets.mjs']) await copyFile(new URL(name,import.meta.url),join(root,name));
  const readerPath=join(root,'edit-understand.mjs'), readerCode=await readFile(readerPath,'utf8');
