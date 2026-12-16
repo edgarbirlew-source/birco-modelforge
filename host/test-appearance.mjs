@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import { readFile, mkdtemp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { readGLB, sha } from './edit-engine.mjs';
+import sharp from 'sharp';
+import { readGLB, sha, writeGLB } from './edit-engine.mjs';
 import { resolveLook, gltfWithLook, packTris, unpackTris, cleanLookDoc, cleanOutfit, finishOf, alikeKey, niceName, hexToLinear, linearToHex } from './public/mf-look.mjs';
 import { PRESETS, DAY_SKY, OUTDOOR, STUDIO, ENV_MAP_INTENSITY, TONE_MAPPING, HDR_CAP, HDR_MAX_WIDTH } from './public/mf-lights.mjs';
 
@@ -229,4 +230,61 @@ test('hotfix: swapped tops and bottoms are paused until they truly replace the s
   const presets = l.slice(l.indexOf('export const OUTFITS'), l.indexOf('];', l.indexOf('export const OUTFITS')));
   assert.ok(!/top: '(tshirt|longsleeve)'|bottoms: 'trousers'/.test(presets), 'no outfit swaps a paused top or bottoms');
   assert.ok(l.includes("export const SWAP_ALLOWED = new Set(['top:tank', 'bottoms:shorts'])") && presets.includes("name: 'Tank and shorts', layers: { top: 'tank', bottoms: 'shorts'"), 'the plain tank and shorts are offered (Edgar 2026-12-01)');
+});
+
+async function outfitExportFixture() {
+  const image = Buffer.from([2, 15, 33, 255, 36, 51, 71, 222, 142, 125, 138, 200, 231, 222, 209, 255]);
+  const png = await sharp(image, { raw: {width: 2, height: 2, channels: 4} }).png().toBuffer();
+  const views = [Buffer.from(Float32Array.from([0,0,0, 1,0,0, 0,1,0]).buffer),
+    Buffer.from(Float32Array.from([0,0, .2,.1, .1,.2]).buffer), png];
+  const json = { asset: {version:'2.0'}, buffers:[{}], bufferViews:views.map(v => ({buffer:0,byteLength:v.length})),
+    accessors:[{bufferView:0,count:3,componentType:5126,type:'VEC3'}, {bufferView:1,count:3,componentType:5126,type:'VEC2'}],
+    scenes:[{nodes:[0,2,3]}], scene:0, nodes:[
+      {name:'Hair', children:[1], extras:{mf_layer:'hair',mf_option:'photo',mf_default:true}}, {name:'Hair shape',mesh:0},
+      {name:'Jacket',mesh:0,extras:{mf_layer:'top',mf_option:'photo',mf_default:true}},
+      {name:'Other style',mesh:0,extras:{mf_layer:'hair',mf_option:'other',mf_default:false}},
+    ],
+    meshes:[{primitives:[{attributes:{POSITION:0,TEXCOORD_0:1},material:0}]}],
+    materials:[{name:'shared atlas',alphaMode:'BLEND',pbrMetallicRoughness:{baseColorFactor:[1,1,1,0.75],baseColorTexture:{index:0},roughnessFactor:0.526}}],
+    textures:[{source:0,sampler:0}], samplers:[{wrapS:33071}], images:[{bufferView:2,mimeType:'image/png'}],
+  };
+  return {image, bytes:writeGLB({json,views,parts:[]})};
+}
+const outfitMaterial = ({json}, n) => json.materials[json.meshes[json.nodes[n].mesh].primitives[0].material];
+async function outfitPixels(doc, texInfo) {
+  const t = doc.json.textures[texInfo.index], i = doc.json.images[t.source];
+  return sharp(doc.views[i.bufferView]).ensureAlpha().raw().toBuffer();
+}
+
+test('GLB bake isolates authored hair swatch from shared meshes and keeps shading, alpha and sampler', async () => {
+  const {image,bytes} = await outfitExportFixture(), before = await readGLB(bytes), original = sha(bytes);
+  const {bytes: out, notes} = await bakeLook(bytes, cleanLookDoc({outfit:{layers:{hair:'photo'},colors:{hair:'#8c2f1c'}}}));
+  const after = await readGLB(out), src = outfitMaterial(before,1), recolored = outfitMaterial(after,1), pbr = recolored.pbrMetallicRoughness;
+  assert.deepEqual(notes, []);
+  assert.deepEqual(pbr.baseColorFactor, [...hexToLinear('#8c2f1c').map(x => x / hexToLinear('#bcbcbc')[0]), .75]);
+  assert.deepEqual(outfitMaterial(after,2), src);
+  assert.deepEqual(outfitMaterial(after,3), src);
+  assert.equal(pbr.roughnessFactor, src.pbrMetallicRoughness.roughnessFactor);
+  assert.equal(recolored.alphaMode, src.alphaMode);
+  assert.equal(after.json.textures[pbr.baseColorTexture.index].sampler, 0);
+  const color = await outfitPixels(after, pbr.baseColorTexture);
+  assert.deepEqual(await outfitPixels(after, src.pbrMetallicRoughness.baseColorTexture), image);
+  assert.notEqual(pbr.baseColorTexture.index, 0);
+  for (let i = 0; i < image.length; i += 4) {
+    assert.equal(color[i], color[i + 1]); assert.equal(color[i + 1], color[i + 2]); assert.equal(color[i + 3], image[i + 3]);
+  }
+  assert.ok(color[0] < color[4] && color[4] < color[8], 'map keeps luminance differences');
+  assert.deepEqual(after.json.accessors, before.json.accessors);
+  assert.equal(sha(bytes), original);
+});
+
+test('bright swatches stay in valid glTF factor range; unsupported wardrobe choice never tints fallback', async () => {
+  const {bytes} = await outfitExportFixture(), before = await readGLB(bytes);
+  const {bytes: out, notes} = await bakeLook(bytes, cleanLookDoc({outfit:{layers:{hair:'photo',top:'remote_tank'},colors:{hair:'#ffeddd',top:'#ff0000'}}}));
+  const after = await readGLB(out), pbr = outfitMaterial(after,1).pbrMetallicRoughness;
+  assert.deepEqual(pbr.baseColorFactor,[1,1,1,.75]);
+  const color = await outfitPixels(after,pbr.baseColorTexture);
+  assert.ok(color[0] > color[1] && color[1] > color[2], 'linear gain is encoded in the image without illegal glTF factors');
+  assert.deepEqual(outfitMaterial(before,2), outfitMaterial(after,2));
+  assert.match(notes.join(' '), /top: selected Closet option is not embedded/);
 });
