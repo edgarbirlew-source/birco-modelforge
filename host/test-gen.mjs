@@ -5,6 +5,26 @@ import http from 'node:http';
 import { mkdtempSync, rmSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import assert from 'node:assert/strict';
+import { replaceRodinCharacterView, rodinCharacterRecipe } from './gen.mjs';
+const jpgBytes = v => Buffer.from([0xff, 0xd8, 0xff, v]);
+const threeViews = [jpgBytes(0), jpgBytes(1), jpgBytes(2)];
+const croppedSheet = jpgBytes(3);
+assert.deepEqual(replaceRodinCharacterView(threeViews, 1, croppedSheet), [threeViews[0], croppedSheet, threeViews[2]]);
+assert.deepEqual(replaceRodinCharacterView(threeViews.slice(0, 1), 0, croppedSheet), [croppedSheet]);
+assert.equal(replaceRodinCharacterView(threeViews, -1, croppedSheet), threeViews);
+assert.equal(replaceRodinCharacterView(threeViews, 1, Buffer.from('not a JPEG')), threeViews);
+assert.deepEqual(threeViews, [jpgBytes(0), jpgBytes(1), jpgBytes(2)]);
+const storedRodinJob = { kind: 'character', prediction: 'prior-prediction', images: ['first', 'second', 'third'],
+  input: { tier: 'Gen-2', quality: 'high', material: 'PBR', mesh_mode: 'Quad',
+    geometry_file_format: 'glb', tapose: true, images: 3, prompt: 'private work note' } };
+assert.deepEqual(rodinCharacterRecipe(storedRodinJob), { version: 'rodin-character-gen2-v1', provider: 'hyper3d/rodin',
+  tier: 'Gen-2', quality: 'high', material: 'PBR', meshMode: 'Quad', format: 'glb', tPose: true, referenceCount: 3 });
+assert.equal(rodinCharacterRecipe({ ...storedRodinJob, route: 'gpu' }), null);
+assert.equal(rodinCharacterRecipe({ ...storedRodinJob, images: ['first'] }), null);
+assert.equal(rodinCharacterRecipe({ ...storedRodinJob, input: { ...storedRodinJob.input, tapose: false } }), null);
+console.log('ok character crop preserves separate references; exact source recipe is safe to display');
+
 const gen = mkdtempSync(join(tmpdir(), 'mf-gen-'));
 const GLB = Buffer.from('glTF fake model bytes');
 const seen = { files: 0, predictions: [], auth: new Set() }; let polls = 0;
