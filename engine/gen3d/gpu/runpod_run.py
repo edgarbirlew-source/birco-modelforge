@@ -117,6 +117,19 @@ def pack(d):
         manifest = source.read()
     job = json.loads(manifest)
     plan = job.get('character_plan')
+    if isinstance(plan, dict) and plan.get('version') == 2:
+        from character_views import approved_views
+        files, _, _ = approved_views(job, d)
+        files['job.json'] = manifest
+        with open(os.path.join(os.path.dirname(__file__), 'character_views.py'), 'rb') as helper:
+            files['character_views.py'] = helper.read()
+        b = io.BytesIO()
+        with tarfile.open(fileobj=b, mode='w:gz') as tf:
+            for name, data in files.items():
+                entry = tarfile.TarInfo(name)
+                entry.size = len(data)
+                tf.addfile(entry, io.BytesIO(data))
+        return base64.b64encode(b.getvalue()).decode()
     if plan is not None:
         # The three reviewers approved the exact JPEG bytes, not a visually similar WebP.
         if (not isinstance(plan, dict) or plan.get('version') != 1 or

@@ -124,7 +124,12 @@ async function prepare() {
     let job;
     try {
       job = gpuJob(b, name);
-      if (b.characterPlan && !validCharacterPlan(b.characterPlan, await readFile(join(WORK, b.id, job.images[0])))) throw new Error('input mismatch');
+      if (b.characterPlan?.version === 2) {
+        for (const {n,sha256} of b.characterPlan.views) {
+          if (createHash('sha256').update(await readFile(join(WORK,b.id,`photo_${n}.jpg`))).digest('hex') !== sha256)
+            throw new Error('input mismatch');
+        }
+      } else if (b.characterPlan && !validCharacterPlan(b.characterPlan, await readFile(join(WORK, b.id, job.images[0])))) throw new Error('input mismatch');
     } catch (error) {
       if (!b.characterPlan) throw error;
       await status(b.id, { status: 'failed', error: 'The worker input did not match the approved character plan. No GPU was started.' });
@@ -155,7 +160,12 @@ async function prepare() {
 export function gpuJob(b, name) {
   if (b.type === 'material') return materialJob(b, name);
   if (b.type === 'photogrammetry') return fineJob(b, name);
-  if (b.characterPlan && (!validCharacterPlan(b.characterPlan) || b.photos.length !== 1 ||
+  if (b.characterPlan?.version === 2) {
+    const plan = b.characterPlan;
+    if (!validCharacterPlan(plan) || b.photos.length !== plan.views.length || Object.keys(b.views || {}).length !== plan.views.length ||
+        plan.views.some(({view,n}) => b.views?.[view] !== n || b.photos[n]?.n !== n || b.photos[n].ext !== 'jpg'))
+      throw new Error('Invalid multi-character worker plan');
+  } else if (b.characterPlan && (!validCharacterPlan(b.characterPlan) || b.photos.length !== 1 ||
       b.photos[0].n !== 0 || b.photos[0].ext !== 'jpg' || Object.keys(b.views || {}).length)) {
     throw new Error('Invalid single-character worker plan');
   }
@@ -258,7 +268,8 @@ async function finishOne(b, name, src) {
     await status(b.id, { status: 'failed', cost, error: whyFailed(meta.error) + (cost ? ` (cost about $${cost.toFixed(2)})` : '') });
     return false;
   }
-  if (b.characterPlan && (!validCharacterPlan(b.characterPlan) || meta.character_input_sha256 !== b.characterPlan.sha256)) {
+  if (b.characterPlan && (!validCharacterPlan(b.characterPlan) || meta.character_input_sha256 !== b.characterPlan.sha256 ||
+      (b.characterPlan.version === 2 && b.characterPlan.views.some(v => meta.character_view_sha256?.[v.view] !== v.sha256)))) {
     await status(b.id, { status: 'failed', cost, error: 'GPU input receipt did not match this build’s approved reference. Candidate not accepted.' });
     return false;
   }
