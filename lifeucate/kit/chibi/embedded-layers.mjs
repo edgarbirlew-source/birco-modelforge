@@ -1,6 +1,6 @@
 // Convert authored part nodes to the embedded layer-option shape the Workbench registers.
 // Keep original node indices and identity transforms, joints and skin weights untouched.
-const LABELS = Object.freeze({body:'Body', hands:'Hands', hair:'Hair', top:'Top', bottoms:'Bottoms', shoes:'Shoes', acc:'Accessories'});
+const LABELS = Object.freeze({body:'Body', hands:'Hands', hair:'Hair', top:'Top', bottoms:'Bottoms', shoes:'Shoes'});
 export function embeddedLayerRoots(nodes, meshRoots) {
   const result=[], groupByLayer=new Map();
   for (const i of meshRoots) {
