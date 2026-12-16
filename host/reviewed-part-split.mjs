@@ -11,6 +11,16 @@ const PART = {body:null, hair:'hair', mustache:'facial_hair', top:'top', bottom:
 const ATTR = {POSITION:3,NORMAL:3,TANGENT:4,TEXCOORD_0:2,TEXCOORD_1:2};
 const LIMIT = 40*1024*1024;
 const TRI_LIMIT = 320000;
+const SEAM_LIMIT = 65536;
+const seamPlans = new WeakMap();
+
+// Capability is minted by the verified splitter, never taken from GLB extras or a request body.
+export function reviewedSeamsFor(bytes, preview) {
+  const record = seamPlans.get(preview);
+  valid(record && Buffer.isBuffer(bytes) && bytes.length <= LIMIT &&
+    digest(bytes) === record.sha256, 'seam capability does not match the exact split bytes');
+  return record.groups;
+}
 const int = x=>Number.isSafeInteger(x)&&x>=0;
 const valid = (ok, why)=>{if (!ok) throw new Error('Reviewed part split: '+why);};
 const keys = (o, k)=>o && typeof o==='object' && !Array.isArray(o) && Object.keys(o).length===k.length && k.every(s=>Object.hasOwn(o,s));
@@ -120,7 +130,7 @@ export function splitReviewedStatic(source, plan, trustedReview) {
     j.bufferViews.push({buffer:0,byteLength:b.length,target});views.push(b);
     j.accessors.push({bufferView,type,componentType,count:n,...range});return index;
   };
-  const summary=[], ownership=new Uint8Array(vertexCount), shared=new Uint8Array(vertexCount);
+  const summary=[], localMaps=[], ownership=new Uint8Array(vertexCount), shared=new Uint8Array(vertexCount);
   for(const [partIndex,p] of plan.parts.entries()) {
     const verts=new Map(), map=[], indices=Buffer.alloc(p.triangles.length*12);
     let out=0;
@@ -154,11 +164,22 @@ export function splitReviewedStatic(source, plan, trustedReview) {
     const layer=PART[p.id];
     const meta={mf_part:p.id,...(layer?{mf_layer:layer,mf_option:p.id,mf_label:p.id,mf_default:true,mf_keep:true}:{})};
     j.nodes[0].children.push(j.nodes.push({name:p.id,mesh,extras:meta})-1);
+    localMaps.push(map);
     summary.push({id:p.id,triangles:p.triangles.length,vertices:map.length});
   }
   const bytes=writeGLB({json:j,parts:[],views,extBuffers:[]});
   valid(bytes.length<=LIMIT,'output exceeds preview byte cap');
   const sharedSourceVertices=shared.reduce((n,x)=>n+x,0);
-  return {bytes,sha256:digest(bytes),planSha256,parts:summary,state:'preview',sharedSourceVertices,
+  const sha256=digest(bytes), bySource=new Map();
+  let members=0;
+  for(const [part,map] of localMaps.entries()) for(const [local,source] of map.entries()) {
+    if(!shared[source])continue;
+    valid(++members<=SEAM_LIMIT,'too many joined boundary copies for the rig pilot');
+    if(!bySource.has(source))bySource.set(source,[]);
+    bySource.get(source).push(Object.freeze({node:part+1,local}));
+  }
+  const preview={bytes,sha256,planSha256,parts:summary,state:'preview',sharedSourceVertices,
     rigging:sharedSourceVertices?'requires_shared_seam_weights':'not_verified'};
+  seamPlans.set(preview,{sha256,groups:Object.freeze([...bySource.values()].map(Object.freeze))});
+  return preview;
 }
