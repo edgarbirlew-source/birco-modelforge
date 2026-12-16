@@ -305,12 +305,13 @@
      const cards=use.map(k=>{const c=el('section',{class:'mfc-card'}),st=el('p',{class:'mfc-cardst'},'Reading…');c.append(el('h4',{},names[k]),st);grid.append(c);return {k,c,st};});
      const outs=await Promise.all(cards.map(async x=>{try{const j=await post('/api/corrections',{...body,ai:x.k,requestId:crypto.randomUUID()});return {x,c:j.correction};}catch(e){return {x,e};}}));
      uuid=null;if(seq!==generation)return;
-     let ready=0;
+     let ready=0, diagnostics=0;
      for(const o of outs){const {x}=o;if(o.e){x.st.textContent='Did not finish: '+o.e.message;continue;}
-      const c=o.c;if(c.state==='preview_ready'&&c.report?.gatesPassed!==false)ready++;
+      const c=o.c;if(c.op==='diagnostic_head_preview'){diagnostics++;x.st.textContent='Head stabilization selected. Preview only; other defects unchanged.';x.c.append(actions(c,names[x.k]));continue;}
+      if(c.state==='preview_ready'&&c.report?.gatesPassed!==false)ready++;
       x.st.textContent=c.state==='preview_ready'?(c.report?.gatesPassed===false?'Copy made, but a check failed.':'Edited copy ready.'):'Nothing changed.';
       const box=el('div');report(c,box,true);x.c.append(actions(c,names[x.k]),box);}
-     info.textContent=ready?ready+' of '+cards.length+' copies are ready. Tap “View edited copy” on each to look, then accept the one you want. Nothing is saved until you accept.':'None of the readers could make that change. See why below.';
+     info.textContent=diagnostics&&!ready?'The readers that selected head stabilization use the same checked preview. Nothing was saved.':ready?ready+' of '+cards.length+' copies are ready. Tap “View edited copy” on each to look, then accept the one you want. Nothing is saved until you accept.':'None of the readers could make that change. See why below.';
      lastResults={ready,total:cards.length};
      grid.scrollIntoView({block:'start',behavior:'smooth'});
     }else{
@@ -319,6 +320,11 @@
     if(draftKey===body.source+':'+body.modelId&&uuid===body.requestId){uuid=null;}
     if(seq!==generation)return;
     const c=j.correction,vt=c.report?.vote;
+    if(c?.op==='diagnostic_head_preview'){
+     info.textContent=(j.repairPlanner?j.repairPlanner+' selected head stabilization. ':'')+'Preview only. Hair, elbows and facial controls were not changed.';
+     result.append(actions(c));result.scrollIntoView({block:'start',behavior:'smooth'});
+     return;
+    }
     info.textContent=j.saved?.version?'Done: saved as version '+j.saved.version+' ('+vt.ready+' of '+vt.of+' AIs said ready, every check passed). Tap “Show version '+j.saved.version+' now” to see it; “Go back to the original” undoes it.'
      :c.state==='preview_ready'?(c.report?.gatesPassed===false?'Edited copy made, but a check failed (see below), so it was not saved as a version. The model is unchanged.'
      :vt&&!vt.passed?'Edited copy made, but only '+vt.ready+' of '+vt.of+' AIs said ready, so it was not saved as a version. Look at it below and accept it yourself if you like it.'
