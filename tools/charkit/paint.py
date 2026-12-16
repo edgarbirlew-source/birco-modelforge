@@ -217,6 +217,8 @@ def p_cord(T, X, part):
 PAINTERS = dict(skin=p_skin, ear=p_ear, head=face_decal, hand=p_hand, hair=p_hair, hoodie=p_hoodie, sleeve=p_sleeve, shorts=lambda T, X, p: p_shorts(T, X, p), shorts_pelvis=lambda T, X, p: p_shorts(T, X, p, True), sock=p_sock, shoe=p_shoe, cord=p_cord)
 
 def make_face(spec, views_dir=None):
+    if spec.get('face', {}).get('image'):
+        import paint_people; return paint_people.load_front_face(spec)
     """face decal source: detail = front art minus its low-frequency colour (so the face colours stay the flat skin tone and only eyes/brows/mouth/nose carry over)"""
     import sys; sys.path.insert(0, '/home/user/workspace/mfc/tools/modelsheet'); sys.path.insert(0, '/home/user/workspace/rc')
     from r2c import load
@@ -229,3 +231,5 @@ def make_face(spec, views_dir=None):
     # skin tone from the cheeks and chin (median of the face colours)
     ch = img[int(f.sole - 99 * sc):int(f.sole - 93 * sc), int(f.cx - 8 * sc):int(f.cx + 8 * sc)].reshape(-1, 3); skin = np.median(ch, axis=0)
     return (img, sc, f.cx, f.sole, detail), skin
+
+from paint_people import PEOPLE_PAINTERS; PAINTERS.update(PEOPLE_PAINTERS)

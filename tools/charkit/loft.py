@@ -310,14 +310,70 @@ def hair_cap(d, skull_rings):
         x = sx + (ox - sx) * tau; z = sz + (oz - sz) * tau
         rad = np.hypot(x - ocx2, z - ocz2) + 1e-9; x = x + wob * (x - ocx2) / rad; z = z + wob * (z - ocz2) / rad
         P[j, :, 0] = x; P[j, :, 1] = y; P[j, :, 2] = z
+    if d.get('curl_bump'):     # tight curls: round lumps pushed out of the hair surface (3D cellular noise, so the shell stays closed and seamless)
+        cell, amp = d['curl_bump']; f1, _, _ = cells3(P, cell); lump = np.clip(1 - f1 / 0.62, 0, 1) ** 0.7
+        c = np.stack([L_c for L_c in P[:, :-1, :].mean(axis=1)], 0); rad = P - c[:, None, :]; rad[..., 1] *= 0.35; rad /= np.maximum(np.linalg.norm(rad, axis=2, keepdims=True), 1e-9)
+        jj = np.arange(n_rows); fade = (np.clip((jj - 1) / 2.0, 0, 1) * np.clip((n_rows - 1 - jj) / 3.0, 0, 1))[:, None]; P = P + rad * (amp * lump * fade)[..., None]; P[:, -1] = P[:, 0]
     L = Loft(dict(d, rings=None)); L.P = P; L.ring_c = P[:, :-1, [0, 2]].mean(axis=1); L.ring_rot = np.zeros(n_rows); return L.finish()
+
+def cells3(P, size, seed=0.0):
+    """3D cellular noise: distance to the nearest and second-nearest jittered feature point (in cells), and the offset to the nearest one (cm)"""
+    q = P / size; base = np.floor(q); best = np.full(q.shape[:-1], 9.0); second = best.copy(); vec = np.zeros(q.shape)
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            for dz in (-1, 0, 1):
+                c = base + np.array([dx, dy, dz]); h = np.sin(c @ np.array([127.1, 311.7, 74.7]) + seed) * 43758.5453
+                j = np.stack([h - np.floor(h), np.sin(h) * 0.5 + 0.5, np.cos(h * 1.7) * 0.5 + 0.5], -1); off = q - (c + 0.15 + 0.7 * j); dd = np.linalg.norm(off, axis=-1)
+                closer = dd < best; second = np.where(closer, best, np.minimum(second, dd)); vec = np.where(closer[..., None], off * size, vec); best = np.minimum(best, dd)
+    return best, second, vec
+
+class SweepLoft(Loft):
+    """a tube swept along a 3D path (mustache, straps): normals point away from the path, not away from a vertical axis"""
+    def normals(s):
+        Loft.normals(s); P = s.P; out = P - s.centre[:, None, :]
+        sg = np.sign((s.Nrm * out).sum(axis=2, keepdims=True)); sg[sg == 0] = 1; s.Nrm = s.Nrm * sg
+
+def sweep(d):
+    """kind 'sweep': path = [[x, y, z, w, t], ...] (cm; w, t = half width / half thickness of the elliptic profile), up = hint for the width axis.
+    The first and last points should carry w = t = 0 so the tube closes."""
+    path = np.array(d['path'], float); N = d['N']; up = np.array(d.get('up', [0, 1, 0]), float); n = len(path)
+    C = path[:, :3]; T = np.gradient(C, axis=0); ln = np.linalg.norm(T, axis=1)
+    for i in np.where(ln < 1e-6)[0]: T[i] = T[i + 1] if i + 1 < n and ln[i + 1] > 1e-6 else T[i - 1]     # repeated end points (tube caps) borrow the neighbour's direction
+    T /= np.maximum(np.linalg.norm(T, axis=1, keepdims=True), 1e-9)
+    t = np.linspace(0, 2 * np.pi, N + 1) + PHASE; P = np.zeros((n, N + 1, 3))
+    for i in range(n):
+        bx = up - np.dot(up, T[i]) * T[i]; bx /= max(np.linalg.norm(bx), 1e-9); by = np.cross(T[i], bx)
+        P[i] = C[i] + path[i, 3] * np.cos(t)[:, None] * bx + path[i, 4] * np.sin(t)[:, None] * by
+    L = SweepLoft(dict(d, rings=None)); L.P = P; L.centre = C; L.ring_c = C[:, [0, 2]]; L.ring_rot = np.zeros(n); return L.finish()
+
+def _ring_pt(rings, y, t, e, off):
+    cx, cz, a, b = interp_rows(rings, y); ex = 2.0 / e
+    ct = np.sign(np.cos(t)) * np.abs(np.cos(t)) ** ex; st = np.sign(np.sin(t)) * np.abs(np.sin(t)) ** ex
+    return cx + (a + off) * ct, cz + (b + off) * st
+
+def shell(d, base):
+    """kind 'shell': a garment over the base part's rings, offset outward, from y0 up to a top edge that varies around the body (top = [[psi_deg, y], ...], psi 0 = front, 180 = back).
+    Both edges tuck back onto the body, so the garment has a rolled rim and no open edge to look into."""
+    N = d['N']; rows = d['rows']; off = d['offset']; e = base.get('e', 2.0); rings = base['rings']; y0 = d['y0']
+    t = np.linspace(0, 2 * np.pi, N + 1) + PHASE; psi = np.degrees(np.abs(((t - np.pi / 2 + np.pi) % (2 * np.pi)) - np.pi)); tp = np.array(d['top'], float)
+    ytop = np.interp(psi, tp[:, 0], tp[:, 1]); R = rows + 4; P = np.zeros((R, N + 1, 3)); tuck = d.get('tuck', 0.08)
+    for j in range(R):
+        if j == 0: y, o = y0 - 0.35, tuck
+        elif j == R - 1: y, o = ytop + 0.3, tuck
+        else:
+            s_ = (j - 1) / (R - 3); y = y0 + (ytop - y0) * s_; o = off
+        x, z = _ring_pt(rings, y, t, e, o); P[j, :, 0] = x; P[j, :, 1] = y; P[j, :, 2] = z
+    L = Loft(dict(d, rings=None)); L.P = P; L.ring_c = P[:, :-1, [0, 2]].mean(axis=1); L.ring_rot = np.zeros(R); return L.finish()
 
 def build(spec):
     parts = {p['name']: p for p in spec['parts']}; out = []
     heads = None
     for p in spec['parts']:
-        if p.get('kind') == 'hair_cap': continue
+        k = p.get('kind')
+        if k in ('hair_cap', 'shell'): continue
+        if k == 'sweep': out.append(sweep(p)); continue
         L = Loft(p); L.grid(); L.finish(); out.append(L)
     for p in spec['parts']:
         if p.get('kind') == 'hair_cap': out.append(hair_cap(p, parts[p['skull_part']]['rings']))
+        if p.get('kind') == 'shell': out.append(shell(p, parts[p['base_part']]))
     return out

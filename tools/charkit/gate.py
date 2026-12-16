@@ -23,6 +23,7 @@ LIMITS = dict(
     tri_budget=12000, parts_min=8, max_materials=1, max_textures=1,
 )
 T_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315]
+HCM = 125.0   # character height in cm (spec height_cm); Milo's 125 cm is the default every camera and grid below was tuned on
 RES = []   # (group, name, value, limit, ok, mandatory, note)
 def add(group, name, value, limit, ok, note='', mandatory=True): RES.append(dict(group=group, name=name, value=value, limit=limit, ok=bool(ok), mandatory=mandatory, note=note))
 
@@ -143,7 +144,7 @@ def sheet_views(folder):
     return V
 
 def sil(P, I, az, view, mirror=False, shape=None):
-    sc = view.H / 125.0; az = np.radians(az); r = np.array([np.cos(az), 0, -np.sin(az)]); h, w = shape or view.mask.shape
+    sc = view.H / HCM; az = np.radians(az); r = np.array([np.cos(az), 0, -np.sin(az)]); h, w = shape or view.mask.shape
     cx = view.cx if not mirror else (w - 1 - view.cx)
     u = cx + sc * (P @ r); v = view.sole - sc * P[:, 1]; m = np.zeros((h, w), np.uint8)
     pts = np.stack([u, v], 1)
@@ -152,16 +153,17 @@ def sil(P, I, az, view, mirror=False, shape=None):
 
 def hull_mask(V, P, I, az, res=0.5):
     """visual hull carved from the front/back and side sheet masks, projected at az: the largest shape the approved sheet allows"""
-    xs = np.arange(-32, 32, res); ys = np.arange(0, 130, res); zs = np.arange(-32, 32, res)
+    k = HCM / 125.0; ext = 32.0 if k == 1 else 0.31 * HCM; res = res * (1 if k == 1 else k); off = 40.0 if k == 1 else ext + 8
+    xs = np.arange(-ext, ext, res); ys = np.arange(0, 130 * k, res); zs = np.arange(-ext, ext, res)
     X, Y, Z = np.meshgrid(xs, ys, zs, indexing='ij'); occ = np.ones(X.shape, bool)
     for nm, a in (('front', 0), ('side', 90)):
-        v = V[nm]; sc = v.H / 125.0; r = np.array([np.cos(np.radians(a)), 0, -np.sin(np.radians(a))])
+        v = V[nm]; sc = v.H / HCM; r = np.array([np.cos(np.radians(a)), 0, -np.sin(np.radians(a))])
         u = np.round(v.cx + sc * (X * r[0] + Z * r[2])).astype(int); vv = np.round(v.sole - sc * Y).astype(int); h, w = v.mask.shape
         ok = (u >= 0) & (u < w) & (vv >= 0) & (vv < h); mm = np.zeros(X.shape, bool); mm[ok] = v.mask[vv[ok], u[ok]]; occ &= mm
     a = np.radians(az); r = np.array([np.cos(a), 0, -np.sin(a)])
-    px = np.round((X[occ] * r[0] + Z[occ] * r[2] + 40) / res).astype(int); py = np.round(Y[occ] / res).astype(int)
-    hm = np.zeros((int(130 / res) + 2, int(80 / res) + 2), np.uint8); hm[py, px] = 1; hm = cv2.morphologyEx(hm, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8)).astype(bool)
-    mm = np.zeros_like(hm, np.uint8); pts = np.stack([(P @ r + 40) / res, P[:, 1] / res], 1)
+    px = np.round((X[occ] * r[0] + Z[occ] * r[2] + off) / res).astype(int); py = np.round(Y[occ] / res).astype(int)
+    hm = np.zeros((int(130 * k / res) + 2, int(2 * off / res) + 2), np.uint8); hm[py, px] = 1; hm = cv2.morphologyEx(hm, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8)).astype(bool)
+    mm = np.zeros_like(hm, np.uint8); pts = np.stack([(P @ r + off) / res, P[:, 1] / res], 1)
     for t in I: cv2.fillConvexPoly(mm, np.round(pts[t] * 8).astype(np.int32), 1, shift=3)
     return mm.astype(bool), hm
 
@@ -226,9 +228,9 @@ def check_renders(glb, outdir, tmp):
     finally: os.remove(stage)
 
 def _check_renders(glb, outdir, tmp):
-    W, H = 420, 640; jobs = []; files = {}
+    W, H = 420, 640; jobs = []; files = {}; k = HCM / 125.0
     for a in T_ANGLES:
-        f = os.path.join(tmp, f'turn_{a}.png'); files[('t', a)] = f; jobs.append((f, W, H, glb, np.radians(a), 0.66, 3.9, 0.62))
+        f = os.path.join(tmp, f'turn_{a}.png'); files[('t', a)] = f; jobs.append((f, W, H, glb, np.radians(a), 0.66 * k, 3.9 * k, 0.62 * k))
     for nm, yaw, cy, cz, ty, w, h in CLOSEUPS:
         f = os.path.join(tmp, 'cu_' + nm.replace(' ', '_') + '.png'); files[('c', nm)] = f; jobs.append((f, w, h, glb, yaw, cy, cz, ty))
     # background references (same camera, no model) to separate figure from backdrop
@@ -274,6 +276,8 @@ def check_sheet_dims(glb, sheetdir):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('glb'); ap.add_argument('spec'); ap.add_argument('out'); ap.add_argument('--sheet', default=os.path.join(ROOT, 'lifeucate', 'modelsheets', 'milo')); ap.add_argument('--no-gl', action='store_true'); a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True); spec = json.load(open(a.spec)); J, parts, img = load_glb(a.glb)
+    global HCM, CLOSEUPS; HCM = float(spec.get('height_cm', 125.0))
+    if spec.get('gate_closeups'): CLOSEUPS = [tuple(c) for c in spec['gate_closeups']]
     atlas = np.array(Image.open(__import__('io').BytesIO(img)).convert('RGB')); size = (atlas.shape[1], atlas.shape[0])
     check_structure(J, parts, img, a.glb); check_uv(parts, size, spec); check_tear(parts, atlas, size); check_seams(parts, atlas, size)
     V = sheet_views(os.path.join(a.sheet, 'masks')); P = np.concatenate([p['P'] for p in parts]); off = np.cumsum([0] + [len(p['P']) for p in parts]); I = np.concatenate([p['I'] + o for p, o in zip(parts, off[:-1])])

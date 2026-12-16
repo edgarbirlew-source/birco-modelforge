@@ -71,6 +71,7 @@ if __name__ == '__main__':
     spec = json.load(open(a.spec)); os.makedirs(a.out, exist_ok=True); t0 = time.time()
     spec['palette0'] = dict(spec['palette'])
     for kv in a.palette: k, v = kv.split('='); spec['palette'][k] = [int(x) for x in v.split(',')]
+    rigweights.configure(spec)
     L, atlas, X = build(spec, a.density_scale, a.views, a.layers.split(',') if a.layers else None, a.source); cv2.imwrite(os.path.join(a.out, 'atlas.png'), atlas[:, :, ::-1])
     export(L, atlas, spec, a.out)
     r = subprocess.run(['node', os.path.join(ROOT, 'lifeucate', 'bake_parts.mjs'), os.path.join(a.out, 'export.json'), os.path.join(a.out, 'atlas.png'), a.out, spec['id']], capture_output=True, text=True, cwd=os.path.join(ROOT, 'lifeucate'))

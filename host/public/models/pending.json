@@ -179,7 +179,7 @@
   },
   {
    "id": "cohen_player_v3",
-   "title": "Cohen v3 · his approved face on the new kid body",
+   "title": "Cohen v3 \u00b7 his approved face on the new kid body",
    "date": "2026-12-07",
    "glb": "data/cohen_player_v3.glb",
    "sha256": "9f2b89bc75345838bee215b275a7dce61f53860a7e32d53b074f7031e25d1189",
@@ -227,6 +227,32 @@
     "top",
     "bottoms",
     "shoes"
+   ]
+  },
+  {
+   "id": "mustache_man_v1",
+   "title": "Lifeucate / Mustache Man (chef) v1, parts build",
+   "short": "Mustache Man v1",
+   "date": "2026-12-16",
+   "glb": "data/mustache_man_v1.glb",
+   "sha256": "b87114435e8ea39c2870354bdf6f9aa600853d6998f95f3e1add4eb0bde420e8",
+   "thumb": "img/mustache_man_v1.jpg",
+   "photos": [
+    "img/mustache_man_v1.jpg",
+    "img/mustache_man_v1_turnaround.jpg",
+    "img/mustache_man_v1_closeups.jpg",
+    "img/mustache_man_v1_silhouettes.jpg"
+   ],
+   "summary": "Candidate (waiting for the three-AI review). Lifeucate chef 'Mustache Man' built from the chef master profile sheet at 175 cm with the parts method: body, curly hair, mustache, tank top and shorts are separate layers on one 18-bone skeleton. 11,856 triangles, one 2048 atlas. Charkit gate 178 of 178 (silhouettes 0.89 to 0.95 against the sheet).",
+   "source": "ModelForge, CPU only, no paid tools: tools/charkit/chef/make_spec.py -> tools/charkit/gen.py, gate tools/charkit/gate.py --sheet lifeucate/modelsheets/chef.",
+   "kind": "character",
+   "category": "people",
+   "layers": [
+    "body",
+    "hair",
+    "mustache",
+    "top",
+    "bottoms"
    ]
   }
  ]

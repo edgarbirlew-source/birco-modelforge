@@ -10,7 +10,7 @@ def shot():
     srv = subprocess.Popen([sys.executable, '-m', 'http.server', port, '--bind', '127.0.0.1'], cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1.0)
     try:
         with sync_playwright() as p:
-            b = p.chromium.launch(args=['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader'])
+            b = p.chromium.launch(args=['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader'], **({'executable_path': os.environ['MF_CHROMIUM']} if os.environ.get('MF_CHROMIUM') else {}))   # MF_CHROMIUM: use a preinstalled browser when the pip Playwright's own is missing
             pg = b.new_page(viewport={'width': w, 'height': h}); pg.on('console', lambda m: print('console:', m.text) if m.type == 'error' and '404' not in m.text else None)
             pg.goto('http://127.0.0.1:' + port + '/render/chibi_view.html#' + urllib.parse.quote(json.dumps(cfg))); pg.wait_for_function("document.title.startsWith('done')", timeout=90000)
             t = pg.title(); pg.wait_for_timeout(800); pg.screenshot(path=out); b.close(); return t
