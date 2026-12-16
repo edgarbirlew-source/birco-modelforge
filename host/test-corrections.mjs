@@ -24,7 +24,7 @@ test('signed-in ModelForge performs an isolated edit, preserves source and refus
  const root=await mkdtemp(join(tmpdir(),'mf-correction-test-'));
  t.after(()=>rm(root,{recursive:true,force:true}));
  const serverPath=join(root,'server.mjs'), asset=join(root,'public/models/data/test.glb');
- for(const name of ['server.mjs','corrections.mjs','wardrobe.mjs','connect.mjs','gen.mjs','turnaround_preprocessor.mjs','turnaround-silhouette.mjs','character-worker-plan.mjs','providers.mjs','mesh-repair.mjs','edit-engine.mjs','edit-plan.mjs','edit-understand.mjs','rig.mjs','appearance.mjs','issues.mjs','builds.mjs','photo-prep.mjs','moderation.mjs','references.mjs','removed.mjs','categories.mjs','sounds.mjs','sound-listen.mjs','audiocom.mjs','release-review.mjs','review-gate.mjs','reviewer-guide.mjs','face-review.mjs','model-candidates.mjs','candidate-kit-pack.mjs','build-kits.mjs','touchup.mjs','say.mjs','voice-providers.mjs','storage.mjs','scans.mjs','upload-sets.mjs']) await copyFile(new URL(name,import.meta.url),join(root,name));
+ for(const name of ['server.mjs','corrections.mjs','rig-deformation.mjs','wardrobe.mjs','connect.mjs','gen.mjs','turnaround_preprocessor.mjs','turnaround-silhouette.mjs','character-worker-plan.mjs','providers.mjs','mesh-repair.mjs','edit-engine.mjs','edit-plan.mjs','edit-understand.mjs','rig.mjs','appearance.mjs','issues.mjs','builds.mjs','photo-prep.mjs','moderation.mjs','references.mjs','removed.mjs','categories.mjs','sounds.mjs','sound-listen.mjs','audiocom.mjs','release-review.mjs','review-gate.mjs','reviewer-guide.mjs','face-review.mjs','model-candidates.mjs','candidate-kit-pack.mjs','build-kits.mjs','touchup.mjs','say.mjs','voice-providers.mjs','storage.mjs','scans.mjs','upload-sets.mjs']) await copyFile(new URL(name,import.meta.url),join(root,name));
  const readerPath=join(root,'edit-understand.mjs'), readerCode=await readFile(readerPath,'utf8');
  const readerMarker="ai = 'auto' }) {\n  const user = ";
  assert.ok(readerCode.includes(readerMarker));
@@ -60,6 +60,13 @@ test('signed-in ModelForge performs an isolated edit, preserves source and refus
  const login=await fetch(url+'/login',{method:'POST',body:new URLSearchParams({password:'test-password'}),redirect:'manual'});
  assert.equal(login.status,303);
  const Cookie=login.headers.get('set-cookie').split(';')[0], get=()=>fetch(url+qs,{headers:{Cookie}});
+ const pilotPath='/api/corrections/head-preview';
+ const pilotBody=JSON.stringify({source:'library',modelId:'test_v3',sourceSha256:sha});
+ const pilotHeaders={'Content-Type':'application/json'};
+ assert.equal((await fetch(url+pilotPath,{method:'POST',headers:{...pilotHeaders,'X-MF':'1'},body:pilotBody})).status,401);
+ assert.equal((await fetch(url+pilotPath,{method:'POST',headers:{...pilotHeaders,Cookie},body:pilotBody})).status,403);
+ assert.equal((await fetch(url+pilotPath,{method:'POST',headers:{...pilotHeaders,Cookie,'X-MF':'1'},body:pilotBody})).status,422);
+ assert.equal((await (await get()).json()).headStabilityPreview,undefined);
  const row={source:'library',modelId:'test_v3',sourceSha256:sha,instructions:'Close the open seam. Keep the shape.',requestId:randomUUID()};
  const post=(b,header, stringify=true)=>fetch(url+'/api/corrections',{method:'POST',headers:{Cookie,...(header?{'X-MF':'1'}:{}),'Content-Type':'application/json'},body:stringify?JSON.stringify(b):b});
  assert.deepEqual((await (await get()).json()).model,{source:'library',id:'test_v3',title:'Chip test fixture',sha256:sha,version:0});
