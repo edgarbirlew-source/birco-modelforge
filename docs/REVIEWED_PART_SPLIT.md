@@ -35,3 +35,15 @@ The worker delivered a 17-joint rig; body Run moved a sampled vertex. Hair-only
 color survived a fresh download and Workbench reload, and body and top materials
 and source bytes were unchanged. This does not author faces, validate elbows,
 match Mustache Man or confirm production availability.
+
+## Joined surfaces: not suitable for auto-rig yet
+
+The result flags original vertex IDs shared between parts with
+requires_shared_seam_weights. The synthetic shared-face control found six
+such vertices; the present auto-rigger assigned different weights at the same
+positions, and the signed renderer measured up to 0.154 model units of gap
+over 20 Run samples. Therefore no caller may auto-rig a joined split from this
+change alone. A same-position pair of different source IDs is not covered by
+this signal: before enabling a joined rig, retain authentic authored weld
+correspondence and verify the actual exported animated seam. Disconnected
+folds or layered garments must not be welded just because they touch.

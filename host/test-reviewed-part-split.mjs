@@ -75,3 +75,14 @@ test('correctly reviewed bytes are still refused when already skinned or morphab
     assert.throws(()=>splitReviewedStatic(revised,changed,trust(changed)),/unsupported primitive or node/);
   }
 });
+
+test('boundaries joined in the source are flagged before any body rig can use the split',()=>{
+  const {source,plan}=fixture();
+  const corner=[0,1,6,7];
+  plan.parts[0].triangles=plan.parts[0].triangles.filter(t=>!corner.includes(t));
+  plan.parts[2].triangles=corner.concat(plan.parts[2].triangles);
+  const out=splitReviewedStatic(source,plan,trust(plan));
+  assert.equal(out.sharedSourceVertices,6);
+  assert.equal(out.rigging,'requires_shared_seam_weights');
+  assert.equal(out.state,'preview');
+});

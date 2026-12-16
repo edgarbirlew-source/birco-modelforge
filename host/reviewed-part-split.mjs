@@ -120,14 +120,18 @@ export function splitReviewedStatic(source, plan, trustedReview) {
     j.bufferViews.push({buffer:0,byteLength:b.length,target});views.push(b);
     j.accessors.push({bufferView,type,componentType,count:n,...range});return index;
   };
-  const summary=[];
-  for(const p of plan.parts) {
+  const summary=[], ownership=new Uint8Array(vertexCount), shared=new Uint8Array(vertexCount);
+  for(const [partIndex,p] of plan.parts.entries()) {
     const verts=new Map(), map=[], indices=Buffer.alloc(p.triangles.length*12);
     let out=0;
     for(const f of p.triangles) for(let k=0;k<3;k++) {
       const row=iv.row(f*3+k), i=iv.a.componentType===5123?row.readUInt16LE():row.readUInt32LE();
       valid(i<vertexCount,'triangle references missing vertex');
-      if(!verts.has(i)){verts.set(i,map.length);map.push(i);}
+      if(!verts.has(i)){
+        verts.set(i,map.length);map.push(i);
+        if(ownership[i] && ownership[i]!==partIndex+1) shared[i]=1;
+        if(!ownership[i])ownership[i]=partIndex+1;
+      }
       indices.writeUInt32LE(verts.get(i),out);out+=4;
     }
     const attributes={};
@@ -154,5 +158,7 @@ export function splitReviewedStatic(source, plan, trustedReview) {
   }
   const bytes=writeGLB({json:j,parts:[],views,extBuffers:[]});
   valid(bytes.length<=LIMIT,'output exceeds preview byte cap');
-  return {bytes,sha256:digest(bytes),planSha256,parts:summary,state:'preview'};
+  const sharedSourceVertices=shared.reduce((n,x)=>n+x,0);
+  return {bytes,sha256:digest(bytes),planSha256,parts:summary,state:'preview',sharedSourceVertices,
+    rigging:sharedSourceVertices?'requires_shared_seam_weights':'not_verified'};
 }
