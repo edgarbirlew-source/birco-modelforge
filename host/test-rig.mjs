@@ -72,6 +72,22 @@ async function checkAuthoredOptions(input) {
   const hair = add({ name: 'Hair option', translation: [0, maxY - .06, 0], extras: { mf_layer: 'hair', mf_option: 'authored', mf_default: true, mf_label: 'Original', mf_keep: true }, children: [nested] });
   j.nodes[top].extras = { ...j.nodes[top].extras, mf_layer: 'top', mf_option: 'authored' };
   sc.nodes.push(hair, top);
+  const floatAcc = (values, type, count, bounds = {}) => {
+    const bytes = Buffer.from(Float32Array.from(values).buffer);
+    const bufferView = doc.views.push(bytes) - 1;
+    j.bufferViews.push({ buffer: 0, byteLength: bytes.length });
+    return j.accessors.push({ bufferView, componentType: 5126, type, count, ...bounds }) - 1;
+  };
+  const face = j.nodes[sample.node];
+  m.extras = { ...m.extras, targetNames: ['blink'] };
+  m.weights = [.1];
+  face.weights = [.35];
+  for (const primitive of sample.prims) {
+    const delta = new Float32Array(primitive.pos.length); delta[1] = -.02;
+    m.primitives[primitive.k].targets = [{ POSITION: floatAcc(delta,'VEC3',delta.length/3,{min:[0,-.02,0],max:[0,0,0]}) }];
+  }
+  j.animations = [{ name:'Run', channels:[{ sampler:0, target:{node:sample.node,path:'weights'} }],
+    samplers:[{ input:floatAcc([0,1],'SCALAR',2,{min:[0],max:[1]}), output:floatAcc([.35,.9],'SCALAR',2) }] }];
   const raw = writeGLB(doc), before = await readGLB(raw);
   const result = await rigModel(raw, { kind: 'avatar', extended: true, as: 'humanoid' });
   assert.equal(result.changed, true, JSON.stringify(result.notDone));
@@ -93,7 +109,19 @@ async function checkAuthoredOptions(input) {
   }
   assert.ok(result.clips.includes('Run'));
   assert.equal(jj.skins[0].joints.length, 17);
-  console.log('ok authored wardrobe options survive Rig it and reopening');
+  const faceNode = jj.nodes.findIndex(n => n.mesh != null && n.name === sample.name);
+  assert.equal(jj.nodes[faceNode].skin, 0);
+  assert.deepEqual(jj.nodes[faceNode].weights, [.35]);
+  assert.deepEqual(jj.meshes[jj.nodes[faceNode].mesh].weights, [.1]);
+  const retained = jj.animations.find(a => a.name === 'Run (face 1)');
+  assert.deepEqual(retained.channels[0].target, {node: faceNode, path: 'weights'});
+  assert.ok(result.clips.includes(retained.name));
+  assert.ok(result.checks.every(c => c.pass !== false));
+  const faceOnly = await readGLB(raw);
+  faceOnly.json.animations[0].channels[0].target.path = 'rotation';
+  assert.equal((await rigModel(writeGLB(faceOnly), {as:'humanoid'})).changed, false,
+    'a source body animation is not overwritten');
+  console.log('ok wardrobe, node rest expression and face clip survive Rig it and reopening');
 }
 
 await checkAuthoredOptions(file('cohen_avatar_v3'));
