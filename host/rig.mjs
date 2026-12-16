@@ -699,8 +699,36 @@ function prune(json) {
   for (const a of json.animations || []) for (const s of a.samplers) { s.input = r(s.input); s.output = r(s.output); }
 }
 
+// The rigger bakes each primitive into model space, then creates new skinned
+// nodes. Recreate authored Closet groups in that same coordinate space rather
+// than parenting the baked nodes under the old (possibly scaled) transforms.
+function authoredRigOptions(json) {
+  const parents = new Map();
+  json.nodes.forEach((n, i) => (n.children || []).forEach(c => parents.set(c, i)));
+  const groups = new Map(), keys = ['mf_layer', 'mf_option', 'mf_label', 'mf_default', 'mf_keep'];
+  const created = [];
+  const parentFor = i => {
+    for (let n = i, seen = new Set(); Number.isInteger(n) && !seen.has(n); n = parents.get(n)) {
+      seen.add(n);
+      if (groups.has(n)) return groups.get(n);
+      const node = json.nodes[n], e = node?.extras;
+      if (typeof e?.mf_layer !== 'string' || !e.mf_layer || typeof e.mf_option !== 'string' || !e.mf_option) continue;
+      const extras = Object.fromEntries(keys.filter(k => Object.hasOwn(e, k)).map(k => [k, e[k]]));
+      const group = json.nodes.length;
+      json.nodes.push({ name: (node.name || 'Wardrobe') + '_option', extras, children: [] });
+      groups.set(n, group); created.push(group);
+      // Prevent the original, now meshless, option from being listed twice.
+      for (const k of keys) delete e[k];
+      return group;
+    }
+    return null;
+  };
+  return { parentFor, created };
+}
+
 function writeSkinned(doc, sk, clips) {
   const { json } = doc, acc = adder(doc), parts = doc.parts.filter(p => !p.skinned), root = json.nodes.length, sceneIx = json.scene || 0;
+  const options = sk.kind === 'humanoid' ? authoredRigOptions(json) : null;
   // skeleton nodes: rig_root -> joints, translation only
   const nodeOf = {}; json.nodes.push({ name: 'rig_root', children: [] });
   sk.bones.forEach(b => { nodeOf[b] = json.nodes.length; const p = sk.parent[b]; json.nodes.push({ name: b, translation: (p ? sub(sk.J[b], sk.J[p]) : sk.J[b]).map(Math.fround) }); });
@@ -729,10 +757,19 @@ function writeSkinned(doc, sk, clips) {
       prims.push(prim);
     }
     json.meshes.push({ name: (old.name || pt.name) + '_rigged', primitives: prims, ...(old.weights ? { weights: old.weights } : {}), ...(old.extras ? { extras: old.extras } : {}) });
-    meshNodes.push(json.nodes.length); json.nodes.push({ name: pt.name, mesh: json.meshes.length - 1, skin: 0 });
-    if (pt.node >= 0) delete json.nodes[pt.node].mesh;
+    const src = json.nodes[pt.node], parent = options?.parentFor(pt.node);
+    const node = { name: pt.name, mesh: json.meshes.length - 1, skin: 0 };
+    // These per-mesh paint tags are independent of its transforms.
+    if (options && src?.extras) {
+      const extras = Object.fromEntries(['mf_part', 'mf_vc_tint'].filter(k => Object.hasOwn(src.extras, k)).map(k => [k, src.extras[k]]));
+      if (Object.keys(extras).length) node.extras = extras;
+    }
+    const ni = json.nodes.length;
+    json.nodes.push(node);
+    if (parent != null) json.nodes[parent].children.push(ni); else meshNodes.push(ni);
+    if (src) delete src.mesh;
   }
-  const sc = json.scenes[sceneIx]; sc.nodes = [...sc.nodes, root, ...meshNodes];
+  const sc = json.scenes[sceneIx]; sc.nodes = [...sc.nodes, root, ...meshNodes, ...(options?.created || [])];
   // clips
   json.animations = [];
   const rootB = sk.bones[0], restT = b => sk.parent[b] ? sub(sk.J[b], sk.J[sk.parent[b]]) : sk.J[b];
