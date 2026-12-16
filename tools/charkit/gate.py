@@ -257,8 +257,35 @@ def _check_renders(glb, outdir, tmp):
 def check_structure(J, parts, img, glb):
     tris = sum(len(p['I']) for p in parts); add('structure', 'triangles', tris, LIMITS['tri_budget'], tris <= LIMITS['tri_budget'])
     add('structure', 'parts', len(parts), f">= {LIMITS['parts_min']}", len(parts) >= LIMITS['parts_min'])
-    add('structure', 'materials / textures', f"{len(J['materials'])} / {len(J.get('textures', []))}", '1 / 1', len(J['materials']) <= LIMITS['max_materials'] and len(J.get('textures', [])) <= LIMITS['max_textures'])
+    authored_options = J.get('asset', {}).get('extras', {}).get('functional_outfit_options') == 1
+    max_mat = (len(parts) + 1) if authored_options else LIMITS['max_materials']
+    add('structure', 'materials / textures', f"{len(J['materials'])} / {len(J.get('textures', []))}", f"<= {max_mat} / 1", len(J['materials']) <= max_mat and len(J.get('textures', [])) <= LIMITS['max_textures'])
     lay = [p['extras'].get('mf_layer') for p in parts]; add('structure', 'every part tagged mf_layer', f"{sum(1 for l in lay if l)}/{len(parts)}", 'all', all(lay))
+    if J.get('asset', {}).get('extras', {}).get('functional_outfit_options') == 1:
+        nodes = J.get('nodes', [])
+        mesh_indices = {i for i, n in enumerate(nodes) if 'mesh' in n}
+        by_layer = {}
+        for i in mesh_indices:
+            layer = nodes[i].get('extras', {}).get('mf_layer')
+            if layer:
+                by_layer.setdefault(layer, set()).add(i)
+        roots = J['scenes'][J.get('scene', 0)]['nodes']
+        authored = {}
+        option_ok = True
+        for i in roots:
+            group = nodes[i]; extra = group.get('extras', {})
+            if extra.get('mf_option') == 'authored':
+                layer = extra.get('mf_layer')
+                children = group.get('children', [])
+                if layer not in by_layer or layer in authored or len(set(children)) != len(children):
+                    option_ok = False
+                authored[layer] = set(children)
+        add('structure', 'Workbench authored options bind to the real layer meshes', f"{len(authored)}/{len(by_layer)}", 'all tagged layers, no aliases',
+            option_ok and len(by_layer) > 0 and authored == by_layer and set().union(*by_layer.values()) == mesh_indices)
+        material_sets = [{p.get('material') for p in J['meshes'][nodes[i]['mesh']]['primitives']} for i in mesh_indices]
+        unique = set().union(*material_sets)
+        add('structure', 'editable authored materials have independent ownership', f"{sum(map(len,material_sets))} slots / {len(unique)} unique", 'no shared material index',
+            None not in unique and all(material_sets) and len(unique) == sum(map(len,material_sets)))
     mat = J['materials'][0]; am = mat.get('alphaMode', 'OPAQUE'); add('clean edge', 'material alphaMode', am, 'OPAQUE', am == 'OPAQUE', note='no alpha cutout, so no fringe pixels around hair, hood or hands')
     pil = Image.open(__import__('io').BytesIO(img)); add('clean edge', 'atlas has no alpha channel', pil.mode, 'RGB', pil.mode == 'RGB')
     add('structure', 'skinned + clips', f"{len(J.get('skins', []))} skin, {len(J.get('animations', []))} clips", '1 skin, >= 2 clips', len(J.get('skins', [])) == 1 and len(J.get('animations', [])) >= 2)
