@@ -120,8 +120,13 @@ def main():
         status('finished', 'done')
         return
     character_input_sha256 = None
+    character_view_sha256 = None
     plan = job.get('character_plan')
-    if plan is not None:
+    if isinstance(plan, dict) and plan.get('version') == 2:
+        sys.path.insert(0, jd)
+        from character_views import approved_views
+        _, character_view_sha256, character_input_sha256 = approved_views(job, jd)
+    elif plan is not None:
         if (plan.get('version') != 1 or plan.get('recipe') != 'single_character' or
                 plan.get('reviewers') != ['Claude', 'Gemini', 'OpenAI'] or job.get('views') or
                 job.get('model') != 'hunyuan3d_2' or job.get('images') != ['photo_0.jpg']):
@@ -176,6 +181,16 @@ def main():
         for v, im in cond.items():
             im.save(os.path.join(OUT, 'input_seen_%s.png' % v))
         front = cond.get('front') or next(iter(cond.values()))
+        if character_view_sha256:
+            meta['character_view_sha256'] = character_view_sha256
+            meta['character_input_sha256'] = character_input_sha256
+            meta['character_seen_views_sha256'] = {}
+            for view in cond:
+                with open(os.path.join(OUT, 'input_seen_%s.png' % view), 'rb') as image:
+                    meta['character_seen_views_sha256'][view] = hashlib.sha256(image.read()).hexdigest()
+            front.save(os.path.join(OUT, 'input_seen.png'))
+            with open(os.path.join(OUT, 'input_seen.png'), 'rb') as image:
+                meta['character_seen_sha256'] = hashlib.sha256(image.read()).hexdigest()
     else:
         cond = front = load(job['images'][0])
         seen = os.path.join(OUT, 'input_seen.png')

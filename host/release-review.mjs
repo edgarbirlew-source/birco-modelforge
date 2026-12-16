@@ -316,6 +316,21 @@ async function removeFlagged(id, result) {
    Edgar confirmed paid tier 2026-12-10 01:42Z ("Yes it's paid"); the variable is set on Railway modelforge-web. */
 async function characterEvidence(job) {
   const source = await readFile(join(GEN_DIR, job.id, 'character_reference.jpg')).catch(() => null);
+  const plan = job.characterWorker?.plan;
+  if (plan?.version === 2) {
+    if (!source?.length || source.length > MAX_BYTES || job.characterWorker.inputSha256 !== plan.sha256 ||
+        !Array.isArray(plan.views) || plan.views.length < 2 || plan.views.length > 4) return [];
+    const files = [{mime:'image/jpeg',data:source.toString('base64'),label:'Original whole character sheet'}];
+    for (const {view} of plan.views) {
+      if (!['front','left','right','back'].includes(view)) return [];
+      const name = 'gpu_input_' + view + '.png';
+      const image = await readFile(join(GEN_DIR,job.id,name)).catch(()=>null);
+      if (!image?.length || image.length > MAX_BYTES ||
+          createHash('sha256').update(image).digest('hex') !== job.files?.[name]?.sha256) return [];
+      files.push({mime:'image/png',data:image.toString('base64'),label:'Actual '+view+' GPU geometry input after preprocessing'+(view==='front'?' (also used for texture)':'')});
+    }
+    return files;
+  }
   const seen = await readFile(join(GEN_DIR, job.id, 'gpu_input.png')).catch(() => null);
   if (!source?.length || source.length > MAX_BYTES || !seen?.length || seen.length > MAX_BYTES ||
       createHash('sha256').update(seen).digest('hex') !== job.files?.['gpu_input.png']?.sha256) return [];
