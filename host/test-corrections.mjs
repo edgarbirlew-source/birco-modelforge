@@ -25,6 +25,15 @@ test('signed-in ModelForge performs an isolated edit, preserves source and refus
  t.after(()=>rm(root,{recursive:true,force:true}));
  const serverPath=join(root,'server.mjs'), asset=join(root,'public/models/data/test.glb');
  for(const name of ['server.mjs','corrections.mjs','wardrobe.mjs','connect.mjs','gen.mjs','turnaround_preprocessor.mjs','turnaround-silhouette.mjs','character-worker-plan.mjs','providers.mjs','mesh-repair.mjs','edit-engine.mjs','edit-plan.mjs','edit-understand.mjs','rig.mjs','appearance.mjs','issues.mjs','builds.mjs','photo-prep.mjs','moderation.mjs','references.mjs','removed.mjs','categories.mjs','sounds.mjs','sound-listen.mjs','audiocom.mjs','release-review.mjs','review-gate.mjs','reviewer-guide.mjs','face-review.mjs','model-candidates.mjs','candidate-kit-pack.mjs','build-kits.mjs','touchup.mjs','say.mjs','voice-providers.mjs','storage.mjs','scans.mjs','upload-sets.mjs']) await copyFile(new URL(name,import.meta.url),join(root,name));
+ const readerPath=join(root,'edit-understand.mjs'), readerCode=await readFile(readerPath,'utf8');
+ const readerMarker="ai = 'auto' }) {\n  const user = ";
+ assert.ok(readerCode.includes(readerMarker));
+ await writeFile(readerPath,readerCode.replace(readerMarker,"ai = 'auto' }) {\n  if (title === 'Single mesh fixture') return { by:'OpenAI', understood:'Local hair cleanup', commands:[], rebuild:'A reader suggested a full rebuild.' };\n  const user = "));
+ // Tripwire in this isolated test server: even one accidental rebuild would be visible in the response.
+ const buildPath=join(root,'builds.mjs'), buildCode=await readFile(buildPath,'utf8');
+ const rebuildMarker='export async function rebuildFrom(';
+ assert.ok(buildCode.includes(rebuildMarker));
+ await writeFile(buildPath,buildCode.replace(rebuildMarker,'async function unusedRealRebuildFrom(')+"\nexport async function rebuildFrom(){ return {id:'unexpected-rebuild',name:'unexpected-rebuild',status:'queued'}; }\n");
  await mkdir(join(root,'public/models/data'),{recursive:true});
  await copyFile(new URL('public/mf-look.mjs',import.meta.url),join(root,'public/mf-look.mjs'));
  await copyFile(new URL('public/mf-paint.mjs',import.meta.url),join(root,'public/mf-paint.mjs'));
@@ -92,4 +101,18 @@ test('signed-in ModelForge performs an isolated edit, preserves source and refus
  assert.equal((await post({...row,requestId:randomUUID()},true)).status,409);
  list=(await (await get()).json()).corrections;
  assert.equal(list.length,2);assert.ok(list.every(x=>x.model.sha256===sha));
+ const run='20261216T120000Z-ff1212', runDir=join(gen,run);
+ await mkdir(runDir,{recursive:true});
+ await writeFile(join(runDir,'job.json'),JSON.stringify({id:run,name:'Single mesh fixture',kind:'character',status:'succeeded'}));
+ await writeFile(join(runDir,'model.glb'),modelData);
+ const mask={source:'generated',modelId:run,sourceSha256:sha,ai:'openai',instructions:'Remove only the hair clump inside the circle. Keep the rest unchanged.'};
+ for(let i=0;i<2;i++){
+  const res=await post({...mask,requestId:randomUUID()},true);assert.equal(res.status,201);
+  const record=(await res.json()).correction;
+  assert.equal(record.state,'not_changed');assert.equal(record.report.build,undefined);
+  assert.ok(record.report.notDone.some(d=>d.step==='Local edit unavailable'&&/No new build was started/.test(d.reason)));
+  assert.ok(record.report.builder?.issueId);
+ }
+ assert.deepEqual(await readdir(gen),[run]);
+ assert.deepEqual(await readFile(join(runDir,'model.glb')),modelData);
 });
