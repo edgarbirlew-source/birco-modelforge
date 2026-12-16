@@ -5,12 +5,13 @@
    POST /api/appearance/restore                  {source, modelId, version}  (0 = the original look)
    GET  /api/appearance/glb?source&modelId[&version]      GLB with the look written into its materials (for the game)
    GET  /api/appearance/options?source&modelId   every saved look as a colour option, modelforge-appearance/1 */
+import sharp from 'sharp';
 import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, readdir, rename, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { findModel } from './corrections.mjs';
 import { readGLB, writeGLB, sha } from './edit-engine.mjs';
-import { cleanLookDoc, gltfWithLook, parseKey, unpackTris, describeLook, LOOK_FORMAT, isEmptyLook } from './public/mf-look.mjs';
+import { cleanLookDoc, gltfWithLook, parseKey, unpackTris, describeLook, LOOK_FORMAT, isEmptyLook, hexToLinear } from './public/mf-look.mjs';
 
 const DIR = process.env.MF_APPEARANCE_DIR || '/data/appearance';
 const MAX_BODY = 1024 * 1024;
@@ -18,6 +19,131 @@ const adir = (source, id) => join(DIR, source + '__' + id);
 async function loadIndex(source, id) { try { return JSON.parse(await readFile(join(adir(source, id), 'index.json'), 'utf8')); } catch (e) { if (e.code === 'ENOENT') return { current: 0, versions: [] }; throw e; } }
 async function saveIndex(source, id, ix) { const d = adir(source, id), t = join(d, '.' + randomUUID() + '.tmp'); await mkdir(d, { recursive: true, mode: 0o700 }); await writeFile(t, JSON.stringify(ix)); await rename(t, join(d, 'index.json')); }
 const summary = v => ({ n: v.n, created: v.created, note: v.note, parts: Object.keys(v.look.parts).length, areas: v.look.regions.length, baseSha256: v.baseSha256 });
+
+const srgbToLinear = x => x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+const linearToSrgb = x => x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055;
+const luma = (p, i) => 0.2126 * p[i] + 0.7152 * p[i + 1] + 0.0722 * p[i + 2];
+const byte = x => Math.min(255, Math.max(0, x));
+// GLTFLoader leaves flipY off for embedded textures. Follow Closet's UV sampling
+// on its 256px swatch image, including gamma, minimum mean, and sample count.
+function outfitMean(doc, prim, texCoord, samples) {
+  const a = doc.json.accessors?.[prim.attributes?.['TEXCOORD_' + texCoord]];
+  if (!a) return 0.5;
+  const view = doc.json.bufferViews?.[a.bufferView], b = doc.views[a.bufferView];
+  const size = {5121: 1, 5123: 2, 5126: 4}[a.componentType];
+  if (a.type !== 'VEC2' || a.sparse || !b || !size || !Number.isSafeInteger(a.count) || a.count <= 0 ||
+      (a.componentType !== 5126 && !a.normalized)) throw new Error('unsupported UV layout');
+  const get = {5121: 'readUInt8', 5123: 'readUInt16LE', 5126: 'readFloatLE'}[a.componentType];
+  const stride = view.byteStride || size * 2, offset = a.byteOffset || 0, range = {5121: 255, 5123: 65535, 5126: 1}[a.componentType];
+  if (offset + (a.count - 1) * stride + size * 2 > b.length) throw new Error('truncated UV data');
+  const coord = x => Math.min(255, Math.max(0, Math.floor(x * 256)));
+  let n = 0, sum = 0;
+  for (let i = 0; i < a.count; i += Math.max(1, Math.floor(a.count / 3000))) {
+    const u = coord(b[get](i * stride + offset) / range), v = coord(b[get](i * stride + offset + size) / range);
+    if (!Number.isFinite(u) || !Number.isFinite(v)) throw new Error('non-finite UV');
+    sum += srgbToLinear(luma(samples, (v * 256 + u) * 4) / 255); n++;
+  }
+  return Math.max(0.02, sum / n);
+}
+
+/* Bake colors only for authored options already in the exported character.
+   External closet variants and vertex-color/scalp preview logic are not
+   exported by this path; record a note rather than silently painting a fallback.
+   Copy only material/texture objects, never meshes' vertex or animation data. */
+async function bakeOutfitColors(doc, outfit, ownMesh, notes) {
+  if (!outfit?.colors || !Object.keys(outfit.colors).length) return;
+  const { json } = doc, layerOptions = new Map(), nodes = json.nodes || [];
+  const visited = new Set();
+  const stack = [...(json.scenes?.[json.scene || 0]?.nodes || [])].reverse();
+  while (stack.length) {
+    const i = stack.pop(), n = nodes[i];
+    if (!n || visited.has(i)) continue;
+    visited.add(i);
+    for (const c of [...(n.children || [])].reverse()) stack.push(c);
+    const e = n.extras || {};
+    if (e.mf_layer && e.mf_option) {
+      const opts = layerOptions.get(e.mf_layer) || [];
+      opts.push({ index: i, id: e.mf_option, def: e.mf_default !== false });
+      layerOptions.set(e.mf_layer, opts);
+    }
+  }
+  const sampled = new Map(), addedTextures = new Map(), claimed = new Set(), noted = new Set();
+  let derivedBytes = 0;
+  const note = (layer, message) => {
+    const s = layer + ': ' + message;
+    if (!noted.has(s)) { notes.push(s); noted.add(s); }
+  };
+  for (const [layer, hex] of Object.entries(outfit.colors)) {
+    const lin = hexToLinear(hex);
+    if (!lin) continue;
+    const options = layerOptions.get(layer) || [], selected = Object.hasOwn(outfit.layers || {}, layer) ? outfit.layers[layer] : null;
+    const opt = selected !== null ? options.find(o => o.id === selected) : options.find(o => o.def) || options[0];
+    if (!opt) { note(layer, 'selected Closet option is not embedded in this GLB; its color was not exported'); continue; }
+    let matched = false;
+    const todo = [opt.index], seen = new Set();
+    while (todo.length) {
+      const i = todo.pop(), node = nodes[i];
+      if (!node || seen.has(i)) continue;
+      seen.add(i);
+      if (i !== opt.index && node.extras?.mf_layer && node.extras?.mf_option) continue;
+      for (const c of node.children || []) todo.push(c);
+      if (node.mesh == null || claimed.has(i)) continue;
+      claimed.add(i);
+      matched = true;
+      for (const [k, prim] of json.meshes[node.mesh].primitives.entries()) {
+        const src = json.materials[prim.material] || {}, pbr = src.pbrMetallicRoughness || {}, map = pbr.baseColorTexture;
+        if (node.extras?.mf_vc_tint && prim.attributes?.COLOR_0 != null) {
+          note(layer, 'point-color tint is only supported in the Closet preview'); continue;
+        }
+        if (layer === 'hair' && /^scalp/.test(src.name || '')) {
+          note(layer, 'scalp color remains on the original material'); continue;
+        }
+        if (!map && /sole|^lens$|_under$|^pad$/i.test(src.name || '')) continue;
+        const m = structuredClone(src), p = m.pbrMetallicRoughness ||= {};
+        let factor = lin;
+        if (map) {
+          try {
+            const t = json.textures?.[map.index], img = json.images?.[t?.source];
+            if (t?.extensions || map.extensions || !['image/png', 'image/jpeg'].includes(img?.mimeType) ||
+                !Buffer.isBuffer(doc.views[img.bufferView])) throw new Error('unsupported albedo map');
+            const encoded = doc.views[img.bufferView], limits = { limitInputPixels: 4096 * 4096 };
+            if (!sampled.has(t.source)) sampled.set(t.source,
+              sharp(encoded, limits).toColourspace('srgb').ensureAlpha().resize(256, 256, { fit: 'fill', kernel: 'linear' }).raw().toBuffer());
+            const mean = outfitMean(doc, prim, map.texCoord ?? 0, await sampled.get(t.source));
+            const mS = 255 * linearToSrgb(mean);
+            const gain = Math.min(188 / Math.max(mS, 1), 1.6);
+            const wanted = lin.map(v => Math.min(4, v / srgbToLinear(188 / 255)));
+            factor = wanted.map(v => Math.min(1, v));
+            const boost = wanted.map(v => Math.max(1, v));
+            const key = [map.index, Math.round(mS), ...boost].join(':');
+            if (!addedTextures.has(key)) {
+              const { data, info } = await sharp(encoded, limits).toColourspace('srgb').ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+              const level = new Uint8ClampedArray(1);
+              const channels = boost.map(b => Uint8Array.from({length: 256}, (_, l) => Math.round(byte(255 * linearToSrgb(Math.min(1, srgbToLinear(l / 255) * b))))));
+              for (let x = 0; x < data.length; x += 4) {
+                level[0] = byte(188 + (luma(data, x) - mS) * gain);
+                for (let c = 0; c < 3; c++) data[x + c] = channels[c][level[0]];
+              }
+              const png = await sharp(data, { raw: {width: info.width, height: info.height, channels: 4} }).png().toBuffer();
+              if (derivedBytes + png.length > 32 * 1024 * 1024) throw new Error('derived albedo limit');
+              derivedBytes += png.length;
+              const v = json.bufferViews.push({ buffer: 0, byteLength: png.length }) - 1;
+              doc.views.push(png);
+              const source = json.images.push({ bufferView: v, mimeType: 'image/png' }) - 1;
+              addedTextures.set(key, json.textures.push({ ...t, source }) - 1);
+            }
+            p.baseColorTexture.index = addedTextures.get(key);
+          } catch {
+            note(layer, 'an albedo map could not be safely baked; its original color was kept'); continue;
+          }
+        }
+        p.baseColorFactor = [...factor, pbr.baseColorFactor?.[3] ?? 1];
+        ownMesh(i).primitives[k].material = json.materials.push(m) - 1;
+      }
+    }
+    if (!matched) note(layer, 'selected Closet option has no embedded mesh to recolor');
+  }
+}
 
 /* Write a look into a GLB's materials. Positions, normals, UVs and skins keep their bytes; areas become extra primitives that reuse them. */
 export async function bakeLook(bytes, look, { baseSha256 = null } = {}) {
@@ -36,6 +162,7 @@ export async function bakeLook(bytes, look, { baseSha256 = null } = {}) {
   const drop = new Map(); // mesh -> Set(prim index)
   const extra = new Map(); // mesh -> [primitive]
   const used = new Set();
+  await bakeOutfitColors(doc, look.outfit, ownMesh, notes);
   for (const [k, l] of Object.entries(look.parts || {})) {
     const p = nodeOf(k); if (!p) { notes.push(`${k}: not on this model`); continue; }
     const mesh = ownMesh(p.node), prim = mesh.primitives[p.prim]; if (!prim) { notes.push(`${k}: not on this model`); continue; }
