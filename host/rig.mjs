@@ -18,6 +18,7 @@
    smoothed over the mesh), so touching pieces bend together. */
 import { readGLB, writeGLB, sha, EditError } from './edit-engine.mjs';
 
+
 const FPS = 30;
 export const isRigRequest = t => /^\s*(please\s+)?(auto[\s-]?)?rig\b|^\s*(make|turn)\s+(it|this|him|her|them)\s+(animated|move|moving)\b|^\s*animate\s+(it|this|him|her|them)\b/i.test(String(t || ''));
 export const wantsFlip = t => /\b(flip(ped)?|swap(ped)?|other end|backwards?|turn(ed)? round|turn(ed)? around|wrong (end|way)|faces? the other)\b/i.test(String(t || ''));
@@ -699,7 +700,7 @@ function prune(json) {
   for (const a of json.animations || []) for (const s of a.samplers) { s.input = r(s.input); s.output = r(s.output); }
 }
 
-function writeSkinned(doc, sk, clips) {
+function writeSkinned(doc, sk, clips, seamGroups = []) {
   const { json } = doc, acc = adder(doc), parts = doc.parts.filter(p => !p.skinned), root = json.nodes.length, sceneIx = json.scene || 0;
   // skeleton nodes: rig_root -> joints, translation only
   const nodeOf = {}; json.nodes.push({ name: 'rig_root', children: [] });
@@ -709,12 +710,30 @@ function writeSkinned(doc, sk, clips) {
   json.skins = [{ name: 'rig', skeleton: root, joints: sk.bones.map(b => nodeOf[b]), inverseBindMatrices: acc(ibm, 'MAT4') }];
   // skinned meshes: the old pieces with their points in model space, plus which bones move them
   const G = gridIndex(sk.P, .04 * sk.H), meshNodes = [];
+  const seamRows = new Map(), byNode = new Map(parts.map(pt => [pt.node, pt]));
+  const skinRow = (pt, p) => {
+    const jawAcc = json.meshes[pt.mesh].primitives[p.k].attributes?._JAW;
+    p.jaw = jawAcc != null && sk.J.jaw ? accessorF(doc, jawAcc) : null;
+    return primWeights(sk, p, G, .04 * sk.H);
+  };
+  for (const group of seamGroups) {
+    let canonical;
+    for (const {node, local} of group) {
+      const pt = byNode.get(node), p = pt?.prims?.[0], offset = local * 4;
+      if (!p || pt.prims.length !== 1 || local >= p.pos.length / 3 || p.p.targets?.length)
+        throw new EditError('Reviewed seam no longer matches the static split geometry.');
+      if (!seamRows.has(node)) seamRows.set(node, skinRow(pt, p));
+      const {joints, weights} = seamRows.get(node);
+      // First source copy is deterministic, with body first where present.
+      if (!canonical) canonical = [joints.slice(offset, offset + 4), weights.slice(offset, offset + 4)];
+      else { joints.set(canonical[0], offset); weights.set(canonical[1], offset); }
+    }
+  }
   let worst = 0, verts = 0;
   for (const pt of parts) {
     const old = json.meshes[pt.mesh], prims = [];
     for (const p of pt.prims) {
-      const jawAcc = old.primitives[p.k].attributes?._JAW; p.jaw = jawAcc != null && sk.J.jaw ? accessorF(doc, jawAcc) : null;
-      const prim = JSON.parse(JSON.stringify(old.primitives[p.k])), { joints, weights } = primWeights(sk, p, G, .04 * sk.H);
+      const prim = JSON.parse(JSON.stringify(old.primitives[p.k])), { joints, weights } = seamRows.get(pt.node) ?? skinRow(pt, p);
       delete prim.attributes._JAW;
       for (let i = 0; i < weights.length; i += 4) worst = Math.max(worst, Math.abs(1 - (weights[i] + weights[i + 1] + weights[i + 2] + weights[i + 3])));
       verts += p.pos.length / 3;
@@ -879,7 +898,9 @@ function addSockets(json, sk) {
 // extended + as: the build pipeline (tools/app_builds.mjs `rig` input). `as` forces humanoid / quadruped / flyer instead of
 // reading the shape; `extended` adds Jog Crouch Jump Climb Swim Combat Hit Recovery (people) or Jog Jump Swim Combat Hit
 // Recovery (four-legged), root-motion speeds and hand sockets. The Workbench's Rig it button keeps its usual set.
-export async function rigModel(bytes, { kind = '', title = '', flip = false, legs = 0, extended = false, as = '' } = {}) {
+export async function rigModel(bytes, { kind = '', title = '', flip = false, legs = 0, extended = false, as = '', reviewedSplit } = {}) {
+  const seams = reviewedSplit === undefined ? [] : (await import('./reviewed-part-split.mjs')).reviewedSeamsFor(bytes, reviewedSplit);
+  if (seams.length && as !== 'humanoid') throw new EditError('Reviewed seams require the humanoid rig pilot.');
   const doc = await readGLB(Buffer.from(bytes)), { json } = doc;
   const out = (o) => ({ changed: false, done: [], checks: [], ...o });
   if (json.skins?.length || json.animations?.length) {
@@ -907,7 +928,7 @@ export async function rigModel(bytes, { kind = '', title = '', flip = false, leg
   const mouth = sk.kind !== 'humanoid' && addJaw(json, sk);
   let clips = sk.kind === 'humanoid' ? humanClips(sk, extended) : sk.kind === 'biped' ? bipedClips(sk) : sk.kind === 'flyer' ? flyerClips(sk) : quadClips(sk, extended);
   if (mouth) clips = mouthClips(sk, clips, mouth);
-  const { worst, verts } = writeSkinned(doc, sk, clips);
+  const { worst, verts } = writeSkinned(doc, sk, clips, seams);
   prune(json);
   const sockets = extended ? addSockets(json, sk) : [], root_motion = extended ? rootMotion(sk, Object.keys(clips)) : null;
   json.asset = { ...(json.asset || {}), version: '2.0' };

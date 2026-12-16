@@ -86,3 +86,48 @@ test('boundaries joined in the source are flagged before any body rig can use th
   assert.equal(out.rigging,'requires_shared_seam_weights');
   assert.equal(out.state,'preview');
 });
+
+test('trusted split synchronizes only duplicate source-index rows, not touching independent parts',async()=>{
+  const {rigModel}=await import('./rig.mjs');
+  const {source,plan}=fixture(), corner=[0,1,6,7];
+  plan.parts[0].triangles=plan.parts[0].triangles.filter(t=>!corner.includes(t));
+  plan.parts[2].triangles=corner.concat(plan.parts[2].triangles);
+  const raw=await readGLB(source), pos=raw.views[0];
+  // A hair vertex shares an exact XYZ with a torso vertex, but is a different
+  // source vertex. Do not weld by spatial proximity between parts.
+  pos.copy(pos,88*12,0,12);
+  const input=writeGLB(raw);plan.sourceSha256=sha(input);
+  const preview=splitReviewedStatic(input,plan,trust(plan));
+  const {reviewedSeamsFor}=await import('./reviewed-part-split.mjs');
+  const seams=reviewedSeamsFor(preview.bytes,preview);
+  assert.equal(seams.length,6);
+  assert(seams.every(g=>g.length===2&&g[0].node===1&&g[1].node===3));
+  const opts={kind:'character',as:'humanoid',extended:true};
+  const plain=await rigModel(preview.bytes,opts);
+  const fixed=await rigModel(preview.bytes,{...opts,reviewedSplit:preview});
+  assert(plain.changed&&fixed.changed);
+  const a=await readGLB(plain.bytes), b=await readGLB(fixed.bytes);
+  const rows=(d,name,attr)=>{
+    const part=d.parts.find(x=>x.skinned&&x.name===name), access=d.json.accessors[part.prims[0].p.attributes[attr]];
+    const bin=d.views[access.bufferView], n=bin.length/access.count;
+    return Array.from({length:access.count},(_,i)=>bin.subarray(i*n,(i+1)*n));
+  };
+  const targets=new Set(seams.map(g=>g[1].local));
+  let altered=0;
+  for(const attr of ['JOINTS_0','WEIGHTS_0']){
+    const body=rows(b,'body',attr),top=rows(b,'top',attr),oldTop=rows(a,'top',attr);
+    for(const [x,y] of seams)assert.deepEqual(top[y.local],body[x.local]);
+    for(const [i,row] of top.entries())if(!row.equals(oldTop[i])){assert(targets.has(i));altered++;}
+    for(const part of ['body','hair'])assert.deepEqual(rows(b,part,attr),rows(a,part,attr));
+  }
+  for(const part of ['body','hair','top'])for(const attr of ['POSITION','NORMAL','TEXCOORD_0'])
+    assert.deepEqual(rows(b,part,attr),rows(a,part,attr));
+  assert(altered>0);
+  assert.deepEqual(b.json.materials,a.json.materials);
+  assert.equal(b.json.skins[0].joints.length,17);
+  assert.deepEqual(fixed.clips,plain.clips);
+  assert.equal(sha(input),plan.sourceSha256);
+  const alteredBytes=Buffer.from(preview.bytes);alteredBytes[20]^=1;
+  await assert.rejects(rigModel(alteredBytes,{...opts,reviewedSplit:preview}),/exact split bytes/);
+  await assert.rejects(rigModel(preview.bytes,{...opts,reviewedSplit:{...preview}}),/exact split bytes/);
+});
