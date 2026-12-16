@@ -1,0 +1,32 @@
+{
+ "id": "20261216T150249Z-f56956",
+ "created": "2026-12-16T15:02:49.838Z",
+ "state": "open",
+ "model": {
+  "source": "generated",
+  "id": "20261214T210458Z-df4d72",
+  "title": "Milo base body v5 (tank top and spandex shorts)",
+  "sha256": "c3eb21f1f0fcf39cbe9ce442f23981cf604e20caaec63987053a559e5c534cfb",
+  "version": 1
+ },
+ "page": "Edit with instructions",
+ "view": "",
+ "part": "",
+ "note": "Stop Milo's face from warping when he runs",
+ "from": "edit",
+ "correctionId": "be1f3f18-a95d-40eb-b49f-1f2c6b61575d",
+ "images": [],
+ "github": null,
+ "history": [],
+ "builder": {
+  "correctionId": "be1f3f18-a95d-40eb-b49f-1f2c6b61575d",
+  "at": "2026-12-16T15:02:49.837Z",
+  "clauses": [
+   {
+    "text": "Stop Milo's face from warping when he runs",
+    "parts": [],
+    "reason": "No safe local edit was made. No new build was started. Milo's face deforms during the run animation, which points to bad skin weights or face topology on the 'model' part. The rebuild should re-weight the head and face so they follow the head bone rigidly, and add clean edge loops around the eyes and mouth so the face holds its shape while running."
+   }
+  ]
+ }
+}
