@@ -1,0 +1,42 @@
+{
+ "id": "20261216T121135Z-937579",
+ "created": "2026-12-16T12:11:35.785Z",
+ "state": "open",
+ "model": {
+  "source": "generated",
+  "id": "20261214T210458Z-df4d72",
+  "title": "Milo base body v5 (tank top and spandex shorts)",
+  "sha256": "102140eb44feb30792461e5f0fcc44992f3745323d8046a96297525faa2f2f1f",
+  "version": 0
+ },
+ "page": "/workbench/?model=job-20261214T210458Z-df4d72",
+ "view": "rear right corner",
+ "part": "",
+ "note": "Remove only the stray hair clump inside the circle. Keep Milo's main curls, hairline, eyebrows, eyes, face and body unchanged.\"",
+ "from": "edit",
+ "correctionId": null,
+ "images": [
+  {
+   "n": 1,
+   "file": "1.jpg",
+   "bytes": 208152,
+   "kind": "picture",
+   "name": "24086.jpg",
+   "marks": [
+    {
+     "x": 0.4839,
+     "y": 0.5571,
+     "r": 0.047
+    }
+   ],
+   "hits": [],
+   "camera": null,
+   "view": "",
+   "width": 1442,
+   "height": 1600,
+   "url": "/api/issues/image?id=20261216T121135Z-937579&n=1"
+  }
+ ],
+ "github": null,
+ "history": []
+}
