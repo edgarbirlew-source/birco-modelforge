@@ -59,3 +59,14 @@
 - Deploy path (AGENTS.md): branch, PR, CI `publish-check` green, merge, then confirm the Railway deploy succeeded and `/healthz` returns 200.
 - Env var names: MODELFORGE_SITE_PASSWORD, MF_UPLOAD_DIR, MF_PUBLIC_URL, MF_SPEND_CAP_USD, ANTHROPIC_API_KEY, OPENAI_API_KEY, GEMINI_API_KEY, REPLICATE_API_TOKEN, MF_GITHUB_TOKEN, PORT.
 - AI agents: after pushing, check Railway deploy status via CLI/API or GitHub commit checks; never invent deployment settings not listed here.
+
+## HashMemory
+HASHMEMORY LIVE. You have the HashMemory IQ connector (tools: recall, remember, stats).
+On EVERY task:
+1. Call recall first with key phrases only (nouns, verbs, file names, function names, project name).
+2. Work from the slice it returns + the last 2 exchanges + my new message. Open a file only if the slice names it. If recall finds nothing, read only that project's AGENTS.md and STATUS.md. Never scan whole repos or re-read old history.
+3. Do the work.
+4. Call remember once per finished task or decision: one fact, exact file names, function names and numbers, kind = decision/fix/rule/issue/handoff/result, project = the project name. Write "failed", "rejected" or "never" instead of "did not".
+5. Cite episode ids (like #12) when you rely on memory.
+Never store secrets, keys, tokens, passwords, raw tool output or whole files.
+If the connector is down, retry once, then work from AGENTS.md and STATUS.md and say "GATEWAY DOWN".
