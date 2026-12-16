@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { packStaticKit } from './candidate-kit-pack.mjs';
 import { buildKitCatalog, createBuildKit, decideBuildMember } from './build-kits.mjs';
 import { readGate, gateFor, approvable } from './review-gate.mjs';
+import { shadowStagedFunctionalReadiness } from './functional-readiness.mjs';
 
 const route = '/api/model-candidates';
 const batchKits = [
@@ -168,7 +169,22 @@ async function readBody(req, limit = 2048) {
 
 export async function handleModelCandidates(req, res, url, { json, serveFile, root }) {
   catalog ??= readCatalog(root).catch(error => { catalog = undefined; throw error; });
-  const fixed = await catalog, built = await buildKitCatalog();
+  const fixed = await catalog;
+  // Fixed staged candidates only in this pilot. Return before buildKitCatalog:
+  // looking up a legacy build there can write a missing SHA back to its job.
+  if (url.pathname === route + '/functional-readiness' && req.method === 'GET') {
+    const model = fixed.staged.find(item => item.id === url.searchParams.get('id') &&
+      item.revision === url.searchParams.get('revision'));
+    const level = model?.levels.find(item => item.id === url.searchParams.get('lod'));
+    if (!level) return json(res, 404, { error: 'This fixed staged export is unavailable. Reload Models.' });
+    res.setHeader('Cache-Control', 'private, no-store');
+    const verdict = await shadowStagedFunctionalReadiness({
+      id: model.id, revision: model.revision, lod: level.id,
+      expectedSha256: level.sha256, file: levelFile(root, level),
+    });
+    return json(res, 200, { id: model.id, revision: model.revision, lod: level.id, ...verdict });
+  }
+  const built = await buildKitCatalog();
   const fixedIds = new Set([...fixed.staged.map(item => item.id), ...fixed.kits.map(kit => kit.id)]);
   const builtKits = built.kits.filter(kit => !fixedIds.has(kit.id));
   const staged = [...fixed.staged, ...built.candidates.filter(item => !fixedIds.has(item.id))];
