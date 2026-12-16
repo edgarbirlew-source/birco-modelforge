@@ -81,7 +81,7 @@ test('non-sheet, invalid JSON, no clean front, refusal and provider error keep o
   assert.equal(await preprocessTurnaroundInput('disabled', input, null), input);
 });
 
-test('both app routes pass one crop to their real provider handoff; private and ordinary jobs retain views', async t => {
+test('Rodin keeps distinct photos and removes duplicate sheets; GPU handoff remains isolated', async t => {
   const dir = await folder(t), file = join(dir, 'sheet.jpg');
   await sheet(file);
   process.env.MF_GEN_DIR = join(dir, 'gen');
@@ -95,14 +95,16 @@ test('both app routes pass one crop to their real provider handoff; private and 
   const originalFetch = globalThis.fetch;
   t.after(() => { globalThis.fetch = originalFetch; });
   let detected = hit, calls = 0;
-  const uploadDimensions = [], predictions = [];
+  const uploadDimensions = [], providerBytes = [], predictions = [];
   globalThis.fetch = async (input, init) => {
     const url = new URL(typeof input === 'string' || input instanceof URL ? input : input.url);
     if (url.pathname.endsWith('/moderations')) return Response.json({ results: [{ categories: {}, category_scores: {} }] });
     if (url.pathname.endsWith('/chat/completions')) { calls++; return Response.json(reply(detected)); }
     if (url.pathname === '/files') {
-      uploadDimensions.push(dimensions(await sharp(Buffer.from(await init.body.get('content').arrayBuffer())).metadata()));
-      return Response.json({ urls: { get: 'https://replicate.invalid/crop.jpg' } });
+      const bytes = Buffer.from(await init.body.get('content').arrayBuffer());
+      providerBytes.push(bytes);
+      uploadDimensions.push(dimensions(await sharp(bytes).metadata()));
+      return Response.json({ urls: { get: `https://replicate.invalid/view_${providerBytes.length}.jpg` } });
     }
     if (url.pathname.endsWith('/predictions')) {
       predictions.push(JSON.parse(init.body).input);
@@ -113,17 +115,21 @@ test('both app routes pass one crop to their real provider handoff; private and 
   const { handleGen } = await import('./gen.mjs');
   const { createBuild, createFromImages, handleBuilds } = await import('./builds.mjs');
   const raw = await readFile(file), data = 'data:image/jpeg;base64,' + raw.toString('base64');
+  const side = await sharp(raw).extract({ left: 280, top: 40, width: 130, height: 320 }).jpeg().toBuffer();
+  const sideData = 'data:image/jpeg;base64,' + side.toString('base64');
   const url = new URL('http://test.invalid/api/gen/jobs');
   const request = Readable.from([Buffer.from(JSON.stringify({
-    images: [data, data], kind: 'character', confirm: { est: .8, spent: 1.6 }
+    images: [data, sideData, data], kind: 'character', confirm: { est: .8, spent: 1.6 }
   }))]);
   request.method = 'POST';
   let status, started;
   const json = (_res, code, payload) => { status = code; started = payload; };
   await handleGen(request, {}, url, { json, security: {} });
   assert.equal(status, 200, JSON.stringify(started));
-  assert.deepEqual(uploadDimensions, [{ width: 132, height: 352 }]);
-  assert.equal(predictions[0].images.length, 1);
+  assert.deepEqual(uploadDimensions, [{ width: 132, height: 352 }, { width: 130, height: 320 }]);
+  assert.deepEqual(providerBytes[1], side);
+  assert.deepEqual(predictions[0].images, ['https://replicate.invalid/view_1.jpg', 'https://replicate.invalid/view_2.jpg']);
+  assert.equal(started.job.recipe.referenceCount, 2);
 
   const [code, queued] = await createBuild({ instruction: 'make a character', files: [
     { file, ext: 'jpg' }, { file, ext: 'jpg' }
