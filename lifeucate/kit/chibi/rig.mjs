@@ -1,6 +1,7 @@
 /* lifeucate-rig-v1 skeleton for the chibi kit (exact bone and socket names from docs/MODELFORGE-SPEC.md section 3) and a skinned GLB writer.
    Rest pose is the A-pose (arms 20 degrees off the body), bones carry translation only, so mesh vertices are authored directly in rest-pose world space. */
 import * as THREE from 'three';
+import { embeddedLayerRoots } from './embedded-layers.mjs';
 import { V } from './mesh.mjs';
 const D2R = Math.PI / 180;
 export const ARM = { shoulder: [0.186, 0.965, 0], up: V(Math.sin(20 * D2R), -Math.cos(20 * D2R), 0.03).normalize(), fo: V(Math.sin(17 * D2R), -Math.cos(17 * D2R) * Math.cos(9 * D2R), Math.sin(9 * D2R)).normalize(), upLen: 0.205, foLen: 0.185 };
@@ -56,7 +57,8 @@ export function writeChibiGLB(parts, opts) {
       const inp = acc(new Float32Array(t.times), 'SCALAR', 5126, t.times.length, undefined, [[t.times[0]], [t.times[t.times.length - 1]]]), out = acc(new Float32Array(vals), t.path === 'translation' ? 'VEC3' : 'VEC4', 5126, t.times.length);
       a.samplers.push({ input: inp, output: out, interpolation: 'LINEAR' }); ch.sampler = a.samplers.length - 1; }); });
   }
-  const roots = opts.skeleton ? [idxOf.root, ...meshNodes] : meshNodes;
+  const partRoots = opts.embeddedLayerOptions ? embeddedLayerRoots(nodes, meshNodes) : meshNodes;
+  const roots = opts.skeleton ? [idxOf.root, ...partRoots] : partRoots;
   const json = { asset: { version: '2.0', generator: 'BIRCO ModelForge lifeucate chibi kit', extras: opts.extras }, scene: 0, scenes: [{ nodes: roots }], nodes, meshes, materials: mats, accessors: accs, bufferViews: views, buffers: [{ byteLength: len }] };
   if (animations) json.animations = animations;
   if (skins) json.skins = skins; if (textures) { json.textures = textures; json.images = images; json.samplers = samplers; }
