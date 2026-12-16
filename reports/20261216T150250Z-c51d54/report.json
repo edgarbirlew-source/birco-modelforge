@@ -1,0 +1,32 @@
+{
+ "id": "20261216T150250Z-c51d54",
+ "created": "2026-12-16T15:02:50.051Z",
+ "state": "open",
+ "model": {
+  "source": "generated",
+  "id": "20261214T210458Z-df4d72",
+  "title": "Milo base body v5 (tank top and spandex shorts)",
+  "sha256": "c3eb21f1f0fcf39cbe9ce442f23981cf604e20caaec63987053a559e5c534cfb",
+  "version": 1
+ },
+ "page": "Edit with instructions",
+ "view": "",
+ "part": "",
+ "note": "Stop Milo's face from warping when he runs",
+ "from": "edit",
+ "correctionId": "40d27c48-46cc-4a46-962c-e60459623b84",
+ "images": [],
+ "github": null,
+ "history": [],
+ "builder": {
+  "correctionId": "40d27c48-46cc-4a46-962c-e60459623b84",
+  "at": "2026-12-16T15:02:50.049Z",
+  "clauses": [
+   {
+    "text": "Stop Milo's face from warping when he runs",
+    "parts": [],
+    "reason": "No safe local edit was made. No new build was started. Fix skinning and vertex weights on Milo's face to prevent facial mesh distortion during running animations."
+   }
+  ]
+ }
+}
