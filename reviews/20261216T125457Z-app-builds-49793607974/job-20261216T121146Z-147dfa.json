@@ -1,0 +1,246 @@
+{
+ "id": "job-20261216T121146Z-147dfa",
+ "title": "Milo base body v5 (tank top and spandex shorts) (rebuilt)",
+ "at": "2026-12-16T12:56:20.892Z",
+ "sha256": "613a7af5de634926d08828e9d7b1a3c43e82d3b76626f8b88ba43b0073cb81c3",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A stylised cartoon boy with curly brown hair, white tank top and olive shorts; it reads as the Milo base body, but the requested edit cannot be confirmed and stray hair-like spikes and texture speckles remain.",
+   "problems": [
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "Right side of the tank top, below the armpit",
+     "problem": "A cluster of dark brown or black speckles, like hair-texture fragments, sits on the white fabric.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "Inner thigh and knee area between the legs, below the shorts hem",
+     "problem": "Dark speckles and lighter skin-coloured patches break up the leg surface, a texture or geometry artefact.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "3. RENDER 3: side left",
+     "part": "Top front of the hair, above the forehead",
+     "problem": "Two horn-like pointed spikes stick up from the curls, with a small light-coloured fragment beside them. These may be the stray clump that was supposed to be removed, or leftovers from it.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "Top right of the hair",
+     "problem": "The same pointed spikes show here, along with small pale flecks on the hair surface.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "3. RENDER 3: side left",
+     "part": "Lower edge of the hair at the nape, and behind the ear",
+     "problem": "Ragged dark specks and broken fringe along the hairline edge, plus loose specks near the ear.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "4. RENDER 4: rear",
+     "part": "Left flank of the tank top and the left calf",
+     "problem": "Small dark speckle artefacts on the fabric and the skin.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 2: front",
+     "part": "Arms",
+     "problem": "The arms end in tapered stumps with no hands. This may be intended for the base body but cannot be confirmed.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [
+    "The marked-up image showing the circle around the stray hair clump to be removed",
+    "Renders or the previous version of Milo before this edit, to confirm the main curls, face and body were left unchanged",
+    "A view showing the feet, since all renders are cropped at the lower legs"
+   ],
+   "summary": "The overall character, face and clothing read well. However, pointed hair spikes remain on top of the head, and there are clear dark speckle artefacts on the tank top side and inner legs. Without the circled reference image we cannot confirm the right clump was removed, so please supply it and clean up the speckles and spikes before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Stylized cartoon boy torso model missing hands and lower legs",
+   "problems": [
+    {
+     "view": "all",
+     "part": "arms",
+     "problem": "Missing forearms and hands",
+     "evidence": "Arms taper into blunt stumps below the elbows",
+     "severity": "major"
+    },
+    {
+     "view": "all",
+     "part": "legs",
+     "problem": "Missing lower legs and feet",
+     "evidence": "Legs terminate abruptly just below the knees with flat or closed ends",
+     "severity": "major"
+    },
+    {
+     "view": "Render 1, Render 3",
+     "part": "hair",
+     "problem": "Unwanted protruding hair strand remains",
+     "evidence": "Sharp, horn-shaped hair clump projecting from the upper front side of hair",
+     "severity": "minor"
+    },
+    {
+     "view": "Render 1, Render 2, Render 4",
+     "part": "torso and legs",
+     "problem": "Texture noise and artifact speckles",
+     "evidence": "Dark speckling along the side seams of the tank top and inner thighs",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [
+    "source photos or concept art of Milo"
+   ],
+   "summary": "The model has incomplete limbs missing hands and feet, along with stray hair geometry and texture artifacts along the torso seams."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A stylized cartoon boy in a tank top and shorts, with expressive hair and facial features, generally matching the intended character.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "torso, shorts, and left side",
+     "problem": "Visible black speckling and artifacting along the left side of the torso and shorts, and on the left thigh, indicating texture or mesh errors.",
+     "evidence": "RENDER 1: three quarter, as painted",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 2: front, as painted",
+     "part": "torso and shorts (side seams)",
+     "problem": "Black speckling/artifacts visible along the side seams of the tank top and shorts, and on the inner thighs.",
+     "evidence": "RENDER 2: front, as painted",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3: side left, as painted",
+     "part": "torso and shorts (side seam)",
+     "problem": "Black speckling/artifacts visible along the side seam and lower shorts area.",
+     "evidence": "RENDER 3: side left, as painted",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 4: rear, as painted",
+     "part": "legs (lower)",
+     "problem": "Black speckling/artifacts visible on the lower legs and around the shorts hem.",
+     "evidence": "RENDER 4: rear, as painted",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [],
+   "summary": "There are persistent black speckling and artifact issues along the side seams of the tank top, shorts, and lower legs in all views. These texture or mesh errors need to be corrected before the model can be accepted. The overall shape and style are good, but these visible defects are too prominent for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "1. RENDER 1: three quarter",
+    "part": "Right side of the tank top, below the armpit",
+    "problem": "A cluster of dark brown or black speckles, like hair-texture fragments, sits on the white fabric.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "1. RENDER 1: three quarter",
+    "part": "Inner thigh and knee area between the legs, below the shorts hem",
+    "problem": "Dark speckles and lighter skin-coloured patches break up the leg surface, a texture or geometry artefact.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "3. RENDER 3: side left",
+    "part": "Top front of the hair, above the forehead",
+    "problem": "Two horn-like pointed spikes stick up from the curls, with a small light-coloured fragment beside them. These may be the stray clump that was supposed to be removed, or leftovers from it.",
+    "evidence": "none"
+   },
+   {
+    "by": "Gemini",
+    "view": "all",
+    "part": "arms",
+    "problem": "Missing forearms and hands",
+    "evidence": "Arms taper into blunt stumps below the elbows"
+   },
+   {
+    "by": "Gemini",
+    "view": "all",
+    "part": "legs",
+    "problem": "Missing lower legs and feet",
+    "evidence": "Legs terminate abruptly just below the knees with flat or closed ends"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "torso, shorts, and left side",
+    "problem": "Visible black speckling and artifacting along the left side of the torso and shorts, and on the left thigh, indicating texture or mesh errors.",
+    "evidence": "RENDER 1: three quarter, as painted"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 2: front, as painted",
+    "part": "torso and shorts (side seams)",
+    "problem": "Black speckling/artifacts visible along the side seams of the tank top and shorts, and on the inner thighs.",
+    "evidence": "RENDER 2: front, as painted"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 3: side left, as painted",
+    "part": "torso and shorts (side seam)",
+    "problem": "Black speckling/artifacts visible along the side seam and lower shorts area.",
+    "evidence": "RENDER 3: side left, as painted"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 4: rear, as painted",
+    "part": "legs (lower)",
+    "problem": "Black speckling/artifacts visible on the lower legs and around the shorts hem.",
+    "evidence": "RENDER 4: rear, as painted"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject",
+   "Anthropic: missing reference: The marked-up image showing the circle around the stray hair clump to be removed; Renders or the previous version of Milo before this edit, to confirm the main curls, face and body were left unchanged; A view showing the feet, since all renders are cropped at the lower legs",
+   "Gemini: missing reference: source photos or concept art of Milo"
+  ]
+ },
+ "release": false,
+ "glb_sha256": "613a7af5de634926d08828e9d7b1a3c43e82d3b76626f8b88ba43b0073cb81c3",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}

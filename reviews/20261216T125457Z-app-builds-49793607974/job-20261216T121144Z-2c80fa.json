@@ -1,0 +1,189 @@
+{
+ "id": "job-20261216T121144Z-2c80fa",
+ "title": "Milo base body v5 (tank top and spandex shorts) (rebuilt)",
+ "at": "2026-12-16T12:55:40.304Z",
+ "sha256": "b63753b0fc5131713e7789f5e63d25193ebf43c7c8575e9764ff8b4c272758bd",
+ "inputs": {
+  "sources": [],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A stylised cartoon boy in a white tank top and olive shorts with curly brown hair; we cannot confirm the requested clump removal without the circled reference, and the hair still shows stray horn-like spikes and speckle artefacts.",
+   "problems": [
+    {
+     "view": "1. RENDER 1: three quarter and 3. RENDER 3: side left",
+     "part": "Top-right crown of the hair",
+     "problem": "Several pointed, horn-like hair spikes stick out of the curl mass near the top of the head. They read as stray clumps, possibly the one that was meant to be removed or leftovers of it.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "3. RENDER 3: side left and 4. RENDER 4: rear",
+     "part": "Hair edge at the nape and behind the ears",
+     "problem": "The lower hair boundary breaks into ragged dark and bright speckles and fragments where hair meets the neck, rather than a clean edge.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "4. RENDER 4: rear and 2. RENDER 2: front",
+     "part": "Arms and back of the legs",
+     "problem": "Dark hair-coloured texture specks are scattered on the skin of the forearms and the back of the right calf.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "Left shoulder strap of the tank top",
+     "problem": "There is a smeared, bright, torn-looking patch with a reddish fleck at the top of the strap.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "Hair surface near the front-right curls",
+     "problem": "Bright orange and white pixel specks show on the dark hair, which suggests a texture bleed.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "1. RENDER 1: three quarter",
+     "part": "Left armpit area",
+     "problem": "A small jagged texture artefact is visible at the armhole of the tank top.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 2: front and 3. RENDER 3: side left",
+     "part": "Arms",
+     "problem": "The arms taper to pointed stubs with no hands. This may be the original base design, but it cannot be confirmed without the previous version.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [
+    "The marked reference image showing the circle around the stray hair clump to be removed",
+    "Renders of the previous Milo base body v5 before the edit, to confirm the curls, hairline, face and body are unchanged"
+   ],
+   "summary": "We cannot verify that the circled stray clump was removed, because the marked reference and the pre-edit renders were not supplied. Pointed stray hair spikes are still visible on the crown, and the nape hairline is ragged with speckle artefacts. Clean up these hair defects and the texture specks on the skin and tank top, then resubmit with the circled reference."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Stylized cartoon boy torso model missing hands and feet",
+   "problems": [
+    {
+     "view": "all",
+     "part": "arms",
+     "problem": "Missing lower arms and hands",
+     "evidence": "Arms taper into unfinished sharp points near the waist",
+     "severity": "major"
+    },
+    {
+     "view": "all",
+     "part": "legs",
+     "problem": "Truncated limbs",
+     "evidence": "Legs terminate abruptly mid-calf with flat bases",
+     "severity": "major"
+    },
+    {
+     "view": "Render 1, 3, 4",
+     "part": "hair",
+     "problem": "Unwanted mesh protrusion",
+     "evidence": "Spike-shaped hair clump projecting off the upper rear scalp",
+     "severity": "minor"
+    },
+    {
+     "view": "Render 1, 2, 4",
+     "part": "torso and arms",
+     "problem": "Edge and texture noise",
+     "evidence": "Dark boundary artifacts along inner arms, armpits, and hair perimeter",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [
+    "Original reference sheet for full-body character proportions"
+   ],
+   "summary": "Model has incomplete extremities with missing hands and lower legs, alongside stray hair geometry and border texture artifacts."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A stylized cartoon boy in a tank top and shorts, matching the intended 'Milo' character with the main hair and body features preserved.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "hair (top/front)",
+     "problem": "A small, slightly lumpy or rough patch is visible on the upper hair, possibly where the stray clump was removed, but it does not disrupt the overall silhouette or style.",
+     "evidence": "none",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model is clean, stylized, and matches the intended look for Milo with the main hair, face, and body features preserved. Only a very minor roughness is visible on the hair where the stray clump was likely removed, but this does not affect usability. No major defects are present; the asset is ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "1. RENDER 1: three quarter and 3. RENDER 3: side left",
+    "part": "Top-right crown of the hair",
+    "problem": "Several pointed, horn-like hair spikes stick out of the curl mass near the top of the head. They read as stray clumps, possibly the one that was meant to be removed or leftovers of it.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "3. RENDER 3: side left and 4. RENDER 4: rear",
+    "part": "Hair edge at the nape and behind the ears",
+    "problem": "The lower hair boundary breaks into ragged dark and bright speckles and fragments where hair meets the neck, rather than a clean edge.",
+    "evidence": "none"
+   },
+   {
+    "by": "Gemini",
+    "view": "all",
+    "part": "arms",
+    "problem": "Missing lower arms and hands",
+    "evidence": "Arms taper into unfinished sharp points near the waist"
+   },
+   {
+    "by": "Gemini",
+    "view": "all",
+    "part": "legs",
+    "problem": "Truncated limbs",
+    "evidence": "Legs terminate abruptly mid-calf with flat bases"
+   }
+  ],
+  "reasons": [
+   "no source photos were sent, so nobody could compare the model with the real subject",
+   "Anthropic: missing reference: The marked reference image showing the circle around the stray hair clump to be removed; Renders of the previous Milo base body v5 before the edit, to confirm the curls, hairline, face and body are unchanged",
+   "Gemini: missing reference: Original reference sheet for full-body character proportions"
+  ]
+ },
+ "release": false,
+ "glb_sha256": "b63753b0fc5131713e7789f5e63d25193ebf43c7c8575e9764ff8b4c272758bd",
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
