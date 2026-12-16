@@ -29,7 +29,7 @@ const REPO = process.env.MF_GITHUB_REPO || 'edgarbirlew-source/birco-modelforge'
 const WORKFLOW = 'app-builds.yml';
 const MAX_PHOTOS = 16, MAX_FINE = 200, PHOTO_SIDE = 1280, MAX_GLB = 80 * 1024 * 1024;
 const PHOTO = { '.jpg': 'jpg', '.jpeg': 'jpg', '.png': 'png', '.webp': 'webp' };
-export const EXTRA_FILE = /^(model_rigged\.glb|model_raw\.glb|finish_previews\.jpg|gpu_input\.png|material\.json|mat_(basecolor|normal|roughness|metallic|ao|height|orm)_(1k|2k|4k)\.png)$/;
+export const EXTRA_FILE = /^(model_rigged\.glb|model_raw\.glb|finish_previews\.jpg|gpu_input(?:_(?:front|left|right|back))?\.png|material\.json|mat_(basecolor|normal|roughness|metallic|ao|height|orm)_(1k|2k|4k)\.png)$/;
 export const GPU = { est: '0.05 to 0.40', cap: 100 }; // owner-approved RunPod GPU, $100/month cap (Edgar raised it from $40 on 2026-11-30)
 
 /* ---------- reading the instruction ---------- */
@@ -713,7 +713,9 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
       let job; try { job = await readJob(id); } catch { return json(res, 404, { error: 'not found' }); }
       if (job.route !== 'gpu' || job.status !== 'succeeded') return json(res, 409, { error: 'not a finished build' });
       const len = +req.headers['content-length'] || 0; if (!len || len > MAX_GLB) return json(res, 413, { error: 'file missing or too large' });
-      if (f === 'gpu_input.png' && (!job.characterWorker?.inputSha256 ||
+      const inputView = /^gpu_input_(front|left|right|back)\.png$/.exec(f)?.[1];
+      if ((f === 'gpu_input.png' || inputView) && (!job.characterWorker?.inputSha256 ||
+          (inputView && !job.characterWorker.plan?.views?.some(v=>v.view===inputView)) ||
           Number(req.headers['x-mf-build-attempt']) !== (job.attempt || 1))) return json(res, 409, { error: 'Not the current character attempt' });
       const dest = join(GEN_DIR, id, f); let got = 0;
       req.on('data', c => { got += c.length; if (got > MAX_GLB) req.destroy(); });
