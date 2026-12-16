@@ -62,6 +62,9 @@ export function stabilizeHead(input, { sourceSha256, lowerY, upperY }) {
       sum+=w;
     }
     if(Math.abs(1-sum)>1e-5)fail('unnormalized source weights');
+    // A height threshold is not anatomy: refuse the entire repair if a raised hand,
+    // prop, or unrelated surface enters the band without meaningful head/neck weight.
+    if((row.get(head)||0)+(row.get(neck)||0)<0.40)fail('unverified head/neck influence in candidate region');
     const prior=row.get(head)||0;
     if(t===1){core++;maxLeak=Math.max(maxLeak,1-prior);}
     if(1-prior<1e-7)continue;
