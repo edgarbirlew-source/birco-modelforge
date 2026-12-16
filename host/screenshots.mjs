@@ -66,6 +66,27 @@ try {
   const prompt = page.locator('#mfc-dialog[open]');
   await prompt.locator('textarea').waitFor({ timeout: 10000 });
   await prompt.getByRole('button', { name: 'Close', exact: true }).click();
+  await page.evaluate(async () => {
+    const { attachFaceRig } = await import('/workbench/face-rig.js?v=20261216a');
+    const panel = document.createElement('div');
+    let pauses = 0;
+    const assert = (ok, msg) => { if (!ok) throw new Error(msg); };
+    const face = {morphTargetDictionary:{eyeBlinkLeft:0, browOuterUpRight:1},morphTargetInfluences:[0],
+      geometry:{morphAttributes:{position:[{count:12}]}}};
+    const bind = (o) => attachFaceRig(panel,{traverse: (fn) => { if(o) fn(o); }},
+      {stopAnims:()=>{pauses++;}});
+    const input = (label) => panel.querySelector('input[aria-label="'+label+'"]');
+    bind(null);
+    assert([...panel.querySelectorAll('input')].every(e=>e.disabled),'Unrigged face must not show active dials');
+    input('Blink left').dispatchEvent(new Event('input'));
+    assert(pauses===0,'Unbound dial must not interrupt a body clip');
+    bind(face);
+    const blink=input('Blink left');
+    assert(!blink.disabled && input('Blink right').disabled,'Bind per eyelid, independent of jawOpen');
+    assert(input('Outer up right').disabled && input('Look left / right').disabled,'Invalid morph index and missing eye cannot animate');
+    blink.value='1';blink.dispatchEvent(new Event('input'));
+    assert(face.morphTargetInfluences[0]===1&&pauses===1,'Connected control must drive its actual mesh weight');
+  });
   await page.locator('#mfc-slot').getByRole('button', { name: 'Report a problem', exact: true }).waitFor({ timeout: 10000 });
   if (await page.locator('#truck-reports').isVisible()) throw new Error('Truck reports shown for Chip');
   const modelsTab = page.locator('.mf-rail [data-mf-tab="/models/"]');
