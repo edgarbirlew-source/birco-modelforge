@@ -29,7 +29,11 @@ const FILE = /^(model\.glb|model_parts\.glb|model_rigged\.glb|model_raw\.glb|mod
 export function replaceRodinCharacterView(images, index, jpeg) {
   if (!Number.isInteger(index) || index < 0 || index >= images.length ||
       !Buffer.isBuffer(jpeg) || jpeg.length < 3 || jpeg[0] !== 0xff || jpeg[1] !== 0xd8 || jpeg[2] !== 0xff) return images;
-  return images.map((image, i) => i === index ? jpeg : image);
+  // A second byte-identical copy is the same detected sheet, not another view.
+  // Do not leak the original sheet to the generator through a duplicate upload.
+  const sheet = images[index];
+  return images.flatMap((image, i) => i === index ? [jpeg] :
+    Buffer.isBuffer(sheet) && Buffer.isBuffer(image) && image.equals(sheet) ? [] : [image]);
 }
 
 // Keep provider-signed file URLs out of the signed-in recipe receipt.
