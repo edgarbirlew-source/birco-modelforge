@@ -1,0 +1,44 @@
+{
+ "id": "app_20261216T121144Z-2c80fa_a1",
+ "model": "hunyuan3d_2",
+ "images": [
+  "photo_0.png"
+ ],
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261216T121144Z-2c80fa: owner's instruction \"Remove only the stray hair clump inside the circle. Keep Milo's main curls, hairline, eyebrows, eyes, face and body unchanged.\"\". Owner-uploaded photos; the first is the input.",
+ "app_build": {
+  "id": "20261216T121144Z-2c80fa",
+  "name": "Milo base body v5 (tank top and spandex shorts) (rebuilt)",
+  "kind": "character",
+  "purpose": "",
+  "instruction": "Remove only the stray hair clump inside the circle. Keep Milo's main curls, hairline, eyebrows, eyes, face and body unchanged.\"",
+  "size": {
+   "height_m": 1.4,
+   "length_m": null,
+   "basis": "typical young boy around 10 years old; owner gave no height, not measured"
+  },
+  "faces": 300000,
+  "views": null,
+  "characterPlan": null,
+  "attempt": 1,
+  "type": "model",
+  "private": false,
+  "mode": null,
+  "front": null,
+  "material": null,
+  "rig": null,
+  "folder": null,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261216T121144Z-2c80fa&n=0"
+   }
+  ]
+ }
+}
