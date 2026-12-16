@@ -477,7 +477,7 @@ window.mfWhen(()=>{const v=document.getElementById('view');return v&&v.parentEle
       {key:'look',icon:'◐',label:'Look',content:look,title:'Clay, materials, wireframe, and natural light'},
       {key:'view',icon:'🎥',label:'View',content:view,title:'Camera: 3/4, side, front, rear, top'},
       {key:'model',icon:'⚙',label:'Model',content:model,title:'Rig it, vehicle viewer, delete, open a file'},
-      {key:'fix',icon:'✏️',label:'Fix it',content:$('mfc-slot'),title:'Edit with instructions or report a problem',state:()=>({disabled:$('mfc-slot').hidden})},
+      {key:'fix',icon:'✏️',label:'Fix it',title:'Open Edit with instructions',onTap:()=>window.mfCorrections?.open(),state:()=>({disabled:!window.mfCorrections?.hasModel()})},
       {key:'parts',icon:'🧩',label:'Parts',onTap:()=>dock.reveal($('part-controls')),title:'Parts: pick, move, scale and change the look of one part'}]});
   const m=$('wb-menu');if(m&&!m.querySelector('button'))m.hidden=true;
   stage.parentElement.style.alignContent='start';   /* the column is as tall as the Parts column: keep the view its own height */
