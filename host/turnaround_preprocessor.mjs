@@ -178,7 +178,7 @@ export function turnaroundPanels(data, width, height) {
   for (const { view, bbox, complete } of data.panels.filter(p => p && typeof p === 'object')) {
     if (complete !== true || !ROLES.includes(view)) continue;
     const region = cropBox(bbox, width, height, 0);
-    if (region && region.width < width * .8 && region.height >= height * .22) panels.push({view, region});
+    if (region && region.width * region.height < width * height * .7 && region.height >= height * .18) panels.push({view, region});
   }
   return {layout: 'sheet', panels};
 }

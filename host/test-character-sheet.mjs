@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {planCharacter, planCharacterSheet, validCharacterPlan, PROVIDERS} from './character-worker-plan.mjs';
-import {turnaroundPanels} from './turnaround_preprocessor.mjs';
+import {turnaroundPanels, prepareTurnaroundViews} from './turnaround_preprocessor.mjs';
 import {gpuJob} from '../tools/app_builds.mjs';
 
 const original = Buffer.from('plain photo');
@@ -50,4 +50,21 @@ test('only complete supported sheet boxes are kept',()=>{
   assert.deepEqual(turnaroundPanels({layout:'single',panels:[]},1000,800),{layout:'single',panels:[]});
   const result=turnaroundPanels({layout:'sheet',panels:[{view:'front',complete:true,bbox:b},{view:'side',complete:true,bbox:b},{view:'back',complete:false,bbox:b}]},1000,800);
   assert.deepEqual(result.panels.map(p=>p.view),['front']);
+});
+
+test('vision boxes produce real isolated JPEGs from a synthetic sheet',async()=>{
+  const {default:sharp}=await import('sharp');
+  const svg=Buffer.from('<svg width="600" height="300" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="300" fill="white"/><rect x="55" y="28" width="100" height="242" fill="red"/><rect x="245" y="28" width="100" height="242" fill="lime"/><rect x="435" y="28" width="100" height="242" fill="blue"/></svg>');
+  const original=await sharp(svg).jpeg().toBuffer();
+  const contents={layout:'sheet',panels:[['front',90,260],['left',403,580],['back',720,900]].map(([view,xmin,xmax])=>({view,complete:true,bbox:{xmin,xmax,ymin:85,ymax:915}}))};
+  const mock={chat:{completions:{create:async()=>({choices:[{finish_reason:'stop',message:{content:JSON.stringify(contents)}}]})}}};
+  const result=await prepareTurnaroundViews(original,mock);
+  assert.deepEqual(result.views.map(x=>x.view),['front','left','back']);
+  for (const [channel,view] of result.views.entries()){
+    const {data,info}=await sharp(view.bytes).raw().toBuffer({resolveWithObject:true});
+    const mid=(Math.floor(info.height/2)*info.width+Math.floor(info.width/2))*info.channels;
+    assert.ok(data[mid+channel]>215);
+    assert.ok([0,1,2].filter(i=>i!==channel).every(i=>data[mid+i]<45));
+    assert.ok(info.width<250);
+  }
 });
