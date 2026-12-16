@@ -304,7 +304,14 @@ async function finishOne(b, name, src) {
   if (smooth) await sendSmoothReport(b.id, raw, smooth);
   if (smooth?.previews) await app('/api/inbox/builds/file?id=' + encodeURIComponent(b.id) + '&f=finish_previews.jpg', { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: smooth.previews }).catch(e => console.log(b.id, 'previews not sent:', e.message));
   if (meta.flip) await app('/api/inbox/builds/meta?id=' + encodeURIComponent(b.id), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ coverage: { flip: meta.flip } }) }).catch(e => console.log(b.id, 'coverage report not sent:', e.message));
-  if (b.rig) await rigBuild(b, name, glb).catch(e => console.log(b.id, 'auto-rig failed:', e.message));
+  if (b.rig) {
+    try { await rigBuild(b, name, glb, { queued: true }); }
+    catch (e) {
+      console.log(b.id, 'auto-rig failed:', e.message);
+      await sendRigFailure(b, glb, 'Automatic rigging could not save a usable rig. The base preview is unchanged.')
+        .catch(e => console.log(b.id, 'rig failure receipt not delivered:', e.message));
+    }
+  }
   return true;
 }
 async function finish() {
@@ -430,14 +437,21 @@ async function resend() {
 // Auto-rig (workflow input `rig`): Rig it from the app (host/rig.mjs) with the extended clip set, on this runner's CPU, so
 // it costs nothing and needs no key. The rigged copy goes back beside the build; model.glb stays the build as made.
 const RIG_KIND = { humanoid: 'character', quadruped: 'creature', flyer: 'creature', auto: '' };
-export async function rigBuild(b, name, glb) {
+async function sendRigFailure(b, glb, reason) {
+  return app(`/api/inbox/builds/meta?id=${encodeURIComponent(b.id)}`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ rigFailure: { attempt: b.attempt || 1, baseSha256: createHash('sha256').update(glb).digest('hex'), reason } }),
+  });
+}
+export async function rigBuild(b, name, glb, { queued = false } = {}) {
   const { rigModel } = await import('../host/rig.mjs');
   const as = b.rig === 'auto' ? '' : b.rig;
   const r = await rigModel(glb, { kind: RIG_KIND[b.rig] ?? b.kind, title: b.name, extended: true, as });
   if (!r.changed) {
     const why = (r.notDone || []).map(x => x.reason).filter(Boolean);
     console.log(b.id, 'not rigged:', why.join(' '));
-    await app(`/api/inbox/builds/meta?id=${encodeURIComponent(b.id)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ rigged: { notDone: why.length ? why : ['Rig it made no change.'] } }) });
+    if (queued) await sendRigFailure(b, glb, why.join(' ') || 'Rig it made no change.');
+    else await app(`/api/inbox/builds/meta?id=${encodeURIComponent(b.id)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ rigged: { notDone: why.length ? why : ['Rig it made no change.'] } }) });
     return null;
   }
   if (!b.private) { const keep = join(GJ, 'jobs', name, 'out_gpu'); await mkdir(keep, { recursive: true }); await writeFile(join(keep, 'app_model_rigged.glb'), r.bytes); }

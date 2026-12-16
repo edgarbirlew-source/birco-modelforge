@@ -733,11 +733,27 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
       if (job.route !== 'gpu' || job.status !== 'succeeded') return json(res, 409, { error: 'not a finished build' });
       let b; try { b = await body(req); } catch { return json(res, 400, { error: 'bad request' }); }
       const clean = (v, n = 200) => String(v ?? '').slice(0, n), list = (v, n = 40) => (Array.isArray(v) ? v : []).slice(0, n).map(x => clean(x, 60));
+      // Geometry receipt enables sidecar uploads. It does not mean the requested rig worked.
+      // Accept a failure only for the exact current base, and never clear a reviewed
+      // decision or hide a rig that already made it back on a repeated worker run.
+      if (b.rigFailure) {
+        const { attempt, baseSha256, reason } = b.rigFailure;
+        if (!job.rig || !job.sha256 || baseSha256 !== job.sha256 || attempt !== (job.attempt || 1))
+          return json(res, 409, { error: 'Not the current rig input and attempt' });
+        if (job.decision || job.rigged?.file) return json(res, 200, { ok: true, ignored: true });
+        const text = clean(reason, 200).trim() || 'The rigging step did not return a usable rig.';
+        job.rigged = { file: null, notDone: [text], failed: true, attempt, baseSha256 };
+        if (job.type !== 'photogrammetry') job.step = 'Base preview kept. Automatic rigging did not finish.';
+        (job.log ||= []).push({ at: now(), text: 'Automatic rigging did not finish: ' + text });
+        await saveJob(job); return json(res, 200, { ok: true });
+      }
       if (b.rigged && job.files?.['model_rigged.glb']) {
         const r = b.rigged; job.rigged = { file: 'model_rigged.glb', type: clean(r.type, 30), clips: list(r.clips), bones: +r.bones || null, sockets: list(r.sockets, 10),
           root_motion: r.root_motion && typeof r.root_motion === 'object' ? Object.fromEntries(Object.entries(r.root_motion).slice(0, 30).map(([k, v]) => [clean(k, 30), { speed_mps: +v?.speed_mps || 0, axis: clean(v?.axis, 10) }])) : null,
           checks: (Array.isArray(r.checks) ? r.checks : []).slice(0, 20).map(c => ({ name: clean(c.name, 80), pass: c.pass == null ? null : !!c.pass, detail: clean(c.detail) })),
           notDone: list(r.notDone, 10).map(x => clean(x, 300)), sha256: job.files['model_rigged.glb'].sha256 };
+        if (job.rig && job.type !== 'photogrammetry')
+          job.step = 'Rig preview received. Animation and functional parts still need to be checked.';
         (job.log ||= []).push({ at: now(), text: `Rigged (${job.rigged.type}): ${job.rigged.clips.join(', ')}` });
       } else if (b.rigged?.notDone) { job.rigged = { file: null, notDone: list(b.rigged.notDone, 10).map(x => clean(x, 300)) }; (job.log ||= []).push({ at: now(), text: 'Not rigged: ' + job.rigged.notDone.join(' ') }); }
       if (b.material && job.type === 'material' && job.files?.['material.json']) {
@@ -813,6 +829,7 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
       if (ms.length === 3 && ms.every(v => v > 0 && v < 100)) job.size = { width_m: +ms[0].toFixed(3), height_m: +ms[1].toFixed(3), length_m: +Math.max(ms[0], ms[2]).toFixed(3), basis: 'measured from the printed size sheet in the photos', measured: true, applied: false };
       const again = url.searchParams.get('keep') === '1';
       job.step = plan ? 'Geometry received. Waiting for the three reviewers to check the GPU input and model.' : 'Ready. Open it in the Workbench.';
+      if (job.rig && job.type !== 'photogrammetry') job.step = 'Base preview received. Automatic rigging is still pending.';
       if (plan) job.characterWorker = { ...job.characterWorker, state: 'review_pending', inputSha256: plan.sha256 };
       if (job.type === 'photogrammetry' && !again) { await unlink(join(GEN_DIR, id, 'model_raw.glb')).catch(() => {}); if (job.files) delete job.files['model_raw.glb']; }   // a new scan: the old raw copy is not its raw
       if (job.type === 'photogrammetry') { job.smoothed = null; job.step = 'Model received; smoothing it and filling small gaps (a few minutes)…'; }   // complete only once smoothed (meta)
