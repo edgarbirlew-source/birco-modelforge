@@ -9,7 +9,6 @@ import { runEdit } from './edit-plan.mjs';
 import { EditError, readGLB } from './edit-engine.mjs';
 import { understandEdit, checkEdit, teamOf, READERS, readersAvailable } from './edit-understand.mjs';
 import { rigModel, isRigRequest, wantsFlip, standUp, isStandRequest } from './rig.mjs'; // "Rig it": skeleton + moves, saved as a new version like any edit
-import { rebuildFrom } from './builds.mjs';
 import { focusOf, fileForBuilder, picturesOf } from './issues.mjs';
 import { FULL_MESSAGE, isFull } from './storage.mjs'; // a screenshot attached to the instruction: what its marks circled
 
@@ -294,11 +293,14 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
         ? { changed: false, done: [], notDone: [{ step: 'Sent to the builder', text: instructions, builder: true, parts: [], reason: 'This is a layered model: its parts are built from a separate source file, so Fix it cannot reshape them here. Your request went to the builder as a problem report. Colours: use Paint. Hair, hats and glasses: use Closet or Parts.' }], checks: [] }
         : { changed: false, done: [], notDone: [{ step: 'Read the model', text: instructions, reason: String(e.message || 'The model could not be read.').slice(0, 220) }], checks: [] }; }
       // what the app could not do goes to a builder as a problem report, instead of only a refusal
-      // a photo-built model that needs a rebuild: its photos go straight back to the GPU builder with the owner's words
-      const rebuild = r.notDone.find(d => d.rebuild);
-      if (rebuild && source === 'generated') {
-        try { const job = await rebuildFrom(id, { instruction: instructions, brief: rebuild.reason }); if (job) { r.build = { id: job.id, name: job.name, status: job.status, step: job.step, open: '/workbench/?model=job-' + job.id }; rebuild.builder = false; } }
-        catch (e) { console.error('rebuild:', e.code || e.name, e.message); }
+      // A correction authorizes a local preview, not a new GPU build. An AI
+      // may recommend a rebuild, but that recommendation stays on the problem
+      // report. To start a new job explicitly, use the separate Uploads flow.
+      for (const step of r.notDone.filter(d => d.rebuild)) {
+        step.step = 'Local edit unavailable';
+        step.reason = 'No safe local edit was made. No new build was started. ' + step.reason;
+        step.builder = true;
+        delete step.rebuild;
       }
       const forBuilder = r.notDone.filter(d => d.builder);
       if (forBuilder.length) {
