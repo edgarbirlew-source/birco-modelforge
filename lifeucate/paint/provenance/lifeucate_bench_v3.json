@@ -1,0 +1,34 @@
+{
+ "id": "lifeucate_bench_v3",
+ "made": "2026-12-17",
+ "base_commit": "0163cc2 (origin/main)",
+ "replaces_for_review": "lifeucate_bench_v2 (left as is)",
+ "method": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/props3.py builds the bench from the approved drawing's measured sizes: each cast-iron end is one solid frame of swept bars, the slats rest on the seat rails and are bolted to the frames, and the colours are sampled from the drawing.",
+ "source_drawing": {
+  "file": "lifeucate/paint/refs/props-views.png",
+  "sha256": "dfdb70242fa08d9607d9ffcdda5dd036808d79c753b36d25d0682270af0eef13",
+  "from": "Grokbot's approved reference sheet (PR #730, lifeucate/refs/props-views.png); sizes from lifeucate/refs/dims/bench.json"
+ },
+ "builder": {
+  "forge.py": "165dc636f05edb9df04d980e43236a2b0199f732127811803a5e168759648157",
+  "props.py": "392d08597e4bc5103cf1c5954169297ab51b198dec3c9effc7ec21e532374b5b",
+  "props2.py": "a92280ba33884db4313e535a4d6db5f7118c7b8bf8f10e708e92e671b1b62e2c",
+  "props3.py": "c4a831fd7fa999a0af933557632ab1511161d6477018fa2ee32308acec3b837a"
+ },
+ "output": {
+  "glb": "host/public/models/data/lifeucate_bench_v3.glb",
+  "sha256": "0e798b277b751db25a454ac4a91ae0ba373a2361f3ead8e92d994c87a021808c",
+  "bytes": 48448,
+  "tris": 1168,
+  "nodes": [
+   "bench",
+   "lifeucate_bench_v3"
+  ],
+  "materials": [
+   "paint"
+  ]
+ },
+ "changes": "Rework after Edgar's second review: better joints and a little more detail. Each cast-iron end is now one solid frame (leg, arm, back upright and seat rail joined, with scroll ends and flared feet), the slats rest on the rails and are bolted to the frames, and the boards have a soft wood grain.",
+ "rebuild": "python3 lifeucate/paint/props3.py bench <out dir>",
+ "status": "for owner review only; not in library.json"
+}

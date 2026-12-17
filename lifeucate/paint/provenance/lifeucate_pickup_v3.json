@@ -1,0 +1,46 @@
+{
+ "id": "lifeucate_pickup_v3",
+ "made": "2026-12-17",
+ "base_commit": "0163cc2 (origin/main)",
+ "replaces_for_review": "lifeucate_pickup_v2 (left as is)",
+ "method": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/vehicle.py fits the body to the approved drawing (as in v2), then lifeucate/paint/vehicle3.py cleans the baked paint (one even body colour carrying only the drawing's soft light and shade, the drawing's second colour kept where it has one) and files glass, tyres, rims and trim as their own materials.",
+ "source_drawing": {
+  "file": "lifeucate/paint/refs/pickup-views.png",
+  "sha256": "bade33c6b4ab3e48b7d3958f0cf83ebeccdf5bbe0fc59dcbabdef0a7fd849dd6",
+  "from": "Grokbot's approved reference sheet (PR #730, lifeucate/refs/pickup-views.png); sizes from lifeucate/refs/dims/pickup.json"
+ },
+ "builder": {
+  "forge.py": "165dc636f05edb9df04d980e43236a2b0199f732127811803a5e168759648157",
+  "vehicle.py": "c62dd6d16938c71d8893df7165bb4293f0dacedf992169ca306aaf4b1d53e676",
+  "vehicle3.py": "688b2263a40783fa44e86500a6fabfdc733f3cd1119fd88bafd08766a662e2f6"
+ },
+ "output": {
+  "glb": "host/public/models/data/lifeucate_pickup_v3.glb",
+  "sha256": "eddd087eee0eaf3fdcabf9bbaca07e505b3e79b28d28a76bed5b1c5e457990ae",
+  "bytes": 850500,
+  "tris": 12540,
+  "nodes": [
+   "body",
+   "lamp_front_l",
+   "lamp_front_r",
+   "lamp_rear_l",
+   "lamp_rear_r",
+   "lifeucate_pickup_v3",
+   "wheel_fl",
+   "wheel_fr",
+   "wheel_rl",
+   "wheel_rr"
+  ],
+  "materials": [
+   "glass",
+   "lamp",
+   "paint_body",
+   "rim",
+   "trim",
+   "tyre"
+  ]
+ },
+ "changes": "Full redo after Edgar's second review. The paint is one clean colour with only the drawing's soft light and shade, so the smudges, pencil grain and dark specks are gone; the dark blob under the back bumper and the line through the tail light are fixed; glass, tyres, rims and trim are now their own materials.",
+ "rebuild": "python3 lifeucate/paint/vehicle3.py pickup <out dir>",
+ "status": "for owner review only; not in library.json"
+}
