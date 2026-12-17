@@ -1,0 +1,37 @@
+{
+ "id": "lifeucate_van_v2",
+ "made": "2026-12-17",
+ "base_commit": "180d2de (origin/main)",
+ "replaces_for_review": "lifeucate_van_v1 (left as is)",
+ "method": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/vehicle.py fits the body to the approved drawing (top line from the side view, width at every height from the front and back views, arches cut round the measured wheels) and bakes the drawing's own paint onto it (one 1024 texture).",
+ "source_drawing": {
+  "file": "lifeucate/paint/refs/van-views.png",
+  "sha256": "e71dfe1263629b361f4c8c5ceda226925d5316b592e208f95de2ca84d0e311df",
+  "from": "Grokbot's approved reference sheet (PR #730, lifeucate/refs/van-views.png); sizes from lifeucate/refs/dims/van.json"
+ },
+ "builder": {
+  "forge.py": "634c55e1b1da2c2d900d84ed0136f87aa117bf8ed9ea7ee3401ca1e5c53fdd04",
+  "vehicle.py": "7066020c9755632e79026312618a915d9366bbfe03ccc07f40a2fbe7b778d53f"
+ },
+ "output": {
+  "glb": "host/public/models/data/lifeucate_van_v2.glb",
+  "sha256": "657ddf90cd8b068bc55d7ad6f524b4421f36768e19dc165b3f9b2ccf13c279ce",
+  "bytes": 577788,
+  "tris": 13288,
+  "nodes": [
+   "body",
+   "lamp_front_l",
+   "lamp_front_r",
+   "lamp_rear_l",
+   "lamp_rear_r",
+   "lifeucate_van",
+   "wheel_fl",
+   "wheel_fr",
+   "wheel_rl",
+   "wheel_rr"
+  ]
+ },
+ "changes": "Rework of v1 after Edgar's review. Clean wheel arches, round head and tail lamps, and no more pale slivers along the window pillars or wavy paint at the panel edges.",
+ "rebuild": "python3 lifeucate/paint/vehicle.py van <out dir>",
+ "status": "for owner review only; not in library.json"
+}

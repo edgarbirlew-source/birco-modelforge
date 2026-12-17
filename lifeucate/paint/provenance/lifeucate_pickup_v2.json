@@ -1,0 +1,37 @@
+{
+ "id": "lifeucate_pickup_v2",
+ "made": "2026-12-17",
+ "base_commit": "180d2de (origin/main)",
+ "replaces_for_review": "lifeucate_pickup_v1 (left as is)",
+ "method": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/vehicle.py fits the body to the approved drawing (top line from the side view, width at every height from the front and back views, arches cut round the measured wheels) and bakes the drawing's own paint onto it (one 1024 texture).",
+ "source_drawing": {
+  "file": "lifeucate/paint/refs/pickup-views.png",
+  "sha256": "bade33c6b4ab3e48b7d3958f0cf83ebeccdf5bbe0fc59dcbabdef0a7fd849dd6",
+  "from": "Grokbot's approved reference sheet (PR #730, lifeucate/refs/pickup-views.png); sizes from lifeucate/refs/dims/pickup.json"
+ },
+ "builder": {
+  "forge.py": "634c55e1b1da2c2d900d84ed0136f87aa117bf8ed9ea7ee3401ca1e5c53fdd04",
+  "vehicle.py": "7066020c9755632e79026312618a915d9366bbfe03ccc07f40a2fbe7b778d53f"
+ },
+ "output": {
+  "glb": "host/public/models/data/lifeucate_pickup_v2.glb",
+  "sha256": "726348f3f1282d1c5e0390ba4b8b7e0dae2d2309f1315288cc4e41f0706c5ef6",
+  "bytes": 544840,
+  "tris": 12544,
+  "nodes": [
+   "body",
+   "lamp_front_l",
+   "lamp_front_r",
+   "lamp_rear_l",
+   "lamp_rear_r",
+   "lifeucate_pickup",
+   "wheel_fl",
+   "wheel_fr",
+   "wheel_rl",
+   "wheel_rr"
+  ]
+ },
+ "changes": "Rework of v1 after Edgar's review. The bed is now open with a dark liner, the wheel arches are cut cleanly round the wheels, the head and tail lamps are round lenses, and the stray pale patches on the door and windshield are gone.",
+ "rebuild": "python3 lifeucate/paint/vehicle.py pickup <out dir>",
+ "status": "for owner review only; not in library.json"
+}
