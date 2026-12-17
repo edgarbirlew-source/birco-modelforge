@@ -20,3 +20,4 @@ Lessons (Milo, Dec 17):
 - Keep the upper reach short (0.3 x half width above the line): the first version pinched the nostrils.
 - Funnel / pucker must not part the lips on their own: that stretches the painted lip line into a smear. They open the middle with a share of jawOpen instead, so the mouth piece comes out.
 - The mouth piece needs the same tangent slide (tdz) as the lips, using the lip surface's normals, or the lips pass in front of it and show skin bars inside the opening.
+- Round 1 (Claude 6): facerig.py's jawOpen creased one cheek (smoothed here, lips pinned, JAW_SMOOTH=30 passes) and its mouth piece rested 2-4 mm behind the lips, so a part-open mouth showed lip-skin shards across the opening, already in milo_v5_face. visemes.py now rests the piece 0.15 mm under the surface (PIECE_LEAD=1), same open position. The piece's speech moves are the body's own moves at that spot, so lips and piece never cross.

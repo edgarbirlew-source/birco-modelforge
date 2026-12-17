@@ -43,6 +43,11 @@ def _bv(arr):
     BIN += b'\0' * ((-len(BIN)) % 4); g['bufferViews'].append({'buffer': 0, 'byteOffset': len(BIN), 'byteLength': arr.nbytes}); BIN += arr.tobytes()
     return len(g['bufferViews']) - 1
 
+def add_dense(arr):
+    arr = np.ascontiguousarray(arr.astype(np.float32)); bv = _bv(arr); g['bufferViews'][bv]['target'] = 34962
+    g['accessors'].append({'bufferView': bv, 'componentType': 5126, 'count': len(arr), 'type': 'VEC3', 'min': arr.min(0).tolist(), 'max': arr.max(0).tolist()})
+    return len(g['accessors']) - 1
+
 def sparse_target(dlt):
     """a morph target stored sparse: only moved vertices (same as facerig.py)"""
     idx = np.where(np.abs(dlt).max(1) > 1e-7)[0].astype(np.uint32)
@@ -114,10 +119,11 @@ def shapes(x, y, z, Nn, front, piece=False, jaw=None):
     wn = np.where(front, lat * np.exp(-(dyl / np.where(dyl > 0, 0.3 * mw, 0.75 * mw)) ** 2), 0)   # stops short of the nose
     cw = np.clip(1 - (x / (0.9 * mw)) ** 2, 0, 1) ** 1.5     # the middle of the mouth (the opening rounds there)
     J = np.zeros((len(x), 3)) if jaw is None else jaw
+    flat = -(yline(x) - yc) * wn   # pulls the smile's raised corners level, so a gathered mouth reads round (not a W)
     # funnel: corners in a third, lips forward, a round opening in the middle
-    put('mouthFunnel', -0.33 * x * wn, 0, 0.007 * S * lb + 0.002 * S * w, 0.38 * J * cw[:, None])
+    put('mouthFunnel', -0.33 * x * wn, 0.5 * flat, 0.007 * S * lb + 0.002 * S * w, 0.38 * J * cw[:, None])
     # pucker: corners in by half, lips forward further, only a small opening
-    put('mouthPucker', -0.5 * x * wn, 0, 0.011 * S * lb + 0.003 * S * w, 0.14 * J * cw[:, None])
+    put('mouthPucker', -0.5 * x * wn, 0.75 * flat, 0.011 * S * lb + 0.003 * S * w, 0.14 * J * cw[:, None])
     for side, s in (('Left', 1), ('Right', -1)):
         cx0, cy0 = s * mw, float(yline(s * mw)); dist = np.hypot(x - cx0, (y - cy0) * 1.2); R0 = 0.75 * mw
         wc = np.where(front & (dist < R0), (1 - dist / R0) ** 2, 0)
@@ -125,21 +131,57 @@ def shapes(x, y, z, Nn, front, piece=False, jaw=None):
         if not piece:
             sw = np.clip((s * x + 0.25 * mw) / (0.5 * mw), 0, 1); sw = sw * sw * (3 - 2 * sw)   # this side, fading over the middle
             band = np.exp(-(dyl / (0.35 * mw)) ** 2) * np.clip(1 - (x / (1.3 * mw)) ** 2, 0, 1) * sw
-            put('mouthPress' + side, -0.4 * dyl * band, 0, -0.0025 * S * band)
+            # lips squeeze onto the line (the painted lip thins), corners in a little, the pressed lips bulge forward a touch
+            put('mouthPress' + side, -0.06 * x * band, -0.6 * dyl * band, 0.0015 * S * band)
     if not piece:
         lo = np.where(dyl < 0, np.clip(1 + dyl / (0.55 * mw), 0, 1) ** 2, 0) * np.clip(1 - (x / (1.25 * mw)) ** 2, 0, 1)
         put('mouthRollLower', 0, 0.11 * mw * lo, -0.0045 * S * lo)
     return D
 
+# ---- jawOpen from facerig.py creased one cheek beside the mouth corner (review speech-r1). Smooth its delta over the mesh
+# (neighbour averaging on the welded surface), keeping the lip opening itself exactly as it was ----
+T = acc(bprim['indices']).reshape(-1, 3).astype(np.int64)
+key = np.round(P * 1e5).astype(np.int64); _, wid = np.unique(key, axis=0, return_inverse=True); wid = wid.ravel(); nw = wid.max() + 1
+WT = wid[T]; import scipy.sparse as sp
+r = np.r_[WT[:, 0], WT[:, 1], WT[:, 2], WT[:, 1], WT[:, 2], WT[:, 0]]; c = np.r_[WT[:, 1], WT[:, 2], WT[:, 0], WT[:, 0], WT[:, 1], WT[:, 2]]
+A = sp.csr_matrix((np.ones(len(r)), (r, c)), shape=(nw, nw)); A.data[:] = 1; A = sp.diags(1 / np.maximum(A.sum(1).A1, 1)) @ A
+dyl0 = y - yline(x); pin = (np.abs(dyl0) < 0.28 * mw) & (np.abs(x) < 1.08 * mw)   # the lips and the opening edge stay sharp
+jw = np.zeros((nw, 3)); np.add.at(jw, wid, BD['jawOpen']); cnt = np.bincount(wid, minlength=nw)[:, None]; jw /= np.maximum(cnt, 1)
+pinw = np.zeros(nw, bool); pinw[wid[pin]] = True; fixed = jw.copy()
+for _ in range(int(os.environ.get('JAW_SMOOTH', '30'))): jw = A @ jw; jw[pinw] = fixed[pinw]
+newjaw = jw[wid]; moved = np.abs(newjaw - BD['jawOpen']).max()
+print('jawOpen smoothed, largest change', round(float(moved), 5))
+BD['jawOpen'] = newjaw
 ND = shapes(x, y, z, Nn, front, jaw=BD['jawOpen'])
 for k, d in ND.items(): print('body', k, int((np.abs(d).max(1) > 1e-7).sum()), 'vertices, most', round(float(np.abs(d).max()), 5))
 
 # the mouth piece: the same moves, weighted where it rests (folded at the lip line, like the lip vertices that carry it open)
 if MP is not None:
+    # facerig.py folds the piece 2-4 mm behind the lips at rest, so part way open (speech lives there: jaw 0.1-0.5) it is still
+    # behind the stretched lip skin and that skin shows as orange shards across the opening (review speech-r1, and the same in
+    # milo_v5_face). Fold it just under the surface instead (hidden at rest, in front from the first few percent of jaw), with the
+    # fully open position unchanged.
+    if os.environ.get('PIECE_LEAD', '1') == '1':
+        MO = MP + MD['jawOpen']; FI0 = np.where(front)[0]
+        zs = np.array([P[FI0][np.hypot(P[FI0][:, 0] - px, P[FI0][:, 1] - py) < 0.0025 * S][:, 2].max(initial=pz) for px, py, pz in MP])
+        newz = np.minimum(MP[:, 2], zs - 0.00015 * S)
+        newz = np.maximum(newz, np.minimum(MP[:, 2] + 0.0015 * S, zs - 0.00015 * S))   # only ever closer to the surface
+        MP = MP.copy(); MP[:, 2] = newz; MD['jawOpen'] = MO - MP
+        mprim['attributes']['POSITION'] = add_dense(MP)
+        mprim['targets'][mnames.index('jawOpen')] = {'POSITION': sparse_target(MD['jawOpen'])}
+        print('mouth piece folded nearer the surface, mean depth change', round(float(np.mean(MP[:, 2] - (MO - MD['jawOpen'])[:, 2])), 5))
     mfront = np.ones(len(MP), bool)
-    FP, FN = P[front], Nn[front]; nb = np.argsort(((MP[:, None, :] - FP[None]) ** 2).sum(2), 1)[:, :6]; MNn = FN[nb].mean(1)   # the lip surface's normals where the piece lies
-    MNn /= np.linalg.norm(MNn, axis=1, keepdims=True)
-    MND = shapes(MP[:, 0], MP[:, 1], MP[:, 2], MNn, mfront, piece=True, jaw=MD.get('jawOpen'))
+    # the piece rides on the lips: each piece vertex takes the body's own move at that spot (inverse-distance mix of the 6 nearest
+    # lip vertices), so the lips and the piece keep the same depth order as with jaw open alone (no z-fighting specks); funnel and
+    # pucker then open it in the middle with the same share of its own jawOpen as the lips get
+    NB = shapes(x, y, z, Nn, front)   # body moves without the jaw share
+    FI = np.where(front)[0]; d2 = ((MP[:, None, :] - P[FI][None]) ** 2).sum(2); nb = np.argsort(d2, 1)[:, :6]
+    wi = 1 / (np.sqrt(np.take_along_axis(d2, nb, 1)) + 1e-5); wi /= wi.sum(1, keepdims=True)
+    mcw = np.clip(1 - (MP[:, 0] / (0.9 * mw)) ** 2, 0, 1) ** 1.5; MJ = MD.get('jawOpen', np.zeros_like(MP))
+    share = {'mouthFunnel': 0.38, 'mouthPucker': 0.14}
+    MND = {}
+    for k in ('mouthFunnel', 'mouthPucker', 'mouthStretchLeft', 'mouthStretchRight'):
+        MND[k] = (NB[k][FI][nb] * wi[..., None]).sum(1) + share.get(k, 0) * MJ * mcw[:, None]
     MND = {k: v for k, v in MND.items() if np.abs(v).max() > 1e-7}
 
 # ---- baked visemes: each is the table's mix of the shapes above and facerig.py's ----
@@ -159,6 +201,7 @@ def append(mesh, prim, new):
     mesh['extras'] = {**mesh.get('extras', {}), 'targetNames': names}; mesh['weights'] = list(mesh.get('weights', [])) + [0.0] * len(new)
     return names
 
+bprim['targets'][bnames.index('jawOpen')] = {'POSITION': sparse_target(BD['jawOpen'])}
 bnew = dict(ND)
 if BAKE: bnew.update(bake(BD, ND))
 names = append(bmesh, bprim, bnew)
