@@ -322,6 +322,70 @@
    }
   },
   {
+   "id": "milo_v5_eyes",
+   "tri_waiver": "Edgar chose this v5 look (Rodin build) on Dec 16; 99,135 triangles: milo_v5_arms (96,382) plus two eyeballs, their lids and socket linings (net +2,753 after the carved eye skin is removed), under the 100k LOD0 rule (R8). A 60k game copy is still to do.",
+   "title": "Lifeucate / Milo v5 with real eyeballs that turn (carved eye openings), shoulder bones, clean tank top, 1.28 m, in layers",
+   "short": "Milo v5 (real eyes)",
+   "date": "2026-12-17",
+   "glb": "data/milo_v5_eyes.glb",
+   "sha256": "55ef470e75150f84b2717e15e65db2afb8fb6ab55ce5c30d457645b4644960ea",
+   "thumb": "img/milo_v5_eyes.jpg",
+   "photos": [
+    "img/milo_v5_eyes.jpg",
+    "img/milo_v5_eyes_eyes_before_after.jpg",
+    "img/milo_v5_eyes_face_moves.jpg",
+    "img/milo_v5_eyes_moves.jpg",
+    "img/milo_v5_eyes_turnaround.jpg",
+    "img/milo_v5_eyes_closeups.jpg"
+   ],
+   "closet": "closet/milo_v5_arms.closet.json",
+   "summary": "Candidate (waiting for three-AI review). milo_v5_arms with real eyes, at Edgar's Dec 17 request (\"add eyeballs and it will fix the eye looking issues where they pull and stretch\"): the painted eyes are carved out and replaced by round textured eyeballs that turn, so looking around no longer stretches the face paint. Upper and lower lids squint; blink is off for now (a fully closed lid still reads as a flat disc). Passes pose_check.py 28 of 28. milo_v5_face stays the approved Milo.",
+   "source": "ModelForge, CPU only, no paid tools: tools/lifeucate/milo/run.sh (milo_v5_arms steps, then eyeballs.py step 11d: carved eye openings, eyeballs, lids, socket linings).",
+   "kind": "character",
+   "category": "people",
+   "layers": [
+    "body",
+    "hair",
+    "top",
+    "bottoms"
+   ],
+   "rig": {
+    "armature": "rig_root",
+    "bones": [
+     "hips",
+     "spine",
+     "chest",
+     "neck",
+     "head",
+     "shoulder.L",
+     "upperarm.L",
+     "forearm.L",
+     "hand.L",
+     "shoulder.R",
+     "upperarm.R",
+     "forearm.R",
+     "hand.R",
+     "thigh.L",
+     "shin.L",
+     "foot.L",
+     "thigh.R",
+     "shin.R",
+     "foot.R"
+    ],
+    "clips": [
+     "Idle",
+     "Walk",
+     "Run",
+     "Wave",
+     "Cheer",
+     "Point",
+     "Talk",
+     "Sit",
+     "Climb"
+    ]
+   }
+  },
+  {
    "id": "lifeucate_bakery_v1",
    "title": "Lifeucate town / Bakery v1, built from the approved bakery drawing",
    "short": "Bakery v1",
