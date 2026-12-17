@@ -27,6 +27,22 @@
     "lifeucate/paint/refs/house-views.png",
     "lifeucate/paint/refs/foodtruck-views.png"
    ]
+  },
+  {
+   "name": "supply_fix",
+   "title": "Supply store (corner view fixed)",
+   "styles": [
+    "lifeucate/paint/drawings/round1/supply.png"
+   ],
+   "prompt": "This picture is a four-view sheet of a building-supply store from a children's town game. Views 1, 3 and 4 are right. View 2 (second from the left) is wrong: it shows a bakery with a cupcake. Redraw the whole sheet with views 1, 3 and 4 unchanged, and replace view 2 with this same supply store seen from its front-right corner: the red-orange brick front with the striped orange-and-cream awning, the glass double doors and the hammer-and-wrench sign board on the left, and the blue-grey corrugated metal right side with the roll-up loading door, the lumber stack and the cement bags on the right. Same size and level line as the other views, same soft stylised look, same plain pale background. No bakery, no cupcake, no people, no words, letters or numbers."
+  },
+  {
+   "name": "bank_fix",
+   "title": "Bank (side walls fixed)",
+   "styles": [
+    "lifeucate/paint/drawings/round2/bank.png"
+   ],
+   "prompt": "This picture is a four-view sheet of a bank from a children's town game. Keep everything exactly as it is (layout, columns, gold coin emblem, doors, arched green windows, cornice, cash machine, plants, background), with one change: every wall of the building must be the same light tan stone brick as the front. Repaint the red brick on the right-side wall in views 2 and 3 as light tan brick so the whole building is one colour. No people, no words, letters or numbers."
   }
  ]
 }
