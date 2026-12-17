@@ -385,7 +385,7 @@ const HTTP_SERVER = http.createServer(async (req, res) => {
   if (ownerReviewPath(path)) return serveFile(req, res, path);
   if (path === '/api/version') return json(res, 200, { name: 'ModelForge', commit: (process.env.RAILWAY_GIT_COMMIT_SHA || '').slice(0, 7) || null, // MF-D2 About stamp
     branch: process.env.RAILWAY_GIT_BRANCH || null, deployed_at: STARTED });
-  if (path === '/favicon.ico') return serveFile(req, res, '/icons/icon-192.png');
+  if (path === '/favicon.ico') return serveFile(req, res, '/icons/favicon.ico');
   if (path === '/' || path === '/index.html') return send(res, 302, '', { Location: '/models/' }); // open on the model list (AI 3D models + Make a 3D model)
   if (path.endsWith('.glb') && !url.searchParams.has('original') && authed(req)) { // accepted in-app edits: the viewer gets the current version; the shipped file stays as it is
     const lib = await libraryIdForPath(ROOT, path);

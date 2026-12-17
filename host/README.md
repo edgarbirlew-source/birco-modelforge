@@ -6,7 +6,7 @@ host instead of a claude.ai page, so it can live on a phone homescreen with the 
 - `server.mjs`: Node standard-library server, no dependencies. One owner password (`MF_PASSWORD`), 180-day
   sign-in cookie, 10 wrong tries per 15 minutes per IP. With no password set it serves nothing (fails closed).
   Optional `MF_SECRET` signs cookies; change it to sign everyone out.
-- `public/`: the page, `manifest.webmanifest`, icons (`icon.svg` is the source), a service worker that caches
+- `public/`: the page, `manifest.webmanifest`, icons (`logo.png`, the 1024px owner-supplied cube logo, is the source; sizes are plain resizes of it), a service worker that caches
   models and photos after first load, three.js 0.160.0 vendored (MIT, `public/vendor/three/LICENSE`).
 - `/` opens `/models/` (2026-11-23): the AI 3D pipeline models (Recon v5, Cross Country Chaos supercar) with their checks,
   moves for rigged characters, and **Make a 3D model** (see below). `/workbench/` (F-350 Correction Workbench, all candidates, default = latest draft). `/generator/` is the
