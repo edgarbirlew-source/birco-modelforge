@@ -699,8 +699,49 @@ function prune(json) {
   for (const a of json.animations || []) for (const s of a.samplers) { s.input = r(s.input); s.output = r(s.output); }
 }
 
+// The rigger bakes each primitive into model space, then creates new skinned
+// nodes. Recreate authored Closet groups in that same coordinate space rather
+// than parenting the baked nodes under the old (possibly scaled) transforms.
+function authoredRigOptions(json) {
+  const parents = new Map();
+  json.nodes.forEach((n, i) => (n.children || []).forEach(c => parents.set(c, i)));
+  const groups = new Map(), keys = ['mf_layer', 'mf_option', 'mf_label', 'mf_default', 'mf_keep'];
+  const created = [];
+  const parentFor = i => {
+    for (let n = i, seen = new Set(); Number.isInteger(n) && !seen.has(n); n = parents.get(n)) {
+      seen.add(n);
+      if (groups.has(n)) return groups.get(n);
+      const node = json.nodes[n], e = node?.extras;
+      if (typeof e?.mf_layer !== 'string' || !e.mf_layer || typeof e.mf_option !== 'string' || !e.mf_option) continue;
+      const extras = Object.fromEntries(keys.filter(k => Object.hasOwn(e, k)).map(k => [k, e[k]]));
+      const group = json.nodes.length;
+      json.nodes.push({ name: (node.name || 'Wardrobe') + '_option', extras, children: [] });
+      groups.set(n, group); created.push(group);
+      // Prevent the original, now meshless, option from being listed twice.
+      for (const k of keys) delete e[k];
+      return group;
+    }
+    return null;
+  };
+  return { parentFor, created };
+}
+
+// Only plain morph-weight clips can survive adding a new skeleton. Reparenting
+// baked vertices must not overwrite a source body/node animation.
+function morphOnlyClips(json) {
+  const clips = json.animations || [];
+  return clips.every(a => a.channels?.length && a.channels.every(c => {
+    const node = json.nodes?.[c.target?.node], mesh = json.meshes?.[node?.mesh];
+    return c.target?.path === 'weights' && !c.target.extensions &&
+      mesh?.primitives?.length && mesh.primitives.every(p => p.targets?.length);
+  }));
+}
+
 function writeSkinned(doc, sk, clips) {
   const { json } = doc, acc = adder(doc), parts = doc.parts.filter(p => !p.skinned), root = json.nodes.length, sceneIx = json.scene || 0;
+  const options = sk.kind === 'humanoid' ? authoredRigOptions(json) : null;
+  const faceClips = options && morphOnlyClips(json) ? json.animations || [] : [];
+  const replaceNode = new Map();
   // skeleton nodes: rig_root -> joints, translation only
   const nodeOf = {}; json.nodes.push({ name: 'rig_root', children: [] });
   sk.bones.forEach(b => { nodeOf[b] = json.nodes.length; const p = sk.parent[b]; json.nodes.push({ name: b, translation: (p ? sub(sk.J[b], sk.J[p]) : sk.J[b]).map(Math.fround) }); });
@@ -729,10 +770,25 @@ function writeSkinned(doc, sk, clips) {
       prims.push(prim);
     }
     json.meshes.push({ name: (old.name || pt.name) + '_rigged', primitives: prims, ...(old.weights ? { weights: old.weights } : {}), ...(old.extras ? { extras: old.extras } : {}) });
-    meshNodes.push(json.nodes.length); json.nodes.push({ name: pt.name, mesh: json.meshes.length - 1, skin: 0 });
-    if (pt.node >= 0) delete json.nodes[pt.node].mesh;
+    const src = json.nodes[pt.node], parent = options?.parentFor(pt.node);
+    const node = { name: pt.name, mesh: json.meshes.length - 1, skin: 0 };
+    // These per-mesh paint tags are independent of its transforms.
+    if (options && src?.extras) {
+      const extras = Object.fromEntries(['mf_part', 'mf_vc_tint'].filter(k => Object.hasOwn(src.extras, k)).map(k => [k, src.extras[k]]));
+      if (Object.keys(extras).length) node.extras = extras;
+    }
+    if (options && Array.isArray(src?.weights) && src.weights.length === prims[0]?.targets?.length &&
+        src.weights.every(Number.isFinite)) {
+      node.weights = src.weights.slice();
+      delete src.weights;
+    }
+    const ni = json.nodes.length;
+    json.nodes.push(node);
+    if (options && pt.node >= 0) replaceNode.set(pt.node, ni);
+    if (parent != null) json.nodes[parent].children.push(ni); else meshNodes.push(ni);
+    if (src) delete src.mesh;
   }
-  const sc = json.scenes[sceneIx]; sc.nodes = [...sc.nodes, root, ...meshNodes];
+  const sc = json.scenes[sceneIx]; sc.nodes = [...sc.nodes, root, ...meshNodes, ...(options?.created || [])];
   // clips
   json.animations = [];
   const rootB = sk.bones[0], restT = b => sk.parent[b] ? sub(sk.J[b], sk.J[sk.parent[b]]) : sk.J[b];
@@ -754,7 +810,18 @@ function writeSkinned(doc, sk, clips) {
     samplers.push({ input, output: acc(Tr, 'VEC3'), interpolation: 'LINEAR' }); channels.push({ sampler: samplers.length - 1, target: { node: nodeOf[rootB], path: 'translation' } });
     json.animations.push({ name, samplers, channels });
   }
-  return { worst, verts };
+  const clipNames = new Set(json.animations.map(a => a.name));
+  for (const source of faceClips) {
+    const label = source.name || 'Face clip';
+    let name = label, suffix = 1;
+    while (clipNames.has(name)) name = label + ' (face ' + suffix++ + ')';
+    clipNames.add(name);
+    json.animations.push({
+      ...source, name,
+      channels: source.channels.map(c => ({ ...c, target: { ...c.target, node: replaceNode.get(c.target.node) } })),
+    });
+  }
+  return { worst, verts, clipNames: [...clipNames] };
 }
 const dot4 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
 function accessorF(doc, i) { // float copy of an accessor (used for morph shapes)
@@ -882,13 +949,17 @@ function addSockets(json, sk) {
 export async function rigModel(bytes, { kind = '', title = '', flip = false, legs = 0, extended = false, as = '' } = {}) {
   const doc = await readGLB(Buffer.from(bytes)), { json } = doc;
   const out = (o) => ({ changed: false, done: [], checks: [], ...o });
-  if (json.skins?.length || json.animations?.length) {
+  const animated = Boolean(json.animations?.length);
+  const alreadyMoves = () => {
     const names = (json.animations || []).map(a => a.name).filter(Boolean);
     return out({ already: true, clips: names, notDone: [{ step: 'Rig it', text: 'Rig it', reason: `This model already moves${names.length ? ': ' + names.join(', ') : ''}. Use the move buttons above the view. To rig it again from scratch, go back to the original in Versions first.` }] });
-  }
+  };
+  if (json.skins?.length || (animated && !morphOnlyClips(json))) return alreadyMoves();
   if (!doc.parts.length) return out({ notDone: [{ step: 'Rig it', text: 'Rig it', reason: 'This file has no shapes to rig.' }] });
   const P = allPoints(doc, 120000), box = boxOf(P), before = box;
   const type = ['humanoid', 'quadruped', 'flyer'].includes(as) ? as : classify(doc, kind, P, box, title);
+  const partNodes = new Set(doc.parts.filter(p => !p.skinned).map(p => p.node));
+  if (animated && (type !== 'humanoid' || json.animations.some(a => a.channels.some(c => !partNodes.has(c.target.node))))) return alreadyMoves();
   const t0 = Date.now();
   if (type === 'none' || type === 'humanoid-shaped animal') return out({ type, notDone: [{ step: 'Rig it', text: 'Rig it', reason: type === 'none' ? 'Rig it works on people and characters, four-legged animals, and vehicles that have separate wheels or propellers. This model is none of those, so nothing was changed.' : 'This animal stands upright like a person (a bird, a T-rex or a bear on its hind legs). Rig it does four-legged animals and people so far; upright animals are not supported yet, so nothing was changed.' }] });
   if (type === 'vehicle') {
@@ -907,22 +978,22 @@ export async function rigModel(bytes, { kind = '', title = '', flip = false, leg
   const mouth = sk.kind !== 'humanoid' && addJaw(json, sk);
   let clips = sk.kind === 'humanoid' ? humanClips(sk, extended) : sk.kind === 'biped' ? bipedClips(sk) : sk.kind === 'flyer' ? flyerClips(sk) : quadClips(sk, extended);
   if (mouth) clips = mouthClips(sk, clips, mouth);
-  const { worst, verts } = writeSkinned(doc, sk, clips);
+  const { worst, verts, clipNames } = writeSkinned(doc, sk, clips);
   prune(json);
   const sockets = extended ? addSockets(json, sk) : [], root_motion = extended ? rootMotion(sk, Object.keys(clips)) : null;
   json.asset = { ...(json.asset || {}), version: '2.0' };
-  const sc = json.scenes[json.scene || 0]; sc.extras = { ...(sc.extras || {}), rig: { made: extended ? 'app-builds auto-rig (Rig it, extended clips)' : 'Rig it', type: sk.kind, bones: sk.bones, clips: Object.keys(clips), facing: sk.facing, notes: sk.notes, ...(extended ? { sockets, root_motion, in_place: true } : {}), ...sk.extra } };
+  const sc = json.scenes[json.scene || 0]; sc.extras = { ...(sc.extras || {}), rig: { made: extended ? 'app-builds auto-rig (Rig it, extended clips)' : 'Rig it', type: sk.kind, bones: sk.bones, clips: clipNames, facing: sk.facing, notes: sk.notes, ...(extended ? { sockets, root_motion, in_place: true } : {}), ...sk.extra } };
   const b2 = writeGLB(doc), re = await readGLB(b2);
   const reClips = (re.json.animations || []).map(a => a.name), reJoints = re.json.skins?.[0]?.joints?.length || 0;
   const checks = [
     { name: 'Skeleton built', pass: reJoints === sk.bones.length, detail: `${reJoints} bones (${sk.kind === 'humanoid' ? 'person' : sk.kind === 'biped' ? 'two-legged animal' : sk.kind === 'flyer' ? 'winged animal' : 'four-legged'}), facing ${sk.facing}` },
     { name: 'Every point follows the skeleton', pass: worst < 1e-5, detail: `${verts.toLocaleString('en-US')} points, weights add up to 1` },
     { name: 'Shape at rest is unchanged', pass: sameBox(before, boxOf(allPoints(re, 120000, true))), detail: 'size and position before and after' },
-    { name: 'Reopens with its moves', pass: reClips.length === Object.keys(clips).length && re.json.skins?.length === 1, detail: reClips.join(', ') },
+    { name: 'Reopens with its moves', pass: reClips.length === clipNames.length && reClips.every((n, i) => n === clipNames[i]) && re.json.skins?.length === 1, detail: reClips.join(', ') },
     ...sk.notes.map(t => ({ name: 'Note', pass: null, detail: t }))];
   if (extended) checks.push({ name: 'Hand sockets', pass: sk.kind !== 'humanoid' || (sockets.length === 2 && sockets.every(n => re.json.nodes.some(x => x.name === n))), detail: sockets.join(', ') || 'none (not a person)' });
-  return { changed: true, bytes: b2, sha256: sha(b2), type: sk.kind, clips: Object.keys(clips), bones: sk.bones, facing: sk.facing, sockets, root_motion,
-    done: [{ step: 'Rig it', target: sk.kind === 'humanoid' ? 'person' : sk.kind === 'biped' ? 'two-legged animal' : sk.kind === 'flyer' ? 'winged animal' : 'four-legged animal', result: `${sk.bones.length}-bone skeleton and moves: ${Object.keys(clips).join(', ')}. Front found ${sk.facing}.` }],
+  return { changed: true, bytes: b2, sha256: sha(b2), type: sk.kind, clips: clipNames, bones: sk.bones, facing: sk.facing, sockets, root_motion,
+    done: [{ step: 'Rig it', target: sk.kind === 'humanoid' ? 'person' : sk.kind === 'biped' ? 'two-legged animal' : sk.kind === 'flyer' ? 'winged animal' : 'four-legged animal', result: `${sk.bones.length}-bone skeleton and moves: ${clipNames.join(', ')}. Front found ${sk.facing}.` }],
     notDone: [], checks, seconds: (Date.now() - t0) / 1000 };
 }
 /* ---------- Animal to character (Edgar 2026-11-30, item 3: "an animal-to-character mode") ----------
@@ -1006,3 +1077,4 @@ export async function standUp(bytes, { title = '', flip = false, pitch = 80 } = 
 }
 function sameBox(a, b) { const tol = 1e-3 * Math.max(...a.size); return [0, 1, 2].every(c => Math.abs(a.mn[c] - b.mn[c]) < tol && Math.abs(a.mx[c] - b.mx[c]) < tol); }
 export { EditError };
+

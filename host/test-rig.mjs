@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { rigModel, isRigRequest, wantsFlip, standUp, isStandRequest } from './rig.mjs';
-import { readGLB } from './edit-engine.mjs';
+import { readGLB, writeGLB } from './edit-engine.mjs';
 const lib = JSON.parse(readFileSync(new URL('./public/models/library.json', import.meta.url)));
 const file = id => readFileSync(new URL('./public/models/' + (lib.models.find(m => m.id === id)?.glb || 'data/' + id + '.glb'), import.meta.url)); // archived models keep their file
 assert.ok(isRigRequest('Rig it') && isRigRequest('rig it, front and back swapped') && isRigRequest('make it animated') && !isRigRequest('make the rig bumper red'));
@@ -51,6 +51,80 @@ assert.notEqual(a.facing, b.facing);
   console.log('ok animal to character: elk and black bear stand up as people');
 }
 console.log('rig tests passed');
+
+async function checkAuthoredOptions(input) {
+  const doc = await readGLB(input), j = doc.json, sc = j.scenes[j.scene ?? 0];
+  const sample = doc.parts[0];
+  const m = j.meshes[sample.mesh];
+  // Synthetic extra head pieces built from a repo fixture, with their own
+  // distinct materials and nested, nonidentity transforms. No photo/assets added.
+  const bounds = sample.prims[0].pos;
+  let maxY = -Infinity;
+  for (let i = 1; i < bounds.length; i += 3) maxY = Math.max(maxY, bounds[i]);
+  const add = n => j.nodes.push(n) - 1;
+  const hairMaterials = [0.34, 0.23, 0.18].map(n => (j.materials ||= []).push({ pbrMetallicRoughness: { baseColorFactor: [n, .2, .15, 1] } }) - 1);
+  const piece = (name, mat) => {
+    const mesh = j.meshes.push({ ...m, primitives: m.primitives.map(p => ({ ...p, material: mat })) }) - 1;
+    return add({ name, mesh, extras: { mf_part: name, mf_vc_tint: name.startsWith('hair') }, scale: [.024, .021, .025] });
+  };
+  const front = piece('hair_front', hairMaterials[0]), back = piece('hair_back', hairMaterials[1]), top = piece('shirt_patch', hairMaterials[2]);
+  const nested = add({ translation: [.008, .001, 0], children: [front, back] });
+  const hair = add({ name: 'Hair option', translation: [0, maxY - .06, 0], extras: { mf_layer: 'hair', mf_option: 'authored', mf_default: true, mf_label: 'Original', mf_keep: true }, children: [nested] });
+  j.nodes[top].extras = { ...j.nodes[top].extras, mf_layer: 'top', mf_option: 'authored' };
+  sc.nodes.push(hair, top);
+  const floatAcc = (values, type, count, bounds = {}) => {
+    const bytes = Buffer.from(Float32Array.from(values).buffer);
+    const bufferView = doc.views.push(bytes) - 1;
+    j.bufferViews.push({ buffer: 0, byteLength: bytes.length });
+    return j.accessors.push({ bufferView, componentType: 5126, type, count, ...bounds }) - 1;
+  };
+  const face = j.nodes[sample.node];
+  m.extras = { ...m.extras, targetNames: ['blink'] };
+  m.weights = [.1];
+  face.weights = [.35];
+  for (const primitive of sample.prims) {
+    const delta = new Float32Array(primitive.pos.length); delta[1] = -.02;
+    m.primitives[primitive.k].targets = [{ POSITION: floatAcc(delta,'VEC3',delta.length/3,{min:[0,-.02,0],max:[0,0,0]}) }];
+  }
+  j.animations = [{ name:'Run', channels:[{ sampler:0, target:{node:sample.node,path:'weights'} }],
+    samplers:[{ input:floatAcc([0,1],'SCALAR',2,{min:[0],max:[1]}), output:floatAcc([.35,.9],'SCALAR',2) }] }];
+  const raw = writeGLB(doc), before = await readGLB(raw);
+  const result = await rigModel(raw, { kind: 'avatar', extended: true, as: 'humanoid' });
+  assert.equal(result.changed, true, JSON.stringify(result.notDone));
+  const after = await readGLB(result.bytes), jj = after.json;
+  const options = jj.nodes.filter(n => n.extras?.mf_layer && n.extras?.mf_option);
+  assert.deepEqual(options.map(n => n.extras.mf_layer).sort(), ['hair', 'top']);
+  const h = options.find(n => n.extras.mf_layer === 'hair'), t = options.find(n => n.extras.mf_layer === 'top');
+  assert.deepEqual([h.extras.mf_label, h.extras.mf_keep, h.extras.mf_default], ['Original', true, true]);
+  assert.deepEqual(h.children.map(i => jj.nodes[i].name), ['hair_front', 'hair_back']);
+  assert.equal(jj.nodes[t.children[0]].name, 'shirt_patch');
+  for (const [i, name] of ['hair_front', 'hair_back', 'shirt_patch'].entries()) {
+    const node = jj.nodes.find(n => n.name === name && n.mesh != null);
+    assert.equal(node.skin, 0);
+    assert.equal(node.extras.mf_vc_tint, i < 2);
+    assert.ok(jj.meshes[node.mesh].primitives.every(p => p.material === hairMaterials[i]));
+    const prev = before.parts.find(p => p.name === name), next = after.parts.find(p => p.name === name);
+    assert.equal(next.prims[0].pos.length, prev.prims[0].pos.length);
+    assert.ok(next.prims[0].pos.every((v, k) => Math.abs(v - prev.prims[0].pos[k]) < 1e-5), name + ': rest positions');
+  }
+  assert.ok(result.clips.includes('Run'));
+  assert.equal(jj.skins[0].joints.length, 17);
+  const faceNode = jj.nodes.findIndex(n => n.mesh != null && n.name === sample.name);
+  assert.equal(jj.nodes[faceNode].skin, 0);
+  assert.deepEqual(jj.nodes[faceNode].weights, [.35]);
+  assert.deepEqual(jj.meshes[jj.nodes[faceNode].mesh].weights, [.1]);
+  const retained = jj.animations.find(a => a.name === 'Run (face 1)');
+  assert.deepEqual(retained.channels[0].target, {node: faceNode, path: 'weights'});
+  assert.ok(result.clips.includes(retained.name));
+  assert.ok(result.checks.every(c => c.pass !== false));
+  const faceOnly = await readGLB(raw);
+  faceOnly.json.animations[0].channels[0].target.path = 'rotation';
+  assert.equal((await rigModel(writeGLB(faceOnly), {as:'humanoid'})).changed, false,
+    'a source body animation is not overwritten');
+  console.log('ok wardrobe, node rest expression and face clip survive Rig it and reopening');
+}
+
+await checkAuthoredOptions(file('cohen_avatar_v3'));
 
 
 // Regression: the weight-only action must preserve the source file, geometry and every non-head/neck byte.
