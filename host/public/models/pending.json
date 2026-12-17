@@ -261,7 +261,7 @@
    "short": "Milo v5 rigged",
    "date": "2026-12-17",
    "glb": "data/milo_v5_rigged.glb",
-   "sha256": "8c7479fdec0c0050c1347e2b47be3aece43f5216f1ead2496de297227cef9eea",
+   "sha256": "8b4fd06c0b60aa4d35e7949106f44736e02b09eb3196608edc7b13ffaf7dd152",
    "thumb": "img/milo_v5_rigged.jpg",
    "photos": [
     "img/milo_v5_rigged.jpg",
@@ -271,7 +271,7 @@
     "img/milo_v5_rigged_before_after.jpg"
    ],
    "closet": "closet/milo_v5_rigged.closet.json",
-   "summary": "Candidate (waiting for the three-AI review, round 3). Edgar's chosen Milo v5 look with the rig fixed: scaled to the sheet's 1.28 m, head and neck follow the head bone (no face warp when running), arms, shoulders and elbows re-weighted (no armpit tear), the forehead hair clump tucked into the hair with the forehead marks cleaned, and split into separate body, hair, top and shorts layers on one 17-bone skeleton with closet choices (bald, no top). 92,722 triangles. Rebuilt by tools/lifeucate/milo/run.sh from the rigged v5 file.",
+   "summary": "Candidate (waiting for the three-AI review, round 4). Edgar's chosen Milo v5 look with the rig fixed: scaled to the sheet's 1.28 m, head and neck follow the head bone (no face warp when running), arms, shoulders and elbows re-weighted (no armpit tear), the forehead hair clump tucked into the hair with the forehead marks cleaned, and split into separate body, hair, top and shorts layers on one 17-bone skeleton with closet choices (bald, no top). 92,722 triangles. Rebuilt by tools/lifeucate/milo/run.sh from the rigged v5 file.",
    "source": "ModelForge, CPU only, no paid tools: tools/lifeucate/milo/run.sh (head weights from PR #757, Blender bone-heat arm weights, forehead clean-up, layer split, closet, scale).",
    "kind": "character",
    "category": "people",

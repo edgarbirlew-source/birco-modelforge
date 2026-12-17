@@ -24,8 +24,18 @@ if MODE=='shrink':
     lockw=np.zeros(w0.max()+1,bool); lockw[w0[kill]]=True
     othw=np.zeros_like(lockw); othw[w0[T[~kill[T].all(1)].ravel()]]=True
     root=lockw&othw; Pw_=np.zeros((w0.max()+1,3)); Pw_[w0]=P
-    mv=lockw&~root; d,ix=_K0(Pw_[root]).query(Pw_[mv]); Pb=Pw_[root][ix]
-    Pw_[mv]=Pb+(Pw_[mv]-Pb)*SHR
+    mv=lockw&~root
+    if __import__('os').environ.get('MILO_TIP','taper')=='taper':
+        # shorten the lock along its own centre line and taper it to a point, like the other hair tips
+        L=float(__import__('os').environ.get('MILO_TIPLEN','0.35')); NB=16
+        idx=np.where(lockw)[0]; d=_K0(Pw_[root]).query(Pw_[idx])[0]; t=d/d.max()
+        bins=np.minimum((t*NB).astype(int),NB-1); cen_=np.array([Pw_[idx][bins==k].mean(0) if (bins==k).any() else np.nan*np.ones(3) for k in range(NB)])
+        ok=~np.isnan(cen_[:,0]); tk=(np.arange(NB)+0.5)/NB
+        curve=lambda tt: np.stack([np.interp(tt,tk[ok],cen_[ok,c]) for c in range(3)],1)
+        newp=curve(t*L)+(Pw_[idx]-curve(t))*np.clip(1-t,0,1)[:,None]**0.8
+        m_=mv[idx]; Pw_[idx[m_]]=newp[m_]
+    else:
+        d,ix=_K0(Pw_[root]).query(Pw_[mv]); Pb=Pw_[root][ix]; Pw_[mv]=Pb+(Pw_[mv]-Pb)*SHR
     P=P.copy(); sel=mv[w0]; P[sel]=Pw_[w0[sel]]; x,y,z=P.T
     drop=np.zeros(len(T),bool); print('lock shrink verts',int(mv.sum()),'root verts',int(root.sum()))
 print('drop tris',drop.sum(),'rag verts',rag.sum())
@@ -107,7 +117,7 @@ lum2=img.mean(2); SK=float(__import__('os').environ.get('MILO_SKINCUT','0.55'))
 good=((bm>0)|(mask>0))&(lum2>=SK*skinv); sm2=(bm>0)&(lum2>=SK*skinv)   # every non-brow texel beside the brow ends takes the local skin average
 gf=good.astype(np.float32); num=cv2.GaussianBlur(img.astype(np.float32)*gf[...,None],(0,0),14); den=cv2.GaussianBlur(gf,(0,0),14)
 fill=np.where(den[...,None]>0.02,num/np.maximum(den,1e-6)[...,None],np.median(img[good],0) if good.any() else 0)
-img[sm2]=np.clip(fill[sm2],0,255).astype(np.uint8); print('smear filled from skin',int(sm2.sum()))
+fw=cv2.GaussianBlur(sm2.astype(np.float32),(0,0),3)[...,None]*sm2[...,None]; img=np.clip(img*(1-fw)+fill*fw,0,255).astype(np.uint8); print('smear filled from skin',int(sm2.sum()))
 cutv=np.unique(T[drop]); near=np.zeros(len(P),bool); cutp=np.r_[P[cutv],lockP0]
 from scipy.spatial import cKDTree
 if len(cutp): near=cKDTree(cutp).query(P,distance_upper_bound=0.015)[0]<0.015
