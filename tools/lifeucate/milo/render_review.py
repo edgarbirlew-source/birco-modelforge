@@ -22,8 +22,11 @@ jobs = {  # detail renders: (w, h, cfg)
  'head_back':          (900, 750, dict(yaw=3.14159, **head)),
  'hands':              (900, 750, dict(yaw=0, cy=0.05, ty=0.0, cz=2.6, fov=24)),
  'feet':               (900, 750, dict(yaw=0.4, cy=-0.25, ty=-0.45, cz=1.9, fov=24)),
- 'cheer':              (900, 750, dict(clip='Cheer', t=0.5, yaw=0.35, cy=0.3, ty=0.25, cz=3.0, fov=24)),
- 'cheer_back':         (900, 750, dict(clip='Cheer', t=0.5, yaw=2.6, cy=0.3, ty=0.25, cz=3.0, fov=24)),
+ 'cheer':              (900, 750, dict(clip='Cheer', t=0.3, yaw=0.35, cy=0.3, ty=0.25, cz=3.0, fov=24)),
+ 'cheer_back':         (900, 750, dict(clip='Cheer', t=0.3, yaw=2.6, cy=0.3, ty=0.25, cz=3.0, fov=24)),
+ 'cheer_side':         (900, 750, dict(clip='Cheer', t=0.3, yaw=1.5708, cy=0.3, ty=0.25, cz=3.0, fov=24)),
+ 'wave':               (900, 750, dict(clip='Wave', t=0.3, yaw=-0.3, cy=0.3, ty=0.25, cz=3.0, fov=24)),
+ 'wave_back':          (900, 750, dict(clip='Wave', t=0.3, yaw=3.14159, cy=0.3, ty=0.25, cz=3.0, fov=24)),
 }
 FACE = {'neutral': {}, 'blink': {'eyeBlinkLeft': 1, 'eyeBlinkRight': 1}, 'look left and up': {'eyeLookOutLeft': 1, 'eyeLookInRight': 1, 'eyeLookUpLeft': 0.5, 'eyeLookUpRight': 0.5},
         'wink': {'eyeBlinkLeft': 1, 'mouthSmileLeft': 0.6}, 'happy (jaw open, smile, brows up)': {'jawOpen': 0.7, 'mouthSmileLeft': 1, 'mouthSmileRight': 1, 'browInnerUp': 0.5},
@@ -44,7 +47,9 @@ with ThreadPoolExecutor(4) as ex: P = dict(ex.map(lambda kv: shot(kv[0], kv[1][0
 labels = {'run': 'Run move, mid stride (rig check: face, shoulders, elbows)', 'face_front': 'face, front, close',
           'face_three_quarter': 'face, three-quarter, close', 'hairline_close': 'forehead and hairline, close (clump removed)',
           'head_back': 'back of the head and neck', 'hands': 'hands, arms and tank top', 'feet': 'bare feet',
-          'cheer': 'Cheer move, arms up, front (arm twist check)', 'cheer_back': 'Cheer move, arms up, back (shoulders)'}
+          'cheer': 'Cheer move, arms up in a V, front (palms forward, elbows bent)', 'cheer_back': 'Cheer move, arms up, back (shoulders and back skin)',
+          'cheer_side': 'Cheer move, arms up, side (shoulder and armpit)', 'wave': 'Wave move, front (forearm up, palm forward, elbow bending)',
+          'wave_back': 'Wave move, back (shoulder and back skin)'}
 for k in labels: Image.open(P[k]).convert('RGB').save(f'{out}/detail_{k}.render.jpg', quality=90)
 from PIL import ImageDraw
 fx = Image.new('RGB', (1350, 750), 'white'); dr = ImageDraw.Draw(fx)

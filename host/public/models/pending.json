@@ -254,6 +254,70 @@
     "top",
     "bottoms"
    ]
+  },
+  {
+   "id": "milo_v5_arms",
+   "tri_waiver": "Edgar chose this v5 look (Rodin build) on Dec 16; 98,885 triangles is the build plus a finer mesh around the eyes and mouth and a small mouth piece for the face controls, under the 100k LOD0 rule (R8). A 60k game copy is still to do.",
+   "title": "Lifeucate / Milo v5, shoulder bones, natural Wave and Cheer, face controls, 1.28 m, in layers",
+   "short": "Milo v5 (arms)",
+   "date": "2026-12-17",
+   "glb": "data/milo_v5_arms.glb",
+   "sha256": "7fd894348e845ecf07e043bf06ee33b6ce65cb5c1ab9502db1d15144bc394f99",
+   "thumb": "img/milo_v5_arms.jpg",
+   "photos": [
+    "img/milo_v5_arms.jpg",
+    "img/milo_v5_arms_arms_before_after.jpg",
+    "img/milo_v5_arms_moves.jpg",
+    "img/milo_v5_arms_face_moves.jpg",
+    "img/milo_v5_arms_glasses.jpg",
+    "img/milo_v5_arms_turnaround.jpg",
+    "img/milo_v5_arms_closeups.jpg"
+   ],
+   "closet": "closet/milo_v5_arms.closet.json",
+   "summary": "Candidate (waiting for the three-AI review). Milo v5 with Edgar's Dec 17 arm notes fixed: shoulder (collarbone) bones so a raised arm lifts the shoulder instead of pinching the skin; Cheer rebuilt with palms forward and bent elbows pumping, wrists following; Wave with the forearm up, palm forward and the elbow swinging the hand side to side; baked armpit shadow lifted. Keeps the face controls (no blink) and glasses on the eyes. Passes tools/lifeucate/milo/pose_check.py (25 of 25). Built by tools/lifeucate/milo/run.sh steps 10-12.",
+   "source": "ModelForge, CPU only, no paid tools: tools/lifeucate/milo/run.sh (head weights from PR #757, Blender bone-heat arm weights, forehead clean-up, layer split, closet, scale, arm twist cap, face shapes).",
+   "kind": "character",
+   "category": "people",
+   "layers": [
+    "body",
+    "hair",
+    "top",
+    "bottoms"
+   ],
+   "rig": {
+    "armature": "rig_root",
+    "bones": [
+     "hips",
+     "spine",
+     "chest",
+     "neck",
+     "head",
+     "shoulder.L",
+     "upperarm.L",
+     "forearm.L",
+     "hand.L",
+     "shoulder.R",
+     "upperarm.R",
+     "forearm.R",
+     "hand.R",
+     "thigh.L",
+     "shin.L",
+     "foot.L",
+     "thigh.R",
+     "shin.R",
+     "foot.R"
+    ],
+    "clips": [
+     "Idle",
+     "Walk",
+     "Run",
+     "Wave",
+     "Cheer",
+     "Point",
+     "Talk",
+     "Sit"
+    ]
+   }
   }
  ]
 }

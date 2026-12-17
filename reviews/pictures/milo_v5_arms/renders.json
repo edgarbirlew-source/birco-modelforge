@@ -1,0 +1,61 @@
+{
+ "sha256": "7fd894348e845ecf07e043bf06ee33b6ce65cb5c1ab9502db1d15144bc394f99",
+ "files": [
+  {
+   "file": "detail_cheer.render.jpg",
+   "label": "Cheer move, arms up in a V, front (palms forward, elbows bent)"
+  },
+  {
+   "file": "detail_cheer_side.render.jpg",
+   "label": "Cheer move, arms up, side (shoulder and armpit)"
+  },
+  {
+   "file": "detail_cheer_back.render.jpg",
+   "label": "Cheer move, arms up, back (shoulders and back skin)"
+  },
+  {
+   "file": "detail_wave.render.jpg",
+   "label": "Wave move, front (forearm up, palm forward, elbow bending)"
+  },
+  {
+   "file": "detail_wave_back.render.jpg",
+   "label": "Wave move, back (shoulder and back skin)"
+  },
+  {
+   "file": "detail_run.render.jpg",
+   "label": "Run move, mid stride (rig check: face, shoulders, elbows)"
+  },
+  {
+   "file": "detail_glasses.render.jpg",
+   "label": "glasses and sunglasses as the Workbench dress room fits them (arms run back to the ears): front, three-quarter, during Run"
+  },
+  {
+   "file": "detail_face_moves.render.jpg",
+   "label": "face controls: neutral, look left and up, look right and down, smile, happy (mouth open), cross"
+  },
+  {
+   "file": "detail_face_front.render.jpg",
+   "label": "face, front, close"
+  },
+  {
+   "file": "detail_face_three_quarter.render.jpg",
+   "label": "face, three-quarter, close"
+  },
+  {
+   "file": "detail_hairline_close.render.jpg",
+   "label": "forehead and hairline, close (clump removed)"
+  },
+  {
+   "file": "detail_head_back.render.jpg",
+   "label": "back of the head and neck"
+  },
+  {
+   "file": "detail_hands.render.jpg",
+   "label": "hands, arms and tank top"
+  },
+  {
+   "file": "detail_feet.render.jpg",
+   "label": "bare feet"
+  }
+ ]
+}
