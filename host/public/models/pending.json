@@ -257,15 +257,16 @@
   },
   {
    "id": "milo_v5_arms",
-   "tri_waiver": "Edgar chose this v5 look (Rodin build) on Dec 16; 98,885 triangles is the build plus a finer mesh around the eyes and mouth and a small mouth piece for the face controls, under the 100k LOD0 rule (R8). A 60k game copy is still to do.",
+   "tri_waiver": "Edgar chose this v5 look (Rodin build) on Dec 16; 96,382 triangles: the build with a finer mesh around the eyes and mouth, a small mouth piece for the face controls, and the remade tank top (plain, simplified, with its binding and skin liner), under the 100k LOD0 rule (R8). A 60k game copy is still to do.",
    "title": "Lifeucate / Milo v5, shoulder bones, natural Wave and Cheer, face controls, 1.28 m, in layers",
    "short": "Milo v5 (arms)",
    "date": "2026-12-17",
    "glb": "data/milo_v5_arms.glb",
-   "sha256": "0dce0e31cffadfdb6afca8e4b15b5eec6d0743a46c865ba77058bfb7caa00bb8",
+   "sha256": "802ddc6eeb60a95e1dbb4b43353e9b05aa5fe1a32cec811a3a532c6946dd068d",
    "thumb": "img/milo_v5_arms.jpg",
    "photos": [
     "img/milo_v5_arms.jpg",
+    "img/milo_v5_arms_top_before_after.jpg",
     "img/milo_v5_arms_arms_before_after.jpg",
     "img/milo_v5_arms_moves.jpg",
     "img/milo_v5_arms_face_moves.jpg",
@@ -274,7 +275,7 @@
     "img/milo_v5_arms_closeups.jpg"
    ],
    "closet": "closet/milo_v5_arms.closet.json",
-   "summary": "Candidate (waiting for the three-AI review). Milo v5 with Edgar's Dec 17 arm notes fixed: shoulder (collarbone) bones so a raised arm lifts the shoulder instead of pinching the skin; Cheer rebuilt with palms forward and bent elbows pumping, wrists following; Wave with the forearm up, palm forward and the elbow swinging the hand side to side; baked armpit shadow lifted. Keeps the face controls (no blink) and glasses on the eyes. Passes tools/lifeucate/milo/pose_check.py (25 of 25). Built by tools/lifeucate/milo/run.sh steps 10-12.",
+   "summary": "Candidate (waiting for three-AI review round 15). Milo v5 with Edgar's Dec 17 notes fixed: arms (palms forward, bent elbows, shoulder bones), a clean tank top under the arms (remade as a plain garment: smooth bound armholes, neckline and hem, a skin liner inside, shirt print taken off the skin; Edgar's 11:45Z screenshots showed armpit smears), and a new Climb move (hand over hand, the other knee up). Round 14 was Claude 6, Gemini 7, OpenAI 10 with only the armhole colour bleed open. Passes pose_check.py 27 of 27. milo_v5_face stays the approved Milo.",
    "source": "ModelForge, CPU only, no paid tools: tools/lifeucate/milo/run.sh (head weights from PR #757, Blender bone-heat arm weights, forehead clean-up, layer split, closet, scale, arm twist cap, face shapes).",
    "kind": "character",
    "category": "people",
@@ -315,7 +316,8 @@
      "Cheer",
      "Point",
      "Talk",
-     "Sit"
+     "Sit",
+     "Climb"
     ]
    }
   },

@@ -27,7 +27,13 @@ jobs = {  # detail renders: (w, h, cfg)
  'cheer_side':         (900, 750, dict(clip='Cheer', t=0.3, yaw=1.5708, cy=0.3, ty=0.25, cz=3.0, fov=24)),
  'wave':               (900, 750, dict(clip='Wave', t=0.3, yaw=-0.3, cy=0.3, ty=0.25, cz=3.0, fov=24)),
  'wave_back':          (900, 750, dict(clip='Wave', t=0.3, yaw=3.14159, cy=0.3, ty=0.25, cz=3.0, fov=24)),
+ 'armpit_close':       (900, 750, dict(clip='Cheer', t=0.3, yaw=1.2, cy=0.2, ty=0.17, cz=1.8, fov=16)),
+ 'armholes_close':     (900, 750, dict(yaw=0.6, cy=0.24, ty=0.2, cz=1.8, fov=16)),
+ 'climb':              (900, 750, dict(clip='Climb', t=0.0, yaw=0.6, cy=0.1, ty=0.05, cz=4.0, fov=24)),
+ 'climb_reach':        (900, 750, dict(clip='Climb', t=0.4, yaw=-0.5, cy=0.1, ty=0.05, cz=4.0, fov=24)),
+ 'climb_back':         (900, 750, dict(clip='Climb', t=0.8, yaw=3.14159, cy=0.1, ty=0.05, cz=4.0, fov=24)),
 }
+jobs = {k: v for k, v in jobs.items() if not k.startswith('climb') or os.environ.get('NO_CLIMB') != '1'}
 FACE = {'neutral': {}, 'blink': {'eyeBlinkLeft': 1, 'eyeBlinkRight': 1}, 'look left and up': {'eyeLookOutLeft': 1, 'eyeLookInRight': 1, 'eyeLookUpLeft': 0.5, 'eyeLookUpRight': 0.5},
         'wink': {'eyeBlinkLeft': 1, 'mouthSmileLeft': 0.6}, 'happy (jaw open, smile, brows up)': {'jawOpen': 0.7, 'mouthSmileLeft': 1, 'mouthSmileRight': 1, 'browInnerUp': 0.5},
         'cross (brows down, frown)': {'browDownLeft': 1, 'browDownRight': 1, 'mouthFrownLeft': 1, 'mouthFrownRight': 1}}
@@ -38,7 +44,7 @@ if os.environ.get('FACE_LIDS', '0') != '1':  # built without eyelids: no blink o
             'cross (brows down, frown)': FACE['cross (brows down, frown)']}
 for i, (k, mo) in enumerate(FACE.items()): jobs[f'fx{i}'] = (450, 375, dict(yaw=0, cy=0.4, ty=0.39, cz=1.0, fov=20, morph=mo, noshadow=True))
 jobs.update({f'tt{i}': (500, 900, dict(yaw=i * 0.7854, cy=0.0, ty=0.0, cz=4.6, fov=24)) for i in range(8)})
-jobs.update({f'mv_{c}': (600, 800, dict(clip=c, t=0.3, yaw=0.5, cy=0.0, ty=0.0, cz=4.6, fov=24)) for c in ['Idle', 'Walk', 'Run', 'Wave', 'Cheer', 'Sit']})
+jobs.update({f'mv_{c}': (600, 800, dict(clip=c, t=0.3, yaw=0.5, cy=0.0, ty=0.0, cz=4.6, fov=24)) for c in ['Idle', 'Walk', 'Run', 'Wave', 'Cheer', 'Sit'] + ([] if os.environ.get('NO_CLIMB') == '1' else ['Climb'])})
 jobs['thumb'] = (600, 800, dict(yaw=0.45, cy=0.0, ty=0.0, cz=4.6, fov=24))
 for i, (y, lab) in enumerate([(0, 'f'), (0.6, 'q')]):
     jobs['ba_o' + lab] = (450, 380, dict(glbs=[O], yaw=y, cy=0.53, ty=0.51, cz=1.2, fov=20))
@@ -49,7 +55,12 @@ labels = {'run': 'Run move, mid stride (rig check: face, shoulders, elbows)', 'f
           'head_back': 'back of the head and neck', 'hands': 'hands, arms and tank top', 'feet': 'bare feet',
           'cheer': 'Cheer move, arms up in a V, front (palms forward, elbows bent)', 'cheer_back': 'Cheer move, arms up, back (shoulders and back skin)',
           'cheer_side': 'Cheer move, arms up, side (shoulder and armpit)', 'wave': 'Wave move, front (forearm up, palm forward, elbow bending)',
-          'wave_back': 'Wave move, back (shoulder and back skin)'}
+          'wave_back': 'Wave move, back (shoulder and back skin)',
+          'armpit_close': 'Cheer move, armpit and tank-top armhole, close (bound edge, skin under the arm)',
+          'armholes_close': 'tank top armhole and neckline binding at rest, close',
+          'climb': 'Climb move, one hand pulled in, other knee up', 'climb_reach': 'Climb move, one hand reaching high, other knee up',
+          'climb_back': 'Climb move, from behind (shoulders, back skin)'}
+labels = {k: v for k, v in labels.items() if k in jobs}
 for k in labels: Image.open(P[k]).convert('RGB').save(f'{out}/detail_{k}.render.jpg', quality=90)
 from PIL import ImageDraw
 fx = Image.new('RGB', (1350, 750), 'white'); dr = ImageDraw.Draw(fx)

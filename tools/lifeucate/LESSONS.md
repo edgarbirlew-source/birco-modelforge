@@ -51,6 +51,14 @@ Each item names the tool in `tools/lifeucate/milo/` that fixes it (run in order 
 13. **Arm weights from bone heat need the bone tails fixed first.** glTF import points hand and foot tails the wrong way, and that
     put thigh weight in the chest (`heat_weights.py`).
 
+18. **A colour-split garment is never clean: remake it.** Smoothing a jagged edge is not enough on its own: relax the rings inside
+    it too (else slivers fold over), smooth the edge skin weights (else neighbouring points on different bones pull into a
+    saw-tooth when the arm goes up), use a round tube for the binding (a flat band flips and spikes), give it a plain material, and
+    line its inside with skin colour (the body under a split garment has a ragged hole that shows the garment's inside as white
+    spikes once the skin slides in a pose). `milo/garment.py`.
+19. **Watch the triangle budget (LOD0 under 100k).** A plain-colour garment can be simplified hard (pyfqmr, edges kept) to pay for
+    its binding and liner. Tell the eyes/face thread the number; eyeballs need about 2,900.
+
 ## Layers and parts
 14. **Separate layers on one skeleton:** body, hair, top, bottoms (`split_parts.py`), and a closet of extra choices
     (`closet.py`). Closet items must get the same shoulder weights (`arm_rig.py` on each).

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Milo v5 fix pipeline: SRC = Rig-it rigged Milo v5 (Drive Lifeucate/GLB Files/Milo Rigging/job-20261214T210458Z-df4d72.glb,
-# sha256 c3eb21f1f0fcf39cbe9ce442f23981cf604e20caaec63987053a559e5c534cfb). Needs node, python3 (numpy scipy pillow opencv)
+# sha256 c3eb21f1f0fcf39cbe9ce442f23981cf604e20caaec63987053a559e5c534cfb). Needs node, python3 (numpy scipy pillow opencv pyfqmr)
 # and Blender as the bpy module in a Python 3.11 venv:  uv venv -p 3.11 $BPY && VIRTUAL_ENV=$BPY uv pip install bpy==4.5.3 scipy
 set -e
 SRC=$1; OUT=${2:-milo_v5_rigged.glb}; H=$(cd "$(dirname "$0")" && pwd)
@@ -19,7 +19,9 @@ python3 $H/scale.py $W/s4.glb $OUT $S $DY            # 7 scale the rig root to t
 python3 $H/clip_twist.py $OUT $W/s8.glb 20       # 8 cap arm twist in every move (Cheer wrung the shoulders)
 python3 $H/facerig.py $W/s8.glb $OUT                # 9 face controls (look, jaw, smile, frown, brows; FACE_LIDS=1 adds blink) + eye.L/eye.R anchors for glasses
 python3 $H/arm_rig.py $OUT $W/s10.glb                # 10 shoulder (collarbone) bones; Wave and Cheer re-authored (palms forward, elbows bend)
-python3 $H/armpit_paint.py $W/s10.glb $OUT          # 11 lift the armpit shadow baked into the texture (shows once the arms go up)
+python3 $H/armpit_paint.py $W/s10.glb $W/s11.glb      # 11 lift the armpit shadow baked into the texture (shows once the arms go up)
+python3 $H/garment.py $W/s11.glb $W/s12.glb          # 11b clean tank top: plain colour, smoothed edges with a rolled binding, skin liner, shirt print off the skin
+python3 $H/climb.py $W/s12.glb $OUT                  # 11c Climb move (hand over hand, other knee up)
 for f in hair__bald top__bare; do python3 $H/scale.py $W/closet/$f.glb $W/closet/${f}_scaled.glb $S $DY; done
 python3 $H/arm_rig.py $W/closet/top__bare_scaled.glb $W/closet/top__bare_arms.glb   # closet top follows the shoulder bones too
 python3 $H/pose_check.py $OUT $SHEET_H --json $W/pose_check.json   # 12 GATE: height, shoulders, elbows, palms, lift, twist, eye anchors, face, forehead
