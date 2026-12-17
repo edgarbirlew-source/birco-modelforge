@@ -1,0 +1,22 @@
+# Milo v5 fix pipeline
+
+`run.sh SRC.glb OUT.glb` turns the Rig-it rigged Milo v5 (Drive: Lifeucate / GLB Files / Milo Rigging /
+job-20261214T210458Z-df4d72.glb, sha256 c3eb21f1...) into `host/public/models/data/milo_v5_rigged.glb`
+(sha256 5228cdb5...). Same input, same output: the run is deterministic.
+
+| Step | Script | Milo settings |
+|---|---|---|
+| 0 vertex colours from the texture | vcol.py | none |
+| 1 head and neck weights | head_weights.mjs (copy of PR #757 stabilizeHead) | band 0.31 to 0.40 m, model units |
+| 2 bone-heat weights | heat_weights.py (Blender 4.5.3 bpy) | bone tails set to the child heads first (the glTF import points hand and foot bones the wrong way, which gave chest skin thigh weight) |
+| 3 arm weights | apply_arm_weights.py | only vertices with arm influence and below 0.31 m; fades into the head band |
+| 4 forehead clump | forelock.py | components 1221, 1244, 28301 (the lock hanging on the forehead) are pulled toward their root on the hair mass (MILO_LOCK=shrink, MILO_SHRINK=0.3), so no hole or torn edge is left; forehead skin smoothed (MILO_SMOOTH=8); forehead texture inpainted; brown smear beside the inner brows filled from nearby skin (MILO_BROWLUM=70, MILO_SKINCUT=0.55); the lock's ridge is flattened out of the normal map. MILO_LOCK=drop is the round 1 behaviour |
+| 5 layers | split_parts.py | texture colour classes (HSV), smoothed over the mesh: body, hair, top, bottoms; brows and eyes stay on the body |
+| 6 closet | closet.py | bald = hair pulled onto a skull ellipsoid (centre 0.005, 0.555, -0.005; radii 0.207, 0.225, 0.218); no top = tank area 1.5 mm inward in skin colour |
+| 7 scale | scale.py | sheet height / model height (1.28 / 1.699); baked into vertices, joints, inverse binds and translation keys |
+
+`measure.py A.glb B.glb` prints torso drift and collapsed or stretched triangles per move.
+
+Milo-specific numbers (band heights, component ids, skull ellipsoid) must be re-measured for another character.
+
+Review pictures: `MF_CHROMIUM=... python3 render_review.py OUT.glb BEFORE.glb DIR` writes the detail_*.render.jpg files (Run first, so the review always sends it), labels.json for renders.json, and the library thumb, turnaround, moves, closeups and before/after pictures.

@@ -3,10 +3,21 @@
    makes one from a recorded or uploaded sample (consent box) or, with ElevenLabs, from a description. His mouth
    moves with the sound: the loudness opens the jaw, bright sounds (s, ee) part and widen the lips, dark ones (oo, o)
    round them. His body plays the Talk move without its own mouth track while he speaks. */
+import { applyFaceMorph, bindFaceMorphs } from './mf-face-bindings.mjs';
+
+const SPEECH_SHAPES = {
+  jawOpen: ['jawOpen'],
+  lipsApart: ['lipsApart', 'mouthUpperUpLeft', 'mouthUpperUpRight', 'mouthLowerDownLeft', 'mouthLowerDownRight'],
+  smile: ['smile', 'mouthSmileLeft', 'mouthSmileRight'],
+  funnel: ['funnel', 'mouthFunnel'],
+  pucker: ['pucker', 'mouthPucker'],
+};
 export function attachSay(el, root, { THREE, clips = [], getMixer, stopAnims, model = null } = {}) {
   if (!el || !root) return null;
-  const faces = []; root.traverse(o => { if (o.morphTargetDictionary && 'jawOpen' in o.morphTargetDictionary) faces.push(o); });
-  if (!faces.length) return null;
+  const bindings = bindFaceMorphs(root, Object.values(SPEECH_SHAPES).flat());
+  if (!bindings.has('jawOpen')) return null;
+  const targets = Object.fromEntries(Object.entries(SPEECH_SHAPES).map(([channel, [first, ...others]]) =>
+    [channel, bindings.has(first) ? [first] : others.filter(name => bindings.has(name))]));
   const box = document.createElement('div'); box.className = 'say-box'; box.id = 'say-box';
   box.innerHTML = `<b>Say</b> <span class="say-sub">type a line and he says it</span>
     <div class="say-row"><input id="say-text" maxlength="240" placeholder="Hi, I'm Cohen!" aria-label="What he says"><button type="button" id="say-go">🔊 Say</button></div>
@@ -180,11 +191,14 @@ export function attachSay(el, root, { THREE, clips = [], getMixer, stopAnims, mo
       msg('Play the samples and keep the one you like.');
     } catch (e) { msg(e.message); } finally { $('#say-design').disabled = false; }
   };
-  const set = (name, v) => { for (const o of faces) { const i = o.morphTargetDictionary[name]; if (i !== undefined) o.morphTargetInfluences[i] = v; } };
-  let ctx = null, src = null, raf = 0, act = null;
+  const set = (channel, value) => {
+    for (const name of targets[channel]) applyFaceMorph(bindings, name, value);
+  };
+  let ctx = null, src = null, raf = 0, act = null, speechRest = [];
   function stop() {
     cancelAnimationFrame(raf); raf = 0; try { src?.stop(); } catch (e) { } src = null;
-    for (const k of ['jawOpen', 'lipsApart', 'smile', 'funnel', 'pucker']) set(k, 0);
+    for (const [mesh, index, weight] of speechRest) mesh.morphTargetInfluences[index] = weight;
+    speechRest = [];
     if (act) { act.fadeOut(0.3); const a = act; setTimeout(() => a.stop(), 350); act = null; }
     $('#say-go').textContent = '🔊 Say';
   }
@@ -229,6 +243,8 @@ export function attachSay(el, root, { THREE, clips = [], getMixer, stopAnims, mo
       buf = await ctx.decodeAudioData(await r.arrayBuffer()); box.dataset.dur = buf.duration.toFixed(3); box.dataset.cached = cached ? '1' : '0'; msg(cached ? 'Saying it (he has said this before, so it cost nothing).' : 'Saying it.');
     } catch (e) { msg(e.message); return; } finally { $('#say-go').disabled = false; }
     stopAnims?.();
+    speechRest = Object.values(targets).flat().flatMap(name =>
+      (bindings.get(name) ?? []).map(({ mesh, index }) => [mesh, index, mesh.morphTargetInfluences[index]]));
     const talk = clips.find(c => /^talk$/i.test(c.name)), mixer = getMixer?.();
     if (talk && mixer && THREE) { const body = new THREE.AnimationClip('say_body', talk.duration, talk.tracks.filter(t => !/morphTargetInfluences/.test(t.name))); act = mixer.clipAction(body); act.reset().fadeIn(0.25).play(); }
     const an = ctx.createAnalyser(); an.fftSize = 1024; an.smoothingTimeConstant = 0.3;
