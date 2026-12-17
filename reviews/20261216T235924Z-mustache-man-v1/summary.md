@@ -1,0 +1,46 @@
+# Release review: Claude, Gemini and OpenAI
+
+2026-12-17T00:00:17.951Z
+
+| Model | Claude | Gemini | OpenAI | Gate (any major finding or missing reviewer blocks) |
+|---|---|---|---|---|
+| Lifeucate / Mustache Man (chef) v1, parts build | fix first, 4/10 | fix first, 4/10 | fix first, 7/10 | **needs correction** |
+
+### Lifeucate / Mustache Man (chef) v1, parts build (`mustache_man_v1`)
+
+File sha256: b87114435e8ea39c2870354bdf6f9aa600853d6998f95f3e1add4eb0bde420e8
+
+Gate: **needs correction**
+
+Source photos sent: SOURCE PHOTO 1: reference: chef master profile sheet: 8 views, 175 cm, SOURCE PHOTO 2: reference: chef master profile sheet: head and face, front
+
+Renders sent: RENDER 1: three quarter, as painted, RENDER 2: three quarter, neutral white, shape check, RENDER 3: front, as painted, RENDER 4: front, neutral white, shape check, RENDER 5: side left, as painted, RENDER 6: side left, neutral white, shape check, RENDER 7: rear, as painted, RENDER 8: rear, neutral white, shape check, RENDER 9: detail: face, front, close, RENDER 10: detail: face, three-quarter, close, RENDER 11: detail: back of the head and neck, RENDER 12: detail: hands and tank top
+
+**Claude** (claude-opus-5-5): fix first, 4/10. The face paint and overall colour scheme match the chef, but the clothing layers are broken: skin bleeds through as speckles, the shorts show a jagged lump at the crotch and seat, and the straps float off the shoulders. The tank top cut, the flat helmet hair and the long stalk neck also read clearly different from the sheet. Fix the layer intersections, remodel the A-shirt, bulk up and round the curly hair, and shorten the neck before release.
+- major: [RENDER 1: three quarter, as painted; RENDER 5: side left, as painted] tank top straps: The straps are thin separate spaghetti-strap arcs that lift off the shoulders and float in the air above the deltoids instead of lying on the body. The sheet shows a broad-strapped A-shirt. (evidence: SOURCE PHOTO 1: reference: chef master profile sheet (Front 0, Right 90))
+- major: [RENDER 3: front, as painted; RENDER 7: rear, as painted] tank top neckline and armholes: The top is cut straight across the chest and back like a tube top. The sheet has a scooped neckline and deep, wide-strapped armholes. (evidence: SOURCE PHOTO 1: reference: chef master profile sheet (Front 0, Back 180))
+- major: [RENDER 3: front, as painted; RENDER 7: rear, as painted; RENDER 5: side left, as] tank top and shorts surface: Orange skin-coloured speckles are scattered over the whole tank top and shorts. The body is poking through or z-fighting with the clothing layers. (evidence: SOURCE PHOTO 1: reference: chef master profile sheet (clean cream and olive cloth))
+- major: [RENDER 4: front, neutral white; RENDER 8: rear, neutral white; RENDER 12: detail] shorts crotch and seat: There is a separate rounded lump at the crotch and seat with jagged, torn-looking edges. The leg cuffs also form a stepped ledge at the hip sides. It reads as body or underlayer geometry breaking through the shorts. (evidence: SOURCE PHOTO 1: reference: chef master profile sheet (Front 0, Back 180 smooth boxer shorts))
+- major: [RENDER 1: three quarter, as painted; RENDER 6: side left, neutral white; RENDER ] hair: The hair is a flat-topped, helmet-like cap with a hard overhanging rim. Its cobblestone texture reads as rocks rather than curls. It lacks the tall, rounded, voluminous curly mass and the sideburn coverage around the ears shown on the sheet. (evidence: SOURCE PHOTO 2: reference: head and face, front; SOURCE PHOTO 1 (Overhead, Back 180))
+- major: [RENDER 5: side left, as painted; RENDER 3: front, as painted] neck: The neck is a long, thin, straight cylinder with hard seams at the head and collar, so the head sits on a stalk. The sheet shows a short, thick neck blending into the shoulders. (evidence: SOURCE PHOTO 1: reference: chef master profile sheet (Front 0, Right 90))
+- minor: [RENDER 3: front, as painted; RENDER 5: side left, as painted] arms and shoulders: The arms are thin uniform tubes and the shoulders are narrow. The sheet shows chunky, muscular arms and broad shoulders. (evidence: SOURCE PHOTO 1: reference: chef master profile sheet (Front 0))
+- minor: [RENDER 1: three quarter, as painted; RENDER 5: side left, as painted] wrists and ankles: Hard shading and colour seams show at the wrists and ankles where the hand and foot parts join the limbs. (evidence: SOURCE PHOTO 1: reference: chef master profile sheet)
+- minor: [RENDER 6: side left, neutral white] mustache: In profile the mustache is a thin crescent poking out under the nose like a horn rather than a full, bushy mustache. (evidence: SOURCE PHOTO 2: reference: head and face, front)
+- minor: [RENDER 10: detail face three-quarter] ears and head shape: The ears are flat paddles and the face is a flat front plane with a boxy head. The sheet shows a rounder head with sculpted ears. (evidence: SOURCE PHOTO 2: reference: head and face, front)
+
+**Gemini** (gemini-3.8-flash): fix first, 4/10. The model cannot be approved due to floating tank top straps, broken/clipping mesh along the shorts, and unfinished featureless ear geometry. The neck posture and facial features also require refinement to match the source reference.
+- major: [Render 1, Render 2, Render 5, Render 6, Render 7, Render 8] Tank top straps: Both shoulder straps float completely off the body with large visible gaps above the shoulders instead of resting flush against the skin. (evidence: Source Photo 1 (all views show the tank top straps sitting smoothly and directly against the shoulders))
+- major: [Render 12, Render 3, Render 4] Shorts / crotch and leg openings: The shorts mesh displays severe clipping, jagged geometry, and tearing around the crotch and leg cuffs. (evidence: Source Photo 1 (Front 0, Underneath show clean, smoothly tailored boxer shorts))
+- major: [Render 1, Render 9, Render 10] Ears: Ears are modeled as completely flat, featureless solid oval blobs lacking the sculpted outer helix and inner ear cavity seen in the reference. (evidence: Source Photo 1 & 2 (clear inner ear folds and rounded cartoon ear definition))
+- minor: [Render 5, Render 6, Render 7, Render 8] Neck: Neck is a rigid, straight cylinder intersecting the head and shoulders with abrupt hard angles rather than flowing naturally into the jaw and trapezius. (evidence: Source Photo 1 (Right 90, Left 270 show a natural, gently angled neck contour))
+- minor: [Render 9, Render 10] Mustache and nose: The nose has an overly pointed triangular crest, and the mustache is shaped like a flat bent bar rather than having the soft, plump dual-lobed volume of the concept. (evidence: Source Photo 2 (plump rounded nose tip and curved, full-bodied mustache lobes))
+
+**OpenAI** (gpt-4.1): fix first, 7/10. The model is a good match in overall silhouette and outfit, but the hair, eyebrows, nose, and mustache are not bold or voluminous enough compared to the source sheet, which changes the character's look. The facial features need to be more exaggerated and the hair rounder and fuller to match the reference. Please revise these areas for a closer match before release.
+- major: [RENDER 1: three quarter, as painted] hair (top and sides): The hair volume is too low and flat, especially at the crown and sides, compared to the much rounder, fuller hair in the source sheet. (evidence: SOURCE PHOTO 1: reference: chef master profile sheet: 8 views, 175 cm (front, side, and overhead views))
+- major: [RENDER 3: front, as painted] eyebrows: Eyebrows are too thin and not as arched or expressive as the thick, high-arched brows in the source. (evidence: SOURCE PHOTO 2: reference: chef master profile sheet: head and face, front)
+- major: [RENDER 3: front, as painted] nose: Nose is too small and not as bulbous or prominent as in the source art, making the face less recognizable. (evidence: SOURCE PHOTO 2: reference: chef master profile sheet: head and face, front)
+- major: [RENDER 3: front, as painted] mustache: Mustache is too thin and not as wide or bushy as the source; it should extend further towards the cheeks and have a fuller shape. (evidence: SOURCE PHOTO 2: reference: chef master profile sheet: head and face, front)
+- major: [RENDER 5: side left, as painted] hair (side profile): The hair does not project out enough at the back and sides, making the head shape less round and less accurate to the source. (evidence: SOURCE PHOTO 1: reference: chef master profile sheet: side and back views)
+- major: [RENDER 7: rear, as painted] hair (back): The back of the hair is too flat and not as rounded or voluminous as in the source sheet. (evidence: SOURCE PHOTO 1: reference: chef master profile sheet: back and overhead views)
+- minor: [RENDER 9: detail: face, front, close] eyes: Eyes are slightly too small and not as wide or prominent as in the source, reducing the character's expressiveness. (evidence: SOURCE PHOTO 2: reference: chef master profile sheet: head and face, front)
+- minor: [RENDER 12: detail: hands and tank top] tank top straps: Straps are too thin and not as broad as in the source, making them look less sturdy and less like the reference. (evidence: SOURCE PHOTO 1: reference: chef master profile sheet: front and side views)
