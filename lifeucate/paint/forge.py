@@ -180,6 +180,7 @@ class Painter:
     """
 
     V3 = False  # paintable v3 builds: flat-colour parts, glazing bars, geometric awning stripes
+    V4 = False  # v4 on top of v3: sealed joints, roof edge and trim lines, surface detail maps
 
     def __init__(self, atlas, views):
         self.atlas = atlas
@@ -189,8 +190,9 @@ class Painter:
         # so write_glb_painted can give each part its own node and flat-colour material
         self.cur_part = 'walls'
         self.log = []
-        self.muntins = Painter.V3  # v3 builds turn this on
-        self.v3 = Painter.V3
+        self.v4 = Painter.V4
+        self.muntins = Painter.V3 or Painter.V4  # v3 builds turn this on
+        self.v3 = Painter.V3 or Painter.V4
 
     def set_part(self, name):
         self.cur_part = name
@@ -764,6 +766,7 @@ def write_glb_painted(path, painter, palette, name, extras=None, order=None, lab
         views.append(v)
         return len(views) - 1
 
+    texcache = {}
     tris = 0
     lo_all, hi_all = np.full(3, np.inf), np.full(3, -np.inf)
     for part in names:
@@ -792,6 +795,14 @@ def write_glb_painted(path, painter, palette, name, extras=None, order=None, lab
             bv = add_view(uv.tobytes(), 34962)
             accessors.append(dict(bufferView=bv, componentType=5126, count=len(uv), type='VEC2'))
             attrs['TEXCOORD_0'] = len(accessors) - 1
+        tex = None if dec else spec.get('tex')
+        if tex:  # v4 surface detail: box-projected uv for the tiling normal and occlusion maps
+            import texmaps
+            nb, ab, tile = texmaps.maps(tex)
+            uv = texmaps.box_uv(pos, nrm, tile)
+            bv = add_view(uv.tobytes(), 34962)
+            accessors.append(dict(bufferView=bv, componentType=5126, count=len(uv), type='VEC2'))
+            attrs['TEXCOORD_0'] = len(accessors) - 1
         idx = tri.astype(np.uint16 if len(pos) < 65535 else np.uint32).reshape(-1)
         bv = add_view(idx.tobytes(), 34963)
         accessors.append(dict(bufferView=bv, componentType=5123 if idx.dtype == np.uint16 else 5125, count=len(idx), type='SCALAR'))
@@ -806,9 +817,20 @@ def write_glb_painted(path, painter, palette, name, extras=None, order=None, lab
             textures.append(dict(sampler=0, source=len(images) - 1))
             pbr['baseColorTexture'] = dict(index=len(textures) - 1)
             pbr['baseColorFactor'] = [1.0, 1.0, 1.0, 1.0]
+        if tex:
+            if tex not in texcache:
+                for kind, data in (('normal', nb), ('occlusion', ab)):
+                    images.append(dict(bufferView=add_view(data), mimeType='image/png', name='%s_%s' % (tex, kind)))
+                    textures.append(dict(sampler=1, source=len(images) - 1))
+                texcache[tex] = (len(textures) - 2, len(textures) - 1)
+            ni, oi = texcache[tex]
+            m['normalTexture'] = dict(index=ni, scale=float(spec.get('bump', 1.0)))
+            m['occlusionTexture'] = dict(index=oi, strength=float(spec.get('ao', 1.0)))
         if spec.get('glow'):
             m['emissiveFactor'] = [float(v) * spec['glow'] for v in _srgb_to_linear(rgb)]
         m['extras'] = dict(part=part, label=(label or {}).get(part, part.replace('_', ' ')), paintable=True, color=spec['color'])
+        if tex:
+            m['extras']['surface'] = tex
         mats.append(m)
         meshes.append(dict(name=part, primitives=[dict(attributes=attrs, indices=len(accessors) - 1, material=len(mats) - 1)]))
         nodes.append(dict(name=part, mesh=len(meshes) - 1))
@@ -819,7 +841,10 @@ def write_glb_painted(path, painter, palette, name, extras=None, order=None, lab
         meshes=meshes, materials=mats, accessors=accessors, bufferViews=views, buffers=[dict(byteLength=0)],
     )
     if images:
-        gltf.update(images=images, textures=textures, samplers=[dict(magFilter=9729, minFilter=9987, wrapS=33071, wrapT=33071)])
+        samplers = [dict(magFilter=9729, minFilter=9987, wrapS=33071, wrapT=33071)]
+        if texcache:  # tiling surface maps repeat
+            samplers.append(dict(magFilter=9729, minFilter=9987, wrapS=10497, wrapT=10497))
+        gltf.update(images=images, textures=textures, samplers=samplers)
     while len(buf) % 4:
         buf.append(0)
     gltf['buffers'][0]['byteLength'] = len(buf)

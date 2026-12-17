@@ -516,6 +516,15 @@ def townhall(sheet_path, far=False):
     slope_slab(p, -WX - 0.3, WX + 0.3, ov, EAVE - ov * slope, -D / 2 + 0.01, RIDGE + 0.12, 0.16, roof)
     slope_slab(p, -WX - 0.3, WX + 0.3, -D - ov, EAVE - ov * slope, -D / 2 - 0.01, RIDGE + 0.12, 0.16, roof)
     p.box('paint', (-WX - 0.3, RIDGE + 0.02, -D / 2 - 0.1), (WX + 0.3, RIDGE + 0.14, -D / 2 + 0.1), paint='slate')
+    if p.v4:  # v4: a dark fascia board along the eaves and gable rakes so the roof edge reads against the walls
+        p.set_part('fascia')
+        ye = EAVE - ov * slope
+        for z0, z1 in ((ov, ov + 0.07), (-D - ov - 0.07, -D - ov)):
+            p.box('paint', (-WX - 0.37, ye - 0.27, z0), (WX + 0.37, ye + 0.04, z1), r=0.015, paint='slate')
+        for sx in (1, -1):
+            xa, xb = sorted((sx * (WX + 0.3), sx * (WX + 0.37)))
+            for ze, zr in ((ov + 0.07, -D / 2), (-D - ov - 0.07, -D / 2)):
+                slope_slab(p, xa, xb, ze, ye + 0.04, zr, RIDGE + 0.17, 0.31, 'slate')
 
     # chimney and clock tower on the ridge
     p.set_part('chimney')
@@ -527,6 +536,15 @@ def townhall(sheet_path, far=False):
     xt, zt = 0.15, -D / 2
     tw = dict(front='front', side='tower_x', left='tower_x', back='tower_b', top='cream_dark', bottom='cream')
     p.box('paint', (xt - 1.26, RIDGE - 1.2, zt - 1.26), (xt + 1.26, Y(257), zt + 1.26), paint=tw)
+    if p.v4:  # v4: a dark flashing line that follows the roof round the foot of the tower
+        p.set_part('fascia')
+        s2 = (RIDGE + 0.12 - (EAVE - ov * slope)) / (D / 2 + ov - 0.01)
+        yf = RIDGE + 0.12 - s2 * 1.27
+        for zf, zo in ((zt + 1.26, zt + 1.31), (zt - 1.31, zt - 1.26)):
+            p.box('paint', (xt - 1.31, yf - 0.04, zf), (xt + 1.31, yf + 0.24, zo), r=0.015, paint='slate')
+        for xa, xb in ((xt + 1.26, xt + 1.31), (xt - 1.31, xt - 1.26)):
+            for zf in (zt + 1.31, zt - 1.31):
+                slope_slab(p, xa, xb, zf, yf + 0.24, zt, RIDGE + 0.12 + 0.24 - s2 * 0.01, 0.3, 'slate')
     p.set_part('tower_trim')
     p.box('paint', (xt - 1.34, Y(257), zt - 1.34), (xt + 1.34, Y(252), zt + 1.34), r=rnd, paint=tw)
     p.set_part('tower')
@@ -572,7 +590,8 @@ def townhall(sheet_path, far=False):
     PX0, PX1 = X(102.7), X(231.7)
     p.set_part('pediment')
     p.box('paint', (PX0, ENT0, -0.05), (PX1, ENT1, PZ), r=rnd,
-          paint=dict(front='front', side='cream', left='cream', back='cream', top='cream_dark', bottom='cream'))
+          paint=dict(front='front', side='cream', left='cream', back='cream', top='cream_dark', bottom='cream'),
+          skip=('py',) if p.v4 else ())  # v4: the pediment sits on this top, so drop it (it flickered against the cornice)
     apex = Y(276.7)
     pxa = X(167)
     zb = -D / 2 + (RIDGE - apex) / slope + 0.05
@@ -585,9 +604,15 @@ def townhall(sheet_path, far=False):
             ang = np.degrees(np.arctan2(by - ay, bx - ax))
             L = np.hypot(bx - ax, by - ay)
             cxm, cym = (ax + bx) / 2, (ay + by) / 2
-            p.box('paint', (cxm - L / 2, cym - 0.08, zb), (cxm + L / 2, cym + 0.08, PZ + 0.08), r=0.02,
+            th = 0.12 if p.v4 else 0.08  # v4: a deeper raking roof edge
+            p.box('paint', (cxm - L / 2, cym - th, zb), (cxm + L / 2, cym + th, PZ + 0.08), r=0.02,
                   paint=dict(front='cream', top='shingle_z', side='shingle_z', left='shingle_z', back='cream', bottom='cream'),
                   R=rot_z(ang), origin=(cxm, cym, 0))
+            if p.v4:  # v4: a dark board on the front edge of the portico roof, like the main roof's fascia
+                p.set_part('fascia')
+                p.box('paint', (cxm - L / 2, cym - th - 0.06, PZ + 0.08), (cxm + L / 2, cym + th, PZ + 0.13), r=0.015,
+                      paint='slate', R=rot_z(ang), origin=(cxm, cym, 0))
+                p.set_part('pediment_trim')
         if p.v3:  # the round medallion in the pediment, as drawn
             p.lathe('paint', (pxa, (ENT1 + apex) / 2 - 0.05, PZ), [(0.0, 0.0), (0.42, 0.0), (0.44, 0.04), (0.44, 0.08), (0.3, 0.08),
                     (0.3, 0.05), (0.0, 0.05)], seg=28, paint='cream', R=rot_x(90))

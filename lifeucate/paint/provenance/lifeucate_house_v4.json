@@ -1,0 +1,57 @@
+{
+ "id": "lifeucate_house_v4",
+ "made": "2026-12-17",
+ "base_commit": "1a0a092 (origin/main)",
+ "method": "The approved v3 paintable build, rebuilt by the same ModelForge owned builder with paintable.py --v4. Same parts and colours, plus: tiling normal and occlusion maps (brick, stone, stucco, siding, shingle, boards, paving, metal ribs; texmaps.py) on the big surfaces, which the paint tool keeps because it only swaps the base colour; open roof edges closed; and on the Town Hall a navy fascia on the eaves, gable rakes and portico roof, a navy flashing line where the clock tower meets the roof, and a blue portico roof. CPU only, no paid tools, no Blender. Edgar approved v3 on 2026-12-17 and asked to close the gaps where parts meet, add texture, and make the Town Hall roof line clear.",
+ "source_model": {
+  "glb": "host/public/models/data/lifeucate_house_v3.glb",
+  "sha256": "ea2290ca67acdcede836fb627493e08666325554cea2e36d21d6f41678aebe99",
+  "approval": "v3 approved by Edgar on 2026-12-17 with fix notes"
+ },
+ "builder": {
+  "paintable.py": "cea78fac134a565e0946e51ac6cf97d66f0dbcf77063ab7a468c66409813e1e6",
+  "forge.py": "87309a5ff9b5b16fdefe732e601d530edd6b68736292b92c8a2ccca61b2a5f73",
+  "texmaps.py": "5e9bfc8710aa431f05fb47e1135a37e39630de3ab2fe09cecefee38c35b6832b",
+  "bakery.py": "573bbc9b1e12288d6da382e7c72e56e086719b54a77edfd4c40a241b3bd8184d",
+  "house.py": "f546b08bd530ffdc8c5ab3bb4efe432ba01f1af7bd005f4d6db50d1a81aa0d57",
+  "civic.py": "08eeab94f956965911068a463c7da0b66b9d2ee052def21e060c0c7f647b5bab"
+ },
+ "paintable_parts": [
+  "bushes",
+  "chimney",
+  "chimney_cap",
+  "door_knobs",
+  "doors",
+  "eaves",
+  "flower_bushes",
+  "foundation",
+  "frames",
+  "iron",
+  "lamps",
+  "lawn",
+  "mailbox",
+  "mailbox_post",
+  "porch_deck",
+  "roof",
+  "shutters",
+  "steps",
+  "trim",
+  "walk",
+  "walls",
+  "windows"
+ ],
+ "output": {
+  "glb": "host/public/models/data/lifeucate_house_v4.glb",
+  "sha256": "6104809386a56d5e82030085d5cc81b74538dc7f447258f292e72476f43656b8",
+  "bytes": 759472,
+  "tris": 17050,
+  "size_m": [
+   10.34,
+   9.46,
+   11.9
+  ]
+ },
+ "rebuild": "cd lifeucate/paint && python3 paintable.py <out_dir> house --v4",
+ "rollback": "lifeucate_house_v3, lifeucate_house_v1 and lifeucate_house_v2 are kept unchanged",
+ "status": "for owner review only; not in library.json"
+}
