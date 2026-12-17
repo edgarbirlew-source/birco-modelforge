@@ -1,0 +1,162 @@
+{
+ "id": "milo_v5_rigged",
+ "title": "Lifeucate / Milo v5, rig fixed, 1.28 m, in layers",
+ "at": "2026-12-17T01:45:17.397Z",
+ "sha256": "5228cdb5f27e1df9a6a3c6cdd37f8a276152a7280ef625dba3efdf46bbb650aa",
+ "inputs": {
+  "sources": [
+   "SOURCE PHOTO 1: reference: Milo master profile sheet: 10 views, 128 cm",
+   "SOURCE PHOTO 2: reference: Milo master profile sheet: front, full figure"
+  ],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted",
+   "RENDER 5: detail: face, front, close",
+   "RENDER 6: detail: face, three-quarter, close",
+   "RENDER 7: detail: back of the head and neck",
+   "RENDER 8: detail: hands, arms and tank top"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A stylised cartoon boy in a cream tank top, olive shorts and bare feet that matches the Milo sheet's proportions, clothes, face and 128 cm build well, but the forehead cleanup left a visible scar and a jagged hairline.",
+   "problems": [
+    {
+     "view": "Render 5 (face, front, close) and Render 6 (face, three-quarter, close)",
+     "part": "Forehead where the hair clump was removed",
+     "problem": "A thin crack-like line and faint brown/grey smudges remain on the forehead skin under the fringe, left over from the removed lock's texture. It reads as a scar or seam, not the clean forehead in the sheet.",
+     "evidence": "Source photo 2 (front, full figure) and Source photo 1 (Front 0, Front-left 315): clean, evenly toned forehead",
+     "severity": "major"
+    },
+    {
+     "view": "Render 1 (three quarter) and Render 6 (face, three-quarter, close)",
+     "part": "Hairline at the front-right parting",
+     "problem": "The hair edge over the forehead is hard and stair-stepped, with blocky notches where the clump was cut away. Skin-coloured texture also shows on the hair mass there, so the cut looks unfinished.",
+     "evidence": "Source photo 1 (Front-right 45): soft, continuous curly hairline",
+     "severity": "major"
+    },
+    {
+     "view": "Render 3 (side left), Render 4 (rear), Render 7 (back of head)",
+     "part": "Hair shape",
+     "problem": "The hair is flat leaf-shaped clumps with several upturned horn-like spikes on the crown and sides. The sheet shows rounder, tight curls with no spikes. This is accepted as a known simplification, but the spikes change the silhouette.",
+     "evidence": "Source photo 1 (Back 180, Right 90, Overhead): round mass of tight curls",
+     "severity": "minor"
+    },
+    {
+     "view": "Render 7 (back of the head and neck)",
+     "part": "Hair texture",
+     "problem": "Dark muddy streaks and blotches are painted across the hair clumps, most strongly at the crown swirl and the nape.",
+     "evidence": "Source photo 1 (Back 180): even brown curls",
+     "severity": "minor"
+    },
+    {
+     "view": "Render 5 (face, front, close)",
+     "part": "Eyes",
+     "problem": "The eye whites have a dark, slightly ragged outline on their inner edges, a little noisier than the clean cartoon eyes in the sheet.",
+     "evidence": "Source photo 2 (front, full figure)",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "Body, clothes, hands, feet and overall proportions match the Milo sheet well, and the outfit layers sit cleanly with no tears visible in the rest pose. The removed forehead clump has left a crack-like mark on the forehead and a jagged, notched hairline, which needs repainting and smoothing before release. No Run-pose render was supplied, so I could not judge the claimed armpit and shoulder fixes in motion."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "ready",
+   "score": 8,
+   "looks_like": "Stylised cartoon boy character (Milo) wearing a cream tank top and olive shorts",
+   "problems": [
+    {
+     "view": "Render 5, Render 6",
+     "part": "Forehead texture",
+     "problem": "Residual dark shadow/streak artifact on the skin texture above the right eyebrow where the hair lock was removed",
+     "evidence": "SOURCE PHOTO 1 and SOURCE PHOTO 2 (smooth, clean forehead skin without baked dark streaks)",
+     "severity": "minor"
+    },
+    {
+     "view": "Render 5, Render 6",
+     "part": "Hair mesh underside",
+     "problem": "Dark, unlit or glitched polygon cluster under the front hair curl directly above the forehead edit area",
+     "evidence": "SOURCE PHOTO 1 and SOURCE PHOTO 2",
+     "severity": "minor"
+    },
+    {
+     "view": "Render 2, Render 4",
+     "part": "Tank top hems",
+     "problem": "Slightly jagged and frayed edges along the collar and armhole trim",
+     "evidence": "SOURCE PHOTO 1 (smooth, clean hem lines on tank top)",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model matches the Milo master profile exceptionally well in proportions, facial anatomy, hair volume, and clothing styling. Minor cleanup is needed on the forehead texture to remove the residual shadow line from the deleted hair clump, along with smoothing the jagged trim on the tank top collar, but there are no major defects or broken geometry preventing game release."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "The model reads as the intended stylised cartoon boy Milo, closely matching the approved v5 master profile in all key aspects.",
+   "problems": [
+    {
+     "view": "RENDER 3: three quarter, as painted",
+     "part": "hair (front, above left eyebrow)",
+     "problem": "The hair mass above the left eyebrow is slightly less defined and rounder than in the source, where a more pronounced curl is visible. This is a minor stylisation difference, not a major mismatch.",
+     "evidence": "SOURCE PHOTO 1: reference: Milo master profile sheet: Front-right 45",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 2: front, as painted",
+     "part": "shorts (crotch area)",
+     "problem": "The seam and fold detail in the shorts' crotch area is less pronounced and slightly smoother than in the source, where a sharper crease is visible. This is a minor stylisation difference.",
+     "evidence": "SOURCE PHOTO 2: reference: Milo master profile sheet: front, full figure",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model matches the stylised proportions, face, hair, and clothing of the Milo master profile very well. All major features are present and correctly placed, and the rig changes and part splits are not visually apparent in these renders. Only minor stylisation differences in hair and shorts detail are noted, but they do not affect the overall match or readiness for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 2,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "Render 5 (face, front, close) and Render 6 (face, three-quarter, close)",
+    "part": "Forehead where the hair clump was removed",
+    "problem": "A thin crack-like line and faint brown/grey smudges remain on the forehead skin under the fringe, left over from the removed lock's texture. It reads as a scar or seam, not the clean forehead in the sheet.",
+    "evidence": "Source photo 2 (front, full figure) and Source photo 1 (Front 0, Front-left 315): clean, evenly toned forehead"
+   },
+   {
+    "by": "Claude",
+    "view": "Render 1 (three quarter) and Render 6 (face, three-quarter, close)",
+    "part": "Hairline at the front-right parting",
+    "problem": "The hair edge over the forehead is hard and stair-stepped, with blocky notches where the clump was cut away. Skin-coloured texture also shows on the hair mass there, so the cut looks unfinished.",
+    "evidence": "Source photo 1 (Front-right 45): soft, continuous curly hairline"
+   }
+  ],
+  "reasons": []
+ },
+ "release": false,
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted",
+  "detail: face, front, close",
+  "detail: face, three-quarter, close",
+  "detail: back of the head and neck",
+  "detail: hands, arms and tank top"
+ ]
+}
