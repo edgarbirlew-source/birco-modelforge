@@ -1,0 +1,56 @@
+{
+ "id": "lifeucate_house_v3",
+ "made": "2026-12-17",
+ "base_commit": "1339642 (origin/main)",
+ "method": "The approved v1 shape rebuilt by the same ModelForge owned builder, with every part (walls, roof, trim, awning, doors, windows, frames...) as its own node and its own flat-colour material named for the part, so it can be painted part by part in the viewer. Colours from the Lifeucate logo. Only the emblem parts carry a small drawn picture. CPU only, no paid tools, no Blender. Edgar asked on 2026-12-17 to paint the structures himself and for them to be bright like the Lifeucate logo; he rejected the v2 texture recolour.",
+ "source_model": {
+  "glb": "host/public/models/data/lifeucate_house_v1.glb",
+  "sha256": "3c956c09ac2792595f41cf8bbddc05819fbeb3fefa20f9a9f21b6dc752355359",
+  "approval": "shape approved by Edgar on 2026-12-17"
+ },
+ "builder": {
+  "paintable.py": "557404a17637ba26a37ad6e4b28c2b8a78ac40e1f0acd8350a0e11f615dccdb8",
+  "forge.py": "ad87618eeec8b3a18cc6b3637a2e369984f52daeaa528736a2bec8097d220f21",
+  "bakery.py": "573bbc9b1e12288d6da382e7c72e56e086719b54a77edfd4c40a241b3bd8184d",
+  "house.py": "581ed6301d2f61ec9952e94c9c055020ab2c4ca26a33b187a3ee8ac6ce647547",
+  "civic.py": "6914de343fb7607bca1746a08e11a0c9dd00e3f1ef530bc7649d49ec376144db"
+ },
+ "paintable_parts": [
+  "bushes",
+  "chimney",
+  "chimney_cap",
+  "door_knobs",
+  "doors",
+  "eaves",
+  "flower_bushes",
+  "foundation",
+  "frames",
+  "iron",
+  "lamps",
+  "lawn",
+  "mailbox",
+  "mailbox_post",
+  "porch_deck",
+  "roof",
+  "shutters",
+  "steps",
+  "trim",
+  "walk",
+  "walls",
+  "windows"
+ ],
+ "output": {
+  "glb": "host/public/models/data/lifeucate_house_v3.glb",
+  "sha256": "ea2290ca67acdcede836fb627493e08666325554cea2e36d21d6f41678aebe99",
+  "bytes": 529568,
+  "tris": 16962,
+  "size_m": [
+   10.34,
+   9.46,
+   11.9
+  ]
+ },
+ "rebuild": "cd lifeucate/paint && python3 paintable.py <out_dir> house",
+ "rollback": "lifeucate_house_v1 and lifeucate_house_v2 are kept unchanged",
+ "status": "for owner review only; not in library.json"
+}

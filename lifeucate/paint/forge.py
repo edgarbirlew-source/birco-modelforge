@@ -179,10 +179,21 @@ class Painter:
     used to pick a view: front (+z), side (+x), back (-z), left (-x), or top/bottom.
     """
 
+    V3 = False  # paintable v3 builds: flat-colour parts, glazing bars, geometric awning stripes
+
     def __init__(self, atlas, views):
         self.atlas = atlas
         self.views = views  # name -> View
         self.mesh = Mesh()
+        # paintable parts (v3): every emitted piece is also logged under the current part name,
+        # so write_glb_painted can give each part its own node and flat-colour material
+        self.cur_part = 'walls'
+        self.log = []
+        self.muntins = Painter.V3  # v3 builds turn this on
+        self.v3 = Painter.V3
+
+    def set_part(self, name):
+        self.cur_part = name
 
     def pick(self, facing, paint):
         """paint: a view name, or a dict facing->view name, or 'auto'."""
@@ -211,6 +222,7 @@ class Painter:
         area = np.linalg.norm(fn, axis=-1)
         tri = tri[area > 1e-10]
         self.mesh.add(mat, pos, nrm, uv, tri)
+        self.log.append((self.cur_part, mat, np.asarray(pos, float), np.asarray(nrm, float), tri))
 
     # -- grid patch helper ------------------------------------------------
     def grid(self, mat, P, N, facing, paint, flip=False):
@@ -428,16 +440,71 @@ class Painter:
             self.quad(mat, [P(u0, y1), P(u1, y1), P(u1, y1, d), P(u0, y1, d)], reveal, normal=-ey)
             if y0 > yb[0] + 1e-6:
                 self.quad(mat, [P(u0, y0), P(u0, y0, d), P(u1, y0, d), P(u1, y0)], reveal, normal=ey)
+            wall_part = self.cur_part
+            is_door = y0 <= yb[0] + 1e-6 or o.get("part") in ("doors", "rollup_door")
+            self.set_part(o.get('part', 'doors' if is_door else 'windows'))
             self.quad(o.get('mat', mat), [P(u0, y0, d), P(u1, y0, d), P(u1, y1, d), P(u0, y1, d)], o.get('inner', paint), normal=normal)
+            self.set_part(o.get('frame_part', 'frames'))
             if frame:
                 f = frame
                 fv = o.get('inner', paint)
                 for a, b, c, e in ((u0, u0 + f, y0, y1), (u1 - f, u1, y0, y1), (u0, u1, y1 - f, y1), (u0, u1, y0, y0 + f)):
                     lo, hi = P(a, c, d - 0.01), P(b, e, d - 0.07)
                     self.box(mat, np.minimum(lo, hi), np.maximum(lo, hi), r=frame_r, paint=fv)
+            if self.muntins and o.get('muntin', not is_door):
+                # a cross of glazing bars, as in the Lifeucate logo's windows
+                fv = o.get('inner', paint)
+                m = 0.022
+                um, ym = (u0 + u1) / 2, (y0 + y1) / 2
+                for a, b, c, e in ((um - m, um + m, y0, y1), (u0, u1, ym - m, ym + m)):
+                    lo, hi = P(a, c, d - 0.005), P(b, e, d - 0.045)
+                    self.box(mat, np.minimum(lo, hi), np.maximum(lo, hi), paint=fv)
+            if self.v3 and o.get('shutters'):
+                self.set_part('shutters')
+                sw = min(0.3, 0.45 * (u1 - u0))
+                for a, b in ((u0 - 0.05 - sw, u0 - 0.05), (u1 + 0.05, u1 + 0.05 + sw)):
+                    lo, hi = P(a, y0, -0.01), P(b, y1, -0.06)
+                    self.box(mat, np.minimum(lo, hi), np.maximum(lo, hi), r=0.01, paint=paint)
+            if self.v3 and is_door and o.get('knob', True):
+                self.set_part('door_knobs')
+                ku = u1 - 0.12 if u1 - u0 < 1.4 else (u0 + u1) / 2 + 0.08
+                kc = P(ku, y0 + 0.45 * (y1 - y0), d - 0.04)
+                self.box(mat, kc - 0.035, kc + 0.035, r=0.012, paint=paint)
             if o.get('sill') and y0 > yb[0] + 1e-6:
+                self.set_part(o.get('sill_part', 'trim'))
                 lo, hi = P(u0 - 0.08, y0 - 0.07, d), P(u1 + 0.08, y0 + 0.02, -0.08)
                 self.box(mat, np.minimum(lo, hi), np.maximum(lo, hi), r=sill_r, paint=paint)
+            self.set_part(wall_part)
+
+    # -- striped, scalloped awning built from real geometry (v3: no painted stripes) --------
+    def awning(self, x0, x1, pts, thick=0.04, paint='front', R=None, T=(0, 0, 0), stripe=0.42,
+               parts=('awning', 'awning_stripes'), scallop=True):
+        """sweep_x cut into stripes that alternate between two parts, with a half-round
+        scallop hanging under the valance (the last profile point) of every stripe."""
+        Rm = np.eye(3) if R is None else np.asarray(R, float)
+        Tv = np.asarray(T, float)
+        n = max(2, int(round((x1 - x0) / stripe)))
+        w = (x1 - x0) / n
+        zv, yv = pts[-1]
+        dz = pts[-1][0] - pts[-2][0]
+        keep = self.cur_part
+        for i in range(n):
+            a, b = x0 + i * w, x0 + (i + 1) * w
+            self.set_part(parts[i % 2])
+            self.sweep_x('paint', a, b, pts, thick=thick, paint=paint, ends=True, R=R, T=T)
+            if scallop:
+                k = 9
+                ang = np.linspace(0, np.pi, k)
+                xm, r = (a + b) / 2, w / 2
+                ring = np.stack([xm + r * np.cos(ang), yv - r * 0.55 * np.sin(ang), np.full(k, zv)], -1)
+                pos = np.concatenate([[[xm, yv, zv]], ring])
+                tri = np.array([(0, j + 1, j + 2) for j in range(k - 1)])
+                out = np.array([0, 0, 1.0]) if abs(dz) < 1e-6 else np.array([0, 0, np.sign(dz)])
+                for sg in (1, -1):
+                    off = out * sg * thick / 2
+                    self.emit('paint', (pos + off) @ Rm.T + Tv, np.repeat((out * sg)[None], len(pos), 0) @ Rm.T,
+                              tri if sg > 0 else tri[:, ::-1], paint if isinstance(paint, str) else 'front')
+        self.set_part(keep)
 
     def quad(self, mat, corners, paint, double=False, normal=None):
         p = np.asarray(corners, float)
@@ -650,3 +717,119 @@ def write_glb_nodes(path, parts, atlas_img, name, extras=None, mat_extras=None):
     with open(path, 'wb') as f:
         f.write(out)
     return dict(bytes=len(out), sha256=hashlib.sha256(out).hexdigest(), tris=int(tris))
+
+
+# ------------------------------------------------- v3: flat paintable parts ---
+
+def _srgb_to_linear(c):
+    c = np.asarray(c, float)
+    return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+
+
+def hex_rgb(h):
+    h = h.lstrip('#')
+    return [int(h[i:i + 2], 16) / 255.0 for i in (0, 2, 4)]
+
+
+def write_glb_painted(path, painter, palette, name, extras=None, order=None, label=None):
+    """One node per part from painter.log, each with its own flat-colour material named for the
+    part, so ModelForge's tap-a-part painter can recolour it. palette: part -> dict(color='#rrggbb',
+    glow=0..1, rough=0..1, decal=dict(img=PIL image, axis='z'|'x', center=(u, v), size=(w, h))).
+    Only a decal part carries a texture (its own small image); every other part is flat colour."""
+    groups = {}
+    for part, mat, pos, nrm, tri in painter.log:
+        if len(tri) == 0:
+            continue
+        g = groups.setdefault(part, dict(pos=[], nrm=[], tri=[], n=0, double=False))
+        g['pos'].append(pos)
+        g['nrm'].append(nrm)
+        g['tri'].append(tri + g['n'])
+        g['n'] += len(pos)
+        g['double'] |= MATERIALS[mat]['double']
+    missing = sorted(set(groups) - set(palette))
+    if missing:
+        raise ValueError('no colour for parts: %s' % missing)
+    names = [p for p in (order or []) if p in groups] + sorted(p for p in groups if p not in (order or []))
+    buf = bytearray()
+    views, accessors, meshes, nodes, mats, images, textures = [], [], [], [], [], [], []
+
+    def add_view(data, target=None):
+        while len(buf) % 4:
+            buf.append(0)
+        off = len(buf)
+        buf.extend(data)
+        v = dict(buffer=0, byteOffset=off, byteLength=len(data))
+        if target:
+            v['target'] = target
+        views.append(v)
+        return len(views) - 1
+
+    tris = 0
+    lo_all, hi_all = np.full(3, np.inf), np.full(3, -np.inf)
+    for part in names:
+        g, spec = groups[part], palette[part]
+        pos = np.concatenate(g['pos']).astype(np.float32)
+        nrm = _norm(np.concatenate(g['nrm'])).astype(np.float32)
+        tri = np.concatenate(g['tri'])
+        tris += len(tri)
+        lo_all, hi_all = np.minimum(lo_all, pos.min(0)), np.maximum(hi_all, pos.max(0))
+        attrs = {}
+        for key, arr in (('POSITION', pos), ('NORMAL', nrm)):
+            bv = add_view(arr.tobytes(), 34962)
+            a = dict(bufferView=bv, componentType=5126, count=len(arr), type='VEC3')
+            if key == 'POSITION':
+                a['min'], a['max'] = pos.min(0).tolist(), pos.max(0).tolist()
+            accessors.append(a)
+            attrs[key] = len(accessors) - 1
+        dec = spec.get('decal')
+        if dec:
+            u = pos[:, 0] if dec.get('axis', 'z') == 'z' else (-pos[:, 2] if dec.get('flip') else pos[:, 2])
+            # 'auto' fits the picture to the part's own extent in the decal plane
+            cu, cv = ((u.min() + u.max()) / 2, (pos[:, 1].min() + pos[:, 1].max()) / 2) if dec.get('center', 'auto') == 'auto' \
+                else dec['center']
+            w, h = (u.max() - u.min(), pos[:, 1].max() - pos[:, 1].min()) if dec.get('size', 'auto') == 'auto' else dec['size']
+            uv = np.stack([(u - cu) / w + 0.5, 0.5 - (pos[:, 1] - cv) / h], -1).astype(np.float32)
+            bv = add_view(uv.tobytes(), 34962)
+            accessors.append(dict(bufferView=bv, componentType=5126, count=len(uv), type='VEC2'))
+            attrs['TEXCOORD_0'] = len(accessors) - 1
+        idx = tri.astype(np.uint16 if len(pos) < 65535 else np.uint32).reshape(-1)
+        bv = add_view(idx.tobytes(), 34963)
+        accessors.append(dict(bufferView=bv, componentType=5123 if idx.dtype == np.uint16 else 5125, count=len(idx), type='SCALAR'))
+        rgb = hex_rgb(spec['color'])
+        pbr = dict(baseColorFactor=[float(v) for v in _srgb_to_linear(rgb)] + [1.0], metallicFactor=0.0,
+                   roughnessFactor=float(spec.get('rough', 0.72)))
+        m = dict(name=part, pbrMetallicRoughness=pbr, alphaMode='OPAQUE', doubleSided=bool(g['double']))
+        if dec:
+            png = io.BytesIO()
+            dec['img'].convert('RGB').save(png, 'PNG', optimize=True)
+            images.append(dict(bufferView=add_view(png.getvalue()), mimeType='image/png', name='%s_%s' % (name, part)))
+            textures.append(dict(sampler=0, source=len(images) - 1))
+            pbr['baseColorTexture'] = dict(index=len(textures) - 1)
+            pbr['baseColorFactor'] = [1.0, 1.0, 1.0, 1.0]
+        if spec.get('glow'):
+            m['emissiveFactor'] = [float(v) * spec['glow'] for v in _srgb_to_linear(rgb)]
+        m['extras'] = dict(part=part, label=(label or {}).get(part, part.replace('_', ' ')), paintable=True, color=spec['color'])
+        mats.append(m)
+        meshes.append(dict(name=part, primitives=[dict(attributes=attrs, indices=len(accessors) - 1, material=len(mats) - 1)]))
+        nodes.append(dict(name=part, mesh=len(meshes) - 1))
+    root = dict(name=name, children=list(range(1, len(nodes) + 1)), extras=extras or {})
+    gltf = dict(
+        asset=dict(version='2.0', generator='ModelForge lifeucate/paint forge.py (paintable parts)'),
+        scene=0, scenes=[dict(nodes=[0])], nodes=[root] + nodes,
+        meshes=meshes, materials=mats, accessors=accessors, bufferViews=views, buffers=[dict(byteLength=0)],
+    )
+    if images:
+        gltf.update(images=images, textures=textures, samplers=[dict(magFilter=9729, minFilter=9987, wrapS=33071, wrapT=33071)])
+    while len(buf) % 4:
+        buf.append(0)
+    gltf['buffers'][0]['byteLength'] = len(buf)
+    js = json.dumps(gltf, separators=(',', ':')).encode()
+    while len(js) % 4:
+        js += b' '
+    out = struct.pack('<III', 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(buf))
+    out += struct.pack('<II', len(js), 0x4E4F534A) + js
+    out += struct.pack('<II', len(buf), 0x004E4942) + bytes(buf)
+    with open(path, 'wb') as f:
+        f.write(out)
+    return dict(bytes=len(out), sha256=hashlib.sha256(out).hexdigest(), tris=int(tris), parts=names,
+                size=(hi_all - lo_all).round(2).tolist())

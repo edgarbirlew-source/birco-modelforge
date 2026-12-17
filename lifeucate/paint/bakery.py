@@ -85,11 +85,13 @@ def build(sheet_path, far=False):
     p = Painter(atlas, V)
     walls = dict(front='front_clean', side='side_clean', back='back_clean', left='left', top='front_clean', bottom='front_clean')
 
+    p.set_part('pavement')
     # pavement slab
     p.box('paint', (-3.9, 0, -5.95), (4.15, Y0, 0.9), r=0 if far else 0.03,
           paint=dict(front='slab_front', top='slab_top', side='slab_side', back='slab_back', left='slab_left', bottom='slab_top'),
           skip=('ny',))
 
+    p.set_part('walls')
     if far:
         p.box('paint', (-WX, Y0, -D), (WX, 4.03, 0), paint=walls, skip=('ny',))
     else:
@@ -102,30 +104,43 @@ def build(sheet_path, far=False):
         p.facade('paint', 'px', WX, [-D, -4.84, -0.71, 0.0], [Y0, 1.0, 2.9, 4.03], [swin], paint='side_clean')
         p.facade('paint', 'nz', -D, [-WX, WX], [Y0, 4.03], paint='back_clean')
         p.facade('paint', 'nx', -WX, [-D, 0.0], [Y0, 4.03], paint='left')
+        p.set_part('pilasters')
         # brick pilasters beside the door
         for x0, x1 in ((1.19, 1.53), (2.6, 3.06)):
             p.box('paint', (x0, Y0, -0.02), (x1, 4.03, 0.07), r=0.025, paint='front_clean', skip=('ny',))
 
+    p.set_part('cornice')
     # cornice band, parapet, coping and corner caps
     p.box('paint', (-3.13, 4.03, -D - 0.1), (3.13, 4.24, 0.1), r=0 if far else 0.04, paint=walls)
+    p.set_part('walls')
     p.box('paint', (-WX, 4.24, -D), (WX, 4.96, 0), paint=dict(walls, front='front_clean'), skip=('ny', 'py'))
     # coping ring around a flat roof
+    p.set_part('cornice')
     cop = dict(walls, top='coping_top')
     r = 0 if far else 0.035
     for lo, hi in (((-3.09, 4.94, -0.24), (3.09, 5.12, 0.06)), ((-3.09, 4.94, -D - 0.06), (3.09, 5.12, -D + 0.24)),
                    ((-3.09, 4.94, -D + 0.24), (-2.79, 5.12, -0.24)), ((2.79, 4.94, -D + 0.24), (3.09, 5.12, -0.24))):
         p.box('paint', lo, hi, r=r, paint=cop, skip=('ny',))
+    p.set_part('roof')
     p.box('paint', (-2.8, 4.9, -D + 0.23), (2.8, 4.98, -0.23), paint='roof', skip=('ny',))
+    p.set_part('cornice')
     if not far:
         for cx, cz in ((-2.78, -0.24), (2.78, -0.24), (-2.78, -D + 0.24), (2.78, -D + 0.24)):
             p.box('paint', (cx - 0.3, 5.0, cz - 0.3), (cx + 0.3, 5.3, cz + 0.3), r=0.08, seg=2, paint=cop, skip=('ny',))
 
     # front awning: slope from under the cornice, then the scalloped valance
-    p.sweep_x('cutout', -3.08, 1.19, [(0.0, 4.03), (0.95, 3.23), (0.95, 2.86)], thick=0.04, paint='front')
+    if p.v3:  # real stripes and scallops instead of the drawing's painted ones
+        p.awning(-3.08, 1.19, [(0.0, 4.03), (0.95, 3.23), (0.95, 3.0)], thick=0.04, paint='front')
+        p.awning(0.22, D - 0.02, [(0.0, 4.04), (0.85, 3.39), (0.85, 3.04)], thick=0.04, paint='side', R=rot_y(90), T=(WX, 0, 0))
+    else:
+        p.sweep_x('cutout', -3.08, 1.19, [(0.0, 4.03), (0.95, 3.23), (0.95, 2.86)], thick=0.04, paint='front')
     # door canopy
+    p.set_part('canopy')
     p.sweep_x('paint', 1.44, 2.86, [(0.0, 3.81), (0.6, 3.38), (0.62, 3.16)], thick=0.07, paint='front_clean')
     # side awning: built along x, then turned 90 degrees to run along the right wall
-    p.sweep_x('cutout', 0.22, D - 0.02, [(0.0, 4.04), (0.85, 3.39), (0.85, 2.9)], thick=0.04, paint='side', R=rot_y(90), T=(WX, 0, 0))
+    if not p.v3:
+        p.sweep_x('cutout', 0.22, D - 0.02, [(0.0, 4.04), (0.85, 3.39), (0.85, 2.9)], thick=0.04, paint='side', R=rot_y(90), T=(WX, 0, 0))
+    p.set_part('awning')
 
     if not far:  # red side flaps on the awning ends, as in the drawing's side and back views
         for x in (-3.08, 1.19):
@@ -138,7 +153,14 @@ def build(sheet_path, far=False):
     seg = 12 if far else 28
     cup = [(0.0, 0.0), (0.43, 0.0), (0.45, 0.05), (0.54, 0.55), (0.56, 0.57), (0.62, 0.62), (0.64, 0.75),
            (0.6, 0.9), (0.48, 1.0), (0.5, 1.03), (0.42, 1.12), (0.3, 1.2), (0.15, 1.27), (0.0, 1.29)]
-    p.lathe('cutout', (2.06, 4.26, 0.18), cup, seg=seg, paint='front', ripple=None if far else (16, 0.05, 0.05, 0.55))
+    if p.v3:  # wrapper, frosting and cherry as three parts
+        p.set_part('sign_cupcake')
+        p.lathe('paint', (2.06, 4.26, 0.18), cup[:4], seg=seg, paint='front', ripple=(16, 0.05, 0.05, 0.55), cap_top=True)
+        p.set_part('sign_frosting')
+        p.lathe('paint', (2.06, 4.26, 0.18), cup[3:], seg=seg, paint='front', cap_bottom=True)
+        p.set_part('sign_cherry')
+    else:
+        p.lathe('cutout', (2.06, 4.26, 0.18), cup, seg=seg, paint='front', ripple=None if far else (16, 0.05, 0.05, 0.55))
     p.blob('cutout', (2.06, 5.7, 0.18), 0.14, paint='front', sub=1, rough=0)
 
     if far:
@@ -146,6 +168,7 @@ def build(sheet_path, far=False):
     # cherry stem
     p.box('cutout', (2.08, 5.8, 0.16), (2.11, 5.95, 0.19), paint='front')
 
+    p.set_part('pots')
     # planters and bushes
     pot = [(0.0, 0.0), (0.27, 0.0), (0.29, 0.03), (0.34, 0.44), (0.36, 0.46), (0.36, 0.5), (0.3, 0.5), (0.3, 0.42)]
     p.lathe('paint', (-3.05, Y0, 0.45), pot, seg=16, paint='front', cap_top=False)
@@ -153,26 +176,34 @@ def build(sheet_path, far=False):
     p.lathe('paint', (3.33, Y0, 0.45), pot, seg=16, paint='front', cap_top=False)
     bush(p, (3.37, 1.0, 0.45), 0.46, 'front', 5)
     # flower box under the shop window
+    p.set_part('flower_boxes')
     p.box('paint', (-0.65, Y0, 0.05), (0.47, 0.7, 0.5), r=0.03, paint='front')
+    p.set_part('flowers')
     for i, x in enumerate((-0.45, -0.09, 0.27)):
         p.blob('cutout', (x, 0.86, 0.28), 0.26, paint='front', squash=(1, 0.62, 0.8), seed=10 + i, sub=1)
+    p.set_part('chalkboard')
     # A-frame chalkboard
     for sgn in (1, -1):
         R = rot_x(-12 * sgn)
         p.box('paint', (0.42, 0.18, 1.0 - 0.02), (1.46, 1.32, 1.0 + 0.02), r=0.015, paint='front', R=R, origin=(0.94, 1.32, 1.0))
     # side flower box and the bush at the side's front corner
+    p.set_part('flower_boxes')
     p.box('paint', (WX, Y0, -4.95), (WX + 0.42, 0.62, -3.6), r=0.03, paint='side')
+    p.set_part('flowers')
     for i, z in enumerate((-3.85, -4.28, -4.7)):
         p.blob('cutout', (WX + 0.22, 0.78, z), 0.26, paint='side', squash=(0.8, 0.62, 1), seed=20 + i, sub=1)
+    p.set_part('pots')
     p.lathe('paint', (3.4, Y0, -0.8), pot, seg=16, paint='side', cap_top=False)
     bush(p, (3.42, 1.0, -0.8), 0.42, 'side', 7)
     # bushes at the back corners
     for x, seed in ((3.35, 8), (-3.35, 9)):
         p.lathe('paint', (x, Y0, -D - 0.3), pot, seg=16, paint='back', cap_top=False)
         bush(p, (x, 0.98, -D - 0.3), 0.42, 'back', seed)
+    p.set_part('lamps')
     # hanging lanterns (glow)
     lamp = [(0.0, 0.0), (0.07, 0.02), (0.11, 0.12), (0.12, 0.2), (0.06, 0.24), (0.02, 0.3), (0.0, 0.31)]
     p.lathe('window_lit', (1.34, 1.72, 0.22), lamp, seg=10, paint='front')
+    p.set_part('frames')
     p.box('paint', (1.32, 2.02, 0.0), (1.36, 2.1, 0.24), r=0.01, paint='front_clean')
     return p, atlas
 
@@ -190,6 +221,8 @@ def bush(p, c, r, view, seed):
     """A leafy bush: a core clump with smaller clumps around it, painted from the drawing's foliage patch."""
     rng = np.random.default_rng(seed)
     c = np.asarray(c, float)
+    keep = p.cur_part
+    p.set_part('bushes')
     k = 'leaf_%d' % seed
     p.views[k + 'f'] = View('leaf', 'x', 126, 100, 126, 100, c[1], c[0])
     p.views[k + 's'] = View('leaf', '-z', 126, 100, 126, 100, c[1], -c[2])
@@ -199,6 +232,7 @@ def bush(p, c, r, view, seed):
         a = rng.uniform(0, 2 * np.pi)
         off = np.array([np.cos(a) * r * 0.55, rng.uniform(-0.35, 0.45) * r, np.sin(a) * r * 0.5])
         p.blob('cutout', c + off, r * rng.uniform(0.38, 0.5), paint=view, seed=seed * 7 + k, sub=1, rough=0.2)
+    p.set_part(keep)
 
 
 if __name__ == '__main__':
