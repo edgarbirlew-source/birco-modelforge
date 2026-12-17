@@ -1,0 +1,170 @@
+{
+ "id": "milo_v5_eyes",
+ "title": "Lifeucate / Milo v5 with real eyeballs that turn (carved eye openings), shoulder bones, clean tank top, 1.28 m, in layer",
+ "at": "2026-12-17T13:47:54.833Z",
+ "sha256": "64239064b579eba91233b5dcfdb4127e31ab1b0a5d1896f9ede17c73407b8842",
+ "inputs": {
+  "sources": [
+   "SOURCE PHOTO 1: reference: Milo master profile sheet: 10 views, 128 cm",
+   "SOURCE PHOTO 2: reference: Milo master profile sheet: front, full figure"
+  ],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: three quarter, neutral white, shape check",
+   "RENDER 3: front, as painted",
+   "RENDER 4: front, neutral white, shape check",
+   "RENDER 5: side left, as painted",
+   "RENDER 6: side left, neutral white, shape check",
+   "RENDER 7: rear, as painted",
+   "RENDER 8: rear, neutral white, shape check",
+   "RENDER 9: detail: Run move, mid stride (rig check: face, shoulders, elbows)",
+   "RENDER 10: detail: face, front, close",
+   "RENDER 11: detail: face, three-quarter, close",
+   "RENDER 12: detail: forehead and hairline, close (clump removed)"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A stylised cartoon boy in a cream tank top, olive shorts and bare feet that matches the Milo sheet in proportions, clothes, hands and feet, but the new carved eye openings still have untidy rims that do not match the sheet's clean eyes.",
+   "problems": [
+    {
+     "view": "RENDER 12 (detail: forehead and hairline, close)",
+     "part": "Eye rims around the new eyeballs, both eyes",
+     "problem": "The carved openings do not seal cleanly against the eyeballs. There is a thick black crescent gap around the outer and upper edge of his left eye (viewer's right) and a grey-white sliver showing below and beside his right eye (viewer's left). The lid edges look ragged and uneven rather than a clean lid line, so the eyes read as sitting in holes.",
+     "evidence": "SOURCE PHOTO 2 (front, full figure)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3 (front, as painted) and RENDER 10 (detail: face, front, close)",
+     "part": "Eye surround",
+     "problem": "Speckled grey and white fringes ring both eyeballs, most visible at the lower inner corners. The two eyes are framed differently from each other, so the face looks unfinished at game camera distance.",
+     "evidence": "SOURCE PHOTO 1 (Front 0)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1 (three quarter, as painted) and RENDER 11 (detail: face, three-quarter,",
+     "part": "Near eye in three-quarter view",
+     "problem": "The eyeball's white shows past the lid opening at the outer corner, and a dark line separates the lid from the ball instead of a smooth upper lid and lash line.",
+     "evidence": "SOURCE PHOTO 1 (Front-right 45)",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 12 (detail: forehead and hairline, close)",
+     "part": "Front hair swoop where it meets the forehead",
+     "problem": "The underside edge of the shortened front lock and the hairline just right of centre look torn and jagged, with small dark notches, rather than a clean tapered tip.",
+     "evidence": "SOURCE PHOTO 2 (front, full figure)",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "Body, clothes, hands, feet and the Run pose all look clean and match the Milo sheet. Hair is the accepted v5 simplification. The new eyeballs still sit in visibly rough sockets, with black gaps and grey-white slivers around the rims, the same problem flagged in rounds 1 and 2. Close the lid edges tightly around the eyeballs and tidy the front hair tip before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "Lifeucate Milo character model",
+   "problems": [
+    {
+     "view": "RENDER 10, RENDER 12",
+     "part": "Right eye (viewer's left) / upper eyelid",
+     "problem": "Severe mesh gap and clipping artifact along the upper eyelid margin, exposing an irregular black void above the eyeball sclera where the carved socket does not cleanly meet the eyeball.",
+     "evidence": "SOURCE PHOTO 1 (Front 0 view) and SOURCE PHOTO 2",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 12",
+     "part": "Forehead / hairline",
+     "problem": "Residual dark smearing and uneven surface seam visible on the forehead near the hairline where the removed hair clump previously met the skin.",
+     "evidence": "SOURCE PHOTO 2",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 1, RENDER 3, RENDER 7",
+     "part": "Tank top lower hem and armhole trim",
+     "problem": "Tank top borders and bottom hem feature an overly thick, rounded tubular trim that protrudes outward, whereas the reference shows a flat, flush stitched hem.",
+     "evidence": "SOURCE PHOTO 1 and SOURCE PHOTO 2",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model accurately captures Milo's proportions, facial structure, and stylized hair silhouette. However, the carved eye socket on the character's right eye has a visible opening/gap between the upper lid and eyeball geometry that exposes a black interior void, requiring mesh cleanup before release."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A stylised cartoon boy (Milo) in a tank top and shorts, closely matching the approved Milo master profile sheet in all key proportions, face, hair, and outfit.",
+   "problems": [
+    {
+     "view": "RENDER 3: front, as painted",
+     "part": "eyeball rim (lower edge)",
+     "problem": "A slight visible gap or shadow line between the lower eyelid and the new eyeball, which is not present in the reference sheet (the reference shows a continuous painted surface).",
+     "evidence": "SOURCE PHOTO 2: reference: Milo master profile sheet: front, full figure",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 10: detail: face, front, close",
+     "part": "eyeball rim (lower edge)",
+     "problem": "The transition between the lower eyelid and the eyeball is slightly abrupt, with a visible dark edge, whereas the reference has a softer, painted transition.",
+     "evidence": "SOURCE PHOTO 2: reference: Milo master profile sheet: front, full figure",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "This version of Milo is a strong match for the approved master profile, with all major proportions, hair, and outfit details correct. The new eyeball implementation is successful, but there is a minor visible gap or shadow at the lower eyelid/eyeball join in some views. This is a small cosmetic issue and does not affect the overall readiness for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "RENDER 12 (detail: forehead and hairline, close)",
+    "part": "Eye rims around the new eyeballs, both eyes",
+    "problem": "The carved openings do not seal cleanly against the eyeballs. There is a thick black crescent gap around the outer and upper edge of his left eye (viewer's right) and a grey-white sliver showing below and beside his right eye (viewer's left). The lid edges look ragged and uneven rather than a clean lid line, so the eyes read as sitting in holes.",
+    "evidence": "SOURCE PHOTO 2 (front, full figure)"
+   },
+   {
+    "by": "Claude",
+    "view": "RENDER 3 (front, as painted) and RENDER 10 (detail: face, front, close)",
+    "part": "Eye surround",
+    "problem": "Speckled grey and white fringes ring both eyeballs, most visible at the lower inner corners. The two eyes are framed differently from each other, so the face looks unfinished at game camera distance.",
+    "evidence": "SOURCE PHOTO 1 (Front 0)"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 10, RENDER 12",
+    "part": "Right eye (viewer's left) / upper eyelid",
+    "problem": "Severe mesh gap and clipping artifact along the upper eyelid margin, exposing an irregular black void above the eyeball sclera where the carved socket does not cleanly meet the eyeball.",
+    "evidence": "SOURCE PHOTO 1 (Front 0 view) and SOURCE PHOTO 2"
+   }
+  ],
+  "reasons": []
+ },
+ "release": false,
+ "pictures": [
+  "three quarter, as painted",
+  "three quarter, neutral white, shape check",
+  "front, as painted",
+  "front, neutral white, shape check",
+  "side left, as painted",
+  "side left, neutral white, shape check",
+  "rear, as painted",
+  "rear, neutral white, shape check",
+  "detail: Run move, mid stride (rig check: face, shoulders, elbows)",
+  "detail: face, front, close",
+  "detail: face, three-quarter, close",
+  "detail: forehead and hairline, close (clump removed)"
+ ]
+}
