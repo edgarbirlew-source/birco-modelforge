@@ -1,0 +1,436 @@
+{
+ "schema": "modelforge.lifeucate.characters/1",
+ "source": "Drive Lifeucate > Master Character Reference Sheets (folder 1Sg6aTFw1YND_0_sCSIpsE-z08SmqzTcA)",
+ "height_rule": "sole to top of hair (or headwear), cm, read from each sheet's Height label; tolerance 5%",
+ "generator_views": [
+  "view_front_000",
+  "view_right_090",
+  "view_back_180",
+  "view_front_right_045"
+ ],
+ "recipe": {
+  "version": "rodin-character-gen2-v1",
+  "provider": "hyper3d/rodin",
+  "tier": "Gen-2",
+  "quality": "high",
+  "material": "PBR",
+  "mesh_mode": "Quad",
+  "format": "glb",
+  "tapose": true,
+  "note": "Milo v5 settings (host/gen.mjs rodinCharacterRecipe); wheelchair: tapose false"
+ },
+ "characters": [
+  {
+   "id": "milo",
+   "name": "Milo",
+   "height_cm": 128,
+   "seated": false,
+   "extra_parts": [],
+   "sheet": {
+    "drive_id": "1r40RmYnyTbKydzPcG907NDrWSiO5Szw7",
+    "file": "milo_master_profile.png",
+    "sha256": "e840b5a565a3937fd501b4d2e8ebd9d8ca9940ab3ce88f353d23e9832f254033"
+   },
+   "views": {
+    "hero": "ecc6da833e9fed9fb78acbfc530a734f3163b480d44eb05fa2eb345002e0817b",
+    "view_front_000": "c1e5c9d0d31c00df2abff2e06fac8adb248a76a9c36ed80aa5f4a5c8ef7cf908",
+    "view_front_right_045": "dcc257a414a9a98d9d6cecf934415dafcfc250ebd7eca5f3a7802648ac6dbe97",
+    "view_right_090": "603e46f7fdb2a791fe3cfca0705dbe7272ab712b5acc36ca7b4845f7c4cc262c",
+    "view_back_right_135": "fd165519b574a38dc2684dc630e5c64302f8394967d80212f2e03db35d5d0ab4",
+    "view_back_180": "ea9f3543c9e736d06050b69cb95968f7c79e9280d938975a4bde4597b7a30d60",
+    "view_back_left_225": "d9afc3aa0c162b16eef152391054d70ffcfd22869071e7d0ea5f85b6ffba4de1",
+    "view_left_270": "cdef778b568229db6f210f9b65ddd3714c75a8f22a21124d8b7325d5768427de",
+    "view_front_left_315": "89435c616574e89aca7fc29eaea15ef438ce4791c4665aa1f8cbad74e2b8e71b"
+   },
+   "status": "look approved (Rodin v5 job 20261214T210458Z-df4d72); fixes in the Milo thread"
+  },
+  {
+   "id": "chef",
+   "name": "Chef (Mustache Man)",
+   "height_cm": 175,
+   "seated": false,
+   "extra_parts": [
+    "mustache"
+   ],
+   "sheet": {
+    "drive_id": "1QjWYUVMKD1zGy4KeTw9QqJXSLjSiyVvx",
+    "file": "chef_master_profile.png",
+    "sha256": "a4ae612452d7bc8e15dfd789a3d489e51913ef0d9fc254cc1f808d7c01b69182"
+   },
+   "views": {
+    "hero": "c6dcfa7ac0ccfa7972255364b0871b9b934935b545e8d59766685b89e0ed8af1",
+    "view_front_000": "121ea8e6e136455b74ade3c9f33cb9291189f590c5c33370961529fd174fcb77",
+    "view_front_right_045": "17a4916ac9c43526bc50d2137f9f1fdb2c3bfdadbfbec0c00178af970ad94cb9",
+    "view_right_090": "f7d658f6458033e526a2fac734de193b17a8d4d43f1162fce8031064c0599aff",
+    "view_back_right_135": "3e243c989c915084c3ada490a13269b4e9e3849af5ef9837c49407dfcbe15544",
+    "view_back_180": "d1d88336a8d01a0f5ee2958a03580febf0351ce7aa92cf65abdc42400d11125c",
+    "view_back_left_225": "f83453e524cc52f9a24904991e0f51cd6749e8e289386457a9508c9379aa8137",
+    "view_left_270": "8967a7d48e02c2743edbd9442899598a6dfb32f198067051976f23a50354f1a6",
+    "view_front_left_315": "25c6c51b800dcfb64cd4bc1709781f05e4c8c398ecd4d5579c3157b8751b712c"
+   },
+   "status": "kit build v3 failing review; no Rodin build"
+  },
+  {
+   "id": "curly",
+   "name": "Curly-Hair Girl",
+   "height_cm": 145,
+   "seated": false,
+   "extra_parts": [
+    "hearing_aid"
+   ],
+   "sheet": {
+    "drive_id": "1fALPGOiS3W3m367x4bO4hCIqKaaOihd0",
+    "file": "curly_master_profile.png",
+    "sha256": "9a8926946ccd898c4b9495cd397e54d75802a3c7be5ede901fdfee4d176aeaff"
+   },
+   "views": {
+    "hero": "b707a1c49fc1b4fdd33c6f3d25cc109fabec2096ab35259eda454fb2fb81f712",
+    "view_front_000": "e0c5613a057a0a3e5d0ba2161c2344830d5190ff1a5bd8abda8f5b143c4e9f3d",
+    "view_front_right_045": "ae7154f66f2a8609620e66e0b8509f717c720dbb7efb64966f7c31fbd1b872ea",
+    "view_right_090": "87947f54c788354fbb8daa1bc176013d060c9dac9a1671ffb8f7a917fcc23f5c",
+    "view_back_right_135": "67d3ca47ebff700148f3dd5fc8eee66fc5108f37be16bd521a35b914a7c18b1a",
+    "view_back_180": "6c9172ebddb9db2db158e4fb93ed9db1a8e1247560c2ff98aa19a6aba8a900f9",
+    "view_back_left_225": "fbfaaab4451b2c8125f49f5cf400325015e793a215b86f2f279cd3153416d334",
+    "view_left_270": "1267692ad247e3b2dbe585e30c0f841ff960bc0755a0c704bea3e42cbe2d5e7a",
+    "view_front_left_315": "f914af9918fa4637dbc64afd442bdfe866e8e57e67e2b5fb3b6abda8e3d00836"
+   },
+   "status": "Uploads tries stopped at intake (#743)"
+  },
+  {
+   "id": "bald",
+   "name": "Bald Girl",
+   "height_cm": 132,
+   "seated": false,
+   "extra_parts": [
+    "hearing_aids"
+   ],
+   "sheet": {
+    "drive_id": "1pqh4IQOyhvm1RhVPm9wW-UjDg85H5X9K",
+    "file": "bald_master_profile.png",
+    "sha256": "3e2093868856b4b812e4dfea873d3e369ed9cee40c21a03120232a54689aceef"
+   },
+   "views": {
+    "hero": "62a8a26aa087174744bd175af3834ddb0cfa2ed4f01c78748060d9b2aad116e4",
+    "view_front_000": "1a7bebd0798fce9ec755249de512670494dbdd5d444178210d3c77d8c7aa1076",
+    "view_front_right_045": "22dd6a24515582fb48f7c3fd4146421f242b3b74505c105d0733133256dd61d4",
+    "view_right_090": "778e5df6ab9b4e2a4ea1d56c4dc83d45ef90aba2412c42e949dd8d1f18f2ca21",
+    "view_back_right_135": "a6dcc7482f0f245637aba2d486e62281e0c1261cea5c978b4cec667c92adc0d5",
+    "view_back_180": "3d22d5815f5fc11398c9da0b2167e67e90127e1afd7052f18e3e2f07bd24b037",
+    "view_back_left_225": "ba2086dd4b0bfaa87fdcbd8dc6c588dc54b5e9e38b1b65830f8f0664b29349bf",
+    "view_left_270": "867a29b3a2862a5631a8491e7730f07e382bf67c41c589f7155076caec344307",
+    "view_front_left_315": "250f9fb54c6a006a3881e5480f7e16646735fc4f5b20219807915d9ffe30c7ee"
+   },
+   "status": "not started"
+  },
+  {
+   "id": "braids",
+   "name": "Braids Girl",
+   "height_cm": 140,
+   "seated": false,
+   "extra_parts": [
+    "earrings"
+   ],
+   "sheet": {
+    "drive_id": "1LIoDzpdVHVKYySNw3j9oCZL2gX5BSfBM",
+    "file": "braids_master_profile.png",
+    "sha256": "6037867469491c1636ca0943b8ab623b5f79e610c0d02c155935f9275fc9e091"
+   },
+   "views": {
+    "hero": "f8e0d22060a93cbd9acc38bdbfa4d65dc1d93f4350d2d78087e564828cd0e189",
+    "view_front_000": "de65e889a5a7b89cf58fc91145c17829075a6489a3a4b78c481b410e7f690b3c",
+    "view_front_right_045": "6899a8ebde6dd95abd84e91ac5354ac9d23825b8a127bb8a64ed3cf7e2652e11",
+    "view_right_090": "1e11d57143dd283c7589484938048c316d5047fc89a8b568c197f278c15c2da0",
+    "view_back_right_135": "51d721067362351684e82e12651c6a95233d00fc9f726da42a5e3e6a35ec6ff7",
+    "view_back_180": "8b7a666755aa5a3aef8cf50e81b1eb2b1f04b929589cf730e200e1e98a6a548e",
+    "view_back_left_225": "6ec1544c36dd2403f9875021e648039562b72bf6efdd15af0999290cf38166a8",
+    "view_left_270": "4523e96c3a8ec30a1d8af8ec339e97dc8f4c4672929daecb0d69ccfc234af540",
+    "view_front_left_315": "369ff7b61ddde1c5aa031305025843539c18070a9fdf3d943ab2b2ae7a908d29"
+   },
+   "status": "not started"
+  },
+  {
+   "id": "hijab",
+   "name": "Hijab Girl",
+   "height_cm": 138,
+   "seated": false,
+   "extra_parts": [
+    "hijab"
+   ],
+   "sheet": {
+    "drive_id": "1ThEehvYlT_MOYEEvAsNvj7fIUXThvkuc",
+    "file": "hijab_master_profile.png",
+    "sha256": "3474599d3c371ea56d624625e4b1e6471ae75c90613b6c6af879769fb6061e7f"
+   },
+   "views": {
+    "hero": "8e280ac36f288b78cee908dec906fee2592a34a376da62e0878897d836426c72",
+    "view_front_000": "c03cb6f3f54c98ff2701867f6ee14da2595848143d2f9d5943836a6f855c82cd",
+    "view_front_right_045": "a4bfd59c2bf1cc66a59e9aaad84062d3b5681793e310666f2db26d64f197854b",
+    "view_right_090": "9defe0d3bc30adb14ec7a4253d7c89ecfa0156c9efd2fcc98dc89b9218e24e9f",
+    "view_back_right_135": "df0e5e0ac5ef917e6e659ee64ea718db32b2f6bb7bb96b94adf6d83bee77cb4b",
+    "view_back_180": "43cbc8b4ba92afdf76743ce9ba251a3ac6d90a800258b1d785413fcbdbaa11c9",
+    "view_back_left_225": "d02eccf9eb704671194cda71fefa99a3618ea25e27e8f3e7880366aede79c22c",
+    "view_left_270": "6af6f1407f17129fbd2bf8d664817ea17a3024efd4b7ab9af94d2f45aa3e690d",
+    "view_front_left_315": "e5a85c55a5f09b06ac85f962422175cc4322483141118407314b46df35735d76"
+   },
+   "status": "not started"
+  },
+  {
+   "id": "turban",
+   "name": "Turban Boy",
+   "height_cm": 150,
+   "seated": false,
+   "extra_parts": [
+    "turban",
+    "leg_prosthesis"
+   ],
+   "sheet": {
+    "drive_id": "1zJHE0s4uXu_5oBUZzcqXV5eD7BkAEW1b",
+    "file": "turban_master_profile.png",
+    "sha256": "ff2c0c9c9db6a905b7f003fdfe0ee0456c53159f1840742662bfbf22dc8f0789"
+   },
+   "views": {
+    "hero": "9cc88c18adf2c735c0ef55636bdde5a2c3cb4397487f1e83ddcd55a36251b936",
+    "view_front_000": "374a6aaefc69172dff2fc8d0f12ec22e9253111d8454760bdf298d3729c445a6",
+    "view_front_right_045": "4470e066ddac9d9294a642875a628dd8c91ee784b2d3619b8a372e6fad899f83",
+    "view_right_090": "909dc53045d506d9bc1623a6d2b6e1aa22d9423a56a9520009caf556e30b8f1c",
+    "view_back_right_135": "33db668ffd2a337bea951e90a87b95826204ec7e22c0256018df48f0af86a79b",
+    "view_back_180": "a9db29eab74c6d69e36d2859b41a18f02b65a0295801ebb19c1e274dc7b920ab",
+    "view_back_left_225": "7c245bdfa49efd58158da7007821839110056158480be3da4be693e52da23ba3",
+    "view_left_270": "60b06b1dcc3a364734305359debfd36c32d5c3dd3626f943f4e5b2e31f0a9f01",
+    "view_front_left_315": "a43b6e372001a825263c21a66d2b1f77b6898417d29450b08369fef733808529"
+   },
+   "status": "not started"
+  },
+  {
+   "id": "varsity",
+   "name": "Varsity Boy",
+   "height_cm": 150,
+   "seated": false,
+   "extra_parts": [
+    "headphones"
+   ],
+   "sheet": {
+    "drive_id": "1sdqy8CwV6bq2rCmUrtt4c0D97JxMN0Ly",
+    "file": "varsity_master_profile.png",
+    "sha256": "34ed4d8bcff0106d171f4da4d8cc09c644a1e861e0ddfd99f85de26d0223c006"
+   },
+   "views": {
+    "hero": "c1788b4f3250856de1453952c97fd005526a3bb24b8791ea2ae57b0fafdef3c8",
+    "view_front_000": "9da0d742e8782ebf3ee6a83106b562f2a2b242dad25a3f47e11e0cac00f23b8f",
+    "view_front_right_045": "d18af31d531d8665c9f01569f4190661660db7859f78773f66d56c55741252ad",
+    "view_right_090": "4e768c17dacdf93397ad2365ac1365d6837d5a474aef56d2846051633841797b",
+    "view_back_right_135": "caeca9ccc66fed6895e67f23ab7a32b5e5cba722415251eb1f082787b8447473",
+    "view_back_180": "60471873297ffb1d3d8a92460ce1b8b262f31e43499e1bc1d29e8414552a7468",
+    "view_back_left_225": "cbbc224e70fd8a74ce174dd58475e911dcf4db85d78d8a9b31609baf661d16ae",
+    "view_left_270": "37bc260678b0b98627c132997f6d43be9f9b0ddc5e45164b19e2db15e6fbc19b",
+    "view_front_left_315": "b652490306cb182edcb11729d45c719233ff3be661cabc38d9fc0d3aff130a81"
+   },
+   "status": "not started"
+  },
+  {
+   "id": "wheelchair",
+   "name": "Wheelchair Boy",
+   "height_cm": 95,
+   "seated": true,
+   "extra_parts": [
+    "glasses",
+    "wheelchair"
+   ],
+   "sheet": {
+    "drive_id": "101Se3gVlgPJkB1M3OPkmm9w6tCagsUZP",
+    "file": "wheelchair_master_profile.png",
+    "sha256": "5ed16570a958fd466326cbfb7de11e80d858ac0eb3048289bc7fba52255c7e06"
+   },
+   "views": {
+    "hero": "ac3302c3da4253cd7f251196ff1324cca78dfa5bb10ae11dd71b1f62b2bb3dd5",
+    "view_front_000": "958b66c6b3858236216657dc45c8b55bbf6c13de1baa7e54fb5526127fd508a4",
+    "view_front_right_045": "6b3be4fe3b192202b78263bbf6570a5f539c719e6ed67f86f9f7f9ef4b9a86d1",
+    "view_right_090": "3299660eccf9ca1e51435395d296cf6d37191138cd31da7e42bd26c648152b63",
+    "view_back_right_135": "6d566b7baad232c1668b862ee9ab9fb7e70529dc874c3e5da06a2be202b2a293",
+    "view_back_180": "f6084f9f2f8d7efde80dcd529d1bf733d494ac17a96bedd280560ca396412dfb",
+    "view_back_left_225": "9d8ee5fd2ee68bb29b46fc1e2b88218d7a791abd6c66b98e151b041ac321dbdc",
+    "view_left_270": "a498f7e49429587c416c9e015857b55bc5c793897060c42b9e00bd7e1479f3ca",
+    "view_front_left_315": "a61ff02619e23b96cea355d13d9b59f40b91ef7405d1396acfb70639b042e51f"
+   },
+   "status": "not started; height is seated, top of hair to floor"
+  },
+  {
+   "id": "builder",
+   "name": "Builder",
+   "height_cm": 168,
+   "seated": false,
+   "extra_parts": [
+    "earrings"
+   ],
+   "sheet": {
+    "drive_id": "1YuDu7wZiqa2zmlpCZKdw5CPhygtokLe_",
+    "file": "builder_master_profile.png",
+    "sha256": "38e31a55c006f912ab65e7f51bad0a809efdb3d63c469955f7697b480a4693e3"
+   },
+   "views": {
+    "hero": "d3b17c98a9b1108e99a5894e02992743fdbc7029ccb9852c96eaaa3f05b0916b",
+    "view_front_000": "3230c18ccb0a7a9425f2c5c96d858035f00b697bd452e8cdcf0c1cadc6892967",
+    "view_front_right_045": "6dcefd0d34d0f42a490364a8da2290dbefebc671c13f52088ff98f43e3fcf2c4",
+    "view_right_090": "dcb06de08606ad753a5a040dff94495dd480ba8edf4f5dd22952fc7456fae872",
+    "view_back_right_135": "53040a7c08460307428d09e08b24b4af9b95c6bf5c87bf22f10c909e848d65ff",
+    "view_back_180": "8c7c234ae08ddb85e64b84cfcdb111f15a316e4464f5efb23f092d58ed457783",
+    "view_back_left_225": "bd680554c26bac831fbebb22281c775626bda3b3779c58cb74c0d9607b096dd0",
+    "view_left_270": "e560468ae6de24528649c7117d600c4c85f6ea780c8e04aea55c6b3974d9815a",
+    "view_front_left_315": "9e97c300f5514e46a19cddbac1d44243b5bdb19ce5d9de6f9c86e1215edb39fe"
+   },
+   "status": "not started"
+  },
+  {
+   "id": "nurse",
+   "name": "Nurse",
+   "height_cm": 165,
+   "seated": false,
+   "extra_parts": [],
+   "sheet": {
+    "drive_id": "1Ue-HCdq3p8t9qN56oIlSK4SN3-4NHlEi",
+    "file": "nurse_master_profile.png",
+    "sha256": "f0d754dfc56226d00b830c8fe7032297c8433c74f02be7eff4c7a3fd495a9866"
+   },
+   "views": {
+    "hero": "572dc0c492a1021c82634e8fa68c22b4fb656a24eb64654c5d607d17ff809336",
+    "view_front_000": "07dfb7c0fc84385300ae9531b36a73c365d32bb6098c040c4f81b99593ae0251",
+    "view_front_right_045": "3f1deb56be7bb1138f2e28a2cc93bb96ff71860a3a3dfe9aac1d18e72244826f",
+    "view_right_090": "69214053a2a47b31af57c2c9c78b98acdbbdc8edac5130524a29f3db911ecbbb",
+    "view_back_right_135": "f1ff4f4a373a8aa3e030fe457be870d24b0784a19a3796778a85b4c79c4a9819",
+    "view_back_180": "29d39f73844f5e0ac473f50dcc11d9b188da176cd53a566a105cc9290f4ede8c",
+    "view_back_left_225": "25c8f971c5b0fe101a6168f8dd9525d6c6a83c662c61dc95c0af08f307917e88",
+    "view_left_270": "e9bebf83870acfb88727e384af131967650a5a96265bac1a178164f0165ad71e",
+    "view_front_left_315": "aafb58c91d6189a7988287b86b30492cf45fadf332b91937f3d47a95b65bfb36"
+   },
+   "status": "not started; proposed pilot"
+  },
+  {
+   "id": "teacher",
+   "name": "Teacher",
+   "height_cm": 166,
+   "seated": false,
+   "extra_parts": [
+    "glasses",
+    "earrings"
+   ],
+   "sheet": {
+    "drive_id": "1QM5EjI3LqYG6O13QaoZwDiuDqSb44s_L",
+    "file": "teacher_master_profile.png",
+    "sha256": "bce6f1261dc9b9d9fe12e21991b0040129ac27f332cceb791d1cf20c4f5c55a9"
+   },
+   "views": {
+    "hero": "9c6e89eec7ffa87d364703d381d6dea5ba8324ff37ee4557d021302797e482c2",
+    "view_front_000": "61dd85e6eb6c099f9359a2e4002345b876131f191fe1253038c43b1d4964042e",
+    "view_front_right_045": "c135ace73073a4c3802ba02dbf0966e1085a1b5af152faed466aae2b6c6cfedb",
+    "view_right_090": "16620580f6b033107971d9471ba226f05c037cbb2bdb8561e287e43a8b748a16",
+    "view_back_right_135": "5eb9a11e4ec7376d8f61e30e35fedd934344e8bf831717ee9ab6a380c75bd2f2",
+    "view_back_180": "328fb21b4aedd3ce5011ec23053aaef46c53936aede1c0c335adacf4a08dad38",
+    "view_back_left_225": "77b4f3fe3d4f0f1e4d215b0e8c30d0449a8f33ecb0dc36379e9ba2978e78ab67",
+    "view_left_270": "a92aec8922727e8ee4c22862af7352a8a043fe0294d0a87bc4e6668fe8c61134",
+    "view_front_left_315": "694f2ba2b6e4184698bece2ebe73919f24a79c5066301ea74278c71907f3fe29"
+   },
+   "status": "not started"
+  },
+  {
+   "id": "grandmother",
+   "name": "Grandmother",
+   "height_cm": 158,
+   "seated": false,
+   "extra_parts": [
+    "glasses",
+    "cane"
+   ],
+   "sheet": {
+    "drive_id": "1aLCkKm5zu_3lP0lRMI2FwH--mHRX9HmA",
+    "file": "grandmother_master_profile.png",
+    "sha256": "e7f14927e444b401a4f3c1abe15eb86eb54e6174d6c70648c182827aa11fc977"
+   },
+   "views": {
+    "hero": "9176a0965d673d171dab2f6d7f07462cde02c8cec0359c4e0e44aa66baf253ea",
+    "view_front_000": "3a393a985acca55a00284dba7bbe6a435955a6feadaaa961dd579385afa8074e",
+    "view_front_right_045": "4fb1c7cfaded50579156a7248e0de80bfa0b3a81239c77ac8d163040b915b877",
+    "view_right_090": "882a87ee395cad7b30d856352576fd01268375d3b7150d8264cd3ed3dd49fc2b",
+    "view_back_right_135": "418367c5ae98cf098fb306673318e4c36e07c132d7a4bd26f9c58067ce061e99",
+    "view_back_180": "93e66dcbcceeee9f0198d877729b9089fb17ceb5f0789ae2264c02a3586f6b58",
+    "view_back_left_225": "3f9f4fde91fed2f729e5d26e9caa7a2fb292200aa447c056aed5a94e840dc164",
+    "view_left_270": "a85b32a5871db67c84fdbc5673688a698408bb542ada040dde944f45921f6869",
+    "view_front_left_315": "9917227abbddee6e089fd2d68cf1ac798eac8c60a7a90910278cc36cda56c68a"
+   },
+   "status": "not started"
+  },
+  {
+   "id": "mechanic",
+   "name": "Mechanic",
+   "height_cm": 178,
+   "seated": false,
+   "extra_parts": [],
+   "sheet": {
+    "drive_id": "1bE-4VpGpy0egRdRyfgMT1GqaJ573V64X",
+    "file": "mechanic_master_profile.png",
+    "sha256": "97809ccdc7df7c289b1a811e15240e145b6ec094fe0074cae444c0c009d91cf8"
+   },
+   "views": {
+    "hero": "6c45298576433524419a3b25c35b0dd72d319d922545f80a72664906ef291c90",
+    "view_front_000": "4b96d20020131614a3a826731f6bdb95f16c2631c18be7ee949f52321d243924",
+    "view_front_right_045": "2635fcdb330d9eba037af46d1e2f9198cd4c34ea7eb329bbb9bf851d3317a3ae",
+    "view_right_090": "36e7f630771b46d8040eb354110f07a81a2f6c2e7c4b9bdd0374943d8c12eee5",
+    "view_back_right_135": "a5e375d4cc9127b159f7a55000561240ddb6a4ca11b1f075c4ff4ae846590a1c",
+    "view_back_180": "004b7a8ad7df203456f443c950b07e6bd3fd1feadd6c0a9eebb4b2e405cd4654",
+    "view_back_left_225": "d51939baf304ec84029d7efbba47cc8eac27218a21b7849fa9aa3dd418a2779b",
+    "view_left_270": "8d8e3cf3d223503b15777129bd9bdc601420ff1251daf4bb72ed19e0f56755e8",
+    "view_front_left_315": "569e7397700ccc0847880a76a0ee301995968979f34ab2105cab56f5f0b1c699"
+   },
+   "status": "not started"
+  },
+  {
+   "id": "farmer",
+   "name": "Farmer",
+   "height_cm": 180,
+   "seated": false,
+   "extra_parts": [],
+   "sheet": {
+    "drive_id": "1HxqnZQreQOKKa8ULLB8wfwXY4HGBc7O2",
+    "file": "farmer_master_profile.png",
+    "sha256": "0d8655afe724d6274e35735818f96acb451c99dcbba230f3d40fe48480a6abc8"
+   },
+   "views": {
+    "hero": "15bda8f102921ff4fb9400e0aff3bdfb863947b7ae4444a24ff381f61c76b763",
+    "view_front_000": "828fedd9a46cfe37dcc791291c6ee8a0dc3eafc86d75a61b5dd86f484feff580",
+    "view_front_right_045": "c399c0f6dc39f1f9dfcb0984700bad1d70e1c3910bc004aba4a3d92002cdcd45",
+    "view_right_090": "70a13709809c2f8d310e0ffd28c3e14fe7d9594e4c21b4fc9a98e56c6cf4c656",
+    "view_back_right_135": "7f9b96daa74d0ffa3e5e0721ab12604974e50755c562a9b16479cf71b252a24b",
+    "view_back_180": "64d7f0eedf2aba817106e5d1dce4ffbe11ab7165a0d91675eb2bc35b2d8ab6d8",
+    "view_back_left_225": "21b67e831267a826c1335f11f7169b1bc8f4b48946c1dfd2d2609c9a8c6537bb",
+    "view_left_270": "375db3190ddf216753b3804b71c234a987ee22d8fe4b470225d9c6564f21bec5",
+    "view_front_left_315": "e455e5be269734f8695731f6779b1e0c15a9cbbf1da226df7310c486a4a397ed"
+   },
+   "status": "not started; beard stays on the head"
+  },
+  {
+   "id": "suit",
+   "name": "Suit Man",
+   "height_cm": 182,
+   "seated": false,
+   "extra_parts": [
+    "glasses"
+   ],
+   "sheet": {
+    "drive_id": "1ftnvTEdIlAk_xdpFBCZJyA4w2HQXpeIf",
+    "file": "suit_master_profile.png",
+    "sha256": "39742f99d85044c0eeb4f5134fb8e135621f081dd230f4a8e0eeea30593f8d3e"
+   },
+   "views": {
+    "hero": "7f75de4e547e3d07d25dfb3c1f4a7eec8ec7fe53e30370ee9da022ab41e0c36c",
+    "view_front_000": "3e6c1d05545f6ade1715aa9244b2785a3efdfcc2f4d6b4b5cd009a750757b8b7",
+    "view_front_right_045": "923a25a2272d023477d933278d78f9c3588fae6ab012789489621fd0f7c684a9",
+    "view_right_090": "24bbaae31f92fa851211767918f03c7c133e36c39b4294f4c42069735c077239",
+    "view_back_right_135": "45fd6d759c7d5b9162a56ee7281e53f8b4a12fa83122d46d1b97da987c2ef2b2",
+    "view_back_180": "5e61e7cd7963bc69157ddcc7465e2b3cd9eb7ac3e060b824ee0f397d453bd442",
+    "view_back_left_225": "950c4e6a43205b6b22a9bf0d6c16fcd2512dfd8483410bb9049c6367c0d5bda4",
+    "view_left_270": "f2109eab3ebe5b2ae0cc687160890a499c45ca3f95d5000a1e0693820d0363ca",
+    "view_front_left_315": "3489d76cb783650ab591eb89e7b37233cf6fabcc17f0c6b7fccd0afc60aa1200"
+   },
+   "status": "not started"
+  }
+ ]
+}
