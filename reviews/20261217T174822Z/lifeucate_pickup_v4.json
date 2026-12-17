@@ -1,0 +1,329 @@
+{
+ "id": "lifeucate_pickup_v4",
+ "title": "Lifeucate town / Pickup truck v4, rebuilt from separate parts",
+ "at": "2026-12-17T17:49:16.355Z",
+ "sha256": "7eecb7736f0bb1bee3c9de267e74f64f5d6c84807e0e868fe9771de0f78504e2",
+ "inputs": {
+  "sources": [
+   "SOURCE PHOTO 1: reference: Approved pickup truck drawing (front, three-quarter, side, back)"
+  ],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: three quarter, neutral white, shape check",
+   "RENDER 3: front, as painted",
+   "RENDER 4: front, neutral white, shape check",
+   "RENDER 5: side left, as painted",
+   "RENDER 6: side left, neutral white, shape check",
+   "RENDER 7: rear, as painted",
+   "RENDER 8: rear, neutral white, shape check"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A blocky single-colour red crew-cab pickup that matches the drawing's overall layout, but misses the blue-and-beige two-tone, the fender flares and door details, and is covered in flickering black speckles.",
+   "problems": [
+    {
+     "view": "All renders (1, 3, 5, 7)",
+     "part": "Body colour scheme",
+     "problem": "Body, bumpers, rockers and bed are all one red. The brief says the body is blue with separate beige bumpers, flares and rocker panels, and the drawing shows that two-tone, so the separate colour parts did not come through.",
+     "evidence": "Source photo 1 (all four views)",
+     "severity": "major"
+    },
+    {
+     "view": "Renders 3, 4, 7, 8 (front and rear); renders 5, 6 (side, bed panel)",
+     "part": "Glass, grille, headlights, bumpers, tailgate, bed side",
+     "problem": "Dense black and coloured speckle noise covers the surfaces, typical of overlapping coplanar faces (z-fighting) or inverted normals. It will flicker in game and makes glass and lamps read as noise.",
+     "evidence": "Source photo 1 (clean flat surfaces in all views)",
+     "severity": "major"
+    },
+    {
+     "view": "Renders 5, 6 (side) and 1, 2 (three-quarter)",
+     "part": "Front and rear fender flares",
+     "problem": "There are no raised wheel-arch flares. The arches are plain cut-outs in the body, whereas the drawing has pronounced beige flares over both axles.",
+     "evidence": "Source photo 1 (side and three-quarter views)",
+     "severity": "major"
+    },
+    {
+     "view": "Renders 1, 2, 5, 6",
+     "part": "Cab doors",
+     "problem": "There are no door panel lines, B-pillar shut lines or door handles. The drawing clearly shows a four-door cab with handles on each door.",
+     "evidence": "Source photo 1 (side and three-quarter views)",
+     "severity": "major"
+    },
+    {
+     "view": "Renders 1, 2",
+     "part": "Bed front corners",
+     "problem": "Tall post-like blocks stick up above the bed rail at the front corners of the bed. The drawing has a flat, continuous bed rail.",
+     "evidence": "Source photo 1 (three-quarter and side views)",
+     "severity": "minor"
+    },
+    {
+     "view": "Renders 5, 6",
+     "part": "Rocker panel",
+     "problem": "The rocker is a separate flat slab that stops short at each arch and does not wrap into the flares the way the beige lower trim does on the drawing.",
+     "evidence": "Source photo 1 (side view)",
+     "severity": "minor"
+    },
+    {
+     "view": "Renders 1, 5",
+     "part": "Wheels and tyres",
+     "problem": "Tyres are smooth, with no tread blocks, and the hubs are plain flat grey discs. The drawing shows chunky off-road tread and dished steel wheels.",
+     "evidence": "Source photo 1 (three-quarter and side views)",
+     "severity": "minor"
+    },
+    {
+     "view": "Renders 3, 4",
+     "part": "Front fascia and hood",
+     "problem": "The nose is a puffy, rounded box with a high, bulging hood edge. The drawing has a flatter, crisper hood and a separate bumper below the grille.",
+     "evidence": "Source photo 1 (front view)",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The truck's overall layout follows the drawing, but it renders all red instead of the blue body with beige bumpers, flares and rockers described in the brief. Heavy speckle noise across the glass, lights and panels points to overlapping or flipped faces. Fender flares and the four-door details are also missing, so this version needs fixing before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A crude, blocky toy pickup truck loosely based on the source concept.",
+   "problems": [
+    {
+     "view": "three quarter and front views (renders 1, 2, 3, 4)",
+     "part": "front bumper and grille",
+     "problem": "Front bumper is a blunt, oversized rectangular box lacking the rounded profile and styled lower intake cutouts of the reference. The grille is undersized, blocky, and inset rather than smoothly integrated into the fascia.",
+     "evidence": "SOURCE PHOTO 1 (front and three-quarter views)",
+     "severity": "major"
+    },
+    {
+     "view": "side and three quarter views (renders 1, 2, 5, 6)",
+     "part": "wheel arches and fender flares",
+     "problem": "The model completely lacks the distinct contoured fender flares around the front and rear wheel arches seen in the reference; instead, it features flat cutouts and an inaccurate, slab-like lower rocker sill.",
+     "evidence": "SOURCE PHOTO 1 (side and three-quarter views)",
+     "severity": "major"
+    },
+    {
+     "view": "side views (renders 1, 2, 5, 6)",
+     "part": "door handles",
+     "problem": "Exterior door handles on both the main cabin doors and rear extended cab access are completely missing from the model.",
+     "evidence": "SOURCE PHOTO 1 (side and three-quarter views)",
+     "severity": "major"
+    },
+    {
+     "view": "rear and three quarter views (renders 1, 2, 7, 8, 9)",
+     "part": "cargo bed and rear bumper",
+     "problem": "The truck bed interior has odd cylindrical corner support posts not present in the design. The rear bumper is an un-sculpted rectangular block missing the central step/recess and profile from the drawing.",
+     "evidence": "SOURCE PHOTO 1 (rear and three-quarter views)",
+     "severity": "major"
+    },
+    {
+     "view": "all views (renders 1-9)",
+     "part": "side mirrors",
+     "problem": "Side mirrors are primitive rectangular boxes mounted on thin, right-angled stems rather than the sculpted, aerodynamic mirror assemblies shown in the reference sheet.",
+     "evidence": "SOURCE PHOTO 1 (all views)",
+     "severity": "minor"
+    },
+    {
+     "view": "side views (renders 5, 6)",
+     "part": "cab side windows",
+     "problem": "The rear quarter window is shaped as a rounded square instead of the trapezoidal silhouette that follows the cab rear pillar rake in the concept art.",
+     "evidence": "SOURCE PHOTO 1 (side view)",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model departs drastically from the approved reference sheet in geometry and styling. Proportions are blocky and toy-like, key features such as fender flares and door handles are missing, and bumpers and grilles are crude rectangular extrusions rather than correctly shaped surfaces."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "It reads as a simple cartoon pickup truck, but the model has major proportion and detail mismatches compared to the approved reference drawing.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "Cabin and roof",
+     "problem": "Cab is too short front-to-back and too tall, making the roof much higher and more boxy than the reference.",
+     "evidence": "SOURCE PHOTO 1: reference (side and three-quarter)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 2: three quarter, neutral white, shape check",
+     "part": "Truck bed",
+     "problem": "Bed is too short and too tall, not matching the long, lower bed in the reference drawing.",
+     "evidence": "SOURCE PHOTO 1: reference (side and three-quarter)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 5: side left, as painted",
+     "part": "Wheel arches",
+     "problem": "Wheel arches are too small and too close to the wheels, lacking the exaggerated clearance and roundness of the reference.",
+     "evidence": "SOURCE PHOTO 1: reference (side)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 5: side left, as painted",
+     "part": "Front bumper and grille",
+     "problem": "Front bumper and grille are too tall and not as wide as in the reference, losing the cartoon proportions.",
+     "evidence": "SOURCE PHOTO 1: reference (front and three-quarter)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 7: rear, as painted",
+     "part": "Tailgate and rear lights",
+     "problem": "Tailgate is too tall and rear lights are too thin and tall, not matching the wide, short lights and tailgate in the reference.",
+     "evidence": "SOURCE PHOTO 1: reference (rear)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3: front, as painted",
+     "part": "Headlights and indicators",
+     "problem": "Headlights and indicators are too small and not as square or prominent as in the reference drawing.",
+     "evidence": "SOURCE PHOTO 1: reference (front)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 6: side left, neutral white, shape check",
+     "part": "Window shapes",
+     "problem": "Side windows are too small and not as tall or rounded as in the reference, making the cab look cramped.",
+     "evidence": "SOURCE PHOTO 1: reference (side)",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [],
+   "summary": "This model is cleanly built and reads as a cartoon pickup, but the proportions and details do not match the approved reference drawing. The cab, bed, wheel arches, lights, and windows all need to be reshaped to match the reference’s distinctive cartoon style. Please revise the overall proportions and key features before release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "All renders (1, 3, 5, 7)",
+    "part": "Body colour scheme",
+    "problem": "Body, bumpers, rockers and bed are all one red. The brief says the body is blue with separate beige bumpers, flares and rocker panels, and the drawing shows that two-tone, so the separate colour parts did not come through.",
+    "evidence": "Source photo 1 (all four views)"
+   },
+   {
+    "by": "Claude",
+    "view": "Renders 3, 4, 7, 8 (front and rear); renders 5, 6 (side, bed panel)",
+    "part": "Glass, grille, headlights, bumpers, tailgate, bed side",
+    "problem": "Dense black and coloured speckle noise covers the surfaces, typical of overlapping coplanar faces (z-fighting) or inverted normals. It will flicker in game and makes glass and lamps read as noise.",
+    "evidence": "Source photo 1 (clean flat surfaces in all views)"
+   },
+   {
+    "by": "Claude",
+    "view": "Renders 5, 6 (side) and 1, 2 (three-quarter)",
+    "part": "Front and rear fender flares",
+    "problem": "There are no raised wheel-arch flares. The arches are plain cut-outs in the body, whereas the drawing has pronounced beige flares over both axles.",
+    "evidence": "Source photo 1 (side and three-quarter views)"
+   },
+   {
+    "by": "Claude",
+    "view": "Renders 1, 2, 5, 6",
+    "part": "Cab doors",
+    "problem": "There are no door panel lines, B-pillar shut lines or door handles. The drawing clearly shows a four-door cab with handles on each door.",
+    "evidence": "Source photo 1 (side and three-quarter views)"
+   },
+   {
+    "by": "Gemini",
+    "view": "three quarter and front views (renders 1, 2, 3, 4)",
+    "part": "front bumper and grille",
+    "problem": "Front bumper is a blunt, oversized rectangular box lacking the rounded profile and styled lower intake cutouts of the reference. The grille is undersized, blocky, and inset rather than smoothly integrated into the fascia.",
+    "evidence": "SOURCE PHOTO 1 (front and three-quarter views)"
+   },
+   {
+    "by": "Gemini",
+    "view": "side and three quarter views (renders 1, 2, 5, 6)",
+    "part": "wheel arches and fender flares",
+    "problem": "The model completely lacks the distinct contoured fender flares around the front and rear wheel arches seen in the reference; instead, it features flat cutouts and an inaccurate, slab-like lower rocker sill.",
+    "evidence": "SOURCE PHOTO 1 (side and three-quarter views)"
+   },
+   {
+    "by": "Gemini",
+    "view": "side views (renders 1, 2, 5, 6)",
+    "part": "door handles",
+    "problem": "Exterior door handles on both the main cabin doors and rear extended cab access are completely missing from the model.",
+    "evidence": "SOURCE PHOTO 1 (side and three-quarter views)"
+   },
+   {
+    "by": "Gemini",
+    "view": "rear and three quarter views (renders 1, 2, 7, 8, 9)",
+    "part": "cargo bed and rear bumper",
+    "problem": "The truck bed interior has odd cylindrical corner support posts not present in the design. The rear bumper is an un-sculpted rectangular block missing the central step/recess and profile from the drawing.",
+    "evidence": "SOURCE PHOTO 1 (rear and three-quarter views)"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "Cabin and roof",
+    "problem": "Cab is too short front-to-back and too tall, making the roof much higher and more boxy than the reference.",
+    "evidence": "SOURCE PHOTO 1: reference (side and three-quarter)"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 2: three quarter, neutral white, shape check",
+    "part": "Truck bed",
+    "problem": "Bed is too short and too tall, not matching the long, lower bed in the reference drawing.",
+    "evidence": "SOURCE PHOTO 1: reference (side and three-quarter)"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 5: side left, as painted",
+    "part": "Wheel arches",
+    "problem": "Wheel arches are too small and too close to the wheels, lacking the exaggerated clearance and roundness of the reference.",
+    "evidence": "SOURCE PHOTO 1: reference (side)"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 5: side left, as painted",
+    "part": "Front bumper and grille",
+    "problem": "Front bumper and grille are too tall and not as wide as in the reference, losing the cartoon proportions.",
+    "evidence": "SOURCE PHOTO 1: reference (front and three-quarter)"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 7: rear, as painted",
+    "part": "Tailgate and rear lights",
+    "problem": "Tailgate is too tall and rear lights are too thin and tall, not matching the wide, short lights and tailgate in the reference.",
+    "evidence": "SOURCE PHOTO 1: reference (rear)"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 3: front, as painted",
+    "part": "Headlights and indicators",
+    "problem": "Headlights and indicators are too small and not as square or prominent as in the reference drawing.",
+    "evidence": "SOURCE PHOTO 1: reference (front)"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 6: side left, neutral white, shape check",
+    "part": "Window shapes",
+    "problem": "Side windows are too small and not as tall or rounded as in the reference, making the cab look cramped.",
+    "evidence": "SOURCE PHOTO 1: reference (side)"
+   }
+  ],
+  "reasons": []
+ },
+ "release": false,
+ "pictures": [
+  "three quarter, as painted",
+  "three quarter, neutral white, shape check",
+  "front, as painted",
+  "front, neutral white, shape check",
+  "side left, as painted",
+  "side left, neutral white, shape check",
+  "rear, as painted",
+  "rear, neutral white, shape check"
+ ]
+}
