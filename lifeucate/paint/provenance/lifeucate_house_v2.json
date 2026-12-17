@@ -1,0 +1,33 @@
+{
+ "id": "lifeucate_house_v2",
+ "made": "2026-12-17",
+ "base_commit": "0102a81 (origin/main)",
+ "method": "Same mesh and UVs as the approved v1; only the one texture is recoloured, brighter and more vivid, by lifeucate/paint/brighten.py (ModelForge owned code, CPU only, no paid tools, no Blender). Edgar asked on 2026-12-17 for all the buildings to be brighter.",
+ "source_model": {
+  "glb": "host/public/models/data/lifeucate_house_v1.glb",
+  "sha256": "3c956c09ac2792595f41cf8bbddc05819fbeb3fefa20f9a9f21b6dc752355359",
+  "approval": "shape approved by Edgar on 2026-12-17; he asked for brighter colours"
+ },
+ "builder": {
+  "brighten.py": "5e88be204a03b2ee4a2a1c842111a150c133715661766991fa90b82826d1906f"
+ },
+ "grade": {
+  "saturation": 1.6,
+  "lift": 2.3,
+  "white_balance": 0.35
+ },
+ "output": {
+  "glb": "host/public/models/data/lifeucate_house_v2.glb",
+  "sha256": "a6cd549bffffe05ac65de6907fb099fda6bf6fbde0476ebff22387cddfed73d8",
+  "bytes": 1840232,
+  "tris": 12906,
+  "size_m": [
+   10.34,
+   9.46,
+   11.9
+  ]
+ },
+ "rebuild": "python3 lifeucate/paint/brighten.py host/public/models/data/lifeucate_house_v1.glb <out.glb>",
+ "rollback": "lifeucate_house_v1 is kept unchanged",
+ "status": "for owner review only; not in library.json"
+}

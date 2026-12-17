@@ -1,0 +1,33 @@
+{
+ "id": "lifeucate_bank_v2",
+ "made": "2026-12-17",
+ "base_commit": "0102a81 (origin/main)",
+ "method": "Same mesh and UVs as the approved v1; only the one texture is recoloured, brighter and more vivid, by lifeucate/paint/brighten.py (ModelForge owned code, CPU only, no paid tools, no Blender). Edgar asked on 2026-12-17 for all the buildings to be brighter.",
+ "source_model": {
+  "glb": "host/public/models/data/lifeucate_bank_v1.glb",
+  "sha256": "2c10b1b640cc245f34d1e80087181576c94b65da653d69ab416ed0a5c4d3df8d",
+  "approval": "shape approved by Edgar on 2026-12-17; he asked for brighter colours"
+ },
+ "builder": {
+  "brighten.py": "5e88be204a03b2ee4a2a1c842111a150c133715661766991fa90b82826d1906f"
+ },
+ "grade": {
+  "saturation": 1.6,
+  "lift": 2.3,
+  "white_balance": 0.35
+ },
+ "output": {
+  "glb": "host/public/models/data/lifeucate_bank_v2.glb",
+  "sha256": "c974fa7643b97b4cb8185d5ecff298d1574423064e8ba27a7370c443ca71df14",
+  "bytes": 1831028,
+  "tris": 9198,
+  "size_m": [
+   8.8,
+   7.66,
+   9.35
+  ]
+ },
+ "rebuild": "python3 lifeucate/paint/brighten.py host/public/models/data/lifeucate_bank_v1.glb <out.glb>",
+ "rollback": "lifeucate_bank_v1 is kept unchanged",
+ "status": "for owner review only; not in library.json"
+}

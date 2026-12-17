@@ -1576,7 +1576,7 @@
     "img/milo_v5_speech_closeups.jpg"
    ],
    "closet": "closet/milo_v5_rigged.closet.json",
-   "summary": "Candidate (waiting for three-AI review round 2; round 1 was Claude 6, Gemini 10, OpenAI 10: cheek crease on jaw open, shards in the part-open mouth, m/b/p too faint, oo W-shaped, all fixed in this file). The approved milo_v5_face with speech mouth shapes added (Edgar, Dec 17, 'All of them' on the five additions): funnel, pucker, stretch, press and lower-lip roll, plus the 15 standard speech shapes (visemes) baked in as viseme_sil..viseme_U. In the Workbench Say box the typed words drive the mouth, jaw and brows in time with the voice, a sound file, or no sound (Mouth only). Nothing else changed: same rest shape, 98,885 triangles. milo_v5_face stays the approved Milo.",
+   "summary": "Milo v5 with speech mouth shapes, passed the three-AI review (round 2, Dec 17): the approved milo_v5_face with funnel, pucker, stretch, press and lower-lip roll added, plus the 15 standard speech shapes (visemes) baked in as viseme_sil..viseme_U (Edgar, Dec 17, 'All of them' on the five additions). In the Workbench Say box the typed words drive the mouth, jaw and brows in time with the voice, a sound file, or no sound (Mouth only). Same rest shape, 98,885 triangles, no blink (Edgar's choice). Round 1 fixes: no cheek crease on jaw open, clean part-open mouth, real m/b/p lip press, round oo.",
    "source": "ModelForge, CPU only, no paid tools: milo_v5_face + tools/lifeucate/speech/visemes.py (speech shapes, shared by every Lifeucate character).",
    "kind": "character",
    "category": "people",
@@ -1756,6 +1756,231 @@
     ],
     [
      "No brands, signs with words or plates",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "building",
+   "category": "buildings",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_bakery_v2",
+   "title": "Lifeucate town / Bakery v2, brighter colours on the approved bakery",
+   "short": "Bakery v2 (brighter)",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_bakery_v2.glb",
+   "sha256": "a01e4714edda12ae5fd1edb14556275d50f0c37eed1bb62e07644586e2eabf2b",
+   "thumb": "img/lifeucate_bakery_v2.jpg",
+   "photos": [
+    "img/lifeucate_bakery_v2.jpg",
+    "img/lifeucate_bakery_v2_vs_v1.jpg",
+    "img/lifeucate_bakery_v2_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). The approved bakery v1 with brighter, more vivid paint, as he asked. Same shape, size and triangles as v1; only the texture changed. lifeucate_bakery_v1 stays as it was for rollback. Second photo puts v1 and v2 side by side. 9,928 triangles, 1.37 MB.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/brighten.py on lifeucate_bakery_v1. Provenance: lifeucate/paint/provenance/lifeucate_bakery_v2.json.",
+   "checks": [
+    [
+     "9,928 triangles, same mesh as v1 (building budget 3,000 to 24,000)",
+     true
+    ],
+    [
+     "1.37 MB (budget 3.0 MB), one texture, no Draco or meshopt",
+     true
+    ],
+    [
+     "Shape and size identical to the approved v1",
+     true
+    ],
+    [
+     "Colours brighter than v1, side-by-side photo",
+     true
+    ],
+    [
+     "v1 unchanged for rollback",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "building",
+   "category": "buildings",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_house_v2",
+   "title": "Lifeucate town / Porch house v2, brighter colours on the approved porch house",
+   "short": "Porch house v2 (brighter)",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_house_v2.glb",
+   "sha256": "a6cd549bffffe05ac65de6907fb099fda6bf6fbde0476ebff22387cddfed73d8",
+   "thumb": "img/lifeucate_house_v2.jpg",
+   "photos": [
+    "img/lifeucate_house_v2.jpg",
+    "img/lifeucate_house_v2_vs_v1.jpg",
+    "img/lifeucate_house_v2_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). The approved porch house v1 with brighter, more vivid paint, as he asked. Same shape, size and triangles as v1; only the texture changed. lifeucate_house_v1 stays as it was for rollback. Second photo puts v1 and v2 side by side. 12,906 triangles, 1.84 MB.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/brighten.py on lifeucate_house_v1. Provenance: lifeucate/paint/provenance/lifeucate_house_v2.json.",
+   "checks": [
+    [
+     "12,906 triangles, same mesh as v1 (building budget 3,000 to 24,000)",
+     true
+    ],
+    [
+     "1.84 MB (budget 3.0 MB), one texture, no Draco or meshopt",
+     true
+    ],
+    [
+     "Shape and size identical to the approved v1",
+     true
+    ],
+    [
+     "Colours brighter than v1, side-by-side photo",
+     true
+    ],
+    [
+     "v1 unchanged for rollback",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "building",
+   "category": "buildings",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_bank_v2",
+   "title": "Lifeucate town / Bank v2, brighter colours on the approved bank",
+   "short": "Bank v2 (brighter)",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_bank_v2.glb",
+   "sha256": "c974fa7643b97b4cb8185d5ecff298d1574423064e8ba27a7370c443ca71df14",
+   "thumb": "img/lifeucate_bank_v2.jpg",
+   "photos": [
+    "img/lifeucate_bank_v2.jpg",
+    "img/lifeucate_bank_v2_vs_v1.jpg",
+    "img/lifeucate_bank_v2_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). The approved bank v1 with brighter, more vivid paint, as he asked. Same shape, size and triangles as v1; only the texture changed. lifeucate_bank_v1 stays as it was for rollback. Second photo puts v1 and v2 side by side. 9,198 triangles, 1.83 MB.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/brighten.py on lifeucate_bank_v1. Provenance: lifeucate/paint/provenance/lifeucate_bank_v2.json.",
+   "checks": [
+    [
+     "9,198 triangles, same mesh as v1 (building budget 3,000 to 24,000)",
+     true
+    ],
+    [
+     "1.83 MB (budget 3.0 MB), one texture, no Draco or meshopt",
+     true
+    ],
+    [
+     "Shape and size identical to the approved v1",
+     true
+    ],
+    [
+     "Colours brighter than v1, side-by-side photo",
+     true
+    ],
+    [
+     "v1 unchanged for rollback",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "building",
+   "category": "buildings",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_townhall_v2",
+   "title": "Lifeucate town / Town Hall v2, brighter colours on the approved town hall",
+   "short": "Town Hall v2 (brighter)",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_townhall_v2.glb",
+   "sha256": "d4a28877cc9eb87784c8f020c85f4e29e5cf8fc65235c1bdcd6f5b9b48b10e80",
+   "thumb": "img/lifeucate_townhall_v2.jpg",
+   "photos": [
+    "img/lifeucate_townhall_v2.jpg",
+    "img/lifeucate_townhall_v2_vs_v1.jpg",
+    "img/lifeucate_townhall_v2_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). The approved town hall v1 with brighter, more vivid paint, as he asked. Same shape, size and triangles as v1; only the texture changed. lifeucate_townhall_v1 stays as it was for rollback. Second photo puts v1 and v2 side by side. 12,270 triangles, 1.90 MB.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/brighten.py on lifeucate_townhall_v1. Provenance: lifeucate/paint/provenance/lifeucate_townhall_v2.json.",
+   "checks": [
+    [
+     "12,270 triangles, same mesh as v1 (building budget 3,000 to 24,000)",
+     true
+    ],
+    [
+     "1.90 MB (budget 3.0 MB), one texture, no Draco or meshopt",
+     true
+    ],
+    [
+     "Shape and size identical to the approved v1",
+     true
+    ],
+    [
+     "Colours brighter than v1, side-by-side photo",
+     true
+    ],
+    [
+     "v1 unchanged for rollback",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "building",
+   "category": "buildings",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_supplystore_v2",
+   "title": "Lifeucate town / Supply store v2, brighter colours on the approved supply store",
+   "short": "Supply store v2 (brighter)",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_supplystore_v2.glb",
+   "sha256": "2011c634244224b9ef51342edafbaa751d85ef889419f4ef9df0fca4c23bd863",
+   "thumb": "img/lifeucate_supplystore_v2.jpg",
+   "photos": [
+    "img/lifeucate_supplystore_v2.jpg",
+    "img/lifeucate_supplystore_v2_vs_v1.jpg",
+    "img/lifeucate_supplystore_v2_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). The approved supply store v1 with brighter, more vivid paint, as he asked. Same shape, size and triangles as v1; only the texture changed. lifeucate_supplystore_v1 stays as it was for rollback. Second photo puts v1 and v2 side by side. 10,542 triangles, 2.10 MB.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/brighten.py on lifeucate_supplystore_v1. Provenance: lifeucate/paint/provenance/lifeucate_supplystore_v2.json.",
+   "checks": [
+    [
+     "10,542 triangles, same mesh as v1 (building budget 3,000 to 24,000)",
+     true
+    ],
+    [
+     "2.10 MB (budget 3.0 MB), one texture, no Draco or meshopt",
+     true
+    ],
+    [
+     "Shape and size identical to the approved v1",
+     true
+    ],
+    [
+     "Colours brighter than v1, side-by-side photo",
+     true
+    ],
+    [
+     "v1 unchanged for rollback",
      true
     ],
     [
