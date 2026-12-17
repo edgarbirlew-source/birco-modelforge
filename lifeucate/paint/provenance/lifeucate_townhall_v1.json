@@ -1,0 +1,29 @@
+{
+ "id": "lifeucate_townhall_v1",
+ "made": "2026-12-17",
+ "base_commit": "abbb3f9 (origin/main)",
+ "method": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/civic.py builds the shape to the approved drawing's measured outline and bakes the drawing's own paint onto it (one 2048 texture), the same way the approved bakery and porch house were built. Scale comes from a 2.2 m door, so Milo (1.28 m) fits through it.",
+ "source_drawing": {
+  "file": "lifeucate/paint/refs/townhall-views.png",
+  "sha256": "0c20bd094515b51f7e809cb3a1db3f92c09ba0379ddec58ba5da3bdab2ac674c",
+  "from": "lifeucate/paint/drawings/round2/townhall.png on main",
+  "approval": "approved by Edgar on 2026-12-17 (\"Renders are good\")"
+ },
+ "builder": {
+  "forge.py": "165dc636f05edb9df04d980e43236a2b0199f732127811803a5e168759648157",
+  "civic.py": "b72c7b86aa793a10849d369fdb6f3c96f26cee8344fbceaf3338218ffca7d8f7"
+ },
+ "output": {
+  "glb": "host/public/models/data/lifeucate_townhall_v1.glb",
+  "sha256": "dba69fc52afd662ed984b3dbc5dad11a9cb9828edbb46173733e2fae04d0a6ca",
+  "bytes": 1806072,
+  "tris": 12270,
+  "size_m": [
+   12.7,
+   12.59,
+   11.2
+  ]
+ },
+ "rebuild": "python3 lifeucate/paint/civic.py <out dir> townhall",
+ "status": "for owner review only; not in library.json"
+}
