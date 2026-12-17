@@ -384,7 +384,7 @@ class Painter:
                 view = paint if isinstance(paint, str) else 'front'
                 self.emit(mat, pos @ R.T + T, nrm @ R.T, np.array(tri), view)
 
-    def facade(self, mat, face, plane, ub, yb, openings=(), paint='front', frame=0.05, R=None):
+    def facade(self, mat, face, plane, ub, yb, openings=(), paint='front', frame=0.05, R=None, frame_r=0.01, sill_r=0.02):
         """Flat wall on an axis plane with recessed openings.
 
         face: 'pz' (front, horizontal axis x), 'nz' (back, x), 'px' (right side, z), 'nx' (left side, z)
@@ -434,10 +434,10 @@ class Painter:
                 fv = o.get('inner', paint)
                 for a, b, c, e in ((u0, u0 + f, y0, y1), (u1 - f, u1, y0, y1), (u0, u1, y1 - f, y1), (u0, u1, y0, y0 + f)):
                     lo, hi = P(a, c, d - 0.01), P(b, e, d - 0.07)
-                    self.box(mat, np.minimum(lo, hi), np.maximum(lo, hi), r=0.01, paint=fv)
+                    self.box(mat, np.minimum(lo, hi), np.maximum(lo, hi), r=frame_r, paint=fv)
             if o.get('sill') and y0 > yb[0] + 1e-6:
                 lo, hi = P(u0 - 0.08, y0 - 0.07, d), P(u1 + 0.08, y0 + 0.02, -0.08)
-                self.box(mat, np.minimum(lo, hi), np.maximum(lo, hi), r=0.02, paint=paint)
+                self.box(mat, np.minimum(lo, hi), np.maximum(lo, hi), r=sill_r, paint=paint)
 
     def quad(self, mat, corners, paint, double=False, normal=None):
         p = np.asarray(corners, float)

@@ -9,8 +9,9 @@
   "from": "Grokbot's approved reference sheet (PR #730, lifeucate/refs/bakery-views.png)"
  },
  "builder": {
-  "forge.py": "bc7b90f778d3dab2d34b884110443dfc6eae85ab44cd90ce51212a40cce2ee6c",
-  "bakery.py": "a0413299c4509d09e3be9e3374cf201917734b1505e2c5345eca6149288205e6"
+  "forge.py": "757692aa1c978961eeacfec229431489a489bb9e63832b0903f3c87b6cdfd3bb",
+  "bakery.py": "a0413299c4509d09e3be9e3374cf201917734b1505e2c5345eca6149288205e6",
+  "note": "forge.py later gained optional frame_r and sill_r settings for the house; the bakery rebuilds to the same sha256."
  },
  "output": {
   "glb": "host/public/models/data/lifeucate_bakery_v1.glb",

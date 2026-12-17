@@ -1,0 +1,9 @@
+{
+ "sheet": "refs/house-views.png",
+ "panels": [
+  {"name": "front", "axis": "x", "u0": 157, "su": 28.75, "v0": 487, "sv": 28.75, "y0": 0, "w0": 0, "col": [0, 330]},
+  {"name": "three_quarter", "azimuth": 45, "elevation": 10, "cx": 495, "cy": 360, "su": 24, "sv": 24, "col": [330, 660]},
+  {"name": "side", "axis": "-z", "u0": 642.5, "su": 28.75, "v0": 488.5, "sv": 28.75, "y0": 0, "w0": 0, "col": [660, 975]},
+  {"name": "back", "axis": "-x", "u0": 1119, "su": 28.75, "v0": 489.3, "sv": 28.75, "y0": 0, "w0": 0, "col": [975, 1280]}
+ ]
+}
