@@ -60,6 +60,7 @@ if REAL_EYES:  # eyeballs.py: the eyeballs turn (cfg.look) and real lids close (
 for i, (k, mo) in enumerate(FACE.items()): jobs[f'fx{i}'] = (450, 375, dict(yaw=0, cy=0.4, ty=0.39, cz=1.0, fov=20, morph=mo, noshadow=True, **({'look': LOOK[k]} if k in LOOK else {})))
 if REAL_EYES:
     jobs['eyes_close'] = (900, 750, dict(yaw=0.15, cy=0.42, ty=0.41, cz=0.62, fov=20, noshadow=True))
+    if BLINK: jobs['eyes_closed'] = (900, 750, dict(yaw=0.15, cy=0.42, ty=0.41, cz=0.62, fov=20, noshadow=True, morph={'eyeBlinkLeft': 1, 'eyeBlinkRight': 1}))
     jobs['eyes_half'] = (900, 750, dict(yaw=-0.3, cy=0.42, ty=0.41, cz=0.62, fov=20, noshadow=True, morph={('eyeBlinkLeft' if BLINK else 'eyeSquintLeft'): 0.55, ('eyeBlinkRight' if BLINK else 'eyeSquintRight'): 0.55}, look={'side': -15, 'up': 0}))
 jobs.update({f'tt{i}': (500, 900, dict(yaw=i * 0.7854, cy=0.0, ty=0.0, cz=4.6, fov=24)) for i in range(8)})
 jobs.update({f'mv_{c}': (600, 800, dict(clip=c, t=0.3, yaw=0.5, cy=0.0, ty=0.0, cz=4.6, fov=24)) for c in ['Idle', 'Walk', 'Run', 'Wave', 'Cheer', 'Sit'] + ([] if os.environ.get('NO_CLIMB') == '1' else ['Climb'])})
@@ -78,6 +79,7 @@ labels = {'run': 'Run move, mid stride (rig check: face, shoulders, elbows)', 'f
           'armholes_close': 'tank top armhole and neckline binding at rest, close',
           'climb': 'Climb move, one hand pulled in, other knee up', 'climb_reach': 'Climb move, one hand reaching high, other knee up',
           'climb_back': 'Climb move, from behind (shoulders, back skin)'}
+if REAL_EYES and BLINK: labels['eyes_closed'] = 'eyes, close: both lids fully closed (blink)'
 if REAL_EYES: labels.update({'eyes_close': 'eyes, close: real eyeballs in the carved eye openings (no painted eyes)', 'eyes_half': 'eyes, close: lids ' + ('half closed' if BLINK else 'squinting') + ', eyeballs turned to his right'})
 labels = {k: v for k, v in labels.items() if k in jobs}
 for k in labels: Image.open(P[k]).convert('RGB').save(f'{out}/detail_{k}.render.jpg', quality=90)

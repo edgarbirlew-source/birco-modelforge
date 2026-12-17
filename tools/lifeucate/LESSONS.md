@@ -69,6 +69,21 @@ Each item names the tool in `tools/lifeucate/milo/` that fixes it (run in order 
 19. **Watch the triangle budget (LOD0 under 100k).** A plain-colour garment can be simplified hard (pyfqmr, edges kept) to pay for
     its binding and liner. Tell the eyes/face thread the number; eyeballs need about 2,900.
 
+22. **[gate] Shoulders keep their shape with the arms up** (`shoulders.py`, run.sh step 11c2; owner Dec 17: "his shoulders squeeze in
+    or shrink up, and his arms go up, so it looks weird"). A sleeveless top that stays at the chest while the arm goes overhead
+    leaves the arm's skin to bridge the gap alone, and on a build with no torso under the shirt that band tears into strips hanging
+    from the armpits. Fix all three together: (a) the top's armhole edge takes part of the arm's motion (0.7: upper arm at the bottom
+    of the armhole, shoulder bone on the strap) and the rest of the shirt is solved smooth (harmonic weights), so the cloth rides up
+    the side of the chest like a real shirt; (b) the skin round the shoulder takes the shirt's weights near the shirt, fading into a
+    harmonic field (never a hard glued/free line: that made saw-tooth spikes); (c) skin hidden under the shirt at rest (proved by
+    rays) is dropped, never skin you can see (cutting visible shoulder skin opened holes, tried). Sink the liner and armpit web a
+    little deeper so they cannot cross the stretched shell. pose_check counts shoulder skin triangles stretched past 3x per
+    arms-up move (Milo: 397 -> 101 in Cheer; limit 150).
+23. **Closed lids must read as lids, not discs** (`eyeballs.py`). The socket lip took the painted outline colour, which drew a dark
+    ring round a closed lid; make the lip skin, dark only along the top where the sheet has its lash line. Shade the lid darker
+    towards the eye corners so it reads round. A squint is the upper lid a third down plus the lower lid a little up; a bigger
+    lower-lid rise covers the iris like a flat patch.
+
 ## Layers and parts
 14. **Separate layers on one skeleton:** body, hair, top, bottoms (`split_parts.py`), and a closet of extra choices
     (`closet.py`). Closet items must get the same shoulder weights (`arm_rig.py` on each).

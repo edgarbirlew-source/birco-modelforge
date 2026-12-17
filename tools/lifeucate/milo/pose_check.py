@@ -14,7 +14,8 @@
 #   real eyes     (after eyeballs.py) eyeball and lid nodes sit in socket nodes on the head bone, and blink (if on) turns the upper lids
 #                 far enough to close the opening
 #   forehead      no hair hangs on the forehead below the brows' top (Milo's stray lock)
-import sys, json, struct, numpy as np
+import sys, os, json, struct, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from scipy.spatial.transform import Rotation as R
 
 src = sys.argv[1]; SHEET = float(sys.argv[2]); jout = sys.argv[sys.argv.index('--json') + 1] if '--json' in sys.argv else None
@@ -131,6 +132,23 @@ if hair is not None and None not in eyes:
     used = np.unique(acc(pr['indices']).ravel()); Ph = Ph[used]
     hang = (np.abs(Ph[:, 0]) < 0.45 * sep) & (Ph[:, 2] > ez - 0.5 * er) & (Ph[:, 1] < ey + 2.4 * er) & (Ph[:, 1] > ey)
     check('forehead', hang.sum() < 20, f'{int(hang.sum())} hair points hang on the forehead below the brows')
+# shoulders with the arms up (Edgar 2026-12-17 19:24Z: "his shoulders squeeze in or shrink up"): body skin round the shoulders must
+# not tear into strips. Count skin triangles within 0.6 S of a shoulder joint stretched past 3x at the raised frame of each move.
+# Milo before shoulders.py: Cheer 397, Climb 408, Wave 95; after: 101 / 115 / 27. Limit SHOULDER_TEAR (default 150).
+if 'shoulder.L' in idx and any(a_['name'] in ('Cheer', 'Climb', 'Wave') for a_ in g.get('animations', [])):
+    from fk import skinned
+    Pb, _, _, _, gb, Ib, _ = skinned(src, 'Idle' if any(a_['name'] == 'Idle' for a_ in g['animations']) else g['animations'][0]['name'], 0.0)
+    Tb = Ib.reshape(-1, 3); skj = [N[j]['name'] for j in g['skins'][0]['joints']]
+    IBb = acc(g['skins'][0]['inverseBindMatrices']).reshape(-1, 4, 4); jwb = {skj[k]: np.linalg.inv(IBb[k].T)[:3, 3] for k in range(len(skj))}
+    Sb = jwb['upperarm.L'][1] - jwb['hips'][1]; Cb = Pb[Tb].mean(1)
+    nearb = np.zeros(len(Tb), bool)
+    for sd_ in 'LR': nearb |= np.linalg.norm(Cb - jwb['upperarm.' + sd_], axis=1) < 0.6 * Sb
+    def _el(X): return np.stack([np.linalg.norm(X[Tb[:, a]] - X[Tb[:, b]], axis=1) for a, b in ((0, 1), (1, 2), (2, 0))], 1)
+    lim = int(os.environ.get('SHOULDER_TEAR', '150')); L0 = np.maximum(_el(Pb), 1e-7)
+    for clip, tf in (('Cheer', 0.3), ('Climb', 0.4), ('Wave', 0.3)):
+        if not any(a_['name'] == clip for a_ in g['animations']): continue
+        _, Qb, *_ = skinned(src, clip, tf); nt = int((((_el(Qb) / L0).max(1) > 3) & nearb).sum())
+        check(f'shoulder skin ({clip})', nt <= lim, f'{nt} skin triangles round the shoulders stretched past 3x with the arms up (limit {lim}; torn strips over that)')
 fails = [r for r in res if not r['pass']]
 print(f'{len(res) - len(fails)} of {len(res)} checks pass')
 if jout: json.dump({'file': src, 'checks': res}, open(jout, 'w'), indent=1)

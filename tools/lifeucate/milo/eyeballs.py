@@ -308,7 +308,11 @@ for side, s in (('L', 1), ('R', -1)):
         th_ = thr + np.radians(dth); rows.append(rr_ * np.c_[np.sin(th_) * np.cos(azr), np.sin(th_) * np.sin(azr), np.cos(th_)])
     tree = cKDTree(np.c_[np.cos(rim_phi), np.sin(rim_phi)]); _, nb = tree.query(np.c_[np.cos(sq), np.sin(sq)], k=3)
     c0 = np.minimum(rim_col[nb].mean(1) / 255, skin_c / 255); deep = np.array([0.10, 0.05, 0.04]); sk0 = skin_c / 255
-    scol = [c0 * 0.95, sk0 * 0.85, sk0 * 0.45, deep]   # skin folding into the socket (a closed lid shows skin, not a dark ring), then shadow
+    # skin folding into the socket, then shadow. The lip is skin (the painted outline there read as a dark ring round a closed lid,
+    # Edgar 2026-12-17 "needs eyelids that blink"), darkened to the lash colour only along the top where the sheet's lash line is
+    tw = np.clip((np.sin(sq) - 0.25) / 0.4, 0, 1)[:, None] * float(os.environ.get('EYE_LIP_LASH', '0.35'))
+    lip = (sk0 * 0.93)[None] * (1 - tw) + (lash_c / 255)[None] * tw
+    scol = [lip, np.repeat((sk0 * 0.82)[None], len(sq), 0), np.repeat((sk0 * 0.42)[None], len(sq), 0), np.repeat(deep[None], len(sq), 0)] if os.environ.get('EYE_SKIN_LIP', '1') == '1' else [c0 * 0.95, sk0 * 0.85, sk0 * 0.45, deep]
     SP = np.vstack(rows); SC = np.clip(np.vstack(scol), 0, 1) ** 2.2; nr, ns = len(rows), len(sq)
     SF = []
     for i in range(nr - 1):
@@ -387,6 +391,8 @@ def lid_shell(radius, up, psi_max, span, lash_rgb, skin_rgb, crease_el=30, nu=22
         lw = np.clip((lash_w * 1.1 - e) / (lash_w * 0.25), 0, 1)                          # the painted lash band, carried by the lid
         lw = lw * np.clip((60 - np.abs(np.degrees(PS.ravel()))) / 25, 0, 1)                # ...across the top only: down the sides it would read as a dark crescent
         shade = 1 - 0.10 * np.clip((e - lash_w) / 30, 0, 1) - 0.12 * np.clip(1 - np.abs(e - crease_el) / 6, 0, 1)   # crease + shade
+        # rounded, not a flat disc: the lid darkens towards the corners of the eye and is a touch warmer in the middle
+        shade = shade * (1 - 0.16 * np.clip((np.abs(np.degrees(PS.ravel())) - 30) / 50, 0, 1)) * (1 - 0.06 * np.clip((e - 2 * lash_w) / 25, 0, 1))
         pink = np.clip(1 - (e - lash_w) / 10, 0, 1) * 0.06                                # a little warmer next to the lashes
     else:
         lw = 0.45 * np.clip(1 - e / 2.0, 0, 1); shade = np.ones_like(e) - 0.05 * np.clip(e / 20, 0, 1); pink = np.zeros_like(e)
@@ -445,7 +451,7 @@ for side in ('L', 'R'):
     blink = up_open - up_closed
     if os.environ.get('EYE_BLINK', '1') == '1':   # on (owner Dec 17: "needs eyelids"); EYE_BLINK=0 leaves blink out
         controls['eyeBlink' + nm] = [{'node': 'lidUpper.' + side, 'axis': [1, 0, 0], 'deg': round(blink, 2)}, {'node': 'lidLower.' + side, 'axis': [1, 0, 0], 'deg': -lo_close}]
-    controls['eyeSquint' + nm] = [{'node': 'lidUpper.' + side, 'axis': [1, 0, 0], 'deg': round(0.3 * blink, 2)}, {'node': 'lidLower.' + side, 'axis': [1, 0, 0], 'deg': -6}]
+    controls['eyeSquint' + nm] = [{'node': 'lidUpper.' + side, 'axis': [1, 0, 0], 'deg': round(0.35 * blink, 2)}, {'node': 'lidLower.' + side, 'axis': [1, 0, 0], 'deg': -7}]   # upper lid a third down, lower lid up: a squint, not a wink
     print(f'   rim top {S["top"]:.0f}, white top {S["white_el"]:.0f}, lash band {lash_w:.0f} deg')
     print(f'eye {side}: blink turns the upper lid {blink:.0f} deg (open edge {up_open:.0f} deg up, closed {-up_closed:.0f} deg down), lower lid rests at {-lo_open:.0f} deg down')
 
