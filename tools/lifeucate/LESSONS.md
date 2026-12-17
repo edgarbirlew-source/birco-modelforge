@@ -44,6 +44,10 @@ Each item names the tool in `tools/lifeucate/milo/` that fixes it (run in order 
     (review r11). `arm_rig.py` blends the torso side over a wide band (TORSO_IN 0.24 S, Y0 0.32 S). Do not force a sleeveless top's
     armhole to the chest alone: the skin under it keeps following the arm and the shirt tears off (tried twice). Keep arm lift
     near 120 degrees and let the shoulder bone add the rest.
+    **Skin under clothes follows the clothes.** Give body vertices under a garment the nearest garment vertex's weights, or the skin
+    pushes out through it when the arm is up (`arm_rig.py`, SKIN_FOLLOWS_TOP). Repaint a garment's rim fully to the garment colour,
+    never partially: a partial repaint at the edge reads as a ragged fringe even at rest (r12). Don't turn pale texels on the skin to
+    skin colour (ARMPIT_PALE stays off): it made the hem ragged.
 13. **Arm weights from bone heat need the bone tails fixed first.** glTF import points hand and foot tails the wrong way, and that
     put thigh weight in the chest (`heat_weights.py`).
 
