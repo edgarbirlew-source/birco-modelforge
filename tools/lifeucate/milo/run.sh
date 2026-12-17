@@ -14,7 +14,8 @@ python3 $H/forelock.py $W/s2.glb $W/s3.glb           # 4 remove the forehead hai
 python3 $H/split_parts.py $W/s3.glb $W/s4.glb        # 5 layers: body, hair, top, bottoms
 python3 $H/closet.py $W/s4.glb $W/closet             # 6 closet: bald scalp, bare chest
 S=$(python3 -c "import sys;sys.path.insert(0,'$H');from load import *;g,B,P,*_=load('$W/s4.glb');print($SHEET_H/(P[:,1].max()-P[:,1].min()))")
-python3 $H/scale.py $W/s4.glb $OUT $S                # 7 scale the rig root to the sheet height
-for f in hair__bald top__bare; do python3 $H/scale.py $W/closet/$f.glb $W/closet/${f}_scaled.glb $S; done
+DY=$(python3 -c "import sys;sys.path.insert(0,'$H');from load import *;g,B,P,*_=load('$W/s4.glb');print(-$S*P[:,1].min())")
+python3 $H/scale.py $W/s4.glb $OUT $S $DY            # 7 scale the rig root to the sheet height, feet on the ground (y=0)
+for f in hair__bald top__bare; do python3 $H/scale.py $W/closet/$f.glb $W/closet/${f}_scaled.glb $S $DY; done
 python3 $H/measure.py $W/s1.glb $W/s2.glb            # deformation numbers (torso drift, collapsed/stretched triangles)
 sha256sum $OUT

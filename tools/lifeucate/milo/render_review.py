@@ -8,8 +8,9 @@ glb, orig, out = sys.argv[1:4]; os.makedirs(out, exist_ok=True)
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../../lifeucate'))
 shutil.copy(glb, R + '/dist/_rv_milo.glb'); shutil.copy(orig, R + '/dist/_rv_orig.glb')
 M, O = 'dist/_rv_milo.glb', 'dist/_rv_orig.glb'
+Y0 = float(os.environ.get('MILO_Y0', '0.64'))  # model centre height (feet on y=0, 1.28 m tall)
 def shot(name, w, h, **c):
-    c.setdefault('glbs', [M]); p = f'{out}/_{name}.png'
+    c.setdefault('glbs', [M]); c['cy'] = c.get('cy', 0) + Y0; c['ty'] = c.get('ty', 0) + Y0; p = f'{out}/_{name}.png'
     subprocess.run([sys.executable, R + '/render/chibi_render.py', p, str(w), str(h), json.dumps(c)], cwd=R, check=True, capture_output=True)
     return name, p
 head = dict(cy=0.47, ty=0.45, cz=1.7, fov=20)
