@@ -1459,6 +1459,104 @@
    "kind": "scenery",
    "category": "street-furniture",
    "use": "preview"
+  },
+  {
+   "id": "lifeucate_pickup_v4",
+   "title": "Lifeucate town / Pickup truck v4, rebuilt from separate parts",
+   "short": "Pickup truck v4",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_pickup_v4.glb",
+   "sha256": "7eecb7736f0bb1bee3c9de267e74f64f5d6c84807e0e868fe9771de0f78504e2",
+   "thumb": "img/lifeucate_pickup_v4.jpg",
+   "photos": [
+    "img/lifeucate_pickup_v4.jpg",
+    "img/lifeucate_pickup_v4_vs_drawing.jpg",
+    "img/lifeucate_pickup_v4_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). Rebuilt from scratch after Edgar's third review, with no image stickers: the blue body is one smooth shell, and the beige bumpers, flares and rocker panels, the grille, lights, glass, bed, tailgate and wheels are each their own modelled part in a clean colour. Same build method as the approved Fifties Cruiser, School Bus and Groovy Van. 16,776 triangles, 0.46 MB, phone-friendly. Second photo puts it beside the drawing. v1 to v3 are unchanged.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/vehicle4.py. Provenance: lifeucate/paint/provenance/lifeucate_pickup_v4.json.",
+   "checks": [
+    [
+     "16,776 triangles (vehicle budget 5,000 to 18,000)",
+     true
+    ],
+    [
+     "0.46 MB, no Draco or meshopt",
+     true
+    ],
+    [
+     "Separate modelled parts in plain colours, no image textures",
+     true
+    ],
+    [
+     "Front, side and back renders match the approved drawing",
+     true
+    ],
+    [
+     "Y up, +Z forward, 1 unit = 1 m, origin at the wheelbase centre",
+     true
+    ],
+    [
+     "No brands, words or plates",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_hatchback_v4",
+   "title": "Lifeucate town / Hatchback car v4, rebuilt from separate parts",
+   "short": "Hatchback car v4",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_hatchback_v4.glb",
+   "sha256": "72b97f6fc1208ba40e3abab35c957ece7b01e72985c6f4bc46d55fa664d1440d",
+   "thumb": "img/lifeucate_hatchback_v4.jpg",
+   "photos": [
+    "img/lifeucate_hatchback_v4.jpg",
+    "img/lifeucate_hatchback_v4_vs_drawing.jpg",
+    "img/lifeucate_hatchback_v4_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). Rebuilt from scratch after Edgar's third review, with no image stickers: the orange body is one smooth shell with a rounded nose, and the beige lower band and bumpers, round headlights, tail lights, glass, mirrors and wheels are each their own modelled part in a clean colour. Same build method as the approved Fifties Cruiser, School Bus and Groovy Van. 14,304 triangles, 0.39 MB, phone-friendly. Second photo puts it beside the drawing. v1 to v3 are unchanged.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/vehicle4.py. Provenance: lifeucate/paint/provenance/lifeucate_hatchback_v4.json.",
+   "checks": [
+    [
+     "14,304 triangles (vehicle budget 5,000 to 18,000)",
+     true
+    ],
+    [
+     "0.39 MB, no Draco or meshopt",
+     true
+    ],
+    [
+     "Separate modelled parts in plain colours, no image textures",
+     true
+    ],
+    [
+     "Front, side and back renders match the approved drawing",
+     true
+    ],
+    [
+     "Y up, +Z forward, 1 unit = 1 m, origin at the wheelbase centre",
+     true
+    ],
+    [
+     "No brands, words or plates",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "preview"
   }
  ]
 }
