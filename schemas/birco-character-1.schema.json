@@ -1,0 +1,55 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://birco/modelforge/schemas/birco-character-1.schema.json",
+ "title": "birco-character/1",
+ "description": "One linked record per character: source art -> build -> versions (host/public/models/characters.json, docs/CHARACTER_LINEAGE.md). Fields marked computed are written by tools/characters/lineage.mjs --write.",
+ "type": "object",
+ "required": ["schema", "characters"],
+ "properties": {
+  "schema": { "const": "birco-character-1" },
+  "characters": { "type": "array", "items": { "$ref": "#/$defs/character" } }
+ },
+ "$defs": {
+  "character": {
+   "type": "object", "required": ["id", "name", "source_art", "lines"],
+   "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9_]+$" }, "name": { "type": "string" }, "project": { "type": "string" },
+    "height_m": { "type": "number" }, "note": { "type": "string" },
+    "source_art": { "type": "array", "items": { "$ref": "#/$defs/art" } },
+    "lines": { "type": "array", "items": { "$ref": "#/$defs/line" } }
+   }
+  },
+  "art": {
+   "type": "object", "required": ["id", "title", "kind"],
+   "properties": {
+    "id": { "type": "string" }, "title": { "type": "string" }, "kind": { "enum": ["sheet", "spec", "photos", "art"] },
+    "file": { "type": "string" }, "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }, "drive_id": { "type": "string" },
+    "thumb": { "type": "string" }, "repo_path": { "type": "string" }, "missing": { "type": "boolean" }, "private": { "type": "boolean" }, "note": { "type": "string" }
+   }
+  },
+  "line": {
+   "type": "object", "required": ["id", "title", "source_art", "versions"],
+   "properties": {
+    "id": { "type": "string" }, "title": { "type": "string" }, "source_art": { "type": "string" },
+    "build": { "type": "object", "properties": { "route": { "type": "string" }, "job": { "type": "string" }, "settings": { "type": "object" },
+      "views": { "type": "string" }, "prompt": { "type": ["string", "null"] }, "cost_usd": { "type": "number" }, "note": { "type": "string" } } },
+    "versions": { "type": "array", "items": { "$ref": "#/$defs/version" } }
+   }
+  },
+  "version": {
+   "type": "object",
+   "oneOf": [ { "required": ["lib"] }, { "required": ["step", "title"] } ],
+   "properties": {
+    "lib": { "type": "string", "description": "library.json or archive.json id" },
+    "step": { "type": "string", "description": "a step outside the library (a build output, a Drive copy, an upload)" },
+    "title": { "type": "string" }, "where": { "type": "string" }, "drive_id": { "type": "string" }, "sha256_prefix": { "type": "string" },
+    "made_by": { "type": "string" }, "review": { "type": "string" }, "note": { "type": "string" },
+    "date": { "type": "string", "description": "computed" }, "glb": { "type": "string", "description": "computed" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "computed" },
+    "status": { "enum": ["library", "preview", "archived"], "description": "computed" }, "why": { "type": "string", "description": "computed" },
+    "facts": { "type": "object", "description": "computed by tools/characters/glb_facts.mjs" },
+    "changed": { "type": "array", "items": { "enum": ["mesh", "textures", "skeleton", "weights", "moves", "face"] }, "description": "computed: parts that differ from the version before" }
+   }
+  }
+ }
+}

@@ -1,0 +1,711 @@
+{
+ "_doc": "One record per character: its source art, how it was built (route, job, settings, prompt, cost) and every version in order, so any version traces back to the art it came from. Hand-written: source_art, lines, build and versions (lib = a library.json or archive.json id; or step + title for a step outside the library; made_by, review, note). The server adds sha256, status, facts (triangles, textures, bones, moves, face shapes, eyes) and changed (mesh, textures, skeleton, weights, moves, face) from the GLB files at GET /api/characters (host/lineage.mjs). Shown in the Workbench under Model > Source & history. CI: node tools/characters/lineage.mjs --check. Doc: docs/CHARACTER_LINEAGE.md.",
+ "schema": "birco-character-1",
+ "characters": [
+  {
+   "id": "milo",
+   "name": "Milo",
+   "project": "Lifeucate",
+   "height_m": 1.28,
+   "source_art": [
+    {
+     "id": "milo_master_profile",
+     "title": "Milo master profile sheet (Lifeucate, height 128 cm, 8 angles plus overhead and underneath)",
+     "file": "milo_master_profile.png",
+     "sha256": "e840b5a565a3937fd501b4d2e8ebd9d8ca9940ab3ce88f353d23e9832f254033",
+     "drive_id": "1r40RmYnyTbKydzPcG907NDrWSiO5Szw7",
+     "thumb": "img/sheets/milo_master_profile.jpg",
+     "kind": "sheet"
+    },
+    {
+     "id": "milo_measured_sheet",
+     "title": "Milo measured model sheet (turnaround made from the approved Lifeucate art lifeucate-characters-1.png, corrected to true orthographic views in code)",
+     "kind": "spec",
+     "file": "lifeucate/modelsheets/milo/spec.json",
+     "repo_path": "lifeucate/modelsheets/milo/spec.json",
+     "note": "Every number, tolerance and source tag the v3 and v4 builds were measured against. The original approved art file lifeucate-characters-1.png is not stored in ModelForge."
+    }
+   ],
+   "lines": [
+    {
+     "id": "v5",
+     "title": "v5: Rodin build from the sheet (the look Edgar picked on Dec 16)",
+     "source_art": "milo_master_profile",
+     "build": {
+      "route": "Models > Make a 3D model (host/gen.mjs): Rodin Gen-2 on Replicate",
+      "job": "20261214T210458Z-df4d72",
+      "settings": {
+       "tier": "Gen-2",
+       "quality": "high",
+       "material": "PBR",
+       "mesh": "Quad",
+       "format": "glb",
+       "pose": "T-pose"
+      },
+      "views": "separate views cut from the sheet, in order, not cropped",
+      "cost_usd": 0.8,
+      "prompt": null,
+      "note": "The job keeps its own input pictures and recipe on the ModelForge server; signed in, the panel shows them."
+     },
+     "versions": [
+      {
+       "step": "rodin_output",
+       "title": "Rodin output: one fused textured mesh, no rig",
+       "where": "ModelForge server, build job 20261214T210458Z-df4d72"
+      },
+      {
+       "step": "rig_it_copy",
+       "title": "Rig it copy: 17 bones, 8 moves, 1.70 m (not yet scaled)",
+       "where": "Drive: Lifeucate / GLB Files / Milo Rigging",
+       "drive_id": "1JmXsz4G99UY5hy-cUGRiRsi9h-yx8LP8",
+       "sha256_prefix": "c3eb21f1",
+       "note": "Face warped when running (41% of the cranium carried chest and arm weight)."
+      },
+      {
+       "lib": "milo_v5_rigged",
+       "made_by": "tools/lifeucate/milo/run.sh steps 0-7",
+       "review": "Passed the three-AI review, round 4 (Claude 7, Gemini 9, OpenAI 9)"
+      },
+      {
+       "lib": "milo_v5_face",
+       "made_by": "tools/lifeucate/milo/run.sh steps 8-9 (clip_twist.py, facerig.py)",
+       "review": "Passed the three-AI review, round 9"
+      },
+      {
+       "lib": "milo_v5_arms",
+       "made_by": "tools/lifeucate/milo/run.sh steps 10-12 (arm_rig.py, garment.py, climb.py)",
+       "review": "Preview, review pending"
+      },
+      {
+       "lib": "milo_v5_eyes",
+       "made_by": "tools/lifeucate/milo/eyeballs.py (run.sh step 11d)",
+       "review": "Preview, not passed review"
+      }
+     ]
+    },
+    {
+     "id": "v4",
+     "title": "v4: parts build (character kit, no projected image)",
+     "source_art": "milo_measured_sheet",
+     "build": {
+      "route": "tools/charkit (spec in, parts out), CPU only, no paid tools",
+      "settings": {
+       "spec": "data/milo_v4_spec.json",
+       "gate": "tools/charkit/gate.py"
+      },
+      "cost_usd": 0
+     },
+     "versions": [
+      {
+       "lib": "milo_v4_parts",
+       "made_by": "tools/charkit",
+       "review": "Auto-gate 190 of 190; not three-AI reviewed"
+      }
+     ]
+    },
+    {
+     "id": "v3",
+     "title": "v3: measured build (shape fitted to the sheet, colours projected from the art)",
+     "source_art": "milo_measured_sheet",
+     "build": {
+      "route": "tools/modelsheet + tools/ref2char, CPU only, no paid tools",
+      "settings": {
+       "spec": "data/milo_v3_spec.json"
+      },
+      "cost_usd": 0
+     },
+     "versions": [
+      {
+       "lib": "milo_v3_measured",
+       "made_by": "tools/ref2char",
+       "review": "Validator 109 of 115"
+      },
+      {
+       "lib": "milo_v31_patched",
+       "made_by": "tools/charkit/patch_atlas.py",
+       "review": "Likeness gate 30 of 30"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chef",
+   "name": "Chef (Mustache Man)",
+   "project": "Lifeucate",
+   "height_m": 1.75,
+   "source_art": [
+    {
+     "id": "chef_master_profile",
+     "title": "Chef (Mustache Man) master profile sheet (Lifeucate, height 175 cm, 8 angles plus overhead and underneath)",
+     "file": "chef_master_profile.png",
+     "sha256": "a4ae612452d7bc8e15dfd789a3d489e51913ef0d9fc254cc1f808d7c01b69182",
+     "drive_id": "1QjWYUVMKD1zGy4KeTw9QqJXSLjSiyVvx",
+     "thumb": "img/sheets/chef_master_profile.jpg",
+     "kind": "sheet"
+    }
+   ],
+   "lines": [],
+   "note": "Kit build v3 exists but fails review, so it is not in the library yet; no Rodin build."
+  },
+  {
+   "id": "curly",
+   "name": "Curly-Hair Girl",
+   "project": "Lifeucate",
+   "height_m": 1.45,
+   "source_art": [
+    {
+     "id": "curly_master_profile",
+     "title": "Curly-Hair Girl master profile sheet (Lifeucate, height 145 cm, 8 angles plus overhead and underneath)",
+     "file": "curly_master_profile.png",
+     "sha256": "9a8926946ccd898c4b9495cd397e54d75802a3c7be5ede901fdfee4d176aeaff",
+     "drive_id": "1fALPGOiS3W3m367x4bO4hCIqKaaOihd0",
+     "thumb": "img/sheets/curly_master_profile.jpg",
+     "kind": "sheet"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "bald",
+   "name": "Bald Girl",
+   "project": "Lifeucate",
+   "height_m": 1.32,
+   "source_art": [
+    {
+     "id": "bald_master_profile",
+     "title": "Bald Girl master profile sheet (Lifeucate, height 132 cm, 8 angles plus overhead and underneath)",
+     "file": "bald_master_profile.png",
+     "sha256": "3e2093868856b4b812e4dfea873d3e369ed9cee40c21a03120232a54689aceef",
+     "drive_id": "1pqh4IQOyhvm1RhVPm9wW-UjDg85H5X9K",
+     "thumb": "img/sheets/bald_master_profile.jpg",
+     "kind": "sheet"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "braids",
+   "name": "Braids Girl",
+   "project": "Lifeucate",
+   "height_m": 1.4,
+   "source_art": [
+    {
+     "id": "braids_master_profile",
+     "title": "Braids Girl master profile sheet (Lifeucate, height 140 cm, 8 angles plus overhead and underneath)",
+     "file": "braids_master_profile.png",
+     "sha256": "6037867469491c1636ca0943b8ab623b5f79e610c0d02c155935f9275fc9e091",
+     "drive_id": "1LIoDzpdVHVKYySNw3j9oCZL2gX5BSfBM",
+     "thumb": "img/sheets/braids_master_profile.jpg",
+     "kind": "sheet"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "hijab",
+   "name": "Hijab Girl",
+   "project": "Lifeucate",
+   "height_m": 1.38,
+   "source_art": [
+    {
+     "id": "hijab_master_profile",
+     "title": "Hijab Girl master profile sheet (Lifeucate, height 138 cm, 8 angles plus overhead and underneath)",
+     "file": "hijab_master_profile.png",
+     "sha256": "3474599d3c371ea56d624625e4b1e6471ae75c90613b6c6af879769fb6061e7f",
+     "drive_id": "1ThEehvYlT_MOYEEvAsNvj7fIUXThvkuc",
+     "thumb": "img/sheets/hijab_master_profile.jpg",
+     "kind": "sheet"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "turban",
+   "name": "Turban Boy",
+   "project": "Lifeucate",
+   "height_m": 1.5,
+   "source_art": [
+    {
+     "id": "turban_master_profile",
+     "title": "Turban Boy master profile sheet (Lifeucate, height 150 cm, 8 angles plus overhead and underneath)",
+     "file": "turban_master_profile.png",
+     "sha256": "ff2c0c9c9db6a905b7f003fdfe0ee0456c53159f1840742662bfbf22dc8f0789",
+     "drive_id": "1zJHE0s4uXu_5oBUZzcqXV5eD7BkAEW1b",
+     "thumb": "img/sheets/turban_master_profile.jpg",
+     "kind": "sheet"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "varsity",
+   "name": "Varsity Boy",
+   "project": "Lifeucate",
+   "height_m": 1.5,
+   "source_art": [
+    {
+     "id": "varsity_master_profile",
+     "title": "Varsity Boy master profile sheet (Lifeucate, height 150 cm, 8 angles plus overhead and underneath)",
+     "file": "varsity_master_profile.png",
+     "sha256": "34ed4d8bcff0106d171f4da4d8cc09c644a1e861e0ddfd99f85de26d0223c006",
+     "drive_id": "1sdqy8CwV6bq2rCmUrtt4c0D97JxMN0Ly",
+     "thumb": "img/sheets/varsity_master_profile.jpg",
+     "kind": "sheet"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "wheelchair",
+   "name": "Wheelchair Boy",
+   "project": "Lifeucate",
+   "height_m": 0.95,
+   "source_art": [
+    {
+     "id": "wheelchair_master_profile",
+     "title": "Wheelchair Boy master profile sheet (Lifeucate, height 95 cm, 8 angles plus overhead and underneath)",
+     "file": "wheelchair_master_profile.png",
+     "sha256": "5ed16570a958fd466326cbfb7de11e80d858ac0eb3048289bc7fba52255c7e06",
+     "drive_id": "101Se3gVlgPJkB1M3OPkmm9w6tCagsUZP",
+     "thumb": "img/sheets/wheelchair_master_profile.jpg",
+     "kind": "sheet"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "builder",
+   "name": "Builder",
+   "project": "Lifeucate",
+   "height_m": 1.68,
+   "source_art": [
+    {
+     "id": "builder_master_profile",
+     "title": "Builder master profile sheet (Lifeucate, height 168 cm, 8 angles plus overhead and underneath)",
+     "file": "builder_master_profile.png",
+     "sha256": "38e31a55c006f912ab65e7f51bad0a809efdb3d63c469955f7697b480a4693e3",
+     "drive_id": "1YuDu7wZiqa2zmlpCZKdw5CPhygtokLe_",
+     "thumb": "img/sheets/builder_master_profile.jpg",
+     "kind": "sheet"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "nurse",
+   "name": "Nurse",
+   "project": "Lifeucate",
+   "height_m": 1.65,
+   "source_art": [
+    {
+     "id": "nurse_master_profile",
+     "title": "Nurse master profile sheet (Lifeucate, height 165 cm, 8 angles plus overhead and underneath)",
+     "file": "nurse_master_profile.png",
+     "sha256": "f0d754dfc56226d00b830c8fe7032297c8433c74f02be7eff4c7a3fd495a9866",
+     "drive_id": "1Ue-HCdq3p8t9qN56oIlSK4SN3-4NHlEi",
+     "thumb": "img/sheets/nurse_master_profile.jpg",
+     "kind": "sheet"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "teacher",
+   "name": "Teacher",
+   "project": "Lifeucate",
+   "height_m": 1.66,
+   "source_art": [
+    {
+     "id": "teacher_master_profile",
+     "title": "Teacher master profile sheet (Lifeucate, height 166 cm, 8 angles plus overhead and underneath)",
+     "file": "teacher_master_profile.png",
+     "sha256": "bce6f1261dc9b9d9fe12e21991b0040129ac27f332cceb791d1cf20c4f5c55a9",
+     "drive_id": "1QM5EjI3LqYG6O13QaoZwDiuDqSb44s_L",
+     "thumb": "img/sheets/teacher_master_profile.jpg",
+     "kind": "sheet"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "grandmother",
+   "name": "Grandmother",
+   "project": "Lifeucate",
+   "height_m": 1.58,
+   "source_art": [
+    {
+     "id": "grandmother_master_profile",
+     "title": "Grandmother master profile sheet (Lifeucate, height 158 cm, 8 angles plus overhead and underneath)",
+     "file": "grandmother_master_profile.png",
+     "sha256": "e7f14927e444b401a4f3c1abe15eb86eb54e6174d6c70648c182827aa11fc977",
+     "drive_id": "1aLCkKm5zu_3lP0lRMI2FwH--mHRX9HmA",
+     "thumb": "img/sheets/grandmother_master_profile.jpg",
+     "kind": "sheet"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "mechanic",
+   "name": "Mechanic",
+   "project": "Lifeucate",
+   "height_m": 1.78,
+   "source_art": [
+    {
+     "id": "mechanic_master_profile",
+     "title": "Mechanic master profile sheet (Lifeucate, height 178 cm, 8 angles plus overhead and underneath)",
+     "file": "mechanic_master_profile.png",
+     "sha256": "97809ccdc7df7c289b1a811e15240e145b6ec094fe0074cae444c0c009d91cf8",
+     "drive_id": "1bE-4VpGpy0egRdRyfgMT1GqaJ573V64X",
+     "thumb": "img/sheets/mechanic_master_profile.jpg",
+     "kind": "sheet"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "farmer",
+   "name": "Farmer",
+   "project": "Lifeucate",
+   "height_m": 1.8,
+   "source_art": [
+    {
+     "id": "farmer_master_profile",
+     "title": "Farmer master profile sheet (Lifeucate, height 180 cm, 8 angles plus overhead and underneath)",
+     "file": "farmer_master_profile.png",
+     "sha256": "0d8655afe724d6274e35735818f96acb451c99dcbba230f3d40fe48480a6abc8",
+     "drive_id": "1HxqnZQreQOKKa8ULLB8wfwXY4HGBc7O2",
+     "thumb": "img/sheets/farmer_master_profile.jpg",
+     "kind": "sheet"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "suit",
+   "name": "Suit Man",
+   "project": "Lifeucate",
+   "height_m": 1.82,
+   "source_art": [
+    {
+     "id": "suit_master_profile",
+     "title": "Suit Man master profile sheet (Lifeucate, height 182 cm, 8 angles plus overhead and underneath)",
+     "file": "suit_master_profile.png",
+     "sha256": "39742f99d85044c0eeb4f5134fb8e135621f081dd230f4a8e0eeea30593f8d3e",
+     "drive_id": "1ftnvTEdIlAk_xdpFBCZJyA4w2HQXpeIf",
+     "thumb": "img/sheets/suit_master_profile.jpg",
+     "kind": "sheet"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "recon",
+   "name": "Recon the Raccoon",
+   "project": "Season 1 cast",
+   "source_art": [
+    {
+     "id": "season1_sheet",
+     "title": "Recon the Raccoon Season 1 character sheet",
+     "kind": "sheet",
+     "missing": true,
+     "note": "The library entries say this model was built from the Season 1 character sheet, but the sheet itself is not stored in ModelForge, so it cannot be linked yet."
+    }
+   ],
+   "lines": [
+    {
+     "id": "main",
+     "title": "Recon the Raccoon: Rodin build from the Season 1 sheet",
+     "source_art": "season1_sheet",
+     "build": {
+      "route": "hyper3d Rodin Gen-2, finished in Blender (rig, weights, moves, eye clean-up)"
+     },
+     "versions": [
+      {
+       "lib": "recon_v3"
+      },
+      {
+       "lib": "recon_v4"
+      },
+      {
+       "lib": "recon_v5"
+      },
+      {
+       "lib": "recon_v6"
+      },
+      {
+       "lib": "recon_v7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chip",
+   "name": "Chip",
+   "project": "Season 1 cast",
+   "source_art": [
+    {
+     "id": "season1_sheet",
+     "title": "Chip Season 1 character sheet",
+     "kind": "sheet",
+     "missing": true,
+     "note": "The library entries say this model was built from the Season 1 character sheet, but the sheet itself is not stored in ModelForge, so it cannot be linked yet."
+    }
+   ],
+   "lines": [
+    {
+     "id": "main",
+     "title": "Chip: Rodin build from the Season 1 sheet",
+     "source_art": "season1_sheet",
+     "build": {
+      "route": "hyper3d Rodin Gen-2, finished in Blender (rig, weights, moves, eye clean-up)"
+     },
+     "versions": [
+      {
+       "lib": "chip"
+      },
+      {
+       "lib": "chip_v2"
+      },
+      {
+       "lib": "chip_v3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "soy",
+   "name": "Soy",
+   "project": "Season 1 cast",
+   "source_art": [
+    {
+     "id": "season1_sheet",
+     "title": "Soy Season 1 character sheet",
+     "kind": "sheet",
+     "missing": true,
+     "note": "The library entries say this model was built from the Season 1 character sheet, but the sheet itself is not stored in ModelForge, so it cannot be linked yet."
+    }
+   ],
+   "lines": [
+    {
+     "id": "main",
+     "title": "Soy: Rodin build from the Season 1 sheet",
+     "source_art": "season1_sheet",
+     "build": {
+      "route": "hyper3d Rodin Gen-2, finished in Blender (rig, weights, moves, eye clean-up)"
+     },
+     "versions": [
+      {
+       "lib": "soy"
+      },
+      {
+       "lib": "soy_v2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dumpy",
+   "name": "Dumpy",
+   "project": "Season 1 cast",
+   "source_art": [
+    {
+     "id": "season1_sheet",
+     "title": "Dumpy Season 1 character sheet",
+     "kind": "sheet",
+     "missing": true,
+     "note": "The library entries say this model was built from the Season 1 character sheet, but the sheet itself is not stored in ModelForge, so it cannot be linked yet."
+    }
+   ],
+   "lines": [
+    {
+     "id": "main",
+     "title": "Dumpy: Rodin build from the Season 1 sheet",
+     "source_art": "season1_sheet",
+     "build": {
+      "route": "hyper3d Rodin Gen-2, finished in Blender (rig, weights, moves, eye clean-up)"
+     },
+     "versions": [
+      {
+       "lib": "dumpy"
+      },
+      {
+       "lib": "dumpy_v2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "elijah",
+   "name": "Elijah",
+   "project": "Season 1 cast",
+   "source_art": [
+    {
+     "id": "season1_sheet",
+     "title": "Elijah Season 1 character sheet",
+     "kind": "sheet",
+     "missing": true,
+     "note": "The library entries say this model was built from the Season 1 character sheet, but the sheet itself is not stored in ModelForge, so it cannot be linked yet."
+    }
+   ],
+   "lines": [
+    {
+     "id": "main",
+     "title": "Elijah: Rodin build from the Season 1 sheet",
+     "source_art": "season1_sheet",
+     "build": {
+      "route": "hyper3d Rodin Gen-2, finished in Blender (rig, weights, moves, eye clean-up)"
+     },
+     "versions": [
+      {
+       "lib": "elijah"
+      },
+      {
+       "lib": "elijah_v2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doda",
+   "name": "D.O.D.A.",
+   "project": "Season 1 cast",
+   "source_art": [
+    {
+     "id": "season1_sheet",
+     "title": "D.O.D.A. Season 1 character sheet",
+     "kind": "sheet",
+     "missing": true,
+     "note": "The library entries say this model was built from the Season 1 character sheet, but the sheet itself is not stored in ModelForge, so it cannot be linked yet."
+    }
+   ],
+   "lines": [
+    {
+     "id": "main",
+     "title": "D.O.D.A.: Rodin build from the Season 1 sheet",
+     "source_art": "season1_sheet",
+     "build": {
+      "route": "hyper3d Rodin Gen-2, finished in Blender (rig, weights, moves, eye clean-up)"
+     },
+     "versions": [
+      {
+       "lib": "doda"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cohen_hedgehog",
+   "name": "Cohen the hedgehog",
+   "project": "Season 1 cast",
+   "source_art": [
+    {
+     "id": "season1_sheet",
+     "title": "Cohen the hedgehog Season 1 character sheet",
+     "kind": "sheet",
+     "missing": true,
+     "note": "The library entries say this model was built from the Season 1 character sheet, but the sheet itself is not stored in ModelForge, so it cannot be linked yet."
+    }
+   ],
+   "lines": [
+    {
+     "id": "main",
+     "title": "Cohen the hedgehog: Rodin build from the Season 1 sheet",
+     "source_art": "season1_sheet",
+     "build": {
+      "route": "hyper3d Rodin Gen-2, finished in Blender (rig, weights, moves, eye clean-up)"
+     },
+     "versions": [
+      {
+       "lib": "cohen"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cohen_avatar",
+   "name": "Cohen (person avatar)",
+   "project": "People",
+   "source_art": [
+    {
+     "id": "owner_photos",
+     "title": "Owner photos of Cohen",
+     "kind": "photos",
+     "private": true,
+     "note": "Private: the photos stay on the ModelForge server and are never stored in GitHub or shown here."
+    }
+   ],
+   "lines": [
+    {
+     "id": "avatar",
+     "title": "Photo avatar from owner photos",
+     "source_art": "owner_photos",
+     "build": {
+      "route": "Uploads screen GPU build (Hunyuan3D-2mv)",
+      "job": "20261128T043857Z-956b19",
+      "note": "v4 shape; head remeshed, sleeves and sneakers rebuilt; hands from the MakeHuman CC0 base mesh"
+     },
+     "versions": [
+      {
+       "lib": "cohen_avatar_v3"
+      },
+      {
+       "lib": "cohen_avatar_v4"
+      },
+      {
+       "lib": "cohen_avatar_v5"
+      },
+      {
+       "lib": "cohen_avatar_v6"
+      },
+      {
+       "lib": "cohen_layers_v1",
+       "made_by": "layers and closet (PR #433)"
+      },
+      {
+       "step": "ears9_face",
+       "title": "Approved talking face (v7 face, ears9 to ears13)",
+       "where": "owner-review/cohen-ears9/cohen_full13_talking.glb (PR #535)"
+      },
+      {
+       "lib": "cohen_talk_v1",
+       "made_by": "tools/build_cohen_talk.py (face from ears9, rig and closet from cohen_layers_v1)"
+      },
+      {
+       "lib": "cohen_talk_v2",
+       "made_by": "tools/build_cohen_talk.py with COHEN_V2=1 (new body below the head)"
+      }
+     ]
+    },
+    {
+     "id": "upload_fix",
+     "title": "Fixed copy of Edgar's upload cohen_full13_talk.glb",
+     "source_art": "owner_photos",
+     "build": {
+      "route": "tools/fix_cohen_upload.py on the upload (kept unchanged in Uploads)"
+     },
+     "versions": [
+      {
+       "step": "upload",
+       "title": "Edgar's upload cohen_full13_talk.glb",
+       "where": "Uploads (sha256 dfe311e9…)",
+       "sha256_prefix": "dfe311e9"
+      },
+      {
+       "lib": "cohen_full13_talk_fixed",
+       "made_by": "tools/fix_cohen_upload.py"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
