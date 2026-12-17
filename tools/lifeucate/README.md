@@ -9,6 +9,17 @@ Plan: https://claude.ai/artifact/E7f9XE8THX4iWYvBAGHD2A
   Generator input = `generator_views` in `characters.json`, in that order.
 
 Sheets and cut views live outside git (Drive and the project files folder `lifeucate-pipeline/`).
-Steps 3-6 (scale, clean, split parts, rig + face) will be one runner here, built from the Milo fix scripts
-(`tools/lifeucate/milo/`, Milo thread) and proven by reproducing the fixed Milo from a fresh v5 copy.
+- `run_character.sh ID SRC.glb OUT.glb`: Milo's fix steps (`milo/`, see its README) for any character:
+  head and neck weights, bone-heat arm weights, parts (body, hair, top, bottoms), closet (bald, bare chest),
+  scale to the sheet height with feet on the floor. Per-character settings in `characters/ID.env`.
+  - Thresholds are applied in "Milo frame" (`milo/frame.py`): heights mapped between the rig's own joints,
+    width by shoulder width. Identity for Milo. The head band comes from the neck and head joints unless `BAND` is set.
+  - The forehead-clump repair (`forelock.py`) is a fix for Milo's own defect and runs only if `LOCK_COMPONENTS` is set.
+  - `LIFEUCATE_HAIR=nonskin` classes any non-skin colour on the head as hair/headwear (grey, red, hijab, turban);
+    `LIFEUCATE_LABELS` (JSON) renames the part labels.
+  - Proof (2026-12-17): `run_character.sh milo <Drive Milo Rigging GLB, sha256 c3eb21f1...>` gives
+    sha256 8b4fd06c..., byte-identical to `host/public/models/data/milo_v5_rigged.glb`. A copy of Milo resized
+    1.37x and moved 0.25 up (raw 2.33 m) gives the same parts within 8 of 92,722 triangles and a 1.28 m result.
+  - Not yet covered: accessories (glasses, hearing aids, headphones, cane, prosthesis, wheelchair) as their own
+    parts, face shapes/eye nodes, and checking the thresholds on a second real Rodin build.
 Known: the builder hero crop still includes the ruler; hero images are reference only, never generator input.

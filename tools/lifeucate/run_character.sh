@@ -1,0 +1,29 @@
+#!/bin/bash
+# Lifeucate character fix pipeline (Milo v5 steps for any character).
+# usage: run_character.sh ID SRC.glb OUT.glb
+#   ID  = a character id in characters.json (height); optional settings in characters/ID.env
+#   SRC = the Rig-it rigged Rodin build of that character (same recipe as Milo v5)
+# Steps and scripts are Milo's (milo/README.md). Thresholds are applied in "Milo frame" (milo/frame.py),
+# the head band comes from the character's own neck and head joints, and the forehead-clump repair runs only
+# when characters/ID.env sets LOCK_COMPONENTS (it is a fix for one model's defect, not a general step).
+set -e
+ID=$1; SRC=$(realpath "$2"); OUT=$(realpath -m "$3"); H=$(cd "$(dirname "$0")" && pwd); M=$H/milo
+export MILO_WORK=${MILO_WORK:-/tmp/lifeucate/$ID}; W=$MILO_WORK; mkdir -p $W/closet; BPY=${BPY:-/tmp/bpyenv}
+[ -f $H/characters/$ID.env ] && source $H/characters/$ID.env
+SHEET_H=$(python3 -c "import json;c=[c for c in json.load(open('$H/characters.json'))['characters'] if c['id']=='$ID'][0];print(c['height_cm']/100)")
+read LO HI <<<"${BAND:-$(cd $M && python3 -c "from load import *;from frame import Frame;g,B,P,*_=load('$SRC');print(*Frame(g,P).band())")}"
+[ -n "$HI" ] || { echo "could not read the neck and head joints of $SRC"; exit 1; }
+echo "$ID: sheet height $SHEET_H m, head band $LO to $HI"
+python3 $M/vcol.py $SRC
+node $M/head_weights.mjs $SRC $W/s1.glb $LO $HI
+$BPY/bin/python $M/heat_weights.py -- $W/s1.glb $W/heat.npz
+python3 $M/apply_arm_weights.py $W/s1.glb $W/heat.npz $W/s2.glb
+if [ -n "$LOCK_COMPONENTS" ]; then python3 $M/forelock.py $W/s2.glb $W/s3.glb; else cp $W/s2.glb $W/s3.glb; fi
+python3 $M/split_parts.py $W/s3.glb $W/s4.glb
+python3 $M/closet.py $W/s4.glb $W/closet
+S=$(python3 -c "import sys;sys.path.insert(0,'$M');from load import *;g,B,P,*_=load('$W/s4.glb');print($SHEET_H/(P[:,1].max()-P[:,1].min()))")
+DY=$(python3 -c "import sys;sys.path.insert(0,'$M');from load import *;g,B,P,*_=load('$W/s4.glb');print(-$S*P[:,1].min())")
+python3 $M/scale.py $W/s4.glb $OUT $S $DY
+for f in hair__bald top__bare; do python3 $M/scale.py $W/closet/$f.glb $W/closet/${f}_scaled.glb $S $DY; done
+python3 $M/measure.py $W/s1.glb $W/s2.glb
+sha256sum $OUT

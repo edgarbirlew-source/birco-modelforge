@@ -10,7 +10,8 @@ for i,n in enumerate(bn): H[:,names.index(n)]=MW[k,i]
 O=np.zeros((len(P),17)); np.add.at(O,(np.repeat(np.arange(len(P)),4),J.ravel()),Wt.ravel())
 armj=[names.index(n) for n in names if n.startswith(('upperarm','forearm','hand'))]
 am=np.maximum(O[:,armj].sum(1),H[:,armj].sum(1))
-y=P[:,1]
+from frame import Frame
+fr=Frame(g,P); y=fr.to_milo(P)[:,1]  # Milo frame (identity for Milo)
 sel=(am>0.02)&(y<0.31)
 # fade out toward the stabilized head band
 f=np.clip((0.31-y)/0.04,0,1)*sel
