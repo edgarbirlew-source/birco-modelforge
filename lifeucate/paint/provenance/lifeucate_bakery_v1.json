@@ -1,0 +1,28 @@
+{
+ "id": "lifeucate_bakery_v1",
+ "made": "2026-12-17",
+ "base_commit": "3388c46 (origin/main)",
+ "method": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/bakery.py builds the shape to the approved drawing's measured outline and bakes the approved drawing's own paint onto it (one 2048 texture).",
+ "source_drawing": {
+  "file": "lifeucate/paint/refs/bakery-views.png",
+  "sha256": "932db1af32d04d23a3ef285b1bd2739ffb502fde2116fd4988f5deef80491ca3",
+  "from": "Grokbot's approved reference sheet (PR #730, lifeucate/refs/bakery-views.png)"
+ },
+ "builder": {
+  "forge.py": "bc7b90f778d3dab2d34b884110443dfc6eae85ab44cd90ce51212a40cce2ee6c",
+  "bakery.py": "a0413299c4509d09e3be9e3374cf201917734b1505e2c5345eca6149288205e6"
+ },
+ "output": {
+  "glb": "host/public/models/data/lifeucate_bakery_v1.glb",
+  "sha256": "ecc7af040f94aa92c922ea40d47d1a9441b83d090ca9e7460bf764a5a3e0598d",
+  "bytes": 1413880,
+  "tris": 9928,
+  "size_m": [
+   8.05,
+   5.94,
+   7.31
+  ]
+ },
+ "rebuild": "python3 lifeucate/paint/bakery.py <out dir>",
+ "status": "for owner review only; not in library.json"
+}

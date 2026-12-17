@@ -1,0 +1,9 @@
+{
+ "sheet": "refs/bakery-views.png",
+ "panels": [
+  {"name": "front", "axis": "x", "u0": 163.5, "su": 40.74, "v0": 452, "sv": 40.2, "y0": 0.2, "w0": 0, "col": [0, 345]},
+  {"name": "three_quarter", "azimuth": 45, "elevation": 10, "cx": 522, "cy": 352, "su": 37, "sv": 37, "col": [345, 690]},
+  {"name": "side", "axis": "-z", "u0": 723, "su": 40.74, "v0": 462, "sv": 41.4, "y0": 0.2, "w0": 0, "col": [690, 990]},
+  {"name": "back", "axis": "-x", "u0": 1130.5, "su": 32.34, "v0": 462, "sv": 41.4, "y0": 0.2, "w0": 0, "col": [990, 1280]}
+ ]
+}
