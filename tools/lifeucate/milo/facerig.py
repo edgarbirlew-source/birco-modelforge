@@ -313,6 +313,9 @@ for side, nm in (('L', 'Left'), ('R', 'Right')):
 # body-space -> the lids are skinned to the head bone only, in the same skin as the body
 
 # ---- write the body mesh back with its morph targets ----
+LIDS = os.environ.get('FACE_LIDS', '1') != '0'   # FACE_LIDS=0: no eyelids (no blink, wink or squint)
+if not LIDS:
+    for k in [k for k in D if k.startswith(('eyeBlink', 'eyeSquint'))]: del D[k]
 names = sorted(k for k, d in D.items() if np.abs(d).max() > 1e-6)
 print('morph targets', len(names), names)
 prim['attributes'] = {
@@ -334,21 +337,22 @@ def sparse_target(dlt):
 prim['targets'] = [{'POSITION': sparse_target(D[k])} for k in names]
 mesh = g['meshes'][g['nodes'][bodyN]['mesh']]; mesh['extras'] = {**mesh.get('extras', {}), 'targetNames': names}; mesh['weights'] = [0.0] * len(names)
 
-ln = sorted(lid_targets)
-lmat = {'name': 'eyelids', 'pbrMetallicRoughness': {'baseColorFactor': [1, 1, 1, 1], 'metallicFactor': 0.0, 'roughnessFactor': 0.62}}
-g['materials'].append(lmat)
-lprim = {'attributes': {'POSITION': add(LP.astype(np.float32), 5126, 'VEC3', 34962, True), 'NORMAL': add(LN.astype(np.float32), 5126, 'VEC3', 34962),
-    'COLOR_0': add(LC.astype(np.float32), 5126, 'VEC3', 34962), 'JOINTS_0': add(np.tile([hj, 0, 0, 0], (nL, 1)).astype(np.uint8), 5121, 'VEC4', 34962),
-    'WEIGHTS_0': add(np.tile([1.0, 0, 0, 0], (nL, 1)).astype(np.float32), 5126, 'VEC4', 34962)},
-    'indices': add(LT.ravel().astype(np.uint32), 5125, 'SCALAR', 34963), 'material': len(g['materials']) - 1,
-    'targets': [{'POSITION': add(lid_targets[k].astype(np.float32), 5126, 'VEC3', 34962, True)} for k in ln]}
-g['meshes'].append({'name': 'eyelids', 'primitives': [lprim], 'weights': [0.0] * len(ln), 'extras': {'targetNames': ln}})
-lidNode = {'name': 'eyelids', 'mesh': len(g['meshes']) - 1, 'skin': g['nodes'][bodyN]['skin'], 'extras': {'mf_face_part': 'eyelids'}}
-g['nodes'].append(lidNode); li = len(g['nodes']) - 1
-par = next((i for i, n_ in enumerate(g['nodes']) if bodyN in n_.get('children', [])), None)
-if par is None: g['scenes'][g.get('scene', 0)]['nodes'].append(li)
-else: g['nodes'][par]['children'].append(li)
-print('eyelids', nL, 'vertices', len(LT), 'triangles, skin colour', np.round(skin_rgb * 255).tolist())
+if LIDS:
+    ln = sorted(lid_targets)
+    lmat = {'name': 'eyelids', 'pbrMetallicRoughness': {'baseColorFactor': [1, 1, 1, 1], 'metallicFactor': 0.0, 'roughnessFactor': 0.62}}
+    g['materials'].append(lmat)
+    lprim = {'attributes': {'POSITION': add(LP.astype(np.float32), 5126, 'VEC3', 34962, True), 'NORMAL': add(LN.astype(np.float32), 5126, 'VEC3', 34962),
+        'COLOR_0': add(LC.astype(np.float32), 5126, 'VEC3', 34962), 'JOINTS_0': add(np.tile([hj, 0, 0, 0], (nL, 1)).astype(np.uint8), 5121, 'VEC4', 34962),
+        'WEIGHTS_0': add(np.tile([1.0, 0, 0, 0], (nL, 1)).astype(np.float32), 5126, 'VEC4', 34962)},
+        'indices': add(LT.ravel().astype(np.uint32), 5125, 'SCALAR', 34963), 'material': len(g['materials']) - 1,
+        'targets': [{'POSITION': add(lid_targets[k].astype(np.float32), 5126, 'VEC3', 34962, True)} for k in ln]}
+    g['meshes'].append({'name': 'eyelids', 'primitives': [lprim], 'weights': [0.0] * len(ln), 'extras': {'targetNames': ln}})
+    lidNode = {'name': 'eyelids', 'mesh': len(g['meshes']) - 1, 'skin': g['nodes'][bodyN]['skin'], 'extras': {'mf_face_part': 'eyelids'}}
+    g['nodes'].append(lidNode); li = len(g['nodes']) - 1
+    par = next((i for i, n_ in enumerate(g['nodes']) if bodyN in n_.get('children', [])), None)
+    if par is None: g['scenes'][g.get('scene', 0)]['nodes'].append(li)
+    else: g['nodes'][par]['children'].append(li)
+    print('eyelids', nL, 'vertices', len(LT), 'triangles, skin colour', np.round(skin_rgb * 255).tolist())
 
 # ---- eye anchor nodes for glasses (children of the head bone; the face panel finds them by name) ----
 Rinv = np.linalg.inv(Rhead)
