@@ -2,8 +2,14 @@
    /api/say, with our keys: nobody needs an outside account). Voice picker, speed and pitch, saved per character; New voice
    makes one from a recorded or uploaded sample (consent box) or, with ElevenLabs, from a description. His mouth
    moves with the sound: the loudness opens the jaw, bright sounds (s, ee) part and widen the lips, dark ones (oo, o)
-   round them. His body plays the Talk move without its own mouth track while he speaks. */
-import { applyFaceMorph, bindFaceMorphs } from './mf-face-bindings.mjs';
+   round them. His body plays the Talk move without its own mouth track while he speaks.
+   Speech mouth shapes (2026-12-17): a face that has them (tools/lifeucate/speech/visemes.py: funnel, pucker, stretch, press,
+   lower lip roll, or baked viseme_* shapes) is driven from the typed words instead (mf-visemes.mjs): each sound gets its
+   mouth shape (m b p press the lips, oo puckers, ee widens, ah opens), fitted onto the talking in the sound, with the loudness
+   on top and the brows following the line. Mouth only plays the words with no sound (free, no voice engine needed);
+   Sound file plays your own recording of the line. */
+import { applyFaceMorph, bindFaceMorphs, restoreFaceMorphs } from './mf-face-bindings.mjs';
+import { VISEMES, SHAPES, lineTimeline, sampleLine, sampleVisemes, envelope, fitToSound, gainAt } from './mf-visemes.mjs';
 
 const SPEECH_SHAPES = {
   jawOpen: ['jawOpen'],
@@ -15,12 +21,15 @@ const SPEECH_SHAPES = {
 export function attachSay(el, root, { THREE, clips = [], getMixer, stopAnims, model = null } = {}) {
   if (!el || !root) return null;
   const bindings = bindFaceMorphs(root, Object.values(SPEECH_SHAPES).flat());
-  if (!bindings.has('jawOpen')) return null;
+  const vb = bindFaceMorphs(root, [...SHAPES, ...Object.keys(VISEMES).map(v => 'viseme_' + v)]);
+  const lip = ['mouthFunnel', 'mouthPucker', 'mouthPressLeft', 'mouthStretchLeft'].filter(n => vb.has(n)).length >= 2 ? 'arkit' : vb.has('viseme_aa') ? 'baked' : null;
+  if (!bindings.has('jawOpen') && !lip) return null;
   const targets = Object.fromEntries(Object.entries(SPEECH_SHAPES).map(([channel, [first, ...others]]) =>
     [channel, bindings.has(first) ? [first] : others.filter(name => bindings.has(name))]));
   const box = document.createElement('div'); box.className = 'say-box'; box.id = 'say-box';
   box.innerHTML = `<b>Say</b> <span class="say-sub">type a line and he says it</span>
     <div class="say-row"><input id="say-text" maxlength="240" placeholder="Hi, I'm Cohen!" aria-label="What he says"><button type="button" id="say-go">🔊 Say</button></div>
+    <div class="say-row2" id="say-lip" hidden><button type="button" class="say-b" id="say-mouth">👄 Mouth only</button><label class="say-b say-file">🎵 Sound file<input type="file" id="say-lfile" accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg,.opus,.flac" hidden></label><span class="say-sub">his mouth makes the shapes of the words you typed</span></div>
     <div class="say-voice" id="say-voice" hidden>
       <label class="say-l">Voice <select id="say-pick" aria-label="Voice"></select></label>
       <label class="say-l">Speed <span id="say-speed-v">1.00×</span><input type="range" id="say-speed" min="0.7" max="1.2" step="0.05" value="1" aria-label="Speed"></label>
@@ -194,11 +203,12 @@ export function attachSay(el, root, { THREE, clips = [], getMixer, stopAnims, mo
   const set = (channel, value) => {
     for (const name of targets[channel]) applyFaceMorph(bindings, name, value);
   };
-  let ctx = null, src = null, raf = 0, act = null, speechRest = [];
+  let ctx = null, src = null, raf = 0, act = null, speechRest = [], silent = false;
   function stop() {
-    cancelAnimationFrame(raf); raf = 0; try { src?.stop(); } catch (e) { } src = null;
+    cancelAnimationFrame(raf); raf = 0; try { src?.stop(); } catch (e) { } src = null; silent = false;
     for (const [mesh, index, weight] of speechRest) mesh.morphTargetInfluences[index] = weight;
     speechRest = [];
+    if (lip) restoreFaceMorphs(vb);
     if (act) { act.fadeOut(0.3); const a = act; setTimeout(() => a.stop(), 350); act = null; }
     $('#say-go').textContent = '🔊 Say';
   }
@@ -232,7 +242,7 @@ export function attachSay(el, root, { THREE, clips = [], getMixer, stopAnims, mo
   const ping = () => { if (document.visibilityState === 'visible' && st?.engines?.mf?.ready) fetch('/api/voice/wake', { credentials: 'same-origin' }).catch(() => { }); };
   setTimeout(ping, 3000); const warm = setInterval(ping, 4 * 60e3); document.addEventListener('visibilitychange', ping);
   async function go() {
-    if (src) return stop();
+    if (src || silent) return stop();
     const text = $('#say-text').value.trim(); if (!text) return msg('Type what he should say first.');
     ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); await ctx.resume().catch(() => { });
     $('#say-go').disabled = true; msg(vOf(cur.voice)?.engine === 'mf' ? 'Making his voice on our engine… (the first line after a quiet spell takes longer)' : 'Making his voice…');
@@ -242,11 +252,34 @@ export function attachSay(el, root, { THREE, clips = [], getMixer, stopAnims, mo
       const cached = r.headers.get('X-MF-Cached') === '1';
       buf = await ctx.decodeAudioData(await r.arrayBuffer()); box.dataset.dur = buf.duration.toFixed(3); box.dataset.cached = cached ? '1' : '0'; msg(cached ? 'Saying it (he has said this before, so it cost nothing).' : 'Saying it.');
     } catch (e) { msg(e.message); return; } finally { $('#say-go').disabled = false; }
+    play(text, buf);
+  }
+  /* buf: decoded sound, or null for Mouth only (the words' own timing, no sound) */
+  function play(text, buf) {
     stopAnims?.();
-    speechRest = Object.values(targets).flat().flatMap(name =>
-      (bindings.get(name) ?? []).map(({ mesh, index }) => [mesh, index, mesh.morphTargetInfluences[index]]));
+    speechRest = [...Object.values(targets).flat(), ...(lip ? [...vb.keys()] : [])].flatMap(name =>
+      (bindings.get(name) ?? vb.get(name) ?? []).map(({ mesh, index }) => [mesh, index, mesh.morphTargetInfluences[index]]));
     const talk = clips.find(c => /^talk$/i.test(c.name)), mixer = getMixer?.();
     if (talk && mixer && THREE) { const body = new THREE.AnimationClip('say_body', talk.duration, talk.tracks.filter(t => !/morphTargetInfluences/.test(t.name))); act = mixer.clipAction(body); act.reset().fadeIn(0.25).play(); }
+    if (lip) {   // speech mouth shapes from the words, fitted onto the sound
+      const tl = lineTimeline(text, { rate: buf ? 1 : cur.speed || 1 });
+      const fit = buf ? fitToSound(tl, envelope(buf.getChannelData(0), buf.sampleRate)) : tl;
+      box.dataset.visemes = fit.events.map(e => e.v).join(' '); box.dataset.dur = (buf ? buf.duration : fit.duration).toFixed(3);
+      let t0 = 0;
+      const tick = () => {
+        const t = buf ? ctx.currentTime - t0 : (performance.now() - t0) / 1000;
+        if (!buf && t > fit.duration) { stop(); return; }
+        const g = buf ? gainAt(fit, t) : 1, w = lip === 'arkit' ? sampleLine(fit, t, g) : sampleVisemes(fit, t, g);
+        for (const [k, v] of Object.entries(w)) applyFaceMorph(vb, k, v);
+        box.dataset.jaw = (w.jawOpen ?? w.viseme_aa ?? 0).toFixed(3);
+        raf = requestAnimationFrame(tick);
+      };
+      if (buf) {
+        src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination);
+        src.onended = () => { if (src) stop(); }; t0 = ctx.currentTime; src.start();
+      } else { silent = true; t0 = performance.now(); }
+      $('#say-go').textContent = '■ Stop'; tick(); return;
+    }
     const an = ctx.createAnalyser(); an.fftSize = 1024; an.smoothingTimeConstant = 0.3;
     src = ctx.createBufferSource(); src.buffer = buf; src.connect(an); an.connect(ctx.destination);
     const td = new Float32Array(an.fftSize), fd = new Uint8Array(an.frequencyBinCount); let jaw = 0, wide = 0, round = 0;
@@ -265,6 +298,17 @@ export function attachSay(el, root, { THREE, clips = [], getMixer, stopAnims, mo
     };
     src.onended = () => { if (src) stop(); };
     src.start(); $('#say-go').textContent = '■ Stop'; tick();
+  }
+  const lineText = () => { const t = $('#say-text').value.trim(); if (!t) msg('Type what he should say first.'); return t; };
+  if (lip) {
+    $('#say-lip').hidden = false;
+    $('#say-mouth').onclick = () => { if (src || silent) return stop(); const t = lineText(); if (!t) return; play(t, null); msg('Mouth only: no sound, his mouth makes the shapes of the words.'); };
+    $('#say-lfile').onchange = async e => {
+      const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; const t = lineText(); if (!t) return;
+      if (src || silent) stop();
+      try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); await ctx.resume().catch(() => { }); const buf = await ctx.decodeAudioData(await f.arrayBuffer()); play(t, buf); msg(`Playing “${f.name}” with his mouth on the typed words.`); }
+      catch (err) { msg('That sound file could not be read here. Try an MP3, M4A or WAV.'); }
+    };
   }
   $('#say-go').onclick = go; $('#say-text').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } };
   return { stop: () => { stop(); clearInterval(warm); document.removeEventListener('visibilitychange', ping); }, el: box };
