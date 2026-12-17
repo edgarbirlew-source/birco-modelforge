@@ -38,7 +38,12 @@ Each item names the tool in `tools/lifeucate/milo/` that fixes it (run in order 
     twist by clamping it: Milo's 20-degree clamp is what turned his palms down. Bend the forearm about a hinge square to the
     forearm, or the bend also spins it.
 12. **Baked armpit shadow.** Image-to-3D bakes the arms-down shadow into the texture; once the arms go up it shows as brown
-    smears. `armpit_paint.py` lifts it to the surrounding skin and shirt colour.
+    smears. `armpit_paint.py` lifts it to the surrounding skin and shirt colour. It also turns pale shirt-white texels on the body skin at the
+    armhole to skin colour (they read as a white tuft once that skin stretches).
+    **Armpit blend band.** With linear skinning, a narrow chest-to-arm blend under the armpit stretches one strip of skin into a web
+    (review r11). `arm_rig.py` blends the torso side over a wide band (TORSO_IN 0.24 S, Y0 0.32 S). Do not force a sleeveless top's
+    armhole to the chest alone: the skin under it keeps following the arm and the shirt tears off (tried twice). Keep arm lift
+    near 120 degrees and let the shoulder bone add the rest.
 13. **Arm weights from bone heat need the bone tails fixed first.** glTF import points hand and foot tails the wrong way, and that
     put thigh weight in the chest (`heat_weights.py`).
 

@@ -59,7 +59,11 @@ skin['inverseBindMatrices'] = add(IB.reshape(-1, 16), 5126, 'MAT4')
 jn = [N[j]['name'] for j in J]; kc = jn.index('chest')
 def smooth(v, a, b_): t = np.clip((v - a) / (b_ - a), 0, 1); return t * t * (3 - 2 * t)
 moved = 0
-TORSO_IN, TORSO_OUT = 0.14, 0.05   # torso side: fully chest at |x| < upper-arm joint - 0.14 S, untouched past - 0.05 S
+TORSO_IN, TORSO_OUT = float(os.environ.get('TORSO_IN', '0.24')), float(os.environ.get('TORSO_OUT', '0.0'))
+TORSO_Y0, TORSO_Y1 = float(os.environ.get('TORSO_Y0', '0.32')), float(os.environ.get('TORSO_Y1', '0.02'))
+TOP_SLEEVELESS = os.environ.get('TOP_SLEEVELESS', '0') == '1'
+CHEER_EL = float(os.environ.get('CHEER_EL', '118'))
+  # torso side: fully chest at |x| < upper-arm joint - 0.14 S, untouched past - 0.05 S
 for mi, nd in enumerate(N):
     if 'mesh' not in nd or nd.get('skin') != 0: continue
     for pr in g['meshes'][nd['mesh']]['primitives']:
@@ -79,7 +83,10 @@ for mi, nd in enumerate(N):
         # the arm, raising the arm dragged the shirt's armhole and the side of the chest up into the armpit as a white smear
         for side, s in (('L', 1), ('R', -1)):
             ku = jn.index('upperarm.' + side); ua = jw['upperarm.' + side]; lat = s * P[:, 0]
-            ft = (1 - smooth(lat, abs(ua[0]) - TORSO_IN * S, abs(ua[0]) - TORSO_OUT * S)) * (1 - smooth(P[:, 1], ua[1] - 0.22 * S, ua[1] - 0.06 * S))
+            ft = (1 - smooth(lat, abs(ua[0]) - TORSO_IN * S, abs(ua[0]) - TORSO_OUT * S)) * (1 - smooth(P[:, 1], ua[1] - TORSO_Y0 * S, ua[1] - TORSO_Y1 * S))
+            if g['meshes'][nd['mesh']].get('name', '').startswith('top') and TOP_SLEEVELESS:
+                # a sleeveless top has nothing on the arm: its armhole edge keeps to the chest, or it flies up into the armpit as a white tuft
+                ft = np.maximum(ft, 1 - smooth(lat, abs(ua[0]) + 0.02 * S, abs(ua[0]) + 0.10 * S))
             for v in np.where((Jt == ku).any(1) & (ft > 1e-3))[0]:
                 c = np.where(Jt[v] == ku)[0][0]; extra = W[v, c] * ft[v]; W[v, c] -= extra
                 sl = np.where(Jt[v] == kc)[0]
@@ -115,7 +122,7 @@ def cheer(t, T):
     p = t / T; pump = 0.5 - 0.5 * np.cos(4 * np.pi * p)              # two pumps a loop
     out = {}
     for side, s in (('L', 1), ('R', -1)):
-        U = dirn(126 + 8 * (1 - pump), 12, s); Ru = aim(side, s, U, unit(Z + PALM_OUT * s * X))
+        U = dirn(CHEER_EL + 8 * (1 - pump), 12, s); Ru = aim(side, s, U, unit(Z + PALM_OUT * s * X))
         e = 20 + 22 * pump; w = -(10 + 10 * (0.5 - 0.5 * np.cos(4 * np.pi * p - 1.0)))   # wrist bends back a little, a beat late
         out[side] = (Ru, R.from_rotvec(np.radians(-e) * HX[side]), R.from_rotvec(np.radians(w) * X))
     return out

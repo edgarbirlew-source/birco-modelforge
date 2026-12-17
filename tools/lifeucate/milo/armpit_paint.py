@@ -57,6 +57,12 @@ for nd in N:
     ref = np.median(tex[RM], axis=0); rl = lum(ref); L = lum(tex)
     dark = np.clip((rl - L) / (0.35 * rl), 0, 1)                      # how much darker than the surface's own colour
     shade = np.clip(L / rl, 0.9, 1.04)[..., None]
+    if m['name'] == 'body':
+        # shirt-white baked onto the skin at the armhole: pale, grey-white texels on body skin read as a white tuft in the armpit once
+        # the arm goes up and that skin stretches, so they go to skin colour as well (the shirt is its own mesh and keeps its white)
+        def sat(c): mx = c.max(-1); return (mx - c.min(-1)) / np.maximum(mx, 1)
+        pale = np.clip((sat(ref) - sat(tex)) / (0.6 * sat(ref)), 0, 1) * (L > 0.8 * rl)
+        dark = np.maximum(dark, pale); shade = np.where(pale[..., None] > 0, 1.0, shade)
     a = (M * dark)[..., None]
     out = out * (1 - a) + (ref * shade) * a
     total += int((M * dark > 0.05).sum())
