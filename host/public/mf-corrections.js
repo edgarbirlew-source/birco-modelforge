@@ -122,6 +122,9 @@
   const form=el('dialog',{id:'mfc-dialog','aria-labelledby':'mfc-title'});
   const title=el('h2',{id:'mfc-title'},'Edit with instructions'), model=el('p',{id:'mfc-model'});
   const explain=el('p',{},'Type or say what to change, in your own words. ModelForge makes the change on a copy, checks it for tears, loose pieces and parts cutting through each other, and shows you before and after. Accept saves it as a new version; you can go back to any version, and the original is always kept.');
+  const headPanel=el('div',{class:'mfc-panel',hidden:''});
+  const headButton=mkButton('Preview head stability');
+  headPanel.append(headButton,el('small',{},'Compare how Milo’s head moves during Run. This does not change the saved model.'));
   const label=el('label',{for:'mfc-directions'},'What should change?');
   const field=el('textarea',{id:'mfc-directions',maxlength:'2400',placeholder:'Examples: The windshield is not square and the side mirror is not attached. / The cab looks like a camper shell. Keep the wheels.'});
   const baseNote=el('p',{class:'mfc-base',hidden:''});
@@ -153,11 +156,11 @@
   const versHead=el('h3',{},'Versions'),vers=el('ol',{class:'mfc-versions'});
   const historyHead=el('h3',{},'Earlier edits'),history=el('ol',{'data-mfc-history':''});
   mics.append(mic,speechMsg);buttons.append(save,close);
-  form.append(title,model,explain,baseNote,label,field,mics,readers,readHelp,shotHead,shotHelp,issueNote,tray.el,info,error,buttons,result,versHead,vers,historyHead,history);
+  form.append(title,model,explain,headPanel,baseNote,label,field,mics,readers,readHelp,shotHead,shotHelp,issueNote,tray.el,info,error,buttons,result,versHead,vers,historyHead,history);
   root.body.append(form);
   const resetErr=()=>{error.hidden=true;error.textContent='';};
   function err(s){error.textContent=s;error.hidden=false;}
-  function update(){save.disabled=busy||!current||!field.value.trim();}
+  function update(){save.disabled=busy||!current||!field.value.trim();headButton.disabled=busy||!current;}
   let current=null,lastResults=null;
   async function query(t){
    const query=new URLSearchParams({source:t.source, modelId:t.id});
@@ -214,7 +217,9 @@
    const acts=el('div',{class:'mfc-panel'});
    const url=String(r.preview?.url||'');
    if(r.state!=='preview_ready'||!PREVIEW.test(url))return acts;
-   const view=mkButton(who?'View '+who+'’s copy':'View edited copy');view.onclick=()=>{const asset={...target};form.close();window.dispatchEvent(new CustomEvent('mf:show-preview',{detail:{url,asset,who}}));};
+   const diagnostic=r.op==='diagnostic_head_preview';
+   const view=mkButton(diagnostic?'View head-stability preview':who?'View '+who+'’s copy':'View edited copy');view.onclick=()=>{const asset={...target};form.close();window.dispatchEvent(new CustomEvent('mf:show-preview',{detail:{url,asset,who}}));};
+   if(diagnostic){acts.append(view,el('small',{},'Preview only. The saved model is unchanged.'));return acts;}
    const more=mkButton('Keep editing this copy');more.onclick=()=>{setBase(r.id,r.chain||r.instructions);field.value='';field.focus();update();};
    const ok=mkButton('Accept as new version');ok.disabled=r.report?.gatesPassed===false;
    if(ok.disabled)ok.title='A check failed, so this copy cannot become a version.';
@@ -239,7 +244,7 @@
    if(!rows.length){history.append(el('li',{},'No edits yet.'));return;}
    for(const r of rows.slice(0,20)){
     const li=el('li'),when=el('small',{},new Date(r.created).toLocaleString());
-    li.append(el('strong',{},r.state==='preview_ready'?'Edited copy':'Nothing changed'),root.createTextNode(' · '),when,el('div',{},r.instructions));
+    li.append(el('strong',{},r.op==='diagnostic_head_preview'?'Head-stability preview':r.state==='preview_ready'?'Edited copy':'Nothing changed'),root.createTextNode(' · '),when,el('div',{},r.instructions));
     const previous=r.model?.sha256!==current?.sha256;
     if(previous){li.append(el('small',{},'Made from an earlier version'));history.append(li);continue;}
     const box=el('div');report(r,box);const det=el('details');det.append(el('summary',{},'What happened'),box);li.append(det,actions(r));
@@ -252,14 +257,14 @@
    const t={...target}, key=t.source+':'+t.id, seq=++generation;
    if(draftKey!==key){field.value='';uuid=null;draftKey=key;setBase(null);result.replaceChildren();tray.clear();fromIssue=null;issueNote.hidden=true;}
    tray.refresh();
-   current=null;resetErr();info.textContent='Checking the model version…';history.replaceChildren();
+   current=null;headPanel.hidden=true;resetErr();info.textContent='Checking the model version…';history.replaceChildren();
    model.textContent=t.title||t.id;update();
    if(!form.open)form.showModal();
    try{
     const j=await query(t);if(seq!==generation||!form.open)return;
     if(j.model.sha256!==t.sha256){info.textContent='';return err('The model changed since you opened the viewer. Reload it, then try again.');}
     have=j.readers||null;sayReader();
-    current=j.model;model.textContent=j.model.title+(j.model.version?' · version '+j.model.version:' · original')+' · '+j.model.sha256.slice(0,8);
+    current=j.model;headPanel.hidden=j.headStabilityPreview!==true;model.textContent=j.model.title+(j.model.version?' · version '+j.model.version:' · original')+' · '+j.model.sha256.slice(0,8);
     info.textContent='';showVersions(j.versions);showHistory(j.corrections||[]);field.focus();
    }catch(e){if(seq===generation){info.textContent='';err(e.message);}}
    finally {update();}
@@ -268,6 +273,20 @@
   field.addEventListener('input',()=>{uuid=null;resetErr();update();});
   close.onclick=()=>form.close();
   form.addEventListener('close',()=>{generation++;stop();current=null;return button.focus();});
+  headButton.onclick=async()=>{
+   if(busy||!current||headPanel.hidden)return;
+   const picked={...target},seq=generation;
+   const body={source:current.source,modelId:current.id,sourceSha256:current.sha256};
+   busy=true;update();resetErr();info.textContent='Preparing a private preview…';
+   try{
+    const {correction:c}=await post('/api/corrections/head-preview',body);
+    if(seq!==generation||!form.open||target?.source!==picked.source||target?.id!==picked.id||target?.sha256!==picked.sha256)return;
+    if(c?.op!=='diagnostic_head_preview'||!PREVIEW.test(c?.preview?.url||''))throw new Error('The checked preview could not be opened.');
+    info.textContent='Preview only. The saved model is unchanged.';result.replaceChildren(actions(c));
+    form.close();window.dispatchEvent(new CustomEvent('mf:show-preview',{detail:{url:c.preview.url,asset:picked}}));
+   }catch(e){if(seq===generation){info.textContent='';err(e.message);}}
+   finally{busy=false;update();}
+  };
   save.onclick=async()=>{
    if(busy||!current)return;
    const body={source:current.source,modelId:current.id,sourceSha256:current.sha256,instructions:field.value.trim(),requestId:uuid||(uuid=crypto.randomUUID()),...(baseId?{baseId}:{})};
@@ -286,12 +305,13 @@
      const cards=use.map(k=>{const c=el('section',{class:'mfc-card'}),st=el('p',{class:'mfc-cardst'},'Reading…');c.append(el('h4',{},names[k]),st);grid.append(c);return {k,c,st};});
      const outs=await Promise.all(cards.map(async x=>{try{const j=await post('/api/corrections',{...body,ai:x.k,requestId:crypto.randomUUID()});return {x,c:j.correction};}catch(e){return {x,e};}}));
      uuid=null;if(seq!==generation)return;
-     let ready=0;
+     let ready=0, diagnostics=0;
      for(const o of outs){const {x}=o;if(o.e){x.st.textContent='Did not finish: '+o.e.message;continue;}
-      const c=o.c;if(c.state==='preview_ready'&&c.report?.gatesPassed!==false)ready++;
+      const c=o.c;if(c.op==='diagnostic_head_preview'){diagnostics++;x.st.textContent='Head stabilization selected. Preview only; other defects unchanged.';x.c.append(actions(c,names[x.k]));continue;}
+      if(c.state==='preview_ready'&&c.report?.gatesPassed!==false)ready++;
       x.st.textContent=c.state==='preview_ready'?(c.report?.gatesPassed===false?'Copy made, but a check failed.':'Edited copy ready.'):'Nothing changed.';
       const box=el('div');report(c,box,true);x.c.append(actions(c,names[x.k]),box);}
-     info.textContent=ready?ready+' of '+cards.length+' copies are ready. Tap “View edited copy” on each to look, then accept the one you want. Nothing is saved until you accept.':'None of the readers could make that change. See why below.';
+     info.textContent=diagnostics&&!ready?'The readers that selected head stabilization use the same checked preview. Nothing was saved.':ready?ready+' of '+cards.length+' copies are ready. Tap “View edited copy” on each to look, then accept the one you want. Nothing is saved until you accept.':'None of the readers could make that change. See why below.';
      lastResults={ready,total:cards.length};
      grid.scrollIntoView({block:'start',behavior:'smooth'});
     }else{
@@ -300,6 +320,11 @@
     if(draftKey===body.source+':'+body.modelId&&uuid===body.requestId){uuid=null;}
     if(seq!==generation)return;
     const c=j.correction,vt=c.report?.vote;
+    if(c?.op==='diagnostic_head_preview'){
+     info.textContent=(j.repairPlanner?j.repairPlanner+' selected head stabilization. ':'')+'Preview only. Hair, elbows and facial controls were not changed.';
+     result.append(actions(c));result.scrollIntoView({block:'start',behavior:'smooth'});
+     return;
+    }
     info.textContent=j.saved?.version?'Done: saved as version '+j.saved.version+' ('+vt.ready+' of '+vt.of+' AIs said ready, every check passed). Tap “Show version '+j.saved.version+' now” to see it; “Go back to the original” undoes it.'
      :c.state==='preview_ready'?(c.report?.gatesPassed===false?'Edited copy made, but a check failed (see below), so it was not saved as a version. The model is unchanged.'
      :vt&&!vt.passed?'Edited copy made, but only '+vt.ready+' of '+vt.of+' AIs said ready, so it was not saved as a version. Look at it below and accept it yourself if you like it.'
