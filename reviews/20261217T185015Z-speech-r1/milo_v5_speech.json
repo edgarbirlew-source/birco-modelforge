@@ -1,0 +1,140 @@
+{
+ "id": "milo_v5_speech",
+ "title": "Lifeucate / Milo v5 with speech mouth shapes (visemes) for Say a line, face controls, 1.28 m, in layers",
+ "at": "2026-12-17T18:51:05.872Z",
+ "sha256": "cb88b4f26680f1fb0fd2ab2149054c5e8890810b6c161a75dceb47c052ce4c9c",
+ "inputs": {
+  "sources": [
+   "SOURCE PHOTO 1: reference: Milo master profile sheet: 10 views, 128 cm",
+   "SOURCE PHOTO 2: reference: Milo master profile sheet: front, full figure"
+  ],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: three quarter, neutral white, shape check",
+   "RENDER 3: front, as painted",
+   "RENDER 4: front, neutral white, shape check",
+   "RENDER 5: side left, as painted",
+   "RENDER 6: side left, neutral white, shape check",
+   "RENDER 7: rear, as painted",
+   "RENDER 8: rear, neutral white, shape check",
+   "RENDER 9: detail: the 15 speech mouth shapes (visemes) and a smile for compari",
+   "RENDER 10: detail: speech mouth shapes from three-quarter: rest, oh, oo, ee, m/",
+   "RENDER 11: detail: new single mouth controls at full strength: funnel, pucker, ",
+   "RENDER 12: detail: Run move, mid stride (rig check: face, shoulders, elbows)"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A clean stylised cartoon boy in a cream tank top, olive shorts and bare feet that matches the Milo sheet in proportions, face, clothes, hands and feet; the hair is clumped swept locks rather than the sheet's tight curls, which is the approved v5 look, and some of the new mouth shapes show deformatio",
+   "problems": [
+    {
+     "view": "Render 9 (aa: ah) and Render 11 (jaw open)",
+     "part": "Left cheek beside the mouth corner (viewer's left)",
+     "problem": "When the jaw opens, a hard diagonal crease or seam line runs from the mouth corner down towards the jaw on one side only. The cheek folds unevenly and the face looks torn rather than smoothly deformed.",
+     "evidence": "Source photo 2 (front, full figure): smooth, symmetric cheeks",
+     "severity": "major"
+    },
+    {
+     "view": "Render 11 (jaw open + pucker, funnel)",
+     "part": "Mouth interior and lips",
+     "problem": "A small orange-red blob shows in the centre of the mouth opening, and red lip fragments break up along the lip line in funnel. They read as interior geometry poking through or a texture smear, not a clean lip shape.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "Render 9 (PP, TH, DD, kk, SS, nn, I)",
+     "part": "Viseme shapes",
+     "problem": "Many of the speech shapes are almost identical to the rest smile. PP (m b p) does not close or press the lips any differently from rest, so lip-sync will read weakly. The ee and oh shapes only shift the smile line slightly.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "Render 9 (U: oo) and Render 11 (pucker)",
+     "part": "Mouth shape",
+     "problem": "Pucker and oo give a pinched W-shaped mouth with a dented upper lip rather than a rounded pursed mouth. It looks slightly broken from the front.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "Render 1 / Render 5 (as painted)",
+     "part": "Hair",
+     "problem": "The hair is large flat leaf-like clumps with pointed tips instead of the sheet's tight round curls. This is noted as the approved v5 look.",
+     "evidence": "Source photo 1 (Back 180, Right 90): tight curly coils",
+     "severity": "minor"
+    },
+    {
+     "view": "Render 4 / Render 8 (neutral white)",
+     "part": "Tank top hem and shorts leg hems",
+     "problem": "The layer edges show as thin hard seam lines where the top meets the shorts and where the shorts meet the thighs. They are acceptable for a layered outfit but slightly visible.",
+     "evidence": "Source photo 1 (Front 0)",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The body, clothes, rest face and Run deformation all look clean and match the Milo sheet well, apart from the approved swept-lock hair. The new speech shapes are not ready: opening the jaw (aa and jaw open) creases one cheek in a torn-looking line, and the jaw-open pucker and funnel shapes show a stray orange blob and broken lip edges. Several visemes are also too close to the rest smile to read as distinct sounds."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "ready",
+   "score": 10,
+   "looks_like": "Stylised cartoon boy (Milo) in a cream tank top and olive shorts, with facial visemes and rigging.",
+   "problems": [],
+   "missing_references": [],
+   "summary": "The model accurately reproduces the Milo character design from the master profile sheet. Proportions, anatomy, clothing, and stylised hair clumps align with the reference. Topology and deformation in the running pose are clean with no tearing at the shoulders or armpits, and the facial blendshapes/visemes deform smoothly."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 10,
+   "looks_like": "A stylised cartoon boy matching the Milo master profile, with accurate proportions, face, hair, and outfit as intended.",
+   "problems": [],
+   "missing_references": [],
+   "summary": "The model matches the Milo master profile sheet in all key aspects: proportions, face, hair, hands, feet, and outfit. The new speech mouth shapes are cleanly integrated and the rig deforms well in the Run pose, with no visible geometry or weighting issues. No floating, missing, or broken parts are visible. This version is ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 2,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "Render 9 (aa: ah) and Render 11 (jaw open)",
+    "part": "Left cheek beside the mouth corner (viewer's left)",
+    "problem": "When the jaw opens, a hard diagonal crease or seam line runs from the mouth corner down towards the jaw on one side only. The cheek folds unevenly and the face looks torn rather than smoothly deformed.",
+    "evidence": "Source photo 2 (front, full figure): smooth, symmetric cheeks"
+   },
+   {
+    "by": "Claude",
+    "view": "Render 11 (jaw open + pucker, funnel)",
+    "part": "Mouth interior and lips",
+    "problem": "A small orange-red blob shows in the centre of the mouth opening, and red lip fragments break up along the lip line in funnel. They read as interior geometry poking through or a texture smear, not a clean lip shape.",
+    "evidence": "none"
+   }
+  ],
+  "reasons": []
+ },
+ "release": false,
+ "pictures": [
+  "three quarter, as painted",
+  "three quarter, neutral white, shape check",
+  "front, as painted",
+  "front, neutral white, shape check",
+  "side left, as painted",
+  "side left, neutral white, shape check",
+  "rear, as painted",
+  "rear, neutral white, shape check",
+  "detail: the 15 speech mouth shapes (visemes) and a smile for compari",
+  "detail: speech mouth shapes from three-quarter: rest, oh, oo, ee, m/",
+  "detail: new single mouth controls at full strength: funnel, pucker, ",
+  "detail: Run move, mid stride (rig check: face, shoulders, elbows)"
+ ]
+}
