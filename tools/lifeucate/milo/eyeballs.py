@@ -306,7 +306,7 @@ for side, s in (('L', 1), ('R', -1)):
         def rot_toward(dv, deg):
             a_ = np.radians(deg); return dv * np.cos(a_) + np.cross(ax_, dv) * np.sin(a_) + ax_ * (ax_ * dv).sum(1, keepdims=True) * (1 - np.cos(a_))
         LIP = float(os.environ.get('EYE_LIP_DEG', '2.5'))
-        spec = [(0.25 * LIP, rr0 + 0.008), (0.55 * LIP, rr0 + 0.006), (0.8 * LIP, np.maximum(R_LID + 0.016, rr0 - 0.004)), (LIP, np.full_like(rr0, R_LID + 0.008))]
+        spec = [(0.4 * LIP, rr0 + 0.007), (0.75 * LIP, np.maximum(R_LID + 0.016, rr0 - 0.002)), (LIP, np.full_like(rr0, R_LID + 0.008))]   # 3 rows: keeps Milo under the 100k LOD0 limit
         base = len(P); nrw = len(rk_); newP, newN = [], []
         nW = F @ wz
         for k_, (dg, rad) in enumerate(spec):
@@ -329,7 +329,7 @@ for side, s in (('L', 1), ('R', -1)):
         okc = (Cc[:, 0] - Cc[:, 2] > 25) & (Cc.mean(1) > 120) & (Cc.min(1) < 235); cand, Cc = cand[okc], Cc[okc]
         _, nbc = cKDTree(np.c_[np.cos(phU[cand]), np.sin(phU[cand])]).query(np.c_[np.cos(phU[rk_]), np.sin(phU[rk_])], k=6)
         rc = Cc[nbc].mean(1); kk_ = 9; rc = np.vstack([np.roll(rc, sh, 0) for sh in range(-kk_, kk_ + 1)]).reshape(2 * kk_ + 1, nrw, 3).mean(0)
-        shade_rows = [1.0, 0.97, 0.9, 0.78, 0.62]
+        shade_rows = [1.0, 0.95, 0.8, 0.62]
         lipU = np.vstack([Ur] + [to_unit(newP[k_ * nrw:(k_ + 1) * nrw]) for k_ in range(len(spec))])
         lipN = np.vstack([Nn[rk_], newN]) @ F; lipN /= np.linalg.norm(lipN, axis=1, keepdims=True)
         lipC = np.clip(np.vstack([rc * sh_ for sh_ in shade_rows]) / 255, 0, 1) ** 2.2
