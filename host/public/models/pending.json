@@ -363,6 +363,51 @@
    "kind": "building",
    "category": "buildings",
    "use": "preview"
+  },
+  {
+   "id": "lifeucate_house_v1",
+   "title": "Lifeucate town / Porch house v1, built from the approved house drawing",
+   "short": "Porch house v1",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_house_v1.glb",
+   "sha256": "3c956c09ac2792595f41cf8bbddc05819fbeb3fefa20f9a9f21b6dc752355359",
+   "thumb": "img/lifeucate_house_v1.jpg",
+   "photos": [
+    "img/lifeucate_house_v1.jpg",
+    "img/lifeucate_house_v1_vs_drawing.jpg",
+    "img/lifeucate_house_v1_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). The two-storey porch house from Grokbot's approved drawing: cream siding, dark shingle roof with front and back gables, brick chimney, wrap of white columns and railings on the front porch, back porch, lit lanterns, shuttered windows, mailbox, shrubs and a lawn lot. Shape fit to the drawing's measured outline and painted with the drawing's own colours. 12,906 triangles, 1.8 MB, one 2048 texture, phone-friendly. Second photo puts it beside the drawing at the same size. The drawing's side view shows a hipped roof but its three-quarter view shows gable ends; the model follows the three-quarter view.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/house.py (shape fit to the approved drawing, paint baked from it). Provenance: lifeucate/paint/provenance/lifeucate_house_v1.json.",
+   "checks": [
+    [
+     "12,906 triangles (house budget 10,000 to 15,000)",
+     true
+    ],
+    [
+     "1.8 MB (budget 2.5 MB), one 2048 texture, no Draco or meshopt",
+     true
+    ],
+    [
+     "Front, side and back renders match the approved drawing",
+     true
+    ],
+    [
+     "Y up, 1 unit = 1 m, origin at the lot's front-centre on the ground",
+     true
+    ],
+    [
+     "No brands, signs with words or plates",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "building",
+   "category": "buildings",
+   "use": "preview"
   }
  ]
 }
