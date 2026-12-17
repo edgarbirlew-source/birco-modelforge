@@ -1,0 +1,89 @@
+{
+ "sha256": "bdc066b4a712f73177d46720b2549c1e56918c00ad8824dea2f671134d7394c7",
+ "files": [
+  {
+   "file": "detail_cheer.render.jpg",
+   "label": "Cheer move, arms up in a V, front (palms forward, elbows bent)"
+  },
+  {
+   "file": "detail_cheer_back.render.jpg",
+   "label": "Cheer move, arms up, back (shoulders and back skin)"
+  },
+  {
+   "file": "detail_armpit_close.render.jpg",
+   "label": "Cheer move, armpit and tank-top armhole, close (bound edge, skin under the arm)"
+  },
+  {
+   "file": "detail_eyes_closed.render.jpg",
+   "label": "eyes, close: both lids fully closed (blink)"
+  },
+  {
+   "file": "detail_run.render.jpg",
+   "label": "Run move, mid stride (rig check: face, shoulders, elbows)"
+  },
+  {
+   "file": "detail_face_front.render.jpg",
+   "label": "face, front, close"
+  },
+  {
+   "file": "detail_face_three_quarter.render.jpg",
+   "label": "face, three-quarter, close"
+  },
+  {
+   "file": "detail_hairline_close.render.jpg",
+   "label": "forehead and hairline, close (clump removed)"
+  },
+  {
+   "file": "detail_head_back.render.jpg",
+   "label": "back of the head and neck"
+  },
+  {
+   "file": "detail_hands.render.jpg",
+   "label": "hands, arms and tank top"
+  },
+  {
+   "file": "detail_feet.render.jpg",
+   "label": "bare feet"
+  },
+  {
+   "file": "detail_cheer_side.render.jpg",
+   "label": "Cheer move, arms up, side (shoulder and armpit)"
+  },
+  {
+   "file": "detail_wave.render.jpg",
+   "label": "Wave move, front (forearm up, palm forward, elbow bending)"
+  },
+  {
+   "file": "detail_wave_back.render.jpg",
+   "label": "Wave move, back (shoulder and back skin)"
+  },
+  {
+   "file": "detail_armholes_close.render.jpg",
+   "label": "tank top armhole and neckline binding at rest, close"
+  },
+  {
+   "file": "detail_climb.render.jpg",
+   "label": "Climb move, one hand pulled in, other knee up"
+  },
+  {
+   "file": "detail_climb_reach.render.jpg",
+   "label": "Climb move, one hand reaching high, other knee up"
+  },
+  {
+   "file": "detail_climb_back.render.jpg",
+   "label": "Climb move, from behind (shoulders, back skin)"
+  },
+  {
+   "file": "detail_eyes_close.render.jpg",
+   "label": "eyes, close: real eyeballs in the carved eye openings (no painted eyes)"
+  },
+  {
+   "file": "detail_eyes_half.render.jpg",
+   "label": "eyes, close: lids half closed, eyeballs turned to his right"
+  },
+  {
+   "file": "detail_face_moves.render.jpg",
+   "label": "face controls: neutral, blink, look left and up, look right and down, wink, happy"
+  }
+ ]
+}

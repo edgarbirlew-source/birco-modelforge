@@ -41,3 +41,15 @@ Review pictures: `MF_CHROMIUM=... python3 render_review.py OUT.glb BEFORE.glb DI
 - `eyeballs.py IN OUT` (run.sh step 11d, the last step on the body): finds each painted eye opening from the texture (white sclera, dark iris and lash line, sampled onto a 0.25 mm grid), fits the rim plane and an eyeball ellipsoid behind it, cuts the face exactly along the rim, removes the skin inside and lines the hole with a dark `socket` mesh. Adds an `eyeSocket.L/R` node under the head bone with `eyeball`, `lidUpper`, `lidLower` and `socket` meshes. The eyeball texture takes the iris colour from the paint (shared by both eyes) and keeps the painted gaze as its rest turn. The body's eyeLook*/eyeBlink*/eyeSquint* shapes are removed; `faceRig` gets `look: 'node'`, `lookNodes`, `lookAxes` and `nodeControls` (eyeBlink/eyeSquint per eye turn the lid nodes). Face morphs fade to zero at the cut. `EYE_DEBUG=dir` saves the detected openings.
 - Defaults after the owner's Dec 17 12:53 PM notes (thicker irises, flush sockets, visible lids): `EYE_Q=0.3` (bigger, flatter-fronted eyeballs that sit flush), `EYE_IRIS=1.2` (iris 1.2x the painted one, smaller pupil), blink on (`EYE_BLINK=0` turns it off), lower lid visible along the bottom of the opening, `EYE_LASH=5` degree lash line on the upper lid's edge with skin above it. `faceRig.lookScale` per eyeball scales look angles so big eyeballs don't swing the iris out of the opening.
 - Workbench `face-rig.js` and `chibi_view.html` drive `lookNodes` and `nodeControls`; `pose_check.py` adds a 'real eyes' check; `render_review.py` shows blink, wink, look and squint when the file has real eyes.
+
+## Shoulders and lids (Dec 17, owner: blink + "shoulders squeeze in or shrink up")
+- `shoulders.py IN OUT` (run.sh step 11c2, after climb.py, before eyeballs.py): the tank top's armhole edge takes part of the arm's
+  motion (`SH_EDGE_ARM`, default 0.7; upper arm at the bottom of the armhole, shoulder bone on the strap) and the rest of the shirt
+  within `SH_SHIRT_R` (0.75 S) of a shoulder joint gets harmonic weights; the binding and armpit web take the nearest shell weights;
+  liner and armpit web sink `SH_SINK` (0.02 S) deeper. Body skin within `SH_R` (0.55 S) of a shoulder joint: its open edge and skin
+  under the shirt take the shirt's weights, the rest is a harmonic field, blended to the shirt's weights near the shirt
+  (`SH_BLEND0/1`). Skin triangles hidden under the shirt at rest (normal test + five rays blocked by the shirt) are dropped (`SH_DROP=0`
+  keeps them). Same vertices, so face shapes and later steps are untouched. Milo: shoulder skin stretched past 3x in Cheer 397 -> 101.
+- `eyeballs.py`: socket lip is skin (dark only along the top, `EYE_LIP_LASH` 0.35; `EYE_SKIN_LIP=0` = old dark lip), lid shading
+  rounds towards the corners, squint = upper lid 35% of the blink + lower lid 7 degrees up.
+- `pose_check.py`: 'shoulder skin (Cheer / Climb / Wave)' checks (limit `SHOULDER_TEAR`, 150).

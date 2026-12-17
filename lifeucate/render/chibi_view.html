@@ -42,7 +42,9 @@ await Promise.all(cfg.glbs.map((f, i) => new Promise((res) => loader.load('/'+f,
       for (const nm of fr.lookNodes) { const n = byName(nm); if (!n) continue; const sc = fr.lookScale?.[nm] ?? 1;
         const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(...ax.up), THREE.MathUtils.degToRad((cfg.look.side || 0) * sc)).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(...ax.right), -THREE.MathUtils.degToRad((cfg.look.up || 0) * sc)));
         n.quaternion.copy(q.clone().multiply(new THREE.Quaternion(...(n.userData.rest || n.quaternion.toArray())))); } } }
-  o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = false; m.frustumCulled = false; tris += m.geometry.index.count / 3; if (cfg.wire) m.material = new THREE.MeshBasicMaterial({ wireframe: true, color: 0x223344 }); } }); grp.add(o); res();
+  o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = false; m.frustumCulled = false; tris += m.geometry.index.count / 3; if (cfg.wire) m.material = new THREE.MeshBasicMaterial({ wireframe: true, color: 0x223344 }); } });
+  if (cfg.hide || cfg.tint) o.traverse((m) => { if (!m.isMesh) return; const nm = m.name + ' ' + (m.parent ? m.parent.name : '') + ' ' + (m.material && m.material.name || ''); if ((cfg.hide || []).some((h) => nm.includes(h))) m.visible = false; for (const [k, c] of Object.entries(cfg.tint || {})) if (nm.includes(k)) m.material = new THREE.MeshStandardMaterial({ color: c, roughness: 0.8, side: THREE.DoubleSide }); });   // debug: hide or flat-colour meshes by name
+  grp.add(o); res();
 }, undefined, (e) => { console.error(f, e); res(); }))));
 const cam = new THREE.PerspectiveCamera(cfg.fov || 24, W / H, 0.1, 50); cam.position.set(cfg.cx ?? 0, cfg.cy ?? 0.85, cfg.cz ?? 7); cam.lookAt(cfg.tx ?? 0, cfg.ty ?? 0.78, 0); renderer.render(scene, cam);
 document.title = 'done:' + tris;

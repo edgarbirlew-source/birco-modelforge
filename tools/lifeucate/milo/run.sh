@@ -22,7 +22,8 @@ python3 $H/arm_rig.py $OUT $W/s10.glb                # 10 shoulder (collarbone) 
 python3 $H/armpit_paint.py $W/s10.glb $W/s11.glb      # 11 lift the armpit shadow baked into the texture (shows once the arms go up)
 python3 $H/garment.py $W/s11.glb $W/s12.glb          # 11b clean tank top: plain colour, smoothed edges with a rolled binding, skin liner, shirt print off the skin
 python3 $H/climb.py $W/s12.glb $W/s13.glb            # 11c Climb move (hand over hand, other knee up)
-python3 $H/eyeballs.py $W/s13.glb $OUT              # 11d real eyes: carve the painted eyes, round eyeballs that turn, lids (EYE_BLINK=1 adds blink)
+python3 $H/shoulders.py $W/s13.glb $W/s13b.glb         # 11c2 shoulders keep their shape with the arms up: tank top armhole rides up with the arm, harmonic shoulder weights, hidden skin shards dropped
+python3 $H/eyeballs.py $W/s13b.glb $OUT              # 11d real eyes: carve the painted eyes, round eyeballs that turn, lids (EYE_BLINK=1 adds blink)
 python3 $H/../speech/visemes.py $OUT $W/s14.glb && mv $W/s14.glb $OUT   # 11e speech mouth shapes (funnel, pucker, stretch, press, lip roll + 15 viseme_* shapes); last step on the body
 for f in hair__bald top__bare; do python3 $H/scale.py $W/closet/$f.glb $W/closet/${f}_scaled.glb $S $DY; done
 python3 $H/arm_rig.py $W/closet/top__bare_scaled.glb $W/closet/top__bare_arms.glb   # closet top follows the shoulder bones too
