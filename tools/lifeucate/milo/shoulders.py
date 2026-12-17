@@ -92,11 +92,24 @@ for q in tpr[2:]:   # binding tube and armpit web: the nearest shell points' wei
 # patches on the shoulder): sink both a little deeper (SH_SINK, torso units)
 SINK = float(os.environ.get('SH_SINK', '0.02')) * S
 for q in tpr:
+    if g['materials'][q['material']]['name'] == 'top_liner' and os.environ.get('SH_LINER_ON_SHELL', '1') == '1' and \
+            g['accessors'][q['attributes']['POSITION']]['count'] == g['accessors'][tpr[0]['attributes']['POSITION']]['count']:
+        # the liner (shell turned inside out, single-sided) sits exactly on the shell: seen from outside it is culled, so it
+        # can never show through the cloth however the shell folds (review r1: blue-grey liner shards on top of the shoulders)
+        q['attributes']['POSITION'] = tpr[0]['attributes']['POSITION']; continue
     if g['materials'][q['material']]['name'] not in ('top_liner', 'armpit_skin'): continue
     Pq = acc(q['attributes']['POSITION']).astype(float); dq, kq = _tr.query(Pq, k=4)
     nq = TNs_[kq].mean(1); nq /= np.maximum(np.linalg.norm(nq, axis=1, keepdims=True), 1e-9)
     Pq = Pq - nq * SINK; a_ = add(Pq.astype(np.float32), 5126, 'VEC3', 34962)
     g['accessors'][a_]['min'] = Pq.min(0).tolist(); g['accessors'][a_]['max'] = Pq.max(0).tolist(); q['attributes']['POSITION'] = a_
+    if g['materials'][q['material']]['name'] == 'armpit_skin' and os.environ.get('SH_WEB_DROP', '1') == '1':
+        # the part of the armpit web tucked under the shirt is never seen at rest, but rises through the cloth on top of the
+        # shoulder once the arms go up (review r1): drop those triangles (vertices kept)
+        P0 = Pq + nq * SINK; sdq = ((P0[:, None] - PS_[kq]) * TNs_[kq]).sum(2).mean(1)
+        hq = (sdq < float(os.environ.get('SH_WEB_OUT', '0.004')) * S) & (dq[:, 0] < float(os.environ.get('SH_WEB_D', '0.10')) * S)
+        Tq = acc(q['indices']).reshape(-1, 3); keep = ~hq[Tq].all(1)
+        q['indices'] = add(Tq[keep].ravel().astype(np.uint32), 5125, 'SCALAR', 34963)
+        print('armpit web: dropped', int((~keep).sum()), 'of', len(Tq), 'triangles hidden under the shirt')
 print('tank top: armhole edges', int((fixS & sb).sum()), 'points; re-solved', int((~fixS).sum()), 'shirt points')
 
 body = [m for m in g['meshes'] if m['name'] == 'body'][0]; pr = body['primitives'][0]; at = pr['attributes']
@@ -153,8 +166,26 @@ B0, B1 = float(os.environ.get('SH_BLEND0', '0.03')) * S, float(os.environ.get('S
 al = 1 - np.clip((dk[:, 0] - B0) / (B1 - B0), 0, 1); al = al * al * (3 - 2 * al); al[~(free | glue)] = 0
 shirtW = (TWd[kk] * wk[:, :, None]).sum(1)
 Wn = al[:, None] * shirtW + (1 - al[:, None]) * Wn
+# skin that is already under the shirt at rest (round the shoulders) is tucked further in and moves exactly with the shirt, so an
+# arms-up move cannot push it out through the cloth (review r1: skin shards on top of the shoulders in Cheer). Fades to nothing at
+# the line where skin comes out of the shirt, so nothing visible at rest moves. SH_TUCK=0 turns it off; SH_TUCK_D how deep (S).
+if os.environ.get('SH_TUCK', '1') == '1':
+    near_t = np.zeros(nw, bool)
+    for side in ('L', 'R'): near_t |= np.linalg.norm(Pw - jw['upperarm.' + side], axis=1) < R_BALL
+    tw = np.clip(-sd / (float(os.environ.get('SH_TUCK_RAMP', '0.012')) * S), 0, 1); tw = tw * tw * (3 - 2 * tw)
+    tw[~(near_t & (dk[:, 0] < 0.10 * S))] = 0
+    Wn = tw[:, None] * shirtW + (1 - tw[:, None]) * Wn
+    nT = TN[kk].mean(1); nT /= np.linalg.norm(nT, axis=1, keepdims=True) + 1e-9
+    Pw_t = Pw - (tw * float(os.environ.get('SH_TUCK_D', '0.03')) * S)[:, None] * nT
+    P = Pw_t[wid] * (tw[wid] > 0)[:, None] + P * (tw[wid] <= 0)[:, None]
+    at['POSITION'] = add(P.astype(np.float32), 5126, 'VEC3', 34962)
+    g['accessors'][at['POSITION']]['min'] = P.min(0).tolist(); g['accessors'][at['POSITION']]['max'] = P.max(0).tolist()
+    ch_t = (tw > 0)
+    print('tucked', int(ch_t.sum()), 'hidden skin points under the shirt round the shoulders')
+else:
+    ch_t = np.zeros(nw, bool)
 # back to the unwelded points, top 4 bones, normalised
-Wv = Wn[wid]; ch = (free | glue)[wid]
+Wv = Wn[wid]; ch = (free | glue | ch_t)[wid]
 top4 = np.argsort(-Wv, 1)[:, :4]; w4 = np.take_along_axis(Wv, top4, 1); w4 /= w4.sum(1, keepdims=True)
 Jt[ch] = top4[ch]; Wt[ch] = w4[ch]
 at['JOINTS_0'] = add(Jt, 5121 if Jt.max() < 256 else 5123, 'VEC4', 34962); at['WEIGHTS_0'] = add(Wt, 5126, 'VEC4', 34962)
