@@ -32,6 +32,8 @@ Each item names the tool in `tools/lifeucate/milo/` that fixes it (run in order 
      turns as a node (no stretching). Lids are thin shells round the same centre that rotate shut. Keep the painted gaze as
      the eyeball's rest turn. Fade every face morph to zero at the cut, or the rim tears when the face moves. Budget: about
      2,900 triangles for both eyes; run it last so nothing re-splits the cut.
+     The rim must HUG the eyeball (pull the skin near the cut in along the eyeball's radius) and the eye paint left just outside
+     the cut must be repainted to skin; otherwise reviewers see dark gaps into the head and a pale ring (review Dec 17, 5/6/9).
 
 ## Arms and shoulders
 8. **[gate] Shoulder (collarbone) bones** (`arm_rig.py`). A 17-bone rig with no collarbones pinches the deltoid and pulls the
