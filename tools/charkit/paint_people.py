@@ -12,6 +12,10 @@ def load_front_face(spec):
     sc = (sole - top) / spec['height_cm']; img = im[..., :3][:, :, ::-1].astype(np.float32); al = im[..., 3:4].astype(np.float32) / 255; img = img * al + 230 * (1 - al)
     row = int(sole - 0.30 * (sole - top)); cols = np.where(a[row])[0]; cx = (cols.min() + cols.max()) / 2 + f.get('dx_cm', 0.0) * sc
     H, W = img.shape[:2]; m = np.zeros((H, W), np.float32); y0, y1 = int(sole - f['y_max'] * sc), int(sole - f['y_min'] * sc); xh = f['x_half'] * sc; m[y0:y1, int(cx - xh):int(cx + xh)] = 1
+    for (bx0, bx1, by0, by1, rad) in f.get('thicken', []):     # bolder brows: dark strokes grown by rad cm inside the box
+        u0, u1 = int(cx + bx0 * sc), int(cx + bx1 * sc); v0, v1 = int(sole - by1 * sc), int(sole - by0 * sc); k = max(int(round(rad * sc)), 1) * 2 + 1
+        sub = img[v0:v1, u0:u1]; er = cv2.erode(sub, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))); lum = sub.mean(axis=2, keepdims=True)
+        dk = (er.mean(axis=2, keepdims=True) < 90).astype(np.float32); img[v0:v1, u0:u1] = sub * (1 - dk) + er * dk
     num = cv2.GaussianBlur(img * m[..., None], (0, 0), 3.2 * sc); den = cv2.GaussianBlur(m, (0, 0), 3.2 * sc)[..., None]; low = num / np.maximum(den, 1e-3); detail = (img - low) * m[..., None]
     for (bx0, bx1, by0, by1) in f.get('drop_boxes', []):      # parts that are their own 3D pieces (mustache, nose) are cut out of the decal
         u0, u1 = int(cx + bx0 * sc), int(cx + bx1 * sc); v0, v1 = int(sole - by1 * sc), int(sole - by0 * sc); k = np.zeros((H, W), np.float32); k[v0:v1, u0:u1] = 1
@@ -27,7 +31,7 @@ def p_face(T, X, part):
     img, sc, cx, sole, detail = F
     u = (cx + P[..., 0] * sc).astype(np.float32); v = (sole - y * sc).astype(np.float32)
     d = cv2.remap(detail, u, v, cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT)
-    w = sstep(0.45, 0.75, N[..., 2]) * sstep(f['y_min'], f['y_min'] + 1.5, y) * (1 - sstep(f['y_max'] - 1.5, f['y_max'], y)) * (1 - sstep(f['x_half'] - 2.0, f['x_half'], np.abs(P[..., 0])))
+    w = sstep(0.45, 0.75, N[..., 2]) * sstep(f['y_min'], f['y_min'] + 1.5, y) * (1 - sstep(f['y_max'] - f.get('top_fade', 1.5), f['y_max'], y)) * (1 - sstep(f['x_half'] - 2.0, f['x_half'], np.abs(P[..., 0])))
     col = base + d * w[..., None]
     # dark features (brows, lashes, pupils) take the art's own colour: a high-pass alone lightens wide dark shapes
     a = cv2.remap(img, u, v, cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT); lum = a.mean(axis=2) / max(float(X.pal['skin'].mean()), 1.0)
@@ -48,17 +52,18 @@ def p_nose(T, X, part):
 
 # ------------------------------------------------------------------ hair: tight round curls (3D cellular noise, so no seams anywhere)
 def p_curls(T, X, part):
-    """tight round curls: each cell of a 3D cellular noise is one curl, drawn as a lit ring around its centre (a coil seen end-on) over dark creases"""
+    """tight ringlets: each cell of a 3D cellular noise is one curl seen end-on, a small glossy coil (lit ring, dark core) over soft creases"""
     from loft import cells3
     pal = X.pal; P = T['P']; N = T['N']; sz = cfg(X, 'curl_cm', 3.0); f1, f2, v = cells3(P, sz, 3.0); edge = f2 - f1
-    vt = v - (v * N).sum(axis=2, keepdims=True) * N; r = np.linalg.norm(vt, axis=2) / sz; ang = np.arctan2((vt * np.cross(N, [0, 1, 0])).sum(axis=2), vt[..., 1])
-    n = vt / sz * 1.6 + N * 0.9; n /= np.maximum(np.linalg.norm(n, axis=2, keepdims=True), 1e-6)       # every curl is a small glossy ball
-    L = np.array([0.3, 0.85, 0.45]); L /= np.linalg.norm(L); lit = (n * L).sum(axis=2)
-    spec_ = sstep(0.80, 0.97, lit) * sstep(0.5, 0.25, r)
-    col = mix(pal['hair_lo'], pal['hair'], sstep(-0.3, 0.6, lit)); col = mix(col, pal['hair_hi'], 0.7 * spec_ + 0.15 * sstep(0.4, 0.8, lit))
-    cy = cfg(X, 'crown_y'); col = mix(col, mix(pal['hair_lo'], pal['hair'], 0.6), sstep(cy - 1.2, cy, T['y']) if cy else 0.0)
-    col = mix(col, pal['hair_lo'] * 0.75, sstep(0.24, 0.05, edge)); col = mix(col, pal['hair_lo'], 0.35 * (1 - sstep(0.0, 0.15, T['ss'])))
-    return col
+    vt = v - (v * N).sum(axis=2, keepdims=True) * N; r = np.linalg.norm(vt, axis=2) / sz
+    side = np.cross(N, [0, 1, 0]); side /= np.maximum(np.linalg.norm(side, axis=2, keepdims=True), 1e-6); ang = np.arctan2((vt * side).sum(axis=2), vt[..., 1] + 1e-9)
+    n = vt / sz * 1.3 + N; n /= np.maximum(np.linalg.norm(n, axis=2, keepdims=True), 1e-6); L = np.array([0.3, 0.85, 0.45]); L /= np.linalg.norm(L); lit = (n * L).sum(axis=2)
+    col = mix(pal['hair_lo'], pal['hair'], 0.35 + 0.5 * sstep(-0.2, 0.7, lit))
+    coil = np.exp(-((r - 0.30) / 0.075) ** 2) * (0.45 + 0.55 * np.clip(np.cos(ang - 0.6 + 2.2 * r), 0, 1))        # the lit turn of the coil, a C that winds in
+    col = mix(col, pal['hair_hi'], 0.62 * coil * sstep(-0.3, 0.5, lit))
+    col = mix(col, pal['hair_lo'] * 0.85, 0.45 * sstep(0.14, 0.04, r))                                                # dark core of the ringlet
+    col = mix(col, pal['hair_lo'] * 0.9, 0.22 * sstep(0.12, 0.02, edge))                                              # soft crease between curls
+    return mix(col, pal['hair_lo'], 0.3 * (1 - sstep(0.0, 0.15, T['ss'])))
 
 def p_mustache(T, X, part):
     pal = X.pal; P = T['P']; N = T['N']; tt = T['tt']
