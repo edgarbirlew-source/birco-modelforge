@@ -132,13 +132,14 @@ def split(side, Rw):
     Rs = R.from_rotvec(np.radians(a) * ax); return Rs, Rs.inv() * Rw
 def dirn(el, fwd, s): el, fwd = np.radians(el), np.radians(fwd); return np.array([s * np.sin(el) * np.cos(fwd), -np.cos(el), np.sin(el) * np.sin(fwd)])
 
-PALM_OUT = float(os.environ.get('PALM_OUT', '0.45'))   # palms face forward and a little out: less spin of the upper arm around itself
+PALM_OUT = float(os.environ.get('PALM_OUT', '0.3'))
+CHEER_FWD = float(os.environ.get('CHEER_FWD', '12')); CHEER_E0 = float(os.environ.get('CHEER_E0', '38')); CHEER_E1 = float(os.environ.get('CHEER_E1', '22'))   # palms face forward and a little out: less spin of the upper arm around itself
 def cheer(t, T):
     p = t / T; pump = 0.5 - 0.5 * np.cos(4 * np.pi * p)              # two pumps a loop
     out = {}
     for side, s in (('L', 1), ('R', -1)):
-        U = dirn(CHEER_EL + 8 * (1 - pump), 12, s); Ru = aim(side, s, U, unit(Z + PALM_OUT * s * X))
-        e = 20 + 22 * pump; w = -(10 + 10 * (0.5 - 0.5 * np.cos(4 * np.pi * p - 1.0)))   # wrist bends back a little, a beat late
+        U = dirn(CHEER_EL + 8 * (1 - pump), CHEER_FWD, s); Ru = aim(side, s, U, unit(Z + PALM_OUT * s * X))
+        e = CHEER_E0 + CHEER_E1 * pump; w = -(10 + 10 * (0.5 - 0.5 * np.cos(4 * np.pi * p - 1.0)))   # wrist bends back a little, a beat late
         out[side] = (Ru, R.from_rotvec(np.radians(-e) * HX[side]), R.from_rotvec(np.radians(w) * X))
     return out
 def wave(t, T):
