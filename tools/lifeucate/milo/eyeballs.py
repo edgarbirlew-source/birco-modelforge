@@ -128,7 +128,7 @@ def unit(v): return v / np.linalg.norm(v)
 
 SOCK = {}
 EYE_R_RIM = float(os.environ.get('EYE_RIM', '1.08'))    # rim of the opening, in eyeball radii (lids and lining fit between)
-R_LINING, R_LID, R_LOWER = 1.055, 1.034, 1.026
+R_LINING, R_LID, R_LOWER = 1.066, 1.05, 1.04   # lids just inside the rim, so a closed lid leaves no dark ring
 log = {}
 import cv2
 def circle_fit(x, y):
@@ -174,7 +174,12 @@ for side, s in (('L', 1), ('R', -1)):
     keep = np.ones(len(xs), bool)
     for _ in range(4):
         cf = np.polyfit(xs[keep], topv[keep], 4); keep = topv > np.polyval(cf, xs) - 0.0015 * U_
-    ctop = np.polyfit(xs[keep], topv[keep], 4)
+    cwhite = np.polyfit(xs[keep], topv[keep], 4)   # top of the white = where the open upper lid's edge sits
+    # the opening's top is the TOP of the painted lash line: the lash moves with the lid (one lash line, open or closed)
+    keep = np.ones(len(xs), bool)
+    for _ in range(4):
+        cf = np.polyfit(xs[keep], lash_top[keep], 4); keep = lash_top < np.polyval(cf, xs) + 0.0015 * U_
+    ctop = np.polyfit(xs[keep], lash_top[keep], 4) + np.r_[0, 0, 0, 0, 0.0006 * U_]
     keep = np.ones(len(xs), bool)
     for _ in range(4):
         cf = np.polyfit(xs[keep], botw[keep], 4); keep = botw < np.polyval(cf, xs) + 0.0015 * U_
@@ -204,6 +209,8 @@ for side, s in (('L', 1), ('R', -1)):
     skin_c = np.percentile(GC[ringm], 55, axis=0) if ringm.sum() > 20 else np.array([235, 190, 160.])
     zsurf = lambda xx, yy: griddata(np.c_[X0[fm], Y0[fm]], Z0[fm], np.c_[xx, yy], method='linear')
     rim3 = anchor + np.c_[poly, zsurf(poly[:, 0], poly[:, 1])]; rim3 = rim3[np.isfinite(rim3).all(1)]
+    wq = np.linspace(x0 + 0.35 * (x1 - x0), x1 - 0.35 * (x1 - x0), 9); wtop3 = anchor + np.c_[wq, np.polyval(cwhite, wq), zsurf(wq, np.polyval(cwhite, wq))]
+    wtop3 = wtop3[np.isfinite(wtop3).all(1)]
     iris3 = anchor + np.r_[icx0, icy0, zsurf([icx0], [icy0])[0]]
     if os.environ.get('EYE_DEBUG'):
         dbg = GC.copy(); dbg[W] = [0, 0, 255]; dbg[I] = dbg[I] * 0.5 + [0, 120, 0]
@@ -235,14 +242,14 @@ for side, s in (('L', 1), ('R', -1)):
         """eyeball for radii scales (sx, sy) and centre shift (mx_, my_): its front where the painted eye's surface was, pushed
         back until the closest rim point is EYE_R_RIM - 0.02 radii out; returns (spread of the rim's distance, params)"""
         Rx_, Ry_ = sx * a / np.sqrt(q), sy * b / np.sqrt(q); ox_, oy_ = ox + mx_ * a, oy + my_ * b
-        Rz_ = float(np.clip((hs + 0.001 * U_) / max(1 - dz, 0.05), 0.45 * min(Rx_, Ry_), 1.1 * min(Rx_, Ry_)))
+        Rz_ = float(np.clip((hs + 0.001 * U_) / max(1 - dz, 0.05), 0.85 * min(Rx_, Ry_), 1.1 * min(Rx_, Ry_)))   # a round eyeball, never a flat disc
         xy2 = ((RX - ox_) / Rx_) ** 2 + ((RY - oy_) / Ry_) ** 2; need = (EYE_R_RIM - 0.02) ** 2 - xy2   # ((RZ + d) / Rz)^2 >= need
         d_ = max(dz * Rz_, float(np.max(np.sqrt(np.maximum(need, 0)) * Rz_ - RZ)))
         needf = (R_LID + 0.012) ** 2 - (((FX - ox_) / Rx_) ** 2 + ((FY - oy_) / Ry_) ** 2)
         d_ = max(d_, float(np.max(np.sqrt(np.maximum(needf, 0)) * Rz_ - FZ)))
         ur_ = np.sqrt(xy2 + ((RZ + d_) / Rz_) ** 2); return ur_.max() - ur_.min() + 0.5 * abs(d_ - dz * Rz_) / Rz_, (Rx_, Ry_, Rz_, d_, ox_, oy_)
     best = min((fit(sx, sy, mx_, my_) for sx in np.linspace(0.85, 1.35, 11) for sy in np.linspace(0.85, 1.35, 11)
-                for mx_ in np.linspace(-0.15, 0.15, 7) for my_ in np.linspace(-0.15, 0.15, 7)), key=lambda r_: r_[0])
+                if 0.85 <= sy / sx <= 1.02 for mx_ in np.linspace(-0.15, 0.15, 7) for my_ in np.linspace(-0.15, 0.15, 7)), key=lambda r_: r_[0])
     Rx, Ry, Rz, d, ox, oy = best[1]
     ur = np.sqrt(((RX - ox) / Rx) ** 2 + ((RY - oy) / Ry) ** 2 + ((RZ + d) / Rz) ** 2)
     c = o + ox * ex + oy * ey - d * n
@@ -293,24 +300,26 @@ for side, s in (('L', 1), ('R', -1)):
         th_ = thr + np.radians(dth); rows.append(rr_ * np.c_[np.sin(th_) * np.cos(azr), np.sin(th_) * np.sin(azr), np.cos(th_)])
     tree = cKDTree(np.c_[np.cos(rim_phi), np.sin(rim_phi)]); _, nb = tree.query(np.c_[np.cos(sq), np.sin(sq)], k=3)
     c0 = np.minimum(rim_col[nb].mean(1) / 255, skin_c / 255); deep = np.array([0.10, 0.05, 0.04]); sk0 = skin_c / 255
-    scol = [c0 * 0.85, sk0 * 0.6, sk0 * 0.3, deep]   # skin folding into the socket, then shadow
+    scol = [c0 * 0.95, sk0 * 0.85, sk0 * 0.45, deep]   # skin folding into the socket (a closed lid shows skin, not a dark ring), then shadow
     SP = np.vstack(rows); SC = np.clip(np.vstack(scol), 0, 1) ** 2.2; nr, ns = len(rows), len(sq)
     SF = []
     for i in range(nr - 1):
         for j in range(ns):
             a0, a1, b0, b1 = i * ns + j, i * ns + (j + 1) % ns, (i + 1) * ns + j, (i + 1) * ns + (j + 1) % ns; SF += [[a0, b0, a1], [a1, b0, b1]]
     SN = -SP / np.linalg.norm(SP, axis=1, keepdims=True)
+    SN[:2 * ns] = 0.35 * SN[:2 * ns] + [0, 0, 1.0]; SN /= np.linalg.norm(SN, axis=1, keepdims=True)   # the lip of the socket faces out, lit like the face
     RZ = rz_at(RX, RY); RZ = np.where(np.isfinite(RZ), RZ, np.nanmedian(RZ))
     # lid angles (elevation about the socket x axis, in eyeball space): rim top / bottom directions at the opening's middle
     ru = to_unit(o + np.outer(RX, ex) + np.outer(RY, ey) + np.outer(RZ, n))
     elev = np.degrees(np.arctan2(ru[:, 1], ru[:, 2])); mid = np.abs(ru[:, 0] / np.linalg.norm(ru, axis=1)) < 0.35
     top, bot = float(elev[mid].max()), float(-elev[mid].min())
     side_ext = float(np.degrees(np.arctan2(np.abs(ru[:, 0]), ru[:, 2])).max())
+    wu = to_unit(wtop3); white_el = float(np.degrees(np.arctan2(wu[:, 1], wu[:, 2])).mean())   # open lid edge (top of the white)
     # skin colour round the eye for the lids
     print('   iris colours by radius', prof[::2].round().astype(int).tolist())
-    SOCK[side] = dict(c=c, F=F, R=np.array([Rx, Ry, Rz]), gaze=gaze, th_i=th_i, prof=prof, sclera=sclera, top=top, bot=bot, side_ext=side_ext,
+    SOCK[side] = dict(c=c, F=F, R=np.array([Rx, Ry, Rz]), gaze=gaze, th_i=th_i, prof=prof, sclera=sclera, top=top, bot=bot, white_el=white_el, side_ext=side_ext,
                       skin=skin_c, lash=lash_c, socket=(SP, SN, SC, np.array(SF)))
-    log[side] = dict(opening_mm=[round(2 * a * 1000, 1), round(2 * b * 1000, 1)], radii_mm=[round(x * 1000, 1) for x in (Rx, Ry, Rz)], rim_top_deg=round(top, 1), rim_bottom_deg=round(bot, 1))
+    log[side] = dict(opening_mm=[round(2 * a * 1000, 1), round(2 * b * 1000, 1)], radii_mm=[round(x * 1000, 1) for x in (Rx, Ry, Rz)], rim_top_deg=round(top, 1), rim_bottom_deg=round(bot, 1), lid_open_deg=round(white_el, 1))
     print(f'   rim at {top:.0f} deg up / {bot:.0f} deg down / {side_ext:.0f} deg to the side (eyeball angles)')
 
 # ---- eyeball texture: u = round the pupil, v = angle from the pupil (0 at the pupil, 1 at the back) ----
@@ -353,19 +362,22 @@ def sphere(nu=28, nv=14, th0=0.0, th1=np.pi):
             f.append([a1, b0, b1])
     return Pp, uv, np.array(f)
 
-def lid_shell(radius, up, psi_max, span, lash_rgb, skin_rgb, crease_el=30, nu=22, nv=13):
+def lid_shell(radius, up, psi_max, span, lash_rgb, skin_rgb, crease_el=30, nu=22, nv=13, lash_w=3.0):
     """eyelid in eyeball space: edge on the horizontal great circle (elevation 0), running up (up=1) or down (-1) for span
     degrees, across +-psi_max degrees; rotating the node about x moves the edge. Vertex colours: dark lash line at the edge,
     skin, a soft crease and a little shade towards the top (upper lid)."""
     ps = np.radians(psi_max * np.sin(np.linspace(-np.pi / 2, np.pi / 2, nu)))   # denser in the middle, where the edge shows
-    el = np.radians(np.r_[0, 1.0, 2.2, 3.5, 5 + (span - 5) * np.linspace(0, 1, nv - 4) ** 1.6])
+    if up > 0:   # rows: the edge, through the lash band, then sparser skin
+        el = np.radians(np.r_[0, 0.8, np.linspace(lash_w * 0.35, lash_w * 1.15, 4), lash_w * 1.15 + (span - lash_w * 1.15) * np.linspace(0, 1, nv - 5)[1:] ** 1.5])
+    else:
+        el = np.radians(np.r_[0, 1.0, 2.2, 3.5, 5 + (span - 5) * np.linspace(0, 1, nv - 4) ** 1.6])
     EL, PS = np.meshgrid(el, ps, indexing='ij'); E = up * EL
     Pp = radius * np.c_[np.sin(PS).ravel(), (np.cos(PS) * np.sin(E)).ravel(), (np.cos(PS) * np.cos(E)).ravel()]
     e = np.degrees(EL.ravel()); sk = skin_rgb / 255; la = lash_rgb / 255
     if up > 0:
-        lw = np.clip(1 - (e - 1.6) / 2.2, 0, 1)                                             # lash line along the edge
-        shade = 1 - 0.10 * np.clip((e - 6) / 30, 0, 1) - 0.10 * np.clip(1 - np.abs(e - crease_el) / 6, 0, 1)   # crease + shade
-        pink = np.clip(1 - (e - 3) / 10, 0, 1) * 0.06                                     # a little warmer next to the lashes
+        lw = np.clip((lash_w * 1.1 - e) / (lash_w * 0.25), 0, 1)                          # the painted lash band, carried by the lid
+        shade = 1 - 0.10 * np.clip((e - lash_w) / 30, 0, 1) - 0.12 * np.clip(1 - np.abs(e - crease_el) / 6, 0, 1)   # crease + shade
+        pink = np.clip(1 - (e - lash_w) / 10, 0, 1) * 0.06                                # a little warmer next to the lashes
     else:
         lw = 0.45 * np.clip(1 - e / 2.0, 0, 1); shade = np.ones_like(e) - 0.05 * np.clip(e / 20, 0, 1); pink = np.zeros_like(e)
     col = sk[None] * shade[:, None] * (1 - pink[:, None]) + np.array([0.85, 0.45, 0.4])[None] * pink[:, None]
@@ -406,9 +418,12 @@ for side in ('L', 'R'):
     g['nodes'][eb]['rotation'] = qrest; g['nodes'][eb]['extras']['rest'] = qrest; sock['children'].append(eb); look_nodes.append('eyeball.' + side)
     # lids: open = edge just past the rim (hidden behind the face), blink = edge past the opposite rim
     psi = 100   # the lids wrap past the eyeball's sides, so no white shows beside a closed lid
-    up_open, up_closed = S['top'] + 15, -(S['bot'] + 4)
+    up_open = min(S['white_el'], S['top'] - 5)              # open: the lid's edge on the top of the painted white
+    up_closed = -(S['bot'] - 3)                             # closed: the lash line just above the bottom rim
+    lash_w = S['top'] - up_open + 6                         # lash band up past the rim, tucked under the face
+    lo_close = 14                                           # the lower lid comes up to meet it
     lo_open = -(S['bot'] + 13)
-    Pu, Nu, Cu, Fu = lid_shell(R_LID, 1, psi, 150, S['lash'], S['skin'], crease_el=0.8 * (S['top'] + S['bot']))
+    Pu, Nu, Cu, Fu = lid_shell(R_LID, 1, psi, 150, S['lash'], S['skin'], crease_el=lash_w + 0.8 * (S['top'] + S['bot']), lash_w=lash_w)
     Pl, Nl, Cl, Fl = lid_shell(R_LOWER, -1, psi, 80, S['lash'], S['skin'], nv=9)
     lu = mesh_node('lidUpper.' + side, Pu, Nu, Fu, lmat, colr=Cu); ll = mesh_node('lidLower.' + side, Pl, Nl, Fl, lmat, colr=Cl)
     # rotation about +x by a positive angle lowers the edge (elevation decreases)
@@ -418,8 +433,10 @@ for side in ('L', 'R'):
     g['materials'].append(smat); SP, SN, SC, SF = S['socket']
     sk_ = mesh_node('socket.' + side, SP, SN, SF, len(g['materials']) - 1, colr=SC); sock['children'].append(sk_)
     blink = up_open - up_closed
-    controls['eyeBlink' + nm] = [{'node': 'lidUpper.' + side, 'axis': [1, 0, 0], 'deg': round(blink, 2)}]
+    if os.environ.get('EYE_BLINK', '0') == '1':   # off by default: a closed lid over a carved painted eye still reads as a skin disc (Dec 17)
+        controls['eyeBlink' + nm] = [{'node': 'lidUpper.' + side, 'axis': [1, 0, 0], 'deg': round(blink, 2)}, {'node': 'lidLower.' + side, 'axis': [1, 0, 0], 'deg': -lo_close}]
     controls['eyeSquint' + nm] = [{'node': 'lidUpper.' + side, 'axis': [1, 0, 0], 'deg': round(0.3 * blink, 2)}, {'node': 'lidLower.' + side, 'axis': [1, 0, 0], 'deg': round(-0.55 * S['bot'] - 9 * 0.55, 2)}]
+    print(f'   rim top {S["top"]:.0f}, white top {S["white_el"]:.0f}, lash band {lash_w:.0f} deg')
     print(f'eye {side}: blink turns the upper lid {blink:.0f} deg (open edge {up_open:.0f} deg up, closed {-up_closed:.0f} deg down), lower lid rests at {-lo_open:.0f} deg down')
 
 # ---- write the body back (carved vertices, kept morph targets) ----

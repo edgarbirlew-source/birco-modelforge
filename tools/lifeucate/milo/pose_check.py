@@ -11,7 +11,7 @@
 #                 Cheer had 91). Do not fix twist by clamping it: Milo's 20-degree clamp is what turned his palms down.
 #   eye anchors   eye.L / eye.R nodes sit on the head bone at the painted eyes, so glasses sit on the eyes, not the forehead
 #   face controls the face has morph targets (look, jaw, smile, frown, brows) and every one moves something
-#   real eyes     (after eyeballs.py) eyeball and lid nodes sit in socket nodes on the head bone, and blink turns the upper lids
+#   real eyes     (after eyeballs.py) eyeball and lid nodes sit in socket nodes on the head bone, and blink (if on) turns the upper lids
 #                 far enough to close the opening
 #   forehead      no hair hangs on the forehead below the brows' top (Milo's stray lock)
 import sys, json, struct, numpy as np
@@ -119,8 +119,8 @@ if frig.get('lookNodes'):
     socks = [idx.get('eyeSocket.L'), idx.get('eyeSocket.R')]
     ok = None not in socks and all(par.get(s_) == idx.get('head') for s_ in socks) and all(par.get(idx.get(n_)) in socks for n_ in frig['lookNodes'])
     ctl = frig.get('nodeControls', {}); bl = [c['deg'] for k in ('eyeBlinkLeft', 'eyeBlinkRight') for c in ctl.get(k, []) if c['node'].startswith('lidUpper')]
-    ok = ok and len(bl) == 2 and min(bl) > 40 and all(idx.get(c['node']) is not None for v in ctl.values() for c in v)
-    check('real eyes', ok, f'eyeballs {frig["lookNodes"]}, blink turns the upper lids {bl} degrees')
+    ok = ok and (len(bl) == 0 or (len(bl) == 2 and min(bl) > 40)) and all(idx.get(c['node']) is not None for v in ctl.values() for c in v)
+    check('real eyes', ok, f'eyeballs {frig["lookNodes"]}, ' + (f'blink turns the upper lids {bl} degrees' if bl else 'no blink (EYE_BLINK=1 adds it)'))
 # forehead: hair layer vertices hanging in front of the forehead below the top of the brows
 hair = next((i for i, nd in meshes if nd.get('name', '').startswith('hair')), None)
 if hair is not None and None not in eyes:
