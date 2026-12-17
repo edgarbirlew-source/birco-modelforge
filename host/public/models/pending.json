@@ -179,7 +179,7 @@
   },
   {
    "id": "cohen_player_v3",
-   "title": "Cohen v3 \u00b7 his approved face on the new kid body",
+   "title": "Cohen v3 · his approved face on the new kid body",
    "date": "2026-12-07",
    "glb": "data/cohen_player_v3.glb",
    "sha256": "9f2b89bc75345838bee215b275a7dce61f53860a7e32d53b074f7031e25d1189",
@@ -230,20 +230,20 @@
    ]
   },
   {
-   "id": "mustache_man_v2",
-   "title": "Lifeucate / Mustache Man (chef) v2, parts build",
-   "short": "Mustache Man v2",
+   "id": "mustache_man_v3",
+   "title": "Lifeucate / Mustache Man (chef) v3, parts build",
+   "short": "Mustache Man v3",
    "date": "2026-12-17",
-   "glb": "data/mustache_man_v2.glb",
-   "sha256": "6a2d383deee48810af3b2b6e35324f83328abff8763e85defa527f00ef43825f",
-   "thumb": "img/mustache_man_v2.jpg",
+   "glb": "data/mustache_man_v3.glb",
+   "sha256": "84bfa771200a00dff2a0e64197cf7dbf5614c099b87ff1cf643045571ff2b71b",
+   "thumb": "img/mustache_man_v3.jpg",
    "photos": [
-    "img/mustache_man_v2.jpg",
-    "img/mustache_man_v2_turnaround.jpg",
-    "img/mustache_man_v2_closeups.jpg",
-    "img/mustache_man_v2_silhouettes.jpg"
+    "img/mustache_man_v3.jpg",
+    "img/mustache_man_v3_turnaround.jpg",
+    "img/mustache_man_v3_closeups.jpg",
+    "img/mustache_man_v3_silhouettes.jpg"
    ],
-   "summary": "Candidate (waiting for the three-AI review, round 2). Lifeucate chef 'Mustache Man' built from the chef master profile sheet at 175 cm with the parts method: body, curly hair, mustache, tank top and shorts are separate layers on one 18-bone skeleton. v2 fixes the round 1 findings (straps, neckline, specks, shorts seat, neck, hair, ears, nose, mustache, brows). 19,988 triangles, one 2048 atlas. Charkit gate 178 of 178.",
+   "summary": "Candidate (waiting for the three-AI review, round 3). Lifeucate chef 'Mustache Man' built from the chef master profile sheet at 175 cm with the parts method: body, curly hair, mustache, tank top and shorts are separate layers on one 18-bone skeleton. v3 fixes the round 2 findings (sculpted fingers and toes, round nose, hair without a visor, clean shorts hem). 42 parts, 20,812 triangles, one 2048 atlas. Charkit gate 286 of 286.",
    "source": "ModelForge, CPU only, no paid tools: tools/charkit/chef/make_spec.py -> tools/charkit/gen.py, gate tools/charkit/gate.py --sheet lifeucate/modelsheets/chef.",
    "kind": "character",
    "category": "people",

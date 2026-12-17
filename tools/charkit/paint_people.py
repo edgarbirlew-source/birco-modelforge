@@ -82,6 +82,20 @@ def p_hand_any(T, X, part):
     for off in h['nails']: col = mix(col, pal['skin'] * 1.06 + 10, 0.35 * disc(np.hypot((zr - off) / 0.8, (y - h['tip'] - 1.4) / 1.2), 1.0, 0.1) * side)
     return col
 
+def p_finger(T, X, part):
+    """a sculpted finger: skin, a soft knuckle crease, a nail on the back near the tip"""
+    pal = X.pal; P = T['P']; N = T['N']; y = T['y']; col = p_skin(T, X, part); ys = [r['y'] for r in part.parent.d['rings']]; tip = min(ys)
+    out = np.sign(P[..., 0] - T['rc'][..., 0]) * (1 if part.name.startswith('finger_l') else -1)
+    back = sstep(0.1, 0.5, N[..., 0] * (1 if part.name.startswith('finger_l') else -1))
+    col = mix(col, pal['skin'] * 1.07 + 12, 0.5 * disc(np.hypot((y - tip - 1.0) / 0.8, (P[..., 2] - T['rc'][..., 1]) / 0.75), 1.0, 0.15) * back)
+    col = mix(col, pal['skin_shade'] * 0.9, 0.3 * np.exp(-((y - (tip + 3.4)) / 0.25) ** 2) * back)
+    return mix(col, pal['skin_shade'], 0.2 * sstep(0.3, 0.9, -N[..., 1]))
+
+def p_toe(T, X, part):
+    pal = X.pal; N = T['N']; y = T['y']; col = p_skin(T, X, part); ys = [r['y'] for r in part.parent.d['rings']]; top = max(ys)
+    col = mix(col, pal['skin'] * 1.07 + 12, 0.45 * sstep(top * 0.45, top * 0.7, y) * sstep(0.35, 0.8, N[..., 1] * 0.5 + 0.5) * sstep(0.2, 0.6, np.hypot(N[..., 0], N[..., 2])))
+    return mix(col, pal['skin_shade'] * 0.85, 0.5 * (1 - sstep(0.3, 1.0, y)))
+
 def p_foot(T, X, part):
     pal = X.pal; P = T['P']; y = T['y']; aa = T['aa']; col = p_skin(T, X, part); ft = cfg(X, 'foot')
     rot = T['rot']; dx = P[..., 0] - T['rc'][..., 0]; dz = P[..., 2] - T['rc'][..., 1]; c, s = np.cos(rot), np.sin(rot); lz = dz * c + dx * s; lx = dx * c - dz * s
@@ -116,5 +130,5 @@ def p_boxers(T, X, part, pelvis=False):
         col = mix(col, pal['olive_dk'] * 0.8, 0.55 * band(y - (b['hem'] + 1.2), 0.2, aa)); col = mix(col, pal['olive_dk'] * 0.6, 0.6 * sstep(b['hem'] + 0.4, b['hem'], y))
     return shade(col, T, 0.10)
 
-PEOPLE_PAINTERS = dict(face_front=p_face, ear_any=p_ear_any, nose=p_nose, curls=p_curls, mustache=p_mustache, hand_any=p_hand_any, foot=p_foot, tank=p_tank, strap=p_strap,
+PEOPLE_PAINTERS = dict(finger=p_finger, toe=p_toe, face_front=p_face, ear_any=p_ear_any, nose=p_nose, curls=p_curls, mustache=p_mustache, hand_any=p_hand_any, foot=p_foot, tank=p_tank, strap=p_strap,
                        boxers=lambda T, X, p: p_boxers(T, X, p), boxers_pelvis=lambda T, X, p: p_boxers(T, X, p, True))

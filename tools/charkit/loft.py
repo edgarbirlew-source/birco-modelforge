@@ -315,7 +315,7 @@ def hair_cap(d, skull_rings):
         oa2 = np.where(top, oa, (xr - xl) / 2); ocx2 = np.where(top, ocx, (xr + xl) / 2); ob2 = np.where(top, ob, (zf - zb) / 2); ocz2 = np.where(top, ocz, (zf + zb) / 2)
         ox = ocx2 + oa2 * ct; oz = ocz2 + ob2 * st; sx = scx + sa * ct; sz = scz + sb * st
         tau = sm(s_ / d.get('rim_ramp', 0.09)) if j > 0 else 0.0     # a longer ramp rounds the lower edge in onto the head (no helmet rim)
-        tau = np.maximum(tau, 0.06 + 0.62 * front_c) if j > 0 else tau
+        tau = np.maximum(tau, 0.06 + d.get('front_floor', 0.62) * front_c) if j > 0 else tau     # a lower floor lets the fringe come down onto the forehead (no visor)
         # hair locks: gentle outward waves in the outer surface
         wob = 0.32 * np.sin(7 * t + 9 * s_) * np.sin(3 * t + 2.0 + 4 * s_) * sm(s_ / 0.35) * (1 - sm((s_ - 0.9) / 0.1))
         x = sx + (ox - sx) * tau; z = sz + (oz - sz) * tau
