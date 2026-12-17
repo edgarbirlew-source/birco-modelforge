@@ -195,7 +195,7 @@ test('closet: emoji on every piece and ready-made emoji outfits', async () => {
   assert.ok(outfits.length >= 8, 'at least 8 ready-made outfits');
   assert.ok(l.includes("b.textContent = emojiFor(L, o) + ' ' + o.label") && l.includes('export function emojiFor'), 'every piece button has an emoji');
   assert.ok(l.includes('outfitsFor()') && l.includes('wear(p)') && l.includes('outfit-presets'), 'outfit row only offers outfits this model has the pieces for');
-  assert.ok(wb.includes('.outfit-emoji{') && wb.includes("/mf-layers.js?v=20261217a"), 'Workbench styles and loads the new closet');
+  assert.ok(wb.includes('.outfit-emoji{') && wb.includes("/mf-layers.js?v=20261217b"), 'Workbench styles and loads the new closet');
 });
 
 test('wardrobe on command: a photo or words pick this model\'s pieces through the AI readers', async () => {

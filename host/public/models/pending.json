@@ -257,12 +257,12 @@
   },
   {
    "id": "milo_v5_face",
-   "tri_waiver": "Edgar chose this v5 look (Rodin build) on Dec 16; 98,479 triangles is the build plus a finer mesh around the eyes and mouth and the face controls, under the 100k LOD0 rule (R8). A 60k game copy is still to do.",
+   "tri_waiver": "Edgar chose this v5 look (Rodin build) on Dec 16; 98,885 triangles is the build plus a finer mesh around the eyes and mouth and a small mouth piece for the face controls, under the 100k LOD0 rule (R8). A 60k game copy is still to do.",
    "title": "Lifeucate / Milo v5, rig fixed, face controls, 1.28 m, in layers",
    "short": "Milo v5 (face)",
    "date": "2026-12-17",
    "glb": "data/milo_v5_face.glb",
-   "sha256": "aecf215f5a5dcc5c60acef641f5b6a6d0f0eadd9c9b89ec1d30aaf44909d94e5",
+   "sha256": "4ad0e25a9924fd8f62cbd05e2508e791312c00455343b578d206a10733cf1408",
    "thumb": "img/milo_v5_face.jpg",
    "photos": [
     "img/milo_v5_face.jpg",
@@ -273,7 +273,7 @@
     "img/milo_v5_face_closeups.jpg"
    ],
    "closet": "closet/milo_v5_rigged.closet.json",
-   "summary": "Candidate (waiting for the three-AI review, round 8). Milo v5 (rig fixed) with Edgar's three fixes from Dec 17: arms no longer wring or web in Cheer (arm twist capped at 20 degrees, arm lift capped at 120 degrees), glasses sit on his eyes (eye.L / eye.R anchors on the head bone), and face controls: eyes look left, right, up and down, jaw open, smile, frown, brows up and down (18 ARKit-named face shapes; no blink for now, the owner's choice on Dec 17, because the eyes are painted on). 98,479 triangles. Rebuilt by tools/lifeucate/milo/run.sh (steps 8 and 9).",
+   "summary": "Candidate (waiting for the three-AI review, round 9). Milo v5 (rig fixed) with Edgar's three fixes from Dec 17: arms no longer wring or web in Cheer (arm twist capped at 20 degrees, arm lift capped at 120 degrees), glasses sit on his eyes (eye.L / eye.R anchors on the head bone), and face controls: eyes look left, right, up and down, jaw open (a dark mouth opening slides out over the painted lip line), smile, frown, brows up and down (18 ARKit-named face shapes; no blink for now, the owner's choice on Dec 17, because the eyes are painted on). 98,885 triangles. Rebuilt by tools/lifeucate/milo/run.sh (steps 8 and 9).",
    "source": "ModelForge, CPU only, no paid tools: tools/lifeucate/milo/run.sh (head weights from PR #757, Blender bone-heat arm weights, forehead clean-up, layer split, closet, scale, arm twist cap, face shapes).",
    "kind": "character",
    "category": "people",
