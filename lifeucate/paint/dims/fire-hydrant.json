@@ -1,0 +1,317 @@
+{
+ "schema": "modelforge-dims/1",
+ "id": "fire-hydrant",
+ "name": "Fire hydrant (red)",
+ "category": "prop",
+ "units": "m",
+ "axes": "Y-up, +Z = front/facade side, +X = object left (right side of the front-view image), origin = ground-level centre of the main footprint",
+ "source": {
+  "sheet": "views/props-views.png",
+  "annotated": "dims/props-views-dimensioned.png",
+  "sheet_size_px": [
+   1280,
+   720
+  ],
+  "view_order": [
+   "front",
+   "three_quarter",
+   "side",
+   "back"
+  ],
+  "view_notes": ""
+ },
+ "anchor": {
+  "dimension": "overall height",
+  "metres": 0.8,
+  "rationale": "Typical hydrant ~0.8 m tall; barrel 0.27 m dia, nozzle span 0.48 m, base 0.37 m."
+ },
+ "scale_px_per_m": {
+  "front": 151.25,
+  "side": 151.25,
+  "back": 151.25
+ },
+ "overall": {
+  "height_y": 0.8,
+  "nozzle_span_x": 0.48,
+  "barrel_diameter": 0.271,
+  "base_diameter": 0.37,
+  "flange_diameter": 0.344
+ },
+ "key_dimensions": {
+  "barrel_height": 0.443,
+  "dome_height": 0.139,
+  "nozzle_cap_height": 0.159,
+  "port_diameter": 0.186,
+  "port_centre_height_y": 0.386,
+  "side_nozzle_centre_height_y": 0.396
+ },
+ "view_px_extents": {
+  "front": {
+   "gy": 688,
+   "cx": 182,
+   "x0": 146,
+   "x1": 218.6,
+   "top": 567
+  },
+  "side": {
+   "gy": 688,
+   "cx": 782.5,
+   "x0": 757,
+   "x1": 808,
+   "top": 567
+  },
+  "back": {
+   "gy": 688,
+   "cx": 1087.5,
+   "x0": 1062,
+   "x1": 1113,
+   "top": 567
+  }
+ },
+ "parts": [
+  {
+   "name": "top cap",
+   "kind": "cap",
+   "bounds": {
+    "x": [
+     -0.026,
+     0.029
+    ],
+    "y": [
+     0.767,
+     0.8
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.055,
+    0.033,
+    null
+   ],
+   "center_xyz": [
+    0.002,
+    0.784,
+    null
+   ]
+  },
+  {
+   "name": "bonnet",
+   "kind": "cap",
+   "bounds": {
+    "x": [
+     -0.053,
+     0.057
+    ],
+    "y": [
+     0.734,
+     0.767
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.11,
+    0.033,
+    null
+   ],
+   "center_xyz": [
+    0.002,
+    0.75,
+    null
+   ]
+  },
+  {
+   "name": "dome",
+   "kind": "dome",
+   "bounds": {
+    "x": [
+     -0.126,
+     0.132
+    ],
+    "y": [
+     0.595,
+     0.734
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.258,
+    0.139,
+    null
+   ],
+   "center_xyz": [
+    0.003,
+    0.664,
+    null
+   ]
+  },
+  {
+   "name": "flange",
+   "kind": "trim",
+   "bounds": {
+    "x": [
+     -0.172,
+     0.172
+    ],
+    "y": [
+     0.542,
+     0.604
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.344,
+    0.062,
+    null
+   ],
+   "center_xyz": [
+    0.0,
+    0.573,
+    null
+   ]
+  },
+  {
+   "name": "barrel",
+   "kind": "body",
+   "bounds": {
+    "x": [
+     -0.132,
+     0.139
+    ],
+    "y": [
+     0.099,
+     0.542
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.271,
+    0.443,
+    null
+   ],
+   "center_xyz": [
+    0.004,
+    0.321,
+    null
+   ]
+  },
+  {
+   "name": "side nozzle cap",
+   "kind": "nozzle",
+   "bounds": {
+    "x": [
+     -0.238,
+     -0.119
+    ],
+    "y": [
+     0.317,
+     0.476
+    ],
+    "z": null
+   },
+   "mirrored_x": true,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.119,
+    0.159,
+    null
+   ],
+   "center_xyz": [
+    -0.178,
+    0.396,
+    null
+   ]
+  },
+  {
+   "name": "front port",
+   "kind": "nozzle",
+   "bounds": {
+    "x": [
+     -0.093,
+     0.093
+    ],
+    "y": [
+     0.284,
+     0.489
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.186,
+    0.205,
+    null
+   ],
+   "center_xyz": [
+    0.0,
+    0.386,
+    null
+   ]
+  },
+  {
+   "name": "base",
+   "kind": "base",
+   "bounds": {
+    "x": [
+     -0.185,
+     0.185
+    ],
+    "y": [
+     0.0,
+     0.099
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.37,
+    0.099,
+    null
+   ],
+   "center_xyz": [
+    0.0,
+    0.05,
+    null
+   ]
+  }
+ ],
+ "notes": [
+  "Main pumper port faces +Z (front); two side nozzles at +/-X (centres ~0.4 m above ground); round barrel; domed bonnet with a short top nut."
+ ],
+ "view_disagreements": [
+  "Side view is narrower than front (70 px vs 83 px: nozzles at +/-X are not visible edge-on) - consistent."
+ ],
+ "bounding_box_xyz_m": [
+  0.48,
+  0.8,
+  0.37
+ ],
+ "bounding_box_note": "overall extents of the object"
+}

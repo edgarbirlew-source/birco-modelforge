@@ -1,0 +1,29 @@
+{
+ "id": "lifeucate_streetlamp_v1",
+ "made": "2026-12-17",
+ "base_commit": "2693be3 (origin/main)",
+ "method": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/props.py fits the shape to the approved drawing and bakes the drawing's own paint onto it (one 512 texture).",
+ "source_drawing": {
+  "file": "lifeucate/paint/refs/props-views.png",
+  "sha256": "dfdb70242fa08d9607d9ffcdda5dd036808d79c753b36d25d0682270af0eef13",
+  "from": "Grokbot's approved reference sheet (PR #730, lifeucate/refs/props-views.png); sizes from lifeucate/refs/dims/street-lamp.json"
+ },
+ "builder": {
+  "forge.py": "634c55e1b1da2c2d900d84ed0136f87aa117bf8ed9ea7ee3401ca1e5c53fdd04",
+  "vehicle.py": "70eb1ba121aa55c5f04a8f55704085b291579b5235341c8fa5fed7aac3b4068a",
+  "props.py": "6d5fdb06d3850fa8165b9fe44893c8529ee1f868b2230f587483cde9b9a3880d"
+ },
+ "output": {
+  "glb": "host/public/models/data/lifeucate_streetlamp_v1.glb",
+  "sha256": "5c4f72368f6a6ad4e72946fd820eecf2a4cb4935a02670425b63725839533853",
+  "bytes": 174988,
+  "tris": 1484,
+  "size_m": [
+   0.64,
+   4.0,
+   0.65
+  ]
+ },
+ "rebuild": "python3 lifeucate/paint/props.py street-lamp <out dir>",
+ "status": "for owner review only; not in library.json"
+}

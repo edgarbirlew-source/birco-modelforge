@@ -1,0 +1,268 @@
+{
+ "schema": "modelforge-dims/1",
+ "id": "bench",
+ "name": "Park bench (wood slats, cast-iron ends)",
+ "category": "prop",
+ "units": "m",
+ "axes": "Y-up, +Z = front/facade side, +X = object left (right side of the front-view image), origin = ground-level centre of the main footprint",
+ "source": {
+  "sheet": "views/props-views.png",
+  "annotated": "dims/props-views-dimensioned.png",
+  "sheet_size_px": [
+   1280,
+   720
+  ],
+  "view_order": [
+   "front",
+   "three_quarter",
+   "side",
+   "back"
+  ],
+  "view_notes": ""
+ },
+ "anchor": {
+  "dimension": "overall width",
+  "metres": 1.8,
+  "rationale": "Standard 1.8 m park bench; gives H 1.0 m, depth 0.83 m, seat 0.52 m (a little tall/chunky vs real 0.45 m)."
+ },
+ "scale_px_per_m": {
+  "front": 99.31,
+  "side": 99.31,
+  "back": 99.31
+ },
+ "overall": {
+  "width_x": 1.8,
+  "depth_z": 0.836,
+  "height_y": 1.007
+ },
+ "key_dimensions": {
+  "seat_front_height": 0.531,
+  "backrest_slat_span_x": 1.48,
+  "armrest_height": 0.733
+ },
+ "view_px_extents": {
+  "front": {
+   "gy": 398.75,
+   "cx": 181.4,
+   "x0": 92,
+   "x1": 270.75,
+   "top": 298.75
+  },
+  "side": {
+   "gy": 400,
+   "cx": 791.5,
+   "x0": 750,
+   "x1": 833,
+   "top": 299
+  },
+  "back": {
+   "gy": 398.5,
+   "cx": 1086.5,
+   "x0": 1000,
+   "x1": 1174,
+   "top": 300
+  }
+ },
+ "parts": [
+  {
+   "name": "backrest slats (3)",
+   "kind": "slats",
+   "bounds": {
+    "x": [
+     -0.729,
+     0.751
+    ],
+    "y": [
+     0.571,
+     0.994
+    ],
+    "z": [
+     -0.337,
+     -0.096
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front",
+    "side"
+   ],
+   "size_xyz": [
+    1.48,
+    0.423,
+    0.241
+   ],
+   "center_xyz": [
+    0.011,
+    0.782,
+    -0.217
+   ]
+  },
+  {
+   "name": "seat slats",
+   "kind": "slats",
+   "bounds": {
+    "x": [
+     -0.82,
+     0.817
+    ],
+    "y": [
+     0.403,
+     0.531
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    1.637,
+    0.128,
+    null
+   ],
+   "center_xyz": [
+    -0.002,
+    0.467,
+    null
+   ]
+  },
+  {
+   "name": "armrest scroll",
+   "kind": "iron",
+   "bounds": {
+    "x": [
+     -0.883,
+     -0.744
+    ],
+    "y": [
+     0.501,
+     0.733
+    ],
+    "z": [
+     -0.156,
+     0.368
+    ]
+   },
+   "mirrored_x": true,
+   "measured_in": [
+    "front",
+    "side"
+   ],
+   "size_xyz": [
+    0.139,
+    0.232,
+    0.524
+   ],
+   "center_xyz": [
+    -0.814,
+    0.617,
+    0.106
+   ]
+  },
+  {
+   "name": "end frame",
+   "kind": "iron",
+   "bounds": {
+    "x": [
+     -0.9,
+     -0.719
+    ],
+    "y": [
+     0.0,
+     1.007
+    ],
+    "z": [
+     -0.418,
+     0.418
+    ]
+   },
+   "mirrored_x": true,
+   "measured_in": [
+    "front",
+    "side"
+   ],
+   "size_xyz": [
+    0.181,
+    1.007,
+    0.836
+   ],
+   "center_xyz": [
+    -0.809,
+    0.503,
+    0.0
+   ]
+  },
+  {
+   "name": "foot",
+   "kind": "iron",
+   "bounds": {
+    "x": [
+     -0.9,
+     -0.782
+    ],
+    "y": [
+     0.0,
+     0.068
+    ],
+    "z": null
+   },
+   "mirrored_x": true,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.118,
+    0.068,
+    null
+   ],
+   "center_xyz": [
+    -0.841,
+    0.034,
+    null
+   ]
+  },
+  {
+   "name": "seat",
+   "kind": "slats",
+   "bounds": {
+    "x": null,
+    "y": [
+     0.463,
+     0.584
+    ],
+    "z": [
+     -0.166,
+     0.408
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "side"
+   ],
+   "size_xyz": [
+    null,
+    0.121,
+    0.574
+   ],
+   "center_xyz": [
+    null,
+    0.523,
+    0.121
+   ]
+  }
+ ],
+ "notes": [
+  "Backrest leans back ~22 deg; seat slopes slightly down towards the back (front edge ~0.05 m higher).",
+  "Three backrest slats ~0.12 m tall with 0.02 m gaps; seat slats similar; cast-iron scroll armrests at both ends at ~0.76 m.",
+  "Two iron end frames, each with front and back legs and a foot."
+ ],
+ "view_disagreements": [
+  "Seat height 0.52 m from the front view vs 0.58 m (side view, front edge of slats); 0.52 m used (front slat top)."
+ ],
+ "bounding_box_xyz_m": [
+  1.8,
+  1.01,
+  0.84
+ ],
+ "bounding_box_note": "overall extents of the object"
+}
