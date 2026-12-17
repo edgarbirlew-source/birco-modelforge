@@ -28,6 +28,11 @@ jobs = {  # detail renders: (w, h, cfg)
 FACE = {'neutral': {}, 'blink': {'eyeBlinkLeft': 1, 'eyeBlinkRight': 1}, 'look left and up': {'eyeLookOutLeft': 1, 'eyeLookInRight': 1, 'eyeLookUpLeft': 0.5, 'eyeLookUpRight': 0.5},
         'wink': {'eyeBlinkLeft': 1, 'mouthSmileLeft': 0.6}, 'happy (jaw open, smile, brows up)': {'jawOpen': 0.7, 'mouthSmileLeft': 1, 'mouthSmileRight': 1, 'browInnerUp': 0.5},
         'cross (brows down, frown)': {'browDownLeft': 1, 'browDownRight': 1, 'mouthFrownLeft': 1, 'mouthFrownRight': 1}}
+if os.environ.get('FACE_LIDS', '0') != '1':  # built without eyelids: no blink or wink, show other controls instead
+    FACE = {'neutral': {}, 'look left and up': FACE['look left and up'],
+            'look right and down': {'eyeLookInLeft': 1, 'eyeLookOutRight': 1, 'eyeLookDownLeft': 0.6, 'eyeLookDownRight': 0.6},
+            'smile': {'mouthSmileLeft': 1, 'mouthSmileRight': 1}, 'happy (jaw open, smile, brows up)': FACE['happy (jaw open, smile, brows up)'],
+            'cross (brows down, frown)': FACE['cross (brows down, frown)']}
 for i, (k, mo) in enumerate(FACE.items()): jobs[f'fx{i}'] = (450, 375, dict(yaw=0, cy=0.4, ty=0.39, cz=1.0, fov=20, morph=mo, noshadow=True))
 jobs.update({f'tt{i}': (500, 900, dict(yaw=i * 0.7854, cy=0.0, ty=0.0, cz=4.6, fov=24)) for i in range(8)})
 jobs.update({f'mv_{c}': (600, 800, dict(clip=c, t=0.3, yaw=0.5, cy=0.0, ty=0.0, cz=4.6, fov=24)) for c in ['Idle', 'Walk', 'Run', 'Wave', 'Cheer', 'Sit']})
@@ -46,7 +51,7 @@ fx = Image.new('RGB', (1350, 750), 'white'); dr = ImageDraw.Draw(fx)
 for i, k in enumerate(FACE):
     t = Image.open(P[f'fx{i}']).convert('RGB'); x, y = (i % 3) * 450, (i // 3) * 375; fx.paste(t, (x, y)); dr.rectangle([x, y, x + 8 + 7 * len(k), y + 18], fill='white'); dr.text((x + 4, y + 3), k, fill='black')
 fx.save(f'{out}/detail_face_moves.render.jpg', quality=90); fx.save(f'{out}/face_moves.jpg', quality=88)
-labels['face_moves'] = 'face controls: neutral, blink, eyes look left and up, wink, happy, cross'
+labels['face_moves'] = 'face controls: ' + ', '.join(k.split(' (')[0] for k in FACE)
 json.dump([{'file': f'detail_{k}.render.jpg', 'label': v} for k, v in labels.items()], open(f'{out}/labels.json', 'w'), indent=1)
 def row(keys, name):
     ims = [Image.open(P[k]).convert('RGB') for k in keys]; W = sum(i.width for i in ims); im = Image.new('RGB', (W, max(i.height for i in ims)), 'white')

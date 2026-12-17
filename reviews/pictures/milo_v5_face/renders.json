@@ -1,9 +1,9 @@
 {
- "sha256": "d9c9318f13bb4f228614b8d9237a10e4ff610c8ad03066e7804f440f82fa5fe7",
+ "sha256": "aecf215f5a5dcc5c60acef641f5b6a6d0f0eadd9c9b89ec1d30aaf44909d94e5",
  "files": [
   {
    "file": "detail_face_moves.render.jpg",
-   "label": "face controls: neutral, blink, eyes look left and up, wink, happy, cross"
+   "label": "face controls: neutral, look left and up, look right and down, smile, happy, cross"
   },
   {
    "file": "detail_cheer.render.jpg",

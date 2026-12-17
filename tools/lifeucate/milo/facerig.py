@@ -313,7 +313,7 @@ for side, nm in (('L', 'Left'), ('R', 'Right')):
 # body-space -> the lids are skinned to the head bone only, in the same skin as the body
 
 # ---- write the body mesh back with its morph targets ----
-LIDS = os.environ.get('FACE_LIDS', '1') != '0'   # FACE_LIDS=0: no eyelids (no blink, wink or squint)
+LIDS = os.environ.get('FACE_LIDS', '0') == '1'   # default no eyelids (Edgar 2026-12-17: ship without blink); FACE_LIDS=1 adds blink, wink, squint
 if not LIDS:
     for k in [k for k in D if k.startswith(('eyeBlink', 'eyeSquint'))]: del D[k]
 names = sorted(k for k, d in D.items() if np.abs(d).max() > 1e-6)
