@@ -254,65 +254,6 @@
     "top",
     "bottoms"
    ]
-  },
-  {
-   "id": "milo_v5_rigged",
-   "title": "Lifeucate / Milo v5, rig fixed, 1.28 m, in layers",
-   "short": "Milo v5 rigged",
-   "date": "2026-12-17",
-   "glb": "data/milo_v5_rigged.glb",
-   "sha256": "8b4fd06c0b60aa4d35e7949106f44736e02b09eb3196608edc7b13ffaf7dd152",
-   "thumb": "img/milo_v5_rigged.jpg",
-   "photos": [
-    "img/milo_v5_rigged.jpg",
-    "img/milo_v5_rigged_turnaround.jpg",
-    "img/milo_v5_rigged_moves.jpg",
-    "img/milo_v5_rigged_closeups.jpg",
-    "img/milo_v5_rigged_before_after.jpg"
-   ],
-   "closet": "closet/milo_v5_rigged.closet.json",
-   "summary": "Candidate (waiting for the three-AI review, round 4). Edgar's chosen Milo v5 look with the rig fixed: scaled to the sheet's 1.28 m, head and neck follow the head bone (no face warp when running), arms, shoulders and elbows re-weighted (no armpit tear), the forehead hair clump tucked into the hair with the forehead marks cleaned, and split into separate body, hair, top and shorts layers on one 17-bone skeleton with closet choices (bald, no top). 92,722 triangles. Rebuilt by tools/lifeucate/milo/run.sh from the rigged v5 file.",
-   "source": "ModelForge, CPU only, no paid tools: tools/lifeucate/milo/run.sh (head weights from PR #757, Blender bone-heat arm weights, forehead clean-up, layer split, closet, scale).",
-   "kind": "character",
-   "category": "people",
-   "layers": [
-    "body",
-    "hair",
-    "top",
-    "bottoms"
-   ],
-   "rig": {
-    "armature": "rig_root",
-    "bones": [
-     "hips",
-     "spine",
-     "chest",
-     "neck",
-     "head",
-     "upperarm.L",
-     "forearm.L",
-     "hand.L",
-     "upperarm.R",
-     "forearm.R",
-     "hand.R",
-     "thigh.L",
-     "shin.L",
-     "foot.L",
-     "thigh.R",
-     "shin.R",
-     "foot.R"
-    ],
-    "clips": [
-     "Idle",
-     "Walk",
-     "Run",
-     "Wave",
-     "Cheer",
-     "Point",
-     "Talk",
-     "Sit"
-    ]
-   }
   }
  ]
 }
