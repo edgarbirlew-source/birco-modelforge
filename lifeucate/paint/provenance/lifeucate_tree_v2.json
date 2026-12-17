@@ -1,0 +1,30 @@
+{
+ "id": "lifeucate_tree_v2",
+ "made": "2026-12-17",
+ "base_commit": "180d2de (origin/main)",
+ "replaces_for_review": "lifeucate_tree_v1 (left as is)",
+ "method": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/props2.py builds the shape from the approved drawing's measured outline and sizes, and colours it with flat colours sampled from the drawing (no painted-on detail lines).",
+ "source_drawing": {
+  "file": "lifeucate/paint/refs/tree-views.png",
+  "sha256": "d52f6b0b2bc7b67aa022ab0adae880b8cde8faa83388a118f3edac29d3ffb173",
+  "from": "Grokbot's approved reference sheet (PR #730, lifeucate/refs/tree-views.png); sizes from lifeucate/refs/dims/tree.json"
+ },
+ "builder": {
+  "forge.py": "634c55e1b1da2c2d900d84ed0136f87aa117bf8ed9ea7ee3401ca1e5c53fdd04",
+  "props.py": "392d08597e4bc5103cf1c5954169297ab51b198dec3c9effc7ec21e532374b5b",
+  "props2.py": "a92280ba33884db4313e535a4d6db5f7118c7b8bf8f10e708e92e671b1b62e2c"
+ },
+ "output": {
+  "glb": "host/public/models/data/lifeucate_tree_v2.glb",
+  "sha256": "60eb7acf7900d4960055d44b19c24b1982c1ec218f3773153935d56aad17550a",
+  "bytes": 567372,
+  "tris": 2438,
+  "nodes": [
+   "lifeucate_tree_v2",
+   "tree"
+  ]
+ },
+ "changes": "Rework of v1 after Edgar's review: real leaves instead of paint on a ball. Each of the ten lobes and a core inside them is covered in leaf cards drawn as pointed leaves with a midrib, in the drawing's greens, on v1's trunk and boughs. Same size as the drawing, about 5.1 m wide and 7.0 m tall.",
+ "rebuild": "python3 lifeucate/paint/props2.py tree <out dir>",
+ "status": "for owner review only; not in library.json"
+}

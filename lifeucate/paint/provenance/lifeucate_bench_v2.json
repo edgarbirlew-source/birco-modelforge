@@ -1,0 +1,30 @@
+{
+ "id": "lifeucate_bench_v2",
+ "made": "2026-12-17",
+ "base_commit": "180d2de (origin/main)",
+ "replaces_for_review": "lifeucate_bench_v1 (left as is)",
+ "method": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/props2.py builds the shape from the approved drawing's measured outline and sizes, and colours it with flat colours sampled from the drawing (no painted-on detail lines).",
+ "source_drawing": {
+  "file": "lifeucate/paint/refs/props-views.png",
+  "sha256": "dfdb70242fa08d9607d9ffcdda5dd036808d79c753b36d25d0682270af0eef13",
+  "from": "Grokbot's approved reference sheet (PR #730, lifeucate/refs/props-views.png); sizes from lifeucate/refs/dims/bench.json"
+ },
+ "builder": {
+  "forge.py": "634c55e1b1da2c2d900d84ed0136f87aa117bf8ed9ea7ee3401ca1e5c53fdd04",
+  "props.py": "392d08597e4bc5103cf1c5954169297ab51b198dec3c9effc7ec21e532374b5b",
+  "props2.py": "a92280ba33884db4313e535a4d6db5f7118c7b8bf8f10e708e92e671b1b62e2c"
+ },
+ "output": {
+  "glb": "host/public/models/data/lifeucate_bench_v2.glb",
+  "sha256": "50df78c335d2773241553abf3803c6e01ad9cccf1fbe493454f61d0882ee913b",
+  "bytes": 203336,
+  "tris": 908,
+  "nodes": [
+   "bench",
+   "lifeucate_bench_v2"
+  ]
+ },
+ "changes": "Rework of v1 after Edgar's review. The cast-iron ends are now thin 6 cm plates traced from the drawing's side view with smooth curves, and the slats are rounded wooden boards. No painted-on lines.",
+ "rebuild": "python3 lifeucate/paint/props2.py bench <out dir>",
+ "status": "for owner review only; not in library.json"
+}

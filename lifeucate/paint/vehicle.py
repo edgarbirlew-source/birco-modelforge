@@ -16,7 +16,7 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 
 from forge import Atlas, View, Painter, Mesh, _norm, rot_z, write_glb_nodes
 
@@ -116,14 +116,12 @@ class SnapPainter(Painter):
     def emit(self, mat, pos, nrm, tri, view_name):
         v = self.views[view_name]
         if v.slot in self.snaps and (v.su or v.sv):
-            near, r0, c0 = self.snaps[v.slot]
+            # the slot's picture is already padded outward from the drawing, so a point past the outline only
+            # needs keeping inside its own panel (moving vertices onto the outline warped the texture)
+            r0, c0, H, W = self.snaps[v.slot]
             pix = v.px(pos)
-            c = np.clip(np.round(pix[:, 0]).astype(int) - c0, 0, near.shape[1] - 1)
-            r = np.clip(np.round(pix[:, 1]).astype(int) - r0, 0, near.shape[0] - 1)
-            nr_, nc_ = near[r, c, 0], near[r, c, 1]
-            moved = (nr_ != r) | (nc_ != c)
-            pix[moved, 0] = nc_[moved] + c0
-            pix[moved, 1] = nr_[moved] + r0
+            pix[:, 0] = np.clip(pix[:, 0], c0 + 0.5, c0 + W - 1.5)
+            pix[:, 1] = np.clip(pix[:, 1], r0 + 0.5, r0 + H - 1.5)
             tri = np.asarray(tri).reshape(-1, 3).copy()
             fn = np.cross(pos[tri[:, 1]] - pos[tri[:, 0]], pos[tri[:, 2]] - pos[tri[:, 0]])
             bad = (fn * nrm[tri].sum(1)).sum(-1) < 0
@@ -132,6 +130,26 @@ class SnapPainter(Painter):
             self.mesh.add(mat, pos, nrm, self.atlas.uv(v.slot, pix), tri)
             return
         super().emit(mat, pos, nrm, tri, view_name)
+
+
+def fill_holes(m):
+    """The mask with every region it encloses filled in."""
+    im = Image.fromarray(np.pad(~m, 1, constant_values=True).astype(np.uint8) * 255).copy()
+    ImageDraw.floodfill(im, (0, 0), 128)
+    return np.asarray(im)[1:-1, 1:-1] != 128
+
+
+def pad_out(img, core, r0, c0):
+    """Every pixel of the panel outside the drawing's core takes the colour of the nearest core pixel."""
+    a = np.asarray(img.convert('RGB')).copy()
+    near = nearest_map(core)
+    H, W = core.shape
+    rr, cc = near[..., 0], near[..., 1]
+    ok = rr >= 0
+    sub = a[r0:r0 + H, c0:c0 + W].copy()
+    sub[ok] = a[r0 + rr[ok], c0 + cc[ok]]
+    a[r0:r0 + H, c0:c0 + W] = sub
+    return Image.fromarray(a)
 
 
 class Fit:
@@ -151,6 +169,7 @@ class Fit:
         self.front_u0 = (ex['front']['x0'] + ex['front']['x1']) / 2
         self.back_u0 = (ex['back']['x0'] + ex['back']['x1']) / 2
         bg = backdrop(arr)
+        self.bgdist = np.linalg.norm(arr.astype(np.float32) - bg, axis=-1)[ROWS[0]:ROWS[1]]
         self.ms = fg_mask(arr, bg, *P['side'])
         self.mf = fg_mask(arr, bg, *P['front'])
         self.mb = fg_mask(arr, bg, *P['back'])
@@ -164,6 +183,7 @@ class Fit:
         clip(self.mb, P['back'][0], ex['back'].get('mirror_x0', ex['back']['x0']) - 1, ex['back'].get('mirror_x1', ex['back']['x1']) + 1)
         # the outline of the body alone: mirrors stand proud of the hood line in the side view
         self.mo = self.ms.copy()
+        self.notches = []
         for part in self.d['parts']:
             if part['name'] != 'side mirror' or not part['bounds'].get('z'):
                 continue
@@ -172,7 +192,18 @@ class Fit:
             u1 = int(self.side_u0 - b['z'][0] * self.ss) - P['side'][0] + 3
             v0 = int(ex['side']['ground_y'] - b['y'][1] * self.ss) - ROWS[0] - 3
             v1 = int(ex['side']['ground_y'] - b['y'][0] * self.ss) - ROWS[0] + 3
-            self.mo[max(0, v0):v1, max(0, u0):u1] = False
+            u0, v0 = max(0, u0), max(0, v0)
+            self.mo[v0:v1, u0:u1] = False
+            # the body behind the mirror: carry the top line straight across from the columns either side
+            def first(u):
+                r_ = np.where(self.mo[:, int(np.clip(u, 0, self.mo.shape[1] - 1))])[0]
+                return r_[0] if len(r_) else v1
+            ta, tb = first(u0 - 1), first(u1)
+            for u in range(u0, min(u1, self.mo.shape[1])):
+                t = (u - u0 + 0.5) / max(1, u1 - u0)
+                tr = int(round((1 - t) * ta + t * tb))
+                self.mo[tr:v1, u] = True
+            self.notches.append((u0, u1))
         w = self.d['wheels']
         self.r = w['diameter'] / 2
         self.tw = w['tyre_width']
@@ -181,16 +212,48 @@ class Fit:
         self.ay = w['axle_height_y']
         self.clear = w.get('ground_clearance_body') or self.r * 0.8
 
-    # side view: top line at length position z
+    # side view: top line at length position z, smoothed over a few pixels so the drawing's pixel steps and tiny
+    # bumps (a wiper cowl) don't become ledges across the glass
+    def _top_rows(self):
+        if getattr(self, '_tr', None) is None:
+            g = int(self.ex['side']['ground_y'] - ROWS[0]) - 2
+            W_ = self.mo.shape[1]
+            tr = np.full(W_, np.nan)
+            for u in range(W_):
+                rr = np.where(self.mo[:g, u])[0]
+                if len(rr):
+                    tr[u] = rr[0]
+            sm = tr.copy()
+            for u in range(W_):
+                if np.isnan(tr[u]):
+                    continue
+                win = tr[max(0, u - 3):u + 4]
+                sm[u] = np.nanmean(win)
+            self._tr = sm
+        return self._tr
+
+    def slope(self, z, h=0.05):
+        """Rise of the top line per metre toward the front, averaged over a wide window."""
+        zs = np.linspace(z - 0.12, z + 0.12, 7)
+        ts = [self.top(zz) for zz in zs]
+        pts = [(zz, t) for zz, t in zip(zs, ts) if t is not None]
+        if len(pts) < 3:
+            return 0.0
+        a = np.array(pts)
+        return float(np.polyfit(a[:, 0], a[:, 1], 1)[0])
+
     def top(self, z):
-        u = int(round(self.side_u0 - z * self.ss)) - self.P['side'][0]
-        u = int(np.clip(u, 0, self.ms.shape[1] - 1))
-        g = self.ex['side']['ground_y'] - ROWS[0]
-        col = self.mo[:int(g) - 2, u]
-        rows = np.where(col)[0]
-        if not len(rows):
+        uf = self.side_u0 - z * self.ss - self.P['side'][0]
+        tr = self._top_rows()
+        u = int(np.clip(round(uf), 0, len(tr) - 1))
+        if np.isnan(tr[u]):
             return None
-        return min((self.ex['side']['ground_y'] - (rows[0] + ROWS[0])) / self.ss, self.H)
+        a, b = int(np.floor(uf)), int(np.floor(uf)) + 1
+        if 0 <= a and b < len(tr) and not np.isnan(tr[a]) and not np.isnan(tr[b]):
+            r = tr[a] + (uf - a) * (tr[b] - tr[a])
+        else:
+            r = tr[u]
+        return min((self.ex['side']['ground_y'] - (r + ROWS[0])) / self.ss, self.H)
 
     def end_z(self, y, front=True):
         """Where the outline ends at height y (front or back)."""
@@ -243,7 +306,7 @@ class Fit:
         yb = self.clear
         for az in self.axles:
             dz = z - az
-            ra = self.r + 0.07
+            ra = self.r + 0.10
             if abs(dz) < ra:
                 yb = max(yb, self.ay + np.sqrt(ra * ra - dz * dz))
         return yb
@@ -260,10 +323,13 @@ def views_for(f):
     }
 
 
-def emit_split(p, mat, pos, F, paint, mesh=None):
-    """Emit a triangle mesh, each face painted from the view it faces; normals smooth within a view, sharp across."""
+def emit_split(p, mat, pos, F, paint, mesh=None, override=None):
+    """Emit a triangle mesh, each face painted from the view it faces; normals smooth within a view, sharp across.
+    override(names, centres, normals) may change the view picked for each face."""
     fn = _norm(np.cross(pos[F[:, 1]] - pos[F[:, 0]], pos[F[:, 2]] - pos[F[:, 0]]))
     names = [p.pick(tuple(n), paint) for n in fn]
+    if override is not None:
+        names = override(names, pos[F].mean(1), fn)
     target = p.mesh
     if mesh is not None:
         p.mesh = mesh
@@ -283,7 +349,21 @@ def emit_split(p, mat, pos, F, paint, mesh=None):
 
 def hull(f, p, mat='paint_body', bed=None, nz=96, ny=14, nt=5):
     """The body: rings along the length, each ring the front/back width profile clipped to the side outline."""
-    zs = np.linspace(-f.L / 2 + 0.004, f.L / 2 - 0.004, nz)
+    # rings closer together where the outline turns fast (a raked windshield or nose), so those faces stay small
+    cand = np.linspace(-f.L / 2 + 0.004, f.L / 2 - 0.004, 900)
+    step = f.L / (nz - 1)
+    zs, last = [], None
+    for z in cand:
+        t = f.top(z)
+        if t is None:
+            continue
+        b = f.bottom(z)
+        if last is None or z - last[0] >= step or abs(t - last[1]) >= 0.045 or abs(b - last[2]) >= 0.025 \
+                or z == cand[-1]:
+            zs.append(z)
+            last = (z, t, b)
+    if zs[-1] != cand[-1] and f.top(cand[-1]) is not None:
+        zs.append(cand[-1])
     rings = []
     for z in zs:
         yt = f.top(z)
@@ -326,7 +406,38 @@ def hull(f, p, mat='paint_body', bed=None, nz=96, ny=14, nt=5):
     nside = (nr - 1) * nv * 2
     F[nside:nside + nv] = F[nside:nside + nv][:, [0, 2, 1]]
     paint = dict(front='front', back='back', side='side', left='side', top='top', bottom='under')
-    emit_split(p, mat, pos, F, paint)
+
+    def outline_only(names, cen, fn):
+        # the front and back drawings only show what is on the outline: a step inside it (a wheel arch wall, the
+        # bed's inner walls) must not take the grille or the tail lights
+        out = []
+        for nm, c, n in zip(names, cen, fn):
+            x, y, z = c
+            if nm in ('top', 'front', 'back') and y > (f.top(z) or 0) - 0.15 and abs(n[0]) < 0.72:
+                # the upper surface: roof or bonnet where the (well smoothed) top line is gentle, glass or a nose
+                # where it is steep, decided along the length so neighbouring strips can't alternate
+                sl = f.slope(z)
+                nm = 'top' if abs(sl) < 0.36 else ('front' if sl < 0 else 'back')
+            if bed and bed[0] - 0.06 < z < bed[1] + 0.06 and y > bed[2] - 0.02 and nm in ('top', 'front', 'back'):
+                ze = f.end_z(y, False)
+                if nm != 'back' or ze is None or abs(z - ze) > 0.15:
+                    out.append('liner')
+                    continue
+            if nm == 'side' and abs(n[2]) > 0.4:
+                # a rounded front or back corner: the end drawing owns it, so the glass edge stays clean
+                ze = f.end_z(y, n[2] > 0)
+                if ze is not None and abs(z - ze) < 0.12:
+                    nm = 'front' if n[2] > 0 else 'back'
+            if nm in ('under', 'top') and abs(n[0]) > 0.35 and f.clear < y < (f.top(z) or 9) - 0.3:
+                # a sliver where the ring's lower edge jumps over a wheel arch: it is on the fender, not under it
+                nm = 'side'
+            if nm in ('front', 'back'):
+                ze = f.end_z(y, nm == 'front')
+                if ze is None or abs(z - ze) > 0.15:
+                    nm = 'under' if n[1] < -0.5 else ('top' if n[1] > 0.45 else 'side')
+            out.append(nm)
+        return out
+    emit_split(p, mat, pos, F, paint, override=outline_only)
 
 
 def cyl_x(p, mat, c, r, x0, x1, seg, paint_side, paint_rim, mesh=None):
@@ -366,6 +477,28 @@ def cyl_x(p, mat, c, r, x0, x1, seg, paint_side, paint_rim, mesh=None):
     p.mesh = target
 
 
+def lamp_plate(p, c, half, ze, s, view, seg=28):
+    """A lamp lens: a shallow plate in the shape of the drawn lamp, round when the lamp is about as tall as it is wide,
+    otherwise a rounded oblong, set just proud of the body (s = +1 front, -1 back)."""
+    hx, hy = half[0] * 0.94, half[1] * 0.94
+    n = 2.0 if 0.75 < hx / max(hy, 1e-6) < 1.33 else 5.0
+    th = np.linspace(0, 2 * np.pi, seg + 1)[:-1]
+    cx, sy = np.cos(th), np.sin(th)
+    ex = c[0] + hx * np.sign(cx) * np.abs(cx) ** (2 / n)
+    ey = c[1] + hy * np.sign(sy) * np.abs(sy) ** (2 / n)
+    zf, zb = ze + s * 0.022, ze - s * 0.012
+    face = np.concatenate([[[c[0], c[1], zf]], np.stack([ex, ey, np.full(seg, zf)], -1)])
+    tri = np.array([(0, 1 + j, 1 + (j + 1) % seg) for j in range(seg)])
+    p.emit('lamp', face, np.repeat([[0, 0, float(s)]], len(face), 0), tri, view)
+    band = np.concatenate([np.stack([ex, ey, np.full(seg, zf)], -1), np.stack([ex, ey, np.full(seg, zb)], -1)])
+    bn = np.concatenate([np.stack([np.sign(cx) * np.abs(cx), np.sign(sy) * np.abs(sy), np.zeros(seg)], -1)] * 2)
+    bt = []
+    for j in range(seg):
+        a, b = j, (j + 1) % seg
+        bt += [(a, b, seg + b), (a, seg + b, seg + a)]
+    p.emit('lamp', band, _norm(bn), np.array(bt), view)
+
+
 def offset_mesh(mesh, d):
     for g in mesh.groups.values():
         for a in g['pos']:
@@ -380,19 +513,49 @@ def build(vid):
     fw, sw = P['front'][1] - P['front'][0], P['side'][1] - P['side'][0]
     bw = P['back'][1] - P['back'][0]
     hgt = ROWS[1] - ROWS[0]
-    atlas.add('front', sh, (P['front'][0], ROWS[0], P['front'][1], ROWS[1]), (0, 0, fw, hgt))
-    atlas.add('side', sh, (P['side'][0], ROWS[0], P['side'][1], ROWS[1]), (0, 420, sw, 420 + hgt))
-    atlas.add('back', sh, (P['back'][0], ROWS[0], P['back'][1], ROWS[1]), (fw, 0, fw + bw, hgt))
-    # roofs and hoods: the side view with the mirrors painted out (each mirror column takes the colour just ahead of it)
-    arr = np.asarray(sh).copy()
-    gone = f.ms & ~f.mo
-    for v_, u_ in zip(*np.where(gone)):
-        r, c = v_ + ROWS[0], u_ + P['side'][0]
-        k = u_
-        while k > 0 and gone[v_, k]:
-            k -= 1
-        arr[r, c] = arr[r, k + P['side'][0]]
-    top_img = Image.fromarray(arr)
+    # sample only well inside the drawing: the pale anti-aliased halo round the outline and the mirrors would
+    # otherwise put white slivers on pillars and corners
+    def core(m, view):
+        c0 = P[view][0]
+        # pale paint (a tan rocker or arch flare) can read as backdrop: count anything enclosed by the outline
+        m = fill_holes(m)
+        deep = np.asarray(Image.fromarray(m.astype(np.uint8) * 255).filter(ImageFilter.MinFilter(9))) > 0
+        # the drawings light every edge with a pale rim, so sample only from a few pixels inside the outline
+        return deep
+    atlas.add('front', pad_out(sh, core(f.mf, 'front'), ROWS[0], P['front'][0]), (P['front'][0], ROWS[0], P['front'][1], ROWS[1]), (0, 0, fw, hgt))
+    atlas.add('side', pad_out(sh, core(f.ms, 'side'), ROWS[0], P['side'][0]), (P['side'][0], ROWS[0], P['side'][1], ROWS[1]), (0, 420, sw, 420 + hgt))
+    atlas.add('back', pad_out(sh, core(f.mb, 'back'), ROWS[0], P['back'][0]), (P['back'][0], ROWS[0], P['back'][1], ROWS[1]), (fw, 0, fw + bw, hgt))
+    # roofs and hoods: one steady paint colour per column, taken just inside the side view's top line and smoothed
+    # along the length (sampling the line itself striped the roof with the drawing's edge shading)
+    arr = np.asarray(sh.convert('RGB')).astype(np.float32).copy()
+    H_, W_ = f.mo.shape
+    tops = np.full(W_, -1)
+    cols = np.zeros((W_, 3), np.float32)
+    for u in range(W_):
+        rr = np.where(f.mo[:, u])[0]
+        if not len(rr):
+            continue
+        tops[u] = rr[0]
+        band = rr[(rr >= rr[0] + 4) & (rr <= rr[0] + 14)]
+        if len(band):
+            cols[u] = np.median(arr[band + ROWS[0], u + P['side'][0]], 0)
+    ok = tops >= 0
+    for a, b in f.notches:  # behind a mirror: blend the colours either side
+        ca, cb = cols[max(0, a - 2)], cols[min(W_ - 1, b + 1)]
+        for u in range(a, min(b, W_)):
+            t = (u - a + 0.5) / max(1, b - a)
+            cols[u] = (1 - t) * ca + t * cb
+    idx = np.where(ok)[0]
+    sm = cols.copy()
+    for u in idx:
+        win = idx[(idx >= u - 7) & (idx <= u + 7)]
+        sm[u] = np.median(cols[win], 0)
+    for u in idx:
+        win = idx[(idx >= u - 2) & (idx <= u + 2)]
+        cols[u] = sm[win].mean(0)
+    for u in idx:
+        arr[ROWS[0]:ROWS[0] + tops[u] + 40, u + P['side'][0]] = cols[u]
+    top_img = pad_out(Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)), f.mo, ROWS[0], P['side'][0])
     atlas.add('side_top', top_img, (P['side'][0], ROWS[0], P['side'][1], ROWS[1]), (sw, 420, 2 * sw, 420 + hgt))
     V = views_for(f)
     ex = f.ex['side']
@@ -400,12 +563,10 @@ def build(vid):
     fa = f.axles[0]
     tyre_px = (f.side_u0 - fa * f.ss, ex['ground_y'] - (f.ay - f.r * 0.9) * f.ss)  # rubber near the ground
     V['tyre'] = View('side', 'x', tyre_px[0], 0, tyre_px[1], 0, 0)
-    V['under'] = View('side', 'x', tyre_px[0], 0, ex['ground_y'] - (f.ay + f.r * 0.7) * f.ss, 0, 0)  # wheel well shade
-    er = lambda m: np.asarray(Image.fromarray(m.astype(np.uint8) * 255).filter(ImageFilter.MinFilter(5))) > 0
-    snaps = {'side': (nearest_map(er(f.ms)), ROWS[0], P['side'][0]),
-             'front': (nearest_map(er(f.mf)), ROWS[0], P['front'][0]),
-             'back': (nearest_map(er(f.mb)), ROWS[0], P['back'][0]),
-             'side_top': (nearest_map(er(f.mo)), ROWS[0], P['side'][0])}
+    V['under'] = View('side', 'x', tyre_px[0], 0, ex['ground_y'] - (f.ay + f.r * 0.99) * f.ss, 0, 0)  # wheel well shade
+    V['liner'] = V['under']  # pickup bed liner: the same dark shade
+    snaps = {k: (ROWS[0], P[v][0], hgt, P[v][1] - P[v][0]) for k, v in
+             (('side', 'side'), ('front', 'front'), ('back', 'back'), ('side_top', 'side'))}
     p = SnapPainter(atlas, V, snaps)
     parts = []
 
@@ -418,7 +579,6 @@ def build(vid):
     hull(f, p, bed=bed)
     if bed:
         # bed walls and tailgate, outer faces from the side and back views, inside a dark bed liner
-        V['liner'] = View('back', 'x', f.back_u0, 0, f.ex['back']['ground_y'] - 1.45 * f.sb, 0, 0)
         rail = f.top((bed[0] + bed[1]) / 2)
         for sx in (-1, 1):
             w = f.width(1.3, (bed[0] + bed[1]) / 2)
@@ -433,6 +593,15 @@ def build(vid):
               paint={'back': 'back', 'front': 'liner', 'top': 'top', 'side': 'side', 'left': 'side'}, skip=('ny',))
         p.quad('paint_body', [(-w, bed[2], bed[0]), (w, bed[2], bed[0]), (w, bed[2], bed[1]), (-w, bed[2], bed[1])], 'liner',
                normal=(0, 1, 0))
+
+    # wheel wells: a dark plate down the middle of each arch, so the gap above the tyre shows shade, not daylight
+    for az in f.axles:
+        ra = f.r + 0.08
+        th = np.linspace(0, np.pi, 17)
+        pts = np.array([(0.0, f.ay - 0.02, az)] + [(0.0, f.ay + ra * np.sin(t), az + ra * np.cos(t)) for t in th])
+        tri = np.array([(0, i, i + 1) for i in range(1, len(pts) - 1)])
+        for sx in (1, -1):
+            p.emit('paint_body', pts, np.repeat([[sx, 0, 0.0]], len(pts), 0), tri, 'under')
 
     # side mirrors on stalks
     for part in f.d['parts']:
@@ -483,15 +652,16 @@ def build(vid):
         x0, x1 = sorted(abs(v) for v in b['x'])
         y0, y1 = b['y']
         ym = (y0 + y1) / 2
-        ze = f.end_z(ym, front)
-        if ze is None:
+        zz = [f.end_z(yy, front) for yy in np.linspace(y0, y1, 7)]
+        zz = [v for v in zz if v is not None]
+        if not zz:
             continue
+        ze = max(zz) if front else min(zz)
         for sx, side in ((1, 'l'), (-1, 'r')):
             m = Mesh()
             p.mesh = m
-            zz = (ze - 0.01, ze + 0.025) if front else (ze - 0.025, ze + 0.01)
-            p.box('lamp', (min(sx * x0, sx * x1), y0, zz[0]), (max(sx * x0, sx * x1), y1, zz[1]), r=0.01,
-                  paint='front' if front else 'back')
+            lamp_plate(p, (sx * (x0 + x1) / 2, ym), ((x1 - x0) / 2, (y1 - y0) / 2), ze, 1 if front else -1,
+                       'front' if front else 'back')
             parts.append((('lamp_front_' if front else 'lamp_rear_') + side, m, (0, 0, 0)))
 
     # wheels: separate nodes, pivot on the axle, axis X

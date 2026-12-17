@@ -108,13 +108,12 @@ class Fit:
         return simplify(pts, tol)
 
     def snaps(self):
+        # each slot's picture is padded outward from the drawing (make_atlas), so a point past the outline only
+        # needs keeping inside its own crop; moving vertices onto the outline warped painted bands into wiggles
         out = {}
         for v in ('front', 'side', 'back'):
-            x0, y0, _, _ = self.box[v]
-            core = np.asarray(Image.fromarray(self.mask[v].astype(np.uint8) * 255).filter(ImageFilter.MinFilter(3))) > 0
-            if core.sum() < 20:
-                core = self.mask[v]
-            out[v] = (nearest_map(core), y0, x0)
+            x0, y0, x1, y1 = self.box[v]
+            out[v] = (y0, x0, y1 - y0, x1 - x0)
         return out
 
 
@@ -145,7 +144,8 @@ def make_atlas(f, size, alpha=None):
     for i, v in enumerate(('front', 'side', 'back')):
         x0, y0, x1, y1 = f.box[v]
         crop = np.asarray(f.sheet.convert('RGBA').crop((x0, y0, x1, y1))).copy()
-        core = np.asarray(Image.fromarray(f.mask[v].astype(np.uint8) * 255).filter(ImageFilter.MinFilter(3))) > 0
+        # a few pixels in from the outline: the drawings light every edge with a pale rim
+        core = np.asarray(Image.fromarray(f.mask[v].astype(np.uint8) * 255).filter(ImageFilter.MinFilter(5))) > 0
         if core.sum() < 20:
             core = f.mask[v]
         near = nearest_map(core)

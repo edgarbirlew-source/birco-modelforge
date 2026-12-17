@@ -900,6 +900,366 @@
    "kind": "scenery",
    "category": "street-furniture",
    "use": "preview"
+  },
+  {
+   "id": "lifeucate_pickup_v2",
+   "title": "Lifeucate town / Pickup truck v2, rework after owner review",
+   "short": "Pickup truck v2",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_pickup_v2.glb",
+   "sha256": "726348f3f1282d1c5e0390ba4b8b7e0dae2d2309f1315288cc4e41f0706c5ef6",
+   "thumb": "img/lifeucate_pickup_v2.jpg",
+   "photos": [
+    "img/lifeucate_pickup_v2.jpg",
+    "img/lifeucate_pickup_v2_vs_drawing.jpg",
+    "img/lifeucate_pickup_v2_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). Rework of v1 after Edgar's review. The bed is now open with a dark liner, the wheel arches are cut cleanly round the wheels, the head and tail lamps are round lenses, and the stray pale patches on the door and windshield are gone. 12,544 triangles, 0.54 MB, phone-friendly. Second photo puts it beside the drawing at the same size. v1 is unchanged.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/vehicle.py. Provenance: lifeucate/paint/provenance/lifeucate_pickup_v2.json.",
+   "checks": [
+    [
+     "12,544 triangles (vehicle budget 5,000 to 18,000)",
+     true
+    ],
+    [
+     "0.54 MB, no Draco or meshopt",
+     true
+    ],
+    [
+     "Front, side and back renders match the approved drawing",
+     true
+    ],
+    [
+     "Y up, +Z forward, 1 unit = 1 m, origin at the wheelbase centre",
+     true
+    ],
+    [
+     "No brands, words or plates",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_van_v2",
+   "title": "Lifeucate town / Delivery van v2, rework after owner review",
+   "short": "Delivery van v2",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_van_v2.glb",
+   "sha256": "657ddf90cd8b068bc55d7ad6f524b4421f36768e19dc165b3f9b2ccf13c279ce",
+   "thumb": "img/lifeucate_van_v2.jpg",
+   "photos": [
+    "img/lifeucate_van_v2.jpg",
+    "img/lifeucate_van_v2_vs_drawing.jpg",
+    "img/lifeucate_van_v2_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). Rework of v1 after Edgar's review. Clean wheel arches, round head and tail lamps, and no more pale slivers along the window pillars or wavy paint at the panel edges. 13,288 triangles, 0.58 MB, phone-friendly. Second photo puts it beside the drawing at the same size. v1 is unchanged.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/vehicle.py. Provenance: lifeucate/paint/provenance/lifeucate_van_v2.json.",
+   "checks": [
+    [
+     "13,288 triangles (vehicle budget 5,000 to 18,000)",
+     true
+    ],
+    [
+     "0.58 MB, no Draco or meshopt",
+     true
+    ],
+    [
+     "Front, side and back renders match the approved drawing",
+     true
+    ],
+    [
+     "Y up, +Z forward, 1 unit = 1 m, origin at the wheelbase centre",
+     true
+    ],
+    [
+     "No brands, words or plates",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_bus_v2",
+   "title": "Lifeucate town / School bus v2, rework after owner review",
+   "short": "School bus v2",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_bus_v2.glb",
+   "sha256": "0745b76e460744d36038a19e566c5ce74f206678dfd9ba58a04e1d1b1ec31a38",
+   "thumb": "img/lifeucate_bus_v2.jpg",
+   "photos": [
+    "img/lifeucate_bus_v2.jpg",
+    "img/lifeucate_bus_v2_vs_drawing.jpg",
+    "img/lifeucate_bus_v2_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). Rework of v1 after Edgar's review. The rippled windshield and the white slivers at the front pillars are fixed, the wheel arches are clean, and the lamps are round lenses. 15,664 triangles, 0.67 MB, phone-friendly. Second photo puts it beside the drawing at the same size. v1 is unchanged.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/vehicle.py. Provenance: lifeucate/paint/provenance/lifeucate_bus_v2.json.",
+   "checks": [
+    [
+     "15,664 triangles (vehicle budget 5,000 to 18,000)",
+     true
+    ],
+    [
+     "0.67 MB, no Draco or meshopt",
+     true
+    ],
+    [
+     "Front, side and back renders match the approved drawing",
+     true
+    ],
+    [
+     "Y up, +Z forward, 1 unit = 1 m, origin at the wheelbase centre",
+     true
+    ],
+    [
+     "No brands, words or plates",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_hatchback_v2",
+   "title": "Lifeucate town / Hatchback car v2, rework after owner review",
+   "short": "Hatchback car v2",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_hatchback_v2.glb",
+   "sha256": "bb0b7ad247c76034e1e935c58fbdd65b4116d354044f84f05490ae28e1deaf47",
+   "thumb": "img/lifeucate_hatchback_v2.jpg",
+   "photos": [
+    "img/lifeucate_hatchback_v2.jpg",
+    "img/lifeucate_hatchback_v2_vs_drawing.jpg",
+    "img/lifeucate_hatchback_v2_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). Rework of v1 after Edgar's review. The stripes across the hood are gone, the wheel arches are clean, and the lamps are round lenses. 11,272 triangles, 0.56 MB, phone-friendly. Second photo puts it beside the drawing at the same size. v1 is unchanged.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/vehicle.py. Provenance: lifeucate/paint/provenance/lifeucate_hatchback_v2.json.",
+   "checks": [
+    [
+     "11,272 triangles (vehicle budget 5,000 to 18,000)",
+     true
+    ],
+    [
+     "0.56 MB, no Draco or meshopt",
+     true
+    ],
+    [
+     "Front, side and back renders match the approved drawing",
+     true
+    ],
+    [
+     "Y up, +Z forward, 1 unit = 1 m, origin at the wheelbase centre",
+     true
+    ],
+    [
+     "No brands, words or plates",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_tree_v2",
+   "title": "Lifeucate town / Street tree v2, rework after owner review",
+   "short": "Street tree v2",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_tree_v2.glb",
+   "sha256": "60eb7acf7900d4960055d44b19c24b1982c1ec218f3773153935d56aad17550a",
+   "thumb": "img/lifeucate_tree_v2.jpg",
+   "photos": [
+    "img/lifeucate_tree_v2.jpg",
+    "img/lifeucate_tree_v2_vs_drawing.jpg",
+    "img/lifeucate_tree_v2_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). Rework of v1 after Edgar's review: real leaves instead of paint on a ball. Each of the ten lobes and a core inside them is covered in leaf cards drawn as pointed leaves with a midrib, in the drawing's greens, on v1's trunk and boughs. Same size as the drawing, about 5.1 m wide and 7.0 m tall. 2,438 triangles, 0.57 MB, phone-friendly. Second photo puts it beside the drawing at the same size. v1 is unchanged.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/props2.py. Provenance: lifeucate/paint/provenance/lifeucate_tree_v2.json.",
+   "checks": [
+    [
+     "2,438 triangles (tree budget 1,500 to 2,500)",
+     true
+    ],
+    [
+     "0.57 MB, no Draco or meshopt",
+     true
+    ],
+    [
+     "Front, side and back renders match the approved drawing",
+     true
+    ],
+    [
+     "Y up, +Z forward, 1 unit = 1 m, origin on the ground at the footprint centre",
+     true
+    ],
+    [
+     "No brands, words or plates",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "scenery",
+   "category": "trees",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_bench_v2",
+   "title": "Lifeucate town / Park bench v2, rework after owner review",
+   "short": "Park bench v2",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_bench_v2.glb",
+   "sha256": "50df78c335d2773241553abf3803c6e01ad9cccf1fbe493454f61d0882ee913b",
+   "thumb": "img/lifeucate_bench_v2.jpg",
+   "photos": [
+    "img/lifeucate_bench_v2.jpg",
+    "img/lifeucate_bench_v2_vs_drawing.jpg",
+    "img/lifeucate_bench_v2_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). Rework of v1 after Edgar's review. The cast-iron ends are now thin 6 cm plates traced from the drawing's side view with smooth curves, and the slats are rounded wooden boards. No painted-on lines. 908 triangles, 0.20 MB, phone-friendly. Second photo puts it beside the drawing at the same size. v1 is unchanged.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/props2.py. Provenance: lifeucate/paint/provenance/lifeucate_bench_v2.json.",
+   "checks": [
+    [
+     "908 triangles (prop budget 300 to 1,500)",
+     true
+    ],
+    [
+     "0.20 MB, no Draco or meshopt",
+     true
+    ],
+    [
+     "Front, side and back renders match the approved drawing",
+     true
+    ],
+    [
+     "Y up, +Z forward, 1 unit = 1 m, origin on the ground at the footprint centre",
+     true
+    ],
+    [
+     "No brands, words or plates",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "scenery",
+   "category": "street-furniture",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_trashbin_v2",
+   "title": "Lifeucate town / Trash bin v2, rework after owner review",
+   "short": "Trash bin v2",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_trashbin_v2.glb",
+   "sha256": "757e573facb2c6666abd5ea09c26970f9c64ebe7193e141f302f81bd41b0d6b6",
+   "thumb": "img/lifeucate_trashbin_v2.jpg",
+   "photos": [
+    "img/lifeucate_trashbin_v2.jpg",
+    "img/lifeucate_trashbin_v2_vs_drawing.jpg",
+    "img/lifeucate_trashbin_v2_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). Rework of v1 after Edgar's review. The ribs, band, lid and handle are real shapes in the drawing's flat colours, so there are no wiggly painted lines. 1,440 triangles, 0.06 MB, phone-friendly. Second photo puts it beside the drawing at the same size. v1 is unchanged.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/props2.py. Provenance: lifeucate/paint/provenance/lifeucate_trashbin_v2.json.",
+   "checks": [
+    [
+     "1,440 triangles (prop budget 300 to 1,500)",
+     true
+    ],
+    [
+     "0.06 MB, no Draco or meshopt",
+     true
+    ],
+    [
+     "Front, side and back renders match the approved drawing",
+     true
+    ],
+    [
+     "Y up, +Z forward, 1 unit = 1 m, origin on the ground at the footprint centre",
+     true
+    ],
+    [
+     "No brands, words or plates",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "scenery",
+   "category": "street-furniture",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_firehydrant_v2",
+   "title": "Lifeucate town / Fire hydrant v2, rework after owner review",
+   "short": "Fire hydrant v2",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_firehydrant_v2.glb",
+   "sha256": "f55fdd144d8d0ce9712d6456f2fbdabd59ea5e8871051cc454ccb8e2220a71d5",
+   "thumb": "img/lifeucate_firehydrant_v2.jpg",
+   "photos": [
+    "img/lifeucate_firehydrant_v2.jpg",
+    "img/lifeucate_firehydrant_v2_vs_drawing.jpg",
+    "img/lifeucate_firehydrant_v2_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). Rework of v1 after Edgar's review. The barrel, flange, dome, nozzles and nuts are built as shapes in the drawing's flat red, so the paint lines are clean. 1,131 triangles, 0.05 MB, phone-friendly. Second photo puts it beside the drawing at the same size. v1 is unchanged.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/props2.py. Provenance: lifeucate/paint/provenance/lifeucate_firehydrant_v2.json.",
+   "checks": [
+    [
+     "1,131 triangles (prop budget 300 to 1,500)",
+     true
+    ],
+    [
+     "0.05 MB, no Draco or meshopt",
+     true
+    ],
+    [
+     "Front, side and back renders match the approved drawing",
+     true
+    ],
+    [
+     "Y up, +Z forward, 1 unit = 1 m, origin on the ground at the footprint centre",
+     true
+    ],
+    [
+     "No brands, words or plates",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "scenery",
+   "category": "street-furniture",
+   "use": "preview"
   }
  ]
 }
