@@ -1,3 +1,4 @@
+/* global Buffer, CompressionStream, DecompressionStream */
 /* ModelForge FBX export (Edgar 2026-12-17, addition 4 of the comparison doc).
  *
  * Turns a GLB into a binary FBX 7.4 file that Blender, Maya and Unreal open:
