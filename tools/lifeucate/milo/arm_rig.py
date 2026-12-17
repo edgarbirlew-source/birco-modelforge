@@ -11,7 +11,7 @@
 # 2. Wave and Cheer are rebuilt from where each bone should point, not from the rig's stock curves:
 #    Cheer: both arms up in a V (126-134 degrees), palms facing forward, elbows bent 20-42 degrees inward towards the head and
 #    pumping twice a loop, wrists following a beat late. Wave: right upper arm out to the side and a little forward, forearm up,
-#    palm forward; the elbow opens and closes three times a loop so the hand sweeps side to side, the wrist following a beat late;
+#    palm forward; the elbow opens and closes (63-107 degrees) three times a loop so the hand sweeps side to side, the wrist following a beat late;
 #    the left arm hangs relaxed with a soft elbow.
 # The palm faces along the elbow's hinge axis, so palm direction and elbow bend are set together (no twist added on top).
 import sys, os, json, struct, numpy as np
@@ -59,6 +59,7 @@ skin['inverseBindMatrices'] = add(IB.reshape(-1, 16), 5126, 'MAT4')
 jn = [N[j]['name'] for j in J]; kc = jn.index('chest')
 def smooth(v, a, b_): t = np.clip((v - a) / (b_ - a), 0, 1); return t * t * (3 - 2 * t)
 moved = 0
+TORSO_IN, TORSO_OUT = 0.14, 0.05   # torso side: fully chest at |x| < upper-arm joint - 0.14 S, untouched past - 0.05 S
 for mi, nd in enumerate(N):
     if 'mesh' not in nd or nd.get('skin') != 0: continue
     for pr in g['meshes'][nd['mesh']]['primitives']:
@@ -74,6 +75,19 @@ for mi, nd in enumerate(N):
                 if len(free): slot = free[0]
                 else: slot = np.argmin(np.where(np.arange(4) == c, 9, W[v])); W[v, slot] = 0
                 Jt[v, slot] = ks; W[v, slot] += give[v]
+        # the torso side under each arm (shirt and skin alike, by position, so layers stay together) keeps to the chest: when it followed
+        # the arm, raising the arm dragged the shirt's armhole and the side of the chest up into the armpit as a white smear
+        for side, s in (('L', 1), ('R', -1)):
+            ku = jn.index('upperarm.' + side); ua = jw['upperarm.' + side]; lat = s * P[:, 0]
+            ft = (1 - smooth(lat, abs(ua[0]) - TORSO_IN * S, abs(ua[0]) - TORSO_OUT * S)) * (1 - smooth(P[:, 1], ua[1] - 0.22 * S, ua[1] - 0.06 * S))
+            for v in np.where((Jt == ku).any(1) & (ft > 1e-3))[0]:
+                c = np.where(Jt[v] == ku)[0][0]; extra = W[v, c] * ft[v]; W[v, c] -= extra
+                sl = np.where(Jt[v] == kc)[0]
+                if len(sl): W[v, sl[0]] += extra
+                else:
+                    free = np.where(W[v] <= 1e-6)[0]; slot = free[0] if len(free) else np.argmin(np.where(np.arange(4) == c, 9, W[v]))
+                    if not len(free): W[v, slot] = 0
+                    Jt[v, slot] = kc; W[v, slot] += extra
         W /= W.sum(1, keepdims=True)
         at['JOINTS_0'] = add(Jt, 5121 if Jt.max() < 256 else 5123, 'VEC4', 34962); at['WEIGHTS_0'] = add(W, 5126, 'VEC4', 34962)
 print('shoulder bones added; skin weight moved on', moved, 'vertices')
@@ -108,7 +122,7 @@ def cheer(t, T):
 def wave(t, T):
     p = t / T; ph = 2 * np.pi * 3 * p
     U = dirn(85 + 4 * np.sin(ph), 25, -1); Ru = aim('R', -1, U, unit(Z + 0.35 * X))   # forward and a little in: less spin than forward
-    e = 95 + 30 * np.sin(ph); w = 18 * np.sin(ph - 1.1)
+    e = 85 + 22 * np.sin(ph); w = 18 * np.sin(ph - 1.1)   # 63-107: a deeper bend flattens the inner arm (linear skinning)
     Ul = dirn(8, 6, 1); Rl = R.from_matrix(frame(Ul, X) @ frame(u0['L'], X).T)
     return {'R': (Ru, R.from_rotvec(np.radians(-e) * HX['R']), R.from_rotvec(np.radians(w) * X)),
             'L': (Rl, R.from_rotvec(np.radians(-12) * HX['L']), R.from_rotvec(np.radians(-6) * X))}
