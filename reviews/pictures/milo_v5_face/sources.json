@@ -1,0 +1,13 @@
+{
+ "about": "Edgar's own Lifeucate master character sheet for Milo (128 cm), from the Lifeucate Drive folder Master Character Reference Sheets (Milo.png). It is cartoon reference art, not a photo of a person, so it is kept in the repo and sent as the source.",
+ "reference_files": [
+  {
+   "file": "ref_milo_master_profile.ref.jpg",
+   "label": "Milo master profile sheet: 10 views, 128 cm"
+  },
+  {
+   "file": "ref_milo_front.ref.jpg",
+   "label": "Milo master profile sheet: front, full figure"
+  }
+ ]
+}

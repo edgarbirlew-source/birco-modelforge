@@ -31,6 +31,7 @@ await Promise.all(cfg.glbs.map((f, i) => new Promise((res) => loader.load('/'+f,
     /* toon ramp + rim light: fresnel term added to the lit colour */
     mt.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', 'float rimF = pow(1.0 - clamp(dot(normalize(vViewPosition), normal), 0.0, 1.0), 3.0); outgoingLight += vec3(0.62, 0.74, 1.0) * rimF * ' + (cfg.rim ?? 0.22).toFixed(3) + ';\n#include <opaque_fragment>'); };
     m.material = mt; } });
+  if (cfg.morph) o.traverse((m) => { if (m.isMesh && m.morphTargetDictionary) for (const [k, v] of Object.entries(cfg.morph)) { const ix = m.morphTargetDictionary[k]; if (ix !== undefined) m.morphTargetInfluences[ix] = v; } });
   o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = false; m.frustumCulled = false; tris += m.geometry.index.count / 3; if (cfg.wire) m.material = new THREE.MeshBasicMaterial({ wireframe: true, color: 0x223344 }); } }); grp.add(o); res();
 }, undefined, (e) => { console.error(f, e); res(); }))));
 const cam = new THREE.PerspectiveCamera(cfg.fov || 24, W / H, 0.1, 50); cam.position.set(cfg.cx ?? 0, cfg.cy ?? 0.85, cfg.cz ?? 7); cam.lookAt(cfg.tx ?? 0, cfg.ty ?? 0.78, 0); renderer.render(scene, cam);

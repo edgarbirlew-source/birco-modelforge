@@ -40,12 +40,21 @@ export function attachFaceRig(box, root, { stopAnims, onFace } = {}) {
   const groups = legacy.length ? [...GROUPS, ['Combined expressions', legacy]] : GROUPS;
   const up = new THREE.Vector3(...(rig?.up || [0, 1, 0])).normalize(), right = new THREE.Vector3(...(rig?.right || [1, 0, 0])).normalize();
   const rest = {}; for (const k in eyes) rest[k] = eyes[k].userData?.rest ? new THREE.Quaternion(...eyes[k].userData.rest) : eyes[k].quaternion.clone();
+  // Faces with painted eyes have no eyeball to turn: they move the iris with eyeLook* shapes instead.
+  const LOOK = ['eyeLookOutLeft', 'eyeLookInLeft', 'eyeLookUpLeft', 'eyeLookDownLeft', 'eyeLookOutRight', 'eyeLookInRight', 'eyeLookUpRight', 'eyeLookDownRight'];
+  const look = bindFaceMorphs(root, LOOK), canLook = eyeCount > 0 || look.size > 0;
   const gaze = { lookSide: 0, lookUp: 0 }; const inputs = {};
   const setMorph = (name, v) => applyFaceMorph(bindings, name, v);
   const setEyes = () => {
     const q = new THREE.Quaternion().setFromAxisAngle(up, THREE.MathUtils.degToRad(gaze.lookSide))
       .multiply(new THREE.Quaternion().setFromAxisAngle(right, -THREE.MathUtils.degToRad(gaze.lookUp)));
     for (const k in eyes) eyes[k].quaternion.copy(q.clone().multiply(rest[k]));
+    if (look.size) {   // lookSide > 0 looks toward the character's left: left eye out, right eye in
+      const sd = Math.max(-1, Math.min(1, gaze.lookSide / 30)), ud = Math.max(-1, Math.min(1, gaze.lookUp / 20));
+      const v = { eyeLookOutLeft: Math.max(sd, 0), eyeLookInRight: Math.max(sd, 0), eyeLookInLeft: Math.max(-sd, 0), eyeLookOutRight: Math.max(-sd, 0),
+        eyeLookUpLeft: Math.max(ud, 0), eyeLookUpRight: Math.max(ud, 0), eyeLookDownLeft: Math.max(-ud, 0), eyeLookDownRight: Math.max(-ud, 0) };
+      for (const k in v) applyFaceMorph(look, k, v[k]);
+    }
   };
   const head = document.createElement('div'); head.className = 'row'; head.style.justifyContent = 'space-between';
   head.innerHTML = '<strong>Face controls</strong>';
@@ -53,10 +62,10 @@ export function attachFaceRig(box, root, { stopAnims, onFace } = {}) {
   const faceView = document.createElement('button'); faceView.type = 'button'; faceView.textContent = 'Face close-up';
   const btns = document.createElement('span'); btns.append(faceView, reset); head.append(btns); box.append(head);
   const note = document.createElement('p'); note.className = 'note';
-  const count = bindings.size + (eyeCount ? 2 : 0), total = groups.reduce((n, [, controls]) => n + controls.length, 0);
+  const count = bindings.size + (canLook ? 2 : 0), total = groups.reduce((n, [, controls]) => n + controls.length, 0);
   note.textContent = count === 0
     ? 'This version has no compatible face controls. The body skeleton does not add eyelid, brow, eye or mouth movement.'
-    : count + ' of ' + total + ' controls are connected.' + (eyeCount === 1 ? ' Only one eye is connected.' : '') + ' Moving a connected slider pauses the clip. Left and right refer to the character.';
+    : count + ' of ' + total + ' controls are connected.' + (eyeCount === 1 && !look.size ? ' Only one eye is connected.' : '') + ' Moving a connected slider pauses the clip. Left and right refer to the character.';
   box.append(note);
   const grid = document.createElement('div'); grid.className = 'face-grid'; box.append(grid);
   for (const [title, ctrls] of groups) {
@@ -65,7 +74,7 @@ export function attachFaceRig(box, root, { stopAnims, onFace } = {}) {
       const isEye = key in gaze;
       const l = document.createElement('label'); const r = document.createElement('input');
       r.type = 'range'; r.min = min; r.max = max; r.step = isEye ? 1 : 0.01; r.value = isEye ? 0 : (bindings.get(key)?.[0]?.rest ?? 0); r.setAttribute('aria-label', label);
-      r.disabled = isEye ? eyeCount === 0 : !bindings.has(key);
+      r.disabled = isEye ? !canLook : !bindings.has(key);
       if (r.disabled) l.title = isEye ? 'No compatible eye node on this version.' : 'No compatible shape for this control on this version.';
       r.oninput = () => { if (r.disabled) return; stopAnims?.(); const v = +r.value; if (isEye) { gaze[key] = v; setEyes(); } else setMorph(key, v); };
       l.append(document.createTextNode(label), r); fs.append(l); inputs[key] = r;
@@ -73,7 +82,7 @@ export function attachFaceRig(box, root, { stopAnims, onFace } = {}) {
     grid.append(fs);
   }
   reset.disabled = count === 0;
-  reset.onclick = () => { if (reset.disabled) return; stopAnims?.(); for (const k in inputs) inputs[k].value = bindings.get(k)?.[0]?.rest ?? 0; gaze.lookSide = gaze.lookUp = 0; setEyes(); restoreFaceMorphs(bindings); };
+  reset.onclick = () => { if (reset.disabled) return; stopAnims?.(); for (const k in inputs) inputs[k].value = bindings.get(k)?.[0]?.rest ?? 0; gaze.lookSide = gaze.lookUp = 0; setEyes(); restoreFaceMorphs(bindings); restoreFaceMorphs(look); };
   faceView.onclick = () => onFace?.(eyes);
   box.hidden = false;
   return { reset: () => reset.onclick() };

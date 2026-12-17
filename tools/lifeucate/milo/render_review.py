@@ -22,7 +22,13 @@ jobs = {  # detail renders: (w, h, cfg)
  'head_back':          (900, 750, dict(yaw=3.14159, **head)),
  'hands':              (900, 750, dict(yaw=0, cy=0.05, ty=0.0, cz=2.6, fov=24)),
  'feet':               (900, 750, dict(yaw=0.4, cy=-0.25, ty=-0.45, cz=1.9, fov=24)),
+ 'cheer':              (900, 750, dict(clip='Cheer', t=0.5, yaw=0.35, cy=0.3, ty=0.25, cz=3.0, fov=24)),
+ 'cheer_back':         (900, 750, dict(clip='Cheer', t=0.5, yaw=2.6, cy=0.3, ty=0.25, cz=3.0, fov=24)),
 }
+FACE = {'neutral': {}, 'blink': {'eyeBlinkLeft': 1, 'eyeBlinkRight': 1}, 'look left and up': {'eyeLookOutLeft': 1, 'eyeLookInRight': 1, 'eyeLookUpLeft': 0.5, 'eyeLookUpRight': 0.5},
+        'wink': {'eyeBlinkLeft': 1, 'mouthSmileLeft': 0.6}, 'happy (jaw open, smile, brows up)': {'jawOpen': 0.7, 'mouthSmileLeft': 1, 'mouthSmileRight': 1, 'browInnerUp': 0.5},
+        'cross (brows down, frown)': {'browDownLeft': 1, 'browDownRight': 1, 'mouthFrownLeft': 1, 'mouthFrownRight': 1}}
+for i, (k, mo) in enumerate(FACE.items()): jobs[f'fx{i}'] = (450, 375, dict(yaw=0, cy=0.4, ty=0.39, cz=1.0, fov=20, morph=mo, noshadow=True))
 jobs.update({f'tt{i}': (500, 900, dict(yaw=i * 0.7854, cy=0.0, ty=0.0, cz=4.6, fov=24)) for i in range(8)})
 jobs.update({f'mv_{c}': (600, 800, dict(clip=c, t=0.3, yaw=0.5, cy=0.0, ty=0.0, cz=4.6, fov=24)) for c in ['Idle', 'Walk', 'Run', 'Wave', 'Cheer', 'Sit']})
 jobs['thumb'] = (600, 800, dict(yaw=0.45, cy=0.0, ty=0.0, cz=4.6, fov=24))
@@ -32,8 +38,15 @@ for i, (y, lab) in enumerate([(0, 'f'), (0.6, 'q')]):
 with ThreadPoolExecutor(4) as ex: P = dict(ex.map(lambda kv: shot(kv[0], kv[1][0], kv[1][1], **kv[1][2]), jobs.items()))
 labels = {'run': 'Run move, mid stride (rig check: face, shoulders, elbows)', 'face_front': 'face, front, close',
           'face_three_quarter': 'face, three-quarter, close', 'hairline_close': 'forehead and hairline, close (clump removed)',
-          'head_back': 'back of the head and neck', 'hands': 'hands, arms and tank top', 'feet': 'bare feet'}
+          'head_back': 'back of the head and neck', 'hands': 'hands, arms and tank top', 'feet': 'bare feet',
+          'cheer': 'Cheer move, arms up, front (arm twist check)', 'cheer_back': 'Cheer move, arms up, back (shoulders)'}
 for k in labels: Image.open(P[k]).convert('RGB').save(f'{out}/detail_{k}.render.jpg', quality=90)
+from PIL import ImageDraw
+fx = Image.new('RGB', (1350, 750), 'white'); dr = ImageDraw.Draw(fx)
+for i, k in enumerate(FACE):
+    t = Image.open(P[f'fx{i}']).convert('RGB'); x, y = (i % 3) * 450, (i // 3) * 375; fx.paste(t, (x, y)); dr.rectangle([x, y, x + 8 + 7 * len(k), y + 18], fill='white'); dr.text((x + 4, y + 3), k, fill='black')
+fx.save(f'{out}/detail_face_moves.render.jpg', quality=90); fx.save(f'{out}/face_moves.jpg', quality=88)
+labels['face_moves'] = 'face controls: neutral, blink, eyes look left and up, wink, happy, cross'
 json.dump([{'file': f'detail_{k}.render.jpg', 'label': v} for k, v in labels.items()], open(f'{out}/labels.json', 'w'), indent=1)
 def row(keys, name):
     ims = [Image.open(P[k]).convert('RGB') for k in keys]; W = sum(i.width for i in ims); im = Image.new('RGB', (W, max(i.height for i in ims)), 'white')

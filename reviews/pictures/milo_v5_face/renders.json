@@ -1,0 +1,49 @@
+{
+ "sha256": "8a2b395df48c10aea6c716abaff36634856bf4118061799ed4e232f19a77707d",
+ "files": [
+  {
+   "file": "detail_cheer.render.jpg",
+   "label": "Cheer move, arms up, front (arm twist check)"
+  },
+  {
+   "file": "detail_face_moves.render.jpg",
+   "label": "face controls: neutral, blink, eyes look left and up, wink, happy, cross"
+  },
+  {
+   "file": "detail_glasses.render.jpg",
+   "label": "glasses and sunglasses as the Workbench dress room fits them: front, side, three-quarter, during Run"
+  },
+  {
+   "file": "detail_run.render.jpg",
+   "label": "Run move, mid stride (rig check: face, shoulders, elbows)"
+  },
+  {
+   "file": "detail_face_front.render.jpg",
+   "label": "face, front, close"
+  },
+  {
+   "file": "detail_face_three_quarter.render.jpg",
+   "label": "face, three-quarter, close"
+  },
+  {
+   "file": "detail_hairline_close.render.jpg",
+   "label": "forehead and hairline, close (clump removed)"
+  },
+  {
+   "file": "detail_head_back.render.jpg",
+   "label": "back of the head and neck"
+  },
+  {
+   "file": "detail_hands.render.jpg",
+   "label": "hands, arms and tank top"
+  },
+  {
+   "file": "detail_feet.render.jpg",
+   "label": "bare feet"
+  },
+  {
+   "file": "detail_cheer_back.render.jpg",
+   "label": "Cheer move, arms up, back (shoulders)"
+  }
+ ]
+}
