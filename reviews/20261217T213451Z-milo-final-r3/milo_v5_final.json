@@ -1,0 +1,247 @@
+{
+ "id": "milo_v5_final",
+ "title": "Lifeucate / Milo v5 final PREVIEW (review pending): blink, broad shoulders with arms up, real eyes, clean tank top, spee",
+ "at": "2026-12-17T21:35:39.916Z",
+ "sha256": "da6c6a5ae445ba96fe26c92ba5859b5746f013b7c561c89882d0eced9216b4ce",
+ "inputs": {
+  "sources": [
+   "SOURCE PHOTO 1: reference: Milo master profile sheet: 10 views, 128 cm",
+   "SOURCE PHOTO 2: reference: Milo master profile sheet: front, full figure"
+  ],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: three quarter, neutral white, shape check",
+   "RENDER 3: front, as painted",
+   "RENDER 4: front, neutral white, shape check",
+   "RENDER 5: side left, as painted",
+   "RENDER 6: side left, neutral white, shape check",
+   "RENDER 7: rear, as painted",
+   "RENDER 8: rear, neutral white, shape check",
+   "RENDER 9: detail: Cheer move, arms up in a V, front (palms forward, elbows ben",
+   "RENDER 10: detail: Cheer move, arms up, back (shoulders and back skin)",
+   "RENDER 11: detail: Cheer move, armpit and tank-top armhole, close (bound edge, ",
+   "RENDER 12: detail: eyes, close: both lids fully closed (blink)"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A stylised cartoon boy in a cream tank top, olive shorts and bare feet that matches Milo's sheet in proportions, face and outfit at rest, but the blink, the Cheer armholes and the tank-top surface are still broken.",
+   "problems": [
+    {
+     "view": "14. RENDER 12 detail: eyes, closed (blink)",
+     "part": "Closed eyelids and eye openings",
+     "problem": "The closed lids read as flat skin-coloured patches sitting inside the sockets. Ragged, doubled rim edges overlap the cut opening. A dark crescent gap shows along the top of each socket and a dark line along the bottom. The promised smooth rolled skin rim with the lids tucked under it is not achieved; it looks like cut-out holes with plugs.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "13. RENDER 11 detail: Cheer armpit and armhole",
+     "part": "Tank-top armhole and armpit skin",
+     "problem": "The armhole binding lifts off and floats above the shoulder as a loose loop. Jagged skin shards hang below the raised arm at the armpit. The neckline binding is doubled and crosses itself at the front.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "12. RENDER 10 detail: Cheer back",
+     "part": "Left hand and hair",
+     "problem": "The raised left hand passes into the side of the hair mass instead of staying clear of the head.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "11. RENDER 9 detail: Cheer front",
+     "part": "Armpits and neckline",
+     "problem": "Thin stretched skin strips trail from both armpits down onto the tank top. The neckline edge is wavy and ragged rather than a clean bound edge.",
+     "evidence": "2. SOURCE PHOTO 2: front full figure",
+     "severity": "major"
+    },
+    {
+     "view": "3. RENDER 1 / 5. RENDER 3 / 9. RENDER 7 as painted",
+     "part": "Tank top surface",
+     "problem": "The tank top reads as a speckled, skin-tinted, semi-translucent fabric with orange dots showing through everywhere. The sheet shows a clean, opaque cream-white top.",
+     "evidence": "2. SOURCE PHOTO 2: front full figure",
+     "severity": "major"
+    },
+    {
+     "view": "5. RENDER 3 front / 10. RENDER 8 rear white",
+     "part": "Right armhole side seam",
+     "problem": "A small loose white fragment of cloth sticks out at the right armhole at the side of the chest.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "5. RENDER 3 front painted",
+     "part": "Eyes and skin",
+     "problem": "The eyes have pale, ringed halos around the iris edges. Stray black dots appear on the cheeks, temples and hands.",
+     "evidence": "2. SOURCE PHOTO 2: front full figure",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "At rest Milo matches the sheet well in proportions, face, outfit and feet, and the swept hair is the accepted v5 look. The round 3 fixes are not there yet: the closed eyelids still show ragged rims and dark gaps, and in Cheer the armhole floats off the shoulder, skin shards hang from the armpits and a hand sinks into the hair. The tank top also looks speckled and see-through instead of clean cream, so this needs another pass before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "Stylised cartoon boy (Milo) in tank top and shorts",
+   "problems": [
+    {
+     "view": "RENDER 12",
+     "part": "Eyelids and eye sockets",
+     "problem": "Severe mesh separation and holes around the closed eyelids; the lid geometry does not seal against the orbital rim, leaving ragged edges and gaping interior voids.",
+     "evidence": "SOURCE PHOTO 1",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 9, RENDER 11",
+     "part": "Armpits and shoulder joint",
+     "problem": "Skin and tank top tear badly when arms are raised in the Cheer pose, creating stretched, semi-transparent skin webbing and broken, jagged mesh gaps at the armpit seams.",
+     "evidence": "SOURCE PHOTO 1",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 5, RENDER 6",
+     "part": "Tank top armhole and shoulder strap",
+     "problem": "The tank top strap floats excessively high off the top of the shoulder, creating a large unnatural gap between the garment and the body in the resting pose.",
+     "evidence": "SOURCE PHOTO 1 (Right 90 and Left 270)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1, RENDER 3, RENDER 7",
+     "part": "Tank top bottom hem",
+     "problem": "The lower hem forms a heavy, irregular rolled bead that sits unevenly across the waist instead of lying flat against the shorts.",
+     "evidence": "SOURCE PHOTO 2",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model has critical rigging and geometry defects. In the blink state, the eyelids do not seat into the sockets, creating glaring open holes into the head mesh. In the Cheer pose, the armpits suffer severe weight-painting failure resulting in torn skin webbing and broken tank top geometry. Additionally, the tank top straps float well off the shoulders in the neutral pose."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "The model reads as a stylized cartoon boy matching the Milo master profile, with correct proportions, hair style, and outfit, but has visible mesh and deformation issues.",
+   "problems": [
+    {
+     "view": "RENDER 11: detail: Cheer move, armpit and tank-top armhole, close (bound edge, )",
+     "part": "Tank top armhole and shoulder/armpit skin",
+     "problem": "There is a visible gap and mesh tearing in the armpit area where the tank top armhole meets the shoulder/torso, exposing an unnatural hole and jagged geometry. This breaks the intended smooth deformation and violates the requirement for no holes or skin strips in the armpit during arm raises.",
+     "evidence": "SOURCE PHOTO 1: reference: Milo master profile sheet: 10 views, 128 cm (shows clean, continuous armhole and shoulder/torso connection in all poses)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 12: detail: eyes, close: both lids fully closed (blink)",
+     "part": "Eyelids and eye socket",
+     "problem": "The eyelids do not fully close and leave large, irregular holes with jagged edges, exposing the inside of the head. The rim of face skin is not continuous and the eyelid geometry is visibly broken, which is not present in the reference and breaks the intended look.",
+     "evidence": "SOURCE PHOTO 1: reference: Milo master profile sheet: 10 views, 128 cm (shows smooth, closed eyelids with no holes or gaps)",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model matches the intended stylized look and proportions, but there are major mesh issues: the armpit/shoulder area tears open in the Cheer pose, and the eyelids leave large holes when closed. Both must be fixed for clean deformation and proper facial animation. Address these before release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "14. RENDER 12 detail: eyes, closed (blink)",
+    "part": "Closed eyelids and eye openings",
+    "problem": "The closed lids read as flat skin-coloured patches sitting inside the sockets. Ragged, doubled rim edges overlap the cut opening. A dark crescent gap shows along the top of each socket and a dark line along the bottom. The promised smooth rolled skin rim with the lids tucked under it is not achieved; it looks like cut-out holes with plugs.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "13. RENDER 11 detail: Cheer armpit and armhole",
+    "part": "Tank-top armhole and armpit skin",
+    "problem": "The armhole binding lifts off and floats above the shoulder as a loose loop. Jagged skin shards hang below the raised arm at the armpit. The neckline binding is doubled and crosses itself at the front.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "12. RENDER 10 detail: Cheer back",
+    "part": "Left hand and hair",
+    "problem": "The raised left hand passes into the side of the hair mass instead of staying clear of the head.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "11. RENDER 9 detail: Cheer front",
+    "part": "Armpits and neckline",
+    "problem": "Thin stretched skin strips trail from both armpits down onto the tank top. The neckline edge is wavy and ragged rather than a clean bound edge.",
+    "evidence": "2. SOURCE PHOTO 2: front full figure"
+   },
+   {
+    "by": "Claude",
+    "view": "3. RENDER 1 / 5. RENDER 3 / 9. RENDER 7 as painted",
+    "part": "Tank top surface",
+    "problem": "The tank top reads as a speckled, skin-tinted, semi-translucent fabric with orange dots showing through everywhere. The sheet shows a clean, opaque cream-white top.",
+    "evidence": "2. SOURCE PHOTO 2: front full figure"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 12",
+    "part": "Eyelids and eye sockets",
+    "problem": "Severe mesh separation and holes around the closed eyelids; the lid geometry does not seal against the orbital rim, leaving ragged edges and gaping interior voids.",
+    "evidence": "SOURCE PHOTO 1"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 9, RENDER 11",
+    "part": "Armpits and shoulder joint",
+    "problem": "Skin and tank top tear badly when arms are raised in the Cheer pose, creating stretched, semi-transparent skin webbing and broken, jagged mesh gaps at the armpit seams.",
+    "evidence": "SOURCE PHOTO 1"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 5, RENDER 6",
+    "part": "Tank top armhole and shoulder strap",
+    "problem": "The tank top strap floats excessively high off the top of the shoulder, creating a large unnatural gap between the garment and the body in the resting pose.",
+    "evidence": "SOURCE PHOTO 1 (Right 90 and Left 270)"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 11: detail: Cheer move, armpit and tank-top armhole, close (bound edge, )",
+    "part": "Tank top armhole and shoulder/armpit skin",
+    "problem": "There is a visible gap and mesh tearing in the armpit area where the tank top armhole meets the shoulder/torso, exposing an unnatural hole and jagged geometry. This breaks the intended smooth deformation and violates the requirement for no holes or skin strips in the armpit during arm raises.",
+    "evidence": "SOURCE PHOTO 1: reference: Milo master profile sheet: 10 views, 128 cm (shows clean, continuous armhole and shoulder/torso connection in all poses)"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 12: detail: eyes, close: both lids fully closed (blink)",
+    "part": "Eyelids and eye socket",
+    "problem": "The eyelids do not fully close and leave large, irregular holes with jagged edges, exposing the inside of the head. The rim of face skin is not continuous and the eyelid geometry is visibly broken, which is not present in the reference and breaks the intended look.",
+    "evidence": "SOURCE PHOTO 1: reference: Milo master profile sheet: 10 views, 128 cm (shows smooth, closed eyelids with no holes or gaps)"
+   }
+  ],
+  "reasons": []
+ },
+ "release": false,
+ "pictures": [
+  "three quarter, as painted",
+  "three quarter, neutral white, shape check",
+  "front, as painted",
+  "front, neutral white, shape check",
+  "side left, as painted",
+  "side left, neutral white, shape check",
+  "rear, as painted",
+  "rear, neutral white, shape check",
+  "detail: Cheer move, arms up in a V, front (palms forward, elbows ben",
+  "detail: Cheer move, arms up, back (shoulders and back skin)",
+  "detail: Cheer move, armpit and tank-top armhole, close (bound edge, ",
+  "detail: eyes, close: both lids fully closed (blink)"
+ ]
+}
