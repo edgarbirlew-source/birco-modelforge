@@ -487,6 +487,8 @@ MATERIALS = {
     'paint': dict(alpha='OPAQUE', double=False, emissive=None),
     'cutout': dict(alpha='MASK', double=True, emissive=None),
     'window_lit': dict(alpha='OPAQUE', double=False, emissive=0.55),
+    'paint_body': dict(alpha='OPAQUE', double=False, emissive=None),
+    'lamp': dict(alpha='OPAQUE', double=False, emissive=0.8),
 }
 
 
@@ -558,3 +560,86 @@ def write_glb(path, mesh, atlas_img, name, extras=None, node_name=None):
     with open(path, 'wb') as f:
         f.write(out)
     return dict(bytes=len(out), sha256=hashlib.sha256(out).hexdigest(), tris=mesh.tris())
+
+
+def write_glb_nodes(path, parts, atlas_img, name, extras=None):
+    """Like write_glb, but one node per part: parts = [(node_name, Mesh, (tx, ty, tz)), ...].
+    Each part's positions are relative to its node's translation (a wheel's pivot is its axle).
+    All parts share one texture; a material name appears once."""
+    buf = bytearray()
+    views, accessors, meshes, nodes, mats, mat_index = [], [], [], [], [], {}
+
+    def add_view(data, target=None):
+        while len(buf) % 4:
+            buf.append(0)
+        off = len(buf)
+        buf.extend(data)
+        v = dict(buffer=0, byteOffset=off, byteLength=len(data))
+        if target:
+            v['target'] = target
+        views.append(v)
+        return len(views) - 1
+
+    png = io.BytesIO()
+    atlas_img.save(png, 'PNG', optimize=True)
+    img_view = add_view(png.getvalue())
+    tris = 0
+    for node_name, mesh, t in parts:
+        prims = []
+        for mname, g in mesh.groups.items():
+            pos = np.concatenate(g['pos']).astype(np.float32)
+            nrm = _norm(np.concatenate(g['nrm'])).astype(np.float32)
+            uv = np.concatenate(g['uv']).astype(np.float32)
+            tri = np.concatenate(g['tri'])
+            tris += len(tri)
+            idx = tri.astype(np.uint16 if len(pos) < 65535 else np.uint32).reshape(-1)
+            acc = []
+            for arr, typ in ((pos, 'VEC3'), (nrm, 'VEC3'), (uv, 'VEC2')):
+                bv = add_view(arr.tobytes(), 34962)
+                a = dict(bufferView=bv, componentType=5126, count=len(arr), type=typ)
+                if arr is pos:
+                    a['min'] = pos.min(0).tolist()
+                    a['max'] = pos.max(0).tolist()
+                accessors.append(a)
+                acc.append(len(accessors) - 1)
+            bv = add_view(idx.tobytes(), 34963)
+            accessors.append(dict(bufferView=bv, componentType=5123 if idx.dtype == np.uint16 else 5125, count=len(idx), type='SCALAR'))
+            if mname not in mat_index:
+                spec = MATERIALS[mname]
+                m = dict(name=mname, pbrMetallicRoughness=dict(baseColorTexture=dict(index=0), metallicFactor=0.0, roughnessFactor=0.8), alphaMode=spec['alpha'], doubleSided=spec['double'])
+                if spec['alpha'] == 'MASK':
+                    m['alphaCutoff'] = 0.5
+                if spec['emissive']:
+                    m['emissiveTexture'] = dict(index=0)
+                    m['emissiveFactor'] = [spec['emissive']] * 3
+                mats.append(m)
+                mat_index[mname] = len(mats) - 1
+            prims.append(dict(attributes=dict(POSITION=acc[0], NORMAL=acc[1], TEXCOORD_0=acc[2]), indices=len(accessors) - 1, material=mat_index[mname]))
+        meshes.append(dict(name=node_name, primitives=prims))
+        nd = dict(name=node_name, mesh=len(meshes) - 1)
+        if any(abs(v) > 0 for v in t):
+            nd['translation'] = [float(v) for v in t]
+        nodes.append(nd)
+    root = dict(name=name, children=list(range(1, len(nodes) + 1)), extras=extras or {})
+    gltf = dict(
+        asset=dict(version='2.0', generator='ModelForge lifeucate/paint forge.py'),
+        scene=0, scenes=[dict(nodes=[0])],
+        nodes=[root] + [dict(n, **({}) ) for n in nodes],
+        meshes=meshes, materials=mats,
+        textures=[dict(sampler=0, source=0)],
+        samplers=[dict(magFilter=9729, minFilter=9987, wrapS=33071, wrapT=33071)],
+        images=[dict(bufferView=img_view, mimeType='image/png', name=name + '_atlas')],
+        accessors=accessors, bufferViews=views, buffers=[dict(byteLength=0)],
+    )
+    while len(buf) % 4:
+        buf.append(0)
+    gltf['buffers'][0]['byteLength'] = len(buf)
+    js = json.dumps(gltf, separators=(',', ':')).encode()
+    while len(js) % 4:
+        js += b' '
+    out = struct.pack('<III', 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(buf))
+    out += struct.pack('<II', len(js), 0x4E4F534A) + js
+    out += struct.pack('<II', len(buf), 0x004E4942) + bytes(buf)
+    with open(path, 'wb') as f:
+        f.write(out)
+    return dict(bytes=len(out), sha256=hashlib.sha256(out).hexdigest(), tris=int(tris))
