@@ -1,0 +1,29 @@
+{
+ "id": "lifeucate_supplystore_v1",
+ "made": "2026-12-17",
+ "base_commit": "abbb3f9 (origin/main)",
+ "method": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/civic.py builds the shape to the approved drawing's measured outline and bakes the drawing's own paint onto it (one 2048 texture), the same way the approved bakery and porch house were built. Scale comes from a 2.2 m door, so Milo (1.28 m) fits through it.",
+ "source_drawing": {
+  "file": "lifeucate/paint/refs/supply-views.png",
+  "sha256": "cc17bb955ba1ac046a239ba7bd8663db6ff39f35681891177e6a1a291e5cba72",
+  "from": "20261217T183545Z-lifeucate-buildings-r3/supply_fix.png on the style-sheets branch",
+  "approval": "approved by Edgar on 2026-12-17 (\"Renders are good\")"
+ },
+ "builder": {
+  "forge.py": "165dc636f05edb9df04d980e43236a2b0199f732127811803a5e168759648157",
+  "civic.py": "b72c7b86aa793a10849d369fdb6f3c96f26cee8344fbceaf3338218ffca7d8f7"
+ },
+ "output": {
+  "glb": "host/public/models/data/lifeucate_supplystore_v1.glb",
+  "sha256": "018ae93cab4d410c514dfdbaa46249fdaf63a77f1f135545a076bb8c3faacbe7",
+  "bytes": 2057716,
+  "tris": 10542,
+  "size_m": [
+   7.44,
+   5.69,
+   7.95
+  ]
+ },
+ "rebuild": "python3 lifeucate/paint/civic.py <out dir> supply",
+ "status": "for owner review only; not in library.json"
+}

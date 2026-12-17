@@ -1618,6 +1618,153 @@
      "Sit"
     ]
    }
+  },
+  {
+   "id": "lifeucate_bank_v1",
+   "title": "Lifeucate town / Bank v1, built from the approved bank drawing",
+   "short": "Bank v1",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_bank_v1.glb",
+   "sha256": "2c10b1b640cc245f34d1e80087181576c94b65da653d69ab416ed0a5c4d3df8d",
+   "thumb": "img/lifeucate_bank_v1.jpg",
+   "photos": [
+    "img/lifeucate_bank_v1.jpg",
+    "img/lifeucate_bank_v1_vs_drawing.jpg",
+    "img/lifeucate_bank_v1_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). The bank from the drawing Edgar approved: tan stone block walls with a carved cornice and dentils all round, a raised porch with four fluted columns, a pediment with the gold coin, wood double doors, arched green-framed windows on every side, an ATM on the right wall, lamps and potted bushes. Shape fit to the drawing's measured outline and painted with the drawing's own colours, like the approved bakery and porch house. Sized to Milo: the doors are 2.2 m tall. 9,198 triangles, 1.80 MB, one 2048 texture, phone-friendly. Second photo puts it under the drawing.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/civic.py. Provenance: lifeucate/paint/provenance/lifeucate_bank_v1.json.",
+   "checks": [
+    [
+     "9,198 triangles (building budget 3,000 to 24,000)",
+     true
+    ],
+    [
+     "1.80 MB (budget 3.0 MB), one 2048 texture, no Draco or meshopt",
+     true
+    ],
+    [
+     "Front, side and back renders match the approved drawing",
+     true
+    ],
+    [
+     "Doors 2.2 m tall, so Milo (1.28 m) walks through",
+     true
+    ],
+    [
+     "Y up, 1 unit = 1 m, origin at the front-centre on the ground",
+     true
+    ],
+    [
+     "No brands, signs with words or plates",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "building",
+   "category": "buildings",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_townhall_v1",
+   "title": "Lifeucate town / Town Hall v1, built from the approved town hall drawing",
+   "short": "Town Hall v1",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_townhall_v1.glb",
+   "sha256": "dba69fc52afd662ed984b3dbc5dad11a9cb9828edbb46173733e2fae04d0a6ca",
+   "thumb": "img/lifeucate_townhall_v1.jpg",
+   "photos": [
+    "img/lifeucate_townhall_v1.jpg",
+    "img/lifeucate_townhall_v1_vs_drawing.jpg",
+    "img/lifeucate_townhall_v1_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). The Town Hall from the drawing Edgar approved: red brick, a grey shingle roof, a white portico with two columns and a round-window pediment, green double doors up a flight of steps, white-framed windows with flower boxes, a clock tower with a dome, a chimney, lamps, bushes and a flagpole. Shape fit to the drawing's measured outline and painted with the drawing's own colours, like the approved bakery and porch house. Sized to Milo: the doors are 2.2 m tall. 12,270 triangles, 1.81 MB, one 2048 texture, phone-friendly. Second photo puts it under the drawing.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/civic.py. Provenance: lifeucate/paint/provenance/lifeucate_townhall_v1.json.",
+   "checks": [
+    [
+     "12,270 triangles (building budget 3,000 to 24,000)",
+     true
+    ],
+    [
+     "1.81 MB (budget 3.0 MB), one 2048 texture, no Draco or meshopt",
+     true
+    ],
+    [
+     "Front, side and back renders match the approved drawing",
+     true
+    ],
+    [
+     "Doors 2.2 m tall, so Milo (1.28 m) walks through",
+     true
+    ],
+    [
+     "Y up, 1 unit = 1 m, origin at the front-centre on the ground",
+     true
+    ],
+    [
+     "No brands, signs with words or plates",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "building",
+   "category": "buildings",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_supplystore_v1",
+   "title": "Lifeucate town / Supply store v1, built from the approved supply store drawing",
+   "short": "Supply store v1",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_supplystore_v1.glb",
+   "sha256": "018ae93cab4d410c514dfdbaa46249fdaf63a77f1f135545a076bb8c3faacbe7",
+   "thumb": "img/lifeucate_supplystore_v1.jpg",
+   "photos": [
+    "img/lifeucate_supplystore_v1.jpg",
+    "img/lifeucate_supplystore_v1_vs_drawing.jpg",
+    "img/lifeucate_supplystore_v1_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). The building supply store from the drawing Edgar approved: a brick false front with the hammer-and-wrench sign, a red and cream striped awning, lit shop windows and double doors, attached to a blue-grey metal shed with a roll-up door, side and back windows, lamps, lumber, a bench, cement bags and a brick pallet. Shape fit to the drawing's measured outline and painted with the drawing's own colours, like the approved bakery and porch house. Sized to Milo: the doors are 2.2 m tall. 10,542 triangles, 2.06 MB, one 2048 texture, phone-friendly. Second photo puts it under the drawing.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/civic.py. Provenance: lifeucate/paint/provenance/lifeucate_supplystore_v1.json.",
+   "checks": [
+    [
+     "10,542 triangles (building budget 3,000 to 24,000)",
+     true
+    ],
+    [
+     "2.06 MB (budget 3.0 MB), one 2048 texture, no Draco or meshopt",
+     true
+    ],
+    [
+     "Front, side and back renders match the approved drawing",
+     true
+    ],
+    [
+     "Doors 2.2 m tall, so Milo (1.28 m) walks through",
+     true
+    ],
+    [
+     "Y up, 1 unit = 1 m, origin at the front-centre on the ground",
+     true
+    ],
+    [
+     "No brands, signs with words or plates",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "building",
+   "category": "buildings",
+   "use": "preview"
   }
  ]
 }
