@@ -1,0 +1,22 @@
+{
+ "avatar": "milo_v5_arms",
+ "note": "Closet for Milo v5 (shoulder bones, re-authored Wave and Cheer). The base model already wears his own curls, cream tank top and olive shorts as separate layers; these items are extra choices on the same rig. Bald is his hair pulled onto a fitted skull (brown scalp); Bare is the tank top area as plain skin.",
+ "items": [
+  {
+   "layer": "hair",
+   "id": "bald",
+   "label": "Bald (scalp)",
+   "file": "milo_v5_arms/hair__bald.glb",
+   "default": false,
+   "kind": "modelled"
+  },
+  {
+   "layer": "top",
+   "id": "bare",
+   "label": "No top",
+   "file": "milo_v5_arms/top__bare.glb",
+   "default": false,
+   "kind": "modelled"
+  }
+ ]
+}
