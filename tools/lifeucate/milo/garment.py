@@ -4,6 +4,13 @@
 # Why: the image-to-3D build was one fused mesh. The split into body and top followed texel colour, so the top's armholes were jagged,
 # the body around them carried shirt-white, and raising the arms showed white fringe and skin smears in the armpits (Edgar 2026-12-17
 # 11:45Z with Workbench screenshots; reviews r10-r14; repainting alone could not fix it). Steps:
+#  -1. (TANK_SHELL=1, default; tank_shell.py) the top is cut fresh over the torso: rays from inside the chest wrap the old top and
+#      torso skin, and the cut is a level hem, a smooth U armhole per side and a scoop neck (the build's own armhole had a deep wavy
+#      notch, r16). Weights come from the body skin under it, with no arm weight below the straps (so a raised arm cannot drag the
+#      armhole). The same wrap with no armholes, kept only in the armpit and sunk under the skin, is the armpit web: the skin seen
+#      inside the armhole with an arm up (the build has almost no torso under the shirt, so you could see through), weighted from
+#      chest at the bottom to upper arm at the top so it stretches like skin. Armpit skin weights are smoothed and its painted
+#      shadow folds evened out (they streaked once stretched);
 #   0. the top gets a plain material, so it is welded and simplified with its edges kept (pyfqmr), which pays for the rest under
 #      the 100k LOD0 limit (R8); skin weights come from the nearest original point;
 #   1. its open edges are smoothed along themselves, the rings inside them relaxed (no folded slivers), and it is lifted off the skin;
@@ -46,6 +53,85 @@ pr = mesh['top']['primitives'][0]; at = pr['attributes']
 Pt = acc(at['POSITION']).astype(np.float64); Nt = acc(at['NORMAL']).astype(np.float64); Tt = acc(pr['indices']).reshape(-1, 3)
 Jt = acc(at['JOINTS_0']); Wt_ = acc(at['WEIGHTS_0'])
 top0 = {'primitives': [{'attributes': dict(at), 'indices': pr['indices']}]}; P0 = Pt.copy(); U0 = np.zeros(len(Pt), bool); U0[np.unique(Tt)] = True   # the top as built, for its colour
+web = None
+if os.environ.get('TANK_SHELL', '1') == '1':   # a fresh tank top shape (tank_shell.py): clean U armholes, not the scan's wavy notch
+    import tank_shell
+    pbs = mesh['body']['primitives'][0]; Pbs = acc(pbs['attributes']['POSITION']).astype(np.float64); Tbs = acc(pbs['indices']).reshape(-1, 3)
+    Jbs = acc(pbs['attributes']['JOINTS_0']); Wbs = acc(pbs['attributes']['WEIGHTS_0'])
+    armj = [k for k, nm in enumerate(jn) if nm.split('.')[0] in ('upperarm', 'forearm', 'hand')]
+    on_arm = np.zeros(len(Pbs)); 
+    for k in armj: on_arm += (Wbs * (Jbs == k)).sum(1)
+    yb = Pbs[:, 1]; torso_v = (on_arm < 0.3) & (yb > jw['hips'][1]) & (yb < neck[1] + float(os.environ.get("TANK_SRC_TOP", "-0.02")) * S)
+    Tbt = Tbs[torso_v[Tbs].all(1)]; Ttu = Tt[U0[Tt].all(1)]
+    SP = np.r_[Pt, Pbs]; ST = np.r_[Ttu, Tbt + len(Pt)]; SJ = np.r_[Jt.astype(np.int64), Jbs.astype(np.int64)]; SW = np.r_[Wt_, Wbs]
+    Pt, Tt, Jt, Wt_ = tank_shell.build(SP, ST.astype(np.int64), SJ, SW, jw, S)
+    # weights from the body skin right under the shirt (not the old top's, nor smoothed): the shirt then moves exactly with the skin
+    # under it, so the shoulders don't push through the back neckline in Cheer
+    def body_w(Pq):
+        bsel = np.where((yb > jw['hips'][1]) & (yb < neck[1] + 0.3 * S))[0]
+        dq, iq_ = cKDTree(Pbs[bsel]).query(Pq, k=4); wq_ = 1 / np.maximum(dq, 1e-6)
+        Dn = np.zeros((len(Pq), len(jn)))
+        for q in range(4):
+            sv = bsel[iq_[:, q]]
+            np.add.at(Dn, (np.repeat(np.arange(len(Pq)), 4), Jbs[sv].ravel().astype(int)), (Wbs[sv] * wq_[:, q][:, None]).ravel())
+        fd = float(os.environ.get('TANK_ARM_FADE', '0.12')) * S; chest_j = jn.index('chest')
+        keep_a = np.clip((Pq[:, 1] - (jw['upperarm.L'][1] - fd)) / fd, 0, 1)
+        rm = Dn[:, armj].sum(1) * (1 - keep_a); Dn[:, armj] *= keep_a[:, None]; Dn[:, chest_j] += rm
+        o4 = np.argsort(-Dn, 1)[:, :4]; W4 = np.take_along_axis(Dn, o4, 1).astype(np.float32); W4 /= W4.sum(1, keepdims=True)
+        return o4, W4
+    # armpit web: the same wrap with much smaller armholes, kept only where the shirt's armholes open below the shoulder and sunk under
+    # the skin. At rest it is hidden; with an arm up it is the smooth skin you see inside the armhole, where the scan's armpit crease
+    # left only shards and a see-through gap (r16). ARMPIT_WEB = how big its armholes are against the shirt's (0 = off).
+    webs = float(os.environ.get('ARMPIT_WEB', '1')); web = None
+    if webs > 0:
+        envw = dict(os.environ); envw['TANK_FILL'] = '1'; envw['TANK_ARM_R'] = '0.01,0.01,0.01'   # the wrap with no armholes
+        Pw, Tw, _, _ = tank_shell.build(SP, ST.astype(np.int64), SJ, SW, jw, S, envw)
+        AR_ = np.array([float(x) for x in os.environ.get('TANK_ARM_R', '0.20,0.34,0.27').split(',')]) * S
+        cw = Pw[Tw].mean(1); inA = np.zeros(len(Tw), bool)
+        for s_ in 'LR':
+            A_ = jw['upperarm.' + s_] + np.array([0, -float(os.environ.get('TANK_ARM_DOWN', '0.12')) * S, 0])
+            inA |= np.sqrt((((cw - A_) / (AR_ * webs * 1.1)) ** 2).sum(1)) < 1
+        Tw = Tw[inA & (cw[:, 1] < jw['upperarm.L'][1] - float(os.environ.get('ARMPIT_WEB_TOP', '0.1')) * S)]
+        kw = np.unique(Tw); rmw = -np.ones(len(Pw), int); rmw[kw] = np.arange(len(kw)); Pw = Pw[kw]; Tw = rmw[Tw]
+        wk = float(os.environ.get('ARMPIT_WEB_KEEP', '0.4'))   # plain skin colour: few triangles needed (100k LOD0 limit, R8)
+        if wk < 1:
+            import pyfqmr
+            sw_ = pyfqmr.Simplify(); sw_.setMesh(Pw.astype(np.float64), Tw.astype(np.int32))
+            sw_.simplify_mesh(target_count=int(len(Tw) * wk), aggressiveness=5, preserve_border=True, verbose=False)
+            Pw, Tw, _ = sw_.getMesh(); Pw = Pw.astype(np.float64); Tw = Tw.astype(np.int64)
+        Nw = np.zeros_like(Pw); fw = np.cross(Pw[Tw[:, 1]] - Pw[Tw[:, 0]], Pw[Tw[:, 2]] - Pw[Tw[:, 0]])
+        for c_ in range(3): np.add.at(Nw, Tw[:, c_], fw)
+        Nw /= np.maximum(np.linalg.norm(Nw, axis=1, keepdims=True), 1e-12)
+        Pw = Pw - Nw * float(os.environ.get('ARMPIT_WEB_IN', '0.035')) * S
+        # weights: chest at the bottom, more and more of the upper arm towards the shoulder, so a raised arm stretches it like skin
+        lo_, hi_ = jw['upperarm.L'][1] - float(os.environ.get('ARMPIT_WEB_LO', '0.3')) * S, jw['upperarm.L'][1]
+        aw = np.clip((Pw[:, 1] - lo_) / (hi_ - lo_), 0, 1) ** 1.5 * float(os.environ.get('ARMPIT_WEB_ARM', '0.7'))
+        Jw = np.zeros((len(Pw), 4), int); Ww = np.zeros((len(Pw), 4), np.float32)
+        Jw[:, 0] = jn.index('chest'); Jw[:, 1] = np.where(Pw[:, 0] > neck[0], jn.index('upperarm.L'), jn.index('upperarm.R'))
+        Jw[:, 2] = jn.index('chest'); Jw[:, 3] = jn.index('chest'); Ww[:, 0] = 1 - aw; Ww[:, 1] = aw
+        web = (Pw, Nw, Tw, Jw, Ww)
+        print('armpit web:', len(Tw), 'triangles')
+    if os.environ.get('TANK_BODY_W', '1') == '1':
+        bsel = np.where((yb > jw['hips'][1]) & (yb < neck[1] + 0.3 * S))[0]
+        dq, iq_ = cKDTree(Pbs[bsel]).query(Pt, k=4); wq_ = 1 / np.maximum(dq, 1e-6)
+        Dn = np.zeros((len(Pt), len(jn)))
+        for q in range(4):
+            sv = bsel[iq_[:, q]]
+            np.add.at(Dn, (np.repeat(np.arange(len(Pt)), 4), Jbs[sv].ravel().astype(int)), (Wbs[sv] * wq_[:, q][:, None]).ravel())
+        o4 = np.argsort(-Dn, 1)[:, :4]; Wt_ = np.take_along_axis(Dn, o4, 1).astype(np.float32); Wt_ /= Wt_.sum(1, keepdims=True); Jt = o4
+    # arm weight only on the strap over the shoulder: below it the armhole stays on the chest, so raising an arm no longer drags the
+    # armhole into a notch (round 16). TANK_ARM_FADE: from upperarm height minus this (S) up to the upperarm height the weight fades in.
+    fd = float(os.environ.get('TANK_ARM_FADE', '0.12')) * S; chest_j = jn.index('chest')
+    Dn = np.zeros((len(Pt), len(jn))); np.add.at(Dn, (np.repeat(np.arange(len(Pt)), 4), Jt.ravel().astype(int)), Wt_.ravel())
+    keep_a = np.clip((Pt[:, 1] - (jw['upperarm.L'][1] - fd)) / fd, 0, 1)
+    rm = Dn[:, armj].sum(1) * (1 - keep_a); Dn[:, armj] *= keep_a[:, None]; Dn[:, chest_j] += rm
+    o4 = np.argsort(-Dn, 1)[:, :4]; Wt_ = np.take_along_axis(Dn, o4, 1).astype(np.float32); Wt_ /= Wt_.sum(1, keepdims=True); Jt = o4
+    print('tank top: arm weight taken off', int((rm > 1e-3).sum()), 'points below the straps')
+    Jt = Jt.astype(acc(at['JOINTS_0']).dtype)
+    Nt = np.zeros_like(Pt); fn_ = np.cross(Pt[Tt[:, 1]] - Pt[Tt[:, 0]], Pt[Tt[:, 2]] - Pt[Tt[:, 0]])
+    for c_ in range(3): np.add.at(Nt, Tt[:, c_], fn_)
+    Nt /= np.maximum(np.linalg.norm(Nt, axis=1, keepdims=True), 1e-12)
+    print('tank top made fresh:', len(Tt), 'triangles')
 # 0. the top is plain colour now (no texture), so it needs far fewer triangles: welded and simplified with its edges kept (pyfqmr, CPU),
 # which pays for the binding and liner under the 100k LOD0 limit (rule R8). Weights come from the nearest original point.
 TOP_KEEP = float(os.environ.get('TOP_KEEP', '0.2'))
@@ -141,7 +227,52 @@ for chain, closed in chains:
         for r in range(NA):
             r1 = (r + 1) % NA; bi += [a0 + r, a1 + r, a0 + r1, a0 + r1, a1 + r, a1 + r1]
 bp = np.array(bp, np.float32); bn = np.array(bn, np.float32); bi = np.array(bi, np.uint32)
+Bt = bi.reshape(-1, 3); fnb = np.cross(bp[Bt[:, 1]] - bp[Bt[:, 0]], bp[Bt[:, 2]] - bp[Bt[:, 0]])
+flb = (fnb * bn[Bt].sum(1)).sum(1) < 0; Bt[flb] = Bt[flb][:, ::-1]; bi = Bt.ravel()   # wind each face to match its normals (else a two-sided
+# material shades the outside as its back: the binding read dark grey to black in the Workbench)
 shirt = None
+
+# ---- 2a. body skin well under the new shirt is never seen: take it out, so the body's ragged hole edge sits deep under the cloth
+# instead of showing through the wider armholes when an arm goes up (r16 armpit shards). BODY_TRIM (S) = how far from any shirt
+# edge the skin must be to go; 0 = keep it all.
+BT = float(os.environ.get('BODY_TRIM', '0.1')) * S
+if BT > 0:
+    pb_ = mesh['body']['primitives'][0]; PB = acc(pb_['attributes']['POSITION']).astype(np.float64); TB = acc(pb_['indices']).reshape(-1, 3)
+    kt = np.round(Pt / 1e-5).astype(np.int64); _, wt_, it_ = np.unique(kt, axis=0, return_index=True, return_inverse=True); it_ = it_.ravel()
+    Et = np.sort(np.r_[it_[Tt][:, [0, 1]], it_[Tt][:, [1, 2]], it_[Tt][:, [2, 0]]], 1); ue, ce = np.unique(Et, axis=0, return_counts=True)
+    bnd = Pt[wt_[np.unique(ue[ce == 1])]]
+    under = (cKDTree(Pt[np.unique(Tt)]).query(PB)[0] < 0.08 * S) & (cKDTree(bnd).query(PB)[0] > BT)
+    under &= (PB[:, 1] > jw['hips'][1] + 0.2 * S) & (PB[:, 1] < neck[1])
+    keepT = ~under[TB].all(1); ict = g['accessors'][pb_['indices']]['componentType']
+    pb_['indices'] = add(TB[keepT].ravel().astype({5125: np.uint32, 5123: np.uint16}[ict]), ict, 'SCALAR', 34963)
+    print('body under the shirt taken out:', int((~keepT).sum()), 'triangles')
+
+# ---- 2a'. the body's ragged fringe round the armpit (where the scan split skin from shirt): with an arm up it hung off the arm as torn
+# flaps (r16). The rings nearest the hole edge that the arm carries are pulled into the arm (cutting them opened holes: the arm's own
+# surface is thin there); the armpit web (tank_shell) is the skin you see instead. ARMPIT_FRINGE = rings, 0 = off.
+FR = int(os.environ.get('ARMPIT_FRINGE', '0'))   # off by default: it barely changed the look (r17 test)
+if FR > 0 and web is not None:
+    pb_ = mesh['body']['primitives'][0]; PB = acc(pb_['attributes']['POSITION']).astype(np.float64); TB = acc(pb_['indices']).reshape(-1, 3)
+    kq = np.round(PB / 1e-5).astype(np.int64); _, wq, iq = np.unique(kq, axis=0, return_index=True, return_inverse=True); iq = iq.ravel()
+    Tq = iq[TB]; Eq = np.sort(np.r_[Tq[:, [0, 1]], Tq[:, [1, 2]], Tq[:, [2, 0]]], 1); uq, cq = np.unique(Eq, axis=0, return_counts=True)
+    nq = len(wq); Pq = PB[wq]
+    za = np.zeros(nq, bool)
+    for s_, sg in (('L', 1), ('R', -1)):
+        za |= np.linalg.norm(Pq - (jw['upperarm.' + s_] + np.array([-0.04 * sg, -0.1, 0]) * S), axis=1) < float(os.environ.get('ARMPIT_W', '0.3')) * S
+    za &= Pq[:, 1] < ua[1]
+    Aq = sp.coo_matrix((np.ones(len(uq) * 2), (np.r_[uq[:, 0], uq[:, 1]], np.r_[uq[:, 1], uq[:, 0]])), (nq, nq)).tocsr()
+    ring = np.zeros(nq, bool); ring[np.unique(uq[cq == 1])] = True; ring &= za
+    for _ in range(FR - 1): ring |= ((Aq @ ring.astype(float)) > 0) & za
+    # pull the fringe into the arm (towards the upper-arm bone) where the arm carries it: hidden in the arm, the web is the skin
+    JBf = acc(pb_['attributes']['JOINTS_0']); WBf = acc(pb_['attributes']['WEIGHTS_0']); PBn = PB.copy(); nmv = 0
+    for s_ in 'LR':
+        ja = [jn.index(n_) for n_ in ('upperarm.' + s_, 'forearm.' + s_)]; a0 = jw['upperarm.' + s_]; a1 = jw['forearm.' + s_]
+        wa = sum((WBf * (JBf == k)).sum(1) for k in ja)
+        sel = ring[iq] & (wa > 0.5)
+        dv = a1 - a0; tt = np.clip(((PB[sel] - a0) @ dv) / (dv @ dv), 0, 1); ax = a0 + tt[:, None] * dv
+        PBn[sel] = PB[sel] + (ax - PB[sel]) * float(os.environ.get('ARMPIT_FRINGE_PULL', '0.6')); nmv += int(sel.sum())
+    pb_['attributes']['POSITION'] = add(PBn.astype(np.float32), 5126, 'VEC3', 34962, True)
+    print('armpit fringe pulled into the arm:', nmv, 'points')
 
 # ---- 2b. the body's own hole under the shirt has a ragged, saw-toothed edge too; in raised-arm poses its teeth push out past the
 # binding (spikes at the back neckline and armholes, r15). Same treatment: smooth along the edge, relax the rings inside, smooth the
@@ -165,12 +296,23 @@ if os.environ.get('BODY_EDGE', '1') == '1':
         inq = np.where(nr & ~rq)[0]
         for _ in range(15): Wq[inq] = 0.5 * Wq[inq] + 0.5 * (Aq[inq] @ Wq) / dq[inq, None]
         NBq = np.zeros_like(Wq); np.add.at(NBq, iq, NB); NBq /= np.maximum(np.linalg.norm(NBq, axis=1, keepdims=True), 1e-9)
-        Wq[bq] -= NBq[bq] * float(os.environ.get('BODY_EDGE_SINK', '0.01')) * S
+        Wq[bq] -= NBq[bq] * float(os.environ.get('BODY_EDGE_SINK', '0.03')) * S
         Dq = np.zeros((nq, len(J))); np.add.at(Dq, (np.repeat(np.arange(nq), 4), JB[wq].ravel().astype(int)), WB[wq].ravel())
         nw = nr.copy()
         for _ in range(3): nw |= (Aq @ nw.astype(float)) > 0
         wvq = np.where(nw)[0]
         for _ in range(25): Dq[wvq] = 0.5 * Dq[wvq] + 0.5 * (Aq[wvq] @ Dq) / dq[wvq, None]
+        # the armpit crease itself: the scan folded it with the arm down, so raising the arm crumples it into shards (r16). Spread the
+        # stretch evenly: smooth skin weights (and relax the shape a little) over the whole armpit. ARMPIT_W (S) = radius, 0 = off.
+        apw = float(os.environ.get('ARMPIT_W', '0.3')) * S
+        if apw > 0:
+            za = np.zeros(nq, bool)
+            for s_, sg in (('L', 1), ('R', -1)):
+                za |= np.linalg.norm(Wq - (jw['upperarm.' + s_] + np.array([-0.04 * sg, -0.1, 0]) * S), axis=1) < apw
+            zi = np.where(za)[0]
+            for _ in range(int(os.environ.get('ARMPIT_WSMOOTH', '60'))): Dq[zi] = 0.5 * Dq[zi] + 0.5 * (Aq[zi] @ Dq) / np.maximum(dq[zi, None], 1)
+            for _ in range(int(os.environ.get('ARMPIT_RELAX', '6'))): Wq[zi] = 0.6 * Wq[zi] + 0.4 * (Aq[zi] @ Wq) / np.maximum(dq[zi, None], 1)
+            nw |= za
         o4q = np.argsort(-Dq, 1)[:, :4]; w4q = np.take_along_axis(Dq, o4q, 1); w4q /= np.maximum(w4q.sum(1, keepdims=True), 1e-9)
         PBn = Wq[iq]; mv = np.linalg.norm(PBn - PB, axis=1) > 0
         JBn = JB.copy(); WBn = WB.copy(); ch = nw[iq]; JBn[ch] = o4q[iq][ch]; WBn[ch] = w4q[iq][ch]
@@ -189,13 +331,32 @@ def tri_mask(m, keep_v, grow):
     return np.asarray(mk.filter(ImageFilter.MaxFilter(grow))) > 0 if grow > 1 else np.asarray(mk) > 0
 Pb = acc(mesh['body']['primitives'][0]['attributes']['POSITION']); used_t = np.zeros(len(Pt), bool); used_t[np.unique(Tt)] = True
 zb = (Pb[:, 1] > jw['hips'][1] + 0.15 * S) & (Pb[:, 1] < neck[1] + 0.2 * S)
-zb &= cKDTree(Pt[used_t]).query(Pb, distance_upper_bound=float(os.environ.get('SKIN_NEAR', '0.06')) * S)[0] < np.inf   # only skin next to the shirt (not elbows)
+_sn = float(os.environ.get('SKIN_NEAR', '0.06')) * S   # only skin next to the shirt (not elbows): the new top, and the old one whose print the body still carries
+zb &= (cKDTree(Pt[used_t]).query(Pb, distance_upper_bound=_sn)[0] < np.inf) | (cKDTree(P0[U0]).query(Pb, distance_upper_bound=_sn)[0] < np.inf)
+for s_, sg in (('L', 1), ('R', -1)):   # and the whole armpit: the torn fringe there carries shirt-white edges (r16)
+    zb |= np.linalg.norm(Pb - (jw['upperarm.' + s_] + np.array([-0.04 * sg, -0.1, 0]) * S), axis=1) < float(os.environ.get('ARMPIT_R', '0.24')) * S
 Mb = tri_mask(mesh['body'], zb, int(os.environ.get('SKIN_GROW', '9'))); Mt = tri_mask(top0, (P0[:, 1] > ua[1] - 0.75 * S) & U0, 1)
 sat = lambda c: (c.max(-1) - c.min(-1)) / np.maximum(c.max(-1), 1); St = sat(tex); L = lum(tex)
 skin_ref = np.median(tex[Mb & ~Mt & (St > 0.3) & (L > 120)], axis=0); shirt_ref = np.median(tex[Mt & (St < 0.2) & (L > 170)], axis=0)
 # the top no longer reads the texture (plain colour below), so body texels it shared can be repainted too
 wrong = Mb & ((np.linalg.norm(tex - shirt_ref, axis=-1) < np.linalg.norm(tex - skin_ref, axis=-1)) | (St < float(os.environ.get('GREY_SAT', '0.2'))))   # shirt-white and its grey shadow print
 shade = np.clip(L / lum(shirt_ref), 0.85, 1.05)[..., None]; out = tex.copy(); out[wrong] = (skin_ref * shade)[wrong]
+# the scan painted shadow folds into the armpit (arm resting at the side); stretched over a raised arm they read as streaks (round 16).
+# Even them out: a blur that only mixes armpit texels, faded in at the zone's edge. ARMPIT_R (S) = zone radius, 0 = off.
+APR = float(os.environ.get('ARMPIT_R', '0.24')) * S
+if APR > 0:
+    zone = np.zeros(len(Pb), bool)
+    for s_, sg in (('L', 1), ('R', -1)):
+        zone |= np.linalg.norm(Pb - (jw['upperarm.' + s_] + np.array([-0.04 * sg, -0.1, 0]) * S), axis=1) < APR
+    Ma = tri_mask(mesh['body'], zone, 5).astype(np.float32)
+    rad = float(os.environ.get('ARMPIT_BLUR', '14'))
+    from scipy.ndimage import gaussian_filter, minimum_filter
+    bl = lambda a: gaussian_filter(a.astype(np.float32), rad)
+    mb_ = bl(Ma)
+    sm = np.stack([bl((out[..., c] * Ma).astype(np.float32)) for c in range(3)], -1) / np.maximum(mb_, 1e-3)[..., None]
+    fe = gaussian_filter(minimum_filter(Ma, 9), 4)[..., None]
+    out = out * (1 - fe) + sm * fe
+    print('armpit skin evened:', int((fe[..., 0] > 0.5).sum()), 'texels')
 buf = io.BytesIO(); Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).save(buf, 'PNG'); raw = buf.getvalue()
 BIN += b'\0' * ((-len(BIN)) % 4); g['bufferViews'].append({'buffer': 0, 'byteOffset': len(BIN), 'byteLength': len(raw)}); BIN += raw
 g['images'][im_i]['bufferView'] = len(g['bufferViews']) - 1
@@ -214,7 +375,7 @@ g['materials'].append({'name': 'top_liner', 'doubleSided': False, 'pbrMetallicRo
 # renderers that let a hidden surface speckle through the shirt show nothing (reviewers flagged skin specks over the shirt, r15)
 arm_ch = [c for c, cl in chains if abs(W[c, 0].mean() - neck[0]) > 0.2 * S]
 dA = cKDTree(W[np.concatenate(arm_ch)]).query(Pt)[0] if arm_ch else np.full(len(Pt), 9.0)
-tA = np.clip(1 - (dA - float(os.environ.get('LINER_ARM', '0.35')) * S) / (0.05 * S), 0, 1)[:, None]
+tA = np.clip(1 - (dA - float(os.environ.get('LINER_ARM', '0.6')) * S) / (0.05 * S), 0, 1)[:, None]
 lcol = (1 - tA) * ((shirt_ref / 255.0) ** 2.2) * float(os.environ.get('LINER_SHADE', '0.8')) + tA * sk
 NWv = NWs[inv]; Pl = Pt - NWv * float(os.environ.get('LINER_IN', '0.012')) * S
 lat = dict(at); lat.pop('TEXCOORD_0', None); lat['COLOR_0'] = add(np.c_[lcol, np.ones(len(lcol))].astype(np.float32), 5126, 'VEC4', 34962); lat['POSITION'] = add(Pl.astype(np.float32), 5126, 'VEC3', 34962, True); lat['NORMAL'] = add((-NWv).astype(np.float32), 5126, 'VEC3', 34962)
@@ -222,6 +383,12 @@ for k_ in [k_ for k_ in lat if k_.startswith('TEXCOORD') or k_ == 'TANGENT']: la
 # the liner covers the whole (simplified) top: in a pose the body's skin slides, so its hole can open anywhere under the shirt.
 Tl = Tt
 mesh['top']['primitives'].append({'attributes': lat, 'indices': add(Tl[:, ::-1].ravel().astype(np.uint32), 5125, 'SCALAR', 34963), 'material': len(g['materials']) - 1})
+if os.environ.get('TANK_SHELL', '1') == '1' and web is not None:
+    g['materials'].append({'name': 'armpit_skin', 'doubleSided': True, 'pbrMetallicRoughness': {'baseColorFactor': [*sk.round(4).tolist(), 1], 'metallicFactor': 0.0, 'roughnessFactor': 0.7}})
+    Pw, Nw, Tw, Jw, Ww = web
+    mesh['top']['primitives'].append({'attributes': {'POSITION': add(Pw.astype(np.float32), 5126, 'VEC3', 34962, True), 'NORMAL': add(Nw.astype(np.float32), 5126, 'VEC3', 34962),
+        'JOINTS_0': add(Jw.astype(np.uint16), 5123, 'VEC4', 34962), 'WEIGHTS_0': add(Ww.astype(np.float32), 5126, 'VEC4', 34962)},
+        'indices': add(Tw.ravel().astype(np.uint32), 5125, 'SCALAR', 34963), 'material': len(g['materials']) - 1})
 print('liner', len(Tl), 'triangles')
 jt = np.array(bj); mesh['top']['primitives'].append({'attributes': {'POSITION': add(bp, 5126, 'VEC3', 34962, True), 'NORMAL': add(bn, 5126, 'VEC3', 34962),
     'JOINTS_0': add(jt, 5121 if jt.max() < 256 else 5123, 'VEC4', 34962), 'WEIGHTS_0': add(np.array(bw, np.float32), 5126, 'VEC4', 34962)},

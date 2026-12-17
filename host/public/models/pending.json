@@ -257,12 +257,12 @@
   },
   {
    "id": "milo_v5_arms",
-   "tri_waiver": "Edgar chose this v5 look (Rodin build) on Dec 16; 96,452 triangles: the build with a finer mesh around the eyes and mouth, a small mouth piece for the face controls, and the remade tank top (plain, simplified, with its binding and skin liner), under the 100k LOD0 rule (R8). A 60k game copy is still to do.",
+   "tri_waiver": "Edgar chose this v5 look (Rodin build) on Dec 16; 96,482 triangles: the build with a finer mesh around the eyes and mouth, a small mouth piece for the face controls, and the remade tank top (plain, simplified, with its binding and skin liner), under the 100k LOD0 rule (R8). A 60k game copy is still to do.",
    "title": "Lifeucate / Milo v5, shoulder bones, natural Wave and Cheer, face controls, 1.28 m, in layers",
    "short": "Milo v5 (arms)",
    "date": "2026-12-17",
    "glb": "data/milo_v5_arms.glb",
-   "sha256": "39fab186e9d4dc205d6624c6cdb17b3e908a2392eb8a415803e3b35648779aa2",
+   "sha256": "a5da33e4567e89956d744abc542d4b5af70c1f78d79d39c495d0cc6a632fab83",
    "thumb": "img/milo_v5_arms.jpg",
    "photos": [
     "img/milo_v5_arms.jpg",
@@ -275,7 +275,7 @@
     "img/milo_v5_arms_closeups.jpg"
    ],
    "closet": "closet/milo_v5_arms.closet.json",
-   "summary": "Candidate (waiting for three-AI review round 16). Milo v5 with Edgar's Dec 17 notes fixed: arms (palms forward, bent elbows, shoulder bones), a clean tank top under the arms (remade as a plain garment: smooth bound armholes, neckline and hem, a skin liner inside, shirt print taken off the skin; Edgar's 11:45Z screenshots showed armpit smears), and a new Climb move (hand over hand, the other knee up). Round 14 was Claude 6, Gemini 7, OpenAI 10 with only the armhole colour bleed open. Passes pose_check.py 27 of 27. milo_v5_face stays the approved Milo.",
+   "summary": "Candidate (waiting for three-AI review round 17). Milo v5 with Edgar's Dec 17 notes fixed: arms (palms forward, bent elbows, shoulder bones), a clean tank top under the arms (remade as a plain garment: smooth bound armholes, neckline and hem, a skin liner inside, shirt print taken off the skin; Edgar's 11:45Z screenshots showed armpit smears), and a new Climb move (hand over hand, the other knee up). Round 14 was Claude 6, Gemini 7, OpenAI 10 with only the armhole colour bleed open. Passes pose_check.py 27 of 27. milo_v5_face stays the approved Milo.",
    "source": "ModelForge, CPU only, no paid tools: tools/lifeucate/milo/run.sh (head weights from PR #757, Blender bone-heat arm weights, forehead clean-up, layer split, closet, scale, arm twist cap, face shapes).",
    "kind": "character",
    "category": "people",
