@@ -1,17 +1,21 @@
 {
- "sha256": "8a2b395df48c10aea6c716abaff36634856bf4118061799ed4e232f19a77707d",
+ "sha256": "aae0256768c47ecbac8b2086f668d189868e2f6f3f3e01159598b2175ce222d0",
  "files": [
-  {
-   "file": "detail_cheer.render.jpg",
-   "label": "Cheer move, arms up, front (arm twist check)"
-  },
   {
    "file": "detail_face_moves.render.jpg",
    "label": "face controls: neutral, blink, eyes look left and up, wink, happy, cross"
   },
   {
+   "file": "detail_cheer.render.jpg",
+   "label": "Cheer move, arms up, front (arm twist check)"
+  },
+  {
+   "file": "detail_cheer_back.render.jpg",
+   "label": "Cheer move, arms up, back (shoulders)"
+  },
+  {
    "file": "detail_glasses.render.jpg",
-   "label": "glasses and sunglasses as the Workbench dress room fits them: front, side, three-quarter, during Run"
+   "label": "glasses and sunglasses as the Workbench dress room fits them: front, three-quarter, during Run"
   },
   {
    "file": "detail_run.render.jpg",
@@ -40,10 +44,6 @@
   {
    "file": "detail_feet.render.jpg",
    "label": "bare feet"
-  },
-  {
-   "file": "detail_cheer_back.render.jpg",
-   "label": "Cheer move, arms up, back (shoulders)"
   }
  ]
 }

@@ -172,13 +172,14 @@ for side, s in (('L', 1), ('R', -1)):
     a, b = (q[:, 0].max() - q[:, 0].min()) / 2 * 1.04, (q[:, 1].max() - q[:, 1].min()) / 2 * 1.06
     zs = surf(front & (np.abs(x - cx) < 2.2 * a) & (np.abs(y - cy) < 3 * b))
     cz = float(zs(np.array([cx]), np.array([cy]))[0])
-    info['eyes'][side] = dict(c=[cx, cy, cz], a=a, b=b); print('eye', side, 'centre', np.round([cx, cy, cz], 4).tolist(), 'half width', round(a, 4), 'half height', round(b, 4))
+    info['eyes'][side] = dict(c=[cx, cy, cz], a=a, b=b); ZS = info.setdefault('zs', {}); ZS[side] = zs; print('eye', side, 'centre', np.round([cx, cy, cz], 4).tolist(), 'half width', round(a, 4), 'half height', round(b, 4))
     u = (x - cx) / a; vv = (y - cy) / b; rho2 = u * u + vv * vv
     inside = (rho2 < 1) & front & (z > cz - 0.03 * S)
     # look: the iris slides; zero at the lash line
-    f = np.where(inside, np.clip(1 - rho2, 0, 1) ** 1.5, 0)
+    rho = np.sqrt(rho2); rc = 0.5   # the iris (inner half) slides as a rigid disc; only the white towards the rim stretches
+    f = np.where(inside, np.where(rho < rc, 1.0, np.clip((1 - rho) / (1 - rc), 0, 1) ** 1.3), 0)
     out = 1 if side == 'L' else -1   # 'out' is toward the character's own side
-    for nm, dx, dy in (('eyeLookOut', 0.42 * a * out, 0), ('eyeLookIn', -0.42 * a * out, 0), ('eyeLookUp', 0, 0.32 * b), ('eyeLookDown', 0, -0.32 * b)):
+    for nm, dx, dy in (('eyeLookOut', 0.3 * a * out, 0), ('eyeLookIn', -0.3 * a * out, 0), ('eyeLookUp', 0, 0.24 * b), ('eyeLookDown', 0, -0.24 * b)):
         d = delta(nm + ('Left' if side == 'L' else 'Right'))
         d[:, 0] = np.where(inside, dx * f, d[:, 0]); d[:, 1] = np.where(inside, dy * f, d[:, 1]); d[:, 2] = np.where(inside, tdz(dx * f, dy * f), d[:, 2])
     # blink: each column of the opening; interior and upper lashes compress onto the lower lid, the skin above follows down
@@ -192,7 +193,9 @@ for side, s in (('L', 1), ('R', -1)):
     inner = np.where(sN < s0, e0 * sN / s0, e0 + (sN - s0) / (1 - s0) * (e1 - e0))
     newy = np.where(y <= yt, ybot + inner * h, ybot + e1 * h + (y - yt) / np.maximum(yU - yt, 1e-9) * (yU - ybot - e1 * h))
     lid_lift = 0.0018 * S   # the closed lid sits a hair proud of the eye, so the painted eye cannot show through
-    Zd = tdz(0, newy - y, 0.006) + lid_lift * np.where(y <= yt, 1, np.clip((yU - y) / np.maximum(yU - yt, 1e-9), 0, 1))
+    tt = np.clip((newy - ybot) / np.maximum(yU - ybot, 1e-9), 0, 1); dome = 0.3 * b * np.sqrt(np.clip(1 - uu * uu, 0, 1)) * np.sin(np.pi * tt) ** 0.6   # the closed lid is round like the eyeball under it
+    Zd = dome + tdz(0, newy - y, 0.006) + lid_lift * np.where(y <= yt, 1, np.clip((yU - y) / np.maximum(yU - yt, 1e-9), 0, 1))
+    if os.environ.get('FACE_BODY_BLINK') != '1': continue
     d = delta('eyeBlink' + ('Left' if side == 'L' else 'Right'))
     d[:, 1] = np.where(col, newy - y, 0); d[:, 2] = np.where(col, Zd, 0)
     delta('eyeSquint' + ('Left' if side == 'L' else 'Right'))[:] = d * 0.35
@@ -204,12 +207,12 @@ chin = mouth[1] - 0.085 * S
 reg = (np.abs(x) < 1.7 * mw) & (y > chin) & (y < yl + t) & (z > mouth[2] - 0.11 * S) & (Nn[:, 1] < 0.9)
 lat = np.clip(1 - (x / (1.7 * mw)) ** 2, 0, 1)
 vert = np.clip((yl + 0.5 * t - y) / t, 0, 1) * np.clip((z - (mouth[2] - 0.11 * S)) / (0.04 * S), 0, 1)
-A = 0.006 * S; dyj = np.where(reg, -A * lat * vert, 0)
+A = 0.011 * S; dyj = np.where(reg, -A * lat * vert, 0)
 d = delta('jawOpen'); d[:, 1] = dyj; d[:, 2] = np.where(reg, -0.25 * A * lat * vert, 0)   # chin swings slightly back
 for side, s_ in (('Left', 1), ('Right', -1)):
-    corner = np.array([s_ * mw, float(mouth_y(s_ * mw))]); dist = np.hypot(x - corner[0], (y - corner[1]) * 1.2); R0 = 0.03 * S
+    corner = np.array([s_ * mw, float(mouth_y(s_ * mw))]); dist = np.hypot(x - corner[0], (y - corner[1]) * 1.2); R0 = 0.034 * S
     w = np.where((dist < R0) & (z > mouth[2] - 0.04 * S) & (Nn[:, 2] > 0.2), (1 - dist / R0) ** 2, 0)
-    for nm, dx, dy in (('mouthSmile', 0.003 * S * s_, 0.0055 * S), ('mouthFrown', 0.001 * S * s_, -0.005 * S)):
+    for nm, dx, dy in (('mouthSmile', 0.004 * S * s_, 0.009 * S), ('mouthFrown', 0.0015 * S * s_, -0.015 * S)):
         d = delta(nm + side)
         d[:, 0], d[:, 1] = dx * w, dy * w; d[:, 2] = np.where(w > 0, tdz(dx * w, dy * w), 0)
 
@@ -223,11 +226,69 @@ for side, s in (('Left', 1), ('Right', -1)):
     tree = cKDTree(q); dd = tree.query(P, distance_upper_bound=0.02 * S)[0]
     w = np.where(front & np.isfinite(dd) & (br | ~dark) & (y < q[:, 1].max() + 0.012 * S), np.clip(1 - dd / (0.02 * S), 0, 1) ** 1.5, 0)
     t = np.clip((x - bx0) / max(bx1 - bx0, 1e-6), 0, 1); inner = (1 - t) if s > 0 else t   # 1 at the nose end
-    up = 0.011 * S
+    up = 0.016 * S
     delta('browInnerUp')[:, 1] += up * w * inner ** 1.5
     delta('browOuterUp' + side)[:, 1] += up * w * (1 - inner) ** 1.5
-    delta('browDown' + side)[:, 1] += -0.6 * up * w * (0.5 + 0.5 * inner)
+    delta('browDown' + side)[:, 1] += -0.8 * up * w * (0.4 + 0.6 * inner)
     info.setdefault('brows', {})[side] = [round(float(bx0), 4), round(float(bx1), 4), round(float(byc), 4)]
+
+
+# ---- eyelids: a separate skin-coloured lid per eye (painted eyes have no lid to close). At rest each lid is folded up into the
+# upper lash line, just under the surface; eyeBlink slides it down over the eye to the lower lid, round like the eyeball, with a
+# dark lash line along its bottom edge. Squint is 35 percent of a blink. ----
+NU, NT = 28, 12
+skin_rgb = np.percentile(C[front & skinc & (np.abs(x) < 0.12 * S) & (y > min(e['c'][1] for e in info['eyes'].values()) + 0.5 * b) & (y < min(e['c'][1] for e in info['eyes'].values()) + 2.0 * b)], 70, axis=0) / 255
+lash_rgb = np.array([0.22, 0.12, 0.08])
+LP, LN, LC, LT, LTG = [], [], [], [], {}
+for side in ('L', 'R'):
+    E = info['eyes'][side]; cx, cy, cz = E['c']; a, b = E['a'], E['b']; zs = info['zs'][side]; base = len(LP) and sum(len(q) for q in LP)
+    u = np.linspace(-0.97, 0.97, NU); t = np.linspace(0, 1, NT); U_, T_ = np.meshgrid(u, t); U_, T_ = U_.ravel(), T_.ravel()
+    hw = np.sqrt(np.clip(1 - U_ ** 2, 0, 1)); X = cx + 1.06 * a * U_; ytop = cy + 1.1 * b * hw; ybot = cy - 1.04 * b * hw
+    Yc = ytop + (ybot - ytop) * T_
+    near = front & (np.abs(x - cx) < 1.6 * a) & (np.abs(y - cy) < 1.8 * b); ktree = cKDTree(P[near][:, :2]); kz = P[near][:, 2]
+    def zsurf(xx, yy, r=0.004 * S):
+        """highest point of the face within r of (x, y): the lid must clear the lashes and the bulge of the painted eye"""
+        out = np.full(len(xx), cz)
+        for i, nb in enumerate(ktree.query_ball_point(np.c_[xx, yy], r)):
+            if nb: out[i] = kz[nb].max()
+        return out
+    def smooth(Z):
+        Z = Z.reshape(NT, NU).copy()
+        for _ in range(3): Z[1:-1, 1:-1] = 0.5 * Z[1:-1, 1:-1] + 0.125 * (Z[:-2, 1:-1] + Z[2:, 1:-1] + Z[1:-1, :-2] + Z[1:-1, 2:])
+        return Z.ravel()
+    lift = 0.0012 * S
+    # the closed lid spans the eye opening from rim to rim (the eye's own bulge is pushed back under it by the body's blink
+    # shape, below), domed a little like an eyelid over an eyeball
+    zt = zsurf(cx + 1.06 * a * u, cy + 1.1 * b * np.sqrt(np.clip(1 - u ** 2, 0, 1)), 0.003 * S)
+    zb = zsurf(cx + 1.06 * a * u, cy - 1.04 * b * np.sqrt(np.clip(1 - u ** 2, 0, 1)), 0.003 * S)
+    for _ in range(4): zt[1:-1] = 0.5 * zt[1:-1] + 0.25 * (zt[:-2] + zt[2:]); zb[1:-1] = 0.5 * zb[1:-1] + 0.25 * (zb[:-2] + zb[2:])
+    ZT, ZB = np.tile(zt, NT), np.tile(zb, NT)
+    Zc = ZT + (ZB - ZT) * T_ + lift + 0.16 * b * hw * np.sin(np.pi * np.sqrt(T_)) ** 0.8
+    Zr = np.tile(Zc[:NU], NT) - 0.002 * S * T_   # folded up under the lash line: the rows stack inward, behind the face surface
+    # body: inside the opening, push the painted eye back under the rim plane as the lid comes down
+    m_in = front & (((x - cx) / (1.06 * a)) ** 2 + ((y - cy) / (1.07 * b)) ** 2 < 1) & (z > cz - 0.03 * S)
+    uu_ = np.clip((x - cx) / (1.06 * a), -1, 1); hh = np.sqrt(np.clip(1 - uu_ ** 2, 1e-6, 1))
+    tq = np.clip((cy + 1.1 * b * hh - y) / (2.14 * b * hh), 0, 1)
+    rim = np.interp(uu_, u, zt) + (np.interp(uu_, u, zb) - np.interp(uu_, u, zt)) * tq
+    db = delta('eyeBlink' + ('Left' if side == 'L' else 'Right')); db[:, 2] = np.where(m_in, np.minimum(0, rim - 0.0008 * S - z), db[:, 2])
+    delta('eyeSquint' + ('Left' if side == 'L' else 'Right'))[:, 2] = db[:, 2] * 0.35
+    closed = np.c_[X, Yc, Zc]; rest = np.c_[X, ytop, Zr]
+    # normals of the closed lid from the grid
+    G = closed.reshape(NT, NU, 3); du = np.gradient(G, axis=1); dt = np.gradient(G, axis=0); nn = np.cross(dt, du).reshape(-1, 3)
+    nn[nn[:, 2] < 0] *= -1; nn /= np.maximum(np.linalg.norm(nn, axis=1, keepdims=True), 1e-12); nn[~np.isfinite(nn).all(1)] = [0, 0, 1]
+    col = np.where((T_ > 0.92)[:, None], lash_rgb, np.where((T_ > 0.86)[:, None], 0.4 * lash_rgb + 0.6 * skin_rgb, skin_rgb)) ** 2.2   # glTF vertex colours are linear
+    q = np.arange(NT * NU).reshape(NT, NU); f = []
+    for i in range(NT - 1):
+        for j in range(NU - 1):
+            v0, v1, v2, v3 = q[i, j], q[i, j + 1], q[i + 1, j], q[i + 1, j + 1]; f += [[v0, v2, v1], [v1, v2, v3]]
+    off = sum(len(p_) for p_ in LP); LP.append(rest); LN.append(nn); LC.append(col); LT.append(np.array(f) + off)
+    nm = 'Left' if side == 'L' else 'Right'; LTG[side] = (off, closed - rest)
+LP, LN, LC, LT = np.vstack(LP), np.vstack(LN), np.vstack(LC), np.vstack(LT); nL = len(LP)
+lid_targets = {}
+for side, nm in (('L', 'Left'), ('R', 'Right')):
+    off, dd = LTG[side]; full = np.zeros((nL, 3)); full[off:off + len(dd)] = dd
+    lid_targets['eyeBlink' + nm] = full; lid_targets['eyeSquint' + nm] = full * 0.35
+# body-space -> the lids are skinned to the head bone only, in the same skin as the body
 
 # ---- write the body mesh back with its morph targets ----
 names = sorted(k for k, d in D.items() if np.abs(d).max() > 1e-6)
@@ -250,6 +311,22 @@ def sparse_target(dlt):
     return len(g['accessors']) - 1
 prim['targets'] = [{'POSITION': sparse_target(D[k])} for k in names]
 mesh = g['meshes'][g['nodes'][bodyN]['mesh']]; mesh['extras'] = {**mesh.get('extras', {}), 'targetNames': names}; mesh['weights'] = [0.0] * len(names)
+
+ln = sorted(lid_targets)
+lmat = {'name': 'eyelids', 'pbrMetallicRoughness': {'baseColorFactor': [1, 1, 1, 1], 'metallicFactor': 0.0, 'roughnessFactor': 0.62}}
+g['materials'].append(lmat)
+lprim = {'attributes': {'POSITION': add(LP.astype(np.float32), 5126, 'VEC3', 34962, True), 'NORMAL': add(LN.astype(np.float32), 5126, 'VEC3', 34962),
+    'COLOR_0': add(LC.astype(np.float32), 5126, 'VEC3', 34962), 'JOINTS_0': add(np.tile([hj, 0, 0, 0], (nL, 1)).astype(np.uint8), 5121, 'VEC4', 34962),
+    'WEIGHTS_0': add(np.tile([1.0, 0, 0, 0], (nL, 1)).astype(np.float32), 5126, 'VEC4', 34962)},
+    'indices': add(LT.ravel().astype(np.uint32), 5125, 'SCALAR', 34963), 'material': len(g['materials']) - 1,
+    'targets': [{'POSITION': add(lid_targets[k].astype(np.float32), 5126, 'VEC3', 34962, True)} for k in ln]}
+g['meshes'].append({'name': 'eyelids', 'primitives': [lprim], 'weights': [0.0] * len(ln), 'extras': {'targetNames': ln}})
+lidNode = {'name': 'eyelids', 'mesh': len(g['meshes']) - 1, 'skin': g['nodes'][bodyN]['skin'], 'extras': {'mf_face_part': 'eyelids'}}
+g['nodes'].append(lidNode); li = len(g['nodes']) - 1
+par = next((i for i, n_ in enumerate(g['nodes']) if bodyN in n_.get('children', [])), None)
+if par is None: g['scenes'][g.get('scene', 0)]['nodes'].append(li)
+else: g['nodes'][par]['children'].append(li)
+print('eyelids', nL, 'vertices', len(LT), 'triangles, skin colour', np.round(skin_rgb * 255).tolist())
 
 # ---- eye anchor nodes for glasses (children of the head bone; the face panel finds them by name) ----
 Rinv = np.linalg.inv(Rhead)
