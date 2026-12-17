@@ -126,9 +126,9 @@ def cut_mesh(f):
 
 def unit(v): return v / np.linalg.norm(v)
 
-SOCK = {}
+SOCK = {}; PAINT = []
 EYE_R_RIM = float(os.environ.get('EYE_RIM', '1.08'))    # rim of the opening, in eyeball radii (lids and lining fit between)
-R_LINING, R_LID, R_LOWER = 1.066, 1.05, 1.04   # lids just inside the rim, so a closed lid leaves no dark ring
+R_LINING, R_LID, R_LOWER, R_HUG = 1.066, 1.05, 1.04, 1.066   # lids just inside the rim, so a closed lid leaves no dark ring
 log = {}
 import cv2
 def circle_fit(x, y):
@@ -225,7 +225,7 @@ for side, s in (('L', 1), ('R', -1)):
     pr = (rim3 - o) @ np.c_[ex, ey, n]
     cx0, cy0 = pr[:, 0].mean(), pr[:, 1].mean()
     pa = np.arctan2(pr[:, 1] - cy0, pr[:, 0] - cx0); prr = np.hypot(pr[:, 0] - cx0, pr[:, 1] - cy0)
-    margin = 0.0008 * U_   # the opening goes a little past the white, so no white paint is left on the rim
+    margin = 0.0013 * U_   # the opening goes a little past the white, so no white paint is left on the rim
     rfun0 = fourier_fit(pa, prr, np.ones_like(pa), K=6); rfun = lambda q_: rfun0(q_) + margin
     fr = near & (Z > -0.03 * U_)
     rimq = np.linspace(-np.pi, np.pi, 180, endpoint=False); rr = rfun(rimq); RX = cx0 + rr * np.cos(rimq); RY = cy0 + rr * np.sin(rimq)
@@ -285,6 +285,13 @@ for side, s in (('L', 1), ('R', -1)):
     rho_all = np.where(zone, rP / np.maximum(rim_r, 1e-9), 9.0); fade = np.clip((rho_all - 1) / 0.3, 0, 1); fade = fade * fade * (3 - 2 * fade)
     for k in D: D[k] = (D[k] * fade[:, None])[used]
     T = remap[T]; P, Nn, UV, Jt, Wt = P[used], Nn[used], UV[used], Jt[used], Wt[used]
+    # the rim hugs the eyeball: skin near the rim moves along the eyeball's radius until the rim sits at R_HUG radii, fading
+    # out by 1.45 x the opening (a rim that floats off the ball leaves dark gaps and a bright fringe; review Dec 17)
+    rho_k = np.where(ring, 1.0, rho_all)[used]; wpull = np.clip((1.45 - rho_k) / 0.45, 0, 1); wpull = wpull * wpull * (3 - 2 * wpull)
+    Uk = to_unit(P); rk = np.linalg.norm(Uk, axis=1); sel = wpull > 0
+    P[sel] = from_unit(Uk[sel] * (1 + wpull[sel] * (R_HUG / rk[sel] - 1))[:, None])
+    tz = (rho_k[T] < 1.35).any(1); PAINT.append((UV[T[tz]].copy(), rho_k[T[tz]].copy(), skin_c.copy()))
+    print(f'   rim hug: {sel.sum()} vertices, ring radii before {rk[rho_k <= 1.0001].min():.3f}-{rk[rho_k <= 1.0001].max():.3f}, after {np.linalg.norm(to_unit(P[rho_k <= 1.0001]), axis=1).max():.3f}')
     C = colour(UV); mx, mn = C.max(1), C.min(1); lum = C.mean(1); headw = (Wt * (Jt == hj)).sum(1)
     skinc = (C[:, 0] - C[:, 2] > 50) & (lum > 140) & (mx - mn < 150); white = (mn > 170) & (mx - mn < 50)
     key = np.round(P * 1e5).astype(np.int64); _, wid = np.unique(key, axis=0, return_inverse=True); wid = wid.ravel()
@@ -294,9 +301,9 @@ for side, s in (('L', 1), ('R', -1)):
     sq = np.linspace(-np.pi, np.pi, 56, endpoint=False); sr = rfun(sq); sx_, sy_ = cx0 + sr * np.cos(sq), cy0 + sr * np.sin(sq)
     sz_ = rz_at(sx_, sy_); sz_ = np.where(np.isfinite(sz_), sz_, np.nanmedian(sz_))
     rimW = o + np.outer(sx_ + 0.0003 * U_ * np.cos(sq), ex) + np.outer(sy_ + 0.0003 * U_ * np.sin(sq), ey) + np.outer(sz_ - 0.0003 * U_, n)
-    rimU0 = to_unit(rimW); thr = np.arccos(np.clip(rimU0[:, 2] / np.linalg.norm(rimU0, axis=1), -1, 1)); azr = np.arctan2(rimU0[:, 1], rimU0[:, 0])
+    rimU0 = to_unit(rimW); rimU0 = rimU0 / np.linalg.norm(rimU0, axis=1, keepdims=True) * (R_HUG - 0.004); thr = np.arccos(np.clip(rimU0[:, 2] / np.linalg.norm(rimU0, axis=1), -1, 1)); azr = np.arctan2(rimU0[:, 1], rimU0[:, 0])
     rows = [rimU0]
-    for dth, rr_ in ((4, R_LINING + 0.006), (20, R_LINING), (60, R_LINING)):
+    for dth, rr_ in ((4, R_HUG - 0.008), (20, R_LINING - 0.006), (60, R_LINING)):
         th_ = thr + np.radians(dth); rows.append(rr_ * np.c_[np.sin(th_) * np.cos(azr), np.sin(th_) * np.sin(azr), np.cos(th_)])
     tree = cKDTree(np.c_[np.cos(rim_phi), np.sin(rim_phi)]); _, nb = tree.query(np.c_[np.cos(sq), np.sin(sq)], k=3)
     c0 = np.minimum(rim_col[nb].mean(1) / 255, skin_c / 255); deep = np.array([0.10, 0.05, 0.04]); sk0 = skin_c / 255
@@ -376,6 +383,7 @@ def lid_shell(radius, up, psi_max, span, lash_rgb, skin_rgb, crease_el=30, nu=22
     e = np.degrees(EL.ravel()); sk = skin_rgb / 255; la = lash_rgb / 255
     if up > 0:
         lw = np.clip((lash_w * 1.1 - e) / (lash_w * 0.25), 0, 1)                          # the painted lash band, carried by the lid
+        lw = lw * np.clip((60 - np.abs(np.degrees(PS.ravel()))) / 25, 0, 1)                # ...across the top only: down the sides it would read as a dark crescent
         shade = 1 - 0.10 * np.clip((e - lash_w) / 30, 0, 1) - 0.12 * np.clip(1 - np.abs(e - crease_el) / 6, 0, 1)   # crease + shade
         pink = np.clip(1 - (e - lash_w) / 10, 0, 1) * 0.06                                # a little warmer next to the lashes
     else:
@@ -439,6 +447,26 @@ for side in ('L', 'R'):
     print(f'   rim top {S["top"]:.0f}, white top {S["white_el"]:.0f}, lash band {lash_w:.0f} deg')
     print(f'eye {side}: blink turns the upper lid {blink:.0f} deg (open edge {up_open:.0f} deg up, closed {-up_closed:.0f} deg down), lower lid rests at {-lo_open:.0f} deg down')
 
+# ---- skin round the rim: the eye's painted outline and white that stay outside the cut would show as a dark crescent or a
+# pale ring once the rim hugs the eyeball, so texels there that are dark or white become the skin colour nearby ----
+out = img.copy(); lifted = 0
+for uvt, rt, sk in PAINT:
+    for tri, rr in zip(uvt * [TW, TH], rt):
+        x0, y0 = np.floor(tri.min(0)).astype(int); x1, y1 = np.ceil(tri.max(0)).astype(int)
+        xs_, ys_ = np.meshgrid(np.arange(max(x0, 0), min(x1, TW - 1) + 1), np.arange(max(y0, 0), min(y1, TH - 1) + 1)); q_ = np.c_[xs_.ravel() + 0.5, ys_.ravel() + 0.5]
+        A_ = np.c_[tri[1] - tri[0], tri[2] - tri[0]]
+        if abs(np.linalg.det(A_)) < 1e-9: continue
+        bc = np.linalg.solve(A_, (q_ - tri[0]).T).T; l0 = 1 - bc.sum(1); ins = (bc >= -0.02).all(1) & (l0 >= -0.02)
+        if not ins.any(): continue
+        px, py = xs_.ravel()[ins], ys_.ravel()[ins]; rho_t = l0[ins] * rr[0] + bc[ins, 0] * rr[1] + bc[ins, 1] * rr[2]
+        w = np.clip((1.3 - rho_t) / 0.15, 0, 1); w = w * w * (3 - 2 * w)
+        cc = img[py, px]; lm = cc.mean(1); off = np.clip((125 - lm) / 50, 0, 1) + np.clip((cc.min(1) - 165) / 25, 0, 1) * np.clip((70 - (cc.max(1) - cc.min(1))) / 20, 0, 1)
+        a_ = np.clip(w * off, 0, 1)[:, None]; new = cc * (1 - a_) + sk[None] * a_
+        out[py, px] = np.minimum(out[py, px], new) if False else new; lifted += int((a_ > 0.05).sum())
+print('texels round the rims repainted to skin:', lifted)
+buf_ = io.BytesIO(); Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).save(buf_, 'PNG'); raw_ = buf_.getvalue()
+BIN += b'\0' * ((-len(BIN)) % 4); g['bufferViews'].append({'buffer': 0, 'byteOffset': len(BIN), 'byteLength': len(raw_)}); BIN += raw_
+im['bufferView'] = len(g['bufferViews']) - 1; im['mimeType'] = 'image/png'
 # ---- write the body back (carved vertices, kept morph targets) ----
 prim['attributes'] = {
     'POSITION': add(P.astype(np.float32), 5126, 'VEC3', 34962, True), 'NORMAL': add(Nn.astype(np.float32), 5126, 'VEC3', 34962),

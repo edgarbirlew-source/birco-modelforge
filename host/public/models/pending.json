@@ -328,7 +328,7 @@
    "short": "Milo v5 (real eyes)",
    "date": "2026-12-17",
    "glb": "data/milo_v5_eyes.glb",
-   "sha256": "d26dbe2f4172ee7b54a59741496aca6cd221571c73d463cfb7bef7397ef9e244",
+   "sha256": "3fe9df60c4a62f0d01cca3931ac2506cab32f74e7d0bbf0423a9944f04e52d9b",
    "thumb": "img/milo_v5_eyes.jpg",
    "photos": [
     "img/milo_v5_eyes.jpg",
@@ -339,7 +339,7 @@
     "img/milo_v5_eyes_closeups.jpg"
    ],
    "closet": "closet/milo_v5_arms.closet.json",
-   "summary": "Candidate (waiting for three-AI review). milo_v5_arms with real eyes, at Edgar's Dec 17 request (\"add eyeballs and it will fix the eye looking issues where they pull and stretch\"): the painted eyes are carved out and replaced by round textured eyeballs that turn, so looking around no longer stretches the face paint. Upper and lower lids squint; blink is off for now (a fully closed lid still reads as a flat disc). Passes pose_check.py 28 of 28. milo_v5_face stays the approved Milo.",
+   "summary": "Candidate (waiting for three-AI review round 2; round 1 Claude 5, Gemini 6, OpenAI 9 flagged dark gaps and a pale ring round the eyes, now fixed). milo_v5_arms with real eyes, at Edgar's Dec 17 request (\"add eyeballs and it will fix the eye looking issues where they pull and stretch\"): the painted eyes are carved out and replaced by round textured eyeballs that turn, so looking around no longer stretches the face paint. Upper and lower lids squint; blink is off for now (a fully closed lid still reads as a flat disc). Passes pose_check.py 28 of 28. milo_v5_face stays the approved Milo.",
    "source": "ModelForge, CPU only, no paid tools: tools/lifeucate/milo/run.sh (milo_v5_arms steps, then eyeballs.py step 11d: carved eye openings, eyeballs, lids, socket linings).",
    "kind": "character",
    "category": "people",
