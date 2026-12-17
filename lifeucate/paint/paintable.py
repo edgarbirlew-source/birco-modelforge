@@ -6,7 +6,7 @@ with its own flat-colour material named for the part, so ModelForge's tap-a-part
 (host/public/mf-parts.js) can recolour it. Colours come from the Lifeucate logo. The few
 emblems (coin, clock, wrench sign) carry a small drawn texture; everything else is flat.
 
-    python3 paintable.py <out_dir> [bakery house bank townhall supply] [--debug]
+    python3 paintable.py <out_dir> [bakery house bank townhall supply] [--debug] [--v4]
 """
 import json
 import os
@@ -141,6 +141,31 @@ PALETTES = {
 }
 
 
+# v4 (Edgar, 2026-12-17): same parts and colours as v3, plus surface detail that survives painting.
+# 'tex' names a tiling normal + occlusion map from texmaps.py; painting only swaps the base colour,
+# so the brick, stone, shingle or board pattern stays under any colour he picks.
+V4_TEX = {
+    'bakery': dict(walls='stucco', pilasters='brick', cornice='stone', roof='ribs', pavement='paving'),
+    'house': dict(walls='siding', roof='shingle', porch_deck='planks', steps='planks', chimney='brick',
+                  foundation='stone', walk='paving'),
+    'bank': dict(walls='stone', base='stone', steps='stone', columns='stucco', pavement='paving'),
+    'townhall': dict(walls='brick', chimney='brick', base='stone', steps='stone', roof='shingle', pavement='paving',
+                     tower='stucco'),
+    'supply': dict(storefront='brick', shed='siding', roof='ribs', rollup_door='ribs', pavement='paving',
+                   lumber='planks', bench='planks', pallet='planks', walls='brick'),
+}
+
+
+def v4_palette(key):
+    pal = {k: dict(v) for k, v in PALETTES[key].items()}
+    for part, kind in V4_TEX[key].items():
+        pal[part]['tex'] = kind
+    if key == 'townhall':
+        pal['pediment_trim'] = C(BLUE)  # the portico roof reads as roof, like the bank's
+        pal['fascia'] = C(NAVY)         # eave and rake boards, and the tower's base band
+    return pal
+
+
 def debug_palette(parts):
     rng = np.random.default_rng(3)
     return {p: C('#%02x%02x%02x' % tuple(rng.integers(30, 255, 3))) for p in parts}
@@ -167,14 +192,17 @@ def build(key):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     debug = '--debug' in sys.argv
+    v4 = '--v4' in sys.argv
+    forge.Painter.V4 = v4
+    ver = 'v4' if v4 else 'v3'
     out = args[0] if args else 'dist/paint'
     keys = args[1:] or ['bakery', 'house', 'bank', 'townhall', 'supply']
     os.makedirs(out, exist_ok=True)
     for key in keys:
         p, name = build(key)
         parts = sorted({e[0] for e in p.log})
-        pal = debug_palette(parts) if debug else PALETTES[key]
-        info = write_glb_painted(os.path.join(out, name + '_v3.glb'), p, pal, name + '_v3',
+        pal = debug_palette(parts) if debug else (v4_palette(key) if v4 else PALETTES[key])
+        info = write_glb_painted(os.path.join(out, name + '_' + ver + '.glb'), p, pal, name + '_' + ver,
                                  extras={'source': 'lifeucate/paint/paintable.py', 'paintable_parts': parts})
         print(key, json.dumps(info))
 

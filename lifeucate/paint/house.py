@@ -344,6 +344,16 @@ def roof_plane(p, pts, view):
     p.set_part('eaves' if keep == 'roof' else keep)
     p.emit('paint', q - n * 0.08, np.repeat(-n[None], len(q), 0), tri, 'trim')
     p.set_part(keep)
+    if getattr(p, 'v4', False):  # v4: close the open edges between the top and the underside
+        c = q.mean(0)
+        for i in range(len(q)):
+            a, b = q[i], q[(i + 1) % len(q)]
+            e = np.cross(b - a, n)
+            e = e / np.linalg.norm(e)
+            if np.dot(e, (a + b) / 2 - c) < 0:
+                e = -e
+            band = np.array([a, b, b - n * 0.08, a - n * 0.08])
+            p.emit('paint', band, np.repeat(e[None], 4, 0), np.array([[0, 1, 2], [0, 2, 3]]), 'trim')
 
 
 def rail(p, a, b, y0, y1):
