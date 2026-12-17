@@ -80,6 +80,11 @@
        "lib": "milo_v5_eyes",
        "made_by": "tools/lifeucate/milo/eyeballs.py (run.sh step 11d)",
        "review": "Preview, not passed review"
+      },
+      {
+       "lib": "milo_v5_speech",
+       "made_by": "tools/lifeucate/speech/visemes.py (run.sh step 11e) on milo_v5_face",
+       "review": "Passed the three-AI review, round 2"
       }
      ]
     },
