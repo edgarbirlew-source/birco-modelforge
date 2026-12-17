@@ -55,7 +55,7 @@ def top4w(D_):
 # The shirt's armhole edge gets part of the arm's motion (SH_EDGE_ARM at the bottom of the armhole, shoulder bone on the strap),
 # the middle of the front and back and everything low on the shirt keeps the chest, and the shirt in between is solved smooth,
 # so the cloth stretches evenly up the side of the chest instead of creasing at one row.
-SH_EDGE_ARM = float(os.environ.get('SH_EDGE_ARM', '0.7'))
+SH_EDGE_ARM = float(os.environ.get('SH_EDGE_ARM', '0.5'))
 nbj = len(J); ks = {sd: jn.index('shoulder.' + sd) for sd in 'LR'}; ku = {sd: jn.index('upperarm.' + sd) for sd in 'LR'}; kc0 = jn.index('chest')
 tmesh = [m for m in g['meshes'] if m['name'] == 'top'][0]; tpr = tmesh['primitives']
 shell = tpr[0]; sa = shell['attributes']
@@ -162,7 +162,7 @@ for k in range(nb):
 Wn = np.clip(Wn, 0, None)
 # a soft hand-over, not a hard line: skin near the shirt takes the shirt's motion, fading to the solved field over SH_BLEND
 # (a hard glued / free border made saw-tooth spikes along the armhole once the cloth moved)
-B0, B1 = float(os.environ.get('SH_BLEND0', '0.03')) * S, float(os.environ.get('SH_BLEND1', '0.15')) * S
+B0, B1 = float(os.environ.get('SH_BLEND0', '0.0')) * S, float(os.environ.get('SH_BLEND1', '0.15')) * S
 al = 1 - np.clip((dk[:, 0] - B0) / (B1 - B0), 0, 1); al = al * al * (3 - 2 * al); al[~(free | glue)] = 0
 shirtW = (TWd[kk] * wk[:, :, None]).sum(1)
 Wn = al[:, None] * shirtW + (1 - al[:, None]) * Wn

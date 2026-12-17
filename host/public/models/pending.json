@@ -1624,7 +1624,7 @@
    "title": "Lifeucate / Milo v5 final PREVIEW (review pending): blink, broad shoulders with arms up, real eyes, clean tank top, speech shapes",
    "date": "2026-12-17",
    "glb": "data/milo_v5_final.glb",
-   "sha256": "cdbd81321c3d695596c2add20a15978a894f81eecadd9f08bf3e38111c5bbc62",
+   "sha256": "da6c6a5ae445ba96fe26c92ba5859b5746f013b7c561c89882d0eced9216b4ce",
    "thumb": "img/milo_v5_final.jpg",
    "photos": [
     "img/milo_v5_final.jpg",
@@ -1680,7 +1680,7 @@
      "Climb"
     ]
    },
-   "tri_waiver": "Edgar chose this v5 look (Rodin build) on Dec 16; 98,013 triangles: milo_v5_arms plus real eyes (eyeballs, lids, sockets), minus 1,600 skin scraps hidden under the shirt, under the 100k LOD0 rule (R8). A 60k game copy is still to do.",
+   "tri_waiver": "Edgar chose this v5 look (Rodin build) on Dec 16; 99,585 triangles: milo_v5_arms plus real eyes (eyeballs, lids, sockets), minus 1,600 skin scraps hidden under the shirt, under the 100k LOD0 rule (R8). A 60k game copy is still to do.",
    "closet": "closet/milo_v5_rigged.closet.json"
   },
   {
