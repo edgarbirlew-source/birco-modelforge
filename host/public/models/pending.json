@@ -1576,7 +1576,7 @@
     "img/milo_v5_speech_closeups.jpg"
    ],
    "closet": "closet/milo_v5_rigged.closet.json",
-   "summary": "Candidate (waiting for three-AI review round 2; round 1 was Claude 6, Gemini 10, OpenAI 10: cheek crease on jaw open, shards in the part-open mouth, m/b/p too faint, oo W-shaped, all fixed in this file). The approved milo_v5_face with speech mouth shapes added (Edgar, Dec 17, 'All of them' on the five additions): funnel, pucker, stretch, press and lower-lip roll, plus the 15 standard speech shapes (visemes) baked in as viseme_sil..viseme_U. In the Workbench Say box the typed words drive the mouth, jaw and brows in time with the voice, a sound file, or no sound (Mouth only). Nothing else changed: same rest shape, 98,885 triangles. milo_v5_face stays the approved Milo.",
+   "summary": "Milo v5 with speech mouth shapes, passed the three-AI review (round 2, Dec 17): the approved milo_v5_face with funnel, pucker, stretch, press and lower-lip roll added, plus the 15 standard speech shapes (visemes) baked in as viseme_sil..viseme_U (Edgar, Dec 17, 'All of them' on the five additions). In the Workbench Say box the typed words drive the mouth, jaw and brows in time with the voice, a sound file, or no sound (Mouth only). Same rest shape, 98,885 triangles, no blink (Edgar's choice). Round 1 fixes: no cheek crease on jaw open, clean part-open mouth, real m/b/p lip press, round oo.",
    "source": "ModelForge, CPU only, no paid tools: milo_v5_face + tools/lifeucate/speech/visemes.py (speech shapes, shared by every Lifeucate character).",
    "kind": "character",
    "category": "people",
