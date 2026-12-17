@@ -23,6 +23,10 @@ class Loft:
             if 'nose' in r and r['nose'][0] > 0:
                 amp, sg = r['nose']; z = z + amp * np.exp(-((x - r['cx']) / sg) ** 2) * np.clip(st, 0, 1) ** 1.5
             P[i, :, 0] = x; P[i, :, 1] = r['y']; P[i, :, 2] = z; s.ring_c[i] = (r['cx'], r['cz']); s.ring_rot[i] = rot
+        for dn in s.d.get('dents', []):     # [axis 0/2, side +-1, cy, cw, ry, rw, depth]: a dish pressed into one face (ear bowl)
+            ax, sd, cy, cw, ry, rw, dep = dn; ow = 2 if ax == 0 else 0; cen = np.array([r['cx'] if ax == 0 else r['cz'] for r in s.rings])[:, None]
+            on = (np.sign(P[..., ax] - cen) == sd); g = np.exp(-((P[..., 1] - cy) / ry) ** 2 - ((P[..., ow] - cw) / rw) ** 2) * on
+            P[..., ax] -= sd * dep * g
         s.P = P; return P
     def finish(s):
         P = s.P; R, N1, _ = P.shape; s.R, s.N1 = R, N1
@@ -226,6 +230,13 @@ def overlap(c):
     a = U[c.T]; ar = np.abs((a[:, 1, 0] - a[:, 0, 0]) * (a[:, 2, 1] - a[:, 0, 1]) - (a[:, 1, 1] - a[:, 0, 1]) * (a[:, 2, 0] - a[:, 0, 0])).sum() / 2 * sc * sc
     return ar / max(float(m.sum()), 1.0)
 def make_charts(part, dens):
+    cs = _make_charts(part, dens)
+    if getattr(part, 'post_P', None) is not None:      # displaced after UV cutting: move the vertices, keep the UVs, refresh every chart's views
+        part.P[...] = part.post_P; part.normals(); part.post_P = None
+        for c in cs: c.P = part.P[c.i0:c.i1 + 1, c.k0:c.k1 + 1]; c.Nrm = part.Nrm[c.i0:c.i1 + 1, c.k0:c.k1 + 1]
+    return cs
+
+def _make_charts(part, dens):
     """cut the part into the fewest row bands whose LSCM flattening keeps stretch and texel density inside the limits"""
     Tall = part.tris(); R = part.R; charts = []; i0 = 0
     def ok(c):
@@ -303,7 +314,7 @@ def hair_cap(d, skull_rings):
         top = (y >= y_top - 0.25)
         oa2 = np.where(top, oa, (xr - xl) / 2); ocx2 = np.where(top, ocx, (xr + xl) / 2); ob2 = np.where(top, ob, (zf - zb) / 2); ocz2 = np.where(top, ocz, (zf + zb) / 2)
         ox = ocx2 + oa2 * ct; oz = ocz2 + ob2 * st; sx = scx + sa * ct; sz = scz + sb * st
-        tau = sm(s_ / 0.09) if j > 0 else 0.0
+        tau = sm(s_ / d.get('rim_ramp', 0.09)) if j > 0 else 0.0     # a longer ramp rounds the lower edge in onto the head (no helmet rim)
         tau = np.maximum(tau, 0.06 + 0.62 * front_c) if j > 0 else tau
         # hair locks: gentle outward waves in the outer surface
         wob = 0.32 * np.sin(7 * t + 9 * s_) * np.sin(3 * t + 2.0 + 4 * s_) * sm(s_ / 0.35) * (1 - sm((s_ - 0.9) / 0.1))
@@ -313,7 +324,10 @@ def hair_cap(d, skull_rings):
     if d.get('curl_bump'):     # tight curls: round lumps pushed out of the hair surface (3D cellular noise, so the shell stays closed and seamless)
         cell, amp = d['curl_bump']; f1, _, _ = cells3(P, cell); lump = np.clip(1 - f1 / 0.62, 0, 1) ** 0.7
         c = np.stack([L_c for L_c in P[:, :-1, :].mean(axis=1)], 0); rad = P - c[:, None, :]; rad[..., 1] *= 0.35; rad /= np.maximum(np.linalg.norm(rad, axis=2, keepdims=True), 1e-9)
-        jj = np.arange(n_rows); fade = (np.clip((jj - 1) / 2.0, 0, 1) * np.clip((n_rows - 1 - jj) / 3.0, 0, 1))[:, None]; P = P + rad * (amp * lump * fade)[..., None]; P[:, -1] = P[:, 0]
+        jj = np.arange(n_rows); fade = (np.clip((jj - 1) / 2.0, 0, 1) * np.clip((n_rows - 1 - jj) / 3.0, 0, 1))[:, None]; Pb = P + rad * (amp * lump * fade)[..., None]; Pb[:, -1] = Pb[:, 0]
+        if d.get('bump_after_uv'):     # UVs are cut on the smooth shell, then the curls are pushed out (small lumps would shatter the charts)
+            L = Loft(dict(d, rings=None)); L.P = P; L.ring_c = P[:, :-1, [0, 2]].mean(axis=1); L.ring_rot = np.zeros(n_rows); L.finish(); L.post_P = Pb; return L
+        P = Pb
     L = Loft(dict(d, rings=None)); L.P = P; L.ring_c = P[:, :-1, [0, 2]].mean(axis=1); L.ring_rot = np.zeros(n_rows); return L.finish()
 
 def cells3(P, size, seed=0.0):
@@ -346,6 +360,12 @@ def sweep(d):
         P[i] = C[i] + path[i, 3] * np.cos(t)[:, None] * bx + path[i, 4] * np.sin(t)[:, None] * by
     L = SweepLoft(dict(d, rings=None)); L.P = P; L.centre = C; L.ring_c = C[:, [0, 2]]; L.ring_rot = np.zeros(n); return L.finish()
 
+def grid_part(d):
+    """kind 'grid': explicit rows of closed rings, d['grid'] = [row][k] = [x, y, z] (ring not repeated), d['centre'] = [row] = [x, y, z].
+    For pieces that must follow a surface exactly (broad shoulder straps laid on the body)."""
+    G = np.array(d['grid'], float); P = np.concatenate([G, G[:, :1]], axis=1); C = np.array(d['centre'], float)
+    L = SweepLoft(dict(d, rings=None, N=G.shape[1])); L.P = P; L.centre = C; L.ring_c = C[:, [0, 2]]; L.ring_rot = np.zeros(len(P)); return L.finish()
+
 def _ring_pt(rings, y, t, e, off):
     cx, cz, a, b = interp_rows(rings, y); ex = 2.0 / e
     ct = np.sign(np.cos(t)) * np.abs(np.cos(t)) ** ex; st = np.sign(np.sin(t)) * np.abs(np.sin(t)) ** ex
@@ -354,9 +374,17 @@ def _ring_pt(rings, y, t, e, off):
 def shell(d, base):
     """kind 'shell': a garment over the base part's rings, offset outward, from y0 up to a top edge that varies around the body (top = [[psi_deg, y], ...], psi 0 = front, 180 = back).
     Both edges tuck back onto the body, so the garment has a rolled rim and no open edge to look into."""
-    N = d['N']; rows = d['rows']; off = d['offset']; e = base.get('e', 2.0); rings = base['rings']; y0 = d['y0']
+    N = d['N']; rows = d['rows']; off = d['offset']; e = base.get('e', 2.0); rings = base['rings']
     t = np.linspace(0, 2 * np.pi, N + 1) + PHASE; psi = np.degrees(np.abs(((t - np.pi / 2 + np.pi) % (2 * np.pi)) - np.pi)); tp = np.array(d['top'], float)
-    ytop = np.interp(psi, tp[:, 0], tp[:, 1]); R = rows + 4; P = np.zeros((R, N + 1, 3)); tuck = d.get('tuck', 0.08)
+    ytop = np.interp(psi, tp[:, 0], tp[:, 1])
+    if 'bottom' in d: bp = np.array(d['bottom'], float); y0 = np.interp(psi, bp[:, 0], bp[:, 1])     # a lower edge that also varies around the body
+    else: y0 = d['y0']
+    if d.get('no_tuck'):     # 'band' use: a piece of the body itself (no garment rim), e.g. the skin that shows above a top's neckline
+        R = rows; P = np.zeros((R, N + 1, 3)); sp_ = d.get('spacing', 1.0)
+        for j in range(R):
+            s_ = (j / (R - 1)) ** sp_; y = y0 + (ytop - y0) * s_; x, z = _ring_pt(rings, y, t, e, off); P[j, :, 0] = x; P[j, :, 1] = y; P[j, :, 2] = z
+        L = Loft(dict(d, rings=None)); L.P = P; L.ring_c = P[:, :-1, [0, 2]].mean(axis=1); L.ring_rot = np.zeros(R); return L.finish()
+    R = rows + 4; P = np.zeros((R, N + 1, 3)); tuck = d.get('tuck', 0.08)
     for j in range(R):
         if j == 0: y, o = y0 - 0.35, tuck
         elif j == R - 1: y, o = ytop + 0.3, tuck
@@ -372,8 +400,9 @@ def build(spec):
         k = p.get('kind')
         if k in ('hair_cap', 'shell'): continue
         if k == 'sweep': out.append(sweep(p)); continue
+        if k == 'grid': out.append(grid_part(p)); continue
         L = Loft(p); L.grid(); L.finish(); out.append(L)
     for p in spec['parts']:
         if p.get('kind') == 'hair_cap': out.append(hair_cap(p, parts[p['skull_part']]['rings']))
-        if p.get('kind') == 'shell': out.append(shell(p, parts[p['base_part']]))
+        if p.get('kind') == 'shell': out.append(shell(p, p['base'] if 'base' in p else parts[p['base_part']]))
     return out

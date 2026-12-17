@@ -277,6 +277,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('glb'); ap.add_argument('spec'); ap.add_argument('out'); ap.add_argument('--sheet', default=os.path.join(ROOT, 'lifeucate', 'modelsheets', 'milo')); ap.add_argument('--no-gl', action='store_true'); a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True); spec = json.load(open(a.spec)); J, parts, img = load_glb(a.glb)
     global HCM, CLOSEUPS; HCM = float(spec.get('height_cm', 125.0))
+    LIMITS.update({k: v for k, v in spec.get('gate_limits', {}).items() if k in ('tri_budget',)})   # a grown-up hero may spend more triangles; every other limit stays fixed
     if spec.get('gate_closeups'): CLOSEUPS = [tuple(c) for c in spec['gate_closeups']]
     atlas = np.array(Image.open(__import__('io').BytesIO(img)).convert('RGB')); size = (atlas.shape[1], atlas.shape[0])
     check_structure(J, parts, img, a.glb); check_uv(parts, size, spec); check_tear(parts, atlas, size); check_seams(parts, atlas, size)
