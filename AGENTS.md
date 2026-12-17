@@ -59,3 +59,14 @@
 - Deploy path (AGENTS.md): branch, PR, CI `publish-check` green, merge, then confirm the Railway deploy succeeded and `/healthz` returns 200.
 - Env var names: MODELFORGE_SITE_PASSWORD, MF_UPLOAD_DIR, MF_PUBLIC_URL, MF_SPEND_CAP_USD, ANTHROPIC_API_KEY, OPENAI_API_KEY, GEMINI_API_KEY, REPLICATE_API_TOKEN, MF_GITHUB_TOKEN, PORT.
 - AI agents: after pushing, check Railway deploy status via CLI/API or GitHub commit checks; never invent deployment settings not listed here.
+
+## HashMemory
+Every agent with the HashMemory IQ connector (tools: recall, remember, stats) uses it on every task:
+1. Before anything else, call recall with key phrases only: nouns, verbs, file names, function names, and the project name.
+2. Work from the slice recall returns, the last 2 exchanges, and Edgar's new message. Open a file only if the slice names it. If recall finds nothing, read only that project's AGENTS.md and STATUS.md. Never scan whole repos or old history.
+3. Do the work.
+4. When the task or decision is finished, call remember once. One short fact with exact file names, function names and numbers, tagged with a kind (decision, fix, rule, issue, handoff or result) and the project name. Write "failed", "rejected" or "never" instead of "did not".
+5. When relying on memory, cite the episode id (for example #12).
+6. Never store secrets, keys, tokens, passwords, raw tool output or whole files.
+7. If the connector is down, retry once. Then work from AGENTS.md and STATUS.md, say "GATEWAY DOWN", and continue.
+8. Proof of setup: each project head's first task after reading this section is to call recall with its project name, call remember with "<project>: HashMemory IQ connected, rule active" (kind handoff), and report the returned episode id to Edgar. A head with no recall or remember tools reports "NO CONNECTOR" and stops. This is not a recurring task.
