@@ -1,6 +1,10 @@
 {
- "sha256": "5228cdb5f27e1df9a6a3c6cdd37f8a276152a7280ef625dba3efdf46bbb650aa",
+ "sha256": "54550bfefdc1288cb0debf8ddcf4bc3eded18508e29744b5da1e604b0cfb5a84",
  "files": [
+  {
+   "file": "detail_run.render.jpg",
+   "label": "Run move, mid stride (rig check: face, shoulders, elbows)"
+  },
   {
    "file": "detail_face_front.render.jpg",
    "label": "face, front, close"
@@ -8,6 +12,10 @@
   {
    "file": "detail_face_three_quarter.render.jpg",
    "label": "face, three-quarter, close"
+  },
+  {
+   "file": "detail_hairline_close.render.jpg",
+   "label": "forehead and hairline, close (clump removed)"
   },
   {
    "file": "detail_head_back.render.jpg",
@@ -20,10 +28,6 @@
   {
    "file": "detail_feet.render.jpg",
    "label": "bare feet"
-  },
-  {
-   "file": "detail_run.render.jpg",
-   "label": "Run move, mid stride (rig check: face, shoulders, elbows)"
   }
  ]
 }
