@@ -202,7 +202,7 @@ for side, s in (('L', 1), ('R', -1)):
 
 # ---- mouth: jaw opens the painted line (upper lip stays, everything below drops); corners move for smile/frown ----
 info['mouth'] = dict(y=float(mouth[1]), half_width=mw)
-yl = mouth_y(np.clip(x, MLX[0], MLX[-1])); t = 0.003 * S
+yl = mouth_y(np.clip(x, MLX[0], MLX[-1])); t = tline = 0.003 * S
 chin = mouth[1] - 0.085 * S
 reg = (np.abs(x) < 1.7 * mw) & (y > chin) & (y < yl + t) & (z > mouth[2] - 0.11 * S) & (Nn[:, 1] < 0.9)
 lat = np.clip(1 - (x / (1.7 * mw)) ** 2, 0, 1)
@@ -223,8 +223,11 @@ for side, s in (('Left', 1), ('Right', -1)):
     br = component(bb, [P[bb][np.argmin(np.hypot(P[bb][:, 0] - cx, P[bb][:, 1] - (cy + 1.9 * b)))]]) if bb.any() else bb
     if not br.any(): continue
     q = P[br]; bx0, bx1 = q[:, 0].min(), q[:, 0].max(); byc = q[:, 1].mean()
-    tree = cKDTree(q); dd = tree.query(P, distance_upper_bound=0.02 * S)[0]
-    w = np.where(front & np.isfinite(dd) & (y < q[:, 1].max() + 0.006 * S), np.clip(1 - dd / (0.02 * S), 0, 1) ** 1.5, 0)
+    # the brow and the paint just round it move as one piece (no smeared streaks); the skin beyond stretches over a wide, soft band
+    core, band = 0.004 * S, 0.028 * S
+    tree = cKDTree(q); dd = tree.query(P, distance_upper_bound=core + band)[0]
+    ww = np.clip(1 - (dd - core) / band, 0, 1); ww = ww * ww * (3 - 2 * ww)
+    w = np.where(front & np.isfinite(dd) & (y < q[:, 1].max() + 0.008 * S) & ~(dark & (dd > core) & ((y > q[:, 1].max() + 0.003 * S) | (x < bx0 - core) | (x > bx1 + core))), ww, 0)   # hair at the hairline and temples stays put
     t = np.clip((x - bx0) / max(bx1 - bx0, 1e-6), 0, 1); inner = (1 - t) if s > 0 else t   # 1 at the nose end
     up = 0.016 * S
     delta('browInnerUp')[:, 1] += up * w * inner ** 1.5
@@ -312,6 +315,44 @@ for side, nm in (('L', 'Left'), ('R', 'Right')):
     lid_targets['eyeBlink' + nm] = full; lid_targets['eyeSquint' + nm] = full * 0.35
 # body-space -> the lids are skinned to the head bone only, in the same skin as the body
 
+# ---- mouth: the mouth is painted on (no opening or inside), so jawOpen also slides out a separate mouth piece: a dark opening with a
+# lip-red rim and a hint of tongue, lying just over the painted line and the skin that the jaw stretches below it. At rest it is
+# folded up behind the upper lip (inside the face). FACE_MOUTH=0 leaves it out. ----
+MOUTH = os.environ.get('FACE_MOUTH', '1') != '0'
+MU, MT = 30, 8
+um = np.sin(np.linspace(-1.47, 1.47, MU)); tm = np.linspace(0, 1, MT); UM, TM = np.meshgrid(um, tm); UM, TM = UM.ravel(), TM.ravel()
+MXg = mw * 1.0 * UM; latg = np.clip(1 - (MXg / (1.7 * mw)) ** 2, 0, 1); hwm = np.sqrt(np.clip(1 - UM ** 2, 0, 1))
+t = tline; ytopm = mouth_y(MXg) + 0.25 * t
+mreg = front & (np.abs(x) < 1.3 * mw) & (np.abs(y - mouth[1]) < 0.03 * S) & (z > mouth[2] - 0.04 * S); mtree = cKDTree(P[mreg][:, :2]); mz = P[mreg][:, 2]
+def mzs(xx, yy, r=0.003 * S):
+    out = np.full(len(xx), mouth[2])
+    for i, nb in enumerate(mtree.query_ball_point(np.c_[xx, yy], r)):
+        if nb: out[i] = mz[nb].max()
+    return out
+zline = mzs(MXg, mouth_y(MXg))
+hopen = (A * latg + 0.5 * t) * hwm ** 0.7   # opening height: widest in the middle, closing to the corners
+Yo = ytopm - hopen * TM; Zo = zline + 0.0013 * S - 0.12 * A * latg * TM * hwm ** 0.7
+Yr = ytopm - 0.0006 * S * TM - 0.0002 * S; Zr_m = zline - 0.002 * S - 0.002 * S * TM   # folded: a thin strip behind the upper lip
+lipc = np.median(C[mreg & (np.abs(y - mouth_y(np.clip(x, MLX[0], MLX[-1]))) < 0.4 * t) & (np.abs(x) < 0.6 * mw)], axis=0) / 255 if MOUTH else np.array([0.6, 0.25, 0.2])
+inner = np.array([0.20, 0.06, 0.06]); tongue = np.array([0.52, 0.2, 0.21])
+rim = np.clip(1 - np.minimum(TM, 1 - TM) / 0.16, 0, 1) * 0.9 + 0.1 * (1 - hwm)
+tg = np.clip((TM - 0.55) / 0.25, 0, 1) * np.clip((0.95 - TM) / 0.1, 0, 1) * np.clip((hwm - 0.4) / 0.3, 0, 1)
+mcol = inner * (1 - tg)[:, None] + tongue * tg[:, None]; mcol = mcol * (1 - rim)[:, None] + lipc * rim[:, None]
+mcol = np.clip(mcol, 0, 1) ** 2.2
+MP = np.c_[MXg, Yr, Zr_m]; MO = np.c_[MXg, Yo, Zo]
+qm = np.arange(MT * MU).reshape(MT, MU); MF = []
+for i in range(MT - 1):
+    for j in range(MU - 1):
+        v0, v1, v2, v3 = qm[i, j], qm[i, j + 1], qm[i + 1, j], qm[i + 1, j + 1]; MF += [[v0, v2, v1], [v1, v2, v3]]
+MF = np.array(MF); MN = np.tile([0, 0, 1.0], (len(MP), 1))
+# the mouth piece follows the corners when he smiles or frowns (the same corner moves as the face, sampled where the open piece lies)
+mouth_targets = {'jawOpen': MO - MP}
+for side, s_ in (('Left', 1), ('Right', -1)):
+    corner = np.array([s_ * mw, float(mouth_y(s_ * mw))]); dist = np.hypot(MO[:, 0] - corner[0], (MO[:, 1] - corner[1]) * 1.2); R0 = 0.034 * S
+    wm = np.where(dist < R0, (1 - dist / R0) ** 2, 0)
+    for nm, dx, dy in (('mouthSmile', 0.004 * S * s_, 0.009 * S), ('mouthFrown', 0.0015 * S * s_, -0.015 * S)):
+        mouth_targets[nm + side] = np.c_[dx * wm, dy * wm, np.zeros(len(wm))]
+
 # ---- write the body mesh back with its morph targets ----
 LIDS = os.environ.get('FACE_LIDS', '0') == '1'   # default no eyelids (Edgar 2026-12-17: ship without blink); FACE_LIDS=1 adds blink, wink, squint
 if not LIDS:
@@ -353,6 +394,21 @@ if LIDS:
     if par is None: g['scenes'][g.get('scene', 0)]['nodes'].append(li)
     else: g['nodes'][par]['children'].append(li)
     print('eyelids', nL, 'vertices', len(LT), 'triangles, skin colour', np.round(skin_rgb * 255).tolist())
+
+if MOUTH:
+    g['materials'].append({'name': 'mouth', 'pbrMetallicRoughness': {'baseColorFactor': [1, 1, 1, 1], 'metallicFactor': 0.0, 'roughnessFactor': 0.5}})
+    nM = len(MP)
+    mprim = {'attributes': {'POSITION': add(MP.astype(np.float32), 5126, 'VEC3', 34962, True), 'NORMAL': add(MN.astype(np.float32), 5126, 'VEC3', 34962),
+        'COLOR_0': add(mcol.astype(np.float32), 5126, 'VEC3', 34962), 'JOINTS_0': add(np.tile([hj, 0, 0, 0], (nM, 1)).astype(np.uint8), 5121, 'VEC4', 34962),
+        'WEIGHTS_0': add(np.tile([1.0, 0, 0, 0], (nM, 1)).astype(np.float32), 5126, 'VEC4', 34962)},
+        'indices': add(MF.ravel().astype(np.uint32), 5125, 'SCALAR', 34963), 'material': len(g['materials']) - 1,
+        'targets': [{'POSITION': add(mouth_targets[k].astype(np.float32), 5126, 'VEC3', 34962, True)} for k in sorted(mouth_targets)]}
+    g['meshes'].append({'name': 'mouth', 'primitives': [mprim], 'weights': [0.0] * len(mouth_targets), 'extras': {'targetNames': sorted(mouth_targets)}})
+    g['nodes'].append({'name': 'mouth', 'mesh': len(g['meshes']) - 1, 'skin': g['nodes'][bodyN]['skin'], 'extras': {'mf_face_part': 'mouth'}}); mi_ = len(g['nodes']) - 1
+    par = next((i for i, n_ in enumerate(g['nodes']) if bodyN in n_.get('children', [])), None)
+    if par is None: g['scenes'][g.get('scene', 0)]['nodes'].append(mi_)
+    else: g['nodes'][par]['children'].append(mi_)
+    print('mouth piece', nM, 'vertices', len(MF), 'triangles, lip colour', np.round(lipc * 255).tolist())
 
 # ---- eye anchor nodes for glasses (children of the head bone; the face panel finds them by name) ----
 Rinv = np.linalg.inv(Rhead)
