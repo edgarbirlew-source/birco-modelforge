@@ -38,6 +38,7 @@ jobs:
       - run: node bake-town.mjs /tmp/town-bake && node check-town.mjs /tmp/town-bake && node check-town.mjs dist/town --match /tmp/town-bake
         working-directory: lifeucate
       - run: npm install --no-save --no-package-lock eslint@9 && node tools/pages_script_check.mjs   # page scripts: no undeclared names (2026-11-23 Models page break)
+      - run: node tools/characters/lineage.mjs --check && node tests/characters_lineage_test.mjs   # character source records: every version links to a real library model and file, sheets and thumbnails present; part fingerprints say what changed
       - run: python tools/models_check.py   # AI 3D models on /models/ (Recon v5, CCC supercar): file hash, rig or car contract, no failed check
       - run: python tools/test_glb_quality_gate.py   # triangle budget guard + mesh quality gate: a noisy, holey, speckled 300k triangle character must fail (Workbench Curly Haired Girl defect, 2026-12-14)
       - uses: actions/setup-node@v4
@@ -62,7 +63,7 @@ jobs:
         working-directory: host
       - run: python3 -m pip install -q numpy pillow   # test-builds derives a material's maps (engine/materials/derive_pbr.py)
       - run: python3 tests/derive_pbr_test.py   # leather sheen, frosted-glass transmission, blotch flatten, clean preview sphere
-      - run: node --test host/test-character-worker-plan.mjs host/test-character-sheet.mjs host/test-elbow-audit.mjs
+      - run: node --test host/test-character-worker-plan.mjs host/test-character-sheet.mjs host/test-elbow-audit.mjs host/test-visemes.mjs   # visemes: speech mouth shapes table, timeline, fitting to a sound, the milo_v5_speech file
       - run: python3 tests/character_worker_archive_test.py
       - run: python3 tests/character_multiview_archive_test.py
       - run: node test-builds.mjs   # Uploads screen builds: instruction reading (word reader + Claude against a fake API), queue, builder inbox, result, retry, real-size scaling; category folders, material maps, auto-rig copy, Approve / Deny
@@ -81,7 +82,7 @@ jobs:
         working-directory: host
       - run: node test-fbx.mjs   # Download FBX: GLB -> FBX read back; bones, skin weights, face shapes, textures, clips; FBX surface vs glTF truth (no Blender)
         working-directory: host
-      - run: node --test test-corrections.mjs test-edit.mjs test-appearance.mjs test-issues.mjs test-sounds.mjs test-style-sheet.mjs test-release-review.mjs test-face-review.mjs test-animals.mjs test-model-candidates.mjs test-build-kits.mjs test-resend.mjs test-touchup.mjs test-voice.mjs test-character.mjs test-scans.mjs test-capture.mjs test-moderation.mjs test-upload-sets.mjs   # uploads grouped in named sets + content safety (flagged uploads, captures, requests and reviewer concerns removed for everyone, audit without material) + capture page privacy + orbit maths, phone scan import records + animal characters + voices: our engine + ElevenLabs behind one adapter, per-character voice and speed, cloning with consent, caps + build scene kits + animal library page + car sounds (Sounds page store + sound maker) + Edit with instructions + per-part looks (tap a part) + problem reports with screenshots: edits, checks, versions, rollback, geometry untouched by looks
+      - run: node --test test-corrections.mjs test-edit.mjs test-appearance.mjs test-issues.mjs test-sounds.mjs test-style-sheet.mjs test-release-review.mjs test-face-review.mjs test-animals.mjs test-model-candidates.mjs test-build-kits.mjs test-resend.mjs test-touchup.mjs test-voice.mjs test-character.mjs test-scans.mjs test-capture.mjs test-moderation.mjs test-upload-sets.mjs test-weights.mjs   # Workbench Weights viewer (which bone moves each part, read-only) + uploads grouped in named sets + content safety (flagged uploads, captures, requests and reviewer concerns removed for everyone, audit without material) + capture page privacy + orbit maths, phone scan import records + animal characters + voices: our engine + ElevenLabs behind one adapter, per-character voice and speed, cloning with consent, caps + build scene kits + animal library page + car sounds (Sounds page store + sound maker) + Edit with instructions + per-part looks (tap a part) + problem reports with screenshots: edits, checks, versions, rollback, geometry untouched by looks
         working-directory: host
 
   # PROJECT HEAD 2026-11-10: change attribution, stable reference points, geometry lock, independence labels.

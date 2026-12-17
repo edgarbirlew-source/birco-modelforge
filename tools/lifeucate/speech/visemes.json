@@ -1,0 +1,20 @@
+{
+ "about": "Speech mouth shapes (visemes). Each viseme is a mix of ARKit-named face shapes (0..1). Same 15 names as the Oculus / Meta lip-sync set, so game engines that expect viseme_sil..viseme_U find them. Source of truth for tools/lifeucate/speech/visemes.py (bakes viseme_* shapes) and host/public/mf-visemes.mjs (Workbench Say a line).",
+ "visemes": {
+  "sil": {},
+  "PP":  {"mouthPressLeft": 0.7, "mouthPressRight": 0.7},
+  "FF":  {"mouthRollLower": 0.8, "jawOpen": 0.06},
+  "TH":  {"jawOpen": 0.16, "mouthStretchLeft": 0.12, "mouthStretchRight": 0.12},
+  "DD":  {"jawOpen": 0.2, "mouthStretchLeft": 0.15, "mouthStretchRight": 0.15},
+  "kk":  {"jawOpen": 0.26, "mouthStretchLeft": 0.1, "mouthStretchRight": 0.1},
+  "CH":  {"jawOpen": 0.14, "mouthFunnel": 0.5, "mouthPucker": 0.15},
+  "SS":  {"jawOpen": 0.07, "mouthStretchLeft": 0.4, "mouthStretchRight": 0.4, "mouthSmileLeft": 0.1, "mouthSmileRight": 0.1},
+  "nn":  {"jawOpen": 0.14, "mouthStretchLeft": 0.12, "mouthStretchRight": 0.12},
+  "RR":  {"jawOpen": 0.14, "mouthFunnel": 0.3, "mouthPucker": 0.25},
+  "aa":  {"jawOpen": 0.95, "mouthStretchLeft": 0.05, "mouthStretchRight": 0.05},
+  "E":   {"jawOpen": 0.4, "mouthStretchLeft": 0.4, "mouthStretchRight": 0.4},
+  "I":   {"jawOpen": 0.24, "mouthStretchLeft": 0.5, "mouthStretchRight": 0.5, "mouthSmileLeft": 0.15, "mouthSmileRight": 0.15},
+  "O":   {"jawOpen": 0.3, "mouthFunnel": 0.9},
+  "U":   {"jawOpen": 0.05, "mouthPucker": 1.0}
+ }
+}

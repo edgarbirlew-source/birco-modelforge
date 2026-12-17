@@ -13,6 +13,9 @@
 //   node tools/app_builds.mjs rig     WORK GJ RUN       MF_RIG_IDS=id:quadruped,id:flyer rigs builds made before (CPU, no cost)
 //   node tools/app_builds.mjs smooth  WORK           MF_SMOOTH=id,id finishes finished Fine builds again from their raw
 //                                                       scan: smoothing + photo check (engine/gen3d/scan_finish.py, CPU, no cost)
+//   node tools/app_builds.mjs retopo  WORK              MF_RETOPO=id,id makes an optional clean-quads copy of finished builds
+//                                                       (tools/pipeline/mf_postprocess.py --keep-shape, Blender on CPU, no cost);
+//                                                       sent beside model.glb as model_retopo.glb, never in its place
 //   node tools/app_builds.mjs repreview WORK GJ         re-run derive_pbr.py on existing albedos (CPU, no GPU) and send the
 //                                                       cleaned preview sphere to the app. MF_IDS=id,id limits the set.
 //
@@ -404,6 +407,47 @@ async function smoothMade() {
   if (bad) process.exitCode = 1;
 }
 
+// Optional clean-quads copy (workflow input retopo=id,id; the Uploads "Clean quads copy (free)" button), 2026-12-17.
+// tools/pipeline/mf_postprocess.py --keep-shape on this runner's CPU (Blender as a Python module, free): even quads,
+// UVs, colour and normal detail baked over from the finished model. It starts from what the owner has now (for a Fine
+// scan, the finished, smoothed and gap-filled model: the scan finishing rule of 2026-12-08), mirrors nothing, closes
+// only small holes, and its shape gates fail the copy if any part was lost or any surface invented. Only a copy that
+// passes is sent, as model_retopo.glb beside model.glb; model.glb, its finishing and its review are never touched.
+const RETOPO = resolve(new URL('../tools/pipeline/mf_postprocess.py', import.meta.url).pathname);
+export function retopoSummary(r) {
+  const n = v => (Number.isFinite(+v) ? +v : null);
+  return { pass: !!r?.pass, gates: r?.gates || {}, faces: n(r?.result?.faces), tris: n(r?.result?.tris_after_triangulate),
+    quad_ratio: n(r?.result?.quad_ratio), retopo: r?.steps?.retopo || null, open_edges: n(r?.result?.boundary_edges),
+    holes_filled: n(r?.steps?.clean?.holes_filled), openings_left: n(r?.steps?.clean?.openings_left),
+    lost_mm: r?.shape ? { p99: n(r.shape.lost?.p99_mm), max: n(r.shape.lost?.max_mm) } : null,
+    invented_mm: r?.shape ? { p99: n(r.shape.invented?.p99_mm), max: n(r.shape.invented?.max_mm) } : null,
+    allowed_mm: r?.shape ? { p99: n(r.shape.tol_mm), max: n(r.shape.max_mm_allowed) } : null, seconds: n(r?.seconds) };
+}
+async function retopoMade(py = process.env.BPY_PYTHON || process.env.PYTHON || 'python3') {
+  const ids = resendIds(process.env.MF_RETOPO);
+  if (!ids.length) throw new Error('retopo input must list build ids');
+  let bad = 0;
+  for (const id of ids) {
+    const q = '?id=' + encodeURIComponent(id), dir = await mkdtemp(join(tmpdir(), 'mf-retopo-'));
+    let retopo;
+    try {
+      const glb = Buffer.from(await (await app('/api/inbox/builds/model' + q)).arrayBuffer());
+      const a = join(dir, 'model.glb'), o = join(dir, 'model_retopo.glb'), r = join(dir, 'report.json');
+      await writeFile(a, glb);
+      // exit 2 = a gate failed: the report still says which, so read it either way
+      await run(py, [RETOPO, '--in', a, '--out', o, '--report', r, '--keep-shape', '--name', 'model'], { timeout: 60 * 60e3, maxBuffer: 1 << 26 }).catch(e => { if (e.code !== 2) throw e; });
+      const report = JSON.parse(await readFile(r, 'utf8'));
+      retopo = { ok: !!report.pass, source_sha256: createHash('sha256').update(glb).digest('hex'), report: retopoSummary(report) };
+      console.log(id, 'clean quads copy:', JSON.stringify(retopo.report));
+      if (report.pass) await app('/api/inbox/builds/file' + q + '&f=model_retopo.glb', { method: 'POST', headers: { 'Content-Type': 'model/gltf-binary' }, body: await readFile(o) });
+      else { bad++; retopo.error = 'Not offered: ' + Object.entries(report.gates || {}).filter(([, v]) => !v).map(([k]) => k.replace(/_/g, ' ')).join(', '); }
+    } catch (e) { bad++; retopo = { ok: false, error: ('clean-up failed: ' + String(e.stderr || e.message).trim().split('\n').pop()).slice(0, 300) }; console.log(id, retopo.error); }
+    finally { await rm(dir, { recursive: true, force: true }); }
+    await app('/api/inbox/builds/meta' + q, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ retopo }) }).catch(e => console.log(id, 'report not sent:', e.message));
+  }
+  if (bad) process.exitCode = 1;
+}
+
 // Re-send finished GPU results that never reached the app (workflow input resend=id,id). No GPU, no cost: the model
 // (or material base colour) is read from the copy the build run kept on mf-gen-jobs. GJ = mf-gen-jobs checkout.
 export function resendIds(v) { return [...new Set(String(v || '').split(/[,\s]+/).map(x => x.trim().replace(/^job-/, '')).filter(x => /^[\w-]+$/.test(x)))]; }
@@ -632,7 +676,7 @@ async function reviewDispatch() {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const go = { poll, prepare, finish, split, rig: rigMade, kit: kitMade, resend, smooth: smoothMade, 'review-dispatch': reviewDispatch, repreview }[cmd];
-  if (!go || !WORK) { console.error('usage: app_builds.mjs poll|prepare|finish|split|rig|kit|resend|smooth|review-dispatch|repreview WORK [GJ RUN [RUN_ID]]'); process.exit(2); }
+  const go = { poll, prepare, finish, split, rig: rigMade, kit: kitMade, resend, smooth: smoothMade, retopo: retopoMade, 'review-dispatch': reviewDispatch, repreview }[cmd];
+  if (!go || !WORK) { console.error('usage: app_builds.mjs poll|prepare|finish|split|rig|kit|resend|smooth|retopo|review-dispatch|repreview WORK [GJ RUN [RUN_ID]]'); process.exit(2); }
   await go();
 }

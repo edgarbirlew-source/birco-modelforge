@@ -323,12 +323,12 @@
   },
   {
    "id": "milo_v5_eyes",
-   "tri_waiver": "Edgar chose this v5 look (Rodin build) on Dec 16; 99,205 triangles: milo_v5_arms (96,452) plus two eyeballs, their lids and socket linings (net +2,753 after the carved eye skin is removed), under the 100k LOD0 rule (R8). A 60k game copy is still to do.",
+   "tri_waiver": "Edgar chose this v5 look (Rodin build) on Dec 16; 99,202 triangles: milo_v5_arms (96,482) plus two eyeballs, their lids and socket linings (net +2,720 after the carved eye skin is removed), under the 100k LOD0 rule (R8). A 60k game copy is still to do.",
    "title": "Lifeucate / Milo v5 with real eyeballs that turn (carved eye openings), shoulder bones, clean tank top, 1.28 m, in layers",
    "short": "Milo v5 (real eyes)",
    "date": "2026-12-17",
    "glb": "data/milo_v5_eyes.glb",
-   "sha256": "64239064b579eba91233b5dcfdb4127e31ab1b0a5d1896f9ede17c73407b8842",
+   "sha256": "77eb7e401c674289a6e152946d8fbfa44ab571f1cba9d28e48bd7c1f4b5fee6b",
    "thumb": "img/milo_v5_eyes.jpg",
    "photos": [
     "img/milo_v5_eyes.jpg",
@@ -339,7 +339,7 @@
     "img/milo_v5_eyes_closeups.jpg"
    ],
    "closet": "closet/milo_v5_arms.closet.json",
-   "summary": "Candidate (waiting for three-AI review round 3; round 1 was 5/6/9 and round 2 was 6/6/9, both on the eye rims). milo_v5_arms with real eyes, at Edgar's Dec 17 request (\"add eyeballs and it will fix the eye looking issues where they pull and stretch\"): the painted eyes are carved out and replaced by round textured eyeballs that turn, so looking around no longer stretches the face paint. Upper and lower lids squint; blink is off for now (a fully closed lid still reads as a flat disc). Passes pose_check.py 28 of 28. milo_v5_face stays the approved Milo.",
+   "summary": "Candidate, not reviewed yet in this form (rounds 1-3 on older files were 5/6/9, 6/6/9, 6/6/9, all on the eye rims). Rebuilt on milo_v5_arms a5da33e4 after Edgar's Dec 17 12:53 PM notes ('Eye movement is good. Irises need to be thicker. Eye sockets arent cut right and needs eyelids'): bigger irises, flush eyeballs, visible lids with blink, wink and squint. Passes pose_check.py 28 of 28. milo_v5_face stays the approved Milo.",
    "source": "ModelForge, CPU only, no paid tools: tools/lifeucate/milo/run.sh (milo_v5_arms steps, then eyeballs.py step 11d: carved eye openings, eyeballs, lids, socket linings).",
    "kind": "character",
    "category": "people",
@@ -1557,6 +1557,67 @@
    "kind": "vehicle",
    "category": "vehicles",
    "use": "preview"
+  },
+  {
+   "id": "milo_v5_speech",
+   "tri_waiver": "Edgar chose this v5 look (Rodin build) on Dec 16; 98,885 triangles is the build plus a finer mesh around the eyes and mouth and a small mouth piece for the face controls; the speech shapes add no triangles, under the 100k LOD0 rule (R8). A 60k game copy is still to do.",
+   "title": "Lifeucate / Milo v5 with speech mouth shapes (visemes) for Say a line, face controls, 1.28 m, in layers",
+   "short": "Milo v5 (speech)",
+   "date": "2026-12-17",
+   "glb": "data/milo_v5_speech.glb",
+   "sha256": "cb88b4f26680f1fb0fd2ab2149054c5e8890810b6c161a75dceb47c052ce4c9c",
+   "thumb": "img/milo_v5_speech.jpg",
+   "photos": [
+    "img/milo_v5_speech.jpg",
+    "img/milo_v5_speech_visemes.jpg",
+    "img/milo_v5_speech_face_moves.jpg",
+    "img/milo_v5_speech_moves.jpg",
+    "img/milo_v5_speech_turnaround.jpg",
+    "img/milo_v5_speech_closeups.jpg"
+   ],
+   "closet": "closet/milo_v5_rigged.closet.json",
+   "summary": "Candidate (waiting for three-AI review round 1). The approved milo_v5_face with speech mouth shapes added (Edgar, Dec 17, 'All of them' on the five additions): funnel, pucker, stretch, press and lower-lip roll, plus the 15 standard speech shapes (visemes) baked in as viseme_sil..viseme_U. In the Workbench Say box the typed words drive the mouth, jaw and brows in time with the voice, a sound file, or no sound (Mouth only). Nothing else changed: same rest shape, 98,885 triangles. milo_v5_face stays the approved Milo.",
+   "source": "ModelForge, CPU only, no paid tools: milo_v5_face + tools/lifeucate/speech/visemes.py (speech shapes, shared by every Lifeucate character).",
+   "kind": "character",
+   "category": "people",
+   "layers": [
+    "body",
+    "hair",
+    "top",
+    "bottoms"
+   ],
+   "rig": {
+    "armature": "rig_root",
+    "bones": [
+     "hips",
+     "spine",
+     "chest",
+     "neck",
+     "head",
+     "upperarm.L",
+     "forearm.L",
+     "hand.L",
+     "upperarm.R",
+     "forearm.R",
+     "hand.R",
+     "thigh.L",
+     "shin.L",
+     "foot.L",
+     "thigh.R",
+     "shin.R",
+     "foot.R"
+    ],
+    "clips": [
+     "Idle",
+     "Walk",
+     "Run",
+     "Wave",
+     "Cheer",
+     "Point",
+     "Talk",
+     "Sit"
+    ]
+   }
   }
  ]
 }

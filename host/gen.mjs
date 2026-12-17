@@ -23,7 +23,7 @@ const PRIOR = { usd: 1.60, note: 'image-to-3D runs made from Claude sessions on 
 const KINDS = { character: { tapose: true, mesh_mode: 'Quad' }, vehicle: { tapose: false, mesh_mode: 'Raw' }, object: { tapose: false, mesh_mode: 'Quad' } };
 const MAX_BODY = 25 * 1024 * 1024, MAX_IMG = 5;
 const ID = /^[0-9]{8}T[0-9]{6}Z-[a-f0-9]{6}$/;
-const FILE = /^(model\.glb|model_parts\.glb|model_rigged\.glb|model_raw\.glb|model_prev\.glb|finish_previews\.jpg|gpu_input\.png|material\.json|mat_(basecolor|normal|roughness|metallic|ao|height|orm)_(1k|2k|4k)\.png|input_[0-4]\.(jpg|png|webp))$/; // rigged copy and material maps: builds.mjs EXTRA_FILE
+const FILE = /^(model\.glb|model_parts\.glb|model_rigged\.glb|model_raw\.glb|model_retopo\.glb|model_prev\.glb|finish_previews\.jpg|gpu_input\.png|material\.json|mat_(basecolor|normal|roughness|metallic|ao|height|orm)_(1k|2k|4k)\.png|input_[0-4]\.(jpg|png|webp))$/; // rigged copy and material maps: builds.mjs EXTRA_FILE
 // Milo v5 (Dec 14, Characters) is the approved benchmark for this built-in
 // route. Keep the order and complete set of individually supplied views.
 export function replaceRodinCharacterView(images, index, jpeg) {
@@ -119,7 +119,7 @@ export function publicReview(r) {
 async function readJob(id) { return JSON.parse(await readFile(join(GEN_DIR, id, 'job.json'), 'utf8')); }
 async function saveJob(job) { const p = join(GEN_DIR, job.id, 'job.json'); await writeFile(p + '.tmp', JSON.stringify(job, null, 1)); await rename(p + '.tmp', p); }
 const publicJob = j => ({ id: j.id, name: j.name, kind: j.kind, status: j.status, created: j.created, updated: j.log?.length ? j.log[j.log.length - 1].at : j.created, finished: j.finished || null, error: historicalIntakeMessage(j) || j.error || null, nogpu: j.nogpu || 0, poll_error: j.poll_error ? String(j.poll_error).slice(0, 200) : null, est: j.est,
-  images: j.images, recipe: rodinCharacterRecipe(j), model: j.model ? `/api/gen/file?id=${j.id}&f=model.glb` : null, bytes: j.bytes || null,
+  images: j.images, prompt: j.prompt || null, recipe: rodinCharacterRecipe(j), model: j.model ? `/api/gen/file?id=${j.id}&f=model.glb` : null, bytes: j.bytes || null,
   // builds started from the Uploads screen (builds.mjs): the owner's own words and the builder's progress
   route: j.route || 'replicate', instruction: j.instruction || null, purpose: j.purpose || null, step: j.step || null, cost: j.cost ?? null, size: j.size || null, engine: j.engine || null, summary: j.summary || null, photo_reason: j.photo_reason || null, understood_by: j.understood_by || null, faces: j.faces || null, views: j.views ? Object.keys(j.views) : null, from_words: !!j.from_words, private: !!j.private, capture: j.capture || null, flip_photos: j.flip_photos || null, coverage: j.coverage || null, mode: j.mode || null, refs: j.refs ? { by: j.refs.by, cost: j.refs.cost } : null, uploads: Array.isArray(j.inputs) ? j.inputs.map(x => x?.upload).filter(x => typeof x === 'string').slice(0, 300) : null, fine: j.type === 'photogrammetry', nogpu: j.nogpu || 0, started: j.started || j.created,
   // category folder, auto-rig, material master and the owner's Approve / Deny (builds.mjs, 2026-11-29)
@@ -132,6 +132,9 @@ const publicJob = j => ({ id: j.id, name: j.name, kind: j.kind, status: j.status
     // photo-checked finishing (2026-12-10): before/after pictures and the version it replaced (Undo)
     previews: j.files?.['finish_previews.jpg'] ? `/api/gen/file?id=${j.id}&f=finish_previews.jpg&v=${j.files['finish_previews.jpg'].sha256.slice(0, 12)}` : null,
     prev: !!(j.prev?.sha256 && j.files?.['model_prev.glb']) } : null,
+  // optional clean-quads copy (tools/pipeline/mf_postprocess.py --keep-shape); current = made from the model as it is now
+  retopo: j.retopo ? { ...j.retopo, current: !!(j.retopo.ok && j.retopo.source_sha256 === j.sha256 && j.files?.['model_retopo.glb']),
+    model: j.retopo.ok && j.files?.['model_retopo.glb'] ? `/api/gen/file?id=${j.id}&f=model_retopo.glb&v=${j.files['model_retopo.glb'].sha256.slice(0, 12)}` : null } : null,
   characterWorker: j.characterWorker ? { state: j.characterWorker.state, attempts: j.characterWorker.attempts || [],
     gpuInput: j.files?.['gpu_input.png'] ? '/api/gen/file?id=' + j.id + '&f=gpu_input.png' : null } : null,
   review: j.review ? publicReview(j.review) : null });

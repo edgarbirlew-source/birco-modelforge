@@ -29,7 +29,7 @@ const REPO = process.env.MF_GITHUB_REPO || 'edgarbirlew-source/birco-modelforge'
 const WORKFLOW = 'app-builds.yml';
 const MAX_PHOTOS = 16, MAX_FINE = 200, PHOTO_SIDE = 1280, MAX_GLB = 80 * 1024 * 1024;
 const PHOTO = { '.jpg': 'jpg', '.jpeg': 'jpg', '.png': 'png', '.webp': 'webp' };
-export const EXTRA_FILE = /^(model_rigged\.glb|model_raw\.glb|finish_previews\.jpg|gpu_input(?:_(?:front|left|right|back))?\.png|material\.json|mat_(basecolor|normal|roughness|metallic|ao|height|orm)_(1k|2k|4k)\.png)$/;
+export const EXTRA_FILE = /^(model_rigged\.glb|model_raw\.glb|model_retopo\.glb|finish_previews\.jpg|gpu_input(?:_(?:front|left|right|back))?\.png|material\.json|mat_(basecolor|normal|roughness|metallic|ao|height|orm)_(1k|2k|4k)\.png)$/;
 export const GPU = { est: '0.05 to 0.40', cap: 100 }; // owner-approved RunPod GPU, $100/month cap (Edgar raised it from $40 on 2026-11-30)
 
 /* ---------- reading the instruction ---------- */
@@ -744,6 +744,15 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
         job.material = { ...(job.material || {}), maps: Object.keys(job.files).filter(n => /^mat_/.test(n)).sort(), checks: (Array.isArray(b.material.checks) ? b.material.checks : []).slice(0, 20).map(c => ({ name: clean(c.name, 80), pass: c.pass == null ? null : !!c.pass, detail: clean(c.detail) })) };
         (job.log ||= []).push({ at: now(), text: `Material maps received (${job.material.maps.length} files)` });
       }
+      if (b.retopo && typeof b.retopo === 'object') {   // optional clean-quads copy (tools/app_builds.mjs retopo); model.glb untouched
+        const r = b.retopo.report || {}, num = v => (isFinite(+v) && v !== null ? +v : null), mm = o => o && typeof o === 'object' ? { p99: num(o.p99), max: num(o.max) } : null;
+        const ok = !!b.retopo.ok && !!job.files?.['model_retopo.glb'];
+        job.retopo = { ok, at: now(), running: false, error: ok ? null : clean(b.retopo.error || 'not made', 300), source_sha256: clean(b.retopo.source_sha256, 64),
+          sha256: ok ? job.files['model_retopo.glb'].sha256 : null, faces: num(r.faces), tris: num(r.tris), quad_ratio: num(r.quad_ratio),
+          holes_filled: num(r.holes_filled), openings_left: num(r.openings_left), lost_mm: mm(r.lost_mm), invented_mm: mm(r.invented_mm), allowed_mm: mm(r.allowed_mm) };
+        (job.log ||= []).push({ at: now(), text: ok ? `Clean quads copy made: ${job.retopo.faces} faces; shape kept within ${job.retopo.lost_mm?.p99} mm (99% of the surface), nothing invented. The finished model is unchanged.` : 'Clean quads copy not made: ' + job.retopo.error });
+        if (!b.rigged && !b.material && !b.smoothed && !b.coverage) { await saveJob(job); return json(res, 200, { ok: true }); }   // the model and its decision are unchanged
+      }
       if (b.smoothed && job.type === 'photogrammetry') {   // the scan finishing step (tools/app_builds.mjs smoothGlb)
         const r = b.smoothed.report || {}, num = v => (isFinite(+v) ? +v : null);
         job.smoothed = b.smoothed.ok ? { ok: true, at: now(), raw: job.files?.['model_raw.glb'] ? 'model_raw.glb' : null, sha256: job.sha256,
@@ -888,6 +897,18 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
     if (!started) return json(res, 503, { error: 'The builder could not be started from the app. It needs the GitHub token in the app settings.' });
     job.smoothed = { ...(job.smoothed || {}), ok: false, at: now(), running: true }; job.step = 'Finishing it on the build computer: smoothing, filling small gaps and checking every point against the photos (free, 10 to 40 minutes)…';
     (job.log ||= []).push({ at: now(), text: 'Smoothing and gap-filling started by the owner' }); await saveJob(job);
+    return json(res, 200, { ok: true, job: publicJob(job) });
+  }
+  // Optional clean-quads copy (2026-12-17): tools/pipeline/mf_postprocess.py --keep-shape on the builder's CPU, free.
+  // A Fine scan must be finished first (the scan finishing rule: smoothed and gap-filled, nothing invented).
+  if (p === '/api/builds/retopo' && req.method === 'POST') {
+    const id = url.searchParams.get('id') || ''; if (!ID.test(id)) return json(res, 404, { error: 'not found' });
+    let job; try { job = await readJob(id); } catch { return json(res, 404, { error: 'not found' }); }
+    if (job.route !== 'gpu' || job.status !== 'succeeded' || job.type === 'material') return json(res, 409, { error: 'only a finished model build can be cleaned up' });
+    if (job.type === 'photogrammetry' && !(job.smoothed?.ok && job.smoothed.sha256 === job.sha256)) return json(res, 409, { error: 'Finish the scan first (smooth, fill gaps, check against the photos), then make the clean quads copy.' });
+    if (!(await dispatch({ retopo: id }))) return json(res, 503, { error: 'The builder could not be started from the app. It needs the GitHub token in the app settings.' });
+    job.retopo = { ...(job.retopo || {}), running: true, at: now() };
+    (job.log ||= []).push({ at: now(), text: 'Clean quads copy started by the owner (free, a few minutes)' }); await saveJob(job);
     return json(res, 200, { ok: true, job: publicJob(job) });
   }
   if (p === '/api/builds/retry' && req.method === 'POST') {
