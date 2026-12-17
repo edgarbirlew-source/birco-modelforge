@@ -20,3 +20,10 @@ job-20261214T210458Z-df4d72.glb, sha256 c3eb21f1...) into `host/public/models/da
 Milo-specific numbers (band heights, component ids, skull ellipsoid) must be re-measured for another character.
 
 Review pictures: `MF_CHROMIUM=... python3 render_review.py OUT.glb BEFORE.glb DIR` writes the detail_*.render.jpg files (Run first, so the review always sends it), labels.json for renders.json, and the library thumb, turnaround, moves, closeups and before/after pictures.
+
+## Round 5 (Edgar, Dec 17): Cheer arms, glasses, face controls
+
+- `clip_twist.py IN OUT [MAX_DEG=20] [bones]` (run.sh step 8): splits every upperarm/forearm rotation key into swing and twist about the bone and caps the twist. Cheer had 81-91 degree twists that wrung the shoulders into a candy wrapper.
+- `facerig.py IN OUT` (step 9): finds the painted eyes (white sclera) and the painted mouth line (sampled from the texture), subdivides the mesh once around them (`FACE_SUBDIV`), and adds 22 ARKit-named morph targets as sparse accessors: eyeBlink, eyeSquint, eyeLookIn/Out/Up/Down per eye (iris slides inside the opening), jawOpen (lower lip and chin drop, the painted line widens), mouthSmile/mouthFrown per side, browInnerUp, browOuterUp and browDown per side. It also adds empty `eye.L` / `eye.R` nodes under the head bone and `faceRig` extras (`look: 'morph'`).
+- Workbench: `face-rig.js` drives the eyeLook* shapes from the look sliders; `mf-dress.js` seats glasses on the eye nodes (not the centre of the head + hair mass).
+- `render_review.py` adds Cheer front/back and a face-moves sheet; `chibi_view.html` takes `cfg.morph` ({name: weight}).

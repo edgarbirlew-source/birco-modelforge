@@ -7,7 +7,7 @@
    meshes are bound to the avatar's own skeleton by bone name. (Older avatars keep one wardrobe GLB with all extras.)
    Choices are saved as part of the model's look (appearance store, field "outfit"); geometry is never changed. */
 import * as THREE from 'three';
-import { Fitter, isHumanoid, splitLayers } from '/mf-dress.js?v=20261130b';
+import { Fitter, isHumanoid, splitLayers } from '/mf-dress.js?v=20261217a';
 
 export const LAYERS = [
   ['hair', 'Hair'], ['top', 'Top'], ['bottoms', 'Bottoms'], ['shoes', 'Shoes'], ['acc', 'Accessories'],

@@ -254,6 +254,67 @@
     "top",
     "bottoms"
    ]
+  },
+  {
+   "id": "milo_v5_face",
+   "tri_waiver": "Edgar chose this v5 look (Rodin build) on Dec 16; 98,039 triangles is the build plus a finer mesh around the eyes and mouth for the face controls, under the 100k LOD0 rule (R8). A 60k game copy is still to do.",
+   "title": "Lifeucate / Milo v5, rig fixed, face controls, 1.28 m, in layers",
+   "short": "Milo v5 (face)",
+   "date": "2026-12-17",
+   "glb": "data/milo_v5_face.glb",
+   "sha256": "8a2b395df48c10aea6c716abaff36634856bf4118061799ed4e232f19a77707d",
+   "thumb": "img/milo_v5_face.jpg",
+   "photos": [
+    "img/milo_v5_face.jpg",
+    "img/milo_v5_face_face_moves.jpg",
+    "img/milo_v5_face_glasses.jpg",
+    "img/milo_v5_face_moves.jpg",
+    "img/milo_v5_face_turnaround.jpg",
+    "img/milo_v5_face_closeups.jpg"
+   ],
+   "closet": "closet/milo_v5_rigged.closet.json",
+   "summary": "Candidate (waiting for the three-AI review). Milo v5 (rig fixed) with Edgar's three fixes from Dec 17: arms no longer wring in Cheer (arm twist capped at 20 degrees in every move), glasses sit on his eyes (eye.L / eye.R anchors on the head bone, Workbench seats glasses on them), and face controls: blink and wink, eyes look left, right, up and down, jaw open, smile, frown, brows up and down (22 ARKit-named face shapes on the body mesh). 98,039 triangles. Rebuilt by tools/lifeucate/milo/run.sh (steps 8 and 9).",
+   "source": "ModelForge, CPU only, no paid tools: tools/lifeucate/milo/run.sh (head weights from PR #757, Blender bone-heat arm weights, forehead clean-up, layer split, closet, scale, arm twist cap, face shapes).",
+   "kind": "character",
+   "category": "people",
+   "layers": [
+    "body",
+    "hair",
+    "top",
+    "bottoms"
+   ],
+   "rig": {
+    "armature": "rig_root",
+    "bones": [
+     "hips",
+     "spine",
+     "chest",
+     "neck",
+     "head",
+     "upperarm.L",
+     "forearm.L",
+     "hand.L",
+     "upperarm.R",
+     "forearm.R",
+     "hand.R",
+     "thigh.L",
+     "shin.L",
+     "foot.L",
+     "thigh.R",
+     "shin.R",
+     "foot.R"
+    ],
+    "clips": [
+     "Idle",
+     "Walk",
+     "Run",
+     "Wave",
+     "Cheer",
+     "Point",
+     "Talk",
+     "Sit"
+    ]
+   }
   }
  ]
 }

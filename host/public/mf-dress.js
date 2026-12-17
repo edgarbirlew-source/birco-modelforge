@@ -207,6 +207,17 @@ export class Fitter {
     m.geometry = g; m.bind(new THREE.Skeleton(bones, inv), this.hostBind); m.bindMode = this.host.bindMode; m.frustumCulled = false;
     m.userData.mfDressPiece = true; return true;
   }
+  /* rest positions of the eye nodes (eye.L / eye.R, children of the head bone, as the face rig uses them), or null */
+  eyes(head) {
+    const rig = (() => { let f = null; this.root?.traverse(o => { if (!f && o.userData?.faceRig) f = o.userData.faceRig; }); return f; })();
+    const names = rig?.eyes || ['eye.L', 'eye.R'], want = n => [n, n.replace(/\./g, '')];
+    const find = n => { let hit = null; const w = want(n); this.root?.traverse(o => { if (!hit && w.includes(o.name)) hit = o; }); return hit; };
+    const [a, b] = names.map(find), hb = this.rb.B[head], R = this.rb.R[head];
+    if (!a || !b || !hb || !R || a.parent !== hb || b.parent !== hb) return null;
+    const l = a.position.clone().applyMatrix4(R), r = b.position.clone().applyMatrix4(R);
+    const s = new THREE.Vector3().setFromMatrixScale(R).x || 1;
+    return { l, r, radius: rig?.eyeRadius ? rig.eyeRadius * s : 0 };
+  }
   /* glasses and sunglasses: made here, sized to the wearer's head and following the head bone */
   accessory(kind) {
     const head = resolve(this.rb.head, 'head'), T = this.tgt(head, 'head'); if (!T) throw new Error('no head');
@@ -214,16 +225,24 @@ export class Fitter {
     /* the face is where Cohen's face is (his head frame turned onto this head): front = e2 */
     const fwd = T.e2.clone(), up = T.d.clone(), side = T.e1.clone(), eyeDir = fwd.clone().addScaledVector(up, 0.12).normalize();
     const r = R(fwd), front = R(eyeDir), sideR = R(side);
-    const O = c.clone().addScaledVector(eyeDir, front + 0.03 * r);
+    let O = c.clone().addScaledVector(eyeDir, front + 0.03 * r);
     /* built facing +z at the origin, then set on the face */
-    const lr = 0.27 * sideR, gap = 0.64 * sideR, tube = 0.045 * sideR, back = front + 0.03 * r, parts = [];
+    let temple = sideR * 1.02, lr = 0.27 * sideR, gap = 0.64 * sideR, tube = 0.045 * sideR, back = front + 0.03 * r; const parts = [];
+    /* a face with eye nodes (eye.L / eye.R): the glasses sit on the eyes, not where the head's bulk (big hair) puts them */
+    const E = this.eyes(head);
+    if (E) {
+      const mid = E.l.clone().add(E.r).multiplyScalar(0.5), d = E.l.distanceTo(E.r), er = E.radius || 0.3 * d;
+      lr = Math.min(0.47 * d, 1.3 * er); gap = d; tube = 0.11 * lr;
+      O = mid.clone().addScaledVector(fwd, er * 0.55 + tube);
+      back = Math.max(0.2 * sideR, O.clone().sub(c).dot(fwd), 0.95 * d); temple = Math.max(gap / 2 + lr + tube, 0.92 * d);   /* arms straight back from the rims, not out to the hair */
+    }
     for (const sx of [-1, 1]) {
       const ring = new THREE.TorusGeometry(lr, tube, 8, 28); ring.translate(sx * gap / 2, 0, 0); parts.push([ring, 0]);
       if (kind === 'sunglasses') { const lens = new THREE.CircleGeometry(lr * 0.97, 28); lens.translate(sx * gap / 2, 0, -0.004 * r); parts.push([lens, 1]); }
       const arm = new THREE.CylinderGeometry(tube * 0.8, tube * 0.8, back, 6); arm.rotateX(Math.PI / 2);
-      arm.translate(sx * Math.max(gap / 2 + lr, sideR * 1.02), 0, -back / 2); parts.push([arm, 0]);
-      const hinge = new THREE.CylinderGeometry(tube * 0.8, tube * 0.8, Math.max(0.001, Math.abs(Math.max(gap / 2 + lr, sideR * 1.02) - (gap / 2 + lr)) + tube), 6); hinge.rotateZ(Math.PI / 2);
-      hinge.translate(sx * ((gap / 2 + lr) + Math.max(gap / 2 + lr, sideR * 1.02)) / 2, 0, 0); parts.push([hinge, 0]);
+      arm.translate(sx * Math.max(gap / 2 + lr, temple), 0, -back / 2); parts.push([arm, 0]);
+      const hinge = new THREE.CylinderGeometry(tube * 0.8, tube * 0.8, Math.max(0.001, Math.abs(Math.max(gap / 2 + lr, temple) - (gap / 2 + lr)) + tube), 6); hinge.rotateZ(Math.PI / 2);
+      hinge.translate(sx * ((gap / 2 + lr) + Math.max(gap / 2 + lr, temple)) / 2, 0, 0); parts.push([hinge, 0]);
     }
     const bridge = new THREE.CylinderGeometry(tube * 0.8, tube * 0.8, gap - 2 * lr + tube * 2, 6); bridge.rotateZ(Math.PI / 2); bridge.translate(0, 0.08 * lr, 0); parts.push([bridge, 0]);
     const zf = fwd.clone().addScaledVector(up, -fwd.dot(up)).normalize(), xf = up.clone().cross(zf).normalize(), yf = zf.clone().cross(xf).normalize();
