@@ -23,7 +23,10 @@ python3 $M/split_parts.py $W/s3.glb $W/s4.glb
 python3 $M/closet.py $W/s4.glb $W/closet
 S=$(python3 -c "import sys;sys.path.insert(0,'$M');from load import *;g,B,P,*_=load('$W/s4.glb');print($SHEET_H/(P[:,1].max()-P[:,1].min()))")
 DY=$(python3 -c "import sys;sys.path.insert(0,'$M');from load import *;g,B,P,*_=load('$W/s4.glb');print(-$S*P[:,1].min())")
-python3 $M/scale.py $W/s4.glb $OUT $S $DY
+python3 $M/scale.py $W/s4.glb $W/s7.glb $S $DY          # scale to the sheet height, feet on y=0
+python3 $M/clip_twist.py $W/s7.glb $W/s8.glb ${TWIST:-20}  # cap arm twist in every move (Cheer wrung Milo's shoulders)
+if ! python3 $M/facerig.py $W/s8.glb $OUT; then             # face shapes + eye.L/eye.R anchors (needs painted eyes and mouth)
+  echo "NOTE $ID: facerig could not find painted eyes or mouth; no face controls on this build"; cp $W/s8.glb $OUT; fi
 for f in hair__bald top__bare; do python3 $M/scale.py $W/closet/$f.glb $W/closet/${f}_scaled.glb $S $DY; done
 python3 $M/measure.py $W/s1.glb $W/s2.glb
 sha256sum $OUT
