@@ -257,12 +257,12 @@
   },
   {
    "id": "milo_v5_face",
-   "tri_waiver": "Edgar chose this v5 look (Rodin build) on Dec 16; 98,039 triangles is the build plus a finer mesh around the eyes and mouth for the face controls, under the 100k LOD0 rule (R8). A 60k game copy is still to do.",
+   "tri_waiver": "Edgar chose this v5 look (Rodin build) on Dec 16; 99,227 triangles is the build plus a finer mesh around the eyes and mouth and two small eyelids for the face controls, under the 100k LOD0 rule (R8). A 60k game copy is still to do.",
    "title": "Lifeucate / Milo v5, rig fixed, face controls, 1.28 m, in layers",
    "short": "Milo v5 (face)",
    "date": "2026-12-17",
    "glb": "data/milo_v5_face.glb",
-   "sha256": "8a2b395df48c10aea6c716abaff36634856bf4118061799ed4e232f19a77707d",
+   "sha256": "aae0256768c47ecbac8b2086f668d189868e2f6f3f3e01159598b2175ce222d0",
    "thumb": "img/milo_v5_face.jpg",
    "photos": [
     "img/milo_v5_face.jpg",
@@ -273,7 +273,7 @@
     "img/milo_v5_face_closeups.jpg"
    ],
    "closet": "closet/milo_v5_rigged.closet.json",
-   "summary": "Candidate (waiting for the three-AI review). Milo v5 (rig fixed) with Edgar's three fixes from Dec 17: arms no longer wring in Cheer (arm twist capped at 20 degrees in every move), glasses sit on his eyes (eye.L / eye.R anchors on the head bone, Workbench seats glasses on them), and face controls: blink and wink, eyes look left, right, up and down, jaw open, smile, frown, brows up and down (22 ARKit-named face shapes on the body mesh). 98,039 triangles. Rebuilt by tools/lifeucate/milo/run.sh (steps 8 and 9).",
+   "summary": "Candidate (waiting for the three-AI review, round 6). Milo v5 (rig fixed) with Edgar's three fixes from Dec 17: arms no longer wring or web in Cheer (arm twist capped at 20 degrees, arm lift capped at 135 degrees), glasses sit on his eyes (eye.L / eye.R anchors on the head bone), and face controls: eyelids that close over the eyes (blink, wink, squint), eyes look left, right, up and down, jaw open, smile, frown, brows up and down (22 ARKit-named face shapes). 99,227 triangles. Rebuilt by tools/lifeucate/milo/run.sh (steps 8 and 9).",
    "source": "ModelForge, CPU only, no paid tools: tools/lifeucate/milo/run.sh (head weights from PR #757, Blender bone-heat arm weights, forehead clean-up, layer split, closet, scale, arm twist cap, face shapes).",
    "kind": "character",
    "category": "people",
