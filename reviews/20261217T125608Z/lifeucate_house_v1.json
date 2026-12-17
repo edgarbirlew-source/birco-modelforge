@@ -1,0 +1,182 @@
+{
+ "id": "lifeucate_house_v1",
+ "title": "Lifeucate town / Porch house v1, built from the approved house drawing",
+ "at": "2026-12-17T12:58:25.454Z",
+ "sha256": "3c956c09ac2792595f41cf8bbddc05819fbeb3fefa20f9a9f21b6dc752355359",
+ "inputs": {
+  "sources": [
+   "SOURCE PHOTO 1: reference: Approved porch house drawing (front, three-quarter, side, back)"
+  ],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Reads clearly as the cream two-storey porch house from the approved sheet, with a dark gabled roof, brick chimney, white porch columns and rails, shutters, lanterns, mailbox and shrubs, but the whole surface is covered in speckle noise and frayed edges that the clean drawing does not have.",
+   "problems": [
+    {
+     "view": "All renders (1 three quarter, 2 front, 3 side left, 4 rear)",
+     "part": "Whole texture: roof, siding, trim, porch base",
+     "problem": "Dense random speckles everywhere: pale dots across the dark shingles and dark dots across the cream siding and trim. The house looks dirty, noisy and unfinished instead of clean flat cartoon colour.",
+     "evidence": "Source photo 1 (approved drawing): clean, even siding and roof colours with no speckle",
+     "severity": "major"
+    },
+    {
+     "view": "All renders, clearest in 2 front and 3 side left",
+     "part": "Silhouette edges: roof eaves, gable trim, columns, chimney, bushes",
+     "problem": "Edges are ragged and frayed, with light fringes and jagged pixel noise along every outline instead of crisp boundaries. Eave and gable trim lines look eroded.",
+     "evidence": "Source photo 1 (approved drawing): crisp, clean eave, column and trim edges",
+     "severity": "major"
+    },
+    {
+     "view": "1 three quarter",
+     "part": "Roof valley between the front gable and the main roof, near the top centre",
+     "problem": "A dark triangular gap or opening shows where the front gable roof meets the main roof planes, so the join is not closed.",
+     "evidence": "Source photo 1 (three-quarter drawing): roof planes meet cleanly",
+     "severity": "minor"
+    },
+    {
+     "view": "1 three quarter, 2 front, 4 rear",
+     "part": "Shrubs and flower beds",
+     "problem": "Shrubs are identical speckled spheres in muddy olive and brown. The pink-flowering bushes and the soft mounded shapes of the drawing are missing.",
+     "evidence": "Source photo 1 (front and three-quarter drawing): rounded green bushes with pink flowers",
+     "severity": "minor"
+    },
+    {
+     "view": "1 three quarter, 2 front",
+     "part": "Lawn lot and front path",
+     "problem": "The lawn is a dull olive and mostly reads as a bare tan slab. The light walkway leading out from the front steps shown in the drawing is missing.",
+     "evidence": "Source photo 1 (three-quarter drawing): bright green lawn with a path to the steps",
+     "severity": "minor"
+    },
+    {
+     "view": "4 rear",
+     "part": "Back door and steps",
+     "problem": "The back door and steps sit near the centre. The drawing places the back door and steps to the right of the porch, with a single window on the left.",
+     "evidence": "Source photo 1 (back drawing): door and steps offset to the right",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The shape, layout and colour scheme follow the approved drawing well, and the roof choice matches the three-quarter view. However, the texture is covered in speckle noise and every edge is frayed, so the house looks dirty and unfinished for a kids' show. Clean up the texture and edges, close the small roof-valley gap, and tidy the shrubs, lawn path and back-door placement before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "two-storey suburban porch house with cream siding, dark shingle roof, brick chimney, and surrounding shrubs",
+   "problems": [
+    {
+     "view": "Render 1, Render 2, Render 4",
+     "part": "roof and cross-gables",
+     "problem": "The front gable is positioned in the center while the rear gable is offset to the right, causing each gable to visibly poke through the opposite roof slope as an unsightly stray peak (visible behind the ridge in Render 2 and Render 4). In addition, Render 1 shows an open hole/gap at the ridge junction where the front gable meets the main roof plane.",
+     "evidence": "SOURCE PHOTO 1 (views 1, 2, 4)",
+     "severity": "major"
+    },
+    {
+     "view": "Render 4, Render 1",
+     "part": "rear porch stairs",
+     "problem": "The rear porch stairs lack 3D geometry. In Render 4 they are merely flat lines drawn onto the vertical foundation wall with zero step depth, and in Render 1 they are completely omitted.",
+     "evidence": "SOURCE PHOTO 1 (views 3, 4)",
+     "severity": "major"
+    },
+    {
+     "view": "Render 2, Render 1",
+     "part": "porch entablature / beam",
+     "problem": "The horizontal fascia beam spanning above the porch columns is modeled excessively thick and tall, appearing much heavier than the slender header beam shown in the reference drawing.",
+     "evidence": "SOURCE PHOTO 1 (views 1, 2)",
+     "severity": "minor"
+    },
+    {
+     "view": "Render 1, Render 2, Render 3, Render 4",
+     "part": "shrubs",
+     "problem": "The foundation landscaping is modeled as isolated, mottled spherical balls spaced apart, leaving bare foundation wall exposed instead of forming a continuous lush hedge as shown in the source illustration.",
+     "evidence": "SOURCE PHOTO 1 (all views)",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model has critical structural roof issues: the front and rear gables are not aligned, resulting in opposing gables awkwardly protruding through the roof ridges and leaving an open mesh hole at the front roof intersection. Furthermore, the rear porch steps lack physical 3D geometry and are simply painted flat against the foundation wall. These issues need correction before release."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "This model reads clearly as the intended two-storey porch house from the approved cartoon drawing, with all major features and proportions matching the reference sheet.",
+   "problems": [
+    {
+     "view": "RENDER 4: rear, as painted",
+     "part": "Rear porch railing (right side)",
+     "problem": "The rear porch railing is missing on the right side of the house, while the reference drawing shows a full wraparound railing at the back.",
+     "evidence": "SOURCE PHOTO 1: reference (back view)",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 2: front, as painted",
+     "part": "Lanterns",
+     "problem": "The lanterns are present but appear slightly smaller and less prominent than in the reference drawing, where they are more visually dominant.",
+     "evidence": "SOURCE PHOTO 1: reference (front view)",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model is a strong match to the approved drawing, with all key shapes, rooflines, and details present and well-proportioned. Only minor issues are visible: the rear porch railing is incomplete, and the lanterns could be a bit larger. These do not prevent release, but could be improved in a future update."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "All renders (1 three quarter, 2 front, 3 side left, 4 rear)",
+    "part": "Whole texture: roof, siding, trim, porch base",
+    "problem": "Dense random speckles everywhere: pale dots across the dark shingles and dark dots across the cream siding and trim. The house looks dirty, noisy and unfinished instead of clean flat cartoon colour.",
+    "evidence": "Source photo 1 (approved drawing): clean, even siding and roof colours with no speckle"
+   },
+   {
+    "by": "Claude",
+    "view": "All renders, clearest in 2 front and 3 side left",
+    "part": "Silhouette edges: roof eaves, gable trim, columns, chimney, bushes",
+    "problem": "Edges are ragged and frayed, with light fringes and jagged pixel noise along every outline instead of crisp boundaries. Eave and gable trim lines look eroded.",
+    "evidence": "Source photo 1 (approved drawing): crisp, clean eave, column and trim edges"
+   },
+   {
+    "by": "Gemini",
+    "view": "Render 1, Render 2, Render 4",
+    "part": "roof and cross-gables",
+    "problem": "The front gable is positioned in the center while the rear gable is offset to the right, causing each gable to visibly poke through the opposite roof slope as an unsightly stray peak (visible behind the ridge in Render 2 and Render 4). In addition, Render 1 shows an open hole/gap at the ridge junction where the front gable meets the main roof plane.",
+    "evidence": "SOURCE PHOTO 1 (views 1, 2, 4)"
+   },
+   {
+    "by": "Gemini",
+    "view": "Render 4, Render 1",
+    "part": "rear porch stairs",
+    "problem": "The rear porch stairs lack 3D geometry. In Render 4 they are merely flat lines drawn onto the vertical foundation wall with zero step depth, and in Render 1 they are completely omitted.",
+    "evidence": "SOURCE PHOTO 1 (views 3, 4)"
+   }
+  ],
+  "reasons": []
+ },
+ "release": false,
+ "technical_failed": true,
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}

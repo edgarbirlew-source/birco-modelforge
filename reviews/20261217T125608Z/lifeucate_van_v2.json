@@ -1,0 +1,239 @@
+{
+ "id": "lifeucate_van_v2",
+ "title": "Lifeucate town / Delivery van v2, rework after owner review",
+ "at": "2026-12-17T13:03:18.490Z",
+ "sha256": "657ddf90cd8b068bc55d7ad6f524b4421f36768e19dc165b3f9b2ccf13c279ce",
+ "inputs": {
+  "sources": [
+   "SOURCE PHOTO 1: reference: Approved delivery van drawing (front, three-quarter, side, back)"
+  ],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: three quarter, neutral white, shape check",
+   "RENDER 3: front, as painted",
+   "RENDER 4: front, neutral white, shape check",
+   "RENDER 5: side left, as painted",
+   "RENDER 6: side left, neutral white, shape check",
+   "RENDER 7: rear, as painted",
+   "RENDER 8: rear, neutral white, shape check"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A cartoon two-tone delivery van whose shape and layout match the reference sheet, but it is painted red over teal instead of the sheet's yellow over teal, red bleeds onto parts that should be black or grey, and the surface is still noisy and wavy.",
+   "problems": [
+    {
+     "view": "RENDER 1 three quarter, as painted; RENDER 3 front; RENDER 5 side; RENDER 7 rear",
+     "part": "Upper body colour",
+     "problem": "The upper body is red, but the approved sheet has yellow over teal. The brief asks for colours to be judged against the sheet.",
+     "evidence": "SOURCE PHOTO 1 reference (all four views)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1 three quarter, as painted; RENDER 5 side left, as painted",
+     "part": "Tyres and wheel hubs",
+     "problem": "The tyres are dark red and the hubs are pink-tinted. The red body texture has bled onto the wheels, which show grey and black in the neutral render.",
+     "evidence": "SOURCE PHOTO 1 reference (side view: black tyres, silver hubs)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3 front, as painted; RENDER 7 rear, as painted",
+     "part": "Bumpers, mirrors and lower wheel faces",
+     "problem": "The bumpers and mirrors have red smears and the lower tyres are blood-red instead of dark grey. This is texture bleed, not clean paint.",
+     "evidence": "SOURCE PHOTO 1 reference (front and back views: dark grey bumpers and mirrors)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3 front; RENDER 7 rear; RENDER 8 rear, neutral white",
+     "part": "Body texture",
+     "problem": "Black and coloured speckle noise is scattered across the tailgate, hood and lamps. The lamp and window edges are fuzzy with red fringes, and the headlights have red rims.",
+     "evidence": "SOURCE PHOTO 1 reference (clean flat paint)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 2 three quarter, neutral white; RENDER 6 side left, neutral white",
+     "part": "Roof and body sides",
+     "problem": "There are visible vertical ripples and creases across the roof and side panels, and the roof's top edge is wavy in the side silhouette. The wavy surface the rework was meant to remove is still there.",
+     "evidence": "SOURCE PHOTO 1 reference (smooth panels)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1 three quarter, as painted; RENDER 2 three quarter, neutral white",
+     "part": "A-pillar by the mirror",
+     "problem": "A pale sliver or white streak still shows along the A-pillar between the windscreen and the door window. The colour boundary at the pillar and hood edge is ragged.",
+     "evidence": "SOURCE PHOTO 1 reference (three-quarter view)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 7 rear, as painted; RENDER 8 rear, neutral white",
+     "part": "Under the rear bumper",
+     "problem": "A large flat triangular facet fills the area under the rear bumper and looks unfinished.",
+     "evidence": "SOURCE PHOTO 1 reference (back view: plain dark bumper)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1 three quarter, as painted; RENDER 4 front, neutral white",
+     "part": "Windscreen wipers",
+     "problem": "The wiper edges are ragged and smeared into the windscreen frame.",
+     "evidence": "SOURCE PHOTO 1 reference (front view)",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The van's shape, window layout, lamps and arches follow the reference sheet well. It is not ready, though. The upper body is red instead of the sheet's yellow, and red bleeds onto the tyres, hubs, bumpers and mirrors. Speckle noise, wavy panels, a pale A-pillar sliver and an unfinished triangle under the rear bumper also remain, so please fix the texture and smooth the surface before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Stylized compact delivery van",
+   "problems": [
+    {
+     "view": "RENDER 1, RENDER 2, RENDER 3",
+     "part": "A-pillar and cowl base",
+     "problem": "Severe mesh crumpling and tearing at the base of the A-pillars where they meet the cowl and front fenders, causing visible jagged edges and dark geometric artifacts.",
+     "evidence": "SOURCE PHOTO 1 (three-quarter and front views show clean, smooth, continuous transitions along the A-pillars and cowl)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1, RENDER 3, RENDER 5, RENDER 7",
+     "part": "Body texture and materials",
+     "problem": "Texture map is noisy, speckled with dark artifacts, and suffers from heavy color bleeding across material boundaries (red paint bleeding onto wheel hubs, tires, and bumper trim).",
+     "evidence": "SOURCE PHOTO 1 (reference illustrates a crisp, clean cartoon finish with distinct color boundaries and solid tones)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 7, RENDER 8",
+     "part": "Rear bumper",
+     "problem": "Two inset red reflector lamps have been modeled into the rear bumper that are not present in the design reference.",
+     "evidence": "SOURCE PHOTO 1 (rear view shows a plain, uninterrupted rear bumper with no embedded reflector lamps)",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 1, RENDER 2, RENDER 5, RENDER 6",
+     "part": "Side mirrors",
+     "problem": "Side mirror housings are blocky and sharp-edged rectangular prisms rather than the soft, rounded forms shown in the concept.",
+     "evidence": "SOURCE PHOTO 1 (three-quarter and side views show softly radiused, aerodynamic mirror casings)",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "While the overall silhouette and proportions closely capture the reference van, the model cannot be approved due to broken/crumpled geometry at the base of the A-pillars and severe texture speckling and color bleeding across the body, wheels, and trim."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "The model reads as a cartoon delivery van and closely matches the approved reference drawing in overall shape, proportions, and colour blocking.",
+   "problems": [
+    {
+     "view": "RENDER 7: rear, as painted",
+     "part": "rear door handle",
+     "problem": "The rear door handle is slightly less pronounced and not as clearly separated from the door as in the reference drawing, making it less readable.",
+     "evidence": "SOURCE PHOTO 1: reference (rear view)",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 7: rear, as painted",
+     "part": "tail lamps",
+     "problem": "The tail lamps are slightly more rectangular and less rounded than in the reference drawing, which shows more circular lamps.",
+     "evidence": "SOURCE PHOTO 1: reference (rear view)",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "This is a strong match to the approved cartoon van reference, with accurate proportions and clean geometry. Only minor details like the rear handle and tail lamp shapes could be tweaked for even closer fidelity, but these do not impact the overall readiness for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "RENDER 1 three quarter, as painted; RENDER 3 front; RENDER 5 side; RENDER 7 rear",
+    "part": "Upper body colour",
+    "problem": "The upper body is red, but the approved sheet has yellow over teal. The brief asks for colours to be judged against the sheet.",
+    "evidence": "SOURCE PHOTO 1 reference (all four views)"
+   },
+   {
+    "by": "Claude",
+    "view": "RENDER 1 three quarter, as painted; RENDER 5 side left, as painted",
+    "part": "Tyres and wheel hubs",
+    "problem": "The tyres are dark red and the hubs are pink-tinted. The red body texture has bled onto the wheels, which show grey and black in the neutral render.",
+    "evidence": "SOURCE PHOTO 1 reference (side view: black tyres, silver hubs)"
+   },
+   {
+    "by": "Claude",
+    "view": "RENDER 3 front, as painted; RENDER 7 rear, as painted",
+    "part": "Bumpers, mirrors and lower wheel faces",
+    "problem": "The bumpers and mirrors have red smears and the lower tyres are blood-red instead of dark grey. This is texture bleed, not clean paint.",
+    "evidence": "SOURCE PHOTO 1 reference (front and back views: dark grey bumpers and mirrors)"
+   },
+   {
+    "by": "Claude",
+    "view": "RENDER 3 front; RENDER 7 rear; RENDER 8 rear, neutral white",
+    "part": "Body texture",
+    "problem": "Black and coloured speckle noise is scattered across the tailgate, hood and lamps. The lamp and window edges are fuzzy with red fringes, and the headlights have red rims.",
+    "evidence": "SOURCE PHOTO 1 reference (clean flat paint)"
+   },
+   {
+    "by": "Claude",
+    "view": "RENDER 2 three quarter, neutral white; RENDER 6 side left, neutral white",
+    "part": "Roof and body sides",
+    "problem": "There are visible vertical ripples and creases across the roof and side panels, and the roof's top edge is wavy in the side silhouette. The wavy surface the rework was meant to remove is still there.",
+    "evidence": "SOURCE PHOTO 1 reference (smooth panels)"
+   },
+   {
+    "by": "Claude",
+    "view": "RENDER 1 three quarter, as painted; RENDER 2 three quarter, neutral white",
+    "part": "A-pillar by the mirror",
+    "problem": "A pale sliver or white streak still shows along the A-pillar between the windscreen and the door window. The colour boundary at the pillar and hood edge is ragged.",
+    "evidence": "SOURCE PHOTO 1 reference (three-quarter view)"
+   },
+   {
+    "by": "Claude",
+    "view": "RENDER 7 rear, as painted; RENDER 8 rear, neutral white",
+    "part": "Under the rear bumper",
+    "problem": "A large flat triangular facet fills the area under the rear bumper and looks unfinished.",
+    "evidence": "SOURCE PHOTO 1 reference (back view: plain dark bumper)"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 1, RENDER 2, RENDER 3",
+    "part": "A-pillar and cowl base",
+    "problem": "Severe mesh crumpling and tearing at the base of the A-pillars where they meet the cowl and front fenders, causing visible jagged edges and dark geometric artifacts.",
+    "evidence": "SOURCE PHOTO 1 (three-quarter and front views show clean, smooth, continuous transitions along the A-pillars and cowl)"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 1, RENDER 3, RENDER 5, RENDER 7",
+    "part": "Body texture and materials",
+    "problem": "Texture map is noisy, speckled with dark artifacts, and suffers from heavy color bleeding across material boundaries (red paint bleeding onto wheel hubs, tires, and bumper trim).",
+    "evidence": "SOURCE PHOTO 1 (reference illustrates a crisp, clean cartoon finish with distinct color boundaries and solid tones)"
+   }
+  ],
+  "reasons": []
+ },
+ "release": false,
+ "technical_failed": true,
+ "pictures": [
+  "three quarter, as painted",
+  "three quarter, neutral white, shape check",
+  "front, as painted",
+  "front, neutral white, shape check",
+  "side left, as painted",
+  "side left, neutral white, shape check",
+  "rear, as painted",
+  "rear, neutral white, shape check"
+ ]
+}

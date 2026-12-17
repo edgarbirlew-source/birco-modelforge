@@ -1,0 +1,211 @@
+{
+ "id": "lifeucate_bus_v2",
+ "title": "Lifeucate town / School bus v2, rework after owner review",
+ "at": "2026-12-17T13:04:50.989Z",
+ "sha256": "0745b76e460744d36038a19e566c5ce74f206678dfd9ba58a04e1d1b1ec31a38",
+ "inputs": {
+  "sources": [
+   "SOURCE PHOTO 1: reference: Approved school bus drawing (front, three-quarter, side, back)"
+  ],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: three quarter, neutral white, shape check",
+   "RENDER 3: front, as painted",
+   "RENDER 4: front, neutral white, shape check",
+   "RENDER 5: side left, as painted",
+   "RENDER 6: side left, neutral white, shape check",
+   "RENDER 7: rear, as painted",
+   "RENDER 8: rear, neutral white, shape check"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A cartoon minibus that matches the approved sheet's overall box shape, window layout, round headlights, grille and mirrors well, but its textures have speckle noise, half-painted lamps and a red tint bleeding onto the black parts.",
+   "problems": [
+    {
+     "view": "RENDER 3, 4, 7, 8 (front and rear, painted and white)",
+     "part": "Body texture, front and rear faces",
+     "problem": "Salt-and-pepper speckle (scattered black and white dots) over the front panel, bumper, rear panel and rear bumper. It reads as noise baked into the texture, not as a clean cartoon finish.",
+     "evidence": "SOURCE PHOTO 1 (front and back views show clean flat paint)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3 and 4 (front)",
+     "part": "Headlights",
+     "problem": "The round lenses are split horizontally: the top half is a lit yellow lens, the bottom half is white, or red in the painted render. The reference lamps are uniformly lit lenses.",
+     "evidence": "SOURCE PHOTO 1 (front view)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 7 and 8 (rear)",
+     "part": "Tail lights",
+     "problem": "Only the top segment of each tail lamp is red. The middle is white with red speckle and the bottom is a pale empty block. The reference has fully red stacked rectangular tail lamps.",
+     "evidence": "SOURCE PHOTO 1 (back view)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1, 3, 5, 7 (painted)",
+     "part": "Tyres, bumpers, mirrors, hubcaps",
+     "problem": "The red paint is tinted over parts that should stay dark charcoal or black (tyres, bumpers, mirror housings) and over the silver hubcaps, which now read maroon or red. That makes them muddy and hard to read against the body.",
+     "evidence": "SOURCE PHOTO 1 (all views: black tyres and bumpers, grey hubs)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1, 3, 5 (painted)",
+     "part": "Cream belt-line stripe and wheel-arch trim",
+     "problem": "The cream waist stripe running round the body and the cream arch outlines are missing. Only a faint pale smear remains across the front under the windshield.",
+     "evidence": "SOURCE PHOTO 1 (front, three-quarter and side views)",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 5 and 6 (side)",
+     "part": "Front corner and A-pillar silhouette",
+     "problem": "The front profile edge is ragged and stepped, with small jagged notches down the nose, instead of a smooth rounded corner. The front top edge in RENDER 1 and 2 is similarly ragged.",
+     "evidence": "SOURCE PHOTO 1 (side and three-quarter views)",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 3 (front, painted)",
+     "part": "Windshield glass",
+     "problem": "Red paint bleeds onto the glass along the right side of the windshield and near the wiper.",
+     "evidence": "SOURCE PHOTO 1 (front view)",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The shape is close to the approved sheet: the box body, window layout, grille, round headlights and mirrors all read correctly, and the v1 windshield and arch issues look resolved. The textures are not release quality. They carry speckle noise, half-painted headlights and tail lights, and the red paint has bled onto the tyres, bumpers, hubcaps and glass, while the cream stripe and arch trim are missing. Clean up the texture and lamp materials, keep the dark parts dark, and tidy the ragged front edge before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Stylized cartoon school bus / minibus",
+   "problems": [
+    {
+     "view": "RENDER 1",
+     "part": "body paint and livery",
+     "problem": "The bus is painted in an incorrect, mottled red tone instead of the bright yellow and cream two-tone scheme shown in the approved reference drawing; the distinctive cream horizontal beltline stripe around the body is completely absent.",
+     "evidence": "SOURCE PHOTO 1",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1",
+     "part": "textures and material finish",
+     "problem": "The textures across the body, bumpers, trim, and windows are covered in heavy stippling, dirt noise, and color bleed instead of the clean, smooth, solid cartoon materials seen in the reference.",
+     "evidence": "SOURCE PHOTO 1",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3",
+     "part": "destination sign box",
+     "problem": "The destination sign above the windshield lacks the contrasting cream/white display insert and is filled with the same red body color.",
+     "evidence": "SOURCE PHOTO 1",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 5",
+     "part": "windshield profile",
+     "problem": "The front windshield line bows outward awkwardly along the A-pillar instead of following the clean, flat rake shown in the reference side view.",
+     "evidence": "SOURCE PHOTO 1",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "While the underlying geometry captures the overall proportions of the stylized bus well, the asset fails release due to incorrect and heavily degraded texturing. The clean yellow and cream two-tone livery with the prominent beltline stripe is missing, replaced by a noisy, mottled red texture with color bleeding across trim pieces."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "The model reads clearly as the cartoon school bus from the approved reference sheet, with accurate proportions, window layout, and overall style.",
+   "problems": [
+    {
+     "view": "RENDER 7: rear, as painted",
+     "part": "rear lights",
+     "problem": "Rear lights are slightly less rounded and more rectangular than the reference drawing, which shows more circular/oval shapes.",
+     "evidence": "SOURCE PHOTO 1: reference (rear view)",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 8: rear, neutral white, shape check",
+     "part": "rear lights",
+     "problem": "Rear lights again appear more rectangular than the reference, which shows a more oval/circular style.",
+     "evidence": "SOURCE PHOTO 1: reference (rear view)",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "This is a strong match to the approved cartoon bus reference, with all major shapes, proportions, and details present. The only minor issue is the rear lights, which could be a bit more rounded to match the drawing. Otherwise, it is ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "RENDER 3, 4, 7, 8 (front and rear, painted and white)",
+    "part": "Body texture, front and rear faces",
+    "problem": "Salt-and-pepper speckle (scattered black and white dots) over the front panel, bumper, rear panel and rear bumper. It reads as noise baked into the texture, not as a clean cartoon finish.",
+    "evidence": "SOURCE PHOTO 1 (front and back views show clean flat paint)"
+   },
+   {
+    "by": "Claude",
+    "view": "RENDER 3 and 4 (front)",
+    "part": "Headlights",
+    "problem": "The round lenses are split horizontally: the top half is a lit yellow lens, the bottom half is white, or red in the painted render. The reference lamps are uniformly lit lenses.",
+    "evidence": "SOURCE PHOTO 1 (front view)"
+   },
+   {
+    "by": "Claude",
+    "view": "RENDER 7 and 8 (rear)",
+    "part": "Tail lights",
+    "problem": "Only the top segment of each tail lamp is red. The middle is white with red speckle and the bottom is a pale empty block. The reference has fully red stacked rectangular tail lamps.",
+    "evidence": "SOURCE PHOTO 1 (back view)"
+   },
+   {
+    "by": "Claude",
+    "view": "RENDER 1, 3, 5, 7 (painted)",
+    "part": "Tyres, bumpers, mirrors, hubcaps",
+    "problem": "The red paint is tinted over parts that should stay dark charcoal or black (tyres, bumpers, mirror housings) and over the silver hubcaps, which now read maroon or red. That makes them muddy and hard to read against the body.",
+    "evidence": "SOURCE PHOTO 1 (all views: black tyres and bumpers, grey hubs)"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 1",
+    "part": "body paint and livery",
+    "problem": "The bus is painted in an incorrect, mottled red tone instead of the bright yellow and cream two-tone scheme shown in the approved reference drawing; the distinctive cream horizontal beltline stripe around the body is completely absent.",
+    "evidence": "SOURCE PHOTO 1"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 1",
+    "part": "textures and material finish",
+    "problem": "The textures across the body, bumpers, trim, and windows are covered in heavy stippling, dirt noise, and color bleed instead of the clean, smooth, solid cartoon materials seen in the reference.",
+    "evidence": "SOURCE PHOTO 1"
+   }
+  ],
+  "reasons": []
+ },
+ "release": false,
+ "technical_failed": true,
+ "pictures": [
+  "three quarter, as painted",
+  "three quarter, neutral white, shape check",
+  "front, as painted",
+  "front, neutral white, shape check",
+  "side left, as painted",
+  "side left, neutral white, shape check",
+  "rear, as painted",
+  "rear, neutral white, shape check"
+ ]
+}

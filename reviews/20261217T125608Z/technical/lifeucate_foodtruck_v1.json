@@ -1,0 +1,195 @@
+{
+ "rules_version": "model-rules 2026-11-30.3",
+ "results": [
+  {
+   "id": "lifeucate_foodtruck_v1",
+   "blocking": true,
+   "glb": "lifeucate_foodtruck_v1.glb",
+   "qc": {
+    "qc_version": "model-qc 1.0",
+    "rules_version": "model-rules 2026-11-30.3",
+    "model_id": "lifeucate_foodtruck_v1",
+    "kind": "vehicle",
+    "source": "lifeucate_foodtruck_v1.glb",
+    "verdict": "FAIL",
+    "rows": [
+     {
+      "rule": "PFX-M01",
+      "check": "mesh_integrity",
+      "verdict": "FAIL",
+      "severity": "block",
+      "title": "Clean mesh",
+      "expected": "clean mesh: finite, textured parts have UVs, no zero-area or stretched triangles, triangle budget kept",
+      "actual": "8,612 triangles, 0.00% zero-area, 0.360% stretched, size 3.64, 4.53, 5.99 m",
+      "detail": [
+       "0.36% stretched triangles"
+      ]
+     },
+     {
+      "rule": "PFX-M02",
+      "check": "parts_present",
+      "verdict": "FAIL",
+      "severity": "block",
+      "title": "Paint, glass and tyres are separate parts; 4 wheels",
+      "expected": "paint, glass and tyre are separate materials; 4 wheels",
+      "actual": "materials ['paint_body', 'lamp']; wheels 4",
+      "detail": [
+       "no glass material (it would take paint or look wrong)",
+       "no tyre material (it would take paint or look wrong)"
+      ]
+     },
+     {
+      "rule": "PFX-M03",
+      "check": "paint_texture_smooth",
+      "verdict": "FAIL",
+      "severity": "block",
+      "title": "Smooth realistic paint, no colored-pencil look",
+      "expected": "smooth, even paint with no sketch lines or hatching",
+      "actual": "paint_body: strokes 15.5%, fine detail 0.051",
+      "detail": [
+       "pencil/hatch strokes on 15.5% of the paint (max 3%)",
+       "grainy paint detail 0.051 (max 0.015)"
+      ]
+     },
+     {
+      "rule": "PFX-M04",
+      "check": "paint_coverage",
+      "verdict": "FAIL",
+      "severity": "block",
+      "title": "Every body panel takes paint",
+      "expected": "<= 5% of visible body unpainted per view (glass, lights, wheels excluded); no dark patches in paint",
+      "actual": "worst top 77.8% unpainted",
+      "detail": [
+       "side_left: 41.2% of the visible body does not take paint",
+       "side_right: 40.8% of the visible body does not take paint",
+       "front: 44.9% of the visible body does not take paint",
+       "front: 2.5% of the painted body shows dark patches",
+       "rear: 38.4% of the visible body does not take paint",
+       "top: 77.8% of the visible body does not take paint",
+       "three_quarter: 48.5% of the visible body does not take paint",
+       "three_quarter: 3.0% of the painted body shows dark patches"
+      ]
+     },
+     {
+      "rule": "PFX-M05",
+      "check": "never_paint_untouched",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "Glass, tyres and lights never take paint",
+      "expected": "<= 2% of glass/tyre/light pixels change colour when repainted",
+      "actual": "0.00% changed"
+     },
+     {
+      "rule": "PFX-M06",
+      "check": "texture_blotch",
+      "verdict": "FAIL",
+      "severity": "block",
+      "title": "No smeared or blotchy textures",
+      "expected": "texture blotchiness <= 0.04",
+      "actual": "paint_body: 0.119"
+     },
+     {
+      "rule": "PFX-M09",
+      "check": "leftover_paint_color",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "No old paint colour left on the body",
+      "expected": "<= 1% of visible body shows the old paint colour per view (marked magenta in the evidence render)",
+      "actual": "worst side_left 0.0% old colour"
+     },
+     {
+      "rule": "PFX-M07",
+      "check": "ai_look_review",
+      "verdict": "UNVERIFIED",
+      "severity": "warn",
+      "title": "Overall look is game quality (AI look review)",
+      "expected": "AI look review",
+      "actual": "done by the Claude and OpenAI reviewers on these renders"
+     }
+    ],
+    "metrics": {
+     "paint_texture": {
+      "texels": 59389,
+      "stroke_share": 0.1547929751300746,
+      "hf_energy": 0.05117985461100667,
+      "blotch": 0.11861477396946535,
+      "lum_mean": 0.6345102787017822
+     },
+     "paint_coverage": {
+      "side_left": {
+       "unpainted_share": 0.4122,
+       "dark_in_paint": 0.0001,
+       "shell_px": 257952
+      },
+      "side_right": {
+       "unpainted_share": 0.4084,
+       "dark_in_paint": 0.0003,
+       "shell_px": 257424
+      },
+      "front": {
+       "unpainted_share": 0.4493,
+       "dark_in_paint": 0.0246,
+       "shell_px": 388994
+      },
+      "rear": {
+       "unpainted_share": 0.3841,
+       "dark_in_paint": 0.0002,
+       "shell_px": 397329
+      },
+      "top": {
+       "unpainted_share": 0.778,
+       "dark_in_paint": 0.0083,
+       "shell_px": 647732
+      },
+      "three_quarter": {
+       "unpainted_share": 0.4849,
+       "dark_in_paint": 0.0301,
+       "shell_px": 296076
+      }
+     },
+     "leftover_paint_color": {
+      "hue": 25,
+      "sat_min": 0.3,
+      "per_view": {
+       "side_left": 0,
+       "side_right": 0,
+       "front": 0,
+       "rear": 0,
+       "top": 0,
+       "three_quarter": 0
+      }
+     }
+    },
+    "renders": [
+     "lifeucate_foodtruck_v1_white_side_left.png",
+     "lifeucate_foodtruck_v1_white_side_left_fold.png",
+     "lifeucate_foodtruck_v1_white_side_right.png",
+     "lifeucate_foodtruck_v1_white_front.png",
+     "lifeucate_foodtruck_v1_white_rear.png",
+     "lifeucate_foodtruck_v1_white_top.png",
+     "lifeucate_foodtruck_v1_white_three_quarter.png",
+     "lifeucate_foodtruck_v1_white_three_quarter_fold.png",
+     "lifeucate_foodtruck_v1_red_side_left.png",
+     "lifeucate_foodtruck_v1_red_side_left_fold.png",
+     "lifeucate_foodtruck_v1_red_side_right.png",
+     "lifeucate_foodtruck_v1_red_front.png",
+     "lifeucate_foodtruck_v1_red_rear.png",
+     "lifeucate_foodtruck_v1_red_top.png",
+     "lifeucate_foodtruck_v1_red_three_quarter.png",
+     "lifeucate_foodtruck_v1_red_three_quarter_fold.png",
+     "lifeucate_foodtruck_v1_black_side_left.png",
+     "lifeucate_foodtruck_v1_black_side_left_fold.png",
+     "lifeucate_foodtruck_v1_black_side_right.png",
+     "lifeucate_foodtruck_v1_black_front.png",
+     "lifeucate_foodtruck_v1_black_rear.png",
+     "lifeucate_foodtruck_v1_black_top.png",
+     "lifeucate_foodtruck_v1_black_three_quarter.png",
+     "lifeucate_foodtruck_v1_black_three_quarter_fold.png"
+    ],
+    "evidence": [],
+    "seconds": 55.4,
+    "glb_sha256": "0e85de378418e4a01909af76d7db5004e9d0a9a796ae7a53b25ac5484bff90da"
+   }
+  }
+ ]
+}

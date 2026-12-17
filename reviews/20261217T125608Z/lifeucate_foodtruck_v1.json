@@ -1,0 +1,232 @@
+{
+ "id": "lifeucate_foodtruck_v1",
+ "title": "Lifeucate town / Food truck v1, built from the approved food truck drawing",
+ "at": "2026-12-17T13:00:47.566Z",
+ "sha256": "0e85de378418e4a01909af76d7db5004e9d0a9a796ae7a53b25ac5484bff90da",
+ "inputs": {
+  "sources": [
+   "SOURCE PHOTO 1: reference: Approved food truck drawing (front, three-quarter, side, back)"
+  ],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: three quarter, neutral white, shape check",
+   "RENDER 3: front, as painted",
+   "RENDER 4: front, neutral white, shape check",
+   "RENDER 5: side left, as painted",
+   "RENDER 6: side left, neutral white, shape check",
+   "RENDER 7: rear, as painted",
+   "RENDER 8: rear, neutral white, shape check"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A boxy retro food truck that matches the drawing's silhouette, vent, grille, headlights and rear doors well, but its painted colours, awning and serving window clearly do not match the approved sheet.",
+   "problems": [
+    {
+     "view": "Renders 1, 3, 5, 7 (as painted)",
+     "part": "Upper body / cream panels",
+     "problem": "All of the body that should be cream reads as a strong red/salmon. That includes the cab front, upper sides, roof edge band and rear doors. It is not the drawing's own colours, as the description claims.",
+     "evidence": "Source photo 1 (all four views): cream upper body with teal lower band",
+     "severity": "major"
+    },
+    {
+     "view": "Renders 1, 5 (as painted) and 2, 6",
+     "part": "Awning",
+     "problem": "The stripes are inverted and washed out: pale cream stripes on red (or on white in render 6). The drawing has bold red-orange and cream stripes. The striped valance looks painted flat onto the body side.",
+     "evidence": "Source photo 1 (three-quarter and side): red-orange/cream striped awning projecting from the body",
+     "severity": "major"
+    },
+    {
+     "view": "Renders 3, 4, 7, 8 (front/rear)",
+     "part": "Awning projection",
+     "problem": "The awning shows edge-on as a plain untextured triangular slab, with no stripes, sticking out from the side.",
+     "evidence": "Source photo 1 (three-quarter view)",
+     "severity": "minor"
+    },
+    {
+     "view": "Renders 1, 5 (as painted)",
+     "part": "Serving window interior and counter",
+     "problem": "The window is flat and tinted red or grey. It lacks the warm amber lit interior, and the counter is not wood-brown. The condiment bottles are white or red instead of red and yellow.",
+     "evidence": "Source photo 1 (side and three-quarter): warmly lit window, orange-brown wooden counter, red/yellow bottles",
+     "severity": "major"
+    },
+    {
+     "view": "Renders 1, 3, 5, 7",
+     "part": "Front and rear bumpers, wheels",
+     "problem": "The bumpers are tinted red or pink instead of grey/chrome. The tyres and hubs are tinted dark red instead of black and silver.",
+     "evidence": "Source photo 1 (front and back views): grey bumpers, black tyres, silver hubs",
+     "severity": "major"
+    },
+    {
+     "view": "Renders 3, 4, 7, 8",
+     "part": "Texture surface",
+     "problem": "Speckled dark and light noise dots are scattered over the body and windows. The cab front and windscreen edges look smeared and wavy.",
+     "evidence": "Source photo 1 (front and back): clean flat paint",
+     "severity": "minor"
+    },
+    {
+     "view": "Renders 1, 3, 7",
+     "part": "Roof vent",
+     "problem": "The chrome vent cap is lumpy and faceted, with red streaks, instead of a smooth round dome.",
+     "evidence": "Source photo 1 (all views): smooth chrome vent",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The shape fit is good: silhouette, cab, windows, grille, headlights, rear doors and tail lights all line up with the drawing. The painted texture is badly off, though: the cream areas, bumpers and wheels come out red. The awning stripes and the lit wooden serving counter also do not match the approved sheet. Fix the colour/texture bake and the awning/window paint, then clean up the speckle noise before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Retro food truck",
+   "problems": [
+    {
+     "view": "three quarter (Render 1, 2), front (Render 3, 4), side (Render 5, 6), rear (Rend",
+     "part": "serving window and awning",
+     "problem": "The serving hatch, counter, and striped awning are built on the driver's (left) side of the truck instead of the passenger/curbside (right) side as designed.",
+     "evidence": "Source Photo 1 (three-quarter view and side view) clearly shows the serving window and awning on the right-hand side of the vehicle.",
+     "severity": "major"
+    },
+    {
+     "view": "front (Render 3, 4)",
+     "part": "windshield",
+     "problem": "The windshield glass panes and surrounding rubber seals are lumpy, warped, and distorted along the bottom and outer edges instead of being clean, symmetrical rounded rectangles.",
+     "evidence": "Source Photo 1 (front view) shows crisp, symmetrical, rounded rectangular windshield frames.",
+     "severity": "major"
+    },
+    {
+     "view": "three quarter (Render 1), front (Render 3), side (Render 5), rear (Render 7)",
+     "part": "body paint / texturing",
+     "problem": "The upper body panels, hood, roof edges, rear doors, and wheels are colored bright red/pink instead of the specified retro cream color. In alternate renders (Render 2, 6), the interior appliances and condiments appear completely grayscale rather than colored.",
+     "evidence": "Source Photo 1 shows a two-tone cream upper body and teal lower body, with warm wood interior finishes and colored condiment bottles.",
+     "severity": "major"
+    },
+    {
+     "view": "front (Render 3, 4), rear (Render 7, 8)",
+     "part": "awning end caps",
+     "problem": "The front and rear ends of the awning are flat, unmodeled open planar triangles lacking proper depth, framing, or interior lining.",
+     "evidence": "Source Photo 1 (three-quarter view) shows the awning structure with visible support struts and fabric overhang.",
+     "severity": "minor"
+    },
+    {
+     "view": "rear (Render 7, 8)",
+     "part": "taillight mounts",
+     "problem": "The vertical stacks of round taillights are mounted on rectangular backing plates that cut across the body seam, which are not present on the reference.",
+     "evidence": "Source Photo 1 (rear view) shows the taillights mounted directly onto the rear body panel without rectangular backing plates.",
+     "severity": "minor"
+    },
+    {
+     "view": "front (Render 3, 4), three quarter (Render 1, 2)",
+     "part": "side mirror mounts",
+     "problem": "The side mirrors are mounted via thick, solid horizontal blocks instead of thin tubular metal brackets.",
+     "evidence": "Source Photo 1 (front and 3/4 views) shows slender tubular mounting brackets for the side mirrors.",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The food truck model cannot be approved. The main service window and awning have been placed on the wrong side of the vehicle (left instead of right), the windshield geometry is warped and wavy, and the textures exhibit incorrect coloring (harsh red upper body and untextured/grayscale interior props)."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "The model reads instantly as the intended retro food truck and matches the approved cartoon drawing very closely in shape, proportions, and colour blocking.",
+   "problems": [
+    {
+     "view": "RENDER 3: front, as painted",
+     "part": "Awning (right side)",
+     "problem": "The awning's right edge appears to extend further out than in the reference drawing, making it look slightly more prominent from the front view.",
+     "evidence": "SOURCE PHOTO 1: reference (front view)",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 7: rear, as painted",
+     "part": "Rear door hinges and handles",
+     "problem": "The rear door hinges and handles are slightly less pronounced and less stylized than in the reference drawing, appearing a bit more muted and less cartoonish.",
+     "evidence": "SOURCE PHOTO 1: reference (back view)",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "This is a strong, faithful recreation of the approved food truck drawing, with all key features and proportions well matched. Only minor details like the awning's edge and rear door hardware could be tweaked for even closer fidelity, but these do not affect the overall quality. Ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "Renders 1, 3, 5, 7 (as painted)",
+    "part": "Upper body / cream panels",
+    "problem": "All of the body that should be cream reads as a strong red/salmon. That includes the cab front, upper sides, roof edge band and rear doors. It is not the drawing's own colours, as the description claims.",
+    "evidence": "Source photo 1 (all four views): cream upper body with teal lower band"
+   },
+   {
+    "by": "Claude",
+    "view": "Renders 1, 5 (as painted) and 2, 6",
+    "part": "Awning",
+    "problem": "The stripes are inverted and washed out: pale cream stripes on red (or on white in render 6). The drawing has bold red-orange and cream stripes. The striped valance looks painted flat onto the body side.",
+    "evidence": "Source photo 1 (three-quarter and side): red-orange/cream striped awning projecting from the body"
+   },
+   {
+    "by": "Claude",
+    "view": "Renders 1, 5 (as painted)",
+    "part": "Serving window interior and counter",
+    "problem": "The window is flat and tinted red or grey. It lacks the warm amber lit interior, and the counter is not wood-brown. The condiment bottles are white or red instead of red and yellow.",
+    "evidence": "Source photo 1 (side and three-quarter): warmly lit window, orange-brown wooden counter, red/yellow bottles"
+   },
+   {
+    "by": "Claude",
+    "view": "Renders 1, 3, 5, 7",
+    "part": "Front and rear bumpers, wheels",
+    "problem": "The bumpers are tinted red or pink instead of grey/chrome. The tyres and hubs are tinted dark red instead of black and silver.",
+    "evidence": "Source photo 1 (front and back views): grey bumpers, black tyres, silver hubs"
+   },
+   {
+    "by": "Gemini",
+    "view": "three quarter (Render 1, 2), front (Render 3, 4), side (Render 5, 6), rear (Rend",
+    "part": "serving window and awning",
+    "problem": "The serving hatch, counter, and striped awning are built on the driver's (left) side of the truck instead of the passenger/curbside (right) side as designed.",
+    "evidence": "Source Photo 1 (three-quarter view and side view) clearly shows the serving window and awning on the right-hand side of the vehicle."
+   },
+   {
+    "by": "Gemini",
+    "view": "front (Render 3, 4)",
+    "part": "windshield",
+    "problem": "The windshield glass panes and surrounding rubber seals are lumpy, warped, and distorted along the bottom and outer edges instead of being clean, symmetrical rounded rectangles.",
+    "evidence": "Source Photo 1 (front view) shows crisp, symmetrical, rounded rectangular windshield frames."
+   },
+   {
+    "by": "Gemini",
+    "view": "three quarter (Render 1), front (Render 3), side (Render 5), rear (Render 7)",
+    "part": "body paint / texturing",
+    "problem": "The upper body panels, hood, roof edges, rear doors, and wheels are colored bright red/pink instead of the specified retro cream color. In alternate renders (Render 2, 6), the interior appliances and condiments appear completely grayscale rather than colored.",
+    "evidence": "Source Photo 1 shows a two-tone cream upper body and teal lower body, with warm wood interior finishes and colored condiment bottles."
+   }
+  ],
+  "reasons": []
+ },
+ "release": false,
+ "technical_failed": true,
+ "pictures": [
+  "three quarter, as painted",
+  "three quarter, neutral white, shape check",
+  "front, as painted",
+  "front, neutral white, shape check",
+  "side left, as painted",
+  "side left, neutral white, shape check",
+  "rear, as painted",
+  "rear, neutral white, shape check"
+ ]
+}

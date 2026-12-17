@@ -1,0 +1,323 @@
+{
+ "id": "lifeucate_hatchback_v2",
+ "title": "Lifeucate town / Hatchback car v2, rework after owner review",
+ "at": "2026-12-17T13:06:11.296Z",
+ "sha256": "bb0b7ad247c76034e1e935c58fbdd65b4116d354044f84f05490ae28e1deaf47",
+ "inputs": {
+  "sources": [
+   "SOURCE PHOTO 1: reference: Approved hatchback drawing (front, three-quarter, side, back)"
+  ],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: three quarter, neutral white, shape check",
+   "RENDER 3: front, as painted",
+   "RENDER 4: front, neutral white, shape check",
+   "RENDER 5: side left, as painted",
+   "RENDER 6: side left, neutral white, shape check",
+   "RENDER 7: rear, as painted",
+   "RENDER 8: rear, neutral white, shape check"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "The model reads as the small round-lamp hatchback from the sheet with a broadly correct cabin, glass, doors and face, but it is painted solid red without the cream lower band and has torn edges, streaky surfaces and seams that look unfinished.",
+   "problems": [
+    {
+     "view": "RENDER 1 (three quarter, as painted), RENDER 5 (side left, as painted), RENDER 7",
+     "part": "Two-tone body: cream bumpers, sills and lower door band",
+     "problem": "The whole car is one red colour. The cream lower bumpers, sill band and lower door panels that define the design on the sheet are missing, so the car reads clearly differently from the approved drawing.",
+     "evidence": "SOURCE PHOTO 1 (all four views)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1 (three quarter, as painted), RENDER 2 (three quarter, neutral white)",
+     "part": "A-pillar, front wing and front corner silhouette",
+     "problem": "The edges are ragged and torn, with jagged stepped fragments along the A-pillar, the front wing top and the front bumper corner. The silhouette breaks up instead of having the smooth rounded corners in the drawing.",
+     "evidence": "SOURCE PHOTO 1 (three-quarter view)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 2 (three quarter, neutral white), RENDER 6 (side left, neutral white)",
+     "part": "Front wing, rear quarter panel and doors",
+     "problem": "The surfaces are wavy and streaky, with vertical ripples across the front wing, the rear quarter and the lower doors where the sheet shows smooth panels.",
+     "evidence": "SOURCE PHOTO 1 (side view)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 5 (side left, as painted)",
+     "part": "Wheel arches",
+     "problem": "A thin white line or gap shows around both arch lips, so the arches are not clean.",
+     "evidence": "SOURCE PHOTO 1 (side view)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 5 (side left, as painted), RENDER 6 (side left, neutral white)",
+     "part": "Front headlamp and rear tail lamp in profile",
+     "problem": "Lamp pieces poke out past the body silhouette as flat slivers: an orange strip at the rear edge and a pale strip at the front. The front and rear ends are also cut off vertically instead of curving into the bumpers.",
+     "evidence": "SOURCE PHOTO 1 (side view)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3 (front, as painted), RENDER 7 (rear, as painted), RENDER 8 (rear, neutr",
+     "part": "Texture across front, rear and lamps",
+     "problem": "Black and white speckle noise is scattered over the bumpers, tailgate, headlamps and tail lamps.",
+     "evidence": "SOURCE PHOTO 1 (front and back views)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3 (front, as painted), RENDER 7 (rear, as painted)",
+     "part": "Front indicators and rear bumper reflectors",
+     "problem": "The amber front indicators and red rear reflectors in the bumpers are pale or body-coloured rectangles instead.",
+     "evidence": "SOURCE PHOTO 1 (front and back views)",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 1 (three quarter, as painted)",
+     "part": "Door mirrors",
+     "problem": "The mirrors are hard-edged boxes with a smeared texture instead of the rounded dark mirrors in the drawing.",
+     "evidence": "SOURCE PHOTO 1 (three-quarter view)",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 3 (front, as painted), RENDER 7 (rear, as painted)",
+     "part": "Wheels seen end-on",
+     "problem": "The wheels read as dark rectangular blocks under the body, with no rounded tyre shape.",
+     "evidence": "SOURCE PHOTO 1 (front and back views)",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The overall shape, glass, round lamps and grille now follow the approved sheet, but the car is all red and has lost the cream two-tone lower band. The geometry has torn jagged edges at the A-pillar and front corner, rippled panels, white seams around the arches and lamp slivers poking out of the silhouette, and the texture is covered in speckle noise. These need fixing before it can go into the show."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "stylized compact cartoon hatchback",
+   "problems": [
+    {
+     "view": "all views (visible in Renders 1, 3, 5, 7)",
+     "part": "side mirrors",
+     "problem": "Side mirrors are modelled as sharp, boxy rectangular prisms instead of the smooth, rounded aerodynamic pods depicted across all views in the reference art.",
+     "evidence": "Source Photo 1 (front, three-quarter, side, and rear views)",
+     "severity": "major"
+    },
+    {
+     "view": "Renders 1, 2, 5, 6",
+     "part": "headlights",
+     "problem": "Headlamps stick out from the front fascia like protruding cylindrical cans with flat faces, rather than following the curved form of the front fenders with rounded lens covers.",
+     "evidence": "Source Photo 1 (three-quarter and side views)",
+     "severity": "major"
+    },
+    {
+     "view": "Renders 1, 2",
+     "part": "A-pillar base and front fender seam",
+     "problem": "Visible jagged stepping, pinched topology, and distorted texture stretching where the front right fender meets the A-pillar and hood.",
+     "evidence": "Source Photo 1 (three-quarter view)",
+     "severity": "major"
+    },
+    {
+     "view": "Renders 5, 6",
+     "part": "wheel arches",
+     "problem": "Irregular dark crescent geometry/clipping sits within the wheel wells above the tires rather than a cleanly cut, smooth circular fender arch.",
+     "evidence": "Source Photo 1 (side view)",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model has significant geometric discrepancies against the approved design sheet. The side mirrors are primitive rectangular boxes rather than smooth rounded shapes, the headlights protrude awkwardly like cylindrical barrels, and there is pinching and topological distortion around the A-pillar base."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "The model reads as a cartoon hatchback and matches the intended reference in overall proportions and silhouette, but has several visible surface and detail issues.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "front fender and hood surfaces",
+     "problem": "Noticeable wavy and lumpy surfaces on the hood and front fender, which should be smooth and clean per the reference drawing.",
+     "evidence": "SOURCE PHOTO 1: reference (three-quarter view)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 2: three quarter, neutral white",
+     "part": "front fender and hood surfaces",
+     "problem": "Surface lumpiness and visible scan artifacts are prominent, especially on the hood and above the wheel arch.",
+     "evidence": "SOURCE PHOTO 1: reference (three-quarter view)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3: front, as painted",
+     "part": "headlamp area",
+     "problem": "Headlamp lenses are not fully round and clean as in the reference; they appear slightly distorted and not as crisp.",
+     "evidence": "SOURCE PHOTO 1: reference (front view)",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 4: front, neutral white",
+     "part": "front bumper and grille",
+     "problem": "Surface waviness and lack of crispness in the grille and bumper area, which should be smooth and flat per the drawing.",
+     "evidence": "SOURCE PHOTO 1: reference (front view)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 5: side left, as painted",
+     "part": "wheel arches and lower door area",
+     "problem": "Wheel arches and lower door surfaces show unevenness and lack the clean, rounded cartoon finish of the reference.",
+     "evidence": "SOURCE PHOTO 1: reference (side view)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 7: rear, as painted",
+     "part": "rear bumper and lamp area",
+     "problem": "Surface is lumpy and rear lamps are not as cleanly defined as in the reference drawing.",
+     "evidence": "SOURCE PHOTO 1: reference (rear view)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 8: rear, neutral white",
+     "part": "rear bumper and lamp area",
+     "problem": "Lumpy surface and lack of crispness in lamp and bumper shapes; the cartoon reference is much smoother and more defined.",
+     "evidence": "SOURCE PHOTO 1: reference (rear view)",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model matches the reference in overall shape and proportions, but the surfaces are too lumpy and wavy for the clean cartoon style shown in the drawing. The wheel arches, hood, and bumpers need to be smoothed and cleaned up, and the lamps should be more crisply defined. Please address these surface and detail issues before release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "RENDER 1 (three quarter, as painted), RENDER 5 (side left, as painted), RENDER 7",
+    "part": "Two-tone body: cream bumpers, sills and lower door band",
+    "problem": "The whole car is one red colour. The cream lower bumpers, sill band and lower door panels that define the design on the sheet are missing, so the car reads clearly differently from the approved drawing.",
+    "evidence": "SOURCE PHOTO 1 (all four views)"
+   },
+   {
+    "by": "Claude",
+    "view": "RENDER 1 (three quarter, as painted), RENDER 2 (three quarter, neutral white)",
+    "part": "A-pillar, front wing and front corner silhouette",
+    "problem": "The edges are ragged and torn, with jagged stepped fragments along the A-pillar, the front wing top and the front bumper corner. The silhouette breaks up instead of having the smooth rounded corners in the drawing.",
+    "evidence": "SOURCE PHOTO 1 (three-quarter view)"
+   },
+   {
+    "by": "Claude",
+    "view": "RENDER 2 (three quarter, neutral white), RENDER 6 (side left, neutral white)",
+    "part": "Front wing, rear quarter panel and doors",
+    "problem": "The surfaces are wavy and streaky, with vertical ripples across the front wing, the rear quarter and the lower doors where the sheet shows smooth panels.",
+    "evidence": "SOURCE PHOTO 1 (side view)"
+   },
+   {
+    "by": "Claude",
+    "view": "RENDER 5 (side left, as painted)",
+    "part": "Wheel arches",
+    "problem": "A thin white line or gap shows around both arch lips, so the arches are not clean.",
+    "evidence": "SOURCE PHOTO 1 (side view)"
+   },
+   {
+    "by": "Claude",
+    "view": "RENDER 5 (side left, as painted), RENDER 6 (side left, neutral white)",
+    "part": "Front headlamp and rear tail lamp in profile",
+    "problem": "Lamp pieces poke out past the body silhouette as flat slivers: an orange strip at the rear edge and a pale strip at the front. The front and rear ends are also cut off vertically instead of curving into the bumpers.",
+    "evidence": "SOURCE PHOTO 1 (side view)"
+   },
+   {
+    "by": "Claude",
+    "view": "RENDER 3 (front, as painted), RENDER 7 (rear, as painted), RENDER 8 (rear, neutr",
+    "part": "Texture across front, rear and lamps",
+    "problem": "Black and white speckle noise is scattered over the bumpers, tailgate, headlamps and tail lamps.",
+    "evidence": "SOURCE PHOTO 1 (front and back views)"
+   },
+   {
+    "by": "Gemini",
+    "view": "all views (visible in Renders 1, 3, 5, 7)",
+    "part": "side mirrors",
+    "problem": "Side mirrors are modelled as sharp, boxy rectangular prisms instead of the smooth, rounded aerodynamic pods depicted across all views in the reference art.",
+    "evidence": "Source Photo 1 (front, three-quarter, side, and rear views)"
+   },
+   {
+    "by": "Gemini",
+    "view": "Renders 1, 2, 5, 6",
+    "part": "headlights",
+    "problem": "Headlamps stick out from the front fascia like protruding cylindrical cans with flat faces, rather than following the curved form of the front fenders with rounded lens covers.",
+    "evidence": "Source Photo 1 (three-quarter and side views)"
+   },
+   {
+    "by": "Gemini",
+    "view": "Renders 1, 2",
+    "part": "A-pillar base and front fender seam",
+    "problem": "Visible jagged stepping, pinched topology, and distorted texture stretching where the front right fender meets the A-pillar and hood.",
+    "evidence": "Source Photo 1 (three-quarter view)"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "front fender and hood surfaces",
+    "problem": "Noticeable wavy and lumpy surfaces on the hood and front fender, which should be smooth and clean per the reference drawing.",
+    "evidence": "SOURCE PHOTO 1: reference (three-quarter view)"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 2: three quarter, neutral white",
+    "part": "front fender and hood surfaces",
+    "problem": "Surface lumpiness and visible scan artifacts are prominent, especially on the hood and above the wheel arch.",
+    "evidence": "SOURCE PHOTO 1: reference (three-quarter view)"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 4: front, neutral white",
+    "part": "front bumper and grille",
+    "problem": "Surface waviness and lack of crispness in the grille and bumper area, which should be smooth and flat per the drawing.",
+    "evidence": "SOURCE PHOTO 1: reference (front view)"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 5: side left, as painted",
+    "part": "wheel arches and lower door area",
+    "problem": "Wheel arches and lower door surfaces show unevenness and lack the clean, rounded cartoon finish of the reference.",
+    "evidence": "SOURCE PHOTO 1: reference (side view)"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 7: rear, as painted",
+    "part": "rear bumper and lamp area",
+    "problem": "Surface is lumpy and rear lamps are not as cleanly defined as in the reference drawing.",
+    "evidence": "SOURCE PHOTO 1: reference (rear view)"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 8: rear, neutral white",
+    "part": "rear bumper and lamp area",
+    "problem": "Lumpy surface and lack of crispness in lamp and bumper shapes; the cartoon reference is much smoother and more defined.",
+    "evidence": "SOURCE PHOTO 1: reference (rear view)"
+   }
+  ],
+  "reasons": []
+ },
+ "release": false,
+ "technical_failed": true,
+ "pictures": [
+  "three quarter, as painted",
+  "three quarter, neutral white, shape check",
+  "front, as painted",
+  "front, neutral white, shape check",
+  "side left, as painted",
+  "side left, neutral white, shape check",
+  "rear, as painted",
+  "rear, neutral white, shape check"
+ ]
+}

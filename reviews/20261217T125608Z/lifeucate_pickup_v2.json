@@ -1,0 +1,232 @@
+{
+ "id": "lifeucate_pickup_v2",
+ "title": "Lifeucate town / Pickup truck v2, rework after owner review",
+ "at": "2026-12-17T13:01:58.915Z",
+ "sha256": "726348f3f1282d1c5e0390ba4b8b7e0dae2d2309f1315288cc4e41f0706c5ef6",
+ "inputs": {
+  "sources": [
+   "SOURCE PHOTO 1: reference: Approved pickup truck drawing (front, three-quarter, side, back)"
+  ],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: three quarter, neutral white, shape check",
+   "RENDER 3: front, as painted",
+   "RENDER 4: front, neutral white, shape check",
+   "RENDER 5: side left, as painted",
+   "RENDER 6: side left, neutral white, shape check",
+   "RENDER 7: rear, as painted",
+   "RENDER 8: rear, neutral white, shape check"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Reads clearly as the reference crew-cab pickup with a tan lower trim, open bed and matching lamp and grille layout, but the surface and texture are visibly broken in several places.",
+   "problems": [
+    {
+     "view": "Render 3/4 (front, as painted / neutral white)",
+     "part": "Front and rear faces overall",
+     "problem": "Dense black speckle noise covers the hood, grille, bumper and headlamps. It also covers the whole tailgate and rear window in Renders 7/8. This looks like broken texture or z-fighting, not paint.",
+     "evidence": "Source 1, front and back views (clean surfaces)",
+     "severity": "major"
+    },
+    {
+     "view": "Render 3/4 (front)",
+     "part": "Hood leading edge and front fenders",
+     "problem": "The hood front reads as a flat slab sitting over the lamp line. Thin diagonal fender slivers stick out past it at both sides, so the hood and fenders do not meet cleanly.",
+     "evidence": "Source 1, front view (smooth hood blending into fenders above the grille)",
+     "severity": "major"
+    },
+    {
+     "view": "Render 5/6 (side left)",
+     "part": "Front fender behind headlamp",
+     "problem": "Dark smeared streaks and a black torn patch sit above the front wheel arch. There is also a wavy, lumpy fender surface.",
+     "evidence": "Source 1, side view (clean front fender)",
+     "severity": "major"
+    },
+    {
+     "view": "Render 1/2 (three quarter)",
+     "part": "A-pillar, fender and hood edge",
+     "problem": "Stray pale and white patches remain at the base of the windshield and along the fender edge. This contradicts the claim that they were removed.",
+     "evidence": "Source 1, three-quarter view",
+     "severity": "major"
+    },
+    {
+     "view": "Render 7/8 (rear)",
+     "part": "Under rear bumper",
+     "problem": "A stretched brown wedge-shaped texture smear fills the area below the bumper. The tailgate top shows a dark bar seam.",
+     "evidence": "Source 1, back view (dark hitch recess under a clean bumper)",
+     "severity": "major"
+    },
+    {
+     "view": "Render 5/6 (side left)",
+     "part": "Bed side / rear fender",
+     "problem": "A thin dark horizontal seam line runs across the bed side and rear fender flare. The bed top rail has jagged dark stretched texture.",
+     "evidence": "Source 1, side view",
+     "severity": "minor"
+    },
+    {
+     "view": "Render 3/4 and 7/8 (front/rear)",
+     "part": "Tyres",
+     "problem": "Seen head-on, the tyres are flat-sided boxes with no tread or rounded shoulders.",
+     "evidence": "Source 1, front and back views (rounded treaded tyres)",
+     "severity": "minor"
+    },
+    {
+     "view": "Render 3/4 (front)",
+     "part": "Door mirrors",
+     "problem": "The mirrors are oversized plain blocks, noticeably larger and boxier than in the drawing.",
+     "evidence": "Source 1, front view",
+     "severity": "minor"
+    },
+    {
+     "view": "Render 5/6 (side left)",
+     "part": "Roof line",
+     "problem": "The roof top edge is wavy and uneven instead of a smooth, slightly rounded line.",
+     "evidence": "Source 1, side view",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The overall shape, proportions and layout of the pickup match the approved drawing well, and the bed is now properly open. However, heavy black speckle artefacts on the front and rear, a broken hood-to-fender join, smeared and torn fender texture, leftover pale patches and a stretched smear under the rear bumper mean it is not ready. Clean up the texture and the hood geometry before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Cartoon compact pickup truck",
+   "problems": [
+    {
+     "view": "side left (renders 5, 6) and three-quarter (renders 1, 2)",
+     "part": "front fender",
+     "problem": "Severe hole and broken geometry with missing polygons penetrating through the front fender panel below the side marker emblem.",
+     "evidence": "SOURCE PHOTO 1 side and three-quarter views show smooth, continuous sheet metal over the front wheel arch.",
+     "severity": "major"
+    },
+    {
+     "view": "rear (renders 7, 8)",
+     "part": "undercarriage below rear bumper",
+     "problem": "A solid mound of floating/filled geometry spans underneath the rear bumper, blocking the clearance between the rear tires and the ground.",
+     "evidence": "SOURCE PHOTO 1 rear view shows open clearance and clean empty space beneath the rear bumper.",
+     "severity": "major"
+    },
+    {
+     "view": "three-quarter (renders 1, 2) and side left (renders 5, 6)",
+     "part": "side mirrors",
+     "problem": "Mirrors are modelled as harsh, rectangular box blocks rather than smooth, contoured aerodynamic housings.",
+     "evidence": "SOURCE PHOTO 1 shows curved, softly rounded side mirrors.",
+     "severity": "minor"
+    },
+    {
+     "view": "three-quarter (renders 1, 2) and front (renders 3, 4)",
+     "part": "cowl / base of windshield",
+     "problem": "Dented, jagged topology and distorted edge flow along the cowl area where the hood meets the windshield.",
+     "evidence": "SOURCE PHOTO 1 front and three-quarter views show a clean, flush transition from hood to cowl.",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model has critical mesh defects: a visible puncture/hole in the front fender panel and an anomalous solid geometry blob obstructing the rear undercarriage beneath the bumper. These major geometry errors must be fixed before release."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "The model reads as a cartoon pickup truck and matches the approved reference sheet very closely in shape, proportions, and colours.",
+   "problems": [
+    {
+     "view": "RENDER 3: front, as painted",
+     "part": "front bumper and grille",
+     "problem": "The lower grille and bumper are slightly less rounded and more angular than in the reference drawing, which has a softer, more pillowy look.",
+     "evidence": "SOURCE PHOTO 1: reference (front view)",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 7: rear, as painted",
+     "part": "tailgate handle",
+     "problem": "The tailgate handle is less pronounced and slightly smaller than in the reference drawing, where it is more visible and cartoonishly large.",
+     "evidence": "SOURCE PHOTO 1: reference (back view)",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "This is a strong match to the approved cartoon reference, with all major features and proportions correct. Only minor differences in the roundness of the bumper/grille and the size of the tailgate handle are visible. Ready for release after these small notes."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "Render 3/4 (front, as painted / neutral white)",
+    "part": "Front and rear faces overall",
+    "problem": "Dense black speckle noise covers the hood, grille, bumper and headlamps. It also covers the whole tailgate and rear window in Renders 7/8. This looks like broken texture or z-fighting, not paint.",
+    "evidence": "Source 1, front and back views (clean surfaces)"
+   },
+   {
+    "by": "Claude",
+    "view": "Render 3/4 (front)",
+    "part": "Hood leading edge and front fenders",
+    "problem": "The hood front reads as a flat slab sitting over the lamp line. Thin diagonal fender slivers stick out past it at both sides, so the hood and fenders do not meet cleanly.",
+    "evidence": "Source 1, front view (smooth hood blending into fenders above the grille)"
+   },
+   {
+    "by": "Claude",
+    "view": "Render 5/6 (side left)",
+    "part": "Front fender behind headlamp",
+    "problem": "Dark smeared streaks and a black torn patch sit above the front wheel arch. There is also a wavy, lumpy fender surface.",
+    "evidence": "Source 1, side view (clean front fender)"
+   },
+   {
+    "by": "Claude",
+    "view": "Render 1/2 (three quarter)",
+    "part": "A-pillar, fender and hood edge",
+    "problem": "Stray pale and white patches remain at the base of the windshield and along the fender edge. This contradicts the claim that they were removed.",
+    "evidence": "Source 1, three-quarter view"
+   },
+   {
+    "by": "Claude",
+    "view": "Render 7/8 (rear)",
+    "part": "Under rear bumper",
+    "problem": "A stretched brown wedge-shaped texture smear fills the area below the bumper. The tailgate top shows a dark bar seam.",
+    "evidence": "Source 1, back view (dark hitch recess under a clean bumper)"
+   },
+   {
+    "by": "Gemini",
+    "view": "side left (renders 5, 6) and three-quarter (renders 1, 2)",
+    "part": "front fender",
+    "problem": "Severe hole and broken geometry with missing polygons penetrating through the front fender panel below the side marker emblem.",
+    "evidence": "SOURCE PHOTO 1 side and three-quarter views show smooth, continuous sheet metal over the front wheel arch."
+   },
+   {
+    "by": "Gemini",
+    "view": "rear (renders 7, 8)",
+    "part": "undercarriage below rear bumper",
+    "problem": "A solid mound of floating/filled geometry spans underneath the rear bumper, blocking the clearance between the rear tires and the ground.",
+    "evidence": "SOURCE PHOTO 1 rear view shows open clearance and clean empty space beneath the rear bumper."
+   }
+  ],
+  "reasons": []
+ },
+ "release": false,
+ "technical_failed": true,
+ "pictures": [
+  "three quarter, as painted",
+  "three quarter, neutral white, shape check",
+  "front, as painted",
+  "front, neutral white, shape check",
+  "side left, as painted",
+  "side left, neutral white, shape check",
+  "rear, as painted",
+  "rear, neutral white, shape check"
+ ]
+}

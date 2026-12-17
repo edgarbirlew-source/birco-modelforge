@@ -1,0 +1,224 @@
+{
+ "id": "lifeucate_bench_v2",
+ "title": "Lifeucate town / Park bench v2, rework after owner review",
+ "at": "2026-12-17T13:07:13.569Z",
+ "sha256": "50df78c335d2773241553abf3803c6e01ad9cccf1fbe493454f61d0882ee913b",
+ "inputs": {
+  "sources": [
+   "SOURCE PHOTO 1: reference: Approved street props drawing; the bench is the second row"
+  ],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "A slatted park bench whose cast-iron ends are opaque black square boards with the end shape printed on them, so it does not read like the open cast-iron ends of the approved drawing.",
+   "problems": [
+    {
+     "view": "2. RENDER 1: three quarter, as painted",
+     "part": "Cast-iron bench ends",
+     "problem": "Each end is a solid square plate with a black background. The iron outline is only a picture on the plate, not a cut-out shape, so two big black rectangles box in the bench.",
+     "evidence": "1. SOURCE PHOTO 1: reference, bench row (open cast-iron ends with see-through gaps)",
+     "severity": "major"
+    },
+    {
+     "view": "3. RENDER 2: front, as painted",
+     "part": "Side plate texture",
+     "problem": "The iron silhouette is grey-brown on solid black, with grainy, speckled edges, stray red pixels and a dark dot near the lower back leg. It looks like a noisy traced image rather than smooth cast iron.",
+     "evidence": "1. SOURCE PHOTO 1: reference, bench row (clean dark charcoal iron)",
+     "severity": "major"
+    },
+    {
+     "view": "5. RENDER 4: rear, as painted",
+     "part": "Side plate texture (other end)",
+     "problem": "It has the same opaque black square background, grainy edges, red specks and stray dot as the first end.",
+     "evidence": "1. SOURCE PHOTO 1: reference, bench row",
+     "severity": "major"
+    },
+    {
+     "view": "4. RENDER 3: side left, as painted",
+     "part": "End plates seen edge-on",
+     "problem": "The ends are full-height flat boards that stick up above the backrest and down below the seat. Their tops and bottoms are notched and ragged, instead of shaped iron legs and arms.",
+     "evidence": "1. SOURCE PHOTO 1: reference, bench row front view",
+     "severity": "major"
+    },
+    {
+     "view": "4. RENDER 3: side left, as painted",
+     "part": "Slats",
+     "problem": "The slat edges carry dark speckled bands that read as painted-on lines and dirt, which goes against the brief of 'no painted-on lines'. The boards also look flat rather than rounded.",
+     "evidence": "1. SOURCE PHOTO 1: reference, bench row (clean warm wooden slats)",
+     "severity": "minor"
+    },
+    {
+     "view": "3. RENDER 2: front, as painted",
+     "part": "Iron end shape",
+     "problem": "The traced outline is blobby and lumpy, with a drip-like bump under the armrest and a thick pillar. It lacks the cleaner scrolled arm and leg curves of the drawing.",
+     "evidence": "1. SOURCE PHOTO 1: reference, bench row side view (third column)",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 1: three quarter, as painted",
+     "part": "Slat attachment",
+     "problem": "The back and seat slats end against the black plate area, not on the iron arms and legs, so they read as floating between two boards.",
+     "evidence": "1. SOURCE PHOTO 1: reference, bench row three-quarter (second column)",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The bench ends are opaque black square plates with the iron shape painted on them, so the model reads as a bench between two black boards. The ends need the iron shape cut out as real geometry, or an alpha cutout, with a clean charcoal finish and no noisy speckled edges. The slats are close to the drawing but should lose the dark painted edge bands."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 1,
+   "looks_like": "park bench with unmasked flat rectangular texture cards for the cast iron sides",
+   "problems": [
+    {
+     "view": "RENDER 1",
+     "part": "side frames",
+     "problem": "The side frames are unmasked flat rectangular cards with solid black backgrounds instead of cut-out 3D geometry, leaving giant black rectangular walls on both ends of the bench.",
+     "evidence": "SOURCE PHOTO 1",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 2",
+     "part": "side frame cutout",
+     "problem": "Negative spaces between legs, underneath the armrest, and surrounding the frame silhouette are completely opaque black instead of open space.",
+     "evidence": "SOURCE PHOTO 1",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3",
+     "part": "side frame thickness and profile",
+     "problem": "The cast-iron ends lack 3D dimensional form, bevels, and curved footings, appearing as wafer-thin planar sheets.",
+     "evidence": "SOURCE PHOTO 1",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1",
+     "part": "backrest slats",
+     "problem": "The model features 3 backrest slats instead of the 2 wide slats shown in the reference drawing.",
+     "evidence": "SOURCE PHOTO 1",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model is completely broken for use in-game. The cast-iron side supports are non-transparent rectangular quads with solid black backgrounds instead of modeled or properly alpha-clipped 3D geometry."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "The model reads clearly as the intended cartoon park bench, but the side panels are implemented as flat plates with the silhouette painted on, not as actual shaped cast-iron ends as shown in the reference drawing.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "side panels (bench ends)",
+     "problem": "The side panels are flat planes with the silhouette painted on, rather than being modeled in the actual cast-iron shape with cutouts and curves as in the reference drawing.",
+     "evidence": "SOURCE PHOTO 1: reference: Approved street props drawing",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3: side left, as painted",
+     "part": "side panel (profile)",
+     "problem": "The side panel is a solid flat plate with a painted outline, missing the open cutout shapes and 3D contour present in the reference drawing.",
+     "evidence": "SOURCE PHOTO 1: reference: Approved street props drawing",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The bench matches the cartoon style and proportions, but the side panels are just flat plates with painted silhouettes instead of being shaped and cut out as in the approved reference. Please model the side panels with the correct 3D shape and cutouts to match the drawing before release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "2. RENDER 1: three quarter, as painted",
+    "part": "Cast-iron bench ends",
+    "problem": "Each end is a solid square plate with a black background. The iron outline is only a picture on the plate, not a cut-out shape, so two big black rectangles box in the bench.",
+    "evidence": "1. SOURCE PHOTO 1: reference, bench row (open cast-iron ends with see-through gaps)"
+   },
+   {
+    "by": "Claude",
+    "view": "3. RENDER 2: front, as painted",
+    "part": "Side plate texture",
+    "problem": "The iron silhouette is grey-brown on solid black, with grainy, speckled edges, stray red pixels and a dark dot near the lower back leg. It looks like a noisy traced image rather than smooth cast iron.",
+    "evidence": "1. SOURCE PHOTO 1: reference, bench row (clean dark charcoal iron)"
+   },
+   {
+    "by": "Claude",
+    "view": "5. RENDER 4: rear, as painted",
+    "part": "Side plate texture (other end)",
+    "problem": "It has the same opaque black square background, grainy edges, red specks and stray dot as the first end.",
+    "evidence": "1. SOURCE PHOTO 1: reference, bench row"
+   },
+   {
+    "by": "Claude",
+    "view": "4. RENDER 3: side left, as painted",
+    "part": "End plates seen edge-on",
+    "problem": "The ends are full-height flat boards that stick up above the backrest and down below the seat. Their tops and bottoms are notched and ragged, instead of shaped iron legs and arms.",
+    "evidence": "1. SOURCE PHOTO 1: reference, bench row front view"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 1",
+    "part": "side frames",
+    "problem": "The side frames are unmasked flat rectangular cards with solid black backgrounds instead of cut-out 3D geometry, leaving giant black rectangular walls on both ends of the bench.",
+    "evidence": "SOURCE PHOTO 1"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 2",
+    "part": "side frame cutout",
+    "problem": "Negative spaces between legs, underneath the armrest, and surrounding the frame silhouette are completely opaque black instead of open space.",
+    "evidence": "SOURCE PHOTO 1"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 3",
+    "part": "side frame thickness and profile",
+    "problem": "The cast-iron ends lack 3D dimensional form, bevels, and curved footings, appearing as wafer-thin planar sheets.",
+    "evidence": "SOURCE PHOTO 1"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "side panels (bench ends)",
+    "problem": "The side panels are flat planes with the silhouette painted on, rather than being modeled in the actual cast-iron shape with cutouts and curves as in the reference drawing.",
+    "evidence": "SOURCE PHOTO 1: reference: Approved street props drawing"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 3: side left, as painted",
+    "part": "side panel (profile)",
+    "problem": "The side panel is a solid flat plate with a painted outline, missing the open cutout shapes and 3D contour present in the reference drawing.",
+    "evidence": "SOURCE PHOTO 1: reference: Approved street props drawing"
+   }
+  ],
+  "reasons": []
+ },
+ "release": false,
+ "technical_failed": true,
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "id": "lifeucate_trashbin_v2",
+ "title": "Lifeucate town / Trash bin v2, rework after owner review",
+ "at": "2026-12-17T13:07:53.199Z",
+ "sha256": "757e573facb2c6666abd5ea09c26970f9c64ebe7193e141f302f81bd41b0d6b6",
+ "inputs": {
+  "sources": [
+   "SOURCE PHOTO 1: reference: Approved street props drawing; the trash bin is the third row"
+  ],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A dark, ribbed, slightly tapered cartoon trash bin with an overhanging lid and a loop handle; it clearly reads as the third-row bin from the sheet, but its base is much heavier than in the drawing.",
+   "problems": [
+    {
+     "view": "2. RENDER 1 three quarter; 3. RENDER 2 front; 4. RENDER 3 side left; 5. RENDER 4",
+     "part": "Base ring",
+     "problem": "The bottom is a thick, wide plinth disc. It sticks out well past the tapered body on every side and takes up about an eighth of the height, so it reads as a pedestal. The drawing has only a thin foot rim, roughly the width of the body bottom.",
+     "evidence": "1. SOURCE PHOTO 1, reference sheet, third row (trash bin)",
+     "severity": "major"
+    },
+    {
+     "view": "3. RENDER 2 front; 4. RENDER 3 side left",
+     "part": "Upper band position",
+     "problem": "The band sits noticeably below the lid, with a strip of exposed ribs between them. In the drawing the band sits close under the lid rim.",
+     "evidence": "1. SOURCE PHOTO 1, reference sheet, third row",
+     "severity": "minor"
+    },
+    {
+     "view": "3. RENDER 2 front; 5. RENDER 4 rear",
+     "part": "Body ribs",
+     "problem": "The ribs are soft, rounded flutes that read as shading. The drawing shows more distinct, evenly spaced vertical ribs with crisper grooves.",
+     "evidence": "1. SOURCE PHOTO 1, reference sheet, third row",
+     "severity": "minor"
+    },
+    {
+     "view": "2. RENDER 1 three quarter",
+     "part": "Overall colour",
+     "problem": "The flat colour is a warm brownish grey, while the sheet's bin is a cooler charcoal grey.",
+     "evidence": "1. SOURCE PHOTO 1, reference sheet, third row",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The v2 bin is clean and solid: the ribs, band, lid and handle are real shapes, and there are no floating parts or holes. The main mismatch is the oversized, thick base plinth, which is far wider and heavier than the thin foot rim on the approved sheet. Slim it down, move the band up under the lid and crisp up the ribs before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "a stylized fluted metal or plastic trash bin with lid and handle",
+   "problems": [
+    {
+     "view": "render 1, 2, 3, 4",
+     "part": "base",
+     "problem": "the base is modeled as a wide, thick, sharp-edged cylindrical slab/plinth with a flat step, whereas the source reference shows a subtle, rounded bead/collar at the bottom that tightly contours the body",
+     "evidence": "source photo 1 (row 3)",
+     "severity": "major"
+    },
+    {
+     "view": "render 1, 3",
+     "part": "lid handle",
+     "problem": "the handle is a sharp-edged, squared rectangular bracket with 90-degree corners, whereas the reference shows a smooth, rounded arched loop with curved corners",
+     "evidence": "source photo 1 (row 3, all columns)",
+     "severity": "major"
+    },
+    {
+     "view": "render 2, 3, 4",
+     "part": "handle orientation",
+     "problem": "the handle is oriented perpendicular to the front view (seen edge-on in front view render 2 and wide in side view render 3), whereas in the reference front view the handle is oriented facing forward",
+     "evidence": "source photo 1 (row 3, columns 1, 3, 4)",
+     "severity": "minor"
+    },
+    {
+     "view": "render 1, 2, 3, 4",
+     "part": "lid",
+     "problem": "the lid is flat on top with a sharp chamfered edge, lacking the gentle rounded domed profile shown in the reference drawing",
+     "evidence": "source photo 1 (row 3)",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "While the fluting and general body proportions are well established, the model deviates noticeably from the approved 2D concept: the base is an oversized flat cylindrical disc instead of a rounded base rim, and the top handle is a rigid, sharp rectangular staple rather than a smooth rounded arch."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 10,
+   "looks_like": "The model reads as a cartoon-style trash bin and matches the approved reference drawing very well in shape, proportions, and colour.",
+   "problems": [],
+   "missing_references": [],
+   "summary": "This rework of the trash bin is clean and accurate to the reference drawing. The ribs, bands, lid, and handle are all present and correctly shaped, with no visible defects or mismatches. It is ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "2. RENDER 1 three quarter; 3. RENDER 2 front; 4. RENDER 3 side left; 5. RENDER 4",
+    "part": "Base ring",
+    "problem": "The bottom is a thick, wide plinth disc. It sticks out well past the tapered body on every side and takes up about an eighth of the height, so it reads as a pedestal. The drawing has only a thin foot rim, roughly the width of the body bottom.",
+    "evidence": "1. SOURCE PHOTO 1, reference sheet, third row (trash bin)"
+   },
+   {
+    "by": "Gemini",
+    "view": "render 1, 2, 3, 4",
+    "part": "base",
+    "problem": "the base is modeled as a wide, thick, sharp-edged cylindrical slab/plinth with a flat step, whereas the source reference shows a subtle, rounded bead/collar at the bottom that tightly contours the body",
+    "evidence": "source photo 1 (row 3)"
+   },
+   {
+    "by": "Gemini",
+    "view": "render 1, 3",
+    "part": "lid handle",
+    "problem": "the handle is a sharp-edged, squared rectangular bracket with 90-degree corners, whereas the reference shows a smooth, rounded arched loop with curved corners",
+    "evidence": "source photo 1 (row 3, all columns)"
+   }
+  ],
+  "reasons": []
+ },
+ "release": false,
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}

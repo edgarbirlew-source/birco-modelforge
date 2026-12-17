@@ -1,0 +1,258 @@
+{
+ "id": "lifeucate_tree_v2",
+ "title": "Lifeucate town / Street tree v2, rework after owner review",
+ "at": "2026-12-17T13:06:39.437Z",
+ "sha256": "60eb7acf7900d4960055d44b19c24b1982c1ec218f3773153935d56aad17550a",
+ "inputs": {
+  "sources": [
+   "SOURCE PHOTO 1: reference: Approved street tree drawing (four views)"
+  ],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A cartoon street tree with a smooth brown flared trunk under a near-black, ragged canopy speckled with yellow-green, which does not match the bright green, neatly lobed crown of the approved drawing.",
+   "problems": [
+    {
+     "view": "Renders 1-4 (three quarter, front, side left, rear)",
+     "part": "Canopy colour",
+     "problem": "The foliage renders almost entirely black with only scattered yellow-green flecks. The drawing's crown is a bright, even mid-to-yellow green. This looks like broken leaf-card shading: backfaces, normals or an alpha/texture failure.",
+     "evidence": "Source photo 1 (approved street tree drawing, all four views)",
+     "severity": "major"
+    },
+    {
+     "view": "Renders 1-4",
+     "part": "Canopy silhouette and lobes",
+     "problem": "The crown outline is jagged and shredded, with flat card edges sticking out like torn paper. The drawing shows ten clearly separated, rounded, puffy lobes in tiers. In the renders the lobes merge into a dark mass and their structure barely reads.",
+     "evidence": "Source photo 1 (all four views)",
+     "severity": "major"
+    },
+    {
+     "view": "Renders 1-4",
+     "part": "Leaf cards",
+     "problem": "The intended pointed leaves with a midrib cannot be seen. The cards read as noisy black planes with speckles rather than layered leaves.",
+     "evidence": "Source photo 1",
+     "severity": "major"
+    },
+    {
+     "view": "Renders 1, 2 and 4 (three quarter, front, rear)",
+     "part": "Boughs",
+     "problem": "The drawing shows several brown boughs fanning out visibly under the crown. In these renders the boughs are mostly hidden inside the canopy, with only one or two stubs showing.",
+     "evidence": "Source photo 1",
+     "severity": "minor"
+    },
+    {
+     "view": "Renders 1-4",
+     "part": "Trunk and root flare surface",
+     "problem": "The trunk is speckled with dark and white pixel dots, and white dots cluster on the root flare in render 1. This looks like texture noise or holes rather than the drawing's clean bark.",
+     "evidence": "Source photo 1",
+     "severity": "minor"
+    },
+    {
+     "view": "Render 3 (side left)",
+     "part": "Bough tips",
+     "problem": "Green-tinted stubs appear where the boughs enter the canopy, so the leaf colour is bleeding onto the bark.",
+     "evidence": "Source photo 1",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The trunk shape and the overall tiered crown footprint roughly follow the drawing. However, the new leaf-card canopy renders nearly black with ragged, torn-looking edges, so the tree no longer reads as the bright, puffy green tree on the approved sheet. Fix the leaf-card shading so the cards render the drawing's greens (check normals, double-sided rendering and alpha), tidy the lobe silhouettes, and clean the speckling on the trunk before this goes to Edgar again."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "Stylized cartoon tree with severely darkened, noisy foliage and rudimentary branches",
+   "problems": [
+    {
+     "view": "renders 1, 2, 3, 4",
+     "part": "canopy foliage",
+     "problem": "Canopy texture and shading are extremely dark, noisy, and black with harsh speckled green flecks, failing to reproduce the bright, soft, vibrant stylized green foliage shown in the reference.",
+     "evidence": "source photo 1",
+     "severity": "major"
+    },
+    {
+     "view": "renders 1, 2, 3, 4",
+     "part": "canopy silhouette",
+     "problem": "The foliage silhouette is jagged, harsh, and heavily fragmented, losing the clean, rounded, cloud-like lobe volumes clearly defined in the source reference.",
+     "evidence": "source photo 1",
+     "severity": "major"
+    },
+    {
+     "view": "renders 2, 3, 4",
+     "part": "branches / boughs",
+     "problem": "The branch structure under the canopy is severely simplified, missing the multiple distinct, organic boughs that split off to support each lobe in the drawing.",
+     "evidence": "source photo 1",
+     "severity": "major"
+    },
+    {
+     "view": "renders 1, 2, 3, 4",
+     "part": "trunk base",
+     "problem": "The base of the trunk shows noisy white speckling and an unfinished flat edge where it meets the ground.",
+     "evidence": "source photo 1",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The rework fails to capture the bright cartoon aesthetic of the reference drawing. The canopy appears nearly black with noisy, broken-looking leaf cards and harsh silhouettes rather than soft, vibrant green rounded lobes, and the supporting branch structure is largely missing or obscured."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "The model reads as a stylized tree, but it does not match the intended cartoon reference in shape, colour, or surface treatment.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "foliage/lobes",
+     "problem": "The foliage is rendered as dark, spiky, faceted clumps with visible polygon edges, rather than the smooth, rounded, fluffy lobes in the reference drawing. The silhouette is much more jagged and irregular than the soft, puffy look in the source.",
+     "evidence": "SOURCE PHOTO 1: reference: Approved street tree drawing (four views)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "foliage/colour",
+     "problem": "The foliage colour is very dark, almost black in large areas, with patchy yellow-green speckles, which does not match the bright, uniform, and cheerful green tones of the reference.",
+     "evidence": "SOURCE PHOTO 1: reference: Approved street tree drawing (four views)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 2: front, as painted",
+     "part": "foliage/lobes",
+     "problem": "The overall shape of the foliage is too angular and lacks the distinct, rounded lobe clusters seen in the reference. The model's lobes blend together and lose the clear separation between each puff.",
+     "evidence": "SOURCE PHOTO 1: reference: Approved street tree drawing (four views)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 2: front, as painted",
+     "part": "trunk/roots",
+     "problem": "The trunk and roots are generally correct in placement, but the surface is rough and speckled, lacking the clean, smooth, and stylized look of the reference drawing.",
+     "evidence": "SOURCE PHOTO 1: reference: Approved street tree drawing (four views)",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 3: side left, as painted",
+     "part": "foliage/lobes",
+     "problem": "The silhouette is again too jagged and faceted, with no clear, rounded lobe structure as in the reference. The cartoon tree's side view should show three distinct, fluffy lobes, but the model's are merged and angular.",
+     "evidence": "SOURCE PHOTO 1: reference: Approved street tree drawing (four views)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 4: rear, as painted",
+     "part": "foliage/colour and shape",
+     "problem": "The rear view continues the issues: the foliage is too dark, patchy, and angular, not matching the bright, soft, and rounded cartoon style of the reference.",
+     "evidence": "SOURCE PHOTO 1: reference: Approved street tree drawing (four views)",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [],
+   "summary": "This model does not match the approved cartoon reference in shape or colour. The foliage is too dark, angular, and faceted, lacking the bright, rounded, and fluffy look required. Please rework the foliage to be smooth, puffy, and clearly separated into lobes, and use the correct bright green palette from the drawing."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "Renders 1-4 (three quarter, front, side left, rear)",
+    "part": "Canopy colour",
+    "problem": "The foliage renders almost entirely black with only scattered yellow-green flecks. The drawing's crown is a bright, even mid-to-yellow green. This looks like broken leaf-card shading: backfaces, normals or an alpha/texture failure.",
+    "evidence": "Source photo 1 (approved street tree drawing, all four views)"
+   },
+   {
+    "by": "Claude",
+    "view": "Renders 1-4",
+    "part": "Canopy silhouette and lobes",
+    "problem": "The crown outline is jagged and shredded, with flat card edges sticking out like torn paper. The drawing shows ten clearly separated, rounded, puffy lobes in tiers. In the renders the lobes merge into a dark mass and their structure barely reads.",
+    "evidence": "Source photo 1 (all four views)"
+   },
+   {
+    "by": "Claude",
+    "view": "Renders 1-4",
+    "part": "Leaf cards",
+    "problem": "The intended pointed leaves with a midrib cannot be seen. The cards read as noisy black planes with speckles rather than layered leaves.",
+    "evidence": "Source photo 1"
+   },
+   {
+    "by": "Gemini",
+    "view": "renders 1, 2, 3, 4",
+    "part": "canopy foliage",
+    "problem": "Canopy texture and shading are extremely dark, noisy, and black with harsh speckled green flecks, failing to reproduce the bright, soft, vibrant stylized green foliage shown in the reference.",
+    "evidence": "source photo 1"
+   },
+   {
+    "by": "Gemini",
+    "view": "renders 1, 2, 3, 4",
+    "part": "canopy silhouette",
+    "problem": "The foliage silhouette is jagged, harsh, and heavily fragmented, losing the clean, rounded, cloud-like lobe volumes clearly defined in the source reference.",
+    "evidence": "source photo 1"
+   },
+   {
+    "by": "Gemini",
+    "view": "renders 2, 3, 4",
+    "part": "branches / boughs",
+    "problem": "The branch structure under the canopy is severely simplified, missing the multiple distinct, organic boughs that split off to support each lobe in the drawing.",
+    "evidence": "source photo 1"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "foliage/lobes",
+    "problem": "The foliage is rendered as dark, spiky, faceted clumps with visible polygon edges, rather than the smooth, rounded, fluffy lobes in the reference drawing. The silhouette is much more jagged and irregular than the soft, puffy look in the source.",
+    "evidence": "SOURCE PHOTO 1: reference: Approved street tree drawing (four views)"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "foliage/colour",
+    "problem": "The foliage colour is very dark, almost black in large areas, with patchy yellow-green speckles, which does not match the bright, uniform, and cheerful green tones of the reference.",
+    "evidence": "SOURCE PHOTO 1: reference: Approved street tree drawing (four views)"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 2: front, as painted",
+    "part": "foliage/lobes",
+    "problem": "The overall shape of the foliage is too angular and lacks the distinct, rounded lobe clusters seen in the reference. The model's lobes blend together and lose the clear separation between each puff.",
+    "evidence": "SOURCE PHOTO 1: reference: Approved street tree drawing (four views)"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 3: side left, as painted",
+    "part": "foliage/lobes",
+    "problem": "The silhouette is again too jagged and faceted, with no clear, rounded lobe structure as in the reference. The cartoon tree's side view should show three distinct, fluffy lobes, but the model's are merged and angular.",
+    "evidence": "SOURCE PHOTO 1: reference: Approved street tree drawing (four views)"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 4: rear, as painted",
+    "part": "foliage/colour and shape",
+    "problem": "The rear view continues the issues: the foliage is too dark, patchy, and angular, not matching the bright, soft, and rounded cartoon style of the reference.",
+    "evidence": "SOURCE PHOTO 1: reference: Approved street tree drawing (four views)"
+   }
+  ],
+  "reasons": []
+ },
+ "release": false,
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted"
+ ]
+}
