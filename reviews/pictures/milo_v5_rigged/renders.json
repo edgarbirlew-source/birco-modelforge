@@ -1,0 +1,29 @@
+{
+ "sha256": "5228cdb5f27e1df9a6a3c6cdd37f8a276152a7280ef625dba3efdf46bbb650aa",
+ "files": [
+  {
+   "file": "detail_face_front.render.jpg",
+   "label": "face, front, close"
+  },
+  {
+   "file": "detail_face_three_quarter.render.jpg",
+   "label": "face, three-quarter, close"
+  },
+  {
+   "file": "detail_head_back.render.jpg",
+   "label": "back of the head and neck"
+  },
+  {
+   "file": "detail_hands.render.jpg",
+   "label": "hands, arms and tank top"
+  },
+  {
+   "file": "detail_feet.render.jpg",
+   "label": "bare feet"
+  },
+  {
+   "file": "detail_run.render.jpg",
+   "label": "Run move, mid stride (rig check: face, shoulders, elbows)"
+  }
+ ]
+}
