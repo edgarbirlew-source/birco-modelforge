@@ -323,12 +323,12 @@
   },
   {
    "id": "milo_v5_eyes",
-   "tri_waiver": "Edgar chose this v5 look (Rodin build) on Dec 16; 99,135 triangles: milo_v5_arms (96,382) plus two eyeballs, their lids and socket linings (net +2,753 after the carved eye skin is removed), under the 100k LOD0 rule (R8). A 60k game copy is still to do.",
+   "tri_waiver": "Edgar chose this v5 look (Rodin build) on Dec 16; 99,205 triangles: milo_v5_arms (96,452) plus two eyeballs, their lids and socket linings (net +2,753 after the carved eye skin is removed), under the 100k LOD0 rule (R8). A 60k game copy is still to do.",
    "title": "Lifeucate / Milo v5 with real eyeballs that turn (carved eye openings), shoulder bones, clean tank top, 1.28 m, in layers",
    "short": "Milo v5 (real eyes)",
    "date": "2026-12-17",
    "glb": "data/milo_v5_eyes.glb",
-   "sha256": "55ef470e75150f84b2717e15e65db2afb8fb6ab55ce5c30d457645b4644960ea",
+   "sha256": "d26dbe2f4172ee7b54a59741496aca6cd221571c73d463cfb7bef7397ef9e244",
    "thumb": "img/milo_v5_eyes.jpg",
    "photos": [
     "img/milo_v5_eyes.jpg",
