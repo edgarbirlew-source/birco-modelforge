@@ -1324,6 +1324,141 @@
    "kind": "scenery",
    "category": "street-furniture",
    "use": "preview"
+  },
+  {
+   "id": "lifeucate_pickup_v3",
+   "title": "Lifeucate town / Pickup truck v3, rework after owner review",
+   "short": "Pickup truck v3",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_pickup_v3.glb",
+   "sha256": "eddd087eee0eaf3fdcabf9bbaca07e505b3e79b28d28a76bed5b1c5e457990ae",
+   "thumb": "img/lifeucate_pickup_v3.jpg",
+   "photos": [
+    "img/lifeucate_pickup_v3.jpg",
+    "img/lifeucate_pickup_v3_vs_drawing.jpg",
+    "img/lifeucate_pickup_v3_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). Full redo after Edgar's second review. The paint is one clean colour with only the drawing's soft light and shade, so the smudges, pencil grain and dark specks are gone; the dark blob under the back bumper and the line through the tail light are fixed; glass, tyres, rims and trim are now their own materials. 12,540 triangles, 0.85 MB, phone-friendly. Second photo puts it beside the drawing at the same size. v1 and v2 are unchanged.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/vehicle3.py. Provenance: lifeucate/paint/provenance/lifeucate_pickup_v3.json.",
+   "checks": [
+    [
+     "12,540 triangles (vehicle budget 5,000 to 18,000)",
+     true
+    ],
+    [
+     "0.85 MB, no Draco or meshopt",
+     true
+    ],
+    [
+     "Front, side and back renders match the approved drawing",
+     true
+    ],
+    [
+     "Y up, +Z forward, 1 unit = 1 m, origin at the wheelbase centre",
+     true
+    ],
+    [
+     "No brands, words or plates",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_hatchback_v3",
+   "title": "Lifeucate town / Hatchback car v3, rework after owner review",
+   "short": "Hatchback car v3",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_hatchback_v3.glb",
+   "sha256": "34ad0797b16b0e92b8328f59e46b0a98d422baa40c15461d26a143749770e332",
+   "thumb": "img/lifeucate_hatchback_v3.jpg",
+   "photos": [
+    "img/lifeucate_hatchback_v3.jpg",
+    "img/lifeucate_hatchback_v3_vs_drawing.jpg",
+    "img/lifeucate_hatchback_v3_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). Rework after Edgar's second review. Clean orange paint over the drawing's beige lower band and bumpers, clean round headlights and red tail lights, wheels and tyres in their own colours, and no torn paint at the front pillars; glass, tyres, rims and trim are now their own materials. 11,272 triangles, 0.81 MB, phone-friendly. Second photo puts it beside the drawing at the same size. v1 and v2 are unchanged.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/vehicle3.py. Provenance: lifeucate/paint/provenance/lifeucate_hatchback_v3.json.",
+   "checks": [
+    [
+     "11,272 triangles (vehicle budget 5,000 to 18,000)",
+     true
+    ],
+    [
+     "0.81 MB, no Draco or meshopt",
+     true
+    ],
+    [
+     "Front, side and back renders match the approved drawing",
+     true
+    ],
+    [
+     "Y up, +Z forward, 1 unit = 1 m, origin at the wheelbase centre",
+     true
+    ],
+    [
+     "No brands, words or plates",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_bench_v3",
+   "title": "Lifeucate town / Park bench v3, rework after owner review",
+   "short": "Park bench v3",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_bench_v3.glb",
+   "sha256": "0e798b277b751db25a454ac4a91ae0ba373a2361f3ead8e92d994c87a021808c",
+   "thumb": "img/lifeucate_bench_v3.jpg",
+   "photos": [
+    "img/lifeucate_bench_v3.jpg",
+    "img/lifeucate_bench_v3_vs_drawing.jpg",
+    "img/lifeucate_bench_v3_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). Rework after Edgar's second review: better joints and a little more detail. Each cast-iron end is now one solid frame (leg, arm, back upright and seat rail joined, with scroll ends and flared feet), the slats rest on the rails and are bolted to the frames, and the boards have a soft wood grain. 1,168 triangles, 0.05 MB, phone-friendly. Second photo puts it beside the drawing at the same size. v1 and v2 are unchanged.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/props3.py. Provenance: lifeucate/paint/provenance/lifeucate_bench_v3.json.",
+   "checks": [
+    [
+     "1,168 triangles (prop budget 300 to 1,500)",
+     true
+    ],
+    [
+     "0.05 MB, no Draco or meshopt",
+     true
+    ],
+    [
+     "Front, side and back renders match the approved drawing",
+     true
+    ],
+    [
+     "Y up, +Z forward, 1 unit = 1 m, origin on the ground at the footprint centre",
+     true
+    ],
+    [
+     "No brands, words or plates",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "scenery",
+   "category": "street-furniture",
+   "use": "preview"
   }
  ]
 }
