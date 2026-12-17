@@ -71,8 +71,10 @@ try {
     const panel = document.createElement('div');
     let pauses = 0;
     const assert = (ok, msg) => { if (!ok) throw new Error(msg); };
-    const face = {morphTargetDictionary:{eyeBlinkLeft:0, browOuterUpRight:1},morphTargetInfluences:[0],
-      geometry:{morphAttributes:{position:[{count:12}]}}};
+    const base = {count:1, itemSize:3, getX:()=>0, getY:()=>0, getZ:()=>0};
+    const target = {...base, getY:()=>-.01};
+    const face = {isMesh:true, morphTargetDictionary:{eyeBlinkLeft:0, browOuterUpRight:1},morphTargetInfluences:[0],
+      geometry:{attributes:{position:base}, morphTargetsRelative:true, morphAttributes:{position:[target]}}};
     const bind = (o) => attachFaceRig(panel,{traverse: (fn) => { if(o) fn(o); }},
       {stopAnims:()=>{pauses++;}});
     const input = (label) => panel.querySelector('input[aria-label="'+label+'"]');

@@ -26,3 +26,28 @@ try {
   x = await fetch(`http://127.0.0.1:${port}/api/face-review`, { method: 'POST', body: '{}', headers: { authorization: 'Bearer face-key' } }); assert.equal(x.status, 400);
   console.log('face-review route ok');
 } finally { srv.kill(); }
+
+// Manual Face and Say share the same deformation-backed binding check.
+import { applyFaceMorph, bindFaceMorphs, restoreFaceMorphs } from './public/mf-face-bindings.mjs';
+const pos = array => ({itemSize:3,count:array.length/3,
+  getX:i=>array[3*i],getY:i=>array[3*i+1],getZ:i=>array[3*i+2]});
+const mesh=(names, data, relative, weights)=>{
+  const base = pos([1,2,3,4,5,6]);
+  return {isMesh:true,morphTargetDictionary:Object.fromEntries(names.map((n,i)=>[n,i])),morphTargetInfluences:weights,
+    geometry:{attributes:{position:base},morphAttributes:{position:data.map(pos)},morphTargetsRelative:relative}};
+};
+const valid=mesh(['blink','dummy','nan','wrongLength','unrelated'],
+  [[0,0,0,0,-.2,0],[0,0,0,0,0,0],[.4,0,0,0,NaN,0],[.4,0,0],[.4,0,0,0,0,0]],true,[.2,0,0,0,.7]);
+const absolute=mesh(['jawOpen','sameAsRest'],[[1,2,3,4,5.1,6],[1,2,3,4,5,6]],false,[.15,0]);
+const impostor=mesh(['jawOpen'],[[0,0,0,0,0,0]],true,[.3]);
+const malicious=mesh(['jawOpen'],[[0,0,.1,0,0,0]],true,[0]); malicious.morphTargetDictionary.jawOpen=99;
+const bound=bindFaceMorphs({traverse:fn=>[valid,absolute,impostor,malicious].forEach(fn)},
+  ['blink','dummy','nan','wrongLength','jawOpen','sameAsRest']);
+assert.deepEqual([...bound.keys()],['blink','jawOpen']);
+applyFaceMorph(bound,'blink',.9);applyFaceMorph(bound,'jawOpen',.6);applyFaceMorph(bound,'blink',Infinity);
+assert.deepEqual(valid.morphTargetInfluences,[.9,0,0,0,.7]);
+assert.deepEqual(absolute.morphTargetInfluences,[.6,0]);assert.deepEqual(impostor.morphTargetInfluences,[.3]);
+restoreFaceMorphs(bound);
+assert.deepEqual(valid.morphTargetInfluences,[.2,0,0,0,.7]);
+assert.deepEqual(absolute.morphTargetInfluences,[.15,0]);
+console.log('face controls bind only to finite nonzero authored deformation; unrelated weights are preserved');
