@@ -21,7 +21,7 @@ Sheets and cut views live outside git (Drive and the project files folder `lifeu
   - `LIFEUCATE_HAIR=nonskin` classes any non-skin colour on the head as hair/headwear (grey, red, hijab, turban);
     `LIFEUCATE_LABELS` (JSON) renames the part labels.
   - Parity: `check_parity.sh <Drive Milo source>` runs `milo/run.sh` and `run_character.sh milo` on the same file and
-    compares bytes. Last run 2026-12-17 after PR #795: both 53fa0cf1..., pose_check passes. A copy of Milo resized
+    compares bytes. Last run 2026-12-17 after PR #796: both 1333bb98... (= milo_v5_arms), pose_check passes. arm_rig blends are joint-relative (upper-arm joint, S), so they carry to other heights. A copy of Milo resized
     1.37x and moved 0.25 up gave the same parts within 8 of 92,722 triangles (Milo frame test).
   - Not yet covered: accessories (glasses, hearing aids, headphones, cane, prosthesis, wheelchair) as their own
     parts, and checking the thresholds on a second real Rodin build.
