@@ -73,6 +73,13 @@ Each item names the tool in `tools/lifeucate/milo/` that fixes it (run in order 
 14. **Separate layers on one skeleton:** body, hair, top, bottoms (`split_parts.py`), and a closet of extra choices
     (`closet.py`). Closet items must get the same shoulder weights (`arm_rig.py` on each).
 
+20. **Don't keep a scanned garment's own edge; cut the garment fresh.** The build's armhole followed texel colour (a deep wavy notch),
+    and no smoothing fixed it (r14-r16). A new tank top wrapped over the torso and cut by simple shapes (hem, U armholes, scoop neck)
+    fixed it in one go. Below the straps give it no arm weight, or raising an arm drags the armhole into a notch again.
+21. **Look under the clothes before fixing the armpit.** The build had almost no torso under the shirt (only the shirt was modelled),
+    so with an arm up you saw through the armhole. Fill it with a skin surface weighted chest -> upper arm; cutting the torn skin
+    fringe off the arm instead opened holes (the arm's own surface is thin there).
+
 ## Reviews and showing work
 15. **Check close-ups yourself first:** front, side and back at the raised pose of every move, face close-ups, and glasses.
     Reviewer scores alone are not proof.
