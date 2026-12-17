@@ -1,0 +1,189 @@
+{
+ "id": "milo_v5_face",
+ "title": "Lifeucate / Milo v5, rig fixed, face controls, 1.28 m, in layers",
+ "at": "2026-12-17T03:08:17.490Z",
+ "sha256": "8a2b395df48c10aea6c716abaff36634856bf4118061799ed4e232f19a77707d",
+ "inputs": {
+  "sources": [
+   "SOURCE PHOTO 1: reference: Milo master profile sheet: 10 views, 128 cm",
+   "SOURCE PHOTO 2: reference: Milo master profile sheet: front, full figure"
+  ],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: front, as painted",
+   "RENDER 3: side left, as painted",
+   "RENDER 4: rear, as painted",
+   "RENDER 5: detail: Cheer move, arms up, front (arm twist check)",
+   "RENDER 6: detail: face controls: neutral, blink, eyes look left and up, wink, ",
+   "RENDER 7: detail: glasses and sunglasses as the Workbench dress room fits them",
+   "RENDER 8: detail: Run move, mid stride (rig check: face, shoulders, elbows)"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A stylised cartoon boy in a cream tank top, olive shorts and bare feet that matches the Milo sheet's proportions, face and outfit well, but the new face controls are visibly broken.",
+   "problems": [
+    {
+     "view": "8 (Render 6: face controls, blink and wink)",
+     "part": "Eyelids",
+     "problem": "Blink and wink do not close a sculpted lid. A flat, semi-transparent skin-coloured disc is pasted over each eye, with the dark lash line showing through near the bottom. It reads as a sticker or patch, not a closed eye.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "8 (Render 6: face controls, happy)",
+     "part": "Jaw and mouth",
+     "problem": "'Happy (jaw open, smile, brows up)' looks almost the same as neutral. The mouth stays closed, the jaw does not open and the brows barely rise.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "8 (Render 6: face controls, cross)",
+     "part": "Brows and mouth",
+     "problem": "'Cross (brows down, frown)' still shows the neutral smile with almost no brow change. The frown and brow-down shapes give no readable expression.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "8 (Render 6: face controls, look left and up)",
+     "part": "Eyes",
+     "problem": "In the look left and up pose, the eye on the image right is squashed and smeared, with stretched iris and eyelid texture, instead of the eyeball turning cleanly.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "7 (Render 5: Cheer, arms up)",
+     "part": "Shoulders and armpits, tank top straps",
+     "problem": "With the arms raised, the tank top's shoulder straps are no longer visible and the top ends in a flat band. The armpit on the image left shows a sharp pinched notch where the arm meets the torso.",
+     "evidence": "1 (Source photo 1: front 0, straps over the shoulders)",
+     "severity": "minor"
+    },
+    {
+     "view": "4 (Render 2: front) and 3 (Render 1: three-quarter)",
+     "part": "Forehead hairline",
+     "problem": "A small dark smudge sits at the centre of the hairline, and a pale spike pokes out of the hairline in the three-quarter view, where the shortened lock ends.",
+     "evidence": "2 (Source photo 2: clean forehead)",
+     "severity": "minor"
+    },
+    {
+     "view": "3, 5, 6 (Renders 1, 3, 4)",
+     "part": "Hair",
+     "problem": "The hair is swept, tipped locks rather than the sheet's tight round curls. This is the declared, owner-approved v5 simplification, but it still reads differently from the reference, especially from the back and side.",
+     "evidence": "1 (Source photo 1: back 180, right 90)",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "Body, outfit, proportions, Run deformation and the glasses fitting all look good and match the Milo sheet. The new face controls are not ready: blink and wink show a flat skin disc pasted over the eyes, and the happy (jaw open) and cross (frown, brows down) shapes barely change the face. Fix the eyelid shapes and the jaw, smile, frown and brow shapes, then resubmit."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "Stylized cartoon boy (Milo) wearing a white tank top and green shorts",
+   "problems": [
+    {
+     "view": "RENDER 5 (Cheer move)",
+     "part": "Right armpit and tank top",
+     "problem": "Severe mesh stretching and webbing artifact between the upper arm and torso/ribcage when arms are raised.",
+     "evidence": "SOURCE PHOTO 1 (Front 0 and Front-right 45 showing clean arm/torso separation)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 6 (face controls)",
+     "part": "Mouth and jaw blendshapes",
+     "problem": "The facial blendshapes fail to actuate properly: 'happy (jaw open, smile, brows up)' shows no open jaw or mouth cavity, and 'cross (brows down, frown)' retains a smiling mouth instead of frowning.",
+     "evidence": "RENDER 6 labels indicating expected shapes",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 6 (face controls)",
+     "part": "Eyeballs / pupil deformation",
+     "problem": "In 'look left and up', the iris and pupil deform and warp into pinched oval shapes rather than rotating as a rigid circular eyeball.",
+     "evidence": "SOURCE PHOTO 1 & 2 (circular pupils/irises)",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 7 (glasses side)",
+     "part": "Glasses temple arms",
+     "problem": "The temple arms project horizontally straight back and float high above the ears without properly seating or hooking behind the ear anatomy.",
+     "evidence": "SOURCE PHOTO 1 (Right 90 view showing ear placement)",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The base static model matches the character profile well in proportions, hair styling, and textures. However, the rig and deformation controls have critical issues: the cheer pose causes severe mesh webbing under the armpit, and several facial morph targets (jaw open, frown) fail to deform the mouth correctly while the eye look target severely distorts the circular pupil geometry."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 10,
+   "looks_like": "This model reads as the intended stylised cartoon boy Milo, closely matching the master profile sheet in all key proportions, facial features, hair, and outfit.",
+   "problems": [],
+   "missing_references": [],
+   "summary": "This version of Milo is cleanly modelled and matches the approved v5 look and proportions from the master profile sheet. The rig fixes are effective: arms deform naturally in Cheer, the glasses now sit correctly, and the face controls work as shown. No visible geometry, proportion, or deformation issues remain. Ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "8 (Render 6: face controls, blink and wink)",
+    "part": "Eyelids",
+    "problem": "Blink and wink do not close a sculpted lid. A flat, semi-transparent skin-coloured disc is pasted over each eye, with the dark lash line showing through near the bottom. It reads as a sticker or patch, not a closed eye.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "8 (Render 6: face controls, happy)",
+    "part": "Jaw and mouth",
+    "problem": "'Happy (jaw open, smile, brows up)' looks almost the same as neutral. The mouth stays closed, the jaw does not open and the brows barely rise.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "8 (Render 6: face controls, cross)",
+    "part": "Brows and mouth",
+    "problem": "'Cross (brows down, frown)' still shows the neutral smile with almost no brow change. The frown and brow-down shapes give no readable expression.",
+    "evidence": "none"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 5 (Cheer move)",
+    "part": "Right armpit and tank top",
+    "problem": "Severe mesh stretching and webbing artifact between the upper arm and torso/ribcage when arms are raised.",
+    "evidence": "SOURCE PHOTO 1 (Front 0 and Front-right 45 showing clean arm/torso separation)"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 6 (face controls)",
+    "part": "Mouth and jaw blendshapes",
+    "problem": "The facial blendshapes fail to actuate properly: 'happy (jaw open, smile, brows up)' shows no open jaw or mouth cavity, and 'cross (brows down, frown)' retains a smiling mouth instead of frowning.",
+    "evidence": "RENDER 6 labels indicating expected shapes"
+   }
+  ],
+  "reasons": []
+ },
+ "release": false,
+ "pictures": [
+  "three quarter, as painted",
+  "front, as painted",
+  "side left, as painted",
+  "rear, as painted",
+  "detail: Cheer move, arms up, front (arm twist check)",
+  "detail: face controls: neutral, blink, eyes look left and up, wink, ",
+  "detail: glasses and sunglasses as the Workbench dress room fits them",
+  "detail: Run move, mid stride (rig check: face, shoulders, elbows)"
+ ]
+}
