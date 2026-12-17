@@ -1619,7 +1619,70 @@
     ]
    }
   },
-  {"id": "milo_v5_final", "title": "Lifeucate / Milo v5 final PREVIEW (review pending): blink, broad shoulders with arms up, real eyes, clean tank top, speech shapes", "date": "2026-12-17", "glb": "data/milo_v5_final.glb", "sha256": "bdc066b4a712f73177d46720b2549c1e56918c00ad8824dea2f671134d7394c7", "thumb": "img/milo_v5_final.jpg", "photos": ["img/milo_v5_final.jpg", "img/milo_v5_final_shoulders_before_after.jpg", "img/milo_v5_final_blink_before_after.jpg", "img/milo_v5_final_face_moves.jpg", "img/milo_v5_final_moves.jpg", "img/milo_v5_final_turnaround.jpg", "img/milo_v5_final_closeups.jpg"], "summary": "PREVIEW (Dec 17), three-AI review pending. One combined Milo: the fresh tank top (milo_v5_arms), real eyes that turn, the speech mouth shapes, plus Edgar's 7:24 PM notes: eyelids that blink, wink and squint from the Face sliders (closed lids no longer ringed in dark paint), and shoulders that stay broad with the arms up in Cheer, Wave and Climb: the tank top's armhole now rides up with the arm like a real shirt and the shoulder skin stretches as one smooth piece, so no skin strips hang from the armpits and no holes open. milo_v5_face stays the approved Milo until this passes.", "source": "ModelForge, CPU only, no paid tools: tools/lifeucate/milo/run.sh (all steps, incl. new shoulders.py step 11c2, eyeballs.py 11d, speech visemes 11e).", "kind": "character", "category": "people", "layers": ["body", "hair", "top", "bottoms"], "rig": {"armature": "rig_root", "bones": ["hips", "spine", "chest", "neck", "head", "shoulder.L", "upperarm.L", "forearm.L", "hand.L", "shoulder.R", "upperarm.R", "forearm.R", "hand.R", "thigh.L", "shin.L", "foot.L", "thigh.R", "shin.R", "foot.R"], "clips": ["Idle", "Walk", "Run", "Wave", "Cheer", "Point", "Talk", "Sit", "Climb"]}, "tri_waiver": "Edgar chose this v5 look (Rodin build) on Dec 16; 98,111 triangles: milo_v5_arms plus real eyes (eyeballs, lids, sockets), minus 1,600 skin scraps hidden under the shirt, under the 100k LOD0 rule (R8). A 60k game copy is still to do.", "closet": "closet/milo_v5_rigged.closet.json"},
+  {
+   "id": "milo_v5_final",
+   "title": "Lifeucate / Milo v5 final PREVIEW (review pending): blink, broad shoulders with arms up, real eyes, clean tank top, speech shapes",
+   "date": "2026-12-17",
+   "glb": "data/milo_v5_final.glb",
+   "sha256": "bdc066b4a712f73177d46720b2549c1e56918c00ad8824dea2f671134d7394c7",
+   "thumb": "img/milo_v5_final.jpg",
+   "photos": [
+    "img/milo_v5_final.jpg",
+    "img/milo_v5_final_shoulders_before_after.jpg",
+    "img/milo_v5_final_blink_before_after.jpg",
+    "img/milo_v5_final_face_moves.jpg",
+    "img/milo_v5_final_moves.jpg",
+    "img/milo_v5_final_turnaround.jpg",
+    "img/milo_v5_final_closeups.jpg"
+   ],
+   "summary": "PREVIEW (Dec 17), three-AI review pending. One combined Milo: the fresh tank top (milo_v5_arms), real eyes that turn, the speech mouth shapes, plus Edgar's 7:24 PM notes: eyelids that blink, wink and squint from the Face sliders (closed lids no longer ringed in dark paint), and shoulders that stay broad with the arms up in Cheer, Wave and Climb: the tank top's armhole now rides up with the arm like a real shirt and the shoulder skin stretches as one smooth piece, so no skin strips hang from the armpits and no holes open. milo_v5_face stays the approved Milo until this passes.",
+   "source": "ModelForge, CPU only, no paid tools: tools/lifeucate/milo/run.sh (all steps, incl. new shoulders.py step 11c2, eyeballs.py 11d, speech visemes 11e).",
+   "kind": "character",
+   "category": "people",
+   "layers": [
+    "body",
+    "hair",
+    "top",
+    "bottoms"
+   ],
+   "rig": {
+    "armature": "rig_root",
+    "bones": [
+     "hips",
+     "spine",
+     "chest",
+     "neck",
+     "head",
+     "shoulder.L",
+     "upperarm.L",
+     "forearm.L",
+     "hand.L",
+     "shoulder.R",
+     "upperarm.R",
+     "forearm.R",
+     "hand.R",
+     "thigh.L",
+     "shin.L",
+     "foot.L",
+     "thigh.R",
+     "shin.R",
+     "foot.R"
+    ],
+    "clips": [
+     "Idle",
+     "Walk",
+     "Run",
+     "Wave",
+     "Cheer",
+     "Point",
+     "Talk",
+     "Sit",
+     "Climb"
+    ]
+   },
+   "tri_waiver": "Edgar chose this v5 look (Rodin build) on Dec 16; 98,111 triangles: milo_v5_arms plus real eyes (eyeballs, lids, sockets), minus 1,600 skin scraps hidden under the shirt, under the 100k LOD0 rule (R8). A 60k game copy is still to do.",
+   "closet": "closet/milo_v5_rigged.closet.json"
+  },
   {
    "id": "lifeucate_bank_v1",
    "title": "Lifeucate town / Bank v1, built from the approved bank drawing",
@@ -2206,6 +2269,231 @@
     ],
     [
      "v1 and v2 unchanged for rollback",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "building",
+   "category": "buildings",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_bakery_v4",
+   "title": "Lifeucate town / Bakery v4, paintable with surface texture",
+   "short": "Bakery v4 (paintable, textured)",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_bakery_v4.glb",
+   "sha256": "45e142bab2434bcc6ec88ad92413ae783702e1137678845f47d356fda856f271",
+   "thumb": "img/lifeucate_bakery_v4.jpg",
+   "photos": [
+    "img/lifeucate_bakery_v4.jpg",
+    "img/lifeucate_bakery_v4_vs_v3.jpg",
+    "img/lifeucate_bakery_v4_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). Your approved v3 bakery with surface texture (brick, stone, siding, shingles, boards) that stays when you paint a part, and the roof edges closed off. 22 paintable parts. v3, v2 and v1 stay as they were for rollback. Second photo puts v3 and v4 side by side. 10,812 triangles, 0.53 MB.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/paintable.py. Provenance: lifeucate/paint/provenance/lifeucate_bakery_v4.json.",
+   "checks": [
+    [
+     "10,812 triangles (building budget 3,000 to 24,000)",
+     true
+    ],
+    [
+     "0.53 MB (budget 3.0 MB), no Draco or meshopt",
+     true
+    ],
+    [
+     "22 paintable parts; texture is normal and occlusion maps only, so painting keeps it",
+     true
+    ],
+    [
+     "Same approved shape and size as v3",
+     true
+    ],
+    [
+     "v1, v2 and v3 unchanged for rollback",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "building",
+   "category": "buildings",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_house_v4",
+   "title": "Lifeucate town / Porch house v4, paintable with surface texture",
+   "short": "Porch house v4 (paintable, textured)",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_house_v4.glb",
+   "sha256": "6104809386a56d5e82030085d5cc81b74538dc7f447258f292e72476f43656b8",
+   "thumb": "img/lifeucate_house_v4.jpg",
+   "photos": [
+    "img/lifeucate_house_v4.jpg",
+    "img/lifeucate_house_v4_vs_v3.jpg",
+    "img/lifeucate_house_v4_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). Your approved v3 porch house with surface texture (brick, stone, siding, shingles, boards) that stays when you paint a part, and the roof edges closed off. 22 paintable parts. v3, v2 and v1 stay as they were for rollback. Second photo puts v3 and v4 side by side. 17,050 triangles, 0.76 MB.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/paintable.py. Provenance: lifeucate/paint/provenance/lifeucate_house_v4.json.",
+   "checks": [
+    [
+     "17,050 triangles (building budget 3,000 to 24,000)",
+     true
+    ],
+    [
+     "0.76 MB (budget 3.0 MB), no Draco or meshopt",
+     true
+    ],
+    [
+     "22 paintable parts; texture is normal and occlusion maps only, so painting keeps it",
+     true
+    ],
+    [
+     "Same approved shape and size as v3",
+     true
+    ],
+    [
+     "v1, v2 and v3 unchanged for rollback",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "building",
+   "category": "buildings",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_bank_v4",
+   "title": "Lifeucate town / Bank v4, paintable with surface texture",
+   "short": "Bank v4 (paintable, textured)",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_bank_v4.glb",
+   "sha256": "b5f9262fcfffc33dfb3873e2e2cf6d65dd8599b25877578c4e24ce3dd5bac813",
+   "thumb": "img/lifeucate_bank_v4.jpg",
+   "photos": [
+    "img/lifeucate_bank_v4.jpg",
+    "img/lifeucate_bank_v4_vs_v3.jpg",
+    "img/lifeucate_bank_v4_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). Your approved v3 bank with surface texture (brick, stone, siding, shingles, boards) that stays when you paint a part, and the roof edges closed off. 20 paintable parts. v3, v2 and v1 stay as they were for rollback. Second photo puts v3 and v4 side by side. 9,730 triangles, 0.53 MB.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/paintable.py. Provenance: lifeucate/paint/provenance/lifeucate_bank_v4.json.",
+   "checks": [
+    [
+     "9,730 triangles (building budget 3,000 to 24,000)",
+     true
+    ],
+    [
+     "0.53 MB (budget 3.0 MB), no Draco or meshopt",
+     true
+    ],
+    [
+     "20 paintable parts; texture is normal and occlusion maps only, so painting keeps it",
+     true
+    ],
+    [
+     "Same approved shape and size as v3",
+     true
+    ],
+    [
+     "v1, v2 and v3 unchanged for rollback",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "building",
+   "category": "buildings",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_townhall_v4",
+   "title": "Lifeucate town / Town Hall v4, paintable with surface texture",
+   "short": "Town Hall v4 (paintable, textured)",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_townhall_v4.glb",
+   "sha256": "58deacc431b3b3878e2dba88e88139deb8290fe198d259a8e010ccf26a503b26",
+   "thumb": "img/lifeucate_townhall_v4.jpg",
+   "photos": [
+    "img/lifeucate_townhall_v4.jpg",
+    "img/lifeucate_townhall_v4_vs_v3.jpg",
+    "img/lifeucate_townhall_v4_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). Your approved v3 town hall with surface texture (brick, stone, siding, shingles, boards) that stays when you paint a part, and the roof edges closed off. 29 paintable parts. v3, v2 and v1 stay as they were for rollback. Second photo puts v3 and v4 side by side. 16,056 triangles, 0.75 MB.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/paintable.py. Provenance: lifeucate/paint/provenance/lifeucate_townhall_v4.json.",
+   "checks": [
+    [
+     "16,056 triangles (building budget 3,000 to 24,000)",
+     true
+    ],
+    [
+     "0.75 MB (budget 3.0 MB), no Draco or meshopt",
+     true
+    ],
+    [
+     "29 paintable parts; texture is normal and occlusion maps only, so painting keeps it",
+     true
+    ],
+    [
+     "Same approved shape and size as v3",
+     true
+    ],
+    [
+     "v1, v2 and v3 unchanged for rollback",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "building",
+   "category": "buildings",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_supplystore_v4",
+   "title": "Lifeucate town / Supply store v4, paintable with surface texture",
+   "short": "Supply store v4 (paintable, textured)",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_supplystore_v4.glb",
+   "sha256": "37faacda8e2a55f0ec48d5518e2deda1a369f695a50b336e6b8c7735146a7687",
+   "thumb": "img/lifeucate_supplystore_v4.jpg",
+   "photos": [
+    "img/lifeucate_supplystore_v4.jpg",
+    "img/lifeucate_supplystore_v4_vs_v3.jpg",
+    "img/lifeucate_supplystore_v4_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). Your approved v3 supply store with surface texture (brick, stone, siding, shingles, boards) that stays when you paint a part, and the roof edges closed off. 31 paintable parts. v3, v2 and v1 stay as they were for rollback. Second photo puts v3 and v4 side by side. 11,454 triangles, 0.52 MB.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/paintable.py. Provenance: lifeucate/paint/provenance/lifeucate_supplystore_v4.json.",
+   "checks": [
+    [
+     "11,454 triangles (building budget 3,000 to 24,000)",
+     true
+    ],
+    [
+     "0.52 MB (budget 3.0 MB), no Draco or meshopt",
+     true
+    ],
+    [
+     "31 paintable parts; texture is normal and occlusion maps only, so painting keeps it",
+     true
+    ],
+    [
+     "Same approved shape and size as v3",
+     true
+    ],
+    [
+     "v1, v2 and v3 unchanged for rollback",
      true
     ],
     [
