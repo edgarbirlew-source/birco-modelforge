@@ -20,13 +20,9 @@ Sheets and cut views live outside git (Drive and the project files folder `lifeu
   - The forehead-clump repair (`forelock.py`) is a fix for Milo's own defect and runs only if `LOCK_COMPONENTS` is set.
   - `LIFEUCATE_HAIR=nonskin` classes any non-skin colour on the head as hair/headwear (grey, red, hijab, turban);
     `LIFEUCATE_LABELS` (JSON) renames the part labels.
-  - Proof 3 (2026-12-17, with arm rig + pose gate from PR #794): sha256 7fd89434..., identical to `milo/run.sh`,
-    pose_check passes.
-  - Proof 2 (2026-12-17, with twist cap + face rig from PR #786): output sha256 8a2b395d..., identical to
-    `milo/run.sh` on the same source.
-  - Proof (2026-12-17, before #786): `run_character.sh milo <Drive Milo Rigging GLB, sha256 c3eb21f1...>` gives
-    sha256 8b4fd06c..., byte-identical to `host/public/models/data/milo_v5_rigged.glb`. A copy of Milo resized
-    1.37x and moved 0.25 up (raw 2.33 m) gives the same parts within 8 of 92,722 triangles and a 1.28 m result.
+  - Parity: `check_parity.sh <Drive Milo source>` runs `milo/run.sh` and `run_character.sh milo` on the same file and
+    compares bytes. Last run 2026-12-17 after PR #795: both 53fa0cf1..., pose_check passes. A copy of Milo resized
+    1.37x and moved 0.25 up gave the same parts within 8 of 92,722 triangles (Milo frame test).
   - Not yet covered: accessories (glasses, hearing aids, headphones, cane, prosthesis, wheelchair) as their own
     parts, and checking the thresholds on a second real Rodin build.
 Known: the builder hero crop still includes the ruler; hero images are reference only, never generator input.
