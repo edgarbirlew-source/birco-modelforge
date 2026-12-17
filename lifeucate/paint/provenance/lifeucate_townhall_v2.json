@@ -1,0 +1,33 @@
+{
+ "id": "lifeucate_townhall_v2",
+ "made": "2026-12-17",
+ "base_commit": "0102a81 (origin/main)",
+ "method": "Same mesh and UVs as the approved v1; only the one texture is recoloured, brighter and more vivid, by lifeucate/paint/brighten.py (ModelForge owned code, CPU only, no paid tools, no Blender). Edgar asked on 2026-12-17 for all the buildings to be brighter.",
+ "source_model": {
+  "glb": "host/public/models/data/lifeucate_townhall_v1.glb",
+  "sha256": "dba69fc52afd662ed984b3dbc5dad11a9cb9828edbb46173733e2fae04d0a6ca",
+  "approval": "shape approved by Edgar on 2026-12-17; he asked for brighter colours"
+ },
+ "builder": {
+  "brighten.py": "5e88be204a03b2ee4a2a1c842111a150c133715661766991fa90b82826d1906f"
+ },
+ "grade": {
+  "saturation": 1.6,
+  "lift": 2.3,
+  "white_balance": 0.35
+ },
+ "output": {
+  "glb": "host/public/models/data/lifeucate_townhall_v2.glb",
+  "sha256": "d4a28877cc9eb87784c8f020c85f4e29e5cf8fc65235c1bdcd6f5b9b48b10e80",
+  "bytes": 1899476,
+  "tris": 12270,
+  "size_m": [
+   12.7,
+   12.59,
+   11.2
+  ]
+ },
+ "rebuild": "python3 lifeucate/paint/brighten.py host/public/models/data/lifeucate_townhall_v1.glb <out.glb>",
+ "rollback": "lifeucate_townhall_v1 is kept unchanged",
+ "status": "for owner review only; not in library.json"
+}
