@@ -1,0 +1,64 @@
+{
+ "rules_version": "model-rules 2026-11-30.3",
+ "results": [
+  {
+   "id": "lifeucate_bench_v3",
+   "blocking": true,
+   "glb": "lifeucate_bench_v3.glb",
+   "qc": {
+    "qc_version": "model-qc 1.0",
+    "rules_version": "model-rules 2026-11-30.3",
+    "model_id": "lifeucate_bench_v3",
+    "kind": "prop",
+    "source": "lifeucate_bench_v3.glb",
+    "verdict": "FAIL",
+    "rows": [
+     {
+      "rule": "PFX-M01",
+      "check": "mesh_integrity",
+      "verdict": "FAIL",
+      "severity": "block",
+      "title": "Clean mesh",
+      "expected": "clean mesh: finite, textured parts have UVs, no zero-area or stretched triangles, triangle budget kept",
+      "actual": "1,168 triangles, 0.00% zero-area, 6.164% stretched, size 1.76, 0.99, 0.89 m",
+      "detail": [
+       "6.16% stretched triangles"
+      ]
+     },
+     {
+      "rule": "PFX-M06",
+      "check": "texture_blotch",
+      "verdict": "UNVERIFIED",
+      "severity": "block",
+      "title": "No smeared or blotchy textures",
+      "expected": "texture measured",
+      "actual": "no textured material"
+     },
+     {
+      "rule": "PFX-M07",
+      "check": "ai_look_review",
+      "verdict": "UNVERIFIED",
+      "severity": "warn",
+      "title": "Overall look is game quality (AI look review)",
+      "expected": "AI look review",
+      "actual": "done by the Claude and OpenAI reviewers on these renders"
+     }
+    ],
+    "metrics": {},
+    "renders": [
+     "lifeucate_bench_v3_look_side_left.png",
+     "lifeucate_bench_v3_look_side_left_fold.png",
+     "lifeucate_bench_v3_look_side_right.png",
+     "lifeucate_bench_v3_look_front.png",
+     "lifeucate_bench_v3_look_rear.png",
+     "lifeucate_bench_v3_look_top.png",
+     "lifeucate_bench_v3_look_three_quarter.png",
+     "lifeucate_bench_v3_look_three_quarter_fold.png"
+    ],
+    "evidence": [],
+    "seconds": 11.5,
+    "glb_sha256": "0e798b277b751db25a454ac4a91ae0ba373a2361f3ead8e92d994c87a021808c"
+   }
+  }
+ ]
+}

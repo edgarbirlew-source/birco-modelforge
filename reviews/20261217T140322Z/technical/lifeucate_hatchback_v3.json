@@ -1,0 +1,219 @@
+{
+ "rules_version": "model-rules 2026-11-30.3",
+ "results": [
+  {
+   "id": "lifeucate_hatchback_v3",
+   "blocking": true,
+   "glb": "lifeucate_hatchback_v3.glb",
+   "qc": {
+    "qc_version": "model-qc 1.0",
+    "rules_version": "model-rules 2026-11-30.3",
+    "model_id": "lifeucate_hatchback_v3",
+    "kind": "vehicle",
+    "source": "lifeucate_hatchback_v3.glb",
+    "verdict": "FAIL",
+    "rows": [
+     {
+      "rule": "PFX-M01",
+      "check": "mesh_integrity",
+      "verdict": "FAIL",
+      "severity": "block",
+      "title": "Clean mesh",
+      "expected": "clean mesh: finite, textured parts have UVs, no zero-area or stretched triangles, triangle budget kept",
+      "actual": "11,272 triangles, 0.00% zero-area, 0.461% stretched, size 2.35, 2.20, 3.79 m",
+      "detail": [
+       "0.46% stretched triangles"
+      ]
+     },
+     {
+      "rule": "PFX-M02",
+      "check": "parts_present",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "Paint, glass and tyres are separate parts; 4 wheels",
+      "expected": "paint, glass and tyre are separate materials; 4 wheels",
+      "actual": "materials ['paint_body', 'glass', 'trim', 'lamp', 'tyre', 'rim']; wheels 4"
+     },
+     {
+      "rule": "PFX-M03",
+      "check": "paint_texture_smooth",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "Smooth realistic paint, no colored-pencil look",
+      "expected": "smooth, even paint with no sketch lines or hatching",
+      "actual": "paint_body: strokes 1.9%, fine detail 0.010"
+     },
+     {
+      "rule": "PFX-M04",
+      "check": "paint_coverage",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "Every body panel takes paint",
+      "expected": "<= 5% of visible body unpainted per view (glass, lights, wheels excluded); no dark patches in paint",
+      "actual": "worst top 0.4% unpainted",
+      "detail": {
+       "side_left": {
+        "unpainted_share": 0,
+        "dark_in_paint": 0,
+        "shell_px": 102330
+       },
+       "side_right": {
+        "unpainted_share": 0,
+        "dark_in_paint": 0,
+        "shell_px": 102001
+       },
+       "front": {
+        "unpainted_share": 0.0009,
+        "dark_in_paint": 0.0016,
+        "shell_px": 120768
+       },
+       "rear": {
+        "unpainted_share": 0.0026,
+        "dark_in_paint": 0,
+        "shell_px": 147456
+       },
+       "top": {
+        "unpainted_share": 0.0043,
+        "dark_in_paint": 0.0017,
+        "shell_px": 453571
+       },
+       "three_quarter": {
+        "unpainted_share": 0,
+        "dark_in_paint": 0.0002,
+        "shell_px": 126488
+       }
+      }
+     },
+     {
+      "rule": "PFX-M05",
+      "check": "never_paint_untouched",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "Glass, tyres and lights never take paint",
+      "expected": "<= 2% of glass/tyre/light pixels change colour when repainted",
+      "actual": "0.00% changed"
+     },
+     {
+      "rule": "PFX-M06",
+      "check": "texture_blotch",
+      "verdict": "FAIL",
+      "severity": "block",
+      "title": "No smeared or blotchy textures",
+      "expected": "texture blotchiness <= 0.04",
+      "actual": "paint_body: 0.044"
+     },
+     {
+      "rule": "PFX-M09",
+      "check": "leftover_paint_color",
+      "verdict": "FAIL",
+      "severity": "block",
+      "title": "No old paint colour left on the body",
+      "expected": "<= 1% of visible body shows the old paint colour per view (marked magenta in the evidence render)",
+      "actual": "worst front 33.2% old colour",
+      "detail": [
+       "side_left: 25.1% of the visible body still shows the old paint colour (hue 12)",
+       "side_right: 25.4% of the visible body still shows the old paint colour (hue 12)",
+       "front: 33.2% of the visible body still shows the old paint colour (hue 12)",
+       "rear: 30.6% of the visible body still shows the old paint colour (hue 12)",
+       "top: 7.0% of the visible body still shows the old paint colour (hue 12)",
+       "three_quarter: 22.5% of the visible body still shows the old paint colour (hue 12)"
+      ]
+     },
+     {
+      "rule": "PFX-M07",
+      "check": "ai_look_review",
+      "verdict": "UNVERIFIED",
+      "severity": "warn",
+      "title": "Overall look is game quality (AI look review)",
+      "expected": "AI look review",
+      "actual": "done by the Claude and OpenAI reviewers on these renders"
+     }
+    ],
+    "metrics": {
+     "paint_texture": {
+      "texels": 35497,
+      "stroke_share": 0.018733977519226976,
+      "hf_energy": 0.010071035378678914,
+      "blotch": 0.04420318232257766,
+      "lum_mean": 0.6392905116081238
+     },
+     "paint_coverage": {
+      "side_left": {
+       "unpainted_share": 0,
+       "dark_in_paint": 0,
+       "shell_px": 102330
+      },
+      "side_right": {
+       "unpainted_share": 0,
+       "dark_in_paint": 0,
+       "shell_px": 102001
+      },
+      "front": {
+       "unpainted_share": 0.0009,
+       "dark_in_paint": 0.0016,
+       "shell_px": 120768
+      },
+      "rear": {
+       "unpainted_share": 0.0026,
+       "dark_in_paint": 0,
+       "shell_px": 147456
+      },
+      "top": {
+       "unpainted_share": 0.0043,
+       "dark_in_paint": 0.0017,
+       "shell_px": 453571
+      },
+      "three_quarter": {
+       "unpainted_share": 0,
+       "dark_in_paint": 0.0002,
+       "shell_px": 126488
+      }
+     },
+     "leftover_paint_color": {
+      "hue": 12.5,
+      "sat_min": 0.327,
+      "per_view": {
+       "side_left": 0.2509,
+       "side_right": 0.2535,
+       "front": 0.3317,
+       "rear": 0.3057,
+       "top": 0.0704,
+       "three_quarter": 0.2251
+      }
+     }
+    },
+    "renders": [
+     "lifeucate_hatchback_v3_white_side_left.png",
+     "lifeucate_hatchback_v3_white_side_left_fold.png",
+     "lifeucate_hatchback_v3_white_side_right.png",
+     "lifeucate_hatchback_v3_white_front.png",
+     "lifeucate_hatchback_v3_white_rear.png",
+     "lifeucate_hatchback_v3_white_top.png",
+     "lifeucate_hatchback_v3_white_three_quarter.png",
+     "lifeucate_hatchback_v3_white_three_quarter_fold.png",
+     "lifeucate_hatchback_v3_red_side_left.png",
+     "lifeucate_hatchback_v3_red_side_left_fold.png",
+     "lifeucate_hatchback_v3_red_side_right.png",
+     "lifeucate_hatchback_v3_red_front.png",
+     "lifeucate_hatchback_v3_red_rear.png",
+     "lifeucate_hatchback_v3_red_top.png",
+     "lifeucate_hatchback_v3_red_three_quarter.png",
+     "lifeucate_hatchback_v3_red_three_quarter_fold.png",
+     "lifeucate_hatchback_v3_black_side_left.png",
+     "lifeucate_hatchback_v3_black_side_left_fold.png",
+     "lifeucate_hatchback_v3_black_side_right.png",
+     "lifeucate_hatchback_v3_black_front.png",
+     "lifeucate_hatchback_v3_black_rear.png",
+     "lifeucate_hatchback_v3_black_top.png",
+     "lifeucate_hatchback_v3_black_three_quarter.png",
+     "lifeucate_hatchback_v3_black_three_quarter_fold.png"
+    ],
+    "evidence": [
+     "lifeucate_hatchback_v3_leftover_color_three_quarter.png"
+    ],
+    "seconds": 43.7,
+    "glb_sha256": "34ad0797b16b0e92b8328f59e46b0a98d422baa40c15461d26a143749770e332"
+   }
+  }
+ ]
+}

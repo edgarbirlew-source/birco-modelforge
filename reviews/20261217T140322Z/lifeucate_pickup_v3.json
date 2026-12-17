@@ -1,0 +1,351 @@
+{
+ "id": "lifeucate_pickup_v3",
+ "title": "Lifeucate town / Pickup truck v3, rework after owner review",
+ "at": "2026-12-17T14:04:24.665Z",
+ "sha256": "eddd087eee0eaf3fdcabf9bbaca07e505b3e79b28d28a76bed5b1c5e457990ae",
+ "inputs": {
+  "sources": [
+   "SOURCE PHOTO 1: reference: Approved pickup truck drawing (front, three-quarter, side, back)"
+  ],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: three quarter, neutral white, shape check",
+   "RENDER 3: front, as painted",
+   "RENDER 4: front, neutral white, shape check",
+   "RENDER 5: side left, as painted",
+   "RENDER 6: side left, neutral white, shape check",
+   "RENDER 7: rear, as painted",
+   "RENDER 8: rear, neutral white, shape check"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A crew-cab pickup whose overall shape matches the approved drawing, but its paint is a broken patchwork: a red cab and front over a blue bed, with old texture bleeding through and the specks and smudges the notes say were fixed.",
+   "problems": [
+    {
+     "view": "Render 1 (three quarter, as painted) and Render 5 (side left, as painted)",
+     "part": "Body paint, cab and front versus bed",
+     "problem": "The paint is not one clean colour. The cab, hood and doors are red, while the bed sides and rear quarters are still the original blue, so the body splits into two colours at the B-pillar and bed join.",
+     "evidence": "Source photo 1 (side and three-quarter views): one uniform body colour",
+     "severity": "major"
+    },
+    {
+     "view": "Render 1 (three quarter, as painted) and Render 5 (side left, as painted)",
+     "part": "Doors, front fender, rocker line, hood edges",
+     "problem": "Blue patches and jagged, saw-tooth blue streaks bleed through the red along the rocker line, around the door handles, the fender and the hood edges. This looks like a failed recolour rather than finished paint.",
+     "evidence": "Source photo 1 (side view): clean panel colour with a straight beige lower band",
+     "severity": "major"
+    },
+    {
+     "view": "Render 3 (front, as painted) and Render 7 (rear, as painted)",
+     "part": "Whole front and rear surfaces",
+     "problem": "Dark specks and pencil-grain noise still cover the grille, bumper, hood, tailgate, rear window and lower bumper. The notes say these were removed.",
+     "evidence": "Source photo 1 (front and back views): clean flat surfaces",
+     "severity": "major"
+    },
+    {
+     "view": "Render 2 (three quarter, neutral white), Render 4, Render 6 and Render 8 (neutra",
+     "part": "Shape-check renders",
+     "problem": "The 'neutral white' renders are not neutral. They still show blue patches, a blue bed, red tail lights, amber lamps and the texture specks, so the shape cannot be checked separately from the paint. The texture also appears baked in, not on separate materials as the notes claim.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "Render 5 (side left, as painted) and Render 6 (side left, neutral white)",
+     "part": "Front fender and front door surface",
+     "problem": "The surface is wavy and dented, with wrinkled lumps and a dark hole-like spot on the front fender behind the headlight, where the drawing shows smooth panels.",
+     "evidence": "Source photo 1 (side view)",
+     "severity": "major"
+    },
+    {
+     "view": "Render 5 (side left, as painted)",
+     "part": "Rear quarter and tail light",
+     "problem": "A thin dark horizontal line still runs across the bed side at fender height towards the tail light. The notes say this line was fixed.",
+     "evidence": "Source photo 1 (side view)",
+     "severity": "minor"
+    },
+    {
+     "view": "Render 7 (rear, as painted)",
+     "part": "Under the rear bumper",
+     "problem": "A dark, muddy, blotchy area is still visible under the rear bumper, where the drawing shows a neat bumper and hitch.",
+     "evidence": "Source photo 1 (back view)",
+     "severity": "minor"
+    },
+    {
+     "view": "Render 3 (front, as painted)",
+     "part": "Hood front edge and A-pillar sides",
+     "problem": "The hood front edge shows as a thick, flat slab, with stretched streaky texture down the A-pillars and fender sides.",
+     "evidence": "Source photo 1 (front view)",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The body shape broadly follows the drawing. However, this file does not match its change notes: the paint is a red-and-blue patchwork with blue bleeding through, and the specks and smudges are still there. The 'neutral white' renders still carry the texture, and the front fender is lumpy, so it needs a real repaint and a surface clean-up before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "a severely glitched 3D scan or projection-mapped model of a pickup truck with broken textures and surface dents",
+   "problems": [
+    {
+     "view": "RENDER 1, 2, 5, 6",
+     "part": "Front passenger-side fender",
+     "problem": "Punctured indentation / crumpled mesh defect behind the wheel arch ahead of the door seam",
+     "evidence": "SOURCE PHOTO 1 shows smooth, clean fender bodywork",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1 through 8",
+     "part": "Body texturing and paint",
+     "problem": "Severe texture map failure: jagged comb-like projection artifacts, heavy noise specks, and torn paint layers where red/white clobbers blue",
+     "evidence": "SOURCE PHOTO 1 shows clean, solid painted body panels with smooth shading",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1, 5",
+     "part": "Truck bed sides",
+     "problem": "Mismatched paint; the cab has been coloured red while the bed remains blue with jagged red fringe lines along the wheel arches and sill",
+     "evidence": "SOURCE PHOTO 1 shows a unified two-tone color scheme across both cab and bed",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3, 4, 7, 8",
+     "part": "Front fascia, headlights, and taillights",
+     "problem": "Lamps, grilles, and emblems are blurry, low-resolution projected textures on flat surfaces rather than modeled 3D components or clean materials",
+     "evidence": "SOURCE PHOTO 1 shows defined multi-element headlamps, inset grille bars, and distinct taillight lenses",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1, 2, 5, 6",
+     "part": "Side mirrors",
+     "problem": "Mirrors are crude blocky cuboids with sharp hard edges instead of contoured aerodynamic housings",
+     "evidence": "SOURCE PHOTO 1 shows rounded mirror housings",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 1, 2, 5, 6",
+     "part": "Door handles",
+     "problem": "Lumpy, distorted geometry around door handles with heavy projection smearing",
+     "evidence": "SOURCE PHOTO 1 shows clean, discrete recessed handles",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model suffers from severe texture projection failures, including heavy noise specks, comb-like tearing between paint layers, mismatched bed and cab colors, and a punctured dent on the front fender. It is not ready for release."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "The model reads as a cartoon pickup truck and matches the intended reference in overall proportions, but has severe surface and texture issues.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "Cabin and hood surfaces",
+     "problem": "Surfaces are extremely lumpy, wavy, and faceted, especially on the hood, roof, and door areas, which should be smooth per the reference drawing.",
+     "evidence": "SOURCE PHOTO 1: reference",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 2: three quarter, neutral white, shape check",
+     "part": "Cabin and hood surfaces",
+     "problem": "Lumpy and irregular geometry is even more apparent in the neutral render, with visible jaggedness and warping that is not present in the reference.",
+     "evidence": "SOURCE PHOTO 1: reference",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3: front, as painted",
+     "part": "Front fenders and hood",
+     "problem": "Noticeable dents and warping on the fender and hood areas, which should be smooth and rounded as in the drawing.",
+     "evidence": "SOURCE PHOTO 1: reference",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 4: front, neutral white, shape check",
+     "part": "Front fenders and hood",
+     "problem": "Surface lumpiness and faceting are very clear, especially above the headlights and on the hood.",
+     "evidence": "SOURCE PHOTO 1: reference",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 5: side left, as painted",
+     "part": "Cabin and door surfaces",
+     "problem": "Wavy, uneven surfaces on the doors and roof, which should be smooth and clean per the cartoon style.",
+     "evidence": "SOURCE PHOTO 1: reference",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 6: side left, neutral white, shape check",
+     "part": "Cabin and door surfaces",
+     "problem": "Surface irregularities are highly visible, with jagged lines and non-uniform shapes.",
+     "evidence": "SOURCE PHOTO 1: reference",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 7: rear, as painted",
+     "part": "Tailgate and rear surfaces",
+     "problem": "Tailgate and rear panel are lumpy and not flat as in the reference drawing.",
+     "evidence": "SOURCE PHOTO 1: reference",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 8: rear, neutral white, shape check",
+     "part": "Tailgate and rear surfaces",
+     "problem": "Surface lumpiness and lack of smoothness are clear, especially on the tailgate and bumper.",
+     "evidence": "SOURCE PHOTO 1: reference",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model captures the overall proportions and cartoon style of the reference, but the surfaces are extremely lumpy and faceted throughout. This breaks the intended smooth, clean look of the cartoon drawing. The geometry needs to be smoothed and cleaned up before release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "Render 1 (three quarter, as painted) and Render 5 (side left, as painted)",
+    "part": "Body paint, cab and front versus bed",
+    "problem": "The paint is not one clean colour. The cab, hood and doors are red, while the bed sides and rear quarters are still the original blue, so the body splits into two colours at the B-pillar and bed join.",
+    "evidence": "Source photo 1 (side and three-quarter views): one uniform body colour"
+   },
+   {
+    "by": "Claude",
+    "view": "Render 1 (three quarter, as painted) and Render 5 (side left, as painted)",
+    "part": "Doors, front fender, rocker line, hood edges",
+    "problem": "Blue patches and jagged, saw-tooth blue streaks bleed through the red along the rocker line, around the door handles, the fender and the hood edges. This looks like a failed recolour rather than finished paint.",
+    "evidence": "Source photo 1 (side view): clean panel colour with a straight beige lower band"
+   },
+   {
+    "by": "Claude",
+    "view": "Render 3 (front, as painted) and Render 7 (rear, as painted)",
+    "part": "Whole front and rear surfaces",
+    "problem": "Dark specks and pencil-grain noise still cover the grille, bumper, hood, tailgate, rear window and lower bumper. The notes say these were removed.",
+    "evidence": "Source photo 1 (front and back views): clean flat surfaces"
+   },
+   {
+    "by": "Claude",
+    "view": "Render 2 (three quarter, neutral white), Render 4, Render 6 and Render 8 (neutra",
+    "part": "Shape-check renders",
+    "problem": "The 'neutral white' renders are not neutral. They still show blue patches, a blue bed, red tail lights, amber lamps and the texture specks, so the shape cannot be checked separately from the paint. The texture also appears baked in, not on separate materials as the notes claim.",
+    "evidence": "none"
+   },
+   {
+    "by": "Claude",
+    "view": "Render 5 (side left, as painted) and Render 6 (side left, neutral white)",
+    "part": "Front fender and front door surface",
+    "problem": "The surface is wavy and dented, with wrinkled lumps and a dark hole-like spot on the front fender behind the headlight, where the drawing shows smooth panels.",
+    "evidence": "Source photo 1 (side view)"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 1, 2, 5, 6",
+    "part": "Front passenger-side fender",
+    "problem": "Punctured indentation / crumpled mesh defect behind the wheel arch ahead of the door seam",
+    "evidence": "SOURCE PHOTO 1 shows smooth, clean fender bodywork"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 1 through 8",
+    "part": "Body texturing and paint",
+    "problem": "Severe texture map failure: jagged comb-like projection artifacts, heavy noise specks, and torn paint layers where red/white clobbers blue",
+    "evidence": "SOURCE PHOTO 1 shows clean, solid painted body panels with smooth shading"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 1, 5",
+    "part": "Truck bed sides",
+    "problem": "Mismatched paint; the cab has been coloured red while the bed remains blue with jagged red fringe lines along the wheel arches and sill",
+    "evidence": "SOURCE PHOTO 1 shows a unified two-tone color scheme across both cab and bed"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 3, 4, 7, 8",
+    "part": "Front fascia, headlights, and taillights",
+    "problem": "Lamps, grilles, and emblems are blurry, low-resolution projected textures on flat surfaces rather than modeled 3D components or clean materials",
+    "evidence": "SOURCE PHOTO 1 shows defined multi-element headlamps, inset grille bars, and distinct taillight lenses"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "Cabin and hood surfaces",
+    "problem": "Surfaces are extremely lumpy, wavy, and faceted, especially on the hood, roof, and door areas, which should be smooth per the reference drawing.",
+    "evidence": "SOURCE PHOTO 1: reference"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 2: three quarter, neutral white, shape check",
+    "part": "Cabin and hood surfaces",
+    "problem": "Lumpy and irregular geometry is even more apparent in the neutral render, with visible jaggedness and warping that is not present in the reference.",
+    "evidence": "SOURCE PHOTO 1: reference"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 3: front, as painted",
+    "part": "Front fenders and hood",
+    "problem": "Noticeable dents and warping on the fender and hood areas, which should be smooth and rounded as in the drawing.",
+    "evidence": "SOURCE PHOTO 1: reference"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 4: front, neutral white, shape check",
+    "part": "Front fenders and hood",
+    "problem": "Surface lumpiness and faceting are very clear, especially above the headlights and on the hood.",
+    "evidence": "SOURCE PHOTO 1: reference"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 5: side left, as painted",
+    "part": "Cabin and door surfaces",
+    "problem": "Wavy, uneven surfaces on the doors and roof, which should be smooth and clean per the cartoon style.",
+    "evidence": "SOURCE PHOTO 1: reference"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 6: side left, neutral white, shape check",
+    "part": "Cabin and door surfaces",
+    "problem": "Surface irregularities are highly visible, with jagged lines and non-uniform shapes.",
+    "evidence": "SOURCE PHOTO 1: reference"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 7: rear, as painted",
+    "part": "Tailgate and rear surfaces",
+    "problem": "Tailgate and rear panel are lumpy and not flat as in the reference drawing.",
+    "evidence": "SOURCE PHOTO 1: reference"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 8: rear, neutral white, shape check",
+    "part": "Tailgate and rear surfaces",
+    "problem": "Surface lumpiness and lack of smoothness are clear, especially on the tailgate and bumper.",
+    "evidence": "SOURCE PHOTO 1: reference"
+   }
+  ],
+  "reasons": []
+ },
+ "release": false,
+ "technical_failed": true,
+ "pictures": [
+  "three quarter, as painted",
+  "three quarter, neutral white, shape check",
+  "front, as painted",
+  "front, neutral white, shape check",
+  "side left, as painted",
+  "side left, neutral white, shape check",
+  "rear, as painted",
+  "rear, neutral white, shape check"
+ ]
+}

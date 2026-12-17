@@ -1,0 +1,372 @@
+{
+ "id": "lifeucate_hatchback_v3",
+ "title": "Lifeucate town / Hatchback car v3, rework after owner review",
+ "at": "2026-12-17T14:05:33.091Z",
+ "sha256": "34ad0797b16b0e92b8328f59e46b0a98d422baa40c15461d26a143749770e332",
+ "inputs": {
+  "sources": [
+   "SOURCE PHOTO 1: reference: Approved hatchback drawing (front, three-quarter, side, back)"
+  ],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: three quarter, neutral white, shape check",
+   "RENDER 3: front, as painted",
+   "RENDER 4: front, neutral white, shape check",
+   "RENDER 5: side left, as painted",
+   "RENDER 6: side left, neutral white, shape check",
+   "RENDER 7: rear, as painted",
+   "RENDER 8: rear, neutral white, shape check"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A small boxy two-box hatchback that roughly matches the drawing's silhouette, but it is painted red rather than orange and covered in smeared, streaky projected texture instead of the clean cartoon finish on the sheet.",
+   "problems": [
+    {
+     "view": "Render 1 (three quarter, as painted) and Render 3 (front, as painted)",
+     "part": "Front pillars and windscreen surround",
+     "problem": "Paint is still torn at the A-pillars: horizontal orange and red streaks bleed out from the windscreen edge onto the pillars and roof. The brief says this was fixed.",
+     "evidence": "Source 1 (front and three-quarter): clean orange pillars with a crisp dark glass edge",
+     "severity": "major"
+    },
+    {
+     "view": "Render 1 (three quarter, as painted) and Render 5 (side left, as painted)",
+     "part": "Beige lower band and door bottoms",
+     "problem": "The orange-to-beige boundary is a jagged smear of vertical streaks along both doors and the rear quarter, not a clean line. Beige blotches also appear on the rear corner and the front fender.",
+     "evidence": "Source 1 (side): a crisp horizontal split between orange body and beige sill band",
+     "severity": "major"
+    },
+    {
+     "view": "Render 3 (front, as painted)",
+     "part": "Front bumper and headlight surrounds",
+     "problem": "Red V-shaped wedges cut across the beige bumper. Orange streak rectangles surround both headlights and the upper grille slot.",
+     "evidence": "Source 1 (front): plain beige bumper and clean orange face around the round headlights",
+     "severity": "major"
+    },
+    {
+     "view": "Render 7 (rear, as painted)",
+     "part": "Rear bumper and tail lamps",
+     "problem": "The rear bumper shows a large red V wedge through the beige band and a stepped seam at the right. Orange rectangular patches sit behind both tail lamps.",
+     "evidence": "Source 1 (back): continuous beige rear bumper and clean tail lamps set in orange paint",
+     "severity": "major"
+    },
+    {
+     "view": "Render 3, Render 5 and Render 7 (as painted)",
+     "part": "Paint surface",
+     "problem": "Scattered black and white speckle dots cover the bonnet, bumpers and tailgate.",
+     "evidence": "Source 1: smooth, clean paint on all views",
+     "severity": "minor"
+    },
+    {
+     "view": "Render 2, 4, 6 and 8 (neutral white)",
+     "part": "Shape-check material",
+     "problem": "The 'neutral white' renders still show the orange streaks, beige bands and lamp patches. Colour is baked into the base or vertex data rather than separated into materials, contrary to the brief.",
+     "evidence": "none",
+     "severity": "major"
+    },
+    {
+     "view": "Render 3 (front, as painted)",
+     "part": "Front indicators",
+     "problem": "The bumper indicator lamps are dark slots, not the orange lamps in the drawing.",
+     "evidence": "Source 1 (front): orange indicators either side of the lower grille",
+     "severity": "minor"
+    },
+    {
+     "view": "Render 5 (side left, as painted)",
+     "part": "Side repeater",
+     "problem": "The small orange side repeater on the front fender is missing.",
+     "evidence": "Source 1 (side): orange marker on the front wing",
+     "severity": "minor"
+    },
+    {
+     "view": "Render 7 (rear, as painted)",
+     "part": "Tailgate handle bar / rear reflectors",
+     "problem": "The tailgate shows a thin wiper-like stroke instead of the dark horizontal handle bar. The red bumper reflectors are smeared rather than crisp.",
+     "evidence": "Source 1 (back): dark tailgate bar above the plate area and small red reflectors in the bumper",
+     "severity": "minor"
+    },
+    {
+     "view": "Render 1 (three quarter) and Render 5 (side left)",
+     "part": "Body shape",
+     "problem": "The body sides and front are flat and boxy with hard edges. The drawing's bonnet, fenders and roof are softly rounded and bulbous.",
+     "evidence": "Source 1 (three-quarter and side): rounded cartoon bodywork",
+     "severity": "minor"
+    },
+    {
+     "view": "Render 1 (three quarter, as painted)",
+     "part": "Body colour",
+     "problem": "The body reads saturated red, not the clean orange stated in the brief and shown on the approved sheet.",
+     "evidence": "Source 1: orange body",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The silhouette and parts layout broadly follow the drawing, but the paint is still a smeared projection with torn pillars, jagged beige bands and red wedges through both bumpers. The neutral renders show the colour is still baked into the mesh rather than split into clean materials. Re-texture it with crisp flat orange and beige regions and proper lamp materials before resubmitting."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "A heavily distorted cartoon hatchback with severe texture projection artifacts and rudimentary blocky attachments.",
+   "problems": [
+    {
+     "view": "three quarter, as painted",
+     "part": "Texturing / UV Mapping",
+     "problem": "Severe projection stretching, smearing, and comb-like jagged stripes along panel boundaries and body transitions where textures appear camera-projected rather than properly mapped.",
+     "evidence": "SOURCE PHOTO 1 shows clean two-tone paint boundaries and solid colours across the vehicle body.",
+     "severity": "major"
+    },
+    {
+     "view": "three quarter, neutral white, shape check",
+     "part": "Headlights",
+     "problem": "Headlights are crude, thin flat discs protruding awkwardly from the front fascia instead of smooth, rounded spherical enclosures embedded flush within the fenders.",
+     "evidence": "SOURCE PHOTO 1 front and three-quarter views show smooth spherical headlight pods cleanly integrated into the bodywork.",
+     "severity": "major"
+    },
+    {
+     "view": "side left, neutral white, shape check",
+     "part": "Side mirrors",
+     "problem": "Side mirrors are sharp, blocky rectangular boxes with thick planar stems rather than the rounded, organic pebble-shaped mirrors shown in the reference.",
+     "evidence": "SOURCE PHOTO 1 three-quarter and side views show curved, smooth, rounded mirror housings.",
+     "severity": "major"
+    },
+    {
+     "view": "three quarter, neutral white, shape check",
+     "part": "Roof and A-pillars",
+     "problem": "The roof and A-pillars show visible creasing, lumpiness, and faceted indentations, including a jagged depression along the front windshield frame.",
+     "evidence": "SOURCE PHOTO 1 three-quarter view shows clean, smooth continuous curvature over the roofline and pillars.",
+     "severity": "major"
+    },
+    {
+     "view": "rear, neutral white, shape check",
+     "part": "Tail lights and rear hatch",
+     "problem": "Tail lights are flat protruding discs slapped onto the rear corners, and the rear hatch completely lacks the recessed license plate housing, handle trim, and distinct bumper geometry.",
+     "evidence": "SOURCE PHOTO 1 rear view shows inset tail light lenses, a recessed rectangular number plate recess, and an extruded bumper shelf.",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The asset displays catastrophic texturing issues consistent with uncorrected camera projections, resulting in severe vertical and horizontal smearing across all surfaces. Furthermore, details like headlights, taillights, and side mirrors are crude primitive shapes rather than modeled geometry matching the cartoon reference sheet."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "The model reads as the intended cartoon hatchback and matches the overall shape and proportions, but the textures and paint are visibly broken and unfinished.",
+   "problems": [
+    {
+     "view": "RENDER 1: three quarter, as painted",
+     "part": "body paint and textures",
+     "problem": "Severe texture tearing and streaking is visible along the window edges, pillars, and lower body, with jagged transitions and missing clean paint lines. The paint is not clean as required by the brief.",
+     "evidence": "SOURCE PHOTO 1: reference (three-quarter view shows clean, solid paint and crisp edges)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 2: three quarter, neutral white",
+     "part": "body paint and textures",
+     "problem": "Texture tearing and streaking is visible even in the neutral version, indicating a mapping or projection issue, not just a paint problem.",
+     "evidence": "SOURCE PHOTO 1: reference (three-quarter view)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3: front, as painted",
+     "part": "front paint and headlight surrounds",
+     "problem": "Paint around headlights and bumper is jagged and streaked, not matching the clean, round shapes in the reference.",
+     "evidence": "SOURCE PHOTO 1: reference (front view)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 4: front, neutral white",
+     "part": "front paint and headlight surrounds",
+     "problem": "Texture tearing and jagged edges around headlights and bumper are visible even in neutral, showing the issue is not just colour.",
+     "evidence": "SOURCE PHOTO 1: reference (front view)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 5: side left, as painted",
+     "part": "side paint and window trim",
+     "problem": "Paint and trim lines are uneven, with streaks and tears along the window and door edges. The beige lower band is not cleanly separated from the upper body.",
+     "evidence": "SOURCE PHOTO 1: reference (side view)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 6: side left, neutral white",
+     "part": "side paint and window trim",
+     "problem": "Texture tearing and mapping issues are visible along the window and door edges, even in neutral.",
+     "evidence": "SOURCE PHOTO 1: reference (side view)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 7: rear, as painted",
+     "part": "rear paint and tail light surrounds",
+     "problem": "Jagged, streaked paint around the tail lights and bumper, not matching the clean, solid shapes in the reference.",
+     "evidence": "SOURCE PHOTO 1: reference (rear view)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 8: rear, neutral white",
+     "part": "rear paint and tail light surrounds",
+     "problem": "Texture tearing and mapping issues are visible around the tail lights and bumper, even in neutral.",
+     "evidence": "SOURCE PHOTO 1: reference (rear view)",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model shape and proportions are correct for the cartoon hatchback, but the textures and paint are severely broken, with tearing, streaking, and jagged edges throughout. The paint is not clean or solid as required by the brief and reference. Please fix the texture mapping and ensure all paint and trim lines are crisp and match the reference drawing before release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "Render 1 (three quarter, as painted) and Render 3 (front, as painted)",
+    "part": "Front pillars and windscreen surround",
+    "problem": "Paint is still torn at the A-pillars: horizontal orange and red streaks bleed out from the windscreen edge onto the pillars and roof. The brief says this was fixed.",
+    "evidence": "Source 1 (front and three-quarter): clean orange pillars with a crisp dark glass edge"
+   },
+   {
+    "by": "Claude",
+    "view": "Render 1 (three quarter, as painted) and Render 5 (side left, as painted)",
+    "part": "Beige lower band and door bottoms",
+    "problem": "The orange-to-beige boundary is a jagged smear of vertical streaks along both doors and the rear quarter, not a clean line. Beige blotches also appear on the rear corner and the front fender.",
+    "evidence": "Source 1 (side): a crisp horizontal split between orange body and beige sill band"
+   },
+   {
+    "by": "Claude",
+    "view": "Render 3 (front, as painted)",
+    "part": "Front bumper and headlight surrounds",
+    "problem": "Red V-shaped wedges cut across the beige bumper. Orange streak rectangles surround both headlights and the upper grille slot.",
+    "evidence": "Source 1 (front): plain beige bumper and clean orange face around the round headlights"
+   },
+   {
+    "by": "Claude",
+    "view": "Render 7 (rear, as painted)",
+    "part": "Rear bumper and tail lamps",
+    "problem": "The rear bumper shows a large red V wedge through the beige band and a stepped seam at the right. Orange rectangular patches sit behind both tail lamps.",
+    "evidence": "Source 1 (back): continuous beige rear bumper and clean tail lamps set in orange paint"
+   },
+   {
+    "by": "Claude",
+    "view": "Render 2, 4, 6 and 8 (neutral white)",
+    "part": "Shape-check material",
+    "problem": "The 'neutral white' renders still show the orange streaks, beige bands and lamp patches. Colour is baked into the base or vertex data rather than separated into materials, contrary to the brief.",
+    "evidence": "none"
+   },
+   {
+    "by": "Gemini",
+    "view": "three quarter, as painted",
+    "part": "Texturing / UV Mapping",
+    "problem": "Severe projection stretching, smearing, and comb-like jagged stripes along panel boundaries and body transitions where textures appear camera-projected rather than properly mapped.",
+    "evidence": "SOURCE PHOTO 1 shows clean two-tone paint boundaries and solid colours across the vehicle body."
+   },
+   {
+    "by": "Gemini",
+    "view": "three quarter, neutral white, shape check",
+    "part": "Headlights",
+    "problem": "Headlights are crude, thin flat discs protruding awkwardly from the front fascia instead of smooth, rounded spherical enclosures embedded flush within the fenders.",
+    "evidence": "SOURCE PHOTO 1 front and three-quarter views show smooth spherical headlight pods cleanly integrated into the bodywork."
+   },
+   {
+    "by": "Gemini",
+    "view": "side left, neutral white, shape check",
+    "part": "Side mirrors",
+    "problem": "Side mirrors are sharp, blocky rectangular boxes with thick planar stems rather than the rounded, organic pebble-shaped mirrors shown in the reference.",
+    "evidence": "SOURCE PHOTO 1 three-quarter and side views show curved, smooth, rounded mirror housings."
+   },
+   {
+    "by": "Gemini",
+    "view": "three quarter, neutral white, shape check",
+    "part": "Roof and A-pillars",
+    "problem": "The roof and A-pillars show visible creasing, lumpiness, and faceted indentations, including a jagged depression along the front windshield frame.",
+    "evidence": "SOURCE PHOTO 1 three-quarter view shows clean, smooth continuous curvature over the roofline and pillars."
+   },
+   {
+    "by": "Gemini",
+    "view": "rear, neutral white, shape check",
+    "part": "Tail lights and rear hatch",
+    "problem": "Tail lights are flat protruding discs slapped onto the rear corners, and the rear hatch completely lacks the recessed license plate housing, handle trim, and distinct bumper geometry.",
+    "evidence": "SOURCE PHOTO 1 rear view shows inset tail light lenses, a recessed rectangular number plate recess, and an extruded bumper shelf."
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 1: three quarter, as painted",
+    "part": "body paint and textures",
+    "problem": "Severe texture tearing and streaking is visible along the window edges, pillars, and lower body, with jagged transitions and missing clean paint lines. The paint is not clean as required by the brief.",
+    "evidence": "SOURCE PHOTO 1: reference (three-quarter view shows clean, solid paint and crisp edges)"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 2: three quarter, neutral white",
+    "part": "body paint and textures",
+    "problem": "Texture tearing and streaking is visible even in the neutral version, indicating a mapping or projection issue, not just a paint problem.",
+    "evidence": "SOURCE PHOTO 1: reference (three-quarter view)"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 3: front, as painted",
+    "part": "front paint and headlight surrounds",
+    "problem": "Paint around headlights and bumper is jagged and streaked, not matching the clean, round shapes in the reference.",
+    "evidence": "SOURCE PHOTO 1: reference (front view)"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 4: front, neutral white",
+    "part": "front paint and headlight surrounds",
+    "problem": "Texture tearing and jagged edges around headlights and bumper are visible even in neutral, showing the issue is not just colour.",
+    "evidence": "SOURCE PHOTO 1: reference (front view)"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 5: side left, as painted",
+    "part": "side paint and window trim",
+    "problem": "Paint and trim lines are uneven, with streaks and tears along the window and door edges. The beige lower band is not cleanly separated from the upper body.",
+    "evidence": "SOURCE PHOTO 1: reference (side view)"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 6: side left, neutral white",
+    "part": "side paint and window trim",
+    "problem": "Texture tearing and mapping issues are visible along the window and door edges, even in neutral.",
+    "evidence": "SOURCE PHOTO 1: reference (side view)"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 7: rear, as painted",
+    "part": "rear paint and tail light surrounds",
+    "problem": "Jagged, streaked paint around the tail lights and bumper, not matching the clean, solid shapes in the reference.",
+    "evidence": "SOURCE PHOTO 1: reference (rear view)"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 8: rear, neutral white",
+    "part": "rear paint and tail light surrounds",
+    "problem": "Texture tearing and mapping issues are visible around the tail lights and bumper, even in neutral.",
+    "evidence": "SOURCE PHOTO 1: reference (rear view)"
+   }
+  ],
+  "reasons": []
+ },
+ "release": false,
+ "technical_failed": true,
+ "pictures": [
+  "three quarter, as painted",
+  "three quarter, neutral white, shape check",
+  "front, as painted",
+  "front, neutral white, shape check",
+  "side left, as painted",
+  "side left, neutral white, shape check",
+  "rear, as painted",
+  "rear, neutral white, shape check"
+ ]
+}
