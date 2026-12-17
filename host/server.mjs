@@ -29,6 +29,7 @@ import { report as storageReport } from './storage.mjs'; // /api/storage: free s
 import { cleanScanRecord, scanSummary } from './scans.mjs'; // phone scan import (/scan/): the page sends a scan record with the GLB
 import { moderate, mimeOf, blockAndRemove, blockedHash, blockedSession, handleModeration } from './moderation.mjs'; // content safety: every photo, note and build request is checked; flagged items are removed for everyone
 import { uprightPhoto } from './photo-prep.mjs';
+import { handleCharacters } from './lineage.mjs'; // Workbench Source & history: each character's source art, build and versions
 import { groupUploads, readSetNames, saveSetName, cleanSetId, cleanSetName, readPins, savePin, NOT_UPLOADS } from './upload-sets.mjs'; // Uploads page: files sent together are one named set
 import { handleOwnerReview } from './release-review.mjs';
 import { handleIssues } from './issues.mjs'; // problem reports with screenshots, tied to the model and view // per-part looks (tap a part: colour, finish, see-through, hide), saved apart from geometry
@@ -349,6 +350,10 @@ const HTTP_SERVER = http.createServer(async (req, res) => {
       console.error('candidate review:', error.message);
       return json(res, 503, { error: 'Candidate review is temporarily unavailable.' });
     }
+  }
+  if (path === '/api/characters') { // character source records (lineage.mjs): source art, build, every version with what it changed
+    if (!authed(req)) return json(res, 401, { error: 'Sign in first.' });
+    return handleCharacters(req, res, { json });
   }
   if (path === '/api/providers') { // funding and stall indicator (providers.mjs): signed-in owner only; keys never leave the server
     if (!authed(req)) return json(res, 401, { error: 'Sign in first.' });

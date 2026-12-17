@@ -104,7 +104,7 @@ figcaption{font-size:.84rem;color:var(--muted)}
         <div class="wb-mrow"><span class="wb-ml">Model</span>
           <button id="rigit" type="button" title="Add a skeleton and moves (people, four-legged animals, vehicle wheels and propellers). Runs on ModelForge for free and saves a new version; the original is kept.">Rig it</button><button id="rigflip" type="button" title="The moves face the wrong way: rig again from the original with front and back swapped">Wrong way round?</button><button id="standup" type="button" disabled title="Animal to character: stand a four-legged animal up on its back legs and rig it as a person (walks on two legs, waves, talks, wears the dress room). Free, no GPU; saves a new version and keeps the original.">🧍 Make it a character</button>
           <button id="toviewer" type="button" title="Vehicles: open the vehicle viewer (paint, lights and views)">Vehicle viewer</button>
-          <button id="wbdel" type="button" class="mf-rm-btn" title="Delete this model: it leaves the Models list and the Workbench and goes to Deleted models on the Archive page, where Restore brings it back. Nothing is erased.">Delete</button><button id="wbmove" type="button" title="Move this model to another category or folder on the Models page">Move to…</button><button id="wbaireview" type="button" disabled title="Finished builds: Claude, Gemini and OpenAI look at this model from five sides next to the photos it was built from, and say what is wrong. Kept on the ModelForge server, never on GitHub.">Ask the AI reviewers</button><button id="wbsave" type="button" title="Add this model to the ModelForge library (Models page) so it can be moved, rigged and given saved looks">Add to library</button><button id="openfile" type="button" title="Open a .glb file from this device. It is not uploaded anywhere.">Open file</button><input id="openfile-in" type="file" accept=".glb,model/gltf-binary" hidden>
+          <button id="wbdel" type="button" class="mf-rm-btn" title="Delete this model: it leaves the Models list and the Workbench and goes to Deleted models on the Archive page, where Restore brings it back. Nothing is erased.">Delete</button><button id="wbmove" type="button" title="Move this model to another category or folder on the Models page">Move to…</button><button id="wbaireview" type="button" disabled title="Finished builds: Claude, Gemini and OpenAI look at this model from five sides next to the photos it was built from, and say what is wrong. Kept on the ModelForge server, never on GitHub.">Ask the AI reviewers</button><button id="wblineage" type="button" disabled title="Source &amp; history: the art this model was made from, how it was built, and every version in order">📜 Source &amp; history</button><button id="wbsave" type="button" title="Add this model to the ModelForge library (Models page) so it can be moved, rigged and given saved looks">Add to library</button><button id="openfile" type="button" title="Open a .glb file from this device. It is not uploaded anywhere.">Open file</button><input id="openfile-in" type="file" accept=".glb,model/gltf-binary" hidden>
         </div>
       </div>
       <div class="row" id="truck-tools" hidden>
@@ -117,6 +117,7 @@ figcaption{font-size:.84rem;color:var(--muted)}
       <div id="mfpaint" class="mfpaint" hidden></div>
       <div id="mfchar" class="outfit" hidden></div>
       <div id="face-rig" class="face-rig" hidden></div>
+      <div id="lineage" class="lineage" hidden></div>
       <div id="touchup" class="touchup" hidden></div>
       <div id="weights" class="touchup weights" hidden></div>
       <div id="outfit" class="outfit" hidden></div>
@@ -510,6 +511,7 @@ import { kindOf } from '/mf-look.mjs';
 import { OutfitPanel } from '/mf-layers.js?v=20261217b';
 import { CreaturePaint } from '/mf-paint-ui.js?v=20261129b';
 import { CharacterPanel } from '/mf-character.js?v=20261202';
+import { mountLineage } from '/mf-lineage.js?v=20261217';
 // Hosted app: AI meshes ship without surface normals; without them most phone GPUs light every pixel black.
 function mfFixNormals(root){root.traverse(o=>{if(o.isMesh&&o.geometry&&!o.geometry.attributes.normal)o.geometry.computeVertexNormals();if(o.isMesh)for(const m of [].concat(o.material||[]))if(m.userData&&m.userData.mf_as_painted){m.toneMapped=false;m.needsUpdate=true;}});return root;}   /* mf_as_painted: photo paint already holds its light, show it as painted (Cohen, 2026-11-30) */
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
@@ -684,6 +686,10 @@ function closetButton(){closetBtn.disabled=false;
 const closetOpen=()=>document.getElementById('outfit').scrollIntoView({behavior:'smooth',block:'start'});closetBtn.onclick=closetOpen;
 /* Turn any animal into a character (Edgar 2026-11-30): stand up, talk, wave and dress-up pieces fitted to the animal's own
    bones. The animal's file is never changed; saved on the model as look.character (mf-character.js). */
+/* Model > Source & history (docs/CHARACTER_LINEAGE.md): source art, build settings and every version of a character, read only. */
+const lineage=mountLineage({button:document.getElementById('wblineage'),panel:document.getElementById('lineage'),
+  reveal:el=>window.__mfDock?.reveal?.(el),
+  open:lib=>{const v=Object.keys(LIB_IDS).find(k=>LIB_IDS[k]===lib);if(!v)return;picker.value=v;picker.onchange();}});
 const charPanel=new CharacterPanel(document.getElementById('mfchar'),{button:document.getElementById('mfchar-open'),status:t=>{st.textContent=t;},
   save:async(c)=>{const a=activeAsset;if(!a)throw new Error('not a library model');
     const q='source='+encodeURIComponent(a.source)+'&modelId='+encodeURIComponent(a.id);
@@ -785,6 +791,7 @@ function contextFor(id){
 async function load(id,preview=null){
   const seq=++loadSeq, title=contextFor(id), key=preview||id;
   const gen=GENERATED[id], modelId=LIB_IDS[id]||gen?.id;
+  lineage.set(LIB_IDS[id]||null,gen&&gen.source!=='upload'?String(gen.id).replace(/~parts$/,''):null);
   window.mfSetAssetNavigation?.(LIB_IDS[id]||(gen?.id?id:''));
   activeId=null;activeAsset=null;window.mfCorrections?.set(null);weights.detach();looks.detach();outfit.detach();paint.detach();charPanel.detach();document.body.classList.remove('dressing');
   const partControls=document.getElementById('part-controls');partControls.inert=true;
