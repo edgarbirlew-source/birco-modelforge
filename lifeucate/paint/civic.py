@@ -105,6 +105,8 @@ def bush(p, c, r, seed, slot='leaf'):
     """A leafy bush: a core clump with smaller clumps around it, painted from the drawing's own foliage."""
     rng = np.random.default_rng(seed)
     c = np.asarray(c, float)
+    keep = p.cur_part
+    p.set_part('bushes')
     k = 'leaf_%d' % seed
     p.views[k + 'f'] = View(slot, 'x', 64, 60, 64, 60, c[1], c[0])
     p.views[k + 's'] = View(slot, '-z', 64, 60, 64, 60, c[1], -c[2])
@@ -114,23 +116,46 @@ def bush(p, c, r, seed, slot='leaf'):
         a = rng.uniform(0, 2 * np.pi)
         off = np.array([np.cos(a) * r * 0.55, rng.uniform(-0.3, 0.45) * r, np.sin(a) * r * 0.5])
         p.blob('cutout', c + off, r * rng.uniform(0.38, 0.5), paint=view, seed=seed * 7 + i, sub=1, rough=0.2)
+    p.set_part(keep)
 
 
 POT = [(0.0, 0.0), (0.24, 0.0), (0.26, 0.03), (0.31, 0.42), (0.33, 0.44), (0.33, 0.48), (0.27, 0.48), (0.27, 0.4)]
 
 
 def potted_bush(p, x, z, r, seed, pot_view):
+    keep = p.cur_part
+    p.set_part('pots')
     p.lathe('paint', (x, Y0, z), POT, seg=16, paint=pot_view, cap_top=False)
+    p.set_part('soil')
     p.box('paint', (x - 0.25, Y0 + 0.36, z - 0.25), (x + 0.25, Y0 + 0.4, z + 0.25), paint='soil', skip=('ny',))
     bush(p, (x, Y0 + 0.45 + r * 0.7, z), r, seed)
+    p.set_part(keep)
+
+
+def flower_row(p, a, b, n, seed):
+    """A row of small round blooms from point a to point b (v3 flower boxes)."""
+    keep = p.cur_part
+    p.set_part('flowers')
+    rng = np.random.default_rng(seed)
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    for i in range(n):
+        c = a + (b - a) * (i + 0.5) / n + np.array([0, rng.uniform(0, 0.04), 0])
+        r = rng.uniform(0.08, 0.11)
+        prof = [(0.0, 0.0)] + [(r * np.sin(t), r * (1 - np.cos(t))) for t in np.linspace(0.4, np.pi, 6)]
+        p.lathe('paint', tuple(c), prof, seg=8, paint='front', cap_bottom=False)
+    p.set_part(keep)
 
 
 def sconce(p, x, y, z):
     """A wall lamp on a wall facing +z: back plate, short arm and a glowing lantern."""
     lamp = [(0.0, 0.0), (0.07, 0.02), (0.1, 0.1), (0.1, 0.22), (0.12, 0.25), (0.05, 0.3), (0.0, 0.31)]
+    keep = p.cur_part
+    p.set_part('lamps')
     p.lathe('lamp', (x, y, z + 0.22), lamp, seg=10, paint='lamp_glow')
+    p.set_part('iron')
     p.box('paint', (x - 0.025, y + 0.27, z), (x + 0.025, y + 0.32, z + 0.22), r=0.01, paint='iron')
     p.box('paint', (x - 0.06, y + 0.1, z), (x + 0.06, y + 0.42, z + 0.03), r=0.01, paint='iron')
+    p.set_part(keep)
 
 
 # ------------------------------------------------------------------ bank -----
@@ -216,18 +241,31 @@ def bank(sheet_path, far=False):
     walls = dict(front='front_clean', side='side', back='back', left='side_plain', top='cornice_top', bottom='roof')
 
     # paving slab
+    p.set_part('pavement')
     p.box('paint', (-4.3, 0, -D - 0.8), (4.5, Y0, 3.15), r=0 if far else 0.03,
           paint=dict(front='slab', top='slab_top', side='slab', back='slab', left='slab', bottom='slab'), skip=('ny',))
     # base course
+    p.set_part('base')
     p.box('paint', (-WX - 0.05, Y0, -D - 0.05), (WX + 0.05, Y0 + 0.4, 0.05),
           paint=dict(front='stone', side='stone_z', back='stone', left='stone_z', top='stone_top'), skip=('ny',))
 
+    p.set_part('walls')
     if far:
         p.box('paint', (-WX, Y0, -D), (WX, Y0 + H, 0), paint=walls, skip=('ny',))
     else:
         # front wall: only the door is cut in; the porch hides the rest, which is painted from the clean view
-        door = dict(u0=-0.79, u1=0.88, y0=y(477), y1=y(382), depth=0.25, inner='front', mat='paint', reveal='cream')
-        p.facade('paint', 'pz', 0.0, [-WX, -0.79, 0.88, WX], [Y0, y(477), y(382), Y0 + H], [door], paint='front_clean')
+        door = dict(u0=-0.79, u1=0.88, y0=y(477), y1=y(382), depth=0.25, inner='front', mat='paint', reveal='cream', part='doors')
+        if p.v3:  # flat walls: the four front windows the drawing painted on become real openings
+            fw = [dict(u0=(a - 160) / S, u1=(c - 160) / S, y0=y(lo), y1=y(hi), depth=0.14, inner='front', mat='window_lit',
+                       sill=True, reveal='cream') for a, c in ((70, 103), (221, 252)) for lo, hi in ((335, 295),)]
+            fw += [dict(u0=(a - 160) / S, u1=(c - 160) / S, y0=y(463), y1=y(382), depth=0.14, inner='front', mat='window_lit',
+                        sill=True, reveal='cream') for a, c in ((83, 101), (229, 246))]
+            ops = [door] + fw
+            ub = sorted({-WX, WX} | {o['u0'] for o in ops} | {o['u1'] for o in ops})
+            yb = sorted({Y0, Y0 + H} | {o['y0'] for o in ops} | {o['y1'] for o in ops})
+            p.facade('paint', 'pz', 0.0, ub, yb, ops, paint='front_clean', frame_r=0, sill_r=0)
+        else:
+            p.facade('paint', 'pz', 0.0, [-WX, -0.79, 0.88, WX], [Y0, y(477), y(382), Y0 + H], [door], paint='front_clean')
         # right wall: two storeys of arched windows; the cash machine sits by the back corner
         zs = lambda u: -(u - 808) / SS
         ys = lambda v: Y0 + (497 - v) / 32.9
@@ -254,12 +292,14 @@ def bank(sheet_path, far=False):
         yb = sorted({Y0, Y0 + H} | {w['y0'] for w in bw} | {w['y1'] for w in bw})
         p.facade('paint', 'nz', -D, ub, yb, bw, paint='back', frame_r=0, sill_r=0)
         # cash machine set into the right wall
+        p.set_part('cash_machine')
         p.box('paint', (WX - 0.02, ys(456), zs(972)), (WX + 0.12, ys(420), zs(944)), r=0.02,
               paint=dict(side='atm', front='iron', back='iron', top='iron', bottom='iron', left='iron'))
         p.box('paint', (WX + 0.1, ys(447), zs(964)), (WX + 0.2, ys(440), zs(950)), r=0.01, paint='iron')
 
     cor = dict(front='cornice_x', back='cornice_bx', side='cornice_z', left='cornice_z', top='cornice_top', bottom='roof')
     # cornice with its dentil band (painted from the views), flat roof inside it
+    p.set_part('cornice')
     p.box('paint', (-3.95, Y0 + H, -D - 0.45), (3.95, Y0 + TOP - 0.25, 0.45), r=0 if far else 0.03,
           paint=cor)
     p.box('paint', (-4.05, Y0 + TOP - 0.25, -D - 0.55), (4.05, Y0 + TOP, 0.55), r=0 if far else 0.04, paint=cor)
@@ -267,6 +307,7 @@ def bank(sheet_path, far=False):
     # portico: raised floor, four columns, entablature and pediment with the gold coin
     PZ = 1.6
     fl = y(477)
+    p.set_part('steps')
     p.box('paint', (-3.25, Y0, 0.0), (3.4, fl, PZ), r=0 if far else 0.02,
           paint=dict(front='stone', side='stone_z', left='stone_z', back='stone', top='stone_top'), skip=('ny',))
     # steps up the middle: 4 risers of about 15 cm
@@ -280,6 +321,7 @@ def bank(sheet_path, far=False):
     cols = (-2.56, -1.47, 1.76, 2.85)
     CZ = PZ - 0.35
     seg = 10 if far else 20
+    p.set_part('columns')
     for cx in cols:
         if not far:
             p.box('paint', (cx - 0.33, fl, CZ - 0.33), (cx + 0.33, fl + 0.3, CZ + 0.33), r=0.03, paint='cream')
@@ -288,6 +330,7 @@ def bank(sheet_path, far=False):
                  (0.27, ent0 - fl - 0.44)]
         p.lathe('paint', (cx, fl + 0.3, CZ), shaft, seg=seg, paint='cream',
                 ripple=None if far else (16, 0.05, 0.12, ent0 - fl - 0.55), cap_top=False, cap_bottom=False)
+    p.set_part('pediment')
     p.box('paint', (-3.2, ent0, -0.05), (3.35, ent1, PZ), r=0 if far else 0.02,
           paint=dict(front='front', side='cream', left='cream', back='cream', top='cream_dark', bottom='cream'))
     apex = y(290)
@@ -296,6 +339,7 @@ def bank(sheet_path, far=False):
             dict(front='cream', side='cream_dark', left='cream_dark', top='cream_dark', back='cream'))
     if not far:
         # raking cornices along both slopes of the pediment
+        p.set_part('pediment_trim')
         for (ax, ay), (bx, by) in (((px0 - 0.12, ent1 - 0.02), (pxa, apex + 0.1)), ((pxa, apex + 0.1), (px1 + 0.12, ent1 - 0.02))):
             ang = np.degrees(np.arctan2(by - ay, bx - ax))
             L = np.hypot(bx - ax, by - ay)
@@ -303,10 +347,12 @@ def bank(sheet_path, far=False):
             from forge import rot_z
             p.box('paint', (cxm - L / 2, cym - 0.07, -0.05), (cxm + L / 2, cym + 0.07, PZ + 0.05), r=0.02,
                   paint='cream', R=rot_z(ang), origin=(cxm, cym, 0))
+        p.set_part('coin')
         coin = [(0.0, 0.0), (0.52, 0.0), (0.55, 0.03), (0.55, 0.07), (0.5, 0.1), (0.0, 0.1)]
         from forge import rot_x
         p.lathe('paint', ((165 - 160) / S, y(325), PZ - 0.06), coin, seg=32, paint='front', R=rot_x(90))
         # lamps beside the door
+        p.set_part('walls')
         for lx in ((120 - 160) / S, (205 - 160) / S):
             sconce(p, lx, y(425), 0.0)
         # bushes in pots at the front corners and by the back corners
@@ -400,11 +446,14 @@ def townhall(sheet_path, far=False):
     rnd = 0 if far else 0.02
 
     # paving slab and stone base
+    p.set_part('pavement')
     p.box('paint', (-6.8, 0, -D - 0.8), (5.9, Y0, 3.4), r=0 if far else 0.03,
           paint=dict(front='slab', top='slab_top', side='slab', back='slab', left='slab', bottom='slab'), skip=('ny',))
+    p.set_part('base')
     p.box('paint', (-WX - 0.06, Y0, -D - 0.06), (WX + 0.06, Y(468), 0.06),
           paint=dict(front='stone', side='stone_z', back='stone', left='stone_z', top='stone'), skip=('ny',))
 
+    p.set_part('walls')
     walls = dict(front='front_clean', back='back', side='brick_z', left='brick_z', top='slate', bottom='slate')
     if far:
         p.box('paint', (-WX, Y0, -D), (WX, WALL, 0), paint=walls, skip=('ny', 'py'))
@@ -421,7 +470,7 @@ def townhall(sheet_path, far=False):
         cols = ((85, 108), (230, 253))
         ops = [win(a, b, 347, 390, 'front') for a, b in cols + ((138, 162), (176, 199))]
         ops += [win(a, b, 403, 438, 'front') for a, b in cols]
-        ops.append(dict(u0=X(144), u1=X(195), y0=Y(462), y1=Y(407), depth=0.25, inner='front', mat='paint', reveal='cream'))
+        ops.append(dict(u0=X(144), u1=X(195), y0=Y(462), y1=Y(407), depth=0.25, inner='front', mat='paint', reveal='cream', part='doors'))
         wall('pz', 0.0, -WX, WX, ops, 'front_clean')
         ops = []
         for a, b in ((1110, 1132.7), (1152.7, 1176), (1196.7, 1219.3), (1240, 1262.7)):
@@ -438,21 +487,30 @@ def townhall(sheet_path, far=False):
         wall('px', WX, -D, 0.0, side, 'brick_z')
         wall('nx', -WX, -D, 0.0, [], 'brick_z')
         p.views['leaf_top'] = View('leaf', 'x', 64, 60, 64, 60, 0)
+        p.set_part('flower_boxes')
         # window boxes with flowers under the lower front windows and the right wall's lower windows
         for a, b in cols:
             p.box('paint', (X(a) - 0.12, Y(452), 0.0), (X(b) + 0.12, Y(440), 0.32), r=0.02, paint='front')
         for zc in (-1.65, -4.0):
             p.box('paint', (WX, Y(452), zc - 0.58), (WX + 0.32, Y(440), zc + 0.58), r=0.02,
                   paint=dict(side='frieze_z', front='cream', back='cream', top='leaf_top', left='cream', bottom='cream'))
+        if p.v3:  # flowers on the window boxes, as drawn
+            for a, b in cols:
+                flower_row(p, (X(a) - 0.06, Y(440), 0.16), (X(b) + 0.06, Y(440), 0.16), 7, 61 + a)
+            for zc in (-1.65, -4.0):
+                flower_row(p, (WX + 0.16, Y(440), zc - 0.52), (WX + 0.16, Y(440), zc + 0.52), 7, 71 + int(-zc * 10))
 
+    p.set_part('cornice')
     # cream frieze and cornice belt round the eaves
     p.box('paint', (-WX - 0.14, WALL, -D - 0.14), (WX + 0.14, EAVE, 0.14), r=rnd,
           paint=dict(front='front', back='frieze_bx', side='frieze_z', left='frieze_z', top='slate', bottom='cream'))
+    p.set_part('walls')
     # gable ends in brick, then the two roof planes
     for sx in (1, -1):
         x = sx * WX
         pos = np.array([[x, EAVE, 0.0], [x, EAVE, -D], [x, RIDGE, -D / 2]])
         p.emit('paint', pos, np.repeat([[sx, 0, 0]], 3, 0).astype(float), np.array([[0, 1, 2]]), 'brick_z')
+    p.set_part('roof')
     ov = 0.4
     roof = dict(top='shingle', front='shingle', back='shingle', side='cream', left='cream', bottom='cream')
     slope_slab(p, -WX - 0.3, WX + 0.3, ov, EAVE - ov * slope, -D / 2 + 0.01, RIDGE + 0.12, 0.16, roof)
@@ -460,23 +518,32 @@ def townhall(sheet_path, far=False):
     p.box('paint', (-WX - 0.3, RIDGE + 0.02, -D / 2 - 0.1), (WX + 0.3, RIDGE + 0.14, -D / 2 + 0.1), paint='slate')
 
     # chimney and clock tower on the ridge
+    p.set_part('chimney')
     p.box('paint', (X(228), RIDGE - 1.0, -3.0), (X(247), Y(258), -2.25), paint=dict(front='front', side='chimney',
           left='chimney', back='chimney', top='slate'))
+    p.set_part('chimney_cap')
     p.box('paint', (X(226), Y(258), -3.05), (X(249), Y(252), -2.2), r=rnd, paint='slate')
+    p.set_part('tower')
     xt, zt = 0.15, -D / 2
     tw = dict(front='front', side='tower_x', left='tower_x', back='tower_b', top='cream_dark', bottom='cream')
     p.box('paint', (xt - 1.26, RIDGE - 1.2, zt - 1.26), (xt + 1.26, Y(257), zt + 1.26), paint=tw)
+    p.set_part('tower_trim')
     p.box('paint', (xt - 1.34, Y(257), zt - 1.34), (xt + 1.34, Y(252), zt + 1.34), r=rnd, paint=tw)
+    p.set_part('tower')
     p.box('paint', (xt - 1.08, Y(252), zt - 1.08), (xt + 1.08, Y(212), zt + 1.08), paint=tw)
+    p.set_part('tower_trim')
     p.box('paint', (xt - 1.24, Y(212), zt - 1.24), (xt + 1.24, Y(202), zt + 1.24), r=rnd, paint=tw)
+    p.set_part('dome')
     dome = [(0.94, 0.0)] + [(0.94 * np.cos(a), 0.98 * 0.95 * np.sin(a)) for a in np.linspace(0.15, np.pi / 2 - 0.05, 6 if far else 9)]
     dome += [(0.07, 0.96), (0.09, 1.0), (0.1, 1.08), (0.0, 1.16)]
     p.lathe('paint', (xt, Y(202), zt), dome, seg=12 if far else 24, paint='front', cap_bottom=False)
     if not far:
         from forge import rot_x
+        p.set_part('clock')
         clock = [(0.0, 0.0), (0.6, 0.0), (0.62, 0.03), (0.62, 0.06), (0.0, 0.06)]
         p.lathe('paint', (X(171.3), Y(230.7), zt + 1.08), clock, seg=28, paint='front', R=rot_x(90))
 
+    p.set_part('steps')
     # portico: raised floor, steps with cream side walls, two columns, entablature and pediment
     PZ = 1.95
     FL = Y(462)
@@ -492,6 +559,7 @@ def townhall(sheet_path, far=False):
         prism_x(p, 'paint', [(PZ - 0.05, Y0), (PZ + n * 0.3 + 0.1, Y0), (PZ + n * 0.3 + 0.1, Y0 + 0.55),
                              (PZ - 0.05, FL + 0.85)], xa, xa + 0.24, 'cream', 'cream')
     ENT0, ENT1 = Y(347), Y(326)
+    p.set_part('columns')
     CZ = PZ - 0.35
     for cu0, cu1 in ((116.7, 130.7), (205.7, 220)):
         cx = X((cu0 + cu1) / 2)
@@ -502,6 +570,7 @@ def townhall(sheet_path, far=False):
         p.lathe('paint', (cx, FL + 0.35, CZ), [(0.3, 0.0), (0.27, 0.08), (0.27, h - 0.3), (0.25, h - 0.22), (0.25, h)],
                 seg=10 if far else 20, paint='cream', cap_top=False, cap_bottom=False)
     PX0, PX1 = X(102.7), X(231.7)
+    p.set_part('pediment')
     p.box('paint', (PX0, ENT0, -0.05), (PX1, ENT1, PZ), r=rnd,
           paint=dict(front='front', side='cream', left='cream', back='cream', top='cream_dark', bottom='cream'))
     apex = Y(276.7)
@@ -511,6 +580,7 @@ def townhall(sheet_path, far=False):
             dict(front='cream', side='shingle_z', left='shingle_z', top='shingle_z', back='cream'))
     if not far:
         from forge import rot_z
+        p.set_part('pediment_trim')
         for (ax, ay), (bx, by) in (((PX0 - 0.15, ENT1 - 0.03), (pxa, apex + 0.12)), ((pxa, apex + 0.12), (PX1 + 0.15, ENT1 - 0.03))):
             ang = np.degrees(np.arctan2(by - ay, bx - ax))
             L = np.hypot(bx - ax, by - ay)
@@ -518,15 +588,22 @@ def townhall(sheet_path, far=False):
             p.box('paint', (cxm - L / 2, cym - 0.08, zb), (cxm + L / 2, cym + 0.08, PZ + 0.08), r=0.02,
                   paint=dict(front='cream', top='shingle_z', side='shingle_z', left='shingle_z', back='cream', bottom='cream'),
                   R=rot_z(ang), origin=(cxm, cym, 0))
+        if p.v3:  # the round medallion in the pediment, as drawn
+            p.lathe('paint', (pxa, (ENT1 + apex) / 2 - 0.05, PZ), [(0.0, 0.0), (0.42, 0.0), (0.44, 0.04), (0.44, 0.08), (0.3, 0.08),
+                    (0.3, 0.05), (0.0, 0.05)], seg=28, paint='cream', R=rot_x(90))
+        p.set_part('walls')
         # lamps by the corners and beside the door
         for lu in (73, 263, 131.7, 203.3):
             sconce(p, X(lu), Y(418), 0.0)
         # flagpole with its blue flag, left of the building
         fx, fz = X(21.7), 0.9
+        p.set_part('flagpole')
         p.lathe('paint', (fx, Y0, fz), [(0.12, 0.0), (0.12, 0.25), (0.05, 0.3), (0.045, Y(302) - Y0 - 0.12),
                 (0.08, Y(302) - Y0 - 0.06), (0.0, Y(302) - Y0 + 0.08)], seg=10, paint='pole')
+        p.set_part('flag')
         p.quad('cutout', [(X(3.3), Y(342), fz), (X(20), Y(342), fz), (X(20), Y(315), fz), (X(3.3), Y(315), fz)],
                'front', double=True)
+        p.set_part('walls')
         # bushes and flower pots
         bush(p, (-WX - 0.55, Y0 + 0.65, 0.55), 0.75, 21)
         bush(p, (-WX + 0.25, Y0 + 0.45, 0.75), 0.5, 23)
@@ -629,18 +706,21 @@ def supply(sheet_path, far=False):
     rnd = 0 if far else 0.02
 
     # pavement in front, grass round the shed
+    p.set_part('pavement')
     p.box('paint', (-3.4, 0, -0.1), (3.5, Y0, 1.7), r=0 if far else 0.03,
           paint=dict(front='slab', top='slab_top', side='slab', back='slab', left='slab'), skip=('ny',))
+    p.set_part('lawn')
     p.box('paint', (-3.4, 0, ZB - 0.9), (4.0, Y0 - 0.02, -0.1), paint=dict(top='grass', front='slab', side='slab',
           back='slab', left='slab'), skip=('ny',))
 
     # the shed
+    p.set_part('shed')
     shed = dict(front='right', side='right', back='back', left='left', top='roof', bottom='roof')
     if far:
         p.box('paint', (-WX, Y0, ZB), (WX, Y0 + WALL, Z0), paint=dict(side='right', left='left', back='back',
               front='back', top='roof'), skip=('ny', 'pz'))
     else:
-        roll = dict(u0=zr(934), u1=zr(837.5), y0=Y0, y1=yr(385), depth=0.18, inner='right', mat='paint', reveal='trim')
+        roll = dict(u0=zr(934), u1=zr(837.5), y0=Y0, y1=yr(385), depth=0.18, inner='right', mat='paint', reveal='trim', part='rollup_door', knob=False)
         ub = sorted({ZB, Z0, roll['u0'], roll['u1']})
         p.facade('paint', 'px', WX, ub, [Y0, roll['y1'], Y0 + WALL], [roll], paint='right_clean', frame=0)
         wl = dict(u0=Z0 + (587 - 655) / SL, u1=Z0 + (612 - 655) / SL, y0=Y0 + (470 - 440) / SLV,
@@ -649,22 +729,28 @@ def supply(sheet_path, far=False):
                  paint='left', frame_r=0, sill_r=0)
         bw = dict(u0=xb(1161), u1=xb(1111), y0=yb(445), y1=yb(391), depth=0.12, inner='back', mat='window_lit',
                   reveal='trim', sill=True)
-        bd = dict(u0=xb(1227.5), u1=xb(1170), y0=Y0, y1=yb(402.5), depth=0.12, inner='back', mat='paint', reveal='trim')
+        bd = dict(u0=xb(1227.5), u1=xb(1170), y0=Y0, y1=yb(402.5), depth=0.12, inner='back', mat='paint', reveal='trim', part='doors')
         p.facade('paint', 'nz', ZB, sorted({-WX, WX, bw['u0'], bw['u1'], bd['u0'], bd['u1']}),
                  sorted({Y0, Y0 + WALL, bw['y0'], bw['y1'], bd['y1']}), [bw, bd], paint='back_clean',
                  frame_r=0, sill_r=0)
         # the roll-up door's header box
+        p.set_part('header')
         p.box('paint', (WX, yr(385), zr(944)), (WX + 0.22, yr(362.5), zr(831)), r=0.05,
               paint=dict(side='right', top='trim', bottom='trim', front='trim', back='trim'))
     # brown band and cream cap round the shed roof, low dark roof inside it, chimney
+    p.set_part('roof_trim')
     band = dict(front='cap_x', back='back', side='cap_z', left='cap_z', top='cap_top', bottom='roof')
     p.box('paint', (-WX - 0.12, Y0 + WALL, ZB - 0.12), (WX + 0.12, yb(310), Z0), paint=band)
     p.box('paint', (-WX - 0.25, yb(310), ZB - 0.25), (WX + 0.25, yb(296), Z0), r=rnd, paint=band)
+    p.set_part('roof')
     p.box('paint', (-WX + 0.2, yb(296) - 0.1, ZB + 0.3), (WX - 0.2, yb(296) + 0.12, Z0 - 0.1), paint='roof_dark')
+    p.set_part('chimney')
     p.box('paint', (0.6, yb(296), -3.6), (1.25, yb(296) + 0.55, -3.0), paint='chimney')
+    p.set_part('chimney_cap')
     p.box('paint', (0.55, yb(296) + 0.55, -3.65), (1.3, yb(296) + 0.65, -2.95), r=rnd, paint='roof_dark')
 
     # the brick false front
+    p.set_part('storefront')
     TOP = Y(288)
     front = dict(front='front_clean', side='red_brick', left='red_brick', back='cream_brick', top='trim', bottom='trim')
     if far:
@@ -672,7 +758,7 @@ def supply(sheet_path, far=False):
     else:
         ops = [dict(u0=X(73), u1=X(123), y0=Y(460), y1=Y(388), depth=0.16, inner='front', mat='window_lit', reveal='trim'),
                dict(u0=X(202.7), u1=X(253.3), y0=Y(460), y1=Y(388), depth=0.16, inner='front', mat='window_lit', reveal='trim'),
-               dict(u0=X(126), u1=X(199.3), y0=Y0, y1=Y(391.7), depth=0.2, inner='front', mat='paint', reveal='trim')]
+               dict(u0=X(126), u1=X(199.3), y0=Y0, y1=Y(391.7), depth=0.2, inner='front', mat='paint', reveal='trim', part='doors')]
         ub = sorted({-FX, FX} | {o['u0'] for o in ops} | {o['u1'] for o in ops})
         yb_ = sorted({Y0, TOP} | {o['y0'] for o in ops} | {o['y1'] for o in ops})
         p.facade('paint', 'pz', 0.0, ub, yb_, ops, paint='front_clean', frame_r=0)
@@ -683,23 +769,32 @@ def supply(sheet_path, far=False):
                normal=(0, 0, -1))
         p.quad('paint', [(-FX, TOP, 0.0), (FX, TOP, 0.0), (FX, TOP, -0.35), (-FX, TOP, -0.35)], 'trim', normal=(0, 1, 0))
     # belt course over the awning, corner caps and the sign board
+    p.set_part('trim')
     p.box('paint', (X(36.7), Y(328), -0.35), (X(295), Y(318), 0.28), r=rnd,
           paint=dict(front='front', side='trim', left='trim', back='trim', top='trim', bottom='trim'))
     for u0, u1 in ((40, 66.7), (263, 290)):
         p.box('paint', (X(u0), Y(288), -0.4), (X(u1), Y(275), 0.08), r=rnd,
               paint=dict(front='front', side='trim', left='trim', back='trim', top='trim', bottom='trim'))
+    p.set_part('sign_frame')
     p.box('paint', (X(83.3), Y(316.7), 0.0), (X(241.7), Y(245), 0.16), r=0 if far else 0.06,
           paint=dict(front='front', side='trim', left='trim', back='trim', top='trim', bottom='trim'))
+    if p.v3:  # the wrench-and-hammer board inset in its frame, as its own decal part
+        p.set_part('sign')
+        p.box('paint', (X(90), Y(310), 0.12), (X(235), Y(251.5), 0.19), r=0.03, paint='front')
     # striped awning: a sloped canvas and its scalloped front edge
     AZ, AY = 1.15, Y(362)
-    p.quad('paint', [(X(36.7), Y(328), 0.0), (X(36.7), AY, AZ), (X(280), AY, AZ), (X(280), Y(328), 0.0)], 'front',
+    if p.v3:
+        p.awning(X(36.7), X(280), [(0.0, Y(328)), (AZ, AY), (AZ, Y(374))], thick=0.04, paint='front', stripe=0.36)
+    else:
+      p.quad('paint', [(X(36.7), Y(328), 0.0), (X(36.7), AY, AZ), (X(280), AY, AZ), (X(280), Y(328), 0.0)], 'front',
            double=True)
-    p.quad('cutout', [(X(36.7), AY, AZ), (X(36.7), Y(380), AZ), (X(280), Y(380), AZ), (X(280), AY, AZ)], 'front',
-           double=True)
-    for xa in (X(36.7), X(280)):
-        pos = np.array([[xa, Y(328), 0.0], [xa, AY, AZ], [xa, Y(380), AZ]])
-        p.emit('paint', pos, np.repeat([[1.0, 0, 0]], 3, 0), np.array([[0, 1, 2]]), 'trim')
-        p.emit('paint', pos, np.repeat([[-1.0, 0, 0]], 3, 0), np.array([[0, 2, 1]]), 'trim')
+      p.quad('cutout', [(X(36.7), AY, AZ), (X(36.7), Y(380), AZ), (X(280), Y(380), AZ), (X(280), AY, AZ)], 'front',
+             double=True)
+      for xa in (X(36.7), X(280)):
+          pos = np.array([[xa, Y(328), 0.0], [xa, AY, AZ], [xa, Y(380), AZ]])
+          p.emit('paint', pos, np.repeat([[1.0, 0, 0]], 3, 0), np.array([[0, 1, 2]]), 'trim')
+          p.emit('paint', pos, np.repeat([[-1.0, 0, 0]], 3, 0), np.array([[0, 2, 1]]), 'trim')
+    p.set_part('walls')
 
     if not far:
         for lu in (51.7, 268.3):
@@ -707,18 +802,30 @@ def supply(sheet_path, far=False):
         # chalkboard A-frame on the pavement
         from forge import rot_x
         cx0, cx1, ch = X(31.7), X(73.3), Y(443) - Y0
+        p.set_part('chalkboard_frame')
         for sgn in (1, -1):
             R = rot_x(-12 * sgn)
             p.box('paint', (cx0, Y0, 0.9 - 0.02), (cx1, Y0 + ch, 0.9 + 0.02), paint='front', R=R, origin=(0, Y0, 0.9))
+        if p.v3:  # the slate panel on each face of the A-frame
+            p.set_part('chalkboard')
+            for sgn in (1, -1):
+                R = rot_x(-12 * sgn)
+                z = 0.9 + sgn * 0.025
+                p.box('paint', (cx0 + 0.07, Y0 + 0.28, z - 0.006), (cx1 - 0.07, Y0 + ch - 0.07, z + 0.006), paint='front',
+                      R=R, origin=(0, Y0, 0.9))
+        p.set_part('walls')
         # pots and bushes along the front
         potted_bush(p, X(101.7), 0.45, 0.22, 41, 'pot')
         potted_bush(p, X(241), 0.45, 0.22, 43, 'pot')
+        p.set_part('pots')
         p.lathe('paint', (X(277.5), Y0, 0.55), [(0.0, 0.0), (0.34, 0.0), (0.36, 0.05), (0.4, 0.6), (0.33, 0.62)],
                 seg=16, paint='pot', cap_top=True)
+        p.set_part('walls')
         bush(p, (X(277.5), Y0 + 1.05, 0.55), 0.5, 45)
         bush(p, (X(305), Y0 + 0.4, 0.4), 0.38, 47)
         bush(p, (X(20), Y0 + 0.35, 0.4), 0.33, 49)
         # roll-up side: lumber stack leaning on the wall, and the wooden loading bench
+        p.set_part('lumber')
         rng = np.random.default_rng(5)
         for i in range(6):
             z = zr(792 + i * 8.5)
@@ -728,6 +835,7 @@ def supply(sheet_path, far=False):
                   paint=dict(side='right', left='wood_z', front='wood', back='wood', top='wood', bottom='wood'),
                   R=rot_x(ang), origin=(0, Y0, z))
         p.box('paint', (WX + 0.03, Y0, zr(842)), (WX + 0.5, Y0 + 0.12, zr(792)), paint='wood_z')
+        p.set_part('bench')
         bx0, bx1 = WX + 0.25, WX + 1.05
         p.box('paint', (bx0, Y0 + 0.4, zr(965)), (bx1, Y0 + 0.52, zr(847.5)), r=0.02,
               paint=dict(side='wood_z', left='wood_z', front='wood', back='wood', top='wood', bottom='wood'))
@@ -735,6 +843,7 @@ def supply(sheet_path, far=False):
             for xx in (bx0 + 0.05, bx1 - 0.13):
                 p.box('paint', (xx, Y0, z - 0.04), (xx + 0.08, Y0 + 0.4, z + 0.04), paint='wood_z')
             p.box('paint', (bx0 + 0.02, Y0 + 0.52, z - 0.04), (bx0 + 0.1, Y0 + 0.95, z + 0.04), paint='wood_z')
+        p.set_part('walls')
         for z in (zr(815), zr(952.5)):
             sconce_x(p, WX, yr(372), z)
         sconce_x(p, -WX, Y0 + (470 - 365) / SLV, Z0 + (575 - 655) / SL, side=-1)
@@ -745,10 +854,13 @@ def supply(sheet_path, far=False):
         bush(p, (-WX - 0.35, Y0 + 0.5, ZB + 0.6), 0.55, 55)
         bush(p, (WX + 0.4, Y0 + 0.5, ZB + 0.3), 0.55, 57)
         # back: cement bags and a pallet of bricks
+        p.set_part('cement_bags')
         for u0, u1 in ((1097.5, 1128), (1131, 1160)):
             p.box('paint', (xb(u1), Y0, ZB - 0.55), (xb(u0), yb(458), ZB - 0.15), r=0.08,
                   paint=dict(back='back', front='back', side='back', left='back', top='back', bottom='back'))
+        p.set_part('pallet')
         p.box('paint', (xb(1290), Y0, ZB - 0.95), (xb(1235), yb(484), ZB - 0.2), paint='wood')
+        p.set_part('bricks')
         p.box('paint', (xb(1288), yb(484), ZB - 0.9), (xb(1237), yb(458), ZB - 0.25),
               paint=dict(back='back', front='back', side='red_brick', left='red_brick', top='red_brick'))
     return p, atlas
@@ -757,11 +869,15 @@ def supply(sheet_path, far=False):
 def sconce_x(p, x, y, z, side=1):
     """A wall lamp on a wall facing +x (side=1) or -x (side=-1)."""
     lamp = [(0.0, 0.0), (0.07, 0.02), (0.1, 0.1), (0.1, 0.22), (0.12, 0.25), (0.05, 0.3), (0.0, 0.31)]
+    keep = p.cur_part
+    p.set_part('lamps')
     p.lathe('lamp', (x + side * 0.22, y, z), lamp, seg=10, paint='lamp_glow')
+    p.set_part('iron')
     a, b = sorted((x, x + side * 0.22))
     p.box('paint', (a, y + 0.27, z - 0.025), (b, y + 0.32, z + 0.025), r=0.01, paint='iron')
     a, b = sorted((x, x + side * 0.03))
     p.box('paint', (a, y + 0.1, z - 0.06), (b, y + 0.42, z + 0.06), r=0.01, paint='iron')
+    p.set_part(keep)
 
 
 BUILDERS = {'supply': (supply, SUPPLY['sheet']), 'bank': (bank, BANK['sheet']), 'townhall': (townhall, TOWNHALL['sheet'])}

@@ -1990,6 +1990,231 @@
    "kind": "building",
    "category": "buildings",
    "use": "preview"
+  },
+  {
+   "id": "lifeucate_bakery_v3",
+   "title": "Lifeucate town / Bakery v3, paintable parts in Lifeucate logo colours",
+   "short": "Bakery v3 (paintable)",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_bakery_v3.glb",
+   "sha256": "5ae65d78da7a6665c308535908a5be7154382eb1e162475a6754ba8fb6f2c32a",
+   "thumb": "img/lifeucate_bakery_v3.jpg",
+   "photos": [
+    "img/lifeucate_bakery_v3.jpg",
+    "img/lifeucate_bakery_v3_vs_v1.jpg",
+    "img/lifeucate_bakery_v3_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). The approved bakery shape with clean, flat, bright Lifeucate logo colours, and every part (22 of them: walls, roof, trim, doors, windows and more) its own material so you can tap a part and paint it. v1 and v2 stay as they were for rollback. Second photo puts v1 and v3 side by side. 10,812 triangles, 0.30 MB.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/paintable.py. Provenance: lifeucate/paint/provenance/lifeucate_bakery_v3.json.",
+   "checks": [
+    [
+     "10,812 triangles (building budget 3,000 to 24,000)",
+     true
+    ],
+    [
+     "0.30 MB (budget 3.0 MB), no Draco or meshopt",
+     true
+    ],
+    [
+     "22 paintable parts, one flat-colour material each",
+     true
+    ],
+    [
+     "Same approved shape and size as v1",
+     true
+    ],
+    [
+     "v1 and v2 unchanged for rollback",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "building",
+   "category": "buildings",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_house_v3",
+   "title": "Lifeucate town / Porch house v3, paintable parts in Lifeucate logo colours",
+   "short": "Porch house v3 (paintable)",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_house_v3.glb",
+   "sha256": "ea2290ca67acdcede836fb627493e08666325554cea2e36d21d6f41678aebe99",
+   "thumb": "img/lifeucate_house_v3.jpg",
+   "photos": [
+    "img/lifeucate_house_v3.jpg",
+    "img/lifeucate_house_v3_vs_v1.jpg",
+    "img/lifeucate_house_v3_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). The approved porch house shape with clean, flat, bright Lifeucate logo colours, and every part (22 of them: walls, roof, trim, doors, windows and more) its own material so you can tap a part and paint it. v1 and v2 stay as they were for rollback. Second photo puts v1 and v3 side by side. 16,962 triangles, 0.53 MB.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/paintable.py. Provenance: lifeucate/paint/provenance/lifeucate_house_v3.json.",
+   "checks": [
+    [
+     "16,962 triangles (building budget 3,000 to 24,000)",
+     true
+    ],
+    [
+     "0.53 MB (budget 3.0 MB), no Draco or meshopt",
+     true
+    ],
+    [
+     "22 paintable parts, one flat-colour material each",
+     true
+    ],
+    [
+     "Same approved shape and size as v1",
+     true
+    ],
+    [
+     "v1 and v2 unchanged for rollback",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "building",
+   "category": "buildings",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_bank_v3",
+   "title": "Lifeucate town / Bank v3, paintable parts in Lifeucate logo colours",
+   "short": "Bank v3 (paintable)",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_bank_v3.glb",
+   "sha256": "b92c48465ade8ee6cda194751281c99dd5adda0df2f3eba9e001b1c74513af99",
+   "thumb": "img/lifeucate_bank_v3.jpg",
+   "photos": [
+    "img/lifeucate_bank_v3.jpg",
+    "img/lifeucate_bank_v3_vs_v1.jpg",
+    "img/lifeucate_bank_v3_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). The approved bank shape with clean, flat, bright Lifeucate logo colours, and every part (20 of them: walls, roof, trim, doors, windows and more) its own material so you can tap a part and paint it. v1 and v2 stay as they were for rollback. Second photo puts v1 and v3 side by side. 9,730 triangles, 0.33 MB.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/paintable.py. Provenance: lifeucate/paint/provenance/lifeucate_bank_v3.json.",
+   "checks": [
+    [
+     "9,730 triangles (building budget 3,000 to 24,000)",
+     true
+    ],
+    [
+     "0.33 MB (budget 3.0 MB), no Draco or meshopt",
+     true
+    ],
+    [
+     "20 paintable parts, one flat-colour material each",
+     true
+    ],
+    [
+     "Same approved shape and size as v1",
+     true
+    ],
+    [
+     "v1 and v2 unchanged for rollback",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "building",
+   "category": "buildings",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_townhall_v3",
+   "title": "Lifeucate town / Town Hall v3, paintable parts in Lifeucate logo colours",
+   "short": "Town Hall v3 (paintable)",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_townhall_v3.glb",
+   "sha256": "d98e9b29eb0e3aacdaf19568a5ca93e7cf941593b0c119d995978e0656044748",
+   "thumb": "img/lifeucate_townhall_v3.jpg",
+   "photos": [
+    "img/lifeucate_townhall_v3.jpg",
+    "img/lifeucate_townhall_v3_vs_v1.jpg",
+    "img/lifeucate_townhall_v3_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). The approved town hall shape with clean, flat, bright Lifeucate logo colours, and every part (28 of them: walls, roof, trim, doors, windows and more) its own material so you can tap a part and paint it. v1 and v2 stay as they were for rollback. Second photo puts v1 and v3 side by side. 15,330 triangles, 0.47 MB.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/paintable.py. Provenance: lifeucate/paint/provenance/lifeucate_townhall_v3.json.",
+   "checks": [
+    [
+     "15,330 triangles (building budget 3,000 to 24,000)",
+     true
+    ],
+    [
+     "0.47 MB (budget 3.0 MB), no Draco or meshopt",
+     true
+    ],
+    [
+     "28 paintable parts, one flat-colour material each",
+     true
+    ],
+    [
+     "Same approved shape and size as v1",
+     true
+    ],
+    [
+     "v1 and v2 unchanged for rollback",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "building",
+   "category": "buildings",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_supplystore_v3",
+   "title": "Lifeucate town / Supply store v3, paintable parts in Lifeucate logo colours",
+   "short": "Supply store v3 (paintable)",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_supplystore_v3.glb",
+   "sha256": "9bc19b3de0021eafb872dc1e3498c4a1f3d43d5e6960d96403e2be6b1c33696f",
+   "thumb": "img/lifeucate_supplystore_v3.jpg",
+   "photos": [
+    "img/lifeucate_supplystore_v3.jpg",
+    "img/lifeucate_supplystore_v3_vs_v1.jpg",
+    "img/lifeucate_supplystore_v3_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). The approved supply store shape with clean, flat, bright Lifeucate logo colours, and every part (31 of them: walls, roof, trim, doors, windows and more) its own material so you can tap a part and paint it. v1 and v2 stay as they were for rollback. Second photo puts v1 and v3 side by side. 11,454 triangles, 0.35 MB.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/paintable.py. Provenance: lifeucate/paint/provenance/lifeucate_supplystore_v3.json.",
+   "checks": [
+    [
+     "11,454 triangles (building budget 3,000 to 24,000)",
+     true
+    ],
+    [
+     "0.35 MB (budget 3.0 MB), no Draco or meshopt",
+     true
+    ],
+    [
+     "31 paintable parts, one flat-colour material each",
+     true
+    ],
+    [
+     "Same approved shape and size as v1",
+     true
+    ],
+    [
+     "v1 and v2 unchanged for rollback",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "building",
+   "category": "buildings",
+   "use": "preview"
   }
  ]
 }

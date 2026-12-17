@@ -122,59 +122,69 @@ def build(sheet):
     walls = {'front': 'front', 'side': 'side', 'left': 'side', 'back': 'back', 'top': 'trim', 'bottom': 'trim'}
 
     # lot: lawn on a paved curb, with front and back walks
+    p.set_part('lawn')
     p.box('paint', (-5.17, 0, -5.9), (5.17, LAWN, LOT_FRONT), r=0.05, seg=1,
           paint={'top': 'lawn', 'front': 'curb', 'back': 'curb', 'side': 'curb', 'left': 'curb', 'bottom': 'curb'})
+    p.set_part('walk')
     p.box('paint', (-1.26, LAWN - 0.02, 5.83), (1.12, LAWN + 0.03, 6.0), paint='curb', skip=('ny',))
     p.box('paint', (-1.37, LAWN - 0.02, -5.9), (0.6, LAWN + 0.03, -5.72), paint='curb', skip=('ny',))
     # foundation under the walls
+    p.set_part('foundation')
     p.box('paint', (WX0 - 0.04, LAWN - 0.02, -WZ - 0.04), (WX1 + 0.04, H(0.05), WZ + 0.04), paint='step', skip=('ny', 'py'))
 
     # ---- walls ----
+    p.set_part('walls')
+    sh = p.v3  # shutters beside the windows (v3 builds them; the drawing painted them on)
     ytop_porch = H(4.417)
     # front, lower storey (behind the porch): porch windows and the door, painted from the cleaned view
-    door = dict(u0=-0.511, u1=0.477, y0=H(0.8), y1=H(2.783), depth=0.12, inner='front', frame=0.04)
-    pwl = dict(u0=-2.643, u1=-1.958, y0=H(1.6), y1=H(2.783), depth=0.1, inner='front', sill=True)
-    pwr = dict(u0=1.958, u1=2.643, y0=H(1.6), y1=H(2.783), depth=0.1, inner='front', sill=True)
+    door = dict(u0=-0.511, u1=0.477, y0=H(0.8), y1=H(2.783), depth=0.12, inner='front', frame=0.04, part='doors')
+    pwl = dict(u0=-2.643, u1=-1.958, y0=H(1.6), y1=H(2.783), depth=0.1, inner='front', sill=True, shutters=sh)
+    pwr = dict(u0=1.958, u1=2.643, y0=H(1.6), y1=H(2.783), depth=0.1, inner='front', sill=True, shutters=sh)
     p.facade('paint', 'pz', WZ, [WX0, -2.643, -1.958, -0.511, 0.477, 1.958, 2.643, WX1],
              [H(0.05), H(0.8), H(1.6), H(2.783), ytop_porch], [door, pwl, pwr], paint='front_clean', frame_r=0, sill_r=0)
     # front, upper storey either side of the bay
-    uwl = dict(u0=-2.713, u1=-2.157, y0=H(4.522), y1=H(5.426), depth=0.1, inner='front', sill=True)
-    uwr = dict(u0=2.157, u1=2.713, y0=H(4.522), y1=H(5.426), depth=0.1, inner='front', sill=True)
+    uwl = dict(u0=-2.713, u1=-2.157, y0=H(4.522), y1=H(5.426), depth=0.1, inner='front', sill=True, shutters=sh)
+    uwr = dict(u0=2.157, u1=2.713, y0=H(4.522), y1=H(5.426), depth=0.1, inner='front', sill=True, shutters=sh)
     p.facade('paint', 'pz', WZ, [WX0, -2.713, -2.157, -1.7], [ytop_porch, H(4.522), H(5.426), H(EAVE)], [uwl], paint='front', frame_r=0, sill_r=0)
     p.facade('paint', 'pz', WZ, [1.7, 2.157, 2.713, WX1], [ytop_porch, H(4.522), H(5.426), H(EAVE)], [uwr], paint='front', frame_r=0, sill_r=0)
     # front bay (stands 0.2 m proud) with the centre window
     BZ = WZ + 0.2
-    ucw = dict(u0=-0.452, u1=0.452, y0=H(4.602), y1=H(5.75), depth=0.1, inner='front', sill=True)
+    ucw = dict(u0=-0.452, u1=0.452, y0=H(4.602), y1=H(5.75), depth=0.1, inner='front', sill=True, shutters=sh)
     p.facade('paint', 'pz', BZ, [-1.7, -0.452, 0.452, 1.7], [ytop_porch, H(4.602), H(5.75), H(5.9)], [ucw], paint='front', frame_r=0, sill_r=0)
+    p.set_part('trim')
     for sx in (-1, 1):
         p.quad('paint', [(1.7 * sx, ytop_porch, WZ), (1.7 * sx, ytop_porch, BZ), (1.7 * sx, H(5.9), BZ), (1.7 * sx, H(5.9), WZ)],
                'trim', normal=(sx, 0, 0))
 
     # back, lower storey: porch window (world x 2.02..2.64) and the back door (x -0.83..0.07)
-    bdoor = dict(u0=-0.83, u1=0.07, y0=H(0.8), y1=H(2.75), depth=0.12, inner='back', frame=0.04)
-    bpw = dict(u0=2.02, u1=2.64, y0=H(1.6), y1=H(2.75), depth=0.1, inner='back', sill=True)
+    p.set_part('walls')
+    bdoor = dict(u0=-0.83, u1=0.07, y0=H(0.8), y1=H(2.75), depth=0.12, inner='back', frame=0.04, part='doors')
+    bpw = dict(u0=2.02, u1=2.64, y0=H(1.6), y1=H(2.75), depth=0.1, inner='back', sill=True, shutters=sh)
     ytop_rear = H(4.017)
     p.facade('paint', 'nz', -WZ, [WX0, -0.83, 0.07, 2.02, 2.64, WX1], [H(0.05), H(0.8), H(1.6), H(2.75), ytop_rear],
              [bdoor, bpw], paint='back_clean', frame_r=0, sill_r=0)
     # back, upper storey: one window on the right (world x 1.91..2.43) and the bay on the left
-    buw = dict(u0=1.91, u1=2.43, y0=H(4.3), y1=H(5.3), depth=0.1, inner='back', sill=True)
+    buw = dict(u0=1.91, u1=2.43, y0=H(4.3), y1=H(5.3), depth=0.1, inner='back', sill=True, shutters=sh)
     p.facade('paint', 'nz', -WZ, [0.87, 1.91, 2.43, WX1], [ytop_rear, H(4.3), H(5.3), H(EAVE)], [buw], paint='back', frame_r=0, sill_r=0)
     p.facade('paint', 'nz', -WZ, [WX0, -2.68], [ytop_rear, H(EAVE)], paint='back', frame_r=0, sill_r=0)
     BBZ = -WZ - 0.2
-    bcw = dict(u0=-1.39, u1=-0.56, y0=H(4.55), y1=H(5.75), depth=0.1, inner='back', sill=True)
+    bcw = dict(u0=-1.39, u1=-0.56, y0=H(4.55), y1=H(5.75), depth=0.1, inner='back', sill=True, shutters=sh)
     p.facade('paint', 'nz', BBZ, [-2.68, -1.39, -0.56, 0.87], [ytop_rear, H(4.55), H(5.75), H(5.9)], [bcw], paint='back', frame_r=0, sill_r=0)
+    p.set_part('trim')
     for x in (-2.68, 0.87):
         sx = 1 if x > 0 else -1
         p.quad('paint', [(x, ytop_rear, -WZ), (x, ytop_rear, BBZ), (x, H(5.9), BBZ), (x, H(5.9), -WZ)], 'trim', normal=(sx, 0, 0))
 
     # sides: two windows a floor, from the side view (the left side is its mirror image)
+    p.set_part('walls')
     zb = [-WZ, -2.504, -1.078, 0.417, 1.878, WZ]
     yb = [H(0.05), H(1.503), H(2.776), H(4.35), H(5.4), H(EAVE)]
-    sw_open = [dict(u0=a, u1=b, y0=c, y1=d, depth=0.1, inner='side', sill=True)
+    sw_open = [dict(u0=a, u1=b, y0=c, y1=d, depth=0.1, inner='side', sill=True, shutters=sh)
                for a, b in ((-2.504, -1.078), (0.417, 1.878)) for c, d in ((H(1.503), H(2.776)), (H(4.35), H(5.4)))]
     p.facade('paint', 'px', WX1, zb, yb, sw_open, paint='side', frame_r=0, sill_r=0)
     p.facade('paint', 'nx', WX0, zb, yb, sw_open, paint='side', frame_r=0, sill_r=0)
     # white corner boards
+    p.set_part('trim')
     for x, z in ((WX0, WZ), (WX1, WZ), (WX0, -WZ), (WX1, -WZ)):
         p.box('paint', (x - 0.07, H(0.05), z - 0.07), (x + 0.07, H(EAVE), z + 0.07), paint='trim', skip=('ny', 'py'))
 
@@ -184,16 +194,20 @@ def build(sheet):
     yE, yR = H(EAVE), H(RIDGE)
     for za in (ez1, ez0):
         top = [(rx0, yR, rz), (rx1, yR, rz), (rx1, yE, za), (rx0, yE, za)]
+        p.set_part('roof')
         roof_plane(p, top, 'shingle')
         # eave edge and the two rake edges
+        p.set_part('trim')
         low = [(x, y - 0.12, z) for x, y, z in top]
         s = 1 if za > 0 else -1
         p.quad('paint', [top[3], top[2], low[2], low[3]], 'trim', normal=(0, 0, s))
         p.quad('paint', [top[0], top[3], low[3], low[0]], 'trim', normal=(-1, 0, 0))
         p.quad('paint', [top[1], top[2], low[2], low[1]], 'trim', normal=(1, 0, 0))
+    p.set_part('walls')
     for x, sx in ((WX0, -1), (WX1, 1)):
         p.emit('paint', np.array([(x, yE, -WZ), (x, yE, WZ), (x, yR - 0.1, rz)]), np.repeat([[sx, 0, 0.0]], 3, 0),
                np.array([[0, 1, 2]]), 'siding_z')
+    p.set_part('trim')
     p.views['vent_r'] = View('front', '-z', 157, PX, 487, PX, 0, -rz)
     p.views['vent_l'] = View('front', 'z', 157, PX, 487, PX, 0, rz)
     for x, sx, vn in ((WX0 - 0.03, -1, 'vent_l'), (WX1 + 0.03, 1, 'vent_r')):
@@ -209,14 +223,18 @@ def build(sheet):
         s = 1 if zf > zb_ else -1
         ye = H(5.72)
         for sx in (-1, 1):
+            p.set_part('roof')
             roof_plane(p, [(cx, apex, zf), (cx, apex, zb_), (cx + sx * half, ye, zb_), (cx + sx * half, ye, zf)], 'shingle_z')
             # rake board under the front edge
+            p.set_part('trim')
             p.quad('paint', [(cx, apex, zf), (cx + sx * half, ye, zf), (cx + sx * half, ye - 0.14, zf), (cx, apex - 0.14, zf)],
                    'trim', normal=(0, 0, s))
         # siding triangle on the gable face
+        p.set_part('walls')
         tri = np.array([(cx - wall_half, H(5.9), face_z), (cx + wall_half, H(5.9), face_z), (cx, apex - 0.14, face_z)])
         p.emit('paint', tri, np.repeat([[0, 0, s]], 3, 0), np.array([[0, 1, 2]]), 'front' if s > 0 else 'back')
         # close the end that stands above the main ridge
+        p.set_part('roof')
         cap = np.array([(cx - half * 0.2, yR - 0.05, zb_), (cx + half * 0.2, yR - 0.05, zb_), (cx, apex, zb_)])
         p.emit('paint', cap, np.repeat([[0, 0, -s]], 3, 0), np.array([[0, 1, 2]]), 'roof_dark')
 
@@ -224,9 +242,11 @@ def build(sheet):
     cross_gable(-0.9, BBZ - 0.35, 0.15, H(8.05), 2.1, 1.775, BBZ)
 
     # ---- chimney ----
+    p.set_part('chimney')
     cx0, cx1, cz0, cz1 = 2.39, 3.2, 1.704, 2.504
     p.box('paint', (cx0, H(6.2), cz0), (cx1, H(8.4), cz1), paint={'front': 'brick', 'side': 'brick_z', 'back': 'brick',
           'left': 'brick_z', 'top': 'chimney_cap'}, skip=('ny',))
+    p.set_part('chimney_cap')
     p.box('paint', (cx0 - 0.06, H(8.4), cz0 - 0.06), (cx1 + 0.06, H(8.52), cz1 + 0.06), r=0.02, paint='chimney_cap')
 
     # ---- porches ----
@@ -239,6 +259,7 @@ def build(sheet):
         cols = FRONT_COLS if front else BACK_COLS
         vw = 'front' if front else 'back'
         # deck on a skirt
+        p.set_part('porch_deck')
         p.box('paint', (x0 + 0.08, LAWN - 0.02, zl), (x1 - 0.08, H(0.8), zh),
               paint={'top': 'deck', 'front': 'step', 'back': 'step', 'side': 'step', 'left': 'step'}, skip=('ny',))
         # roof: front slope and two hip ends
@@ -246,10 +267,12 @@ def build(sheet):
         A, B = (it0, yt, z0), (it1, yt, z0)
         C, D = (x1, ye, z1), (x0, ye, z1)
         E, F = (x0, ye, z0), (x1, ye, z0)
+        p.set_part('roof')
         roof_plane(p, [A, B, C, D], 'shingle_porch')
         roof_plane(p, [A, D, E], 'shingle_porch_z')
         roof_plane(p, [B, F, C], 'shingle_porch_z')
         # ceiling and the beam round the edge
+        p.set_part('trim')
         p.quad('paint', [(x0, ye - 0.02, zl), (x1, ye - 0.02, zl), (x1, ye - 0.02, zh), (x0, ye - 0.02, zh)], 'ceiling',
                normal=(0, -1, 0))
         yb0 = H(3.13)
@@ -268,6 +291,7 @@ def build(sheet):
         for (ax, az), (bx, bz) in runs:
             rail(p, np.array([ax, 0, az]), np.array([bx, 0, bz]), H(0.8), H(1.541))
         # steps between the middle columns
+        p.set_part('steps')
         sx0, sx1 = (-1.263, 1.123) if front else (-1.37, 0.6)
         n = 4
         rise = (H(0.8) - LAWN) / (n + 1)
@@ -281,14 +305,18 @@ def build(sheet):
         lamps = (-0.974, 0.974) if front else (0.45,)
         lamp = [(0.0, 0.0), (0.06, 0.02), (0.1, 0.12), (0.11, 0.3), (0.06, 0.36), (0.02, 0.42), (0.0, 0.43)]
         for x in lamps:
+            p.set_part('lamps')
             p.lathe('window_lit', (x, H(2.2), z0 + s * 0.16), lamp, seg=10, paint=vw)
+            p.set_part('iron')
             p.box('paint', (x - 0.02, H(2.55), min(z0, z0 + s * 0.18)), (x + 0.02, H(2.6), max(z0, z0 + s * 0.18)), paint='trim')
 
     porch(True)
     porch(False)
 
     # mailbox on a post by the front walk
+    p.set_part('mailbox_post')
     p.box('paint', (-3.62, LAWN, 5.45), (-3.52, H(1.0), 5.55), paint='post', skip=('ny',))
+    p.set_part('mailbox')
     p.box('paint', (-3.75, H(1.0), 5.25), (-3.39, H(1.33), 5.75), r=0.1, seg=2, paint='mailbox')
 
     # shrubs: along the front porch, the sides and the back
@@ -312,7 +340,10 @@ def roof_plane(p, pts, view):
     n = n / np.linalg.norm(n)
     tri = np.array([[0, 1, 2], [0, 2, 3]]) if len(q) == 4 else np.array([[0, 1, 2]])
     p.emit('paint', q, np.repeat(n[None], len(q), 0), tri, view)
+    keep = p.cur_part
+    p.set_part('eaves' if keep == 'roof' else keep)
     p.emit('paint', q - n * 0.08, np.repeat(-n[None], len(q), 0), tri, 'trim')
+    p.set_part(keep)
 
 
 def rail(p, a, b, y0, y1):
@@ -346,6 +377,7 @@ def shrub(p, c, r, kind, seed):
     """A round shrub: a core and two side clumps, painted from a leaf (or flowering leaf) patch."""
     rng = np.random.default_rng(seed)
     c = np.asarray(c, float)
+    p.set_part('flower_bushes' if kind == 'bloom' else 'bushes')
     k = 'shrub_%d' % seed
     p.views[k + 'f'] = View(kind, 'x', 64, 70, 64, 70, c[1], c[0])
     p.views[k + 's'] = View(kind, '-z', 64, 70, 64, 70, c[1], -c[2])

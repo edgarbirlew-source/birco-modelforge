@@ -1,0 +1,56 @@
+{
+ "id": "lifeucate_bakery_v3",
+ "made": "2026-12-17",
+ "base_commit": "1339642 (origin/main)",
+ "method": "The approved v1 shape rebuilt by the same ModelForge owned builder, with every part (walls, roof, trim, awning, doors, windows, frames...) as its own node and its own flat-colour material named for the part, so it can be painted part by part in the viewer. Colours from the Lifeucate logo. Only the emblem parts carry a small drawn picture. CPU only, no paid tools, no Blender. Edgar asked on 2026-12-17 to paint the structures himself and for them to be bright like the Lifeucate logo; he rejected the v2 texture recolour.",
+ "source_model": {
+  "glb": "host/public/models/data/lifeucate_bakery_v1.glb",
+  "sha256": "ecc7af040f94aa92c922ea40d47d1a9441b83d090ca9e7460bf764a5a3e0598d",
+  "approval": "shape approved by Edgar on 2026-12-17"
+ },
+ "builder": {
+  "paintable.py": "557404a17637ba26a37ad6e4b28c2b8a78ac40e1f0acd8350a0e11f615dccdb8",
+  "forge.py": "ad87618eeec8b3a18cc6b3637a2e369984f52daeaa528736a2bec8097d220f21",
+  "bakery.py": "573bbc9b1e12288d6da382e7c72e56e086719b54a77edfd4c40a241b3bd8184d",
+  "house.py": "581ed6301d2f61ec9952e94c9c055020ab2c4ca26a33b187a3ee8ac6ce647547",
+  "civic.py": "6914de343fb7607bca1746a08e11a0c9dd00e3f1ef530bc7649d49ec376144db"
+ },
+ "paintable_parts": [
+  "awning",
+  "awning_stripes",
+  "bushes",
+  "canopy",
+  "chalkboard",
+  "cornice",
+  "door_knobs",
+  "doors",
+  "flower_boxes",
+  "flowers",
+  "frames",
+  "lamps",
+  "pavement",
+  "pilasters",
+  "pots",
+  "roof",
+  "sign_cherry",
+  "sign_cupcake",
+  "sign_frosting",
+  "trim",
+  "walls",
+  "windows"
+ ],
+ "output": {
+  "glb": "host/public/models/data/lifeucate_bakery_v3.glb",
+  "sha256": "5ae65d78da7a6665c308535908a5be7154382eb1e162475a6754ba8fb6f2c32a",
+  "bytes": 301676,
+  "tris": 10812,
+  "size_m": [
+   8.05,
+   5.94,
+   7.31
+  ]
+ },
+ "rebuild": "cd lifeucate/paint && python3 paintable.py <out_dir> bakery",
+ "rollback": "lifeucate_bakery_v1 and lifeucate_bakery_v2 are kept unchanged",
+ "status": "for owner review only; not in library.json"
+}
