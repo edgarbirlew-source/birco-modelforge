@@ -1,0 +1,380 @@
+{
+ "schema": "modelforge-dims/1",
+ "id": "tree",
+ "name": "Street tree (round broadleaf)",
+ "category": "vegetation",
+ "units": "m",
+ "axes": "Y-up, +Z = front/facade side, +X = object left (right side of the front-view image), origin = ground-level centre of the main footprint",
+ "source": {
+  "sheet": "views/tree-views.png",
+  "annotated": "dims/tree-views-dimensioned.png",
+  "sheet_size_px": [
+   1280,
+   720
+  ],
+  "view_order": [
+   "front",
+   "three_quarter",
+   "side",
+   "back"
+  ],
+  "view_notes": ""
+ },
+ "anchor": {
+  "dimension": "overall height",
+  "metres": 7.0,
+  "rationale": "Street tree 6-8 m; 7.0 m used. Canopy 5.2 m wide, trunk ~0.7 m wide at mid height, 2.07 m root flare at the ground."
+ },
+ "scale_px_per_m": {
+  "front": 57.86,
+  "side": 57.86,
+  "back": 57.86
+ },
+ "overall": {
+  "width_x": 5.185,
+  "depth_z": 5.064,
+  "height_y": 7.0,
+  "canopy_diameter": 5.185,
+  "canopy_height": 4.563,
+  "canopy_bottom_height_y": 2.437
+ },
+ "key_dimensions": {
+  "trunk_diameter_mid": 0.691,
+  "root_flare_diameter": 2.074,
+  "root_flare_height": 0.881,
+  "trunk_clear_height_to_canopy": 2.437
+ },
+ "view_px_extents": {
+  "front": {
+   "gy": 551,
+   "cx": 170.0,
+   "x0": 20,
+   "x1": 320,
+   "top": 146
+  },
+  "side": {
+   "gy": 551,
+   "cx": 797.5,
+   "x0": 650,
+   "x1": 943,
+   "top": 146
+  },
+  "back": {
+   "gy": 551,
+   "cx": 1110.0,
+   "x0": 960,
+   "x1": 1259,
+   "top": 146
+  }
+ },
+ "parts": [
+  {
+   "name": "canopy",
+   "kind": "canopy",
+   "bounds": {
+    "x": [
+     -2.593,
+     2.593
+    ],
+    "y": [
+     2.437,
+     7.0
+    ],
+    "z": [
+     -2.515,
+     2.549
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front",
+    "side"
+   ],
+   "size_xyz": [
+    5.186,
+    4.563,
+    5.064
+   ],
+   "center_xyz": [
+    0.0,
+    4.718,
+    0.017
+   ]
+  },
+  {
+   "name": "trunk (mid height)",
+   "kind": "trunk",
+   "bounds": {
+    "x": [
+     -0.302,
+     0.389
+    ],
+    "y": [
+     0.104,
+     2.437
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.691,
+    2.333,
+    null
+   ],
+   "center_xyz": [
+    0.044,
+    1.27,
+    null
+   ]
+  },
+  {
+   "name": "root flare",
+   "kind": "trunk",
+   "bounds": {
+    "x": [
+     -0.994,
+     1.08
+    ],
+    "y": [
+     0.0,
+     0.881
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    2.074,
+    0.881,
+    null
+   ],
+   "center_xyz": [
+    0.043,
+    0.441,
+    null
+   ]
+  },
+  {
+   "name": "top lobe",
+   "kind": "canopy",
+   "bounds": {
+    "x": [
+     -1.296,
+     1.34
+    ],
+    "y": [
+     5.548,
+     7.0
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    2.636,
+    1.452,
+    null
+   ],
+   "center_xyz": [
+    0.022,
+    6.274,
+    null
+   ]
+  },
+  {
+   "name": "left-mid lobe",
+   "kind": "canopy",
+   "bounds": {
+    "x": [
+     -2.16,
+     -0.216
+    ],
+    "y": [
+     4.598,
+     5.98
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    1.944,
+    1.382,
+    null
+   ],
+   "center_xyz": [
+    -1.188,
+    5.289,
+    null
+   ]
+  },
+  {
+   "name": "right-mid lobe",
+   "kind": "canopy",
+   "bounds": {
+    "x": [
+     -0.259,
+     2.204
+    ],
+    "y": [
+     4.425,
+     5.937
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    2.463,
+    1.512,
+    null
+   ],
+   "center_xyz": [
+    0.973,
+    5.181,
+    null
+   ]
+  },
+  {
+   "name": "front-left lobe",
+   "kind": "canopy",
+   "bounds": {
+    "x": [
+     -1.815,
+     0.432
+    ],
+    "y": [
+     3.085,
+     4.943
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    2.247,
+    1.858,
+    null
+   ],
+   "center_xyz": [
+    -0.692,
+    4.014,
+    null
+   ]
+  },
+  {
+   "name": "front-right lobe",
+   "kind": "canopy",
+   "bounds": {
+    "x": [
+     0.302,
+     1.901
+    ],
+    "y": [
+     2.956,
+     4.468
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    1.599,
+    1.512,
+    null
+   ],
+   "center_xyz": [
+    1.101,
+    3.712,
+    null
+   ]
+  },
+  {
+   "name": "left outer lobe",
+   "kind": "canopy",
+   "bounds": {
+    "x": [
+     -2.593,
+     -1.469
+    ],
+    "y": [
+     2.489,
+     4.511
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    1.124,
+    2.022,
+    null
+   ],
+   "center_xyz": [
+    -2.031,
+    3.5,
+    null
+   ]
+  },
+  {
+   "name": "right outer lobe",
+   "kind": "canopy",
+   "bounds": {
+    "x": [
+     1.383,
+     2.593
+    ],
+    "y": [
+     2.437,
+     4.511
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    1.21,
+    2.074,
+    null
+   ],
+   "center_xyz": [
+    1.988,
+    3.474,
+    null
+   ]
+  }
+ ],
+ "notes": [
+  "Crown is built from ~7 overlapping rounded lobes (see parts) on a short trunk with 3-4 branches forking at ~2.6 m; roughly rotationally symmetric - the four views differ only in leaf clumping.",
+  "Root flare: 3-4 buttress roots spreading to 2.07 m diameter over the bottom 0.9 m of the trunk.",
+  "Canopy bottom is ragged at 2.45 m (lowest leaves); fork of the main branches ~2.6 m."
+ ],
+ "view_disagreements": [
+  "Four views differ slightly in leaf clumping; canopy width varies 294-301 px (5.08-5.20 m) between views; 5.2 m used (front)."
+ ],
+ "bounding_box_xyz_m": [
+  5.18,
+  7.0,
+  5.06
+ ],
+ "bounding_box_note": "overall extents of the object"
+}

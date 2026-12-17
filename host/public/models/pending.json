@@ -673,6 +673,231 @@
    "kind": "vehicle",
    "category": "vehicles",
    "use": "preview"
+  },
+  {
+   "id": "lifeucate_tree_v1",
+   "title": "Lifeucate town / Street tree v1, built from the approved street tree drawing",
+   "short": "Street tree v1",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_tree_v1.glb",
+   "sha256": "25e95222e3989aba605aa48e9afad57fb169a1ed63105cbfb0cd4e657ab34ea2",
+   "thumb": "img/lifeucate_tree_v1.jpg",
+   "photos": [
+    "img/lifeucate_tree_v1.jpg",
+    "img/lifeucate_tree_v1_vs_drawing.jpg",
+    "img/lifeucate_tree_v1_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). The round broadleaf street tree: a canopy of ten leafy lobes placed where the drawing shows them, each wearing the drawing's own leaves, on a brown trunk with four boughs and a five-root flare. Shape fit to the drawing's measured outline and painted with the drawing's own colours. 2,036 triangles, 0.70 MB, one 1024 texture, phone-friendly. Second photo puts it beside the drawing at the same size.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/props.py (shape fit to the approved drawing, paint baked from it). Provenance: lifeucate/paint/provenance/lifeucate_tree_v1.json.",
+   "checks": [
+    [
+     "2,036 triangles (tree budget 1,500 to 2,500)",
+     true
+    ],
+    [
+     "0.70 MB, one 1024 texture, no Draco or meshopt",
+     true
+    ],
+    [
+     "Front, side and back renders match the approved drawing",
+     true
+    ],
+    [
+     "Y up, +Z forward, 1 unit = 1 m, origin on the ground at the footprint centre",
+     true
+    ],
+    [
+     "No brands, words or plates",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "scenery",
+   "category": "trees",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_streetlamp_v1",
+   "title": "Lifeucate town / Street lamp v1, built from the approved street lamp drawing",
+   "short": "Street lamp v1",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_streetlamp_v1.glb",
+   "sha256": "5c4f72368f6a6ad4e72946fd820eecf2a4cb4935a02670425b63725839533853",
+   "thumb": "img/lifeucate_streetlamp_v1.jpg",
+   "photos": [
+    "img/lifeucate_streetlamp_v1.jpg",
+    "img/lifeucate_streetlamp_v1_vs_drawing.jpg",
+    "img/lifeucate_streetlamp_v1_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). The cast-iron street lamp: fluted base, collars, slim post and a glowing globe with its cap and finial. The globe is lit. Shape fit to the drawing's measured outline and painted with the drawing's own colours. 1,484 triangles, 0.17 MB, one 512 texture, phone-friendly. Second photo puts it beside the drawing at the same size.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/props.py (shape fit to the approved drawing, paint baked from it). Provenance: lifeucate/paint/provenance/lifeucate_streetlamp_v1.json.",
+   "checks": [
+    [
+     "1,484 triangles (prop budget 300 to 1,500)",
+     true
+    ],
+    [
+     "0.17 MB, one 512 texture, no Draco or meshopt",
+     true
+    ],
+    [
+     "Front, side and back renders match the approved drawing",
+     true
+    ],
+    [
+     "Y up, +Z forward, 1 unit = 1 m, origin on the ground at the footprint centre",
+     true
+    ],
+    [
+     "No brands, words or plates",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "scenery",
+   "category": "street-furniture",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_bench_v1",
+   "title": "Lifeucate town / Park bench v1, built from the approved park bench drawing",
+   "short": "Park bench v1",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_bench_v1.glb",
+   "sha256": "3eb6a9884921c62c18fcde45c1ca1bd775a93ee30022c17d15248a077381f0b0",
+   "thumb": "img/lifeucate_bench_v1.jpg",
+   "photos": [
+    "img/lifeucate_bench_v1.jpg",
+    "img/lifeucate_bench_v1_vs_drawing.jpg",
+    "img/lifeucate_bench_v1_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). The park bench: orange wooden seat and back slats on two cast-iron scroll end frames cut from the drawing's side view. Shape fit to the drawing's measured outline and painted with the drawing's own colours. 524 triangles, 0.12 MB, one 512 texture, phone-friendly. Second photo puts it beside the drawing at the same size.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/props.py (shape fit to the approved drawing, paint baked from it). Provenance: lifeucate/paint/provenance/lifeucate_bench_v1.json.",
+   "checks": [
+    [
+     "524 triangles (prop budget 300 to 1,500)",
+     true
+    ],
+    [
+     "0.12 MB, one 512 texture, no Draco or meshopt",
+     true
+    ],
+    [
+     "Front, side and back renders match the approved drawing",
+     true
+    ],
+    [
+     "Y up, +Z forward, 1 unit = 1 m, origin on the ground at the footprint centre",
+     true
+    ],
+    [
+     "No brands, words or plates",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "scenery",
+   "category": "street-furniture",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_trashbin_v1",
+   "title": "Lifeucate town / Trash bin v1, built from the approved trash bin drawing",
+   "short": "Trash bin v1",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_trashbin_v1.glb",
+   "sha256": "62aae009382de50793e17f394ff052251680f36f0ae37f369cdd3169b3e6862b",
+   "thumb": "img/lifeucate_trashbin_v1.jpg",
+   "photos": [
+    "img/lifeucate_trashbin_v1.jpg",
+    "img/lifeucate_trashbin_v1_vs_drawing.jpg",
+    "img/lifeucate_trashbin_v1_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). The dark slatted trash can with its band, base ring, lid and handle. Shape fit to the drawing's measured outline and painted with the drawing's own colours. 1,332 triangles, 0.16 MB, one 512 texture, phone-friendly. Second photo puts it beside the drawing at the same size.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/props.py (shape fit to the approved drawing, paint baked from it). Provenance: lifeucate/paint/provenance/lifeucate_trashbin_v1.json.",
+   "checks": [
+    [
+     "1,332 triangles (prop budget 300 to 1,500)",
+     true
+    ],
+    [
+     "0.16 MB, one 512 texture, no Draco or meshopt",
+     true
+    ],
+    [
+     "Front, side and back renders match the approved drawing",
+     true
+    ],
+    [
+     "Y up, +Z forward, 1 unit = 1 m, origin on the ground at the footprint centre",
+     true
+    ],
+    [
+     "No brands, words or plates",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "scenery",
+   "category": "street-furniture",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_firehydrant_v1",
+   "title": "Lifeucate town / Fire hydrant v1, built from the approved fire hydrant drawing",
+   "short": "Fire hydrant v1",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_firehydrant_v1.glb",
+   "sha256": "feb639e84a82bbbc7baaf32f2e40fc72115ab00df056469bae05f8d0725dfa28",
+   "thumb": "img/lifeucate_firehydrant_v1.jpg",
+   "photos": [
+    "img/lifeucate_firehydrant_v1.jpg",
+    "img/lifeucate_firehydrant_v1_vs_drawing.jpg",
+    "img/lifeucate_firehydrant_v1_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). The red fire hydrant: dome, bonnet and cap, flange, barrel with two side nozzle caps and the big front port, and its base. Shape fit to the drawing's measured outline and painted with the drawing's own colours. 1,032 triangles, 0.23 MB, one 512 texture, phone-friendly. Second photo puts it beside the drawing at the same size.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/props.py (shape fit to the approved drawing, paint baked from it). Provenance: lifeucate/paint/provenance/lifeucate_firehydrant_v1.json.",
+   "checks": [
+    [
+     "1,032 triangles (prop budget 300 to 1,500)",
+     true
+    ],
+    [
+     "0.23 MB, one 512 texture, no Draco or meshopt",
+     true
+    ],
+    [
+     "Front, side and back renders match the approved drawing",
+     true
+    ],
+    [
+     "Y up, +Z forward, 1 unit = 1 m, origin on the ground at the footprint centre",
+     true
+    ],
+    [
+     "No brands, words or plates",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "scenery",
+   "category": "street-furniture",
+   "use": "preview"
   }
  ]
 }
