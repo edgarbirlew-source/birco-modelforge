@@ -489,6 +489,11 @@ MATERIALS = {
     'window_lit': dict(alpha='OPAQUE', double=False, emissive=0.55),
     'paint_body': dict(alpha='OPAQUE', double=False, emissive=None),
     'lamp': dict(alpha='OPAQUE', double=False, emissive=0.8),
+    # v3 vehicles split the body by what each part is, so glass, trim and tyres never take paint
+    'glass': dict(alpha='OPAQUE', double=False, emissive=None, rough=0.15),
+    'trim': dict(alpha='OPAQUE', double=False, emissive=None),
+    'tyre': dict(alpha='OPAQUE', double=False, emissive=None, rough=0.95),
+    'rim': dict(alpha='OPAQUE', double=False, emissive=None, rough=0.5),
 }
 
 
@@ -562,7 +567,7 @@ def write_glb(path, mesh, atlas_img, name, extras=None, node_name=None):
     return dict(bytes=len(out), sha256=hashlib.sha256(out).hexdigest(), tris=mesh.tris())
 
 
-def write_glb_nodes(path, parts, atlas_img, name, extras=None):
+def write_glb_nodes(path, parts, atlas_img, name, extras=None, mat_extras=None):
     """Like write_glb, but one node per part: parts = [(node_name, Mesh, (tx, ty, tz)), ...].
     Each part's positions are relative to its node's translation (a wheel's pivot is its axle).
     All parts share one texture; a material name appears once."""
@@ -606,12 +611,14 @@ def write_glb_nodes(path, parts, atlas_img, name, extras=None):
             accessors.append(dict(bufferView=bv, componentType=5123 if idx.dtype == np.uint16 else 5125, count=len(idx), type='SCALAR'))
             if mname not in mat_index:
                 spec = MATERIALS[mname]
-                m = dict(name=mname, pbrMetallicRoughness=dict(baseColorTexture=dict(index=0), metallicFactor=0.0, roughnessFactor=0.8), alphaMode=spec['alpha'], doubleSided=spec['double'])
+                m = dict(name=mname, pbrMetallicRoughness=dict(baseColorTexture=dict(index=0), metallicFactor=0.0, roughnessFactor=spec.get('rough', 0.8)), alphaMode=spec['alpha'], doubleSided=spec['double'])
                 if spec['alpha'] == 'MASK':
                     m['alphaCutoff'] = 0.5
                 if spec['emissive']:
                     m['emissiveTexture'] = dict(index=0)
                     m['emissiveFactor'] = [spec['emissive']] * 3
+                if mat_extras and mname in mat_extras:
+                    m['extras'] = mat_extras[mname]
                 mats.append(m)
                 mat_index[mname] = len(mats) - 1
             prims.append(dict(attributes=dict(POSITION=acc[0], NORMAL=acc[1], TEXCOORD_0=acc[2]), indices=len(accessors) - 1, material=mat_index[mname]))

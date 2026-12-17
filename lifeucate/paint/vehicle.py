@@ -347,8 +347,10 @@ def emit_split(p, mat, pos, F, paint, mesh=None, override=None):
     p.mesh = target
 
 
-def hull(f, p, mat='paint_body', bed=None, nz=96, ny=14, nt=5):
-    """The body: rings along the length, each ring the front/back width profile clipped to the side outline."""
+def hull(f, p, mat='paint_body', bed=None, nz=96, ny=14, nt=5, quad=False):
+    """The body: rings along the length, each ring the front/back width profile clipped to the side outline.
+    quad=True (v3 vehicles) picks the painting view once per quad of the ring grid instead of once per triangle,
+    so a view change runs straight across the body (no sawtooth along a windshield base or a pillar)."""
     # rings closer together where the outline turns fast (a raked windshield or nose), so those faces stay small
     cand = np.linspace(-f.L / 2 + 0.004, f.L / 2 - 0.004, 900)
     step = f.L / (nz - 1)
@@ -437,7 +439,29 @@ def hull(f, p, mat='paint_body', bed=None, nz=96, ny=14, nt=5):
                     nm = 'under' if n[1] < -0.5 else ('top' if n[1] > 0.45 else 'side')
             out.append(nm)
         return out
-    emit_split(p, mat, pos, F, paint, override=outline_only)
+    override = outline_only
+    bottom_of = lambda part: min([b['bounds']['y'][0] for b in f.d['parts'] if b['name'] == part] or [0.01]) - 0.01
+    low = {'front': bottom_of('front bumper'), 'back': bottom_of('rear bumper')}
+    if quad:
+        def override(names, cen, fn):
+            k = nside // 2 * 2
+            cq, nq = cen.copy(), fn.copy()
+            cq[:k] = cen[:k].reshape(-1, 2, 3).mean(1).repeat(2, 0)
+            nq[:k] = _norm(fn[:k].reshape(-1, 2, 3).sum(1)).repeat(2, 0)
+            names = outline_only([p.pick(tuple(n), paint) for n in nq], cq, nq)
+            # a fold on the body side (where a fender flare steps out) faces along the car or up: it is still the
+            # side of the body, so it takes the side drawing, not the roof's or the underside's colour
+            for i, (nm, c, n) in enumerate(zip(names, cq, nq)):
+                x, y, z = c
+                high = y > f.ay + f.r + 0.12          # above the wheel-arch ceilings, which stay dark
+                if nm in ('top', 'under', 'front', 'back') and (n[1] > -0.5 or high) and f.clear < y < (f.top(z) or 9) - 0.25 \
+                        and abs(x) >= 0.9 * f.width(y, z) and abs(z) < f.L / 2 - 0.2:
+                    names[i] = 'side'
+                # below a bumper the end drawings show the axle and exhaust in shadow: plain underside shade instead
+                if names[i] in ('front', 'back') and y < low[names[i]]:
+                    names[i] = 'under'
+            return names
+    emit_split(p, mat, pos, F, paint, override=override)
 
 
 def cyl_x(p, mat, c, r, x0, x1, seg, paint_side, paint_rim, mesh=None):
@@ -505,7 +529,7 @@ def offset_mesh(mesh, d):
             a += np.asarray(d, np.float32)
 
 
-def build(vid):
+def build(vid, v3=False):
     f = Fit(vid)
     atlas = Atlas(1024)
     P = f.P
@@ -576,7 +600,7 @@ def build(vid):
     if vid == 'pickup':
         bz = [b for b in f.d['parts'] if b['name'] == 'cargo bed'][0]['bounds']['z']
         bed = (bz[0] + 0.12, bz[1] - 0.05, 0.98)
-    hull(f, p, bed=bed)
+    hull(f, p, bed=bed, quad=v3)
     if bed:
         # bed walls and tailgate, outer faces from the side and back views, inside a dark bed liner
         rail = f.top((bed[0] + bed[1]) / 2)
@@ -587,7 +611,8 @@ def build(vid):
             p.box('paint_body', lo, hi, paint={'side': 'side', 'left': 'side', 'top': 'top', 'front': 'liner', 'back': 'back'},
                   skip=('ny',))
             p.box('paint_body', (min(sx * (w - 0.08), sx * (w - 0.1)), bed[2] - 0.05, bed[0] - 0.12),
-                  (max(sx * (w - 0.08), sx * (w - 0.1)), rail, bed[1] + 0.02), paint='liner', skip=('ny', 'py'))
+                  (max(sx * (w - 0.08), sx * (w - 0.1)), rail, bed[1] + 0.02), paint='liner',
+                  skip=('ny', 'py', 'nz') if v3 else ('ny', 'py'))   # v3: no dark sliver showing at the tailgate
         w = f.width(1.3, bed[0])
         p.box('paint_body', (-w, bed[2] - 0.05, bed[0] - 0.12), (w, rail, bed[0] - 0.04),
               paint={'back': 'back', 'front': 'liner', 'top': 'top', 'side': 'side', 'left': 'side'}, skip=('ny',))
