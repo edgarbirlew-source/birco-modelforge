@@ -21,7 +21,8 @@ python3 $H/facerig.py $W/s8.glb $OUT                # 9 face controls (look, jaw
 python3 $H/arm_rig.py $OUT $W/s10.glb                # 10 shoulder (collarbone) bones; Wave and Cheer re-authored (palms forward, elbows bend)
 python3 $H/armpit_paint.py $W/s10.glb $W/s11.glb      # 11 lift the armpit shadow baked into the texture (shows once the arms go up)
 python3 $H/garment.py $W/s11.glb $W/s12.glb          # 11b clean tank top: plain colour, smoothed edges with a rolled binding, skin liner, shirt print off the skin
-python3 $H/climb.py $W/s12.glb $OUT                  # 11c Climb move (hand over hand, other knee up)
+python3 $H/climb.py $W/s12.glb $W/s13.glb            # 11c Climb move (hand over hand, other knee up)
+python3 $H/eyeballs.py $W/s13.glb $OUT              # 11d real eyes: carve the painted eyes, round eyeballs that turn, lids (EYE_BLINK=1 adds blink); last step on the body
 for f in hair__bald top__bare; do python3 $H/scale.py $W/closet/$f.glb $W/closet/${f}_scaled.glb $S $DY; done
 python3 $H/arm_rig.py $W/closet/top__bare_scaled.glb $W/closet/top__bare_arms.glb   # closet top follows the shoulder bones too
 python3 $H/pose_check.py $OUT $SHEET_H --json $W/pose_check.json   # 12 GATE: height, shoulders, elbows, palms, lift, twist, eye anchors, face, forehead
