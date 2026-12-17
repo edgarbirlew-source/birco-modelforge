@@ -26,6 +26,12 @@ Each item names the tool in `tools/lifeucate/milo/` that fixes it (run in order 
    - brows move as one piece (the brow and the paint round it) with a wide soft band of skin, and the hair at the hairline and
      temples is held still; partial weights on the brow paint leave streaks.
    - **no blink** (owner's choice on Dec 17): eyelids slid over painted eyes read as flat discs. `FACE_LIDS=1` brings them back.
+   - **Real eyes fix both** (`eyeballs.py`, Dec 17, owner: "add eyeballs and it will fix the eye looking issues where they
+     pull and stretch"): cut the face along the painted eye opening (an exact mesh cut, never vertex snapping, which leaves a
+     ragged stretched rim), remove the skin inside, line the hole with a dark socket, and put in a round textured eyeball that
+     turns as a node (no stretching). Lids are thin shells round the same centre that rotate shut. Keep the painted gaze as
+     the eyeball's rest turn. Fade every face morph to zero at the cut, or the rim tears when the face moves. Budget: about
+     2,900 triangles for both eyes; run it last so nothing re-splits the cut.
 
 ## Arms and shoulders
 8. **[gate] Shoulder (collarbone) bones** (`arm_rig.py`). A 17-bone rig with no collarbones pinches the deltoid and pulls the
