@@ -355,7 +355,7 @@ function renderDetails(it) {
   $('details').innerHTML = kitControls + `<h2 style="margin-top:12px">${esc(it.title)}</h2>` +
     voteControls + (inner ? `<details class="mfdet" id="mfdet"${detailsOpen() ? ' open' : ''}><summary>Details <small>${esc(what)}</small></summary><div class="mfdet-body">${inner}</div></details>` : '') +
     (it.candidate && it.levels.length > 1 ? `<label>Detail level <select id="candidate-lod">${it.levels.map(level => `<option value="${esc(level.id)}"${(it.kit ? level.id === it.levelId : level.glb === it.glb) ? ' selected' : ''}>LOD ${esc(level.id.slice(3))}</option>`).join('')}</select></label>` : '') +
-    (it.glb || it.rmKey ? `<div class="row">${it.glb ? `${it.wb && it.category === 'vehicles' ? `<a href="/workbench/gt40.html?model=lib:${encodeURIComponent(it.key)}"><button>Paint, lights and views</button></a>` : ''}${it.wb ? `<a href="/workbench/?model=lib:${encodeURIComponent(it.key)}"><button>Open in Workbench</button></a>` : ''}${it.upload ? `<a href="/workbench/?upload=${encodeURIComponent(it.upload)}"><button>Open in Workbench</button></a>` : ''}<a href="${esc(it.kit?.glb || it.glb)}" download="${esc(it.kit?.id || (it.candidate ? it.id + '-' + it.version + '-' + it.levels.find(level => level.glb === it.glb).id : it.key))}.glb"><button>${it.kit ? 'Download kit GLB' : 'Download GLB'}</button></a>` : ''}${it.rmKey && !it.previewBase ? (it.deleted ? '<button type="button" class="primary" id="restorebtn">Restore</button>' : '<button type="button" class="mf-rm-btn" id="delbtn">Delete</button>') : ''}${movable(it) ? '<button type="button" id="movebtn">Move to…</button>' : ''}</div>` : '') +
+    (it.glb || it.rmKey ? `<div class="row">${it.glb ? `${it.wb && it.category === 'vehicles' ? `<a href="/workbench/gt40.html?model=lib:${encodeURIComponent(it.key)}"><button>Paint, lights and views</button></a>` : ''}${it.wb ? `<a href="/workbench/?model=lib:${encodeURIComponent(it.key)}"><button>Open in Workbench</button></a>` : ''}${it.upload ? `<a href="/workbench/?upload=${encodeURIComponent(it.upload)}"><button>Open in Workbench</button></a>` : ''}<a href="${esc(it.kit?.glb || it.glb)}" download="${esc(it.kit?.id || (it.candidate ? it.id + '-' + it.version + '-' + it.levels.find(level => level.glb === it.glb).id : it.key))}.glb"><button>${it.kit ? 'Download kit GLB' : 'Download GLB'}</button></a><button type="button" id="fbxbtn" title="Save as FBX for Blender, Maya or Unreal: bones, skin weights, face shapes, textures and every clip. Made on this device, nothing is uploaded.">Download FBX</button>` : ''}${it.rmKey && !it.previewBase ? (it.deleted ? '<button type="button" class="primary" id="restorebtn">Restore</button>' : '<button type="button" class="mf-rm-btn" id="delbtn">Delete</button>') : ''}${movable(it) ? '<button type="button" id="movebtn">Move to…</button>' : ''}</div>` : '') +
     (it.deleted ? `<p class="note">Deleted ${esc(new Date(it.deleted.at).toLocaleString())}. Restore puts it back where it was.</p>` : '');
   const levelPicker = $('candidate-lod');
   if (levelPicker) levelPicker.onchange = () => {
@@ -373,6 +373,13 @@ function renderDetails(it) {
   decisionUI(it);
   const det = $('mfdet'); if (det) det.addEventListener('toggle', () => { try { localStorage.setItem('mf.models.detailsOpen', det.open ? '1' : '0'); } catch {} });
   const del = $('delbtn'); if (del) del.onclick = () => deleteItem(it);
+  const fbx = $('fbxbtn'); if (fbx) fbx.onclick = async () => {   /* Download FBX (Edgar 2026-12-17) */
+    let note = $('fbxnote'); if (!note) { note = document.createElement('p'); note.id = 'fbxnote'; note.className = 'note'; fbx.parentElement.after(note); }
+    fbx.disabled = true;
+    try { const { downloadFbx } = await import('/mf-fbx-download.js?v=20261217b'); await downloadFbx(it.kit?.glb || it.glb, it.title || it.key || it.id, m => { note.textContent = m; }); }
+    catch (e) { note.textContent = 'The FBX could not be made: ' + e.message; }
+    finally { fbx.disabled = false; }
+  };
   const mv = $('movebtn'); if (mv) mv.onclick = () => moveItems([it]);
   const res = $('restorebtn'); if (res) res.onclick = () => restoreItem(it, res);
 }

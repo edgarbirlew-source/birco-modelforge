@@ -104,7 +104,7 @@ figcaption{font-size:.84rem;color:var(--muted)}
         <div class="wb-mrow"><span class="wb-ml">Model</span>
           <button id="rigit" type="button" title="Add a skeleton and moves (people, four-legged animals, vehicle wheels and propellers). Runs on ModelForge for free and saves a new version; the original is kept.">Rig it</button><button id="rigflip" type="button" title="The moves face the wrong way: rig again from the original with front and back swapped">Wrong way round?</button><button id="standup" type="button" disabled title="Animal to character: stand a four-legged animal up on its back legs and rig it as a person (walks on two legs, waves, talks, wears the dress room). Free, no GPU; saves a new version and keeps the original.">🧍 Make it a character</button>
           <button id="toviewer" type="button" title="Vehicles: open the vehicle viewer (paint, lights and views)">Vehicle viewer</button>
-          <button id="wbdel" type="button" class="mf-rm-btn" title="Delete this model: it leaves the Models list and the Workbench and goes to Deleted models on the Archive page, where Restore brings it back. Nothing is erased.">Delete</button><button id="wbmove" type="button" title="Move this model to another category or folder on the Models page">Move to…</button><button id="wbaireview" type="button" disabled title="Finished builds: Claude, Gemini and OpenAI look at this model from five sides next to the photos it was built from, and say what is wrong. Kept on the ModelForge server, never on GitHub.">Ask the AI reviewers</button><button id="wbsave" type="button" title="Add this model to the ModelForge library (Models page) so it can be moved, rigged and given saved looks">Add to library</button><button id="openfile" type="button" title="Open a .glb file from this device. It is not uploaded anywhere.">Open file</button><input id="openfile-in" type="file" accept=".glb,model/gltf-binary" hidden>
+          <button id="wbdel" type="button" class="mf-rm-btn" title="Delete this model: it leaves the Models list and the Workbench and goes to Deleted models on the Archive page, where Restore brings it back. Nothing is erased.">Delete</button><button id="wbmove" type="button" title="Move this model to another category or folder on the Models page">Move to…</button><button id="wbaireview" type="button" disabled title="Finished builds: Claude, Gemini and OpenAI look at this model from five sides next to the photos it was built from, and say what is wrong. Kept on the ModelForge server, never on GitHub.">Ask the AI reviewers</button><button id="wbsave" type="button" title="Add this model to the ModelForge library (Models page) so it can be moved, rigged and given saved looks">Add to library</button><button id="openfile" type="button" title="Open a .glb file from this device. It is not uploaded anywhere.">Open file</button><button id="wbfbx" type="button" disabled title="Save this model as an FBX file for Blender, Maya or Unreal: bones, skin weights, face shapes, textures and every clip. Made on this device, nothing is uploaded.">Download FBX</button><input id="openfile-in" type="file" accept=".glb,model/gltf-binary" hidden>
         </div>
       </div>
       <div class="row" id="truck-tools" hidden>
@@ -476,7 +476,7 @@ window.mfWhen(()=>{const v=document.getElementById('view');return v&&v.parentEle
     right:[
       {key:'look',icon:'◐',label:'Look',content:look,title:'Clay, materials, wireframe, and natural light'},
       {key:'view',icon:'🎥',label:'View',content:view,title:'Camera: 3/4, side, front, rear, top'},
-      {key:'model',icon:'⚙',label:'Model',content:model,title:'Rig it, vehicle viewer, delete, open a file'},
+      {key:'model',icon:'⚙',label:'Model',content:model,title:'Rig it, vehicle viewer, delete, open a file, download FBX'},
       {key:'fix',icon:'✏️',label:'Fix it',title:'Open Edit with instructions',onTap:()=>window.mfCorrections?.open(),state:()=>({disabled:!window.mfCorrections?.hasModel()})},
       {key:'parts',icon:'🧩',label:'Parts',onTap:()=>dock.reveal($('part-controls')),title:'Parts: pick, move, scale and change the look of one part'}]});
   const m=$('wb-menu');if(m&&!m.querySelector('button'))m.hidden=true;
@@ -515,6 +515,7 @@ const dt=document.getElementById('dims');
 for(const [n,g,p,s] of DIMS){const d=(g-p)*100;const tr=document.createElement('tr');tr.innerHTML=`<td>${n}</td><td class="num">${g.toFixed(3)}</td><td class="num">${p.toFixed(3)}</td><td class="num ${Math.abs(d)>10?'pos':''}">${d>0?'+':''}${d.toFixed(1)} cm</td><td>${s}</td>`;dt.appendChild(tr);}
 
 const cv=document.getElementById('view'),st=document.getElementById('status');
+let fbxSrc=null;   /* the GLB now shown, for Download FBX */
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(2,devicePixelRatio));
 R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;
 const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(35,16/9,0.05,200);const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;
@@ -789,6 +790,7 @@ async function load(id,preview=null){
   if(mixer){mixer.stopAllAction();mixer=null;}
   for(const k in EDITS)delete EDITS[k];
   parts=[];GROUPS={};sel=null;history=[];future=[];buildList();showSel();undoBtns();
+  fbxSrc=null;document.getElementById('wbfbx').disabled=true;
   try {
     let entry=preview?null:cache[key];
     if(!entry){
@@ -847,6 +849,7 @@ async function load(id,preview=null){
     if(seq===loadSeq)await touchup.attach(root,preview?null:activeAsset);   /* Touch up: saved Fix skin / Smooth / Fill hole versions go back on */
     if(seq===loadSeq)twinBanner(preview?null:id,entry);
     if(seq===loadSeq){st.dataset.info=st.textContent;await applyLight(lightFor(id));}
+    if(seq===loadSeq){fbxSrc={url:preview||URLS[id]||('data/'+id+'.glb'),title:LIBM[id]?.title||title};document.getElementById('wbfbx').disabled=false;}
     return true;
   }catch(e){
     if(seq===loadSeq){
@@ -1063,6 +1066,10 @@ function faceCloseup(){if(!root)return;root.updateMatrixWorld(true);const rig=fa
   const m=e[0].clone().add(e[e.length-1]).multiplyScalar(.5).addScaledVector(up,-0.03);ctl.target.copy(m);cam.up.set(0,1,0);
   cam.position.copy(m).addScaledVector(fwd,0.55).addScaledVector(new THREE.Vector3().crossVectors(up,fwd),0.12).addScaledVector(up,0.02);ctl.update();}
 document.getElementById('openfile').onclick=()=>document.getElementById('openfile-in').click();
+/* Download FBX (Edgar 2026-12-17): the file now shown (with any accepted edit, e.g. Rig it) turned into FBX in this page */
+document.getElementById('wbfbx').onclick=async()=>{if(!fbxSrc)return;const b=document.getElementById('wbfbx');b.disabled=true;
+  try{const {downloadFbx}=await import('/mf-fbx-download.js?v=20261217b');await downloadFbx(fbxSrc.url,fbxSrc.title,m=>{st.textContent=m;});}
+  catch(e){st.textContent='The FBX could not be made: '+e.message;}finally{b.disabled=false;}};
 document.getElementById('openfile-in').onchange=async e=>{const f=e.target.files[0];if(!f)return;const v='local:'+f.name;URLS[v]=URL.createObjectURL(f);LABELS[v]=f.name+' (this device only)';GENERATED[v]={id:null,title:LABELS[v],category:'characters'};await addLibrary();picker.value=v;load(v);};
 /* Move to… and Add to library (Edgar 2026-11-30: "He's in uploads, so I can't even get him in the model library yet, but I
    need to move him"). Uses the Models page's /api/categories store (PR #540): the file, versions and decisions do not change. */
