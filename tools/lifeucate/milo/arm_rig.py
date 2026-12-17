@@ -97,6 +97,21 @@ for mi, nd in enumerate(N):
                     Jt[v, slot] = kc; W[v, slot] += extra
         W /= W.sum(1, keepdims=True)
         at['JOINTS_0'] = add(Jt, 5121 if Jt.max() < 256 else 5123, 'VEC4', 34962); at['WEIGHTS_0'] = add(W, 5126, 'VEC4', 34962)
+# skin under the top takes the top's own weights (nearest top vertex), so the two layers move as one and the skin cannot push out
+# through the shirt's side as a skin-coloured smear when the arm is up (review r12). Only near the arms; off with SKIN_FOLLOWS_TOP=0.
+if os.environ.get('SKIN_FOLLOWS_TOP', '1') == '1':
+    from scipy.spatial import cKDTree
+    prims = {g['meshes'][nd['mesh']].get('name', ''): g['meshes'][nd['mesh']]['primitives'][0] for nd in N if 'mesh' in nd and nd.get('skin') == 0}
+    if 'top' in prims and 'body' in prims:
+        tp = prims['top']['attributes']; bp = prims['body']['attributes']
+        Pt = acc(tp['POSITION']); Jtt = acc(tp['JOINTS_0']); Wtt = acc(tp['WEIGHTS_0'])
+        Pb = acc(bp['POSITION']); Jb = acc(bp['JOINTS_0']).astype(np.int32); Wb = acc(bp['WEIGHTS_0']).astype(np.float64)
+        d, k = cKDTree(Pt).query(Pb)
+        near = (np.abs(Pb[:, 0]) > abs(jw['upperarm.L'][0]) - 0.45 * S) & (Pb[:, 1] > jw['upperarm.L'][1] - 0.6 * S)
+        cov = near & (d < 0.04 * S)
+        Jb[cov] = Jtt[k[cov]]; Wb[cov] = Wtt[k[cov]]
+        bp['JOINTS_0'] = add(Jb, 5121 if Jb.max() < 256 else 5123, 'VEC4', 34962); bp['WEIGHTS_0'] = add(Wb, 5126, 'VEC4', 34962)
+        print('skin under the top follows the top on', int(cov.sum()), 'vertices')
 print('shoulder bones added; skin weight moved on', moved, 'vertices')
 
 # ---- 2. clips -------------------------------------------------------------------------------------------------------------
