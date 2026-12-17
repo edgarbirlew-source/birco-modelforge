@@ -1,0 +1,268 @@
+{
+ "id": "milo_v5_final",
+ "title": "Lifeucate / Milo v5 final PREVIEW (review pending): blink, broad shoulders with arms up, real eyes, clean tank top, spee",
+ "at": "2026-12-17T20:44:49.954Z",
+ "sha256": "cdbd81321c3d695596c2add20a15978a894f81eecadd9f08bf3e38111c5bbc62",
+ "inputs": {
+  "sources": [
+   "SOURCE PHOTO 1: reference: Milo master profile sheet: 10 views, 128 cm",
+   "SOURCE PHOTO 2: reference: Milo master profile sheet: front, full figure"
+  ],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: three quarter, neutral white, shape check",
+   "RENDER 3: front, as painted",
+   "RENDER 4: front, neutral white, shape check",
+   "RENDER 5: side left, as painted",
+   "RENDER 6: side left, neutral white, shape check",
+   "RENDER 7: rear, as painted",
+   "RENDER 8: rear, neutral white, shape check",
+   "RENDER 9: detail: Cheer move, arms up in a V, front (palms forward, elbows ben",
+   "RENDER 10: detail: Cheer move, arms up, back (shoulders and back skin)",
+   "RENDER 11: detail: Cheer move, armpit and tank-top armhole, close (bound edge, ",
+   "RENDER 12: detail: eyes, close: both lids fully closed (blink)"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A stylised cartoon boy in a cream tank top, olive shorts and bare feet that matches the Milo sheet well in the static poses, but the Cheer pose and the closed-eyelid shapes still have the defects this round was meant to fix.",
+   "problems": [
+    {
+     "view": "13. RENDER 11 (Cheer, armpit close)",
+     "part": "Top of shoulder / tank-top armhole",
+     "problem": "A jagged skin-coloured patch still pokes through the cloth near the top of the shoulder. This is the lining/armpit patch poke-through that round 2 says was fixed. The armhole edge also folds into a rough, torn-looking flap instead of a clean bound edge.",
+     "evidence": "1. SOURCE PHOTO 1 (sheet), front-right 45 and left 270 views: clean armholes",
+     "severity": "major"
+    },
+    {
+     "view": "11. RENDER 9 (Cheer, front)",
+     "part": "Armpits / shoulders",
+     "problem": "Pale, semi-transparent skin strips hang from both armpits where the upper arm meets the shirt. The shirt shoulder spreads into a cap-sleeve shape over the arm instead of a tank-top armhole riding up with the arm. The shoulders read narrow and pinched rather than staying broad.",
+     "evidence": "2. SOURCE PHOTO 2 (front full figure): tank top with open armholes and broad shoulders",
+     "severity": "major"
+    },
+    {
+     "view": "14. RENDER 12 (eyes closed, blink)",
+     "part": "Eyelids",
+     "problem": "The closed lids read as flat, recessed skin-coloured discs sitting inside the eye openings, not domed lids. The lash line is a hard dark bar near the bottom of the eye. A dark band and a gap remain at the upper rim, and pale torn fragments sit at the corners, so it looks like holes punched in the face.",
+     "evidence": "1. SOURCE PHOTO 1 (sheet), front 0: rounded eye area that closed lids should follow",
+     "severity": "major"
+    },
+    {
+     "view": "5. RENDER 3 and 10. RENDER 8 (front/rear)",
+     "part": "Left armhole edge (screen left)",
+     "problem": "Small torn white and skin-coloured fragments stick out of the side of the armhole trim.",
+     "evidence": "2. SOURCE PHOTO 2 (front full figure)",
+     "severity": "minor"
+    },
+    {
+     "view": "5. RENDER 3 / 9. RENDER 7 (painted)",
+     "part": "Tank-top texture",
+     "problem": "The shirt is speckled with skin-coloured dots, giving a muddy beige look rather than clean cream cloth.",
+     "evidence": "2. SOURCE PHOTO 2 (front full figure): smooth cream top",
+     "severity": "minor"
+    },
+    {
+     "view": "7. RENDER 5 (side left)",
+     "part": "Shirt hem at the waist",
+     "problem": "A ragged pale strip shows under the hem above the shorts.",
+     "evidence": "1. SOURCE PHOTO 1 (sheet), left 270",
+     "severity": "minor"
+    },
+    {
+     "view": "12. RENDER 10 (Cheer, back)",
+     "part": "Raised arm by the head",
+     "problem": "The hand and forearm on one side press into the hair mass, with possible clipping, and the pose looks asymmetric next to the front Cheer render.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "5. RENDER 3 (front painted)",
+     "part": "Eyes (open)",
+     "problem": "There is a grey-blue halo and dark speckles around the irises.",
+     "evidence": "2. SOURCE PHOTO 2 (front full figure): clean brown eyes",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "In the standing poses Milo matches the sheet well: the proportions, face, shorts, hands and feet are good, and the hair is the approved v5 style. However, the Cheer pose still shows skin poking through the shirt at the shoulder, skin strips at the armpits and a sleeve-like armhole. The blink lids are still flat, recessed discs with dark rims and torn edges. Fix the shoulder/armhole deformation and rebuild the closed lids before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "Stylised cartoon boy character (Milo) in tank top and shorts",
+   "problems": [
+    {
+     "view": "RENDER 12",
+     "part": "Eyelids / Eyes",
+     "problem": "When closed during the blink test, the eye region completely breaks down into jagged, torn edges and a hollow cavity with missing or inverted eyelid geometry.",
+     "evidence": "SOURCE PHOTO 1",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 9, 10, 11",
+     "part": "Armpits and Tank Top Armholes",
+     "problem": "During the Cheer pose with arms raised, the rigging and weighting fail severely: the tank top rim pulls into sharp, distorted peaks, while the armpit skin stretches unnaturally with torn, jagged polygons and floating texture artifacts.",
+     "evidence": "SOURCE PHOTO 1",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1, 5, 6",
+     "part": "Tank Top Straps / Armholes",
+     "problem": "In neutral rest pose, the tank top armhole trim floats excessively far away from the torso and shoulder surface, creating large unnatural gaps between the cloth and the body.",
+     "evidence": "SOURCE PHOTO 1 (Right 90, Left 270)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 1, 3, 5, 7",
+     "part": "Tank Top Material",
+     "problem": "The tank top fabric displays a noisy, dark beige speckled surface rather than the clean, smooth off-white finish shown on the character profile sheet.",
+     "evidence": "SOURCE PHOTO 1, SOURCE PHOTO 2",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model has critical rigging, topology, and deformation issues. The blink shape displays broken, jagged cavity holes instead of modelled eyelids, the tank top armholes float heavily off the torso in rest pose, and raising the arms in the Cheer pose causes extreme pinching, tearing, and distortion across the armpits and shirt seams."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A stylised cartoon boy (Milo) in a tank top and shorts, closely matching the master profile sheet in overall proportions, face, and outfit, but with visible mesh and deformation issues in some poses.",
+   "problems": [
+    {
+     "view": "RENDER 9: detail: Cheer move, arms up in a V, front",
+     "part": "shoulders and armpits",
+     "problem": "Noticeable mesh tearing and visible holes at the base of the neck and armpit area when arms are raised, with the shirt deforming unnaturally and separating from the body.",
+     "evidence": "SOURCE PHOTO 1: reference: Milo master profile sheet: 10 views, 128 cm (front and arms up views show no such holes or tears).",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 10: detail: Cheer move, arms up, back",
+     "part": "shoulders and armpits (back)",
+     "problem": "Mesh pinching and visible separation between the shirt and the body at the back of the shoulders when arms are raised, with the shirt's edge floating above the skin.",
+     "evidence": "SOURCE PHOTO 1: reference: Milo master profile sheet: 10 views, 128 cm (back and arms up views show smooth, continuous deformation).",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 11: detail: Cheer move, armpit and tank-top armhole, close",
+     "part": "tank top armhole and armpit",
+     "problem": "Tank top's inner lining and armpit patch are poking through the outer cloth, and the shirt edge is jagged and not following the arm contour smoothly.",
+     "evidence": "SOURCE PHOTO 1: reference: Milo master profile sheet: 10 views, 128 cm (close armhole views show a clean, smooth edge).",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 12: detail: eyes, close: both lids fully closed (blink)",
+     "part": "eyelids and eye sockets",
+     "problem": "When blinking, the eyelids do not fully cover the eye sockets, leaving visible holes and jagged mesh around the eye rims.",
+     "evidence": "SOURCE PHOTO 2: reference: Milo master profile sheet: front, full figure (closed eyes should appear smooth and continuous, not hollow).",
+     "severity": "major"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model matches the intended cartoon style and overall proportions well, but there are major mesh and deformation issues when the arms are raised and when the eyes are closed. The shirt and armpit areas show holes and mesh separation, and the eyelids do not close cleanly. These must be fixed before release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "13. RENDER 11 (Cheer, armpit close)",
+    "part": "Top of shoulder / tank-top armhole",
+    "problem": "A jagged skin-coloured patch still pokes through the cloth near the top of the shoulder. This is the lining/armpit patch poke-through that round 2 says was fixed. The armhole edge also folds into a rough, torn-looking flap instead of a clean bound edge.",
+    "evidence": "1. SOURCE PHOTO 1 (sheet), front-right 45 and left 270 views: clean armholes"
+   },
+   {
+    "by": "Claude",
+    "view": "11. RENDER 9 (Cheer, front)",
+    "part": "Armpits / shoulders",
+    "problem": "Pale, semi-transparent skin strips hang from both armpits where the upper arm meets the shirt. The shirt shoulder spreads into a cap-sleeve shape over the arm instead of a tank-top armhole riding up with the arm. The shoulders read narrow and pinched rather than staying broad.",
+    "evidence": "2. SOURCE PHOTO 2 (front full figure): tank top with open armholes and broad shoulders"
+   },
+   {
+    "by": "Claude",
+    "view": "14. RENDER 12 (eyes closed, blink)",
+    "part": "Eyelids",
+    "problem": "The closed lids read as flat, recessed skin-coloured discs sitting inside the eye openings, not domed lids. The lash line is a hard dark bar near the bottom of the eye. A dark band and a gap remain at the upper rim, and pale torn fragments sit at the corners, so it looks like holes punched in the face.",
+    "evidence": "1. SOURCE PHOTO 1 (sheet), front 0: rounded eye area that closed lids should follow"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 12",
+    "part": "Eyelids / Eyes",
+    "problem": "When closed during the blink test, the eye region completely breaks down into jagged, torn edges and a hollow cavity with missing or inverted eyelid geometry.",
+    "evidence": "SOURCE PHOTO 1"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 9, 10, 11",
+    "part": "Armpits and Tank Top Armholes",
+    "problem": "During the Cheer pose with arms raised, the rigging and weighting fail severely: the tank top rim pulls into sharp, distorted peaks, while the armpit skin stretches unnaturally with torn, jagged polygons and floating texture artifacts.",
+    "evidence": "SOURCE PHOTO 1"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 1, 5, 6",
+    "part": "Tank Top Straps / Armholes",
+    "problem": "In neutral rest pose, the tank top armhole trim floats excessively far away from the torso and shoulder surface, creating large unnatural gaps between the cloth and the body.",
+    "evidence": "SOURCE PHOTO 1 (Right 90, Left 270)"
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 9: detail: Cheer move, arms up in a V, front",
+    "part": "shoulders and armpits",
+    "problem": "Noticeable mesh tearing and visible holes at the base of the neck and armpit area when arms are raised, with the shirt deforming unnaturally and separating from the body.",
+    "evidence": "SOURCE PHOTO 1: reference: Milo master profile sheet: 10 views, 128 cm (front and arms up views show no such holes or tears)."
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 10: detail: Cheer move, arms up, back",
+    "part": "shoulders and armpits (back)",
+    "problem": "Mesh pinching and visible separation between the shirt and the body at the back of the shoulders when arms are raised, with the shirt's edge floating above the skin.",
+    "evidence": "SOURCE PHOTO 1: reference: Milo master profile sheet: 10 views, 128 cm (back and arms up views show smooth, continuous deformation)."
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 11: detail: Cheer move, armpit and tank-top armhole, close",
+    "part": "tank top armhole and armpit",
+    "problem": "Tank top's inner lining and armpit patch are poking through the outer cloth, and the shirt edge is jagged and not following the arm contour smoothly.",
+    "evidence": "SOURCE PHOTO 1: reference: Milo master profile sheet: 10 views, 128 cm (close armhole views show a clean, smooth edge)."
+   },
+   {
+    "by": "OpenAI",
+    "view": "RENDER 12: detail: eyes, close: both lids fully closed (blink)",
+    "part": "eyelids and eye sockets",
+    "problem": "When blinking, the eyelids do not fully cover the eye sockets, leaving visible holes and jagged mesh around the eye rims.",
+    "evidence": "SOURCE PHOTO 2: reference: Milo master profile sheet: front, full figure (closed eyes should appear smooth and continuous, not hollow)."
+   }
+  ],
+  "reasons": []
+ },
+ "release": false,
+ "pictures": [
+  "three quarter, as painted",
+  "three quarter, neutral white, shape check",
+  "front, as painted",
+  "front, neutral white, shape check",
+  "side left, as painted",
+  "side left, neutral white, shape check",
+  "rear, as painted",
+  "rear, neutral white, shape check",
+  "detail: Cheer move, arms up in a V, front (palms forward, elbows ben",
+  "detail: Cheer move, arms up, back (shoulders and back skin)",
+  "detail: Cheer move, armpit and tank-top armhole, close (bound edge, ",
+  "detail: eyes, close: both lids fully closed (blink)"
+ ]
+}
