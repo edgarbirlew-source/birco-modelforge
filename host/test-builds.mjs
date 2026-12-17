@@ -339,6 +339,24 @@ try {
   sj = (await (await fetch(base + '/api/builds', { headers: { cookie } })).json()).builds.find(x => x.id === sid);
   assert.ok(!sj.smoothed.current); assert.match(sj.step, /^Not complete/);
   console.log('ok a Fine build is complete only once smoothed; raw kept, smooth again, undo');
+  // 2026-12-17 optional clean-quads copy (tools/pipeline/mf_postprocess.py --keep-shape): a Fine scan must be finished
+  // first; the copy goes beside model.glb as model_retopo.glb, never in its place, and does not clear the decision
+  res = await fetch(base + '/api/builds/retopo?id=' + sid, { method: 'POST', headers: H }); assert.equal(res.status, 409); assert.match((await res.json()).error, /Finish the scan first/);
+  res = await fetch(base + '/api/builds/retopo?id=' + sid, { method: 'POST' }); assert.equal(res.status, 401, 'owner only');
+  const modelBefore = readFileSync(join(sdir, 'model.glb')), rq = Buffer.concat([glb, Buffer.from('quads')]);
+  const jr = JSON.parse(readFileSync(join(sdir, 'job.json'), 'utf8')); jr.decision = { decision: 'deny', at: 'x' }; writeFileSync(join(sdir, 'job.json'), JSON.stringify(jr));
+  res = await fetch(base + `/api/inbox/builds/file${K}&id=${sid}&f=model_retopo.glb`, { method: 'POST', body: rq }); assert.equal(res.status, 200);
+  res = await fetch(base + `/api/inbox/builds/meta${K}&id=${sid}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ retopo: { ok: true, source_sha256: jr.sha256,
+    report: { faces: 18829, tris: 37658, quad_ratio: 1, holes_filled: 0, openings_left: 1, lost_mm: { p99: 15.5, max: 113.9 }, invented_mm: { p99: 1, max: 37.8 }, allowed_mm: { p99: 33, max: 165 } } } }) });
+  assert.equal(res.status, 200);
+  sj = (await (await fetch(base + '/api/builds', { headers: { cookie } })).json()).builds.find(x => x.id === sid);
+  assert.ok(sj.retopo.current && sj.retopo.model, 'copy offered'); assert.equal(sj.retopo.faces, 18829); assert.deepEqual(sj.retopo.lost_mm, { p99: 15.5, max: 113.9 });
+  assert.ok(Buffer.from(await (await fetch(base + sj.retopo.model, { headers: { cookie } })).arrayBuffer()).equals(rq), 'copy served');
+  assert.ok(readFileSync(join(sdir, 'model.glb')).equals(modelBefore), 'model.glb untouched'); assert.equal(sj.decision?.decision, 'deny', 'decision kept');
+  res = await fetch(base + `/api/inbox/builds/meta${K}&id=${sid}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ retopo: { ok: false, error: 'Not offered: shape kept' } }) });
+  sj = (await (await fetch(base + '/api/builds', { headers: { cookie } })).json()).builds.find(x => x.id === sid);
+  assert.ok(!sj.retopo.current && !sj.retopo.model); assert.match(sj.retopo.error, /shape kept/);
+  console.log('ok optional clean quads copy: Fine scans finished first, kept beside the model, model and decision untouched');
   // 2026-12-10 photo-checked finishing: the builder reads the build's photos (info), "Finish again" keeps the version it
   // replaces for Undo (which swaps back and forth), the quality gate decides Complete and blocks Approve, previews served
   d = await (await fetch(base + `/api/inbox/builds/info${K}&id=${sid}`)).json(); assert.equal(d.type, 'photogrammetry'); assert.ok(Array.isArray(d.photos)); assert.equal(d.attempt, 1);

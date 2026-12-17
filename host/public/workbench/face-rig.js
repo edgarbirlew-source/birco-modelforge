@@ -69,7 +69,12 @@ export function attachFaceRig(box, root, { stopAnims, onFace } = {}) {
   const setEyes = () => {
     const q = new THREE.Quaternion().setFromAxisAngle(up, THREE.MathUtils.degToRad(gaze.lookSide))
       .multiply(new THREE.Quaternion().setFromAxisAngle(right, -THREE.MathUtils.degToRad(gaze.lookUp)));
-    for (const k in lookEyes) lookEyes[k].quaternion.copy(q.clone().multiply(rest[k]));
+    for (const k in lookEyes) {   // lookScale: a big, flat-fronted eyeball turns less for the same iris travel
+      const sc = rig?.lookScale?.[lookEyes[k].name] ?? 1;
+      const qk = sc === 1 ? q : new THREE.Quaternion().setFromAxisAngle(up, THREE.MathUtils.degToRad(gaze.lookSide * sc))
+        .multiply(new THREE.Quaternion().setFromAxisAngle(right, -THREE.MathUtils.degToRad(gaze.lookUp * sc)));
+      lookEyes[k].quaternion.copy(qk.clone().multiply(rest[k]));
+    }
     if (look.size) {   // lookSide > 0 looks toward the character's left: left eye out, right eye in
       const sd = Math.max(-1, Math.min(1, gaze.lookSide / 30)), ud = Math.max(-1, Math.min(1, gaze.lookUp / 20));
       const v = { eyeLookOutLeft: Math.max(sd, 0), eyeLookInRight: Math.max(sd, 0), eyeLookInLeft: Math.max(-sd, 0), eyeLookOutRight: Math.max(-sd, 0),

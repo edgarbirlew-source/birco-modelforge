@@ -57,6 +57,9 @@ on:
       smooth:
         description: 'Smooth and fill gaps on finished Fine builds again, from their raw scan (CPU, no cost): build ids, comma separated (optional)'
         required: false
+      retopo:
+        description: 'Make an optional clean quads copy of finished builds (CPU, no cost; keeps the real shape, model.glb untouched): build ids, comma separated (optional)'
+        required: false
       repreview:
         description: 'CPU-only: re-export material preview spheres from existing albedos (set to 1 for every material, or a comma-separated list of job ids). No GPU. Uses the trusted app-builds identity so the app will accept the upload.'
         required: false
@@ -148,6 +151,29 @@ jobs:
       - run: node main/tools/app_builds.mjs smooth work
         env:
           MF_SMOOTH: ${{ github.event.inputs.smooth }}
+  # Optional clean-quads copy (input retopo, the Uploads "Make a clean quads copy (free)" button, 2026-12-17):
+  # tools/pipeline/mf_postprocess.py --keep-shape in Blender's Python module on this runner's CPU. Nothing is built on the
+  # GPU or charged; the copy goes beside model.glb as model_retopo.glb only if its shape gates pass.
+  retopo_made:
+    if: github.event.inputs.retopo != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'   # bpy 4.5 needs Python 3.11
+      - run: |
+          (sudo apt-get update -q >/dev/null || true) && sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 >/dev/null || true
+          pip install -q bpy==4.5.3
+      - run: node main/tools/app_builds.mjs retopo work
+        env:
+          MF_RETOPO: ${{ github.event.inputs.retopo }}
   # Scene kit from finished builds (input kit): one packed file with an Approve / Deny per asset on the Models page
   # (host/build-kits.mjs). Runs at once, outside the GPU queue; nothing is built or charged.
   kit_made:
@@ -240,7 +266,7 @@ jobs:
   build:
     needs: queue
     # Skip the GPU job when this dispatch is only the CPU repreview (otherwise if:always would enqueue a GPU run).
-    if: always() && !(github.event_name == 'workflow_dispatch' && (github.event.inputs.repreview != '' || github.event.inputs.smooth != ''))
+    if: always() && !(github.event_name == 'workflow_dispatch' && (github.event.inputs.repreview != '' || github.event.inputs.smooth != '' || github.event.inputs.retopo != ''))
     runs-on: ubuntu-latest
     timeout-minutes: 220
     concurrency:
