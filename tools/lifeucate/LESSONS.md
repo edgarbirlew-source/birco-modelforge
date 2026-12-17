@@ -55,7 +55,9 @@ Each item names the tool in `tools/lifeucate/milo/` that fixes it (run in order 
     it too (else slivers fold over), smooth the edge skin weights (else neighbouring points on different bones pull into a
     saw-tooth when the arm goes up), use a round tube for the binding (a flat band flips and spikes), give it a plain material, and
     line its inside with skin colour (the body under a split garment has a ragged hole that shows the garment's inside as white
-    spikes once the skin slides in a pose). `milo/garment.py`.
+    spikes once the skin slides in a pose). `milo/garment.py`. Round 15 added: walk edge loops straight through pinch points (else
+    a loop breaks into open pieces); colour the liner like the shirt except under the arms (point-splat review renders show any
+    surface under the shirt as specks); and treat the body's own hole edge the same way (smooth, relax, smooth weights, sink it).
 19. **Watch the triangle budget (LOD0 under 100k).** A plain-colour garment can be simplified hard (pyfqmr, edges kept) to pay for
     its binding and liner. Tell the eyes/face thread the number; eyeballs need about 2,900.
 

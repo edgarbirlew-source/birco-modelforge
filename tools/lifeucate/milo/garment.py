@@ -92,13 +92,20 @@ for t in Tw:
     for v in t:
         if v in nbr: centre.setdefault(v, []).append(c)
 seen = set(); chains = []
+def nxt(prev, cur):
+    """the next edge point: through a pinch point (4 edge neighbours) take the straightest way on, so a loop is not cut in pieces"""
+    c = [x for x in nbr[cur] if x != prev and W[x, 1] > waist and (x not in seen or (x == chain[0] and len(chain) > 2))]
+    if len(c) > 1 and prev is not None:
+        d0 = W[cur] - W[prev]; c.sort(key=lambda x: -np.dot(unit_(W[x] - W[cur]), unit_(d0)))
+    return c[0] if c else None
+unit_ = lambda v: v / max(np.linalg.norm(v), 1e-12)
 for s0 in bv_:
     if s0 in seen: continue
     chain = [s0]; seen.add(s0); prev, cur = None, s0
     while True:
-        nx_ = [x for x in nbr[cur] if x != prev and len(nbr.get(x, [])) == 2 and W[x, 1] > waist]
-        if not nx_ or nx_[0] in seen: break
-        prev, cur = cur, nx_[0]; chain.append(cur); seen.add(cur)
+        x = nxt(prev, cur)
+        if x is None or x == chain[0]: break
+        prev, cur = cur, x; chain.append(cur); seen.add(cur)
     closed = len(chain) > 2 and chain[0] in nbr[chain[-1]]
     lat_ = np.abs(W[chain, 0] - neck[0]).mean()
     if len(chain) >= 6 and lat_ > float(os.environ.get('HEM_LAT', '0.0')) * S: chains.append((chain, closed))   # armholes; the neckline is left as built
@@ -136,6 +143,41 @@ for chain, closed in chains:
 bp = np.array(bp, np.float32); bn = np.array(bn, np.float32); bi = np.array(bi, np.uint32)
 shirt = None
 
+# ---- 2b. the body's own hole under the shirt has a ragged, saw-toothed edge too; in raised-arm poses its teeth push out past the
+# binding (spikes at the back neckline and armholes, r15). Same treatment: smooth along the edge, relax the rings inside, smooth the
+# skin weights there, and sink the edge a little under the skin surface.
+if os.environ.get('BODY_EDGE', '1') == '1':
+    pb_ = mesh['body']['primitives'][0]; ab_ = pb_['attributes']
+    PB = acc(ab_['POSITION']).astype(np.float64); NB = acc(ab_['NORMAL']).astype(np.float64); TB = acc(pb_['indices']).reshape(-1, 3)
+    JB = acc(ab_['JOINTS_0']); WB = acc(ab_['WEIGHTS_0'])
+    kq = np.round(PB / 1e-5).astype(np.int64); _, wq, iq = np.unique(kq, axis=0, return_index=True, return_inverse=True); iq = iq.ravel()
+    Tq = iq[TB]; Eq = np.sort(np.r_[Tq[:, [0, 1]], Tq[:, [1, 2]], Tq[:, [2, 0]]], 1); uq, cq = np.unique(Eq, axis=0, return_counts=True)
+    nq = len(wq); Wq = PB[wq].copy(); nbq = {}
+    for a_, b2 in uq[cq == 1]: nbq.setdefault(a_, []).append(b2); nbq.setdefault(b2, []).append(a_)
+    lo, hi = jw['hips'][1] + 0.2 * S, neck[1] + 0.25 * S   # the torso only (not the mouth piece edge, fingers or feet)
+    bq = np.array([v for v, l in nbq.items() if len(l) == 2 and lo < Wq[v, 1] < hi])
+    if len(bq):
+        nbq_ = np.array([nbq[v] for v in bq])
+        for _ in range(int(os.environ.get('BODY_EDGE_SMOOTH', '12'))): Wq[bq] = 0.5 * Wq[bq] + 0.25 * (Wq[nbq_[:, 0]] + Wq[nbq_[:, 1]])
+        Aq = sp.coo_matrix((np.ones(len(uq) * 2), (np.r_[uq[:, 0], uq[:, 1]], np.r_[uq[:, 1], uq[:, 0]])), (nq, nq)).tocsr(); dq = np.asarray(Aq.sum(1)).ravel()
+        rq = np.zeros(nq, bool); rq[bq] = True; nr = rq.copy()
+        for _ in range(4): nr |= (Aq @ nr.astype(float)) > 0
+        inq = np.where(nr & ~rq)[0]
+        for _ in range(15): Wq[inq] = 0.5 * Wq[inq] + 0.5 * (Aq[inq] @ Wq) / dq[inq, None]
+        NBq = np.zeros_like(Wq); np.add.at(NBq, iq, NB); NBq /= np.maximum(np.linalg.norm(NBq, axis=1, keepdims=True), 1e-9)
+        Wq[bq] -= NBq[bq] * float(os.environ.get('BODY_EDGE_SINK', '0.01')) * S
+        Dq = np.zeros((nq, len(J))); np.add.at(Dq, (np.repeat(np.arange(nq), 4), JB[wq].ravel().astype(int)), WB[wq].ravel())
+        nw = nr.copy()
+        for _ in range(3): nw |= (Aq @ nw.astype(float)) > 0
+        wvq = np.where(nw)[0]
+        for _ in range(25): Dq[wvq] = 0.5 * Dq[wvq] + 0.5 * (Aq[wvq] @ Dq) / dq[wvq, None]
+        o4q = np.argsort(-Dq, 1)[:, :4]; w4q = np.take_along_axis(Dq, o4q, 1); w4q /= np.maximum(w4q.sum(1, keepdims=True), 1e-9)
+        PBn = Wq[iq]; mv = np.linalg.norm(PBn - PB, axis=1) > 0
+        JBn = JB.copy(); WBn = WB.copy(); ch = nw[iq]; JBn[ch] = o4q[iq][ch]; WBn[ch] = w4q[iq][ch]
+        ab_['POSITION'] = add(PBn.astype(np.float32), 5126, 'VEC3', 34962, True)
+        ab_['JOINTS_0'] = add(JBn.astype(JB.dtype), g['accessors'][ab_['JOINTS_0']]['componentType'], 'VEC4', 34962); ab_['WEIGHTS_0'] = add(WBn.astype(np.float32), 5126, 'VEC4', 34962)
+        print('body hole edge:', len(bq), 'edge points smoothed,', int(mv.sum()), 'points moved')
+
 # ---- 3. body skin around the shoulders (shared texture; body triangles only)
 mat0 = g['materials'][0]; ti = mat0['pbrMetallicRoughness']['baseColorTexture']['index']; im_i = g['textures'][ti]['source']
 bvw = g['bufferViews'][g['images'][im_i]['bufferView']]; o = bvw.get('byteOffset', 0)
@@ -167,10 +209,16 @@ mesh['top']['primitives'][0]['material'] = len(g['materials']) - 1
 # skin liner: the top's inside, facing in, in the skin colour. The body under the shirt has a ragged hole (the split followed texels);
 # with arms up, that hole shows the shirt's inside through it as white spikes. Through the liner it reads as skin.
 sk = (skin_ref / 255.0) ** 2.2
-g['materials'].append({'name': 'top_liner', 'doubleSided': False, 'pbrMetallicRoughness': {'baseColorFactor': [*sk.round(4).tolist(), 1], 'metallicFactor': 0.0, 'roughnessFactor': 0.7}})
-NWv = NWs[inv]; Pl = Pt - NWv * float(os.environ.get('LINER_IN', '0.005')) * S
-lat = dict(at); lat.pop('TEXCOORD_0', None); lat['POSITION'] = add(Pl.astype(np.float32), 5126, 'VEC3', 34962, True); lat['NORMAL'] = add((-NWv).astype(np.float32), 5126, 'VEC3', 34962)
-for k_ in [k_ for k_ in lat if k_.startswith('TEXCOORD') or k_.startswith('COLOR') or k_ == 'TANGENT']: lat.pop(k_)
+g['materials'].append({'name': 'top_liner', 'doubleSided': False, 'pbrMetallicRoughness': {'baseColorFactor': [1, 1, 1, 1], 'metallicFactor': 0.0, 'roughnessFactor': 0.7}})
+# liner colour per point: skin under the arms (near the armholes, where the body's hole opens in a pose), shirt colour elsewhere, so
+# renderers that let a hidden surface speckle through the shirt show nothing (reviewers flagged skin specks over the shirt, r15)
+arm_ch = [c for c, cl in chains if abs(W[c, 0].mean() - neck[0]) > 0.2 * S]
+dA = cKDTree(W[np.concatenate(arm_ch)]).query(Pt)[0] if arm_ch else np.full(len(Pt), 9.0)
+tA = np.clip(1 - (dA - float(os.environ.get('LINER_ARM', '0.35')) * S) / (0.05 * S), 0, 1)[:, None]
+lcol = (1 - tA) * ((shirt_ref / 255.0) ** 2.2) * float(os.environ.get('LINER_SHADE', '0.8')) + tA * sk
+NWv = NWs[inv]; Pl = Pt - NWv * float(os.environ.get('LINER_IN', '0.012')) * S
+lat = dict(at); lat.pop('TEXCOORD_0', None); lat['COLOR_0'] = add(np.c_[lcol, np.ones(len(lcol))].astype(np.float32), 5126, 'VEC4', 34962); lat['POSITION'] = add(Pl.astype(np.float32), 5126, 'VEC3', 34962, True); lat['NORMAL'] = add((-NWv).astype(np.float32), 5126, 'VEC3', 34962)
+for k_ in [k_ for k_ in lat if k_.startswith('TEXCOORD') or k_ == 'TANGENT']: lat.pop(k_)
 # the liner covers the whole (simplified) top: in a pose the body's skin slides, so its hole can open anywhere under the shirt.
 Tl = Tt
 mesh['top']['primitives'].append({'attributes': lat, 'indices': add(Tl[:, ::-1].ravel().astype(np.uint32), 5125, 'SCALAR', 34963), 'material': len(g['materials']) - 1})
