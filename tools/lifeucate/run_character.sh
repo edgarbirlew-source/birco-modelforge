@@ -25,8 +25,15 @@ S=$(python3 -c "import sys;sys.path.insert(0,'$M');from load import *;g,B,P,*_=l
 DY=$(python3 -c "import sys;sys.path.insert(0,'$M');from load import *;g,B,P,*_=load('$W/s4.glb');print(-$S*P[:,1].min())")
 python3 $M/scale.py $W/s4.glb $W/s7.glb $S $DY          # scale to the sheet height, feet on y=0
 python3 $M/clip_twist.py $W/s7.glb $W/s8.glb ${TWIST:-20}  # cap arm twist in every move (Cheer wrung Milo's shoulders)
-if ! python3 $M/facerig.py $W/s8.glb $OUT; then             # face shapes + eye.L/eye.R anchors (needs painted eyes and mouth)
-  echo "NOTE $ID: facerig could not find painted eyes or mouth; no face controls on this build"; cp $W/s8.glb $OUT; fi
+if ! python3 $M/facerig.py $W/s8.glb $W/s9.glb; then      # face shapes + eye.L/eye.R anchors (needs painted eyes and mouth)
+  echo "NOTE $ID: facerig could not find painted eyes or mouth; no face controls on this build"; cp $W/s8.glb $W/s9.glb; fi
+python3 $M/arm_rig.py $W/s9.glb $W/s10.glb                  # shoulder bones; Wave and Cheer re-authored (palms forward, elbows bend)
+python3 $M/armpit_paint.py $W/s10.glb $OUT                 # lift the arms-down armpit shadow baked into the texture
 for f in hair__bald top__bare; do python3 $M/scale.py $W/closet/$f.glb $W/closet/${f}_scaled.glb $S $DY; done
+python3 $M/arm_rig.py $W/closet/top__bare_scaled.glb $W/closet/top__bare_arms.glb
 python3 $M/measure.py $W/s1.glb $W/s2.glb
 sha256sum $OUT
+# GATE (milo/pose_check.py, LESSONS.md): a character that fails stops here, before any review render or upload
+if ! python3 $M/pose_check.py $OUT $SHEET_H --json $W/pose_check.json; then
+  echo "STOP $ID: pose_check failed, see $W/pose_check.json; do not render or send for review"; exit 1; fi
+echo "PASS $ID: pose_check passed"

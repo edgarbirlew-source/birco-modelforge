@@ -13,12 +13,15 @@ Sheets and cut views live outside git (Drive and the project files folder `lifeu
   head and neck weights, bone-heat arm weights, parts (body, hair, top, bottoms), closet (bald, bare chest),
   scale to the sheet height with feet on the floor, arm twist cap in every clip, face shapes (22 ARKit: blink,
   look, jaw, smile, frown, brows) with eye.L/eye.R anchors for glasses (`facerig.py`; skipped with a NOTE if it
-  cannot find painted eyes and mouth). Per-character settings in `characters/ID.env`.
+  cannot find painted eyes and mouth), shoulder bones with Wave/Cheer re-authored (`arm_rig.py`), armpit shadow lift,
+  then the `pose_check.py` GATE: a failing character stops (exit 1) before any review render. Lessons: `LESSONS.md`. Per-character settings in `characters/ID.env`.
   - Thresholds are applied in "Milo frame" (`milo/frame.py`): heights mapped between the rig's own joints,
     width by shoulder width. Identity for Milo. The head band comes from the neck and head joints unless `BAND` is set.
   - The forehead-clump repair (`forelock.py`) is a fix for Milo's own defect and runs only if `LOCK_COMPONENTS` is set.
   - `LIFEUCATE_HAIR=nonskin` classes any non-skin colour on the head as hair/headwear (grey, red, hijab, turban);
     `LIFEUCATE_LABELS` (JSON) renames the part labels.
+  - Proof 3 (2026-12-17, with arm rig + pose gate from PR #794): sha256 7fd89434..., identical to `milo/run.sh`,
+    pose_check passes.
   - Proof 2 (2026-12-17, with twist cap + face rig from PR #786): output sha256 8a2b395d..., identical to
     `milo/run.sh` on the same source.
   - Proof (2026-12-17, before #786): `run_character.sh milo <Drive Milo Rigging GLB, sha256 c3eb21f1...>` gives
