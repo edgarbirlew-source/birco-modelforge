@@ -1,0 +1,198 @@
+{
+ "id": "milo_v5_eyes",
+ "title": "Lifeucate / Milo v5 with real eyeballs that turn (carved eye openings), shoulder bones, clean tank top, 1.28 m, in layer",
+ "at": "2026-12-17T13:12:05.903Z",
+ "sha256": "d26dbe2f4172ee7b54a59741496aca6cd221571c73d463cfb7bef7397ef9e244",
+ "inputs": {
+  "sources": [
+   "SOURCE PHOTO 1: reference: Milo master profile sheet: 10 views, 128 cm",
+   "SOURCE PHOTO 2: reference: Milo master profile sheet: front, full figure"
+  ],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: three quarter, neutral white, shape check",
+   "RENDER 3: front, as painted",
+   "RENDER 4: front, neutral white, shape check",
+   "RENDER 5: side left, as painted",
+   "RENDER 6: side left, neutral white, shape check",
+   "RENDER 7: rear, as painted",
+   "RENDER 8: rear, neutral white, shape check",
+   "RENDER 9: detail: Run move, mid stride (rig check: face, shoulders, elbows)",
+   "RENDER 10: detail: face, front, close",
+   "RENDER 11: detail: face, three-quarter, close",
+   "RENDER 12: detail: forehead and hairline, close (clump removed)"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Reads as Milo from the master sheet: cream tank top, olive shorts, bare feet, big brown eyes and brown swept hair, with correct proportions. The new eyeballs do not sit cleanly in their sockets and make the face look startled and unfinished compared with the sheet.",
+   "problems": [
+    {
+     "view": "RENDER 12 (forehead and hairline close), RENDER 10 (face front close)",
+     "part": "eyeballs and eye sockets",
+     "problem": "The eyeballs do not fill the carved openings. Black crescent gaps show between the lid and the ball, worst at the upper inner corner of his left eye (viewer's right) and the outer edge of his right eye. Each eye is also ringed by a grey/silver fringe, so it reads as a googly insert rather than a painted cartoon eye.",
+     "evidence": "SOURCE PHOTO 2 (front, full figure): the eye whites meet the lids cleanly, with no gaps or outline",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3 (front, as painted), RENDER 1 (three quarter, as painted)",
+     "part": "eye rims",
+     "problem": "At normal viewing distance each eye shows a bright white/grey outline ring and dark edge notches around the socket. These are clearly visible artefacts.",
+     "evidence": "SOURCE PHOTO 1 (Front 0, Front-left 315)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 10 (face front close), RENDER 11 (face three-quarter close)",
+     "part": "upper lids / lash line",
+     "problem": "There is no dark upper lash line or soft lid shape above the eyes. With the white ring showing all round the iris, the expression reads wide-eyed and startled instead of the sheet's warm, lidded look.",
+     "evidence": "SOURCE PHOTO 2 (front, full figure)",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 12 (forehead and hairline, close)",
+     "part": "front hairline under the swoop",
+     "problem": "The edge where the hair meets the forehead is ragged and torn-looking, with brown texture bleeding onto the skin at the centre and right of the hairline.",
+     "evidence": "SOURCE PHOTO 2 (front, full figure): clean hairline",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 7 (rear, as painted)",
+     "part": "nape of the hair",
+     "problem": "There is a very dark, muddy patch where the hair meets the neck.",
+     "evidence": "SOURCE PHOTO 1 (Back 180)",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The body, clothes, proportions and the Run pose all look good, and the shoulders deform cleanly mid-stride. However, the new eyeballs leave visible dark gaps and grey outline rings in the sockets and lack a lash line, so Milo's face looks startled and unfinished next to the sheet. Fit the eyeballs and lids so the sockets close cleanly, remove the rim fringe, and tidy the hairline before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "Lifeucate character Milo (stylised cartoon boy in tank top and shorts)",
+   "problems": [
+    {
+     "view": "RENDER 5, RENDER 6, RENDER 1, RENDER 2",
+     "part": "Tank top armholes",
+     "problem": "The armhole borders/straps of the tank top form rigid, protruding hoops that float significantly away from the torso and armpit areas with clear daylight visible behind them, rather than fitting snugly against the body as depicted in the reference.",
+     "evidence": "SOURCE PHOTO 1 (Right 90, Left 270) and SOURCE PHOTO 2",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 12",
+     "part": "Right eye / upper eyelid margin",
+     "problem": "The carved socket for the right eye (viewer's left) does not seat flush against the inserted eyeball sphere, resulting in an open gap/crescent void between the upper eyelid edge and the sclera when viewed from slightly below.",
+     "evidence": "SOURCE PHOTO 1 (Underneath, Front 0) and SOURCE PHOTO 2",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 3, RENDER 4, RENDER 5, RENDER 6",
+     "part": "Tank top waist hem and collar trim",
+     "problem": "The bottom hem and collar opening of the tank top have an oversized, thick tubular rolled piping that protrudes heavily from the fabric surface, whereas the source reference features standard flat, fitted hems.",
+     "evidence": "SOURCE PHOTO 1 (Front 0, Right 90) and SOURCE PHOTO 2",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 12",
+     "part": "Forehead skin / hairline",
+     "problem": "Visible dark baked shadow/staining artifacts remain on the forehead skin directly beneath the root of the central hair clump.",
+     "evidence": "SOURCE PHOTO 2",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "While the character's facial likeness, proportions, and basic rigging deform well in motion, the newly carved eye socket does not fit snugly to the eyeball mesh, leaving an open interior gap visible beneath the upper eyelid in angled views. Additionally, the armholes of the tank top mesh float rigidly away from the torso with large visible gaps under the arms instead of conforming to the body."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "The model reads as the stylised cartoon boy Milo from the master profile, with the correct proportions, face, hair, and outfit as intended.",
+   "problems": [
+    {
+     "view": "RENDER 3: front, as painted",
+     "part": "eyeballs",
+     "problem": "The new carved eyeballs are slightly more prominent and round than the painted eyes in the source, making the eye openings appear a bit larger and more pronounced than the original design.",
+     "evidence": "SOURCE PHOTO 2: reference: Milo master profile sheet: front, full figure",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 12: detail: forehead and hairline, close (clump removed)",
+     "part": "hairline",
+     "problem": "The transition between the hair and forehead is slightly less soft and more abrupt than in the painted reference, but the stray lock is now correctly removed and the skin is clean.",
+     "evidence": "SOURCE PHOTO 1: reference: Milo master profile sheet: 10 views, 128 cm",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "This is a strong, clean update of the Milo v5 model, with the new eyeballs and rig improvements working as intended. The proportions, face, and outfit match the reference very well. Only minor differences remain in the eye openings and hairline, but these do not affect the overall quality or recognisability. Ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "RENDER 12 (forehead and hairline close), RENDER 10 (face front close)",
+    "part": "eyeballs and eye sockets",
+    "problem": "The eyeballs do not fill the carved openings. Black crescent gaps show between the lid and the ball, worst at the upper inner corner of his left eye (viewer's right) and the outer edge of his right eye. Each eye is also ringed by a grey/silver fringe, so it reads as a googly insert rather than a painted cartoon eye.",
+    "evidence": "SOURCE PHOTO 2 (front, full figure): the eye whites meet the lids cleanly, with no gaps or outline"
+   },
+   {
+    "by": "Claude",
+    "view": "RENDER 3 (front, as painted), RENDER 1 (three quarter, as painted)",
+    "part": "eye rims",
+    "problem": "At normal viewing distance each eye shows a bright white/grey outline ring and dark edge notches around the socket. These are clearly visible artefacts.",
+    "evidence": "SOURCE PHOTO 1 (Front 0, Front-left 315)"
+   },
+   {
+    "by": "Claude",
+    "view": "RENDER 10 (face front close), RENDER 11 (face three-quarter close)",
+    "part": "upper lids / lash line",
+    "problem": "There is no dark upper lash line or soft lid shape above the eyes. With the white ring showing all round the iris, the expression reads wide-eyed and startled instead of the sheet's warm, lidded look.",
+    "evidence": "SOURCE PHOTO 2 (front, full figure)"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 5, RENDER 6, RENDER 1, RENDER 2",
+    "part": "Tank top armholes",
+    "problem": "The armhole borders/straps of the tank top form rigid, protruding hoops that float significantly away from the torso and armpit areas with clear daylight visible behind them, rather than fitting snugly against the body as depicted in the reference.",
+    "evidence": "SOURCE PHOTO 1 (Right 90, Left 270) and SOURCE PHOTO 2"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 12",
+    "part": "Right eye / upper eyelid margin",
+    "problem": "The carved socket for the right eye (viewer's left) does not seat flush against the inserted eyeball sphere, resulting in an open gap/crescent void between the upper eyelid edge and the sclera when viewed from slightly below.",
+    "evidence": "SOURCE PHOTO 1 (Underneath, Front 0) and SOURCE PHOTO 2"
+   }
+  ],
+  "reasons": []
+ },
+ "release": false,
+ "pictures": [
+  "three quarter, as painted",
+  "three quarter, neutral white, shape check",
+  "front, as painted",
+  "front, neutral white, shape check",
+  "side left, as painted",
+  "side left, neutral white, shape check",
+  "rear, as painted",
+  "rear, neutral white, shape check",
+  "detail: Run move, mid stride (rig check: face, shoulders, elbows)",
+  "detail: face, front, close",
+  "detail: face, three-quarter, close",
+  "detail: forehead and hairline, close (clump removed)"
+ ]
+}
