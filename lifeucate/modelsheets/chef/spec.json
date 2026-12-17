@@ -1,0 +1,31 @@
+{
+ "schema": "modelforge.modelsheet/1",
+ "kind": "character",
+ "id": "mustache_man",
+ "source": {
+  "sheet": "Lifeucate Drive > Master Character Reference Sheets > chef_master_profile.png (1QjWYUVMKD1zGy4KeTw9QqJXSLjSiyVvx)",
+  "views": ["front", "threequarter", "side", "back"],
+  "method": "alpha masks of the 8-view turnaround (front, front-right 45, left profile, back), each upscaled 3x; cut by tools/charkit/chef/make_sheet.py"
+ },
+ "scale": {"total_height_cm": 175, "head_unit_cm": 41.5, "heads_tall": 4.22, "head_unit_definition": "chin (133.5) to the top of the hair", "total_height_src": "sheet title: 175 cm"},
+ "tolerance": {"default_pct": 5, "abs_floor_cm": 0.3, "rule": "pass when |mesh - spec| <= max(tol_pct/100 * spec, abs_floor_cm)"},
+ "landmark_heights": {
+  "neck_base": {"cm": 126.0, "tol_pct": 3, "src": "measured", "view": "front/side", "check": "rig"},
+  "shoulder_joint": {"cm": 114.5, "tol_pct": 3, "src": "measured", "view": "front", "check": "rig"},
+  "elbow": {"cm": 97.0, "tol_pct": 3, "src": "measured", "view": "front", "check": "rig"},
+  "wrist": {"cm": 81.0, "tol_pct": 3, "src": "measured (narrowest forearm)", "view": "front", "check": "rig"},
+  "hip_joint": {"cm": 68.0, "tol_pct": 3, "src": "measured", "view": "front", "check": "rig"},
+  "knee": {"cm": 43.0, "tol_pct": 4, "src": "measured (narrowest above the calf)", "view": "front", "check": "rig"},
+  "ankle": {"cm": 10.5, "tol_pct": 6, "src": "measured", "view": "front/side", "check": "rig"}
+ },
+ "body": {
+  "total_height": {"cm": 175.0, "tol_pct": 2, "src": "sheet", "view": "front", "check": "mesh", "probe": {"op": "max", "axis": "y", "sel": "all"}},
+  "hair_width": {"cm": 47.2, "tol_pct": 5, "src": "measured", "view": "front", "check": "mesh", "probe": {"op": "span", "axis": "x", "y_cm": 158.0, "sel": "all"}},
+  "head_depth_with_hair": {"cm": 42.6, "tol_pct": 5, "src": "measured", "view": "side", "check": "mesh", "probe": {"op": "span", "axis": "z", "y_cm": 158.0, "sel": "all"}},
+  "shoulder_width_with_arms": {"cm": 56.0, "tol_pct": 5, "src": "measured", "view": "front", "check": "mesh", "probe": {"op": "span", "axis": "x", "y_cm": 113.0, "sel": "all"}},
+  "elbow_span": {"cm": 80.0, "tol_pct": 5, "src": "measured", "view": "front", "check": "mesh", "probe": {"op": "span", "axis": "x", "y_cm": 95.0, "sel": "all"}},
+  "hip_width_shorts": {"cm": 42.0, "tol_pct": 5, "src": "measured", "view": "front", "check": "mesh", "probe": {"op": "span", "axis": "x", "y_cm": 65.0, "sel": "torso_legs"}},
+  "calf_span_both_legs": {"cm": 45.2, "tol_pct": 5, "src": "measured", "view": "front", "check": "mesh", "probe": {"op": "span", "axis": "x", "y_cm": 33.0, "sel": "all"}},
+  "foot_length_side": {"cm": 30.5, "tol_pct": 8, "src": "measured (both feet in the side view)", "view": "side", "check": "mesh", "probe": {"op": "span", "axis": "z", "y_cm": 1.5, "sel": "all"}}
+ }
+}

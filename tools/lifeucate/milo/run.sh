@@ -1,0 +1,21 @@
+#!/bin/bash
+# Milo v5 fix pipeline: SRC = Rig-it rigged Milo v5 (Drive Lifeucate/GLB Files/Milo Rigging/job-20261214T210458Z-df4d72.glb,
+# sha256 c3eb21f1f0fcf39cbe9ce442f23981cf604e20caaec63987053a559e5c534cfb). Needs node, python3 (numpy scipy pillow opencv)
+# and Blender as the bpy module in a Python 3.11 venv:  uv venv -p 3.11 $BPY && VIRTUAL_ENV=$BPY uv pip install bpy==4.5.3 scipy
+set -e
+SRC=$1; OUT=${2:-milo_v5_rigged.glb}; H=$(cd "$(dirname "$0")" && pwd)
+export MILO_WORK=${MILO_WORK:-/tmp/milo}; W=$MILO_WORK; mkdir -p $W/closet; BPY=${BPY:-/tmp/bpyenv}
+SHEET_H=1.28                                         # Milo master profile sheet height in metres
+python3 $H/vcol.py $SRC                              # 0 vertex colours from the texture
+node $H/head_weights.mjs $SRC $W/s1.glb 0.31 0.40    # 1 head and neck weights (PR #757)
+$BPY/bin/python $H/heat_weights.py -- $W/s1.glb $W/heat.npz     # 2 bone-heat weights, bone tails fixed first
+python3 $H/apply_arm_weights.py $W/s1.glb $W/heat.npz $W/s2.glb # 3 use them for arms, shoulders, elbows only
+python3 $H/forelock.py $W/s2.glb $W/s3.glb           # 4 remove the forehead hair clump, inpaint the forehead
+python3 $H/split_parts.py $W/s3.glb $W/s4.glb        # 5 layers: body, hair, top, bottoms
+python3 $H/closet.py $W/s4.glb $W/closet             # 6 closet: bald scalp, bare chest
+S=$(python3 -c "import sys;sys.path.insert(0,'$H');from load import *;g,B,P,*_=load('$W/s4.glb');print($SHEET_H/(P[:,1].max()-P[:,1].min()))")
+DY=$(python3 -c "import sys;sys.path.insert(0,'$H');from load import *;g,B,P,*_=load('$W/s4.glb');print(-$S*P[:,1].min())")
+python3 $H/scale.py $W/s4.glb $OUT $S $DY            # 7 scale the rig root to the sheet height, feet on the ground (y=0)
+for f in hair__bald top__bare; do python3 $H/scale.py $W/closet/$f.glb $W/closet/${f}_scaled.glb $S $DY; done
+python3 $H/measure.py $W/s1.glb $W/s2.glb            # deformation numbers (torso drift, collapsed/stretched triangles)
+sha256sum $OUT

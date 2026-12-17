@@ -4,10 +4,11 @@ import { createHash, randomUUID } from 'node:crypto';
 import { createReadStream } from 'node:fs';
 import { link, mkdir, readFile, readdir, rename, stat, unlink, writeFile, copyFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { stabilizeHead } from './rig-deformation.mjs';
 import { repairSingleSeam } from './mesh-repair.mjs';
 import { runEdit } from './edit-plan.mjs';
 import { EditError, readGLB } from './edit-engine.mjs';
-import { understandEdit, checkEdit, teamOf, READERS, readersAvailable } from './edit-understand.mjs';
+import { understandEdit, understandRigRepair, checkEdit, teamOf, READERS, readersAvailable } from './edit-understand.mjs';
 import { rigModel, isRigRequest, wantsFlip, standUp, isStandRequest } from './rig.mjs'; // "Rig it": skeleton + moves, saved as a new version like any edit
 import { focusOf, fileForBuilder, picturesOf } from './issues.mjs';
 import { FULL_MESSAGE, isFull } from './storage.mjs'; // a screenshot attached to the instruction: what its marks circled
@@ -191,7 +192,66 @@ export function voteOf(r, have) {
   return { ready, of: Math.max(have, all.length), passed: ready >= 2, by: all };
 }
 
+// Private, reviewed recipe. Operators cannot supply bounds, scripts, or a different source.
+const HEAD_PREVIEW = Object.freeze({
+  id: '20261214T210458Z-df4d72', sourceSha256: 'c3eb21f1f0fcf39cbe9ce442f23981cf604e20caaec63987053a559e5c534cfb',
+  version: 1, lowerY: 0.34, upperY: 0.46, bytes: 11550096,
+  outputSha256: '9d7b46ebae87c85b0d00c9507162c45008a09a2c58884b1fa91e9de7da45b8a8',
+  requestId: '43fb8747-0710-4b5a-a9c0-a25c361ebf29'
+});
+const digest = b => createHash('sha256').update(b).digest('hex');
+const headRecipeMatches = m => m?.source === 'generated' && m.id === HEAD_PREVIEW.id &&
+  m.version === HEAD_PREVIEW.version && m.sha256 === HEAD_PREVIEW.sourceSha256;
+
+async function handleHeadPreview(req, res, { json, root }, selected = null) {
+  if (req.method !== 'POST') return json(res, 405, { error: 'Method not allowed.' });
+  const b = selected?.body || await postBody(req, json, res);
+  if (!b) return;
+  if (Object.keys(b).sort().join(',') !== 'modelId,source,sourceSha256' ||
+      !headRecipeMatches({source: b.source, id: b.modelId, sha256: b.sourceSha256, version: 1})) {
+    return json(res, 422, { error: 'This head-stability preview is only available on the checked Milo v1.' });
+  }
+  try {
+    const target = await findModel(root, 'generated', HEAD_PREVIEW.id).catch(e => { if (e.code === 'ENOENT') return null; throw e; });
+    if (!headRecipeMatches(target?.info)) return json(res, 409, { error: 'Milo v1 is no longer the current version. No change was made.' });
+    const id = HEAD_PREVIEW.requestId;
+    const prior = await priorRequest(id);
+    if (prior && (prior.op !== 'diagnostic_head_preview' || !headRecipeMatches(prior.model) ||
+        prior.state !== 'preview_ready' || prior.preview?.sha256 !== HEAD_PREVIEW.outputSha256)) {
+      return json(res, 409, { error: 'This preview has a conflicting record.' });
+    }
+    if (!prior) {
+      const info = await stat(target.file);
+      if (!info.isFile() || info.size !== HEAD_PREVIEW.bytes) return json(res, 409, { error: 'The source file did not match. No change was made.' });
+      const original = await readFile(target.file);
+      const result = stabilizeHead(original, HEAD_PREVIEW);
+      if (!result.changed || result.sha256 !== HEAD_PREVIEW.outputSha256) {
+        return json(res, 422, { error: 'The new preview did not match the checked repair. No change was made.' });
+      }
+      await addPreview(id, result.bytes);
+    }
+    const stored = await readFile(join(DIR, id + '.preview.glb'));
+    if (stored.length !== HEAD_PREVIEW.bytes || digest(stored) !== HEAD_PREVIEW.outputSha256) {
+      return json(res, 409, { error: 'The stored preview did not match the checked repair.' });
+    }
+    const interpretation = selected ? { repairPlanner: selected.by } : {};
+    if (prior) return json(res, 200, { correction: prior, ...interpretation });
+    const instructions = 'Preview head stability during Run';
+    const entry = await addRequest({ id, model: target.info, instructions, chain: instructions, op: 'diagnostic_head_preview',
+      createState: 'isolated', state: 'preview_ready', created: new Date().toISOString(),
+      report: { gatesPassed: false, done: [{step:'Head stability',target:'head and neck',result:'Preview only; original unchanged.'}],
+        notDone:[{reason:'This preview cannot be applied as a version. Full review is still required.'}], checks:[] },
+      preview: { url: '/api/corrections/preview?id=' + id, sha256: HEAD_PREVIEW.outputSha256 } });
+    if (!entry || entry.record.op !== 'diagnostic_head_preview') return json(res, 409, { error: 'This preview has a conflicting record.' });
+    return json(res, entry.fresh ? 201 : 200, { correction: entry.record, ...interpretation });
+  } catch (err) {
+    if (await isFull(err).catch(() => false)) return json(res, 507, { error: FULL_MESSAGE, full: true });
+    return json(res, 503, { error: 'The head preview is unavailable. The original was not changed.' });
+  }
+}
+
 export async function handleCorrections(req, res, url, { json, send, root }) {
+  if (url.pathname === '/api/corrections/head-preview') return handleHeadPreview(req, res, {json, root});
   if (url.pathname === '/api/corrections/preview') {
     if (req.method !== 'GET') return json(res,405,{error:'Method not allowed.'});
     const id=url.searchParams.get('id')||'';
@@ -200,6 +260,7 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
       const item=await priorRequest(id);
       if(item?.state!=='preview_ready') return json(res,404,{error:'Preview not found.'});
       const b=await readFile(join(DIR,id+'.preview.glb'));
+      if (item.op === 'diagnostic_head_preview' && digest(b) !== HEAD_PREVIEW.outputSha256) return json(res, 409, {error:'This preview failed its integrity check.'});
       return send(res,200,b,{'Content-Type':'model/gltf-binary','Cache-Control':'no-store','Content-Length':b.length,'X-Content-Type-Options':'nosniff'});
     } catch(e){return json(res,e.code==='ENOENT'?404:503,{error:'Preview unavailable.'});}
   }
@@ -211,6 +272,7 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
         if (typeof b.id !== 'string' || !UUID.test(b.id)) return json(res, 400, { error: 'Choose an edited copy to accept.' });
         const item = await priorRequest(b.id);
         if (item?.state !== 'preview_ready') return json(res, 404, { error: 'That edited copy no longer exists.' });
+        if (item.op === 'diagnostic_head_preview') return json(res, 422, { error: 'This diagnostic preview cannot be saved as a version.' });
         if (item.report && item.report.gatesPassed === false) return json(res, 422, { error: 'This copy failed a check, so it cannot become a version. Try a smaller change or a different wording.' });
         const sv = await saveVersion(root, item);
         if (sv.error) return json(res, sv.status, { error: sv.error });
@@ -246,14 +308,30 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
     const target = await findModel(root, source, id).catch(err => { if (err.code === 'ENOENT') return null; throw err; });
     if (!target) return json(res, 404, { error: 'Choose a saved model that still exists.' });
     const model=target.info;
-    if (!b) return json(res, 200, { model, corrections: await loadRequests(id, source), versions: await versionsFor(source, id, target.shipped), readers: readersAvailable() });
+    if (!b) return json(res, 200, { model, corrections: await loadRequests(id, source), versions: await versionsFor(source, id, target.shipped), readers: readersAvailable(), ...(headRecipeMatches(model) ? { headStabilityPreview: true } : {}) });
     if (model.sha256 !== b.sourceSha256) return json(res, 409, { error: 'The model version changed. Reload before running an edit.', currentSha256: model.sha256 });
     const instructions = b.instructions.trim(), record={id:b.requestId,model,instructions,...(b.ai&&b.ai!=='auto'?{ai:b.ai}:{}),...(b.baseId?{baseId:b.baseId}:{}),...(b.issueId?{issueId:b.issueId}:{})};
     const prior=await priorRequest(record.id);
     if(prior) return sameRequest(prior,record) ? json(res,200,{correction:prior}) : json(res,409,{error:'That request was already used for another edit.'});
+    // Only prompts with explicit motion and head/face context enter the bounded repair planner.
+    if (headRecipeMatches(model) && !b.baseId && /\b(?:head|face|facial)\b/i.test(instructions) &&
+        /\b(?:run(?:s|ning)?|walk(?:s|ing)?|motion|animation|moving)\b/i.test(instructions) &&
+        !/\b(?:don['’]?t|do not|never|without|leave|keep)\b[^.!?;]{0,45}\b(?:head|face|facial)\b/i.test(instructions)) {
+      if (activeRepair >= MAX_EDITS) return json(res,429,{error:'Other edits are running. Try again in a few seconds.'});
+      activeRepair++;
+      try {
+        const plan = await understandRigRepair(instructions, b.ai || 'auto');
+        if (plan?.action === 'stabilize_head_in_motion') return await handleHeadPreview(req,res,{json,root},{
+          by:plan.by,body:{source,modelId:id,sourceSha256:model.sha256}
+        });
+        if (!plan) return json(res,503,{error:'No internal AI returned a safe repair. You can still use Preview head stability. No rebuild was started.'});
+        return json(res,422,{error:'The internal AI did not find a matching head-motion repair. No rebuild was started.'});
+      } finally { activeRepair--; }
+    }
     let baseFile = target.file, base = null;
     if (b.baseId) {
       base = await priorRequest(b.baseId);
+      if (base?.op === 'diagnostic_head_preview') return json(res, 422, { error: 'Start from the original model, not the diagnostic preview.' });
       if (base?.state !== 'preview_ready' || base.model?.source !== source || base.model?.id !== id || base.model?.sha256 !== model.sha256) return json(res, 409, { error: 'That edited copy belongs to another model version. Start again from the current model.' });
       baseFile = join(DIR, base.id + '.preview.glb');
     }

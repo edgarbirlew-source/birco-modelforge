@@ -125,3 +125,49 @@ async function checkAuthoredOptions(input) {
 }
 
 await checkAuthoredOptions(file('cohen_avatar_v3'));
+
+
+// Regression: the weight-only action must preserve the source file, geometry and every non-head/neck byte.
+{
+  const { createHash } = await import('node:crypto');
+  const { stabilizeHead } = await import('./rig-deformation.mjs');
+  const ys=[-1,-.80,-.7,-.5,-.3,-.2,0,.1,.2,.3,.4,.45,.55,.6,.68,.7,.78,.82,.91,1];
+  const nv=ys.length, payload=Buffer.alloc(nv*32);
+  for(let i=0;i<nv;i++){
+    payload.writeFloatLE(ys[i],i*12+4);
+    payload.set([0,1,2,0],12*nv+i*4);
+    payload.writeFloatLE(.5,16*nv+i*16);
+    payload.writeFloatLE(.25,16*nv+i*16+4);
+    payload.writeFloatLE(.25,16*nv+i*16+8);
+  }
+  const meta={asset:{version:'2.0'},buffers:[{byteLength:payload.length}],
+    nodes:[{name:'neck',children:[1]},{name:'head'},{name:'chest'},{name:'hand.L'},{mesh:0,skin:0}],
+    skins:[{joints:[0,1,2,3]}],
+    meshes:[{primitives:[{attributes:{POSITION:0,JOINTS_0:1,WEIGHTS_0:2}}]}],
+    bufferViews:[{buffer:0,byteOffset:0,byteLength:nv*12},{buffer:0,byteOffset:nv*12,byteLength:nv*4},{buffer:0,byteOffset:nv*16,byteLength:nv*16}],
+    accessors:[{bufferView:0,componentType:5126,type:'VEC3',count:nv},{bufferView:1,componentType:5121,type:'VEC4',count:nv},{bufferView:2,componentType:5126,type:'VEC4',count:nv}]};
+  const json=JSON.stringify(meta), padded=Buffer.from(json.padEnd(Math.ceil(json.length/4)*4));
+  const header=Buffer.alloc(12);
+  header.write('glTF');header.writeUInt32LE(2,4);header.writeUInt32LE(28+padded.length+payload.length,8);
+  const jh=Buffer.alloc(8),bh=Buffer.alloc(8);
+  jh.writeUInt32LE(padded.length);jh.write('JSON',4);bh.writeUInt32LE(payload.length);bh.write('BIN\0',4);
+  const input=Buffer.concat([header,jh,padded,bh,payload]), snapshot=Buffer.from(input);
+  const sourceSha256=createHash('sha256').update(input).digest('hex');
+  const band={lowerY:.40,upperY:.59,sourceSha256};
+  const result=stabilizeHead(input,band), out=result.bytes, bin=28+padded.length;
+  assert.deepEqual(input,snapshot);
+  assert.deepEqual(out.subarray(0,bin+12*nv),input.subarray(0,bin+12*nv));
+  assert.deepEqual(out.subarray(bin+12*nv,bin+12*nv+10*4),input.subarray(bin+12*nv,bin+12*nv+10*4));
+  assert.deepEqual(out.subarray(bin+16*nv,bin+16*nv+10*16),input.subarray(bin+16*nv,bin+16*nv+10*16));
+  assert.equal(out[bin+12*nv+15*4],1); assert.equal(out.readFloatLE(bin+16*nv+15*16),1);
+  for(let i=0;i<nv;i++){let sum=0;for(let k=0;k<4;k++)sum+=out.readFloatLE(bin+16*nv+i*16+k*4);assert.ok(Math.abs(sum-1)<1e-6);}
+  assert.throws(()=>stabilizeHead(input,{...band,sourceSha256:'0'.repeat(64)}),/version changed/);
+  assert.throws(()=>stabilizeHead(input,{...band,lowerY:-.8}),/unverified head region/);
+  const raisedHand=Buffer.from(input), hand=18;
+  raisedHand.set([3,0,0,0],bin+12*nv+4*hand);
+  for(let k=0;k<4;k++) raisedHand.writeFloatLE(k===0?1:0,bin+16*nv+16*hand+4*k);
+  const handSnapshot=Buffer.from(raisedHand);
+  assert.throws(()=>stabilizeHead(raisedHand,{...band,sourceSha256:createHash('sha256').update(raisedHand).digest('hex')}),/unverified head\/neck influence/);
+  assert.deepEqual(raisedHand,handSnapshot);
+  console.log('Verified weight-only head core, bounded transition, unchanged lower body, pinned source, and normalized weights.');
+}

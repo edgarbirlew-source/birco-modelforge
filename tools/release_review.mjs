@@ -40,7 +40,7 @@ export async function picturesFor(entry) {
   // before/after sheets are left out: they show the old version too
   const files = [...new Set([entry.thumb, ...(entry.photos || [])].filter(f => f && !/before_after/.test(f)))].map(f => ({ path: join(MODELS, f), label: basename(f) }));
   const extra = join(ROOT, 'reviews/pictures', entry.id);
-  if (existsSync(extra)) for (const f of (await readdir(extra)).sort()) if (MIME[extname(f).toLowerCase()] && !f.includes('.render.')) files.push({ path: join(extra, f), label: 'extra ' + f });
+  if (existsSync(extra)) for (const f of (await readdir(extra)).sort()) if (MIME[extname(f).toLowerCase()] && !f.includes('.render.') && !f.includes('.ref.')) files.push({ path: join(extra, f), label: 'extra ' + f });
   const pics = [];
   for (const f of files.slice(0, 6)) {
     if (!existsSync(f.path)) continue;
@@ -124,6 +124,19 @@ async function sourceList(id) {
   if (!existsSync(f)) return [];
   return (JSON.parse(await readFile(f, 'utf8')).photos || []).slice(0, 12).map(p => ({ name: String(p.upload || ''), label: String(p.label || '').slice(0, 80) }));
 }
+/* Reference art the owner made himself (a cartoon character sheet, not a photo of a person) may live in the repo: sources.json
+   reference_files [{ file, label }] next to it (*.ref.jpg/png) are sent as the source pictures. */
+async function referenceSources(id) {
+  const dir = join(ROOT, 'reviews/pictures', id), f = join(dir, 'sources.json');
+  if (!existsSync(f)) return [];
+  const out = [];
+  for (const r of (JSON.parse(await readFile(f, 'utf8')).reference_files || []).slice(0, 6)) {
+    const path = join(dir, basename(String(r.file || '')));
+    if (!/\.ref\.(jpe?g|png)$/i.test(path) || !existsSync(path)) continue;
+    out.push({ mime: MIME[extname(path).toLowerCase()], data: (await readFile(path)).toString('base64'), label: 'reference: ' + String(r.label || basename(path)).slice(0, 68) });
+  }
+  return out;
+}
 async function sourceBuild(id) {
   const f = join(ROOT, 'reviews/pictures', id, 'sources.json');
   return existsSync(f) ? JSON.parse(await readFile(f, 'utf8')).build || null : null;
@@ -193,7 +206,8 @@ for (const id of ids) {
   const about = (entry.summary || '') + (existsSync(note) ? '\n\n' + (await readFile(note, 'utf8')).trim() : '');
   const source_uploads = await sourceList(id);
   const source_tag = await sourceTag(id), source_build = await sourceBuild(id);
-  const body = JSON.stringify({ id, title: entry.title, about, pictures: pictures.slice(0, 12), source_uploads, source_tag, source_build, sha256: fromFile ? entry.sha256 : null, target: candidate ? 'library' : 'game' });
+  const sources = await referenceSources(id);
+  const body = JSON.stringify({ id, title: entry.title, about, pictures: pictures.slice(0, 12), sources, source_uploads, source_tag, source_build, sha256: fromFile ? entry.sha256 : null, target: candidate ? 'library' : 'game' });
   const post = token => fetch(APP + '/api/inbox/release-review', { method: 'POST', signal: AbortSignal.timeout(300_000), headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body });
   let r = await post(await freshToken());
   if (shouldRetryAuth(r.status)) r = await post(await freshToken({ force: true }));
