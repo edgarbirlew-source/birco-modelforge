@@ -1,0 +1,40 @@
+{
+ "id": "lifeucate_foodtruck_v1",
+ "made": "2026-12-17",
+ "base_commit": "fcce358 (origin/main)",
+ "method": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/vehicle.py fits the body to the approved drawing (top line from the side view, width at every height from the front and back views, arches cut round the measured wheels) and bakes the drawing's own paint onto it (one 1024 texture).",
+ "source_drawing": {
+  "file": "lifeucate/paint/refs/foodtruck-views.png",
+  "sha256": "560b37bcc530297e3b1c8084e804b89250c16afcd3e693a2a4592e7088e4d4bd",
+  "from": "Grokbot's approved reference sheet (PR #730, lifeucate/refs/foodtruck-views.png); sizes from lifeucate/refs/dims/foodtruck.json"
+ },
+ "builder": {
+  "forge.py": "634c55e1b1da2c2d900d84ed0136f87aa117bf8ed9ea7ee3401ca1e5c53fdd04",
+  "vehicle.py": "70eb1ba121aa55c5f04a8f55704085b291579b5235341c8fa5fed7aac3b4068a"
+ },
+ "output": {
+  "glb": "host/public/models/data/lifeucate_foodtruck_v1.glb",
+  "sha256": "0e85de378418e4a01909af76d7db5004e9d0a9a796ae7a53b25ac5484bff90da",
+  "bytes": 614852,
+  "tris": 8612,
+  "size_m": [
+   3.64,
+   4.53,
+   5.99
+  ],
+  "nodes": [
+   "body",
+   "lamp_front_l",
+   "lamp_front_r",
+   "lamp_rear_l",
+   "lamp_rear_r",
+   "wheel_fl",
+   "wheel_fr",
+   "wheel_rl",
+   "wheel_rr"
+  ]
+ },
+ "notes": "The drawing shows one side only, so the far side wears the mirror image of the drawn side. Wheels are separate nodes turning on their axles (axis X); lamps are separate lit nodes.",
+ "rebuild": "python3 lifeucate/paint/vehicle.py foodtruck <out dir>",
+ "status": "for owner review only; not in library.json"
+}

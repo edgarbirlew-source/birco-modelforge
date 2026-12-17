@@ -408,6 +408,271 @@
    "kind": "building",
    "category": "buildings",
    "use": "preview"
+  },
+  {
+   "id": "lifeucate_foodtruck_v1",
+   "title": "Lifeucate town / Food truck v1, built from the approved food truck drawing",
+   "short": "Food truck v1",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_foodtruck_v1.glb",
+   "sha256": "0e85de378418e4a01909af76d7db5004e9d0a9a796ae7a53b25ac5484bff90da",
+   "thumb": "img/lifeucate_foodtruck_v1.jpg",
+   "photos": [
+    "img/lifeucate_foodtruck_v1.jpg",
+    "img/lifeucate_foodtruck_v1_vs_drawing.jpg",
+    "img/lifeucate_foodtruck_v1_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). The retro food truck: cream and teal body, striped awning over a lit serving window with a wooden counter, chrome roof vent, round headlights, grille and red tail lights. Shape fit to the drawing's measured outline and painted with the drawing's own colours. 8,612 triangles, 0.6 MB, one 1024 texture, phone-friendly. Wheels turn on their own axles and the lamps glow. Second photo puts it beside the drawing at the same size.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/vehicle.py (shape fit to the approved drawing, paint baked from it). Provenance: lifeucate/paint/provenance/lifeucate_foodtruck_v1.json.",
+   "checks": [
+    [
+     "8,612 triangles (vehicle budget 5,000 to 18,000)",
+     true
+    ],
+    [
+     "0.6 MB, one 1024 texture, no Draco or meshopt",
+     true
+    ],
+    [
+     "Front, side and back renders match the approved drawing",
+     true
+    ],
+    [
+     "Y up, +Z forward, 1 unit = 1 m, origin on the ground at the wheelbase centre",
+     true
+    ],
+    [
+     "body, wheel_fl/fr/rl/rr (pivot on the axle) and lamp nodes; paint_body material",
+     true
+    ],
+    [
+     "No brands, words or plates",
+     true
+    ],
+    [
+     "Game copy: none needed; this is town traffic for Lifeucate, not a car-game car",
+     null
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_pickup_v1",
+   "title": "Lifeucate town / Pickup truck v1, built from the approved pickup truck drawing",
+   "short": "Pickup truck v1",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_pickup_v1.glb",
+   "sha256": "feb06bf5ad96279c35a519450f43aac13c5d6db7dd1b3042d4e0b94fec526acd",
+   "thumb": "img/lifeucate_pickup_v1.jpg",
+   "photos": [
+    "img/lifeucate_pickup_v1.jpg",
+    "img/lifeucate_pickup_v1_vs_drawing.jpg",
+    "img/lifeucate_pickup_v1_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). The blue crew-cab pickup: tan lower trim, open cargo bed with walls and tailgate, chrome grille, amber headlights and red tail lights. Shape fit to the drawing's measured outline and painted with the drawing's own colours. 8,400 triangles, 0.5 MB, one 1024 texture, phone-friendly. Wheels turn on their own axles and the lamps glow. Second photo puts it beside the drawing at the same size.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/vehicle.py (shape fit to the approved drawing, paint baked from it). Provenance: lifeucate/paint/provenance/lifeucate_pickup_v1.json.",
+   "checks": [
+    [
+     "8,400 triangles (vehicle budget 5,000 to 18,000)",
+     true
+    ],
+    [
+     "0.5 MB, one 1024 texture, no Draco or meshopt",
+     true
+    ],
+    [
+     "Front, side and back renders match the approved drawing",
+     true
+    ],
+    [
+     "Y up, +Z forward, 1 unit = 1 m, origin on the ground at the wheelbase centre",
+     true
+    ],
+    [
+     "body, wheel_fl/fr/rl/rr (pivot on the axle) and lamp nodes; paint_body material",
+     true
+    ],
+    [
+     "No brands, words or plates",
+     true
+    ],
+    [
+     "Game copy: none needed; this is town traffic for Lifeucate, not a car-game car",
+     null
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_van_v1",
+   "title": "Lifeucate town / Delivery van v1, built from the approved delivery van drawing",
+   "short": "Delivery van v1",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_van_v1.glb",
+   "sha256": "35ecf7d20b027e7842d16233a56bb440b9f2dc92f7d78ceea1b82de8b6e1855b",
+   "thumb": "img/lifeucate_van_v1.jpg",
+   "photos": [
+    "img/lifeucate_van_v1.jpg",
+    "img/lifeucate_van_v1_vs_drawing.jpg",
+    "img/lifeucate_van_v1_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). The yellow and teal van: big windscreen, sliding side door, side windows, round headlights and grille, split rear doors. Shape fit to the drawing's measured outline and painted with the drawing's own colours. 8,352 triangles, 0.5 MB, one 1024 texture, phone-friendly. Wheels turn on their own axles and the lamps glow. Second photo puts it beside the drawing at the same size.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/vehicle.py (shape fit to the approved drawing, paint baked from it). Provenance: lifeucate/paint/provenance/lifeucate_van_v1.json.",
+   "checks": [
+    [
+     "8,352 triangles (vehicle budget 5,000 to 18,000)",
+     true
+    ],
+    [
+     "0.5 MB, one 1024 texture, no Draco or meshopt",
+     true
+    ],
+    [
+     "Front, side and back renders match the approved drawing",
+     true
+    ],
+    [
+     "Y up, +Z forward, 1 unit = 1 m, origin on the ground at the wheelbase centre",
+     true
+    ],
+    [
+     "body, wheel_fl/fr/rl/rr (pivot on the axle) and lamp nodes; paint_body material",
+     true
+    ],
+    [
+     "No brands, words or plates",
+     true
+    ],
+    [
+     "Game copy: none needed; this is town traffic for Lifeucate, not a car-game car",
+     null
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_bus_v1",
+   "title": "Lifeucate town / Town bus v1, built from the approved town bus drawing",
+   "short": "Town bus v1",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_bus_v1.glb",
+   "sha256": "370ea3291a3b24c3e4b7e571912985ce23b23c2c3bb25f3269351fcdb1f9021f",
+   "thumb": "img/lifeucate_bus_v1.jpg",
+   "photos": [
+    "img/lifeucate_bus_v1.jpg",
+    "img/lifeucate_bus_v1_vs_drawing.jpg",
+    "img/lifeucate_bus_v1_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). The yellow minibus with the cream stripe: blank destination board, five side windows, entry door, round headlights, big rear window. Shape fit to the drawing's measured outline and painted with the drawing's own colours. 8,352 triangles, 0.6 MB, one 1024 texture, phone-friendly. Wheels turn on their own axles and the lamps glow. Second photo puts it beside the drawing at the same size.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/vehicle.py (shape fit to the approved drawing, paint baked from it). Provenance: lifeucate/paint/provenance/lifeucate_bus_v1.json.",
+   "checks": [
+    [
+     "8,352 triangles (vehicle budget 5,000 to 18,000)",
+     true
+    ],
+    [
+     "0.6 MB, one 1024 texture, no Draco or meshopt",
+     true
+    ],
+    [
+     "Front, side and back renders match the approved drawing",
+     true
+    ],
+    [
+     "Y up, +Z forward, 1 unit = 1 m, origin on the ground at the wheelbase centre",
+     true
+    ],
+    [
+     "body, wheel_fl/fr/rl/rr (pivot on the axle) and lamp nodes; paint_body material",
+     true
+    ],
+    [
+     "No brands, words or plates",
+     true
+    ],
+    [
+     "Game copy: none needed; this is town traffic for Lifeucate, not a car-game car",
+     null
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "preview"
+  },
+  {
+   "id": "lifeucate_hatchback_v1",
+   "title": "Lifeucate town / Hatchback v1, built from the approved hatchback drawing",
+   "short": "Hatchback v1",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_hatchback_v1.glb",
+   "sha256": "0d69d033dd7a017b43140885253f98dfe918502f9a80223eb20d3c02a8a6dfd2",
+   "thumb": "img/lifeucate_hatchback_v1.jpg",
+   "photos": [
+    "img/lifeucate_hatchback_v1.jpg",
+    "img/lifeucate_hatchback_v1_vs_drawing.jpg",
+    "img/lifeucate_hatchback_v1_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). The small orange hatchback with the cream lower trim: round headlights, four doors, rear hatch and tail lights. Shape fit to the drawing's measured outline and painted with the drawing's own colours. 8,352 triangles, 0.6 MB, one 1024 texture, phone-friendly. Wheels turn on their own axles and the lamps glow. Second photo puts it beside the drawing at the same size.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/vehicle.py (shape fit to the approved drawing, paint baked from it). Provenance: lifeucate/paint/provenance/lifeucate_hatchback_v1.json.",
+   "checks": [
+    [
+     "8,352 triangles (vehicle budget 5,000 to 18,000)",
+     true
+    ],
+    [
+     "0.6 MB, one 1024 texture, no Draco or meshopt",
+     true
+    ],
+    [
+     "Front, side and back renders match the approved drawing",
+     true
+    ],
+    [
+     "Y up, +Z forward, 1 unit = 1 m, origin on the ground at the wheelbase centre",
+     true
+    ],
+    [
+     "body, wheel_fl/fr/rl/rr (pivot on the axle) and lamp nodes; paint_body material",
+     true
+    ],
+    [
+     "No brands, words or plates",
+     true
+    ],
+    [
+     "Game copy: none needed; this is town traffic for Lifeucate, not a car-game car",
+     null
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "preview"
   }
  ]
 }
