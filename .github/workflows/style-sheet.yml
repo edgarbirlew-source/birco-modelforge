@@ -1,0 +1,51 @@
+# Style sheets (Edgar 2026-12-17: Lifeucate's bank, Town Hall and supply store are drawn in the town's style and sent to him
+# for approval before modelling). Sends each sheet in a jobs file, with the approved sheets it names as style examples, to the
+# app, which holds the Gemini and OpenAI keys, and saves the drawings on the style-sheets branch: sheets/<run>/<name>.png +
+# summary.md. Signs in with its GitHub Actions identity token, so no secret is stored in GitHub. About $0.04 to $0.07 a sheet.
+name: style-sheet
+on:
+  workflow_dispatch:
+    inputs:
+      jobs: { description: 'jobs file in this repo (e.g. lifeucate/paint/drawings/buildings.json)', required: true }
+      only: { description: 'comma-separated sheet names to draw (blank = all)', default: '' }
+      tag: { description: 'short name for this run (folder on the style-sheets branch)', default: '' }
+permissions:
+  contents: write
+  id-token: write
+concurrency:
+  group: style-sheet
+  cancel-in-progress: false
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - name: Draw
+        env:
+          JOBS: ${{ inputs.jobs }}
+          ONLY: ${{ inputs.only }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set +e
+          T=$(date -u +%Y%m%dT%H%M%SZ); [ -n "$TAG" ] && T="$T-$(printf %s "$TAG" | tr -c 'A-Za-z0-9_-' '-' | cut -c1-40)"
+          echo "T=$T" >> "$GITHUB_ENV"
+          cd main && node tools/style-sheet/draw.mjs "../out/$T" "$JOBS" $(echo "$ONLY" | tr ',' ' '); code=$?; cd ..
+          [ -f "out/$T/summary.md" ] && sed '/^!\[/d' "out/$T/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          echo "code=$code" >> "$GITHUB_ENV"
+      - name: Save on the style-sheets branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -d "out/$T" ] || exit 0
+          mkdir ss && cd ss && git init -q && git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git config user.name "modelforge-style-sheet"; git config user.email "modelforge-style-sheet@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin style-sheets >/dev/null; then git fetch -q --depth 5 origin style-sheets && git checkout -q -b style-sheets FETCH_HEAD
+          else git checkout -q --orphan style-sheets && printf '# Style sheets\n\nDrawings in the style of approved sheets, for owner approval before modelling, one folder per run under sheets/, written by .github/workflows/style-sheet.yml.\n' > README.md && git add README.md && git commit -qm "Start style-sheets branch"; fi
+          mkdir -p sheets && cp -r "../out/$T" sheets/ && git add sheets && git commit -qm "Style sheets $T" && git push -q origin HEAD:style-sheets
+      - name: Result
+        run: exit ${code:-1}

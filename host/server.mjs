@@ -17,6 +17,7 @@ import { handleTouchup } from './touchup.mjs';
 import { handleSay } from './say.mjs';
 import { handleBuilds } from './builds.mjs'; // Uploads screen: type what to make, ModelForge starts the build itself
 import { handleSounds } from './sounds.mjs'; // car engine sounds made from the owner's videos
+import { handleStyleSheet } from './style-sheet.mjs'; // four-view drawings in an approved sheet's style, for the owner to approve before modelling
 import { handleSoundListen } from './sound-listen.mjs'; // Gemini listens to an engine clip and marks loops, blips and crackle
 import { handleAudiocom } from './audiocom.mjs'; // the owner's audio.com library, for the Sounds page
 import { handleModelCandidates } from './model-candidates.mjs';
@@ -219,6 +220,10 @@ const HTTP_SERVER = http.createServer(async (req, res) => {
   if (path === '/api/inbox/sound-listen') { // sound-listen workflow (GitHub Actions identity): Gemini listens to an engine clip
     try { return await handleSoundListen(req, res, url, { json }); }
     catch (e) { console.error('sound listen route:', e.message); if (!res.headersSent) return json(res, 500, { error: 'Something went wrong.' }); return; }
+  }
+  if (path === '/api/inbox/style-sheet') { // style-sheet workflow (GitHub Actions identity): a new subject drawn like approved sheets
+    try { return await handleStyleSheet(req, res, url, { json }); }
+    catch (e) { console.error('style sheet route:', e.message); if (!res.headersSent) return json(res, 500, { error: 'Something went wrong.' }); return; }
   }
   if (path === '/api/inbox/release-review') { // release-review workflow (GitHub Actions identity): three AI reviews of a model
     try { return await handleReleaseReview(req, res, url, { json, send, buildEdit: id => versionFileFor(ROOT, 'generated', id), readUpload: name => { const f = stored(name); return f ? readFile(f) : Promise.reject(new Error('bad name')); }, listUploads }); }
