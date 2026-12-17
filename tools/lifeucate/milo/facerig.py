@@ -127,7 +127,7 @@ def subdivide(P, Nn, UV, Jt, Wt, T, region):
 
 def boxes(P):
     r = np.zeros(len(P), bool)
-    for e in eyes.values(): r |= (np.abs(P[:, 0] - e[0]) < 0.045 * S) & (np.abs(P[:, 1] - e[1]) < 0.045 * S) & (P[:, 2] > e[2] - 0.05 * S)
+    for e in eyes.values(): r |= (np.abs(P[:, 0] - e[0]) < 0.058 * S) & (np.abs(P[:, 1] - e[1]) < 0.045 * S) & (P[:, 2] > e[2] - 0.05 * S)
     r |= (np.abs(P[:, 0]) < mw + 0.015 * S) & (P[:, 1] > mouth[1] - 0.03 * S) & (P[:, 1] < mouth_y(mw) + 0.012 * S) & (P[:, 2] > mouth[2] - 0.05 * S)
     return r
 n0 = len(P)
@@ -167,7 +167,7 @@ for side, s in (('L', 1), ('R', -1)):
     e = eyes[side]
     box = front & (np.abs(x - e[0]) < 0.045 * S) & (np.abs(y - e[1]) < 0.04 * S)
     seeds = P[box & (mn > 185) & (mx - mn < 45)]
-    patch = component(box & ~skinc, seeds)
+    patch = component(box & ~skinc, seeds); info.setdefault('patch', {})[side] = patch
     q = P[patch]; cx, cy = (q[:, 0].min() + q[:, 0].max()) / 2, (q[:, 1].min() + q[:, 1].max()) / 2
     a, b = (q[:, 0].max() - q[:, 0].min()) / 2 * 1.04, (q[:, 1].max() - q[:, 1].min()) / 2 * 1.06
     zs = surf(front & (np.abs(x - cx) < 2.2 * a) & (np.abs(y - cy) < 3 * b))
@@ -176,10 +176,10 @@ for side, s in (('L', 1), ('R', -1)):
     u = (x - cx) / a; vv = (y - cy) / b; rho2 = u * u + vv * vv
     inside = (rho2 < 1) & front & (z > cz - 0.03 * S)
     # look: the iris slides; zero at the lash line
-    rho = np.sqrt(rho2); rc = 0.5   # the iris (inner half) slides as a rigid disc; only the white towards the rim stretches
+    rho = np.sqrt(rho2); rc = 0.6   # the iris (inner half) slides as a rigid disc; only the white towards the rim stretches
     f = np.where(inside, np.where(rho < rc, 1.0, np.clip((1 - rho) / (1 - rc), 0, 1) ** 1.3), 0)
     out = 1 if side == 'L' else -1   # 'out' is toward the character's own side
-    for nm, dx, dy in (('eyeLookOut', 0.3 * a * out, 0), ('eyeLookIn', -0.3 * a * out, 0), ('eyeLookUp', 0, 0.24 * b), ('eyeLookDown', 0, -0.24 * b)):
+    for nm, dx, dy in (('eyeLookOut', 0.22 * a * out, 0), ('eyeLookIn', -0.22 * a * out, 0), ('eyeLookUp', 0, 0.17 * b), ('eyeLookDown', 0, -0.17 * b)):
         d = delta(nm + ('Left' if side == 'L' else 'Right'))
         d[:, 0] = np.where(inside, dx * f, d[:, 0]); d[:, 1] = np.where(inside, dy * f, d[:, 1]); d[:, 2] = np.where(inside, tdz(dx * f, dy * f), d[:, 2])
     # blink: each column of the opening; interior and upper lashes compress onto the lower lid, the skin above follows down
@@ -224,7 +224,7 @@ for side, s in (('Left', 1), ('Right', -1)):
     if not br.any(): continue
     q = P[br]; bx0, bx1 = q[:, 0].min(), q[:, 0].max(); byc = q[:, 1].mean()
     tree = cKDTree(q); dd = tree.query(P, distance_upper_bound=0.02 * S)[0]
-    w = np.where(front & np.isfinite(dd) & (br | ~dark) & (y < q[:, 1].max() + 0.012 * S), np.clip(1 - dd / (0.02 * S), 0, 1) ** 1.5, 0)
+    w = np.where(front & np.isfinite(dd) & (y < q[:, 1].max() + 0.006 * S), np.clip(1 - dd / (0.02 * S), 0, 1) ** 1.5, 0)
     t = np.clip((x - bx0) / max(bx1 - bx0, 1e-6), 0, 1); inner = (1 - t) if s > 0 else t   # 1 at the nose end
     up = 0.016 * S
     delta('browInnerUp')[:, 1] += up * w * inner ** 1.5
@@ -242,8 +242,10 @@ lash_rgb = np.array([0.22, 0.12, 0.08])
 LP, LN, LC, LT, LTG = [], [], [], [], {}
 for side in ('L', 'R'):
     E = info['eyes'][side]; cx, cy, cz = E['c']; a, b = E['a'], E['b']; zs = info['zs'][side]; base = len(LP) and sum(len(q) for q in LP)
-    u = np.linspace(-0.97, 0.97, NU); t = np.linspace(0, 1, NT); U_, T_ = np.meshgrid(u, t); U_, T_ = U_.ravel(), T_.ravel()
-    hw = np.sqrt(np.clip(1 - U_ ** 2, 0, 1)); X = cx + 1.06 * a * U_; ytop = cy + 1.1 * b * hw; ybot = cy - 1.04 * b * hw
+    u = np.sin(np.linspace(-1.47, 1.47, NU)); t = np.linspace(0, 1, NT)   # denser towards the pointed ends
+    U_, T_ = np.meshgrid(u, t); U_, T_ = U_.ravel(), T_.ravel()
+    LS, LX = 1.15, 1.25   # the lid reaches past the eye opening, so its edge lies on (and just under) the skin round the eye
+    hw = np.sqrt(np.clip(1 - U_ ** 2, 0, 1)); X = cx + 1.06 * LX * a * U_; ytop = cy + 1.1 * LS * b * hw; ybot = cy - 1.04 * LS * b * hw
     Yc = ytop + (ybot - ytop) * T_
     near = front & (np.abs(x - cx) < 1.6 * a) & (np.abs(y - cy) < 1.8 * b); ktree = cKDTree(P[near][:, :2]); kz = P[near][:, 2]
     def zsurf(xx, yy, r=0.004 * S):
@@ -259,24 +261,44 @@ for side in ('L', 'R'):
     lift = 0.0012 * S
     # the closed lid spans the eye opening from rim to rim (the eye's own bulge is pushed back under it by the body's blink
     # shape, below), domed a little like an eyelid over an eyeball
-    zt = zsurf(cx + 1.06 * a * u, cy + 1.1 * b * np.sqrt(np.clip(1 - u ** 2, 0, 1)), 0.003 * S)
-    zb = zsurf(cx + 1.06 * a * u, cy - 1.04 * b * np.sqrt(np.clip(1 - u ** 2, 0, 1)), 0.003 * S)
-    for _ in range(4): zt[1:-1] = 0.5 * zt[1:-1] + 0.25 * (zt[:-2] + zt[2:]); zb[1:-1] = 0.5 * zb[1:-1] + 0.25 * (zb[:-2] + zb[2:])
+    def zlow(xx, yy, r=0.002 * S):
+        out = np.full(len(xx), cz)
+        for i, nb in enumerate(ktree.query_ball_point(np.c_[xx, yy], r)):
+            if nb: out[i] = kz[nb].min()
+        return out
+    # the lid is a smooth dome over the plane through the skin just outside the eye opening: its edge passes under the skin
+    # round the eye (no outline), its middle stands a little proud; the painted eye is pushed back behind that plane
+    hu = np.sqrt(np.clip(1 - u ** 2, 0, 1))
+    zt = zlow(cx + 1.06 * LX * a * u, cy + 1.1 * LS * b * hu); zb = zlow(cx + 1.06 * LX * a * u, cy - 1.04 * LS * b * hu)
+    for _ in range(25): zt[1:-1] = 0.5 * zt[1:-1] + 0.25 * (zt[:-2] + zt[2:]); zb[1:-1] = 0.5 * zb[1:-1] + 0.25 * (zb[:-2] + zb[2:])
     ZT, ZB = np.tile(zt, NT), np.tile(zb, NT)
-    Zc = ZT + (ZB - ZT) * T_ + lift + 0.16 * b * hw * np.sin(np.pi * np.sqrt(T_)) ** 0.8
-    Zr = np.tile(Zc[:NU], NT) - 0.002 * S * T_   # folded up under the lash line: the rows stack inward, behind the face surface
-    # body: inside the opening, push the painted eye back under the rim plane as the lid comes down
-    m_in = front & (((x - cx) / (1.06 * a)) ** 2 + ((y - cy) / (1.07 * b)) ** 2 < 1) & (z > cz - 0.03 * S)
-    uu_ = np.clip((x - cx) / (1.06 * a), -1, 1); hh = np.sqrt(np.clip(1 - uu_ ** 2, 1e-6, 1))
-    tq = np.clip((cy + 1.1 * b * hh - y) / (2.14 * b * hh), 0, 1)
-    rim = np.interp(uu_, u, zt) + (np.interp(uu_, u, zb) - np.interp(uu_, u, zt)) * tq
-    db = delta('eyeBlink' + ('Left' if side == 'L' else 'Right')); db[:, 2] = np.where(m_in, np.minimum(0, rim - 0.0008 * S - z), db[:, 2])
+    plane = ZT + (ZB - ZT) * T_
+    e = np.clip(np.minimum.reduce([(hw - 0.2) / 0.45, T_ / 0.15, (1 - T_) / 0.1]), 0, 1); e = e * e * (3 - 2 * e)   # 0 on the lid's edge
+    Zc = plane - 0.0015 * S + e * (0.0025 * S + 0.12 * b * np.sin(np.pi * T_) ** 0.7)
+    Zr = np.tile(Zc[:NU], NT) - 0.001 * S - 0.003 * S * T_   # folded up under the lash line: the rows stack inward, behind the face surface
+    rl = ((x - cx) / (1.06 * LX * a)) ** 2 + ((y - cy) / (1.07 * LS * b)) ** 2
+    ro = ((x - cx) / (1.06 * a)) ** 2 + ((y - cy) / (1.07 * b)) ** 2
+    # full push inside the opening, fading out towards the lid's edge (the lash wings go back too; no cliff)
+    wpush = np.where((Nn[:, 2] > 0.1) & (headw > 0.3) & (z > cz - 0.03 * S), np.minimum(np.clip((1.12 - ro) / 0.12, 0, 1), np.clip((0.8 - rl) / 0.3, 0, 1)), 0)
+    m_in = wpush > 0
+    uu_ = np.clip((x - cx) / (1.06 * LX * a), -0.999, 0.999); hh = np.sqrt(np.clip(1 - uu_ ** 2, 1e-6, 1))
+    tq = np.clip((cy + 1.1 * LS * b * hh - y) / (2.14 * LS * b * hh), 0, 1)
+    pl = np.interp(uu_, u, zt) + (np.interp(uu_, u, zb) - np.interp(uu_, u, zt)) * tq
+    db = delta('eyeBlink' + ('Left' if side == 'L' else 'Right')); db[:, 2] = np.where(m_in, wpush * np.minimum(0, pl - 0.003 * S - z), db[:, 2])
     delta('eyeSquint' + ('Left' if side == 'L' else 'Right'))[:, 2] = db[:, 2] * 0.35
     closed = np.c_[X, Yc, Zc]; rest = np.c_[X, ytop, Zr]
     # normals of the closed lid from the grid
     G = closed.reshape(NT, NU, 3); du = np.gradient(G, axis=1); dt = np.gradient(G, axis=0); nn = np.cross(dt, du).reshape(-1, 3)
     nn[nn[:, 2] < 0] *= -1; nn /= np.maximum(np.linalg.norm(nn, axis=1, keepdims=True), 1e-12); nn[~np.isfinite(nn).all(1)] = [0, 0, 1]
-    col = np.where((T_ > 0.92)[:, None], lash_rgb, np.where((T_ > 0.86)[:, None], 0.4 * lash_rgb + 0.6 * skin_rgb, skin_rgb)) ** 2.2   # glTF vertex colours are linear
+    # colour: the painted skin round the eye (nearest skin points), a soft crease near the top, the lash line where the lid meets
+    # the lower lid
+    sk = front & skinc & (np.abs(x - cx) < 1.8 * a) & (np.abs(y - cy) < 2.0 * b); st = cKDTree(P[sk][:, :2])
+    _, nb = st.query(np.c_[X, Yc], k=40); base = 0.5 * C[sk][nb].mean(1) / 255 + 0.5 * skin_rgb
+    t_open = (ytop - (cy - 1.04 * b * hw)) / np.maximum(ytop - ybot, 1e-9)   # where the eye opening's bottom falls on the lid
+    lash = np.clip(1 - np.abs(T_ - (t_open - 0.03)) / 0.035, 0, 1) * (hw > 0.15)
+    crease = 0.1 * np.clip(1 - np.abs(T_ - 0.3) / 0.08, 0, 1) * hw
+    col = (base * (1 - crease)[:, None]) * (1 - lash)[:, None] + lash_rgb * lash[:, None]
+    col = np.clip(col, 0, 1) ** 2.2   # glTF vertex colours are linear
     q = np.arange(NT * NU).reshape(NT, NU); f = []
     for i in range(NT - 1):
         for j in range(NU - 1):

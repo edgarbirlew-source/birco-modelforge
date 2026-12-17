@@ -1,14 +1,14 @@
 # Limit the twist of arm bones in every clip: each rotation key relative to the rest pose is split into swing (where the
 # bone points) and twist (spin around the bone's own axis); the twist is clamped to +-MAX degrees. Linear-blend skinning
 # wrings the shoulder and elbow into a "candy wrapper" when an arm bone spins far around itself (Cheer had 91 degrees).
-# Upper arms also have their swing (how far the arm lifts from the rest pose, arms down) capped at SWING degrees: lifting a
-# skinned arm from hanging down to straight up (Cheer, 160) stretches the armpit into a web; 135 still reads as arms up.
+# Upper arms also have their swing (how far the arm lifts from the rest pose, arms down) capped at SWING degrees (default 120): lifting a
+# skinned arm from hanging down to straight up (Cheer, 160) stretches the armpit into a web; 120 still reads as arms up (a wide V).
 # usage: clip_twist.py IN.glb OUT.glb [MAX_DEG=20] [bone substrings, default upperarm,forearm] [SWING=135]
 import sys,os,json,struct;import numpy as np
 from scipy.spatial.transform import Rotation as R
 src,dst=sys.argv[1:3]; MAX=float(sys.argv[3]) if len(sys.argv)>3 else 20.0
 KEYS=(sys.argv[4] if len(sys.argv)>4 and sys.argv[4] else 'upperarm,forearm').split(',')
-SWING=float(sys.argv[5]) if len(sys.argv)>5 else 135.0
+SWING=float(sys.argv[5]) if len(sys.argv)>5 else 120.0
 b=bytearray(open(src,'rb').read()); n=struct.unpack_from('<I',b,12)[0]; g=json.loads(b[20:20+n]); base=28+n
 def view(ai):
     a=g['accessors'][ai]; v=g['bufferViews'][a['bufferView']]; k={'VEC4':4,'VEC3':3,'SCALAR':1}[a['type']]
