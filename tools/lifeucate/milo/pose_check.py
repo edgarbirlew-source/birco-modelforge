@@ -115,11 +115,11 @@ frig = N[body].get('extras', {}).get('faceRig', {})
 need = ['jawOpen', 'mouthSmileLeft', 'browInnerUp'] + ([] if frig.get('lookNodes') else ['eyeLookUpLeft'])   # real eyeballs look by turning
 check('face controls', all(k in tn for k in need) and len(prb.get('targets', [])) == len(tn), f'{len(tn)} face shapes' + ('' if all(k in tn for k in need) else f', missing {[k for k in need if k not in tn]}'))
 if frig.get('lookNodes'):
-    # real eyes (eyeballs.py): eyeball and lid nodes under a socket on the head bone; blink closes the lid past the opening
+    # real eyes (eyeballs.py): eyeball and lid nodes under a socket on the head bone; blink closes the lid across the opening (bigger balls need fewer degrees)
     socks = [idx.get('eyeSocket.L'), idx.get('eyeSocket.R')]
     ok = None not in socks and all(par.get(s_) == idx.get('head') for s_ in socks) and all(par.get(idx.get(n_)) in socks for n_ in frig['lookNodes'])
     ctl = frig.get('nodeControls', {}); bl = [c['deg'] for k in ('eyeBlinkLeft', 'eyeBlinkRight') for c in ctl.get(k, []) if c['node'].startswith('lidUpper')]
-    ok = ok and (len(bl) == 0 or (len(bl) == 2 and min(bl) > 40)) and all(idx.get(c['node']) is not None for v in ctl.values() for c in v)
+    ok = ok and (len(bl) == 0 or (len(bl) == 2 and min(bl) > 20)) and all(idx.get(c['node']) is not None for v in ctl.values() for c in v)
     check('real eyes', ok, f'eyeballs {frig["lookNodes"]}, ' + (f'blink turns the upper lids {bl} degrees' if bl else 'no blink (EYE_BLINK=1 adds it)'))
 # forehead: hair layer vertices hanging in front of the forehead below the top of the brows
 hair = next((i for i, nd in meshes if nd.get('name', '').startswith('hair')), None)
