@@ -1,0 +1,64 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>loading</title>
+<style>html,body{margin:0;background:#e9e5e1}canvas{display:block}</style>
+<!-- Renders a GLB in the four approved views (front, three-quarter, side, back) at the same
+     pixel scale as the approved 1280x720 sheet, so the two can be compared uncropped.
+     Query: ?glb=<url>&views=<url of view json> -->
+<script type="importmap">{"imports":{"three":"./three/three.module.min.js","three/addons/":"./three/three-addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/GLTFLoader.js';
+const q = new URLSearchParams(location.search);
+const cfg = await (await fetch(q.get('views'))).json();
+const W = 1280, H = 720;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setPixelRatio(1); r.setSize(W, H); r.setClearColor(0xe9e5e1, 1);
+r.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(r.domElement);
+const scene = new THREE.Scene();
+scene.add(new THREE.HemisphereLight(0xffffff, 0xb8ab98, 1.9));
+const sun = new THREE.DirectionalLight(0xfff4e6, 1.1); sun.position.set(-4, 8, 10); scene.add(sun);
+const gltf = await new GLTFLoader().loadAsync(q.get('glb'));
+scene.add(gltf.scene);
+r.autoClear = false; r.clear();
+if (q.get('mode') === 'hero') {
+  // street-level look: perspective camera from the front-right corner, as a kid walking past would see it
+  const box = new THREE.Box3().setFromObject(gltf.scene); const c = box.getCenter(new THREE.Vector3()); const s = box.getSize(new THREE.Vector3());
+  const h = cfg.hero || {};
+  const cam = new THREE.PerspectiveCamera(h.fov || 45, W / H, 0.1, 500);
+  const dist = Math.max(s.x, s.y, s.z) * (h.dist || 1.6);
+  const a = (+(q.get('az') ?? h.azimuth ?? 35)) * Math.PI / 180, e = (h.elevation ?? 12) * Math.PI / 180;
+  cam.position.set(c.x + Math.sin(a) * Math.cos(e) * dist, c.y + Math.sin(e) * dist, c.z + Math.cos(a) * Math.cos(e) * dist);
+  cam.lookAt(c); r.render(scene, cam); document.title = 'done';
+} else {
+const dirs = { x: [0, 0, 1], '-x': [0, 0, -1], '-z': [1, 0, 0], z: [-1, 0, 0] };
+for (const p of cfg.panels) {
+  // world -> sheet pixel: u = u0 + (h - w0) * su ; v = v0 - (y - y0) * sv
+  const left = p.w0 + (0 - p.u0) / p.su, right = p.w0 + (W - p.u0) / p.su;
+  const top = p.y0 + p.v0 / p.sv, bottom = p.y0 - (H - p.v0) / p.sv;
+  const cam = new THREE.OrthographicCamera(left, right, top, bottom, 0.1, 200);
+  let d = dirs[p.axis];
+  if (p.azimuth !== undefined) {
+    const a = p.azimuth * Math.PI / 180, e = (p.elevation || 0) * Math.PI / 180;
+    d = [Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)];
+  }
+  cam.position.set(d[0] * 60, d[1] * 60, d[2] * 60);
+  cam.up.set(0, 1, 0);
+  cam.lookAt(0, 0, 0);
+  if (p.azimuth !== undefined) {
+    // centre the model's middle on the panel's centre pixel
+    const box = new THREE.Box3().setFromObject(gltf.scene); const c = box.getCenter(new THREE.Vector3());
+    const ext = (right - left) / 2, ey = (top - bottom) / 2;
+    cam.left = -(p.cx) / p.su; cam.right = (W - p.cx) / p.su; cam.top = p.cy / p.sv; cam.bottom = -(H - p.cy) / p.sv;
+    cam.position.set(c.x + d[0] * 60, c.y + d[1] * 60, c.z + d[2] * 60); cam.lookAt(c);
+  }
+  cam.updateProjectionMatrix();
+  r.setScissorTest(true);
+  r.setScissor(p.col[0], 0, p.col[1] - p.col[0], H);
+  r.setViewport(0, 0, W, H);
+  r.render(scene, cam);
+}
+document.title = 'done';
+}
+</script>

@@ -318,6 +318,51 @@
      "Sit"
     ]
    }
+  },
+  {
+   "id": "lifeucate_bakery_v1",
+   "title": "Lifeucate town / Bakery v1, built from the approved bakery drawing",
+   "short": "Bakery v1",
+   "date": "2026-12-17",
+   "glb": "data/lifeucate_bakery_v1.glb",
+   "sha256": "ecc7af040f94aa92c922ea40d47d1a9441b83d090ca9e7460bf764a5a3e0598d",
+   "thumb": "img/lifeucate_bakery_v1.jpg",
+   "photos": [
+    "img/lifeucate_bakery_v1.jpg",
+    "img/lifeucate_bakery_v1_vs_drawing.jpg",
+    "img/lifeucate_bakery_v1_back.jpg"
+   ],
+   "summary": "For Edgar's review (not approved). The corner bakery from Grokbot's approved drawing: brick and tan walls, striped awnings with side flaps, cupcake sign, lit shop windows with pastries, wood door, planters, flower boxes and the A-frame chalkboard. Shape fit to the drawing's measured outline and painted with the drawing's own colours, so it matches the picture instead of the blocky look. 9,928 triangles, 1.4 MB, one 2048 texture, phone-friendly. Second photo puts it beside the drawing at the same size.",
+   "source": "ModelForge owned code, CPU only, no paid tools, no Blender: lifeucate/paint/bakery.py (shape fit to the approved drawing, paint baked from it). Provenance: lifeucate/paint/provenance/lifeucate_bakery_v1.json.",
+   "checks": [
+    [
+     "9,928 triangles (shop budget 7,000 to 10,000)",
+     true
+    ],
+    [
+     "1.4 MB (budget 2.0 MB), one 2048 texture, no Draco or meshopt",
+     true
+    ],
+    [
+     "Front, side and back renders match the approved drawing",
+     true
+    ],
+    [
+     "Y up, 1 unit = 1 m, origin at the front-centre on the ground",
+     true
+    ],
+    [
+     "No brands, signs with words or plates",
+     true
+    ],
+    [
+     "Owner look check",
+     null
+    ]
+   ],
+   "kind": "building",
+   "category": "buildings",
+   "use": "preview"
   }
  ]
 }
