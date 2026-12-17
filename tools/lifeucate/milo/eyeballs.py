@@ -375,7 +375,7 @@ def sphere(nu=28, nv=14, th0=0.0, th1=np.pi):
             f.append([a1, b0, b1])
     return Pp, uv, np.array(f)
 
-def lid_shell(radius, up, psi_max, span, lash_rgb, skin_rgb, crease_el=30, nu=22, nv=13, lash_w=3.0):
+def lid_shell(radius, up, psi_max, span, lash_rgb, skin_rgb, crease_el=30, nu=22, nv=13, lash_w=3.0, dome=0.0, dome_span=0.0):
     """eyelid in eyeball space: edge on the horizontal great circle (elevation 0), running up (up=1) or down (-1) for span
     degrees, across +-psi_max degrees; rotating the node about x moves the edge. Vertex colours: dark lash line at the edge,
     skin, a soft crease and a little shade towards the top (upper lid)."""
@@ -396,6 +396,7 @@ def lid_shell(radius, up, psi_max, span, lash_rgb, skin_rgb, crease_el=30, nu=22
         pink = np.clip(1 - (e - lash_w) / 10, 0, 1) * 0.06                                # a little warmer next to the lashes
     else:
         lw = 0.45 * np.clip(1 - e / 2.0, 0, 1); shade = np.ones_like(e) - 0.05 * np.clip(e / 20, 0, 1); pink = np.zeros_like(e)
+    shade = shade * float(os.environ.get('EYE_LID_TONE', '0.93'))   # the lid caught more light than the face round it and read as a pale disc
     col = sk[None] * shade[:, None] * (1 - pink[:, None]) + np.array([0.85, 0.45, 0.4])[None] * pink[:, None]
     col = col * (1 - lw)[:, None] + la[None] * lw[:, None]
     qd = np.arange(nv * nu).reshape(nv, nu); f = []
@@ -403,7 +404,15 @@ def lid_shell(radius, up, psi_max, span, lash_rgb, skin_rgb, crease_el=30, nu=22
         for j in range(nu - 1):
             a0, a1, b0, b1 = qd[i, j], qd[i, j + 1], qd[i + 1, j], qd[i + 1, j + 1]
             f += [[a0, a1, b0], [a1, b1, b0]] if up > 0 else [[a0, b0, a1], [a1, b0, b1]]
+    if up > 0 and dome > 0:
+        # a rounded lid, not a flat disc sunk in the socket (review r1): the part that covers the opening when shut bulges out a
+        # little, most in the middle, nothing at the lash edge, the sides or past the shut span (that part tucks under the brow)
+        tt = np.clip(e / max(dome_span, 1), 0, 1); bump = np.sin(np.pi * tt) * np.clip(1 - (np.abs(np.degrees(PS.ravel())) / float(os.environ.get('EYE_DOME_PSI', '40'))) ** 2, 0, 1)
+        Pp = Pp * (1 + dome * bump)[:, None]
     nrm = Pp / np.linalg.norm(Pp, axis=1, keepdims=True)
+    if up > 0 and dome > 0:   # normals of the domed surface (from the grid), so it shades round
+        G = Pp.reshape(nv, nu, 3); dA = np.gradient(G, axis=0); dB = np.gradient(G, axis=1); nn = np.cross(dB, dA).reshape(-1, 3)
+        nn /= np.linalg.norm(nn, axis=1, keepdims=True) + 1e-12; nn *= np.sign((nn * nrm).sum(1, keepdims=True) + 1e-12); nrm = nn
     return Pp, nrm, np.clip(col, 0, 1) ** 2.2, np.array(f)
 
 def mesh_node(name, Pp, Nrm, idxs, material, uv=None, colr=None):
@@ -439,7 +448,8 @@ for side in ('L', 'R'):
     lash_w = float(os.environ.get('EYE_LASH', 5))           # thin lash line on the lid's edge; skin above it, so a half-closed lid reads as a lid
     lo_close = 2                                            # the lower lid comes up a little to meet it
     lo_open = -(S['bot'] - 3)   # the lower lid shows as a lid along the bottom of the opening
-    Pu, Nu, Cu, Fu = lid_shell(R_LID, 1, psi, 150, S['lash'], S['skin'], crease_el=lash_w + 0.8 * (S['top'] + S['bot']), lash_w=lash_w)
+    Pu, Nu, Cu, Fu = lid_shell(R_LID, 1, psi, 150, S['lash'], S['skin'], crease_el=lash_w + 0.8 * (S['top'] + S['bot']), lash_w=lash_w,
+                              dome=float(os.environ.get('EYE_LID_DOME', '0.03')), dome_span=up_open - up_closed)
     Pl, Nl, Cl, Fl = lid_shell(R_LOWER, -1, psi, 80, S['lash'], S['skin'], nv=9)
     lu = mesh_node('lidUpper.' + side, Pu, Nu, Fu, lmat, colr=Cu); ll = mesh_node('lidLower.' + side, Pl, Nl, Fl, lmat, colr=Cl)
     # rotation about +x by a positive angle lowers the edge (elevation decreases)
@@ -474,6 +484,7 @@ for uvt, rt, sk, ut, la in PAINT:
         a_ = np.clip(w * off, 0, 1)[:, None]; new = cc * (1 - a_) + sk[None] * a_
         # a solid lash line along the top of the rim (the sheet's eyes have one; a pale strip there read as a tear)
         wl = np.clip((1.13 - rho_t) / 0.04, 0, 1) * np.clip((up_t - 0.1) / 0.35, 0, 1); wl = (wl * wl * (3 - 2 * wl))[:, None]
+        wl = wl * float(os.environ.get('EYE_RIM_LASH', '0.5'))   # 1 = the solid lash line along the top of the rim; lower lets a shut lid read as shut
         new = new * (1 - wl) + la[None] * 0.9 * wl
         out[py, px] = np.minimum(out[py, px], new) if False else new; lifted += int((a_ > 0.05).sum())
 print('texels round the rims repainted to skin:', lifted)

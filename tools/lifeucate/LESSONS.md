@@ -100,3 +100,6 @@ Each item names the tool in `tools/lifeucate/milo/` that fixes it (run in order 
     Reviewer scores alone are not proof.
 16. **Show the owner before/after frames** at the angles he flagged.
 17. **The three-AI gate binds to the file's sha256.** A passed file is never overwritten: a fix is a new library id.
+
+24. Shards on the shirt with the arms up can be the shirt's own inside lining or armpit patch, not body skin: check by tinting materials (chibi_view cfg.tint) before changing body weights. The liner (shell turned inside out, single-sided) should sit exactly on the shell, not sunk inward; armpit-web triangles hidden under the shirt at rest are dropped (shoulders.py SH_LINER_ON_SHELL, SH_WEB_DROP).
+25. Closed eyelids: a lid shell concentric with a flush, flat-fronted eyeball reads as a flat disc; dome it slightly (eyeballs.py EYE_LID_DOME 0.03, kept inside +-40 deg so it never pokes through the brow or cheek), tone it to the face (EYE_LID_TONE 0.93) and keep the painted rim lash line light (EYE_RIM_LASH 0.5).
