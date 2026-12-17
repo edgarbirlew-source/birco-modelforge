@@ -1,0 +1,169 @@
+{
+ "id": "milo_v5_arms",
+ "title": "Lifeucate / Milo v5, shoulder bones, natural Wave and Cheer, face controls, 1.28 m, in layers",
+ "at": "2026-12-17T05:14:38.129Z",
+ "sha256": "53fa0cf121f7923b9f8752fa6790ae54b124a39eee897e0d39c634cc6f09173a",
+ "inputs": {
+  "sources": [
+   "SOURCE PHOTO 1: reference: Milo master profile sheet: 10 views, 128 cm",
+   "SOURCE PHOTO 2: reference: Milo master profile sheet: front, full figure"
+  ],
+  "renders": [
+   "RENDER 1: three quarter, as painted",
+   "RENDER 2: three quarter, neutral white, shape check",
+   "RENDER 3: front, as painted",
+   "RENDER 4: front, neutral white, shape check",
+   "RENDER 5: side left, as painted",
+   "RENDER 6: side left, neutral white, shape check",
+   "RENDER 7: rear, as painted",
+   "RENDER 8: rear, neutral white, shape check",
+   "RENDER 9: detail: Cheer move, arms up in a V, front (palms forward, elbows ben",
+   "RENDER 10: detail: Cheer move, arms up, side (shoulder and armpit)",
+   "RENDER 11: detail: Cheer move, arms up, back (shoulders and back skin)",
+   "RENDER 12: detail: Wave move, front (forearm up, palm forward, elbow bending)"
+  ]
+ },
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A stylised cartoon boy in a cream tank top, olive shorts and bare feet that matches the Milo sheet in proportions, face, clothes, hands and feet, with the owner-approved swept-clump hair standing in for the sheet's tight curls.",
+   "problems": [
+    {
+     "view": "12. RENDER 10: Cheer move, side",
+     "part": "Armpit / side of tank top under the raised arm",
+     "problem": "There is still a dark brown smear in the armpit, and the skin colour is dragged down onto the side of the tank top. A vertical crease line runs down the top's side seam, so the armpit stretches and tears in Cheer and the baked shadow has not been lifted.",
+     "evidence": "1. SOURCE PHOTO 1: Right 90 / Left 270 (clean armpit and tank-top side)",
+     "severity": "major"
+    },
+    {
+     "view": "13. RENDER 11: Cheer move, back",
+     "part": "Right-hand armpit and shoulder (viewer's right)",
+     "problem": "The cream tank-top texture streaks onto the underside of the raised upper arm, and the skin-to-top boundary is smeared rather than a clean armhole edge.",
+     "evidence": "1. SOURCE PHOTO 1: Back 180",
+     "severity": "major"
+    },
+    {
+     "view": "13. RENDER 11: Cheer move, back",
+     "part": "Left raised arm and hand (viewer's left)",
+     "problem": "The upper arm and hand pass behind or into the hair mass, so the hand appears to sink into the back of the hair. This reads as clipping and is not symmetric with the front Cheer view.",
+     "evidence": "none",
+     "severity": "minor"
+    },
+    {
+     "view": "14. RENDER 12: Wave move, front",
+     "part": "Raised upper arm where it leaves the tank-top armhole",
+     "problem": "The shoulder looks narrowed where the horizontal upper arm meets the strap, with a slight pinch at the armhole. The shoulder does not visibly rise.",
+     "evidence": "1. SOURCE PHOTO 1: Front 0 (rounded shoulder under strap)",
+     "severity": "minor"
+    },
+    {
+     "view": "4. RENDER 2: three quarter, neutral white",
+     "part": "Front-right hair clump at the temple",
+     "problem": "One curl at the upper right reads as a thin, hollow shell edge rather than a closed clump.",
+     "evidence": "1. SOURCE PHOTO 1: Front-right 45",
+     "severity": "minor"
+    },
+    {
+     "view": "3. RENDER 1 / 5. RENDER 3",
+     "part": "Hair style",
+     "problem": "Large leaf-like swept clumps replace the sheet's small tight curls. This is the owner-approved v5 look, so it is noted only.",
+     "evidence": "1. SOURCE PHOTO 1: all views",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The static model matches Milo well, with good proportions, face, outfit, hands and feet, and the forehead lock fix looks clean. However, the Cheer pose still shows a dark armpit smear, skin and top texture stretching, and a tear-like crease on the side of the tank top, which are exactly the issues this version was meant to fix. Fix the armpit weights and texture before release; the Run move was also asked about but no Run render was supplied, so it could not be checked."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Milo (stylised cartoon boy in tank top and shorts)",
+   "problems": [
+    {
+     "view": "RENDER 12",
+     "part": "Right arm / axilla",
+     "problem": "Severe skinning and weighting deformation: an enormous webbed flap of stretched flesh and geometry extends between the lateral torso and the elbow when the arm is raised in the Wave pose.",
+     "evidence": "SOURCE PHOTO 1",
+     "severity": "major"
+    },
+    {
+     "view": "RENDER 10",
+     "part": "Armpit / side torso",
+     "problem": "Visible texture stretching and dark smeared discoloration along the armpit crease when the arm is elevated.",
+     "evidence": "SOURCE PHOTO 1",
+     "severity": "minor"
+    },
+    {
+     "view": "RENDER 3, RENDER 4",
+     "part": "Legs / knees",
+     "problem": "Leg anatomy has overly chiseled, mature adult musculature (sharp quadriceps teardrops, pronounced patella and calf definitions) contrasting with the soft, smooth cartoon child anatomy of the source reference.",
+     "evidence": "SOURCE PHOTO 1, SOURCE PHOTO 2",
+     "severity": "minor"
+    }
+   ],
+   "missing_references": [],
+   "summary": "The model matches the approved Milo v5 character aesthetic well in rest pose, but suffers a critical rigging/weighting defect in Render 12 where the right armpit web stretches into an enormous geometric flap during the Wave animation."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 10,
+   "looks_like": "This model reads as the intended stylised cartoon boy Milo, closely matching the master profile sheet in proportions, face, hair, and outfit.",
+   "problems": [],
+   "missing_references": [],
+   "summary": "The model is cleanly built, with no floating or broken parts, holes, or visible geometry errors. The new rig fixes are working: the shoulders rise naturally in Cheer and Wave, and the skin deforms smoothly without pinching or tearing. The hair, face, and clothing all match the approved v5 look. Ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "gate": {
+  "status": "needs correction",
+  "passed": false,
+  "majors": [
+   {
+    "by": "Claude",
+    "view": "12. RENDER 10: Cheer move, side",
+    "part": "Armpit / side of tank top under the raised arm",
+    "problem": "There is still a dark brown smear in the armpit, and the skin colour is dragged down onto the side of the tank top. A vertical crease line runs down the top's side seam, so the armpit stretches and tears in Cheer and the baked shadow has not been lifted.",
+    "evidence": "1. SOURCE PHOTO 1: Right 90 / Left 270 (clean armpit and tank-top side)"
+   },
+   {
+    "by": "Claude",
+    "view": "13. RENDER 11: Cheer move, back",
+    "part": "Right-hand armpit and shoulder (viewer's right)",
+    "problem": "The cream tank-top texture streaks onto the underside of the raised upper arm, and the skin-to-top boundary is smeared rather than a clean armhole edge.",
+    "evidence": "1. SOURCE PHOTO 1: Back 180"
+   },
+   {
+    "by": "Gemini",
+    "view": "RENDER 12",
+    "part": "Right arm / axilla",
+    "problem": "Severe skinning and weighting deformation: an enormous webbed flap of stretched flesh and geometry extends between the lateral torso and the elbow when the arm is raised in the Wave pose.",
+    "evidence": "SOURCE PHOTO 1"
+   }
+  ],
+  "reasons": []
+ },
+ "release": false,
+ "pictures": [
+  "three quarter, as painted",
+  "three quarter, neutral white, shape check",
+  "front, as painted",
+  "front, neutral white, shape check",
+  "side left, as painted",
+  "side left, neutral white, shape check",
+  "rear, as painted",
+  "rear, neutral white, shape check",
+  "detail: Cheer move, arms up in a V, front (palms forward, elbows ben",
+  "detail: Cheer move, arms up, side (shoulder and armpit)",
+  "detail: Cheer move, arms up, back (shoulders and back skin)",
+  "detail: Wave move, front (forearm up, palm forward, elbow bending)"
+ ]
+}
