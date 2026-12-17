@@ -4,7 +4,7 @@
 # (Cheer, Wave) that brown shadow shows as smears in the armpit, up the inner arm and on the side of the tank top. This repaints
 # texels in those places that are darker than the surface around them with that surface's own colour (skin on the body, shirt on the
 # top), keeping a little of their light and dark so the surface does not go flat. Nothing else in the texture changes.
-import sys, json, struct, io, numpy as np
+import sys, os, json, struct, io, numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 src, dst = sys.argv[1:3]
@@ -23,10 +23,14 @@ Ht, Wt = tex.shape[:2]; out = tex.copy(); S = jw['upperarm.L'][1] - jw['hips'][1
 def smooth(v, a, b_): t = np.clip((v - a) / (b_ - a), 0, 1); return t * t * (3 - 2 * t)
 lum = lambda c: c @ np.array([0.299, 0.587, 0.114])
 total = 0
+# the top is painted only away from its edges, except the armhole rim, which goes fully to shirt colour: a partial repaint there
+# left a ragged skin/white fringe even at rest (review r11/r12)
+PAINT = os.environ.get('ARMPIT_PAINT', 'body,top').split(',')
+PALE = os.environ.get('ARMPIT_PALE', '0') == '1'
 for nd in N:
     if 'mesh' not in nd: continue
     m = g['meshes'][nd['mesh']]; pr = m['primitives'][0]
-    if pr.get('material') != 0 or m['name'] not in ('body', 'top'): continue
+    if pr.get('material') != 0 or m['name'] not in PAINT: continue
     at = pr['attributes']; P = acc(at['POSITION']); Nn = acc(at['NORMAL']); UV = acc(at['TEXCOORD_0']); T = acc(pr['indices']).reshape(-1, 3)
     Jt = acc(at['JOINTS_0']).astype(int); W = acc(at['WEIGHTS_0'])
     def wof(name): k = jn.index(name); return (W * (Jt == k)).sum(1)
@@ -44,6 +48,17 @@ for nd in N:
         mask_v = np.maximum(mask_v, np.maximum(np.maximum(inner, side_), hollow))
         ref_v |= (wu > 0.6) & (nx > 0.4) & (P[:, 1] > fa[1]) & (P[:, 1] < ua[1] - 0.1 * S)   # outer upper arm: the colour to match
     if m['name'] == 'top': ref_v = (mask_v == 0) & (Nn[:, 2] > 0.6)   # shirt front
+    if m['name'] == 'top':
+        # keep clear of the top's own edges (armholes, neck, hem): those texels show at rest, and repainting them left a ragged rim
+        from scipy.spatial import cKDTree
+        E = np.sort(np.r_[T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]], 1); ue, cnt = np.unique(E, axis=0, return_counts=True)
+        rim = np.unique(ue[cnt == 1])
+        # ...but the armhole rim itself is turned fully to shirt colour, so the hem edge is the mesh's clean edge, not a skin/white
+        # fringe (a partial repaint there was what looked ragged)
+        if len(rim):
+            dr_ = cKDTree(P[rim]).query(P)[0]; uaL = jw['upperarm.L']
+            arm_zone = (np.abs(P[:, 0]) > abs(uaL[0]) - 0.35 * S) & (P[:, 1] > uaL[1] - 0.6 * S) & (P[:, 1] < uaL[1] + 0.15 * S)
+            mask_v = np.where(arm_zone & (dr_ < 0.06 * S), 1.0, mask_v * smooth(dr_, 0.04 * S, 0.08 * S))
     mk = Image.new('L', (Wt, Ht), 0); dr = ImageDraw.Draw(mk)
     px = np.c_[UV[:, 0] * Wt, UV[:, 1] * Ht]
     for t in T:
@@ -57,12 +72,16 @@ for nd in N:
     ref = np.median(tex[RM], axis=0); rl = lum(ref); L = lum(tex)
     dark = np.clip((rl - L) / (0.35 * rl), 0, 1)                      # how much darker than the surface's own colour
     shade = np.clip(L / rl, 0.9, 1.04)[..., None]
-    if m['name'] == 'body':
+    if m['name'] == 'body' and PALE:
         # shirt-white baked onto the skin at the armhole: pale, grey-white texels on body skin read as a white tuft in the armpit once
         # the arm goes up and that skin stretches, so they go to skin colour as well (the shirt is its own mesh and keeps its white)
         def sat(c): mx = c.max(-1); return (mx - c.min(-1)) / np.maximum(mx, 1)
         pale = np.clip((sat(ref) - sat(tex)) / (0.6 * sat(ref)), 0, 1) * (L > 0.8 * rl)
         dark = np.maximum(dark, pale); shade = np.where(pale[..., None] > 0, 1.0, shade)
+    if m['name'] == 'top':
+        # skin colour that the build baked onto the shirt's side under the arm (hidden at rest): back to shirt colour
+        def sat(c): mx = c.max(-1); return (mx - c.min(-1)) / np.maximum(mx, 1)
+        dark = np.maximum(dark, np.clip((sat(tex) - sat(ref) - 0.03) / 0.08, 0, 1))
     a = (M * dark)[..., None]
     out = out * (1 - a) + (ref * shade) * a
     total += int((M * dark > 0.05).sum())
