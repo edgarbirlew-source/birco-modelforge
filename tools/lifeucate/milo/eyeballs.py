@@ -290,7 +290,8 @@ for side, s in (('L', 1), ('R', -1)):
     rho_k = np.where(ring, 1.0, rho_all)[used]; wpull = np.clip((1.45 - rho_k) / 0.45, 0, 1); wpull = wpull * wpull * (3 - 2 * wpull)
     Uk = to_unit(P); rk = np.linalg.norm(Uk, axis=1); sel = wpull > 0
     P[sel] = from_unit(Uk[sel] * (1 + wpull[sel] * (R_HUG / rk[sel] - 1))[:, None])
-    tz = (rho_k[T] < 1.35).any(1); PAINT.append((UV[T[tz]].copy(), rho_k[T[tz]].copy(), skin_c.copy()))
+    tz = (rho_k[T] < 1.35).any(1); upk = np.sin(phiP)[used]   # 1 above the opening, -1 below
+    PAINT.append((UV[T[tz]].copy(), rho_k[T[tz]].copy(), skin_c.copy(), upk[T[tz]].copy(), lash_c.copy()))
     print(f'   rim hug: {sel.sum()} vertices, ring radii before {rk[rho_k <= 1.0001].min():.3f}-{rk[rho_k <= 1.0001].max():.3f}, after {np.linalg.norm(to_unit(P[rho_k <= 1.0001]), axis=1).max():.3f}')
     C = colour(UV); mx, mn = C.max(1), C.min(1); lum = C.mean(1); headw = (Wt * (Jt == hj)).sum(1)
     skinc = (C[:, 0] - C[:, 2] > 50) & (lum > 140) & (mx - mn < 150); white = (mn > 170) & (mx - mn < 50)
@@ -450,8 +451,8 @@ for side in ('L', 'R'):
 # ---- skin round the rim: the eye's painted outline and white that stay outside the cut would show as a dark crescent or a
 # pale ring once the rim hugs the eyeball, so texels there that are dark or white become the skin colour nearby ----
 out = img.copy(); lifted = 0
-for uvt, rt, sk in PAINT:
-    for tri, rr in zip(uvt * [TW, TH], rt):
+for uvt, rt, sk, ut, la in PAINT:
+    for tri, rr, uu in zip(uvt * [TW, TH], rt, ut):
         x0, y0 = np.floor(tri.min(0)).astype(int); x1, y1 = np.ceil(tri.max(0)).astype(int)
         xs_, ys_ = np.meshgrid(np.arange(max(x0, 0), min(x1, TW - 1) + 1), np.arange(max(y0, 0), min(y1, TH - 1) + 1)); q_ = np.c_[xs_.ravel() + 0.5, ys_.ravel() + 0.5]
         A_ = np.c_[tri[1] - tri[0], tri[2] - tri[0]]
@@ -459,9 +460,14 @@ for uvt, rt, sk in PAINT:
         bc = np.linalg.solve(A_, (q_ - tri[0]).T).T; l0 = 1 - bc.sum(1); ins = (bc >= -0.02).all(1) & (l0 >= -0.02)
         if not ins.any(): continue
         px, py = xs_.ravel()[ins], ys_.ravel()[ins]; rho_t = l0[ins] * rr[0] + bc[ins, 0] * rr[1] + bc[ins, 1] * rr[2]
-        w = np.clip((1.3 - rho_t) / 0.15, 0, 1); w = w * w * (3 - 2 * w)
-        cc = img[py, px]; lm = cc.mean(1); off = np.clip((125 - lm) / 50, 0, 1) + np.clip((cc.min(1) - 165) / 25, 0, 1) * np.clip((70 - (cc.max(1) - cc.min(1))) / 20, 0, 1)
+        up_t = l0[ins] * uu[0] + bc[ins, 0] * uu[1] + bc[ins, 1] * uu[2]
+        w = np.clip((1.3 + 0.2 * (1 - np.abs(up_t)) - rho_t) / 0.15, 0, 1); w = w * w * (3 - 2 * w)   # wider at the corners (outline wings)
+        cc = img[py, px]; lm = cc.mean(1); off = (np.clip((125 - lm) / 50, 0, 1) * np.clip((0.3 - up_t) / 0.3, 0, 1) +   # dark paint stays along the top (the lash line)
+               np.clip((cc.min(1) - 165) / 25, 0, 1) * np.clip((70 - (cc.max(1) - cc.min(1))) / 20, 0, 1))
         a_ = np.clip(w * off, 0, 1)[:, None]; new = cc * (1 - a_) + sk[None] * a_
+        # a solid lash line along the top of the rim (the sheet's eyes have one; a pale strip there read as a tear)
+        wl = np.clip((1.13 - rho_t) / 0.04, 0, 1) * np.clip((up_t - 0.1) / 0.35, 0, 1); wl = (wl * wl * (3 - 2 * wl))[:, None]
+        new = new * (1 - wl) + la[None] * 0.9 * wl
         out[py, px] = np.minimum(out[py, px], new) if False else new; lifted += int((a_ > 0.05).sum())
 print('texels round the rims repainted to skin:', lifted)
 buf_ = io.BytesIO(); Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).save(buf_, 'PNG'); raw_ = buf_.getvalue()
