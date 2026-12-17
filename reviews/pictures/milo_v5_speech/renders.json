@@ -1,0 +1,77 @@
+{
+ "sha256": "cb88b4f26680f1fb0fd2ab2149054c5e8890810b6c161a75dceb47c052ce4c9c",
+ "files": [
+  {
+   "file": "detail_visemes.render.jpg",
+   "label": "the 15 speech mouth shapes (visemes) and a smile for comparison, face front, close; caption = the sounds each is for"
+  },
+  {
+   "file": "detail_visemes_side.render.jpg",
+   "label": "speech mouth shapes from three-quarter: rest, oh, oo, ee, m/b/p, ah (lips forward, wide, pressed)"
+  },
+  {
+   "file": "detail_shapes.render.jpg",
+   "label": "new single mouth controls at full strength: funnel, pucker, stretch, press, lower lip roll, and jaw open alone and with them"
+  },
+  {
+   "file": "detail_run.render.jpg",
+   "label": "Run move, mid stride (rig check: face, shoulders, elbows)"
+  },
+  {
+   "file": "detail_face_front.render.jpg",
+   "label": "face, front, close"
+  },
+  {
+   "file": "detail_face_three_quarter.render.jpg",
+   "label": "face, three-quarter, close"
+  },
+  {
+   "file": "detail_hairline_close.render.jpg",
+   "label": "forehead and hairline, close (clump removed)"
+  },
+  {
+   "file": "detail_head_back.render.jpg",
+   "label": "back of the head and neck"
+  },
+  {
+   "file": "detail_hands.render.jpg",
+   "label": "hands, arms and tank top"
+  },
+  {
+   "file": "detail_feet.render.jpg",
+   "label": "bare feet"
+  },
+  {
+   "file": "detail_cheer.render.jpg",
+   "label": "Cheer move, arms up in a V, front (palms forward, elbows bent)"
+  },
+  {
+   "file": "detail_cheer_back.render.jpg",
+   "label": "Cheer move, arms up, back (shoulders and back skin)"
+  },
+  {
+   "file": "detail_cheer_side.render.jpg",
+   "label": "Cheer move, arms up, side (shoulder and armpit)"
+  },
+  {
+   "file": "detail_wave.render.jpg",
+   "label": "Wave move, front (forearm up, palm forward, elbow bending)"
+  },
+  {
+   "file": "detail_wave_back.render.jpg",
+   "label": "Wave move, back (shoulder and back skin)"
+  },
+  {
+   "file": "detail_armpit_close.render.jpg",
+   "label": "Cheer move, armpit and tank-top armhole, close (bound edge, skin under the arm)"
+  },
+  {
+   "file": "detail_armholes_close.render.jpg",
+   "label": "tank top armhole and neckline binding at rest, close"
+  },
+  {
+   "file": "detail_face_moves.render.jpg",
+   "label": "face controls: neutral, look left and up, look right and down, smile, happy, cross"
+  }
+ ]
+}
