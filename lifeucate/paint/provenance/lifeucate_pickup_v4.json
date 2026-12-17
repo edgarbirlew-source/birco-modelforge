@@ -1,0 +1,58 @@
+{
+ "id": "lifeucate_pickup_v4",
+ "made": "2026-12-17",
+ "base_commit": "284451e (origin/main)",
+ "replaces_for_review": "lifeucate_pickup_v3 (left as is)",
+ "method": "ModelForge owned code, CPU only, no paid tools, no Blender, no textures: lifeucate/paint/vehicle4.py (with lifeucate/paint/carkit.py) builds the car the way the approved CCC Fifties Cruiser, School Bus and Groovy Van were built: one continuous painted body skin with the cabin rising from it, and every other part (glass with rubber seals, head and tail lights, grille, bumpers, lower cladding, wheel-arch flares, mirrors, handles, wipers, tyres, rims) modelled as its own piece in its own plain material colour.",
+ "method_copied_from": [
+  "CCC Fifties Cruiser (recon/cruiser/cruiser_g1.py)",
+  "School Bus (recon/bus/bus_g1.py)",
+  "Groovy Van (recon/novelty/groovy_van_g3.py)"
+ ],
+ "source_drawing": {
+  "file": "lifeucate/paint/refs/pickup-views.png",
+  "sha256": "bade33c6b4ab3e48b7d3958f0cf83ebeccdf5bbe0fc59dcbabdef0a7fd849dd6",
+  "from": "Grokbot's approved reference sheet (PR #730, lifeucate/refs/pickup-views.png); sizes from lifeucate/refs/dims/pickup.json"
+ },
+ "builder": {
+  "carkit.py": "3148f87ff5bf2bca1bd2e7296850af98b01bd0d1d55f986b8c0c299a5e58872f",
+  "vehicle4.py": "2e819920eaa7e7ff5c5cc76491865709b7bcfac50a58e2dc57333dec3b92c2ed"
+ },
+ "output": {
+  "glb": "host/public/models/data/lifeucate_pickup_v4.glb",
+  "sha256": "7eecb7736f0bb1bee3c9de267e74f64f5d6c84807e0e868fe9771de0f78504e2",
+  "bytes": 464276,
+  "tris": 16776,
+  "nodes": [
+   "body",
+   "lamp_front_l",
+   "lamp_front_r",
+   "lamp_rear_l",
+   "lamp_rear_r",
+   "lifeucate_pickup_v4",
+   "wheel_fl",
+   "wheel_fr",
+   "wheel_rl",
+   "wheel_rr"
+  ],
+  "materials": [
+   "chrome_trim",
+   "glass",
+   "lamp_amber",
+   "lamp_head",
+   "lamp_red",
+   "paint_body",
+   "paint_lower",
+   "rubber_bedliner",
+   "rubber_liner",
+   "rubber_seal",
+   "rubber_trim",
+   "rubber_tyre",
+   "satin_wheel",
+   "trim_dark"
+  ]
+ },
+ "changes": "Rebuilt from scratch after Edgar's third review, with no image stickers: the blue body is one smooth shell, and the beige bumpers, flares and rocker panels, the grille, lights, glass, bed, tailgate and wheels are each their own modelled part in a clean colour.",
+ "rebuild": "python3 lifeucate/paint/vehicle4.py pickup <out.glb>",
+ "status": "for owner review only; not in library.json"
+}
