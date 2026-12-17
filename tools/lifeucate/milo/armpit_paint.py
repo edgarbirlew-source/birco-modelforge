@@ -38,7 +38,10 @@ for nd in N:
         inner = (wu > 0.3) * smooth(-nx, 0.05, 0.4) * smooth(P[:, 1], fa[1] - 0.05 * S, fa[1] + 0.1 * S)
         side_ = (wu < 0.7) * smooth(nx, 0.05, 0.4) * smooth(lat, ua[0] * s * 0 + abs(ua[0]) - 0.32 * S, abs(ua[0]) - 0.15 * S) \
             * smooth(P[:, 1], ua[1] - 0.75 * S, ua[1] - 0.55 * S) * (1 - smooth(P[:, 1], ua[1] - 0.02 * S, ua[1] + 0.08 * S))
-        mask_v = np.maximum(mask_v, np.maximum(inner, side_))
+        # the armpit hollow itself, whichever way it faces
+        pit = np.array([s * (abs(ua[0]) - 0.06 * S), ua[1] - 0.2 * S, ua[2]])
+        hollow = (1 - smooth(np.linalg.norm(P - pit, axis=1), 0.12 * S, 0.24 * S)) * (Nn[:, 1] < 0.5)
+        mask_v = np.maximum(mask_v, np.maximum(np.maximum(inner, side_), hollow))
         ref_v |= (wu > 0.6) & (nx > 0.4) & (P[:, 1] > fa[1]) & (P[:, 1] < ua[1] - 0.1 * S)   # outer upper arm: the colour to match
     if m['name'] == 'top': ref_v = (mask_v == 0) & (Nn[:, 2] > 0.6)   # shirt front
     mk = Image.new('L', (Wt, Ht), 0); dr = ImageDraw.Draw(mk)
