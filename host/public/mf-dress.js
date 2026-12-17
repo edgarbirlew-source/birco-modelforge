@@ -227,18 +227,29 @@ export class Fitter {
     const r = R(fwd), front = R(eyeDir), sideR = R(side);
     let O = c.clone().addScaledVector(eyeDir, front + 0.03 * r);
     /* built facing +z at the origin, then set on the face */
-    let temple = sideR * 1.02, lr = 0.27 * sideR, gap = 0.64 * sideR, tube = 0.045 * sideR, back = front + 0.03 * r; const parts = [];
+    let ear = null, temple = sideR * 1.02, lr = 0.27 * sideR, gap = 0.64 * sideR, tube = 0.045 * sideR, back = front + 0.03 * r; const parts = [];
     /* a face with eye nodes (eye.L / eye.R): the glasses sit on the eyes, not where the head's bulk (big hair) puts them */
     const E = this.eyes(head);
     if (E) {
       const mid = E.l.clone().add(E.r).multiplyScalar(0.5), d = E.l.distanceTo(E.r), er = E.radius || 0.3 * d;
       lr = Math.min(0.47 * d, 1.3 * er); gap = d; tube = 0.11 * lr;
       O = mid.clone().addScaledVector(fwd, er * 0.55 + tube);
-      back = Math.max(0.2 * sideR, O.clone().sub(c).dot(fwd), 0.95 * d); temple = Math.max(gap / 2 + lr + tube, 0.92 * d);   /* arms straight back from the rims, not out to the hair */
+      back = Math.max(0.2 * sideR, O.clone().sub(c).dot(fwd), 0.95 * d); temple = Math.max(gap / 2 + lr + tube, 0.92 * d);
+      /* the ear: on the side of the head at eye height, a little behind the head's centre; the arm ends just inside the surface there */
+      const eyeUp = mid.clone().sub(c).dot(up), ez = O.clone().sub(c).dot(fwd) + 0.08 * sideR;
+      ear = { x: Math.max(gap / 2 + lr + tube, 0.97 * R(side.clone().addScaledVector(up, eyeUp / sideR).normalize())), y: -0.1 * lr, z: ez };
     }
+    const rod = (p, q, rad) => { const v = q.clone().sub(p), g = new THREE.CylinderGeometry(rad, rad, Math.max(1e-4, v.length()), 6);
+      g.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), v.clone().normalize())));
+      g.translate((p.x + q.x) / 2, (p.y + q.y) / 2, (p.z + q.z) / 2); return g; };
     for (const sx of [-1, 1]) {
       const ring = new THREE.TorusGeometry(lr, tube, 8, 28); ring.translate(sx * gap / 2, 0, 0); parts.push([ring, 0]);
       if (kind === 'sunglasses') { const lens = new THREE.CircleGeometry(lr * 0.97, 28); lens.translate(sx * gap / 2, 0, -0.004 * r); parts.push([lens, 1]); }
+      if (ear) {   /* eye-node faces: each arm runs from the rim back to the ear, then hooks down behind it */
+        const a = new THREE.Vector3(sx * (gap / 2 + lr), 0, -tube), e = new THREE.Vector3(sx * ear.x, ear.y, -ear.z), h = e.clone().add(new THREE.Vector3(0, -0.9 * lr, -0.5 * lr));
+        parts.push([rod(a, e, tube * 0.8), 0], [rod(e, h, tube * 0.8), 0]);
+        continue;
+      }
       const arm = new THREE.CylinderGeometry(tube * 0.8, tube * 0.8, back, 6); arm.rotateX(Math.PI / 2);
       arm.translate(sx * Math.max(gap / 2 + lr, temple), 0, -back / 2); parts.push([arm, 0]);
       const hinge = new THREE.CylinderGeometry(tube * 0.8, tube * 0.8, Math.max(0.001, Math.abs(Math.max(gap / 2 + lr, temple) - (gap / 2 + lr)) + tube), 6); hinge.rotateZ(Math.PI / 2);

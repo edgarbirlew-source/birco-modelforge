@@ -35,7 +35,8 @@
     '.mf-shell-head{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;',
     'height:var(--mf-shell-h);padding:0 max(14px,env(safe-area-inset-right,0px)) 0 max(14px,env(safe-area-inset-left,0px));',
     'background:var(--mf-surface);color:var(--mf-ink);border-bottom:1px solid var(--mf-line);box-sizing:border-box}',
-    '.mf-wordmark{font:800 20px/1 Montserrat,system-ui,sans-serif;letter-spacing:.04em;text-decoration:none;color:var(--wm-top)}',
+    '.mf-wordmark{display:inline-flex;align-items:center;gap:8px;font:800 20px/1 Montserrat,system-ui,sans-serif;letter-spacing:.04em;text-decoration:none;color:var(--wm-top)}',
+    '.mf-logo{width:32px;height:32px;border-radius:7px;display:block;flex:none}',
     '.mf-wordmark b{color:var(--wm-blue);font-weight:800}',
     '.mf-head-r{display:flex;align-items:center;gap:10px}',
     '.mf-back{color:var(--mf-muted);font:600 13px "IBM Plex Sans",system-ui,sans-serif;text-decoration:underline;white-space:nowrap}',
@@ -118,7 +119,8 @@
     var old = document.querySelector('body > nav'); if (old) { old.hidden = true; old.style.display = 'none'; } // MF-D7k: an inline display:flex beat [hidden] and the CSS rule
 
     var wm = el('a', { class: 'mf-wordmark', href: '/models/', 'aria-label': 'ModelForge home' });
-    wm.appendChild(document.createTextNode('MODEL')); wm.appendChild(el('b', { text: 'FORGE' }));
+    wm.appendChild(el('img', { class: 'mf-logo', src: '/icons/logo-mark-96.png', alt: '', width: '32', height: '32' })); // the cube logo mark (Edgar 2026-12-17)
+    var wmText = el('span'); wmText.appendChild(document.createTextNode('MODEL')); wmText.appendChild(el('b', { text: 'FORGE' })); wm.appendChild(wmText);
     var gear = el('button', { type: 'button', class: 'mf-gear', title: 'Settings', 'aria-label': 'Settings', text: '⚙' });
     var initials = '';
     try { initials = (localStorage.getItem('mf_initials') || '').replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase(); } catch (e) {}

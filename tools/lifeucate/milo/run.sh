@@ -17,7 +17,11 @@ S=$(python3 -c "import sys;sys.path.insert(0,'$H');from load import *;g,B,P,*_=l
 DY=$(python3 -c "import sys;sys.path.insert(0,'$H');from load import *;g,B,P,*_=load('$W/s4.glb');print(-$S*P[:,1].min())")
 python3 $H/scale.py $W/s4.glb $OUT $S $DY            # 7 scale the rig root to the sheet height, feet on the ground (y=0)
 python3 $H/clip_twist.py $OUT $W/s8.glb 20       # 8 cap arm twist in every move (Cheer wrung the shoulders)
-python3 $H/facerig.py $W/s8.glb $OUT                # 9 face controls (blink, look, jaw, smile, frown, brows) + eye.L/eye.R anchors for glasses
+python3 $H/facerig.py $W/s8.glb $OUT                # 9 face controls (look, jaw, smile, frown, brows; FACE_LIDS=1 adds blink) + eye.L/eye.R anchors for glasses
+python3 $H/arm_rig.py $OUT $W/s10.glb                # 10 shoulder (collarbone) bones; Wave and Cheer re-authored (palms forward, elbows bend)
+python3 $H/armpit_paint.py $W/s10.glb $OUT          # 11 lift the armpit shadow baked into the texture (shows once the arms go up)
 for f in hair__bald top__bare; do python3 $H/scale.py $W/closet/$f.glb $W/closet/${f}_scaled.glb $S $DY; done
+python3 $H/arm_rig.py $W/closet/top__bare_scaled.glb $W/closet/top__bare_arms.glb   # closet top follows the shoulder bones too
+python3 $H/pose_check.py $OUT $SHEET_H --json $W/pose_check.json   # 12 GATE: height, shoulders, elbows, palms, lift, twist, eye anchors, face, forehead
 python3 $H/measure.py $W/s1.glb $W/s2.glb            # deformation numbers (torso drift, collapsed/stretched triangles)
 sha256sum $OUT

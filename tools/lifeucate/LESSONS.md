@@ -1,0 +1,53 @@
+# Lifeucate characters: lessons from Milo (Dec 16-17, 2026)
+
+Every one of these cost the owner a round on Milo. A new character starts from this list. Items marked **[gate]** are
+checked automatically by `tools/lifeucate/milo/pose_check.py`, which fails the character before any review render.
+Each item names the tool in `tools/lifeucate/milo/` that fixes it (run in order by `run.sh`; the shared runner wraps them).
+
+## Size and stance
+1. **[gate] Height = the sheet's labelled height.** Milo came out of rigging at 1.70 m for a 1.28 m sheet. `scale.py` scales the
+   rig root, never the mesh.
+2. **[gate] Feet on y = 0.** A model centred on its hips puts the floor shadow through the waist, and reviewers read it as a
+   sliver of geometry.
+
+## Head and face
+3. **Head and neck follow the head bone only** (`head_weights.mjs`). Rig-it put chest and arm weight on 41% of the cranium,
+   so the face warped when he ran.
+4. **[gate] No hair hanging on the forehead.** The image-to-3D build fused a hair lock to the forehead, and its ridge was also
+   baked into the normal map. `forelock.py` shortens the lock along its own centre line (cutting it leaves a torn edge) and
+   flattens the normal map there.
+5. **[gate] Eye anchors (`eye.L` / `eye.R`) on the head bone at the painted eyes** (`facerig.py`). Without them the Workbench
+   sits glasses where the head's bulk is, which on a big-haired character is the forehead.
+6. **Glasses arms run back to the top of the ears and hook down** (Workbench `mf-dress.js`). Short rods ending beside the
+   cheek read as floating.
+7. **[gate] Face controls:** eyes look around (the iris slides inside the painted eye), the mouth opens, smiles and frowns, and
+   the brows go up and down (`facerig.py`). Painted faces have no eyeballs or mouth inside, so:
+   - the jaw-open shape slides out a separate dark mouth piece; stretching the painted lip line alone reads as a smear.
+   - brows move as one piece (the brow and the paint round it) with a wide soft band of skin, and the hair at the hairline and
+     temples is held still; partial weights on the brow paint leave streaks.
+   - **no blink** (owner's choice on Dec 17): eyelids slid over painted eyes read as flat discs. `FACE_LIDS=1` brings them back.
+
+## Arms and shoulders
+8. **[gate] Shoulder (collarbone) bones** (`arm_rig.py`). A 17-bone rig with no collarbones pinches the deltoid and pulls the
+   back skin when an arm goes up. The shoulder bone takes up to 30 degrees of a big lift.
+9. **[gate] Palms face forward or in when the arms are up**, never down or out. "Who cheers with their palms down?" The palm
+   faces along the elbow's hinge axis, so set the palm direction and the elbow bend together, by aiming the bones.
+10. **[gate] Elbows bend in Wave and Cheer** (at least 20 degrees; Milo's Cheer now bends 20-42, Wave 65-125), and the wrists
+    follow a beat late. Straight arms read as sticks.
+11. **[gate] Arm lift at most 140 degrees from the shoulder bone; upper-arm twist at most 80, forearm twist at most 30.** Do not fix
+    twist by clamping it: Milo's 20-degree clamp is what turned his palms down. Bend the forearm about a hinge square to the
+    forearm, or the bend also spins it.
+12. **Baked armpit shadow.** Image-to-3D bakes the arms-down shadow into the texture; once the arms go up it shows as brown
+    smears. `armpit_paint.py` lifts it to the surrounding skin and shirt colour.
+13. **Arm weights from bone heat need the bone tails fixed first.** glTF import points hand and foot tails the wrong way, and that
+    put thigh weight in the chest (`heat_weights.py`).
+
+## Layers and parts
+14. **Separate layers on one skeleton:** body, hair, top, bottoms (`split_parts.py`), and a closet of extra choices
+    (`closet.py`). Closet items must get the same shoulder weights (`arm_rig.py` on each).
+
+## Reviews and showing work
+15. **Check close-ups yourself first:** front, side and back at the raised pose of every move, face close-ups, and glasses.
+    Reviewer scores alone are not proof.
+16. **Show the owner before/after frames** at the angles he flagged.
+17. **The three-AI gate binds to the file's sha256.** A passed file is never overwritten: a fix is a new library id.
