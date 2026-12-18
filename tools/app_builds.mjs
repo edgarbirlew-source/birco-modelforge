@@ -30,6 +30,7 @@ import { existsSync, appendFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import { validCharacterPlan } from '../host/character-worker-plan.mjs';
+import { addCharacterNormals } from '../host/character-normals.mjs';
 
 const APP = process.env.MF_APP_URL || 'https://modelforge-web-production.up.railway.app';
 const CAP = +(process.env.GPU_CAP_USD || 100), RESERVE = 0.5; // a build is not started unless $0.50 of the month's cap is left
@@ -281,6 +282,15 @@ async function finishOne(b, name, src) {
   // and (2026-12-10) checked against the build's own photos: engine/gen3d/scan_finish.py (cameras from the pod's meta)
   if (b.type === 'photogrammetry') smooth = await finishGlb(glb, b.id, meta).catch(e => ({ error: e.message }));
   const raw = glb; if (smooth?.glb) glb = smooth.glb;
+  // Fresh single-character GPU exports only; leave earlier resend/approved versions alone.
+  if (cmd === 'finish' && b.characterPlan && b.type !== 'photogrammetry') {
+    try { const candidate = addCharacterNormals(glb); if (candidate !== glb) console.log(b.id, 'added smooth vertex normals'); glb = candidate; }
+    catch (error) {
+      console.log(b.id, 'character finishing failed:', error.message);
+      await status(b.id, { status: 'failed', cost, error: 'The character mesh was generated but could not be finished for smooth shading. The original output was kept where retained by this job.' });
+      return false;
+    }
+  }
   if (meta.scale_by === 'marker') console.log(b.id, 'true size from the printed size sheet', JSON.stringify(meta.capture_mesh?.dims || null));
   else if (b.size?.length_m || b.size?.height_m) { const r = scaleGlb(glb, b.size); if (r) { glb = r.glb; scaled = 1; console.log(b.id, 'scaled by ' + r.by + ' x' + r.scale.toFixed(3), 'size m', r.size.map(v => v.toFixed(2)).join(' x '), r.lying ? 'WARNING: wider than tall' : ''); } }
   if (!b.private) { await mkdir(join(keep, 'out_gpu'), { recursive: true }); await writeFile(join(keep, 'out_gpu', 'app_model.glb'), glb); }

@@ -1,3 +1,4 @@
+import './test-character-normals.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { historicalIntakeMessage, intakeFailureMessage, planCharacter, PROVIDERS, validCharacterPlan } from './character-worker-plan.mjs';
