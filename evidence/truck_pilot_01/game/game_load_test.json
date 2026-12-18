@@ -1,0 +1,165 @@
+{
+ "stock_bundled_dually": {
+  "model": "f350.glb",
+  "wheels": 4,
+  "wheelR": [
+   0.505,
+   0.505,
+   0.505,
+   0.505
+  ],
+  "steerSeen": -0.45,
+  "speed_after_5s_straight": 19.7,
+  "hp": 57.687298217294696,
+  "sp": {
+   "L": 6.76,
+   "W": 2.44
+  },
+  "frame": {
+   "median_ms": 16.8,
+   "p90_ms": 4115.4
+  },
+  "collision": {
+   "healthBefore": 51.22193992398432,
+   "healthAfter": 38.72193992398432,
+   "dents": 6
+  }
+ },
+ "stock_base_01": {
+  "loaded": {
+   "name": "stock_base_01.glb",
+   "tris": 72994,
+   "fused": false,
+   "wheels": [
+    {
+     "n": "wheel_FL",
+     "x": -0.96,
+     "y": 0.413,
+     "z": -2.32,
+     "r": 0.413
+    },
+    {
+     "n": "wheel_FR",
+     "x": 0.96,
+     "y": 0.413,
+     "z": -2.32,
+     "r": 0.413
+    },
+    {
+     "n": "wheel_RL",
+     "x": -0.92,
+     "y": 0.413,
+     "z": 2.1,
+     "r": 0.41
+    },
+    {
+     "n": "wheel_RR",
+     "x": 0.92,
+     "y": 0.413,
+     "z": 2.1,
+     "r": 0.41
+    }
+   ],
+   "len": 6.76,
+   "width": 2.66,
+   "height": 1.99,
+   "textured": false,
+   "stat": "stock_base_01.glb: 72,994 triangles, 3.6 MB. Wheels: 4 separate (spin and steer)."
+  },
+  "race": {
+   "model": "stock_base_01.glb",
+   "wheels": 4,
+   "wheelR": [
+    0.413,
+    0.413,
+    0.41,
+    0.41
+   ],
+   "steerSeen": -0.45,
+   "speed_after_5s_straight": 10.5,
+   "hp": 97.07298686783803,
+   "sp": {
+    "L": 6.76,
+    "W": 2.44
+   },
+   "frame": {
+    "median_ms": 16.9,
+    "p90_ms": 4370.6
+   },
+   "collision": {
+    "healthBefore": 83.47757908206248,
+    "healthAfter": 70.97757908206248,
+    "dents": 3
+   }
+  }
+ },
+ "pilot_dually_01": {
+  "loaded": {
+   "name": "pilot_dually_01.glb",
+   "tris": 77500,
+   "fused": false,
+   "wheels": [
+    {
+     "n": "wheel_FL",
+     "x": -0.96,
+     "y": 0.428,
+     "z": -2.32,
+     "r": 0.428
+    },
+    {
+     "n": "wheel_FR",
+     "x": 0.96,
+     "y": 0.428,
+     "z": -2.32,
+     "r": 0.428
+    },
+    {
+     "n": "wheel_RL",
+     "x": -0.92,
+     "y": 0.428,
+     "z": 2.1,
+     "r": 0.425
+    },
+    {
+     "n": "wheel_RR",
+     "x": 0.92,
+     "y": 0.428,
+     "z": 2.1,
+     "r": 0.425
+    }
+   ],
+   "len": 6.76,
+   "width": 2.66,
+   "height": 2.28,
+   "textured": false,
+   "stat": "pilot_dually_01.glb: 77,500 triangles, 3.8 MB. Wheels: 4 separate (spin and steer)."
+  },
+  "race": {
+   "model": "pilot_dually_01.glb",
+   "wheels": 4,
+   "wheelR": [
+    0.428,
+    0.428,
+    0.425,
+    0.425
+   ],
+   "steerSeen": -0.45,
+   "speed_after_5s_straight": 19.4,
+   "hp": 47.91532356138942,
+   "sp": {
+    "L": 6.76,
+    "W": 2.44
+   },
+   "frame": {
+    "median_ms": 17.6,
+    "p90_ms": 5823
+   },
+   "collision": {
+    "healthBefore": 42.357426647986856,
+    "healthAfter": 29.857426647986856,
+    "dents": 6
+   }
+  }
+ },
+ "page_errors": []
+}

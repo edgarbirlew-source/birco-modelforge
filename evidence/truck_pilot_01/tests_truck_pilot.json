@@ -1,0 +1,90 @@
+{
+ "fails": 0,
+ "results": [
+  {
+   "test": "recipe saves and reloads unchanged",
+   "pass": true,
+   "info": null
+  },
+  {
+   "test": "saved recipe assembles",
+   "pass": true,
+   "info": "/home/claude/birco-modelforge/engine/customize/assemble.py:53: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0\n  return m, (m.node_tree.nodes.get('Principled BSDF') if m and m.use_nodes else None)\n"
+  },
+  {
+   "test": "two builds of the same recipe are byte-identical",
+   "pass": true,
+   "info": null
+  },
+  {
+   "test": "resolved mounts/accessories/wheels identical across builds",
+   "pass": true,
+   "info": null
+  },
+  {
+   "test": "re-imported build: every base mesh hash-identical to the base manifest",
+   "pass": true,
+   "info": {
+    "changed": [],
+    "base_meshes": 31
+   }
+  },
+  {
+   "test": "re-imported build: accessories, decals, mounts and wheels present by name",
+   "pass": true,
+   "info": []
+  },
+  {
+   "test": "re-imported positions match the build report within 0.5 mm",
+   "pass": true,
+   "info": {
+    "camper_shell_01": 0.01,
+    "roof_light_bar_01": 0.0,
+    "wheel_FL": 0.01,
+    "wheel_FR": 0.01,
+    "wheel_RL": 0.0,
+    "wheel_RR": 0.0
+   }
+  },
+  {
+   "test": "all accessories removed: mesh set equals the base exactly",
+   "pass": true,
+   "info": {
+    "extra": [],
+    "missing": []
+   }
+  },
+  {
+   "test": "all accessories removed: base hashes match (hash match)",
+   "pass": true,
+   "info": {
+    "base_geometry_hash": "a7ffb8b9ed66122b50a4a908c098a906d5e7f2c5626022dbf6217cb89a5eef6d"
+   }
+  },
+  {
+   "test": "stock wheels sit at the base positions",
+   "pass": true,
+   "info": null
+  },
+  {
+   "test": "lift above the kit maximum is rejected",
+   "pass": true,
+   "info": "AssertionError: lift_in=9.0 outside 0.0..6.0"
+  },
+  {
+   "test": "accessory version mismatch is rejected",
+   "pass": true,
+   "info": "AssertionError: roof_light_bar_01: recipe wants 9.9.9, library has 1.0.0"
+  },
+  {
+   "test": "accessory on the wrong mount is rejected",
+   "pass": true,
+   "info": "AssertionError: roof_light_bar_01 mounts on roof, not bed"
+  },
+  {
+   "test": "recipe pinned to a different base geometry fails the build",
+   "pass": true,
+   "info": null
+  }
+ ]
+}

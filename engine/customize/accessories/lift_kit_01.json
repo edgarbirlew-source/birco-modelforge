@@ -1,0 +1,46 @@
+{
+ "schema": "birco-accessory/1",
+ "id": "lift_kit_01",
+ "version": "1.0.0",
+ "name": "Adjustable suspension lift + tyre package",
+ "category": "suspension",
+ "mount": "suspension",
+ "kind": "transform",
+ "params": {
+  "lift_in": {
+   "default": 4.0,
+   "min": 0.0,
+   "max": 6.0,
+   "note": "body + every body mount move up by this; wheels stay on the ground"
+  },
+  "tire_diameter_in": {
+   "default": 33.0,
+   "min": 31.9,
+   "max": 37.0,
+   "note": "wheel nodes scale in diameter about their centre (width separate); centres re-seat at the new radius"
+  },
+  "track_spacer_mm": {
+   "default": 0,
+   "min": 0,
+   "max": 50,
+   "note": "wheel nodes move outward per side"
+  },
+  "tire_width_scale": {
+   "default": 1.0,
+   "min": 0.9,
+   "max": 1.25,
+   "note": "tyre/rim width relative to the base wheel (scale along the axle)"
+  }
+ },
+ "checks": [
+  "tyre-to-body clearance at straight, game steer lock (25.8 deg) and 35 deg",
+  "ride height change = lift + tyre radius change (+/- 0.25 in)",
+  "base mesh hashes unchanged"
+ ],
+ "removable": true,
+ "license": "BIRCO-owned (no mesh; transform-only accessory)",
+ "brand": "",
+ "sku": "",
+ "partner_url": "",
+ "disclosure_text": ""
+}

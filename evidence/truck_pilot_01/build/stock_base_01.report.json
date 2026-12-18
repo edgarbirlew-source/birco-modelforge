@@ -1,0 +1,349 @@
+{
+ "schema": "birco-truck-build-report/1",
+ "recipe": "engine/customize/recipes/stock_base_01.json",
+ "recipe_id": "stock_base_01",
+ "checks": {
+  "base_file_matches_recipe": {
+   "pass": true,
+   "base": "base_truck_01",
+   "version": "1.0.0",
+   "base_geometry_hash": "a7ffb8b9ed66122b50a4a908c098a906d5e7f2c5626022dbf6217cb89a5eef6d"
+  },
+  "paint_has_no_photo_texture": {
+   "pass": true,
+   "textures_on_paint": 0
+  },
+  "decals_on_panel": {
+   "pass": true,
+   "limit": "every vertex 0.5-3.0 mm from the panel",
+   "decals": {}
+  },
+  "tyre_clearance_game_lock": {
+   "pass": true,
+   "limit": "no intersection and >= 10 mm gap, straight and at the game lock (25.8 deg)",
+   "worst_gap_mm": 18.7,
+   "worst_gap_mm_stock": 18.7
+  },
+  "tyre_clearance_35deg_info": {
+   "pass": true,
+   "note": "informational: real-truck lock; the game never steers past 25.8 deg",
+   "worst_gap_mm": 18.7
+  },
+  "base_meshes_unchanged": {
+   "pass": true,
+   "changed": [],
+   "base_meshes": 31
+  },
+  "game_file_budget": {
+   "pass": true,
+   "limit_mb": 15,
+   "file_mb": 3.58
+  },
+  "game_body_tri_budget": {
+   "pass": true,
+   "limit": 60000,
+   "body": 47003
+  },
+  "game_wheel_tri_budget": {
+   "pass": true,
+   "limit": 7000,
+   "FL": 6499,
+   "FR": 6499,
+   "RL": 6497,
+   "RR": 6496
+  },
+  "no_compression_extensions": {
+   "pass": true,
+   "required": []
+  },
+  "four_wheel_nodes": {
+   "pass": true
+  },
+  "no_brand_mark_parts": {
+   "pass": true,
+   "found": [],
+   "removed": [
+    "badges_176e7b",
+    "badges_39df7a",
+    "badges_c15_fender_L",
+    "badges_c15_fender_R",
+    "badges_c15_door_L",
+    "badges_c15_door_R",
+    "grille_4",
+    "grille_5",
+    "grille_6",
+    "grille_7"
+   ]
+  }
+ },
+ "notes": [],
+ "clearance_before_lift": {
+  "FL": {
+   "straight": {
+    "min_gap_mm": 46.5,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "game_lock_L": {
+    "min_gap_mm": 41.2,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "game_lock_R": {
+    "min_gap_mm": 101.4,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "lock35_L": {
+    "min_gap_mm": 36.6,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "lock35_R": {
+    "min_gap_mm": 61.8,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "hub_contact_info": {
+    "rim_hub_vs_body_pairs": 0,
+    "note": "rim/hub against the axle and underbody: expected contact, not counted"
+   }
+  },
+  "FR": {
+   "straight": {
+    "min_gap_mm": 40.9,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "game_lock_L": {
+    "min_gap_mm": 70.2,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "game_lock_R": {
+    "min_gap_mm": 39.4,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "lock35_L": {
+    "min_gap_mm": 46.1,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "lock35_R": {
+    "min_gap_mm": 38.1,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "hub_contact_info": {
+    "rim_hub_vs_body_pairs": 0,
+    "note": "rim/hub against the axle and underbody: expected contact, not counted"
+   }
+  },
+  "RL": {
+   "straight": {
+    "min_gap_mm": 18.7,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "hub_contact_info": {
+    "rim_hub_vs_body_pairs": 0,
+    "note": "rim/hub against the axle and underbody: expected contact, not counted"
+   }
+  },
+  "RR": {
+   "straight": {
+    "min_gap_mm": 25.5,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "hub_contact_info": {
+    "rim_hub_vs_body_pairs": 0,
+    "note": "rim/hub against the axle and underbody: expected contact, not counted"
+   }
+  }
+ },
+ "clearance_after_lift": {
+  "FL": {
+   "straight": {
+    "min_gap_mm": 46.5,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "game_lock_L": {
+    "min_gap_mm": 41.2,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "game_lock_R": {
+    "min_gap_mm": 101.4,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "lock35_L": {
+    "min_gap_mm": 36.6,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "lock35_R": {
+    "min_gap_mm": 61.8,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "hub_contact_info": {
+    "rim_hub_vs_body_pairs": 0,
+    "note": "rim/hub against the axle and underbody: expected contact, not counted"
+   }
+  },
+  "FR": {
+   "straight": {
+    "min_gap_mm": 40.9,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "game_lock_L": {
+    "min_gap_mm": 70.2,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "game_lock_R": {
+    "min_gap_mm": 39.4,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "lock35_L": {
+    "min_gap_mm": 46.1,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "lock35_R": {
+    "min_gap_mm": 38.1,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "hub_contact_info": {
+    "rim_hub_vs_body_pairs": 0,
+    "note": "rim/hub against the axle and underbody: expected contact, not counted"
+   }
+  },
+  "RL": {
+   "straight": {
+    "min_gap_mm": 18.7,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "hub_contact_info": {
+    "rim_hub_vs_body_pairs": 0,
+    "note": "rim/hub against the axle and underbody: expected contact, not counted"
+   }
+  },
+  "RR": {
+   "straight": {
+    "min_gap_mm": 25.5,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "hub_contact_info": {
+    "rim_hub_vs_body_pairs": 0,
+    "note": "rim/hub against the axle and underbody: expected contact, not counted"
+   }
+  }
+ },
+ "performance": {
+  "file_bytes": 3755280,
+  "file_mb": 3.58,
+  "triangles_total": 72994,
+  "triangles_by_game_part": {
+   "body": 47003,
+   "wheel_FL": 6499,
+   "wheel_FR": 6499,
+   "wheel_RL": 6497,
+   "wheel_RR": 6496
+  },
+  "gltf_primitives": 31,
+  "materials": 25,
+  "textures": 0,
+  "texture_bytes": 0,
+  "game_draw_calls_estimate": 5,
+  "game_draw_calls_note": "car-game parseGLB merges every non-wheel node into one body part and each wheel_* subtree into one part: 1 body + 4 wheels"
+ },
+ "accessories": {},
+ "resolved": {
+  "mounts_gltf_after_lift": {
+   "bed": [
+    0.0,
+    0.9673,
+    2.0105
+   ],
+   "bumper_F": [
+    0.0,
+    0.6267,
+    -3.2379
+   ],
+   "hitch": [
+    0.0,
+    0.5,
+    3.4605
+   ],
+   "roof": [
+    0.0,
+    1.9248,
+    -0.1895
+   ],
+   "suspension": [
+    0.0,
+    0.405,
+    -0.0
+   ],
+   "hub_FL": [
+    -0.95,
+    0.405,
+    -2.1895
+   ],
+   "hub_FR": [
+    0.95,
+    0.405,
+    -2.1895
+   ],
+   "hub_RL": [
+    -0.9125,
+    0.405,
+    2.1895
+   ],
+   "hub_RR": [
+    0.9125,
+    0.405,
+    2.1895
+   ]
+  },
+  "accessory_origins_gltf": {},
+  "wheel_centres_gltf": {
+   "FL": [
+    -0.95,
+    0.405,
+    -2.1895
+   ],
+   "FR": [
+    0.95,
+    0.405,
+    -2.1895
+   ],
+   "RL": [
+    -0.9125,
+    0.405,
+    2.1895
+   ],
+   "RR": [
+    0.9125,
+    0.405,
+    2.1895
+   ]
+  },
+  "overall_height_m": 1.9635
+ },
+ "output": {
+  "glb": "evidence/truck_pilot_01/build/stock_base_01.glb",
+  "sha256": "7a3e76d763124b32bbf2eb57618959bc4f32ac4d66d3e968bdbb20c2fd32149a"
+ },
+ "pass": true
+}

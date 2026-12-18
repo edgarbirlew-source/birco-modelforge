@@ -1,0 +1,230 @@
+{
+ "schema": "birco-base/1",
+ "id": "base_truck_01",
+ "version": "1.0.0",
+ "class": "full-size crew-cab dually pickup (generic, debadged)",
+ "status": "PILOT - not a certified F-350 replica; not approved for release",
+ "source": {
+  "kind": "in-house",
+  "file": "evidence/f350_correction/c15/f350_candidate_C15.glb",
+  "built_by": "BIRCO ModelForge (engine/hardsurface/f350_c15.py, curve/loft/sweep parts, 0 parts tagged ai)",
+  "license": "BIRCO-owned. No third-party mesh. See evidence/truck_pilot_01/LICENSE.md",
+  "accuracy_note": "C15 is an unapproved prototype. Its own measured results carry over unchanged (docs/F350_C15.md): height -3.19 % vs spec FAIL, rear flare silhouette 4.04 % FAIL.",
+  "sha256": "285e16444cb47a7779e89ccaf67014a1381ee46a93d26b48564fb9dfda83059a"
+ },
+ "file": "base_truck_01.glb",
+ "file_sha256": "b42e92648df4cdaac17549ea69942ed37965ba96dbb19306b5463cff161488e4",
+ "bytes": 3752796,
+ "axes": "glTF Y-up, metres, nose -Z, ground y=0, origin midway between axles",
+ "dims_m": {
+  "L": 6.6984,
+  "W_body": 2.6396,
+  "H": 1.9635,
+  "wheelbase": 4.379
+ },
+ "wheels": {
+  "FL": {
+   "centre_gltf": [
+    -0.95,
+    0.405,
+    -2.1895
+   ],
+   "radius_m": 0.405,
+   "width_m": 0.2685,
+   "dual": false
+  },
+  "FR": {
+   "centre_gltf": [
+    0.95,
+    0.405,
+    -2.1895
+   ],
+   "radius_m": 0.405,
+   "width_m": 0.2685,
+   "dual": false
+  },
+  "RL": {
+   "centre_gltf": [
+    -0.9125,
+    0.405,
+    2.1895
+   ],
+   "radius_m": 0.405,
+   "width_m": 0.5435,
+   "dual": true
+  },
+  "RR": {
+   "centre_gltf": [
+    0.9125,
+    0.405,
+    2.1895
+   ],
+   "radius_m": 0.405,
+   "width_m": 0.5435,
+   "dual": true
+  }
+ },
+ "mounts_gltf": {
+  "roof": [
+   0,
+   1.9248,
+   -0.1895
+  ],
+  "bed": [
+   0,
+   0.9673,
+   2.0105
+  ],
+  "bumper_F": [
+   0,
+   0.6267,
+   -3.2379
+  ],
+  "hitch": [
+   0,
+   0.5,
+   3.4605
+  ]
+ },
+ "ride": {
+  "ground_to_body_bottom_m": 0.3339,
+  "wheel_radius_m": 0.405
+ },
+ "tris": {
+  "source_total": 702000,
+  "body": 47003,
+  "wheels": {
+   "FL": 6499,
+   "FR": 6499,
+   "RL": 6497,
+   "RR": 6496
+  }
+ },
+ "mesh_hashes": {
+  "body_aluminium_brushed": "6bcac0071662c7da046333ac8e4054eb543ae417da175bcabada497a2398aa9e",
+  "body_bumper_powdercoat": "9265a8e183192c64170f636ab94e653e813956ed8792611fdf7efae18a18ec5a",
+  "body_ceramic_frit_black": "36dee529eec236e66526a0047bb55306549056cdaa9c4571fb7d1c9980d27767",
+  "body_chrome": "d620428732ec242472c6716d1d89b46dd76c26fb7cdf8a771a025213dd771fd4",
+  "body_exhaust_tip": "52a0f57ceef15199e33b265a1b9682d763e27b5a90a481e20f13810219e95f85",
+  "body_glass_tinted": "3ae78412e78352034545301de5f5bd391110156cb5f6f9d7e0b92f3c96c7d799",
+  "body_glass_tinted.001": "442f1c7cf3c00d6b950d7e81dc2161c0f501bd22db0231b0173e8b032d848a87",
+  "body_grille_mesh_black": "6003fd981daa3cd7f2a01946969e45bb12b1890ddf3f056b954559a053f0a49a",
+  "body_headlamp_housing_smoked": "8dc6e52b1fc27c26c1c026efd84f167d6690d6628202c6dbcf1ef66dcabe8ba2",
+  "body_led_drl": "0656b22c74b1ec6b056ae251d42786a7c1209396e732c581bd48b3219f6b6bfe",
+  "body_lens_amber": "5ccb072ca916b7fd91e76974081c58b6569ac790b79365297e4b44182b391848",
+  "body_lens_amber.001": "3cf72af3a61aa6e9d9fbe64df73316afc25332fe94482276c6aa95a559e17833",
+  "body_lens_clear": "f987a1cd20de0df2bca39690716c03aaeb8c50c7c0b40a49d048caa5b2e7b7ab",
+  "body_lens_clear.001": "abbf76e5c77288aad860469de318ad8bf2c97073bee5e2b9c4607dcd1c9c7352",
+  "body_lens_red": "ebb5729ca76f9048b2a48f1c454988687148d4bd7df594ed869f44385654aabc",
+  "body_lens_red.001": "cd6dc9208f2d31e2e026d69d245c1a9489eee2a913ac2d4448e5b508fee952aa",
+  "body_paint_body": "fcdb42adbb30d3be5696374077572035f91c129eed01360b27f582512fbef6bb",
+  "body_projector_lens": "b304814d80be09d1224f20837b58335bf1223c6c095fb57cb1844623fd876880",
+  "body_rubber_tyre": "b988b19cf0453e11fd4413e94557df7562f25ec01374338b740a0144f5411d33",
+  "body_steel_underbody": "321fc05b7025dee096db6c3d120f6d40bdb682cee1f922829b1cc45aaa5085e2",
+  "body_trim_black_satin": "a95f7bfb9ed48f8f74a92f9551015bccb03862f00670b076accf692901e04849",
+  "body_trim_black_satin.001": "963ff83d5a09de718f5ac8a15f9f3abfd41303a6a78c07032bd56cec3cbec34d",
+  "body_trim_black_textured": "c7361f46c465367c05aa1b97178aa6b5ed1860bfead8b38ca8e237a526cdcb26",
+  "wheel_FL_rubber_tyre": "02543ce5cbcaffa8217c2db1b1736313faebd188aa9950ee07cadf3426ad1fb0",
+  "wheel_FL_wheel_rim": "3fdb8c83e1f55a604a6c2078b574a8ac156b117795f155f0f198d9e5a1c74f2f",
+  "wheel_FR_rubber_tyre": "e10af87f67cc51d3b0041e84ff99cf6f4dd7fb32a17dfe6883f61ef158a09bfe",
+  "wheel_FR_wheel_rim": "4573f2eebd09d2cfa43028a12303e5e1c7b79ba2ff8828cde723335543c4d02a",
+  "wheel_RL_rubber_tyre": "69a3da2a2b543383471bde942ea780bd37632189e11ac10932be170503d91066",
+  "wheel_RL_wheel_rim": "941a67c23beefb2f3dacb571a6213f347177682531b7da854085311fda5243f3",
+  "wheel_RR_rubber_tyre": "a29d72d97a29baeea1d18b34892f9be139f3a215637136eb9c37f388f66c6289",
+  "wheel_RR_wheel_rim": "3be43c43f0a8ed333f23862aab987ad398c568ba5641140b5c59daee4f324fbb"
+ },
+ "base_geometry_hash": "a7ffb8b9ed66122b50a4a908c098a906d5e7f2c5626022dbf6217cb89a5eef6d",
+ "removed_brand_marks": [
+  {
+   "part": "badges_176e7b",
+   "what": "bed-side red model-line lettering",
+   "tris": 280
+  },
+  {
+   "part": "badges_39df7a",
+   "what": "chrome lettering / badge set",
+   "tris": 1008
+  },
+  {
+   "part": "badges_c15_fender_L",
+   "what": "fender model-number badge",
+   "tris": 996
+  },
+  {
+   "part": "badges_c15_fender_R",
+   "what": "fender model-number badge",
+   "tris": 996
+  },
+  {
+   "part": "badges_c15_door_L",
+   "what": "door engine badge disc",
+   "tris": 3068
+  },
+  {
+   "part": "badges_c15_door_R",
+   "what": "door engine badge disc",
+   "tris": 3068
+  },
+  {
+   "part": "grille_4",
+   "what": "grille top-bar lettering",
+   "tris": 1384
+  },
+  {
+   "part": "grille_5",
+   "what": "grille oval surround",
+   "tris": 3072
+  },
+  {
+   "part": "grille_6",
+   "what": "manufacturer oval",
+   "tris": 1532
+  },
+  {
+   "part": "grille_7",
+   "what": "oval script",
+   "tris": 840
+  }
+ ],
+ "corrections": [
+  {
+   "part": "underside",
+   "wheel": "RL",
+   "faces_removed": 133,
+   "envelope_radius_m": 0.465,
+   "why": "underside shell passed through the inner dual tyre (pre-existing in C15)"
+  },
+  {
+   "part": "underside",
+   "wheel": "RR",
+   "faces_removed": 114,
+   "envelope_radius_m": 0.465,
+   "why": "underside shell passed through the inner dual tyre (pre-existing in C15)"
+  },
+  {
+   "part": "arch_liner_L",
+   "inner_wall_gap_mm": {
+    "from": 16.3,
+    "to": 30.0
+   },
+   "x_scale_about_outer_edge": 1.0234,
+   "why": "rear tyres were 3-5 mm from the arch liner at the closest point (pilot clearance check); pre-existing in C15"
+  },
+  {
+   "part": "arch_liner_R",
+   "inner_wall_gap_mm": {
+    "from": 16.3,
+    "to": 30.0
+   },
+   "x_scale_about_outer_edge": 1.0234,
+   "why": "rear tyres were 3-5 mm from the arch liner at the closest point (pilot clearance check); pre-existing in C15"
+  }
+ ],
+ "accessories_split": {
+  "camper_shell_01": {
+   "file": "accessories/camper_shell_01.glb",
+   "tris": 1124,
+   "mount": "bed"
+  }
+ }
+}
