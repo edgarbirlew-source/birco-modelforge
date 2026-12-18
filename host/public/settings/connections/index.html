@@ -27,6 +27,7 @@ button.primary,.btn.primary{background:var(--accent);border-color:var(--accent);
 button.danger{color:var(--bad)}button[disabled]{opacity:.5}
 .msg{font-size:14px;margin-top:8px;min-height:1.2em}
 @media (max-width:850px){button,.btn{min-height:42px}}
+#nk{display:block;word-break:break-all;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:13px;margin:6px 0}
 </style></head><body>
 <div class="wrap">
 <p class="crumb"><a href="/workbench/">ModelForge</a> › <a href="/settings/">Settings</a></p>
@@ -40,6 +41,7 @@ button.danger{color:var(--bad)}button[disabled]{opacity:.5}
 <h3>BIRCO products</h3>
 <p>The rest of the BIRCO family.</p>
 <div id="cards"></div>
+<div id="app-keys"><p class="status">Loading…</p></div>
 </div>
 <div class="group" id="app-requests">
 <h3>Model requests from apps</h3>
@@ -47,6 +49,71 @@ button.danger{color:var(--bad)}button[disabled]{opacity:.5}
 <div id="reqs"><p class="status">Loading…</p></div>
 </div>
 </div>
+<script data-panel="app-keys">
+// App keys (HashRecall-style): one card per BIRCO app under BIRCO products, styled like the PontiMax card.
+(function () {
+  var box = document.getElementById('app-keys');
+  var INFO = { perceptifx: { mark: 'PF', covers: 'Models and model requests, read only',
+    does: 'Perceptifx finds your ModelForge models and asks for new ones. Requests wait for your approval below.',
+    paste: "Perceptifx's MODELFORGE_API_KEY__PERCEPTIFX variable in Railway" } };
+  function el(t, cls, text) { var e = document.createElement(t); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function post(path, data) {
+    return fetch(path, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-MF': '1' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'Not saved.'); return j; }); });
+  }
+  function day(iso) { return (iso || '').slice(0, 10); }
+  function appCard(a, keys, fresh) {
+    var I = INFO[a.id] || { mark: a.name.slice(0, 2).toUpperCase(), covers: 'Models, read only', does: a.name + ' reads your ModelForge models.', paste: a.name };
+    var live = keys.filter(function (k) { return !k.revoked; });
+    var c = el('div', 'card'), top = el('div', 'top'), mid = el('div');
+    top.appendChild(el('div', 'mark', I.mark)); mid.appendChild(el('div', 'name', a.name)); mid.appendChild(el('div', 'covers', I.covers));
+    top.appendChild(mid); top.appendChild(el('span', 'pill ' + (live.length ? 'ok' : 'off'), live.length ? 'Connected' : 'Not connected')); c.appendChild(top);
+    c.appendChild(el('p', 'does', I.does));
+    c.appendChild(el('p', 'status', live.length ? 'Connected with key ending ' + live[0].tail + ' · made ' + day(live[0].created) : 'Not connected'));
+    var msg = el('p', 'msg');
+    if (fresh) {
+      c.appendChild(el('p', 'status', 'Copy this key now. It will not be shown again.'));
+      var code = el('code', null, fresh); code.id = 'nk'; c.appendChild(code);
+      var cb = el('div', 'btns'), copy = el('button', 'primary', 'Copy key'); copy.type = 'button';
+      copy.onclick = function () { if (navigator.clipboard) navigator.clipboard.writeText(fresh); copy.textContent = 'Copied'; };
+      cb.appendChild(copy); c.appendChild(cb);
+    } else {
+      var b = el('div', 'btns'), make = el('button', 'primary', 'Make ' + a.name + ' key'); make.type = 'button';
+      make.onclick = function () {
+        make.disabled = true;
+        post('/api/app-keys', { app: a.id }).then(function (j) { load(j.app === a.id ? j.key : null); })
+          .catch(function (e) { make.disabled = false; msg.textContent = e.message; });
+      };
+      b.appendChild(make); c.appendChild(b);
+    }
+    c.appendChild(msg);
+    keys.forEach(function (k) {
+      var row = el('div', 'top'), m = el('div');
+      m.appendChild(el('div', 'name', 'Key ending ' + k.tail)); m.appendChild(el('div', 'covers', 'Made ' + day(k.created) + (k.revoked ? ' · revoked ' + day(k.revoked) : '')));
+      row.appendChild(el('span')); row.appendChild(m);
+      if (k.revoked) row.appendChild(el('span', 'pill off', 'Revoked'));
+      else {
+        var rb = el('button', 'danger', 'Revoke'); rb.type = 'button';
+        rb.onclick = function () {
+          if (!rb.dataset.armed) { rb.dataset.armed = '1'; rb.textContent = 'Tap again to revoke'; return; }
+          rb.disabled = true; post('/api/app-keys/revoke', { id: k.id }).then(function () { load(); }).catch(function (e) { rb.disabled = false; msg.textContent = e.message; });
+        };
+        row.appendChild(rb);
+      }
+      c.appendChild(row);
+    });
+    c.appendChild(el('p', 'covers', 'App keys: make a key, then paste it into ' + I.paste + '. The key is shown once. Revoke cuts ' + a.name + ' off at once.'));
+    return c;
+  }
+  function load(fresh) {
+    fetch('/api/app-keys', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : { keys: [], apps: [] }; }).then(function (d) {
+      box.replaceChildren();
+      (d.apps || []).forEach(function (a) { box.appendChild(appCard(a, (d.keys || []).filter(function (k) { return k.app === a.id; }), fresh)); });
+    }).catch(function () { box.replaceChildren(el('p', 'status', 'Could not load app keys.')); });
+  }
+  load();
+})();
+</script>
 <script data-panel="app-requests">
 (function () {
   var box = document.getElementById('reqs');

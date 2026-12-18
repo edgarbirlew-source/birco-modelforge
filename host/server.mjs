@@ -245,7 +245,7 @@ const HTTP_SERVER = http.createServer(async (req, res) => {
     catch (e) { console.error('apps route:', e.message); if (!res.headersSent) json(res, 500, { error: 'Something went wrong. Nothing was saved.' }); }
     return;
   }
-  if (path === '/api/app-requests' || path === '/api/app-requests/decide') { // owner: approve / decline app requests
+  if (path === '/api/app-requests' || path === '/api/app-requests/decide' || path === '/api/app-keys' || path === '/api/app-keys/revoke') { // owner: app requests + app keys
     if (!PASSWORD) return send(res, 503, 'ModelForge is not configured yet (MF_PASSWORD missing).');
     try { return await handleAppRequests(req, res, url, { json, authed: r => authed(r) }); }
     catch (e) { console.error('app requests route:', e.message); if (!res.headersSent) return json(res, 500, { error: 'Something went wrong. Nothing was saved.' }); return; }
