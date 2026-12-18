@@ -16,7 +16,7 @@
 - Beveled-box and wall-opening builders, a shared PBR atlas, low-poly GLB export with triangle and size checks, and `lifeucate/render-board.mjs` to frame a model beside the style board.
 
 ## Apps API v1 (2026-12-18, PR pending)
-- Perceptifx reads the model library and files model requests with its own key `MF_APP_KEY_PERCEPTIFX` (`host/apps-api.mjs`, test `host/test-apps-api.mjs`). Requests wait on Settings › Connections for Approve / Decline and never start a build. Key not set yet: the API answers 503 until it is.
+- Perceptifx reads the model library and files model requests with its own key (`host/apps-api.mjs`, test `host/test-apps-api.mjs`). The owner makes that key on Settings › Connections › App keys (shown once, stored hashed, revocable; same as HashRecall IQ) and pastes it into Perceptifx's `MODELFORGE_API_KEY__PERCEPTIFX`. Requests wait there for Approve / Decline and never start a build. No active key: 503.
 
 ## Still open
 - Cohen v3 (Edgar judges it). PDF 15/17/19 and Comet stay as in the 2026-12-06 note until Edgar says resume.

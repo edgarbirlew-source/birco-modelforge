@@ -3,8 +3,9 @@ import { spawn } from 'node:child_process';
 import { mkdtempSync, writeFileSync, readFileSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 const t = p => mkdtempSync(join(tmpdir(), p));
-const reqDir = t('mf-areq-'), rmDir = t('mf-rm-'), catDir = t('mf-cat-'), upDir = t('mf-up-'), genDir = t('mf-gen-');
+const keyDir = t('mf-keys-'), reqDir = t('mf-areq-'), rmDir = t('mf-rm-'), catDir = t('mf-cat-'), upDir = t('mf-up-'), genDir = t('mf-gen-');
 const lib = JSON.parse(readFileSync(new URL('./public/models/library.json', import.meta.url), 'utf8'));
 const [a, b] = lib.models;
 writeFileSync(join(rmDir, 'removed.json'), JSON.stringify({ removed: { [b.id]: { at: 'x' } } }));
@@ -12,7 +13,7 @@ writeFileSync(join(catDir, 'moves.json'), JSON.stringify({ moves: { [a.id]: 'veh
 const KEY = 'pfx-test-key-0123456789abcdef';
 const port = 20080 + Math.floor(Math.random() * 800), base = `http://127.0.0.1:${port}`;
 const env = { ...process.env, PORT: String(port), MF_PASSWORD: 'test-pass', MF_UPLOAD_DIR: upDir, MF_GEN_DIR: genDir, MF_REMOVED_DIR: rmDir,
-  MF_CATEGORIES_DIR: catDir, MF_APP_REQUESTS_DIR: reqDir, MF_APP_KEY_PERCEPTIFX: KEY, MF_PUBLIC_URL: 'https://mf.test', OPENAI_API_KEY: '', REPLICATE_API_TOKEN: '', MF_INBOX_KEY: '' };
+  MF_CATEGORIES_DIR: catDir, MF_APP_REQUESTS_DIR: reqDir, MF_APP_KEYS_DIR: keyDir, MF_APP_KEY_PERCEPTIFX: KEY, MF_PUBLIC_URL: 'https://mf.test', OPENAI_API_KEY: '', REPLICATE_API_TOKEN: '', MF_INBOX_KEY: '' };
 const srv = spawn(process.execPath, ['server.mjs'], { env, stdio: 'inherit' });
 await new Promise(r => setTimeout(r, 700));
 const ok = (c, m) => { if (!c) { console.error('FAIL', m); srv.kill(); process.exit(1); } console.log('ok', m); };
@@ -59,6 +60,33 @@ try {
 // No key set: the API fails closed.
 const port2 = port + 1, srv2 = spawn(process.execPath, ['server.mjs'], { env: { ...env, PORT: String(port2), MF_APP_KEY_PERCEPTIFX: '' }, stdio: 'inherit' });
 await new Promise(r => setTimeout(r, 700));
-try { const r = await fetch(`http://127.0.0.1:${port2}/api/apps/v1/models`, { headers: auth }); if (r.status !== 503) { console.error('FAIL no key set should be 503'); process.exit(1); } console.log('ok no key set: 503'); }
-finally { srv2.kill(); }
+const ok2 = (c, m) => { if (!c) { console.error('FAIL', m); srv2.kill(); process.exit(1); } console.log('ok', m); };
+try {
+  const b2 = `http://127.0.0.1:${port2}`;
+  let r = await fetch(b2 + '/api/apps/v1/models', { headers: auth }); ok2(r.status === 503, 'no key made and no env key: 503');
+  // Owner-made keys (same pattern as HashRecall IQ): made on Settings > Connections, shown once, stored hashed, revocable.
+  r = await fetch(b2 + '/api/app-keys'); ok2(r.status === 401, 'key list needs sign-in');
+  r = await fetch(b2 + '/login', { method: 'POST', body: 'password=test-pass', headers: { 'content-type': 'application/x-www-form-urlencoded' }, redirect: 'manual' });
+  const ck = r.headers.get('set-cookie').split(';')[0], mf = { cookie: ck, 'x-mf': '1', 'content-type': 'application/json' };
+  r = await fetch(b2 + '/api/app-keys', { method: 'POST', headers: { cookie: ck, 'content-type': 'application/json' }, body: JSON.stringify({ app: 'perceptifx' }) });
+  ok2(r.status === 403, 'making a key needs the X-MF header');
+  r = await fetch(b2 + '/api/app-keys', { method: 'POST', headers: mf, body: JSON.stringify({ app: 'nope' }) }); ok2(r.status === 400, 'unknown app is refused');
+  r = await fetch(b2 + '/api/app-keys', { method: 'POST', headers: mf, body: JSON.stringify({ app: 'perceptifx' }) }); let d = await r.json();
+  ok2(r.status === 201 && /^mfk_[A-Za-z0-9_-]{40,}$/.test(d.key) && d.tail === d.key.slice(-4), 'owner makes a Perceptifx key, shown once');
+  const made = d.key, kid = d.id;
+  const stored = readFileSync(join(keyDir, 'keys.json'), 'utf8');
+  ok2(!stored.includes(made) && stored.includes(createHash('sha256').update(made).digest('hex')), 'only the hash is stored');
+  r = await fetch(b2 + '/api/app-keys', { headers: { cookie: ck } }); d = await r.json();
+  ok2(r.ok && d.keys[0].id === kid && !('key' in d.keys[0]) && !('hash' in d.keys[0]) && d.apps.some(a => a.id === 'perceptifx'), 'list shows the key without the key or hash');
+  r = await fetch(b2 + '/api/apps/v1/models', { headers: { authorization: 'Bearer ' + made } }); d = await r.json();
+  ok2(r.ok && d.app === 'perceptifx', 'the made key reads models');
+  r = await fetch(b2 + '/api/apps/v1/models', { headers: { authorization: 'Bearer mfk_' + 'x'.repeat(43) } }); ok2(r.status === 401, 'a wrong mfk_ key is refused');
+  r = await fetch(b2 + '/settings/connections/', { headers: { cookie: ck } }); ok2(r.ok && (await r.text()).includes('App keys'), 'owner page shows the App keys panel');
+  r = await fetch(b2 + '/api/app-keys/revoke', { method: 'POST', headers: mf, body: JSON.stringify({ id: kid }) }); d = await r.json();
+  ok2(r.ok && d.key.revoked, 'owner revokes the key');
+  r = await fetch(b2 + '/api/apps/v1/models', { headers: { authorization: 'Bearer ' + made } }); ok2(r.status === 503, 'revoked key stops working (no active key left: 503)');
+  r = await fetch(b2 + '/api/app-keys', { method: 'POST', headers: mf, body: JSON.stringify({ app: 'perceptifx' }) }); const k2 = (await r.json()).key;
+  r = await fetch(b2 + '/api/apps/v1/models', { headers: { authorization: 'Bearer ' + made } }); ok2(r.status === 401, 'old revoked key still refused after a new key is made');
+  r = await fetch(b2 + '/api/apps/v1/models', { headers: { authorization: 'Bearer ' + k2 } }); ok2(r.ok, 'new key works');
+} finally { srv2.kill(); }
 console.log('apps api: all ok');

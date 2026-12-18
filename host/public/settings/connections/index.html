@@ -27,6 +27,7 @@ button.primary,.btn.primary{background:var(--accent);border-color:var(--accent);
 button.danger{color:var(--bad)}button[disabled]{opacity:.5}
 .msg{font-size:14px;margin-top:8px;min-height:1.2em}
 @media (max-width:850px){button,.btn{min-height:42px}}
+#nk{display:block;word-break:break-all;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px;margin:6px 0}
 </style></head><body>
 <div class="wrap">
 <p class="crumb"><a href="/workbench/">ModelForge</a> › <a href="/settings/">Settings</a></p>
@@ -41,12 +42,65 @@ button.danger{color:var(--bad)}button[disabled]{opacity:.5}
 <p>The rest of the BIRCO family.</p>
 <div id="cards"></div>
 </div>
+<div class="group" id="app-keys">
+<h3>App keys</h3>
+<p>Make a key here, then paste it into the other app (for Perceptifx: its MODELFORGE_API_KEY__PERCEPTIFX variable). The key is shown once. Revoke cuts that app off at once.</p>
+<div id="newkey" class="card" hidden><p class="status">Copy this key now. It will not be shown again.</p><code id="nk"></code><div class="btns"><button id="nkcopy" class="primary">Copy key</button></div></div>
+<div id="keys"><p class="status">Loading…</p></div>
+</div>
 <div class="group" id="app-requests">
 <h3>Model requests from apps</h3>
 <p>Other BIRCO apps (like Perceptifx) can ask for a new model. Approve only marks the request; nothing is built or paid for until you start it on the Uploads screen.</p>
 <div id="reqs"><p class="status">Loading…</p></div>
 </div>
 </div>
+<script data-panel="app-keys">
+(function () {
+  var box = document.getElementById('keys'), nk = document.getElementById('nk'), nkBox = document.getElementById('newkey');
+  function el(t, cls, text) { var e = document.createElement(t); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function post(path, data) {
+    return fetch(path, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-MF': '1' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'Not saved.'); return j; }); });
+  }
+  document.getElementById('nkcopy').onclick = function () { if (navigator.clipboard) navigator.clipboard.writeText(nk.textContent); this.textContent = 'Copied'; };
+  function load() {
+    fetch('/api/app-keys', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : { keys: [], apps: [] }; }).then(function (d) {
+      box.replaceChildren();
+      var msg = el('p', 'msg'), make = el('div', 'btns');
+      (d.apps || []).forEach(function (a) {
+        var b = el('button', 'primary', 'Make ' + a.name + ' key');
+        b.onclick = function () {
+          b.disabled = true;
+          post('/api/app-keys', { app: a.id }).then(function (j) { nk.textContent = j.key; nkBox.hidden = false; document.getElementById('nkcopy').textContent = 'Copy key'; load(); })
+            .catch(function (e) { b.disabled = false; msg.textContent = e.message; });
+        };
+        make.appendChild(b);
+      });
+      box.appendChild(make); box.appendChild(msg);
+      var list = d.keys || [];
+      if (!list.length) { box.appendChild(el('p', 'status', 'No keys yet.')); return; }
+      list.forEach(function (k) {
+        var c = el('div', 'card'), top = el('div', 'top');
+        top.appendChild(el('div', 'mark', (k.app_name || '?').slice(0, 2).toUpperCase()));
+        var mid = el('div'); mid.appendChild(el('div', 'name', k.app_name + ' key ending ' + k.tail)); mid.appendChild(el('div', 'covers', 'Made ' + (k.created || '').slice(0, 10) + (k.revoked ? ' · revoked ' + k.revoked.slice(0, 10) : '')));
+        top.appendChild(mid);
+        top.appendChild(el('span', 'pill ' + (k.revoked ? 'off' : 'ok'), k.revoked ? 'revoked' : 'active'));
+        c.appendChild(top);
+        if (!k.revoked) {
+          var b = el('div', 'btns'), rb = el('button', 'danger', 'Revoke'), m2 = el('p', 'msg');
+          rb.onclick = function () {
+            if (!confirm('Revoke this ' + k.app_name + ' key? ' + k.app_name + ' stops reaching ModelForge at once.')) return;
+            rb.disabled = true; post('/api/app-keys/revoke', { id: k.id }).then(load).catch(function (e) { rb.disabled = false; m2.textContent = e.message; });
+          };
+          b.appendChild(rb); c.appendChild(b); c.appendChild(m2);
+        }
+        box.appendChild(c);
+      });
+    }).catch(function () { box.replaceChildren(el('p', 'status', 'Could not load keys.')); });
+  }
+  load();
+})();
+</script>
 <script data-panel="app-requests">
 (function () {
   var box = document.getElementById('reqs');
