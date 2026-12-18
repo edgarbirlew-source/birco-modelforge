@@ -1684,6 +1684,86 @@
    "closet": "closet/milo_v5_rigged.closet.json"
   },
   {
+   "id": "milo_v6",
+   "title": "Lifeucate / Milo v6 PREVIEW (review pending): eye sockets fit the eyeballs, clean shoulders with arms up, smooth tank top edges",
+   "date": "2026-12-17",
+   "glb": "data/milo_v6.glb",
+   "sha256": "5e904980bbfea422fed43086d716b139d20fa7a1f85f27f834aaff32a26d249b",
+   "thumb": "img/milo_v6.jpg",
+   "photos": [
+    "img/milo_v6.jpg",
+    "img/milo_v6_shoulders_before_after.jpg",
+    "img/milo_v6_eyes_before_after.jpg",
+    "img/milo_v6_turnaround.jpg",
+    "img/milo_v6_closeups.jpg"
+   ],
+   "summary": "PREVIEW (Dec 17), fixes Edgar's 6:19 PM screenshots on milo_v5_final (kept unchanged for rollback). The causes were the rig and base mesh, not the textures. Eyes: the right eyeball was an oversized flattened shape, now a mirror of the round left one; both sockets refit to the eyeball, lids sealed to it, old rim paint repainted to skin. Shoulders: the arm joint sat on the skin surface and the upper arm was weighted half to the chest; the joint now sits inside the shoulder and the upper arm follows the arm bone. Each upper arm in the base mesh was an open, ragged half shell (the shards seen with arms up); it is rebuilt as one closed, smooth arm. There was no body under the tank top, so the armholes looked through to the far side; a skin layer now sits behind each armhole. Tank top: weights from the body, smoothed neckline and armhole edges, no arm-bone pull, loose armpit patch and hidden inside liner removed. 99,007 triangles. Remaining: a faint colour seam above the elbow.",
+   "source": "ModelForge, CPU only, numpy, no paid tools: tools/lifeucate/milo/v6/run_v6.sh (8 steps on milo_v5_final.glb).",
+   "kind": "character",
+   "category": "people",
+   "layers": [
+    "body",
+    "hair",
+    "top",
+    "bottoms"
+   ],
+   "rig": {
+    "armature": "rig_root",
+    "bones": [
+     "hips",
+     "spine",
+     "chest",
+     "neck",
+     "head",
+     "shoulder.L",
+     "upperarm.L",
+     "forearm.L",
+     "hand.L",
+     "shoulder.R",
+     "upperarm.R",
+     "forearm.R",
+     "hand.R",
+     "thigh.L",
+     "shin.L",
+     "foot.L",
+     "thigh.R",
+     "shin.R",
+     "foot.R"
+    ],
+    "clips": [
+     "Idle",
+     "Walk",
+     "Run",
+     "Wave",
+     "Cheer",
+     "Point",
+     "Talk",
+     "Sit",
+     "Climb"
+    ]
+   },
+   "closet": "closet/milo_v5_rigged.closet.json",
+   "short": "Milo v6 (preview)",
+   "checks": [
+    [
+     "Three-AI review pending (this file 5e904980bbfe)",
+     null
+    ],
+    [
+     "Checked by render: Cheer, Wave, Climb from front, both sides, back and 3/4; Idle; eye close-ups with blink",
+     true
+    ],
+    [
+     "Under 100k triangles (99,007, rule R8)",
+     true
+    ],
+    [
+     "Owner look review",
+     null
+    ]
+   ]
+  },
+  {
    "id": "lifeucate_bank_v1",
    "title": "Lifeucate town / Bank v1, built from the approved bank drawing",
    "short": "Bank v1",
