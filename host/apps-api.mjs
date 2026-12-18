@@ -222,9 +222,13 @@ export async function handleAppConnect(req, res, url, { json, authed }) {
     if (!authed(req)) return send(200, connectPage('Sign in to ModelForge', `<p>Sign in to ModelForge first, then go back to ${esc(name)} and tap Connect again.</p><p><a href="/login">Sign in</a></p>`));
     if (req.method === 'GET') {
       const hidden = ['app', 'redirect_uri', 'state', 'code_challenge', 'code_challenge_method'].map(k => `<input type="hidden" name="${k}" value="${esc(q[k])}">`).join('');
+      // Chrome applies CSP form-action to the redirect after a form posts too, so 'self' alone silently blocks the 302 back
+      // to the app and Allow / Cancel look dead (Edgar 2026-12-18, Fold). Allow only this app's own return-address origins.
+      const origins = [...new Set(redirectsFor(app).map(r => { try { return new URL(r).origin; } catch { return ''; } }).filter(Boolean))];
+      const csp = CONNECT_HEAD['Content-Security-Policy'].replace("form-action 'self'", `form-action 'self' ${origins.join(' ')}`);
       return send(200, connectPage('Connect ModelForge', `<form method="post" action="/api/apps/connect/authorize">${hidden}
 <p>Let <b>${esc(name)}</b> use ModelForge?</p><p>It can list your models and ask you for new ones. Nothing is built or paid for without you. You can cut it off on Settings › Connections.</p>
-<button name="decision" value="allow">Allow</button><button class="sec" name="decision" value="deny">Cancel</button></form>`));
+<button name="decision" value="allow">Allow</button><button class="sec" name="decision" value="deny">Cancel</button></form>`), { 'Content-Security-Policy': csp });
     }
     if (q.decision !== 'allow') return back({ error: 'access_denied', state });
     for (const [k, v] of codes) if (v.exp < Date.now()) codes.delete(k);

@@ -28,6 +28,8 @@ try {
   ok(html.includes('Sign in to ModelForge') && !html.includes('name="decision"'), 'Allow needs the owner sign-in');
   r = await fetch(base + '/api/apps/connect/authorize?' + new URLSearchParams(q), { headers: { cookie } }); html = await r.text();
   ok(r.ok && html.includes('Let <b>Perceptifx</b> use ModelForge?') && r.headers.get('x-frame-options') === 'DENY', 'Allow screen shown, cannot be framed');
+  const fa = (r.headers.get('content-security-policy') || '').match(/form-action ([^;]*)/)?.[1].trim().split(/\s+/) || [];
+  ok(fa.includes("'self'") && fa.includes('https://perceptifx.com') && fa.length === 2, 'Allow and Cancel may land back on Perceptifx (CSP form-action covers the redirect)');
   r = await fetch(base + '/api/apps/connect/authorize', form({ ...q, decision: 'deny' }, { cookie }));
   ok(r.status === 302 && new URL(r.headers.get('location')).searchParams.get('error') === 'access_denied', 'Cancel goes back with access_denied');
   r = await fetch(base + '/api/apps/connect/authorize', form({ ...q, decision: 'allow' }, { cookie }));
