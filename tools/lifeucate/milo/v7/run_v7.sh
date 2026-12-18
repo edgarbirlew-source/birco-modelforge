@@ -6,7 +6,10 @@
 set -euo pipefail
 H=$(cd "$(dirname "$0")" && pwd); ROOT=$(cd "$H/../../../.." && pwd)
 D=$ROOT/host/public/models/data
-CUT=0.9 python3 "$H/merge.py" "$D/milo_v5_speech.glb" "$D/milo_v6.glb" "$D/milo_v7.glb"
+T=$(mktemp --suffix=.glb); trap 'rm -f "$T"' EXIT
+CUT=0.9 python3 "$H/merge.py" "$D/milo_v5_speech.glb" "$D/milo_v6.glb" "$T"
+# armpits: underarm skin follows the raised arm; the skin patch inside each armhole gets one even shade (no fan streaks)
+MK=9 MF=5 INS=0 NX=0.6 NY=-0.8 python3 "$H/armpit.py" "$T" "$D/milo_v7.glb"
 sha256sum "$D/milo_v7.glb"
 python3 - "$D/milo_v7.glb" <<'PY'
 import sys,json,struct
