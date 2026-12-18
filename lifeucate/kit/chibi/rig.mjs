@@ -1,6 +1,7 @@
 /* lifeucate-rig-v1 skeleton for the chibi kit (exact bone and socket names from docs/MODELFORGE-SPEC.md section 3) and a skinned GLB writer.
    Rest pose is the A-pose (arms 20 degrees off the body), bones carry translation only, so mesh vertices are authored directly in rest-pose world space. */
 import * as THREE from 'three';
+import { embeddedLayerRoots } from './embedded-layers.mjs';
 import { V } from './mesh.mjs';
 const D2R = Math.PI / 180;
 export const ARM = { shoulder: [0.186, 0.965, 0], up: V(Math.sin(20 * D2R), -Math.cos(20 * D2R), 0.03).normalize(), fo: V(Math.sin(17 * D2R), -Math.cos(17 * D2R) * Math.cos(9 * D2R), Math.sin(9 * D2R)).normalize(), upLen: 0.205, foLen: 0.185 };
@@ -43,7 +44,9 @@ export function writeChibiGLB(parts, opts) {
       attrs.JOINTS_0 = acc(J, 'VEC4', 5121, n, 34962); attrs.WEIGHTS_0 = acc(W, 'VEC4', 5126, n, 34962);
     }
     const ia = M.idx, idx = acc(new Uint16Array(ia), 'SCALAR', 5123, ia.length, 34963); if (n > 65535) throw new Error('too many vertices');
-    meshes.push({ name: pt.name, primitives: [{ attributes: attrs, indices: idx, material: 0 }] }); const node = { name: pt.name, mesh: meshes.length - 1, extras: pt.extras }; if (pt.skin) node.skin = 0; if (pt.translation) node.translation = pt.translation.map((v) => v * scale); nodes.push(node); meshNodes.push(nodes.length - 1);
+    const material = opts.embeddedLayerOptions ? mats.length : 0;
+    if (opts.embeddedLayerOptions) mats.push({ ...structuredClone(mats[0]), name: 'part_' + pt.name });
+    meshes.push({ name: pt.name, primitives: [{ attributes: attrs, indices: idx, material }] }); const node = { name: pt.name, mesh: meshes.length - 1, extras: pt.extras }; if (pt.skin) node.skin = 0; if (pt.translation) node.translation = pt.translation.map((v) => v * scale); nodes.push(node); meshNodes.push(nodes.length - 1);
   });
   if (opts.skeleton) {
     const ibm = new Float32Array(SKIN_BONES.length * 16); SKIN_BONES.forEach((b, i) => { const m = new THREE.Matrix4().makeTranslation(-b.pos.x * scale, -b.pos.y * scale, -b.pos.z * scale); m.toArray(ibm, i * 16); });
@@ -56,7 +59,8 @@ export function writeChibiGLB(parts, opts) {
       const inp = acc(new Float32Array(t.times), 'SCALAR', 5126, t.times.length, undefined, [[t.times[0]], [t.times[t.times.length - 1]]]), out = acc(new Float32Array(vals), t.path === 'translation' ? 'VEC3' : 'VEC4', 5126, t.times.length);
       a.samplers.push({ input: inp, output: out, interpolation: 'LINEAR' }); ch.sampler = a.samplers.length - 1; }); });
   }
-  const roots = opts.skeleton ? [idxOf.root, ...meshNodes] : meshNodes;
+  const partRoots = opts.embeddedLayerOptions ? embeddedLayerRoots(nodes, meshNodes) : meshNodes;
+  const roots = opts.skeleton ? [idxOf.root, ...partRoots] : partRoots;
   const json = { asset: { version: '2.0', generator: 'BIRCO ModelForge lifeucate chibi kit', extras: opts.extras }, scene: 0, scenes: [{ nodes: roots }], nodes, meshes, materials: mats, accessors: accs, bufferViews: views, buffers: [{ byteLength: len }] };
   if (animations) json.animations = animations;
   if (skins) json.skins = skins; if (textures) { json.textures = textures; json.images = images; json.samplers = samplers; }

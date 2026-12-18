@@ -35,6 +35,8 @@
 - Directions to Edgar: one step per line, one thing at a time.
 
 ## Hard constraints
+
+- **Functional parts on every new build or revised candidate (Edgar, Dec 16 2026):** use [the functional-parts build contract](docs/FUNCTIONAL_PARTS_BUILD_RULE.md) regardless of category or entry path. All meaningful parts must be independently editable; intentional movement, wardrobe and face controls must work on the exact export. Missing or unknown evidence means preview/needs work, never Ready. Use the same verified operation for manual and in-app AI repairs. Keep approved versions append-only; no silent or paid rebuilds.
 - **Everything runs inside ModelForge** through its own built-in AI APIs and pipeline. No outside tools for model work. That includes no Blender, which supersedes older docs that mention a Blender worker.
 - **Three-reviewer gate before the owner** (2026-12-04, replaced the 2-of-3 vote): Claude, Gemini and OpenAI must all give a valid structured review of the exact file (sha256) with the same labelled photos and renders; any major finding = Needs correction; any missing reviewer, photo, render, hash or reference = Review incomplete (`host/review-gate.mjs`). Edgar is the last say, not the first.
 - **AI context:** `docs/AI_OPERATING_GUIDE.md` is the operating guide for the built-in AIs; its compact form `host/reviewer-guide.mjs` goes into every review prompt. Keep both in step with the code.
