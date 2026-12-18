@@ -2584,6 +2584,88 @@
    "kind": "building",
    "category": "buildings",
    "use": "preview"
+  },
+  {
+   "id": "milo_v7",
+   "title": "Lifeucate / Milo v7 PREVIEW (review pending): the v5 face Edgar liked, arms up without tearing at the underarms and back, hair colour can change",
+   "date": "2026-12-18",
+   "glb": "data/milo_v7.glb",
+   "sha256": "69ce34e548b6fbf41834d0e4a4d184dd08cd88073e38eb125836c7d7ac9083dd",
+   "thumb": "img/milo_v7.jpg",
+   "photos": [
+    "img/milo_v7.jpg",
+    "img/milo_v7_arms_up_before_after.jpg",
+    "img/milo_v7_face_and_hair.jpg"
+   ],
+   "summary": "PREVIEW (Dec 18). Edgar: the earlier Milo was very close; only raising the arms broke the underarms and back. So v7 keeps the head of milo_v5_speech unchanged (face, painted eyes, 40 face and talking shapes) and puts it on the milo_v6 shoulder rig, arms and tank top, which fixed the arms-up tearing (v5's shirt was fused to the skin and had no shoulder bones). The rebuilt template head (PR #834) is not used, and v6's separate eyeball meshes are dropped. Hair is its own material named 'hair' (scene extras hair_material) so its colour can change; default colour matches the original. 94,739 triangles. v5_speech and v6 stay unchanged for rollback.",
+   "source": "ModelForge, CPU only, numpy + scipy + Pillow, no paid tools: tools/lifeucate/milo/v7/run_v7.sh (merges milo_v5_speech.glb head onto milo_v6.glb body).",
+   "kind": "character",
+   "category": "people",
+   "layers": [
+    "body",
+    "hair",
+    "top",
+    "bottoms"
+   ],
+   "rig": {
+    "armature": "rig_root",
+    "bones": [
+     "hips",
+     "spine",
+     "chest",
+     "neck",
+     "head",
+     "shoulder.L",
+     "upperarm.L",
+     "forearm.L",
+     "hand.L",
+     "shoulder.R",
+     "upperarm.R",
+     "forearm.R",
+     "hand.R",
+     "thigh.L",
+     "shin.L",
+     "foot.L",
+     "thigh.R",
+     "shin.R",
+     "foot.R"
+    ],
+    "clips": [
+     "Idle",
+     "Walk",
+     "Run",
+     "Wave",
+     "Cheer",
+     "Point",
+     "Talk",
+     "Sit",
+     "Climb"
+    ]
+   },
+   "closet": "closet/milo_v5_rigged.closet.json",
+   "short": "Milo v7 (preview)",
+   "checks": [
+    [
+     "Three-AI review pending (this file 69ce34e548b6)",
+     null
+    ],
+    [
+     "Checked by render: Cheer arms up and Climb from front, back and side, next to v5_speech with the same motion; face close-up; red and blond hair recolour",
+     true
+    ],
+    [
+     "Stretched triangles with arms up match v6 (53 body triangles at Cheer 1.0)",
+     true
+    ],
+    [
+     "Under 100k triangles (94,739, rule R8)",
+     true
+    ],
+    [
+     "Owner look review",
+     null
+    ]
+   ]
   }
  ]
 }
