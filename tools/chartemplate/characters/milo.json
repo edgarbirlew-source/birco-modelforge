@@ -1,0 +1,240 @@
+{
+  "id": "milo",
+  "name": "Milo",
+  "source_art": "milo_master_profile (sheet sha256 e840b5a5...), measured spec lifeucate/modelsheets/milo/spec.json",
+  "note": "Heights: spec landmarks with the 3.5 cm shoe sole removed, scaled to the 128 cm barefoot master profile.",
+  "age_child": 0.75,
+  "face_targets": [
+    [
+      "eyes/l-eye-scale-incr.target",
+      1.0
+    ],
+    [
+      "eyes/r-eye-scale-incr.target",
+      1.0
+    ],
+    [
+      "eyes/l-eye-bag-decr.target",
+      1.0
+    ],
+    [
+      "eyes/r-eye-bag-decr.target",
+      1.0
+    ],
+    [
+      "nose/nose-scale-horiz-decr.target",
+      0.4
+    ],
+    [
+      "nose/nose-scale-vert-decr.target",
+      0.5
+    ],
+    [
+      "head/head-round.target",
+      0.6
+    ],
+    [
+      "head/head-age-decr.target",
+      1.0
+    ],
+    [
+      "head/head-fat-incr.target",
+      0.4
+    ],
+    [
+      "head/head-scale-horiz-incr.target",
+      1.0
+    ],
+    [
+      "head/head-scale-depth-incr.target",
+      0.6
+    ],
+    [
+      "head/head-scale-vert-incr.target",
+      0.4
+    ],
+    [
+      "torso/torso-muscle-pectoral-decr.target",
+      1.0
+    ]
+  ],
+  "fit": {
+    "neck_base": 0.884,
+    "knee": 0.213,
+    "hip_joint": 0.398,
+    "ankle": 0.068,
+    "shoulder_joint": 0.786,
+    "shoulder_joint_x": 0.095,
+    "upperarm_len": 0.171,
+    "forearm_len": 0.126,
+    "head_scale": [
+      1.5,
+      1.25,
+      1.4
+    ],
+    "chin": 0.92,
+    "eye_scale": 1.35,
+    "jaw_scale": [
+      1.4,
+      1.2,
+      1.35
+    ],
+    "neck_thick": 1.45
+  },
+  "eye_radius_scale": 0.985,
+  "colors": {
+    "skin": [
+      0.87,
+      0.62,
+      0.45
+    ],
+    "lips": [
+      0.76,
+      0.45,
+      0.38
+    ],
+    "mouth": [
+      0.35,
+      0.09,
+      0.1
+    ],
+    "teeth": [
+      0.96,
+      0.95,
+      0.9
+    ],
+    "tongue": [
+      0.75,
+      0.33,
+      0.33
+    ],
+    "iris": [
+      0.36,
+      0.2,
+      0.09
+    ],
+    "brows": [
+      0.18,
+      0.1,
+      0.06
+    ],
+    "hair": [
+      0.2,
+      0.11,
+      0.06
+    ],
+    "tank": [
+      0.94,
+      0.93,
+      0.89
+    ],
+    "shorts": [
+      0.29,
+      0.33,
+      0.2
+    ]
+  },
+  "brows": {
+    "dx": 0.004,
+    "dy": 0.03,
+    "half_len": 0.021,
+    "thick": 0.0052,
+    "arch": 0.004,
+    "height": 0.0022
+  },
+  "hair": {
+    "hairline": [
+      0.6,
+      0.45,
+      0.25,
+      0.08,
+      -0.1,
+      -0.5,
+      -0.85
+    ],
+    "volume": [
+      0.03,
+      0.042,
+      0.018,
+      0.03
+    ],
+    "min_thick": 0.004,
+    "taper": 0.025,
+    "curl_count": 520,
+    "curl_size": 0.012,
+    "curl_height": 0.012,
+    "seed": 7
+  },
+  "clothes": {
+    "tank": {
+      "neck_y": 0.87,
+      "neck_w": 0.052,
+      "front_depth": 0.075,
+      "back_depth": 0.04,
+      "armhole_r": 0.07,
+      "armhole_dy": -0.045,
+      "armhole_dx": 0.012,
+      "hem_y": 0.5,
+      "inner": 0.0012,
+      "outer": 0.0065,
+      "wsmooth": 6,
+      "rim_band": 3,
+      "rim_smooth": 8,
+      "surface_smooth": 12,
+      "surface_smooth_keep": 9,
+      "arm_keep": 0.9,
+      "fold_thin": 0.97,
+      "fold_smooth": 3,
+      "hem_flare": [
+        0.006,
+        0.09,
+        0.006
+      ]
+    },
+    "shorts": {
+      "hem_y": 0.3,
+      "waist_y": 0.565,
+      "inner": 0.0015,
+      "outer": 0.005,
+      "skin_push": 0.006,
+      "normal_smooth": 16,
+      "even_outer": 30,
+      "rim_band": 3,
+      "rim_smooth": 8,
+      "hem_flare": [
+        0.004,
+        0.03
+      ]
+    }
+  },
+  "lid_targets": [
+    [
+      "eyes/l-eye-height2-incr.target",
+      0.8
+    ],
+    [
+      "eyes/r-eye-height2-incr.target",
+      0.8
+    ]
+  ],
+  "iris_r": 0.7,
+  "pupil_r": 0.3,
+  "correctives": {
+    "cloth_own": {
+      "bottoms__shorts": [
+        "corr_hips2"
+      ]
+    },
+    "knee_mid": 55,
+    "hips2_mid": true
+  },
+  "deep_push": [
+    0.012,
+    0.03
+  ],
+  "rim_push": 0.007,
+  "weights": {
+    "shoulder_relax": 40,
+    "shoulder_spread": 6
+  }
+}
