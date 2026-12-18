@@ -71,6 +71,7 @@ jobs:
       - run: node test-connect.mjs   # BIRCO-APPLINK-HUB v1 + BIRCO-ASK v1 (Connect, ask API, company A vs B)
         working-directory: host
       - run: node test-apps-api.mjs   # Apps API v1 (Perceptifx key): models list, requests wait for the owner, never start a build
+        working-directory: host
       - run: node test-app-connect.mjs   # One-tap Connect (Perceptifx): owner taps Allow, PKCE code swap, app gets its own revocable key
         working-directory: host
       - run: node test-gen.mjs   # on-screen image to 3D against a fake Replicate API (no paid runs): confirm, cap, ledger, result
