@@ -38,3 +38,11 @@ Based on ModelForge main `bf066bcf2ee455f450e8ea1597290ff7764c0684`.
 3. Check the resulting GLB for exactly one character, recognizable silhouette, actual triangle count and rig behavior. The vision box is an estimate. One input removes the specific multi-silhouette trigger, but does not guarantee a good mesh or an exact triangle count. Leave the existing review and approval gates in place.
 
 When the classifier is unavailable, returns no usable box, or the crop cannot be written, the existing upload path continues as requested. A full sheet that falls back could still produce duplicates. Vision API calls have their own metered cost outside the current 3D budgets. The automated tests use synthetic images and mocked providers; no real vision, Replicate, or RunPod jobs were started.
+
+## Character sheet intake (Uploads screen character builds)
+
+A character build no longer sends a whole turnaround or model sheet to the reviewers. `host/sheet_figures.mjs` finds each standing figure on the sheet from its pixels (edges, filled outlines, joined parts) and trims caption pills that touch a head. ModelForge then draws numbered boxes on a preview and asks `gpt-4o-mini` only which way each numbered figure faces and whether it is complete. The largest complete front, left, right and back figures become the multi-view input the three reviewers check, exactly as for a set of separate photos. A sheet with only a usable front builds from that front crop.
+
+- On whenever the web service has `OPENAI_API_KEY` (one small vision call per character build, up to two more on a retry). Set `MF_TURNAROUND_VISION=0` to switch it off.
+- The older box-proposal crop paths above (multi-photo uploads and the Rodin generator) still need `MF_TURNAROUND_VISION=1`.
+- Tests: `node --test host/test-sheet-intake.mjs` (synthetic sheets only, no real photos).
