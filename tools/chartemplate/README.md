@@ -69,6 +69,7 @@ check, not the spike and stretch checks, since nobody can see them.
 | `hair.envelope`, `envelope_scale` | grows the hair out to the silhouette measured from the sheet's front and side views |
 | `hair.fringe`, `lock_length` | points the hairline over the forehead and stretches the curls into locks |
 | `hair.sliver_relax`, `sliver_aspect` | evens out thin triangles in the hair so locks don't needle when the head moves |
+| `colors.hair` | default hair colour. It is stored on the `hair` material (the curl shading is grey vertex colour), so a game recolours the hair by setting that material's colour; brows have their own `brow` material |
 
 ## Files
 

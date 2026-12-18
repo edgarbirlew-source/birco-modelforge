@@ -466,12 +466,12 @@ class Character:
             edge = np.clip(g / 0.008, 0, 1)
             return off + bump * h['curl_height'] * (0.35 + 0.65 * edge)
 
-        hair_rgb = np.array(self.spec['colors']['hair'])
-
+        # Grey curl shading only: the hair colour lives on the 'hair' material
+        # (baseColorFactor), so a game can recolour the hair at runtime.
         def color(Vs, src, P, N):
             bmp = self.hair_bump[src]
-            k = 0.55 + 0.45 * bmp
-            return np.c_[np.clip(hair_rgb[None] * k[:, None], 0, 1), np.ones(len(src))]
+            k = np.clip(0.55 + 0.45 * bmp, 0, 1)
+            return np.c_[k, k, k, np.ones(len(src))]
         self.region_shell('hair__curls', f, -0.0012, 0.0, 'hair', subdiv=h.get('subdiv', 2), role='hair', smooth=10,
                           d_out_fn=dout, color=color, morphs=True, min_frac=0.2)
 
@@ -928,7 +928,7 @@ def export(ch, path, clip_fps=30):
     g = glbio.GLB()
     cols = ch.spec['colors']
     matcol = {'skin': [1, 1, 1], 'eye': [1, 1, 1], 'teeth': cols['teeth'], 'tongue': cols['tongue'],
-              'brow': cols['brows'], 'hair': [1, 1, 1], 'tank': cols['tank'], 'shorts': cols['shorts']}
+              'brow': cols['brows'], 'hair': cols['hair'], 'tank': cols['tank'], 'shorts': cols['shorts']}
     mid = {}
     eye_tex = g.image(Pm.eye_texture(iris=tuple(cols['iris']), iris_r=ch.spec.get('iris_r', 0.62), pupil_r=ch.spec.get('pupil_r', 0.27)))
     for m, kw in MATS.items():
