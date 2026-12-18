@@ -89,7 +89,7 @@ button.danger{color:var(--bad)}button[disabled]{opacity:.5}
     c.appendChild(msg);
     keys.forEach(function (k) {
       var row = el('div', 'top'), m = el('div');
-      m.appendChild(el('div', 'name', 'Key ending ' + k.tail)); m.appendChild(el('div', 'covers', 'Made ' + day(k.created) + (k.revoked ? ' · revoked ' + day(k.revoked) : '')));
+      m.appendChild(el('div', 'name', 'Key ending ' + k.tail)); m.appendChild(el('div', 'covers', (k.via === 'connect' ? 'Connected from ' + a.name + ' · ' : 'Made ') + day(k.created) + (k.revoked ? ' · revoked ' + day(k.revoked) : '')));
       row.appendChild(el('span')); row.appendChild(m);
       if (k.revoked) row.appendChild(el('span', 'pill off', 'Revoked'));
       else {
