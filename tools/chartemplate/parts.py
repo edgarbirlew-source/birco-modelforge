@@ -424,6 +424,26 @@ def clean_slivers(attrs, T, max_aspect=8.0, passes=8):
     return A, rm[T]
 
 
+def relax_slivers(V, T, iters, max_aspect=12.0, min_len=0.004):
+    """Even out long thin triangles (where tall lock bumps meet the flat scalp layer) by
+    pulling their corners toward the middle of their neighbours, a step at a time."""
+    V = V.copy()
+    E = np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]])
+    E = np.concatenate([E, E[:, ::-1]])
+    for _ in range(iters):
+        a, b, c = V[T[:, 0]], V[T[:, 1]], V[T[:, 2]]
+        L = np.stack([np.linalg.norm(b - a, axis=1), np.linalg.norm(c - b, axis=1), np.linalg.norm(a - c, axis=1)], 1).max(1)
+        ar = 0.5 * np.linalg.norm(np.cross(b - a, c - a), axis=1)
+        bad = (L * L / np.maximum(2 * ar, 1e-18) > max_aspect) & (L > min_len)
+        if not bad.any():
+            break
+        fix = np.zeros(len(V), bool); fix[T[bad].ravel()] = True
+        nb = np.zeros_like(V); cnt = np.zeros(len(V))
+        np.add.at(nb, E[:, 0], V[E[:, 1]]); np.add.at(cnt, E[:, 0], 1)
+        V[fix] += 0.5 * (nb[fix] / np.maximum(cnt[fix, None], 1) - V[fix])
+    return V
+
+
 def flip_slivers(V, T, max_aspect=12.0, passes=6):
     """Flip the long edge of thin triangles on a closed mesh when the flip makes both
     neighbours rounder and keeps them facing the same way. Vertices never move."""

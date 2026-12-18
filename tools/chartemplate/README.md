@@ -64,6 +64,11 @@ check, not the spike and stretch checks, since nobody can see them.
 | garment `even_outer` | evens the outer cloth where it is squeezed (crotch) |
 | garment `hem_flare` | `[out, reach, inner]` flares a hem away from the skin |
 | garment `fold_thin`, `fold_smooth` | how far the cloth thins and smooths where it would cross itself |
+| `fit.sculpt.widen`, `lift` | head width and feature heights by height on the body, to match a model sheet |
+| `fit.sculpt` `eye_*`, `ear_shift`, `nose`, `cheek`, `throat` | moves eyes, ears and nose as whole pieces, plus soft pushes for cheeks and throat |
+| `hair.envelope`, `envelope_scale` | grows the hair out to the silhouette measured from the sheet's front and side views |
+| `hair.fringe`, `lock_length` | points the hairline over the forehead and stretches the curls into locks |
+| `hair.sliver_relax`, `sliver_aspect` | evens out thin triangles in the hair so locks don't needle when the head moves |
 
 ## Files
 

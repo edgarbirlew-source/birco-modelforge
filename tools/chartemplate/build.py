@@ -417,6 +417,12 @@ class Character:
         kx = np.array([0, 30, 60, 85, 110, 140, 180])
         ky = np.array(h['hairline'])
         line = eyey + np.interp(a, kx, ky) * top
+        fr = h.get('fringe')
+        if fr:
+            # lock tips hanging over the forehead: the hairline dips in a row of points
+            u = np.clip(1 - a / fr['width'], 0, 1)
+            tips = np.abs(np.cos(np.radians(phi) * fr['count'] * 90 / fr['width'])) ** 3
+            line = line - fr['amp'] * top * tips * u
         f = V[:, 1] - line
         f = np.where(W[:, BI['head']] + W[:, BI['neck']] > 0.3, f, -1)
         vol = h['volume']   # front, top, sides, back (metres)
@@ -431,6 +437,8 @@ class Character:
             wsum = up + fr + bk + sd + 1e-6
             base_off = (vol[1] * up + vol[0] * fr + vol[3] * bk + vol[2] * sd) / wsum
             taper = np.clip(g / h['taper'], 0, 1); taper = taper * taper * (3 - 2 * taper)
+            if 'envelope' in h:
+                base_off = self.hair_envelope(P, N, T, h)
             off = h['min_thick'] + base_off * taper
             # curls: bumps scattered over the scalp
             n_c = h['curl_count']
@@ -438,10 +446,21 @@ class Character:
             cp = P[idx]
             kd = cKDTree(P)
             bump = np.zeros(len(P))
+            el = h.get('lock_length', 1.0)
+            top = P[np.argmax(P[:, 1])]
             for j, p0 in enumerate(cp):
                 rr = h['curl_size'] * rng.uniform(0.7, 1.3)
-                nb = kd.query_ball_point(p0, rr * 1.6)
-                dist = np.linalg.norm(P[nb] - p0, axis=1)
+                nb = kd.query_ball_point(p0, rr * 1.6 * max(el, 1.0))
+                dv = P[nb] - p0
+                if el != 1.0:
+                    # a lock runs from the crown down and out, so stretch the bump that way
+                    n0 = N[idx[j]]
+                    m = p0 - top; m -= (m @ n0) * n0
+                    m /= np.linalg.norm(m) + 1e-9
+                    a = dv @ m
+                    dist = np.sqrt((a / el) ** 2 + np.maximum((dv * dv).sum(1) - a * a, 0))
+                else:
+                    dist = np.linalg.norm(dv, axis=1)
                 bump[nb] = np.maximum(bump[nb], np.exp(-(dist / rr) ** 2 * 2.2) * rng.uniform(0.7, 1.0))
             self.hair_bump = bump
             edge = np.clip(g / 0.008, 0, 1)
@@ -453,8 +472,42 @@ class Character:
             bmp = self.hair_bump[src]
             k = 0.55 + 0.45 * bmp
             return np.c_[np.clip(hair_rgb[None] * k[:, None], 0, 1), np.ones(len(src))]
-        self.region_shell('hair__curls', f, -0.0012, 0.0, 'hair', subdiv=2, role='hair', smooth=10,
+        self.region_shell('hair__curls', f, -0.0012, 0.0, 'hair', subdiv=h.get('subdiv', 2), role='hair', smooth=10,
                           d_out_fn=dout, color=color, morphs=True, min_frac=0.2)
+
+    def hair_envelope(self, P, N, T, h):
+        """How far the hair stands off the scalp: out along the scalp normal until it meets
+        the hair mass measured from the sheet's front and side silhouettes. The envelope is a
+        stack of ellipses, one per height: half-width from the front view, front and back
+        from the side view (both relative to the nose tip)."""
+        V = self.V
+        eyey = self.eyes['L'][0][1]
+        B = V
+        c = B[(np.abs(B[:, 0]) < 0.003) & (B[:, 1] > eyey - 0.07) & (B[:, 1] < eyey - 0.01)]
+        nz = c[:, 2].max()
+        E = np.array(h['envelope'], float) / 100.0          # y, half-width, front, back (cm)
+        sc = h.get('envelope_scale', 1.0)
+        ey, ea = E[:, 0], E[:, 1] * sc
+        ezc = nz + (E[:, 2] + E[:, 3]) / 2
+        eb = (E[:, 2] - E[:, 3]) / 2 * sc
+        out = np.zeros(len(P))
+        alive = np.ones(len(P), bool)
+        step = 0.002
+        for i in range(1, int(h.get('envelope_max', 0.16) / step) + 1):
+            Q = P + N * (i * step)
+            a = np.interp(Q[:, 1], ey, ea); b = np.interp(Q[:, 1], ey, eb); zc = np.interp(Q[:, 1], ey, ezc)
+            inside = ((Q[:, 0] / a) ** 2 + ((Q[:, 2] - zc) / b) ** 2 <= 1) & (Q[:, 1] <= ey[-1]) & (Q[:, 1] >= ey[0])
+            alive &= inside
+            out[alive] = i * step
+        # even out the steps between neighbours
+        import scipy.sparse as sp
+        n = len(P)
+        ii = np.r_[T[:, 0], T[:, 1], T[:, 2]]; jj = np.r_[T[:, 1], T[:, 2], T[:, 0]]
+        A = sp.csr_matrix((np.ones(2 * len(ii)), (np.r_[ii, jj], np.r_[jj, ii])), shape=(n, n)); A.data[:] = 1
+        deg = np.asarray(A.sum(1)).ravel()
+        for _ in range(h.get('envelope_smooth', 30)):
+            out = 0.5 * out + 0.5 * (A @ out) / np.maximum(deg, 1)
+        return out
 
     def build(self):
         self.smooth_hip_weights()
@@ -473,6 +526,10 @@ class Character:
         self.push_under_clothes()
         for b in self.parts.values():
             b['T'] = Pm.flip_slivers(b['V'], b['T'])
+        hr = self.spec.get('hair', {}).get('sliver_relax', 0)
+        if hr and 'hair__curls' in self.parts:
+            b = self.parts['hair__curls']
+            b['V'] = Pm.relax_slivers(b['V'], b['T'], hr, self.spec['hair'].get('sliver_aspect', 12.0))
         return self
 
     # ---------- clean-up passes on the skin

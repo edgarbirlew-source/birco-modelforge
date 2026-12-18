@@ -90,7 +90,98 @@ def fit_params(base, spec):
     V = eye_grow(V, p)
     chin = base.joint(base.skel['bones']['jaw']['tail'], V)
     p['dy_head'] = spec['chin'] - chin[1]
+    if spec.get('sculpt'):
+        wn = W[:, BI['neck']:BI['neck'] + 1] * 0.5 + W[:, BI['head']:BI['head'] + 1]
+        V[:, 1:2] += wn * p['dy_head']
+        p['sculpt'] = sculpt_params(base, V, spec['sculpt'])
     return p
+
+
+def _smooth(t):
+    t = np.clip(t, 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def sculpt_params(base, V, sc):
+    """Freeze the head sculpt: how wide the face is at each height (widen), where each
+    height moves to (lift), and which parts move as one piece instead of stretching (each
+    eye with its lids and brow ridge, the nose, the ears)."""
+    import mh, glob, os
+    W = base.W
+    q = {'ky': np.array(sc['widen'])[:, 0], 'kk': np.array(sc['widen'])[:, 1]}
+    lift = np.array(sc.get('lift', [[0.0, 0.0], [3.0, 3.0]]), float)
+    q['ly'], q['lt'] = lift[:, 0], lift[:, 1]
+    q['mask'] = np.clip(W[:, BI['head']] + W[:, BI['neck']], 0, 1)
+    regions = []
+    # eyes: the socket, lids and brow ridge move with the eye centre, unscaled
+    for g in ('helper-l-eye', 'helper-r-eye'):
+        ev = V[base.group_verts(g)]
+        c = ev.mean(0); r = np.linalg.norm(ev - c, axis=1).mean()
+        d = np.linalg.norm((V - c) * [1, 1, 0.7], axis=1)
+        w = _smooth((sc.get('eye_out', 2.2) * r - d) / ((sc.get('eye_out', 2.2) - sc.get('eye_in', 1.3)) * r))
+        regions.append((w, c, sc.get('eye_scale_x', 1.0), sc.get('eye_shift', 1.0)))
+    # nose: keeps its own width
+    nz = sc.get('nose', None)
+    if nz:
+        c = np.array(nz['c']); r = np.array(nz['r'])
+        d = np.linalg.norm((V - c) / r, axis=1)
+        regions.append((_smooth((1.0 - d) / 0.5), c, nz.get('scale_x', 1.0), 1.0))
+    # ears: every vertex a MakeHuman ear target moves, carried with the ear root
+    # weighted by how far the targets move each vertex, so the ear fades into the cheek
+    # instead of tearing away from it
+    m = np.zeros(len(V))
+    for f in glob.glob(os.path.join(mh.MH_DIR, 'targets', 'ears', '*.target')):
+        i, d = mh.load_target(os.path.relpath(f, os.path.join(mh.MH_DIR, 'targets')))
+        m[i] = np.maximum(m[i], np.linalg.norm(d, axis=1))
+    m *= (np.abs(V[:, 0]) > sc.get('ear_min_x', 0.06))
+    ear = _smooth(m / (np.percentile(m[m > 0], 60) + 1e-9))
+    for s in (1, -1):
+        e = ear * (np.sign(V[:, 0]) == s)
+        c = (V * e[:, None]).sum(0) / e.sum()
+        c[0] = np.percentile(np.abs(V[e > 0.5, 0]), 10) * s
+        regions.append((e, c, 1.0, sc.get('ear_shift', 1.0)))
+    q['regions'] = regions
+    q['cheek'] = sc.get('cheek')
+    q['throat'] = sc.get('throat')
+    return q
+
+
+def _sculpt_field(X, q):
+    k = np.interp(X[:, 1], q['ky'], q['kk'])
+    D = np.zeros_like(X)
+    D[:, 0] = X[:, 0] * (k - 1)
+    D[:, 1] = np.interp(X[:, 1], q['ly'], q['lt']) - X[:, 1]
+    return D
+
+
+def sculpt(V, p):
+    q = p.get('sculpt')
+    if q is None:
+        return V
+    V = V.copy()
+    D = _sculpt_field(V, q)
+    # rigid parts move by the field at their own centre; where they overlap (the two eyes
+    # at the bridge of the nose) the vertex is shared
+    ws = sum(w for w, _, _, _ in q['regions'])
+    acc = np.zeros_like(V)
+    for w, c, sx, f in q['regions']:
+        Dc = _sculpt_field(c[None], q)[0] * [f, 1, 1]
+        Dr = np.tile(Dc, (len(V), 1))
+        Dr[:, 0] += (V[:, 0] - c[0]) * (sx - 1)
+        acc += w[:, None] * Dr
+    D = D * np.clip(1 - ws, 0, 1)[:, None] + acc / np.maximum(ws, 1)[:, None]
+    ck = q.get('cheek')
+    if ck:
+        for s in (1, -1):
+            c = np.array(ck['c']) * [s, 1, 1]
+            d2 = (((V - c) / np.array(ck['r'])) ** 2).sum(1)
+            g = np.exp(-d2 * 2)
+            D += g[:, None] * np.array(ck['push']) * [s, 1, 1]
+    th = q.get('throat')
+    if th:
+        d2 = (((V - np.array(th['c'])) / np.array(th['r'])) ** 2).sum(1)
+        D += np.exp(-d2 * 2)[:, None] * np.array(th['push'])
+    return V + q['mask'][:, None] * D
 
 
 def apply(base, p, V=None):
@@ -105,7 +196,7 @@ def apply(base, p, V=None):
     V = eye_grow(V, p)
     wn = W[:, BI['neck']:BI['neck'] + 1] * 0.5 + wh
     V[:, 1:2] += wn * p['dy_head']
-    return V
+    return sculpt(V, p)
 
 
 def bone_delta(V, W, p):
