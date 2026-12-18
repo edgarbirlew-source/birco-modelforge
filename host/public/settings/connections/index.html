@@ -41,7 +41,51 @@ button.danger{color:var(--bad)}button[disabled]{opacity:.5}
 <p>The rest of the BIRCO family.</p>
 <div id="cards"></div>
 </div>
+<div class="group" id="app-requests">
+<h3>Model requests from apps</h3>
+<p>Other BIRCO apps (like Perceptifx) can ask for a new model. Approve only marks the request; nothing is built or paid for until you start it on the Uploads screen.</p>
+<div id="reqs"><p class="status">Loading…</p></div>
 </div>
+</div>
+<script data-panel="app-requests">
+(function () {
+  var box = document.getElementById('reqs');
+  function el(t, cls, text) { var e = document.createElement(t); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function load() {
+    fetch('/api/app-requests', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : { requests: [] }; }).then(function (d) {
+      box.replaceChildren();
+      var list = d.requests || [];
+      if (!list.length) { box.appendChild(el('p', 'status', 'No requests yet.')); return; }
+      list.slice(0, 50).forEach(function (r) {
+        var c = el('div', 'card'), top = el('div', 'top');
+        top.appendChild(el('div', 'mark', (r.app || '?').slice(0, 2).toUpperCase()));
+        var mid = el('div'); mid.appendChild(el('div', 'name', r.title)); mid.appendChild(el('div', 'covers', (r.app || '') + ' · ' + (r.created || '').slice(0, 10) + (r.deadline ? ' · by ' + r.deadline : '') + (r.requested_by ? ' · ' + r.requested_by : '')));
+        top.appendChild(mid);
+        top.appendChild(el('span', 'pill ' + (r.status === 'approved' ? 'ok' : r.status === 'declined' ? 'off' : 'warn'), r.status));
+        c.appendChild(top); c.appendChild(el('p', 'does', r.details));
+        if (r.purpose) c.appendChild(el('p', 'status', 'Purpose: ' + r.purpose));
+        (r.references || []).forEach(function (u) { var a = el('a', null, u); a.href = u; a.rel = 'noopener noreferrer'; a.target = '_blank'; var p = el('p', 'status'); p.appendChild(a); c.appendChild(p); });
+        if (r.note) c.appendChild(el('p', 'status', 'Note: ' + r.note));
+        if (r.status === 'waiting') {
+          var b = el('div', 'btns'), msg = el('p', 'msg');
+          [['approved', 'Approve', 'primary'], ['declined', 'Decline', 'danger']].forEach(function (x) {
+            var btn = el('button', x[2], x[1]);
+            btn.onclick = function () {
+              btn.disabled = true;
+              fetch('/api/app-requests/decide', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-MF': '1' }, body: JSON.stringify({ id: r.id, decision: x[0] }) })
+                .then(function (res) { if (!res.ok) throw new Error(); load(); }).catch(function () { btn.disabled = false; msg.textContent = 'Not saved. Try again.'; });
+            };
+            b.appendChild(btn);
+          });
+          c.appendChild(b); c.appendChild(msg);
+        }
+        box.appendChild(c);
+      });
+    }).catch(function () { box.replaceChildren(el('p', 'status', 'Could not load requests.')); });
+  }
+  load();
+})();
+</script>
 <script>
 // Settings › Connections (MF-HUB2). Reads the signed-in owner's hub links and lets the owner disconnect them.
 // One service = one card. ModelForge's only outside link today is PontiMax Assistant IQ (BIRCO-APPLINK-HUB v1).

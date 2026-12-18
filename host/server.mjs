@@ -8,6 +8,7 @@ import { pipeline } from 'node:stream/promises';
 import { join, normalize, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { handleConnect } from './connect.mjs'; // BIRCO-APPLINK-HUB v1 + BIRCO-ASK v1
+import { handleApps, handleAppRequests } from './apps-api.mjs'; // Apps API v1: other BIRCO apps read models + ask for new ones (no builds)
 import { handleGen } from './gen.mjs'; // on-screen image to 3D (AI 3D pipeline step 1)
 import { handleProviders } from './providers.mjs'; // funding and stall indicator for RunPod and Replicate
 import { handleCorrections, versionFileFor, libraryIdForPath } from './corrections.mjs';
@@ -238,6 +239,16 @@ const HTTP_SERVER = http.createServer(async (req, res) => {
   }
   if (path.startsWith('/.well-known/') || path.startsWith('/oauth/') || path.startsWith('/api/connect/')) { // PontiMax Assistant IQ link
     try { if (await handleConnect(req, res, url, { authed: req2 => !!PASSWORD && authed(req2) })) return; } catch { if (!res.headersSent) return send(res, 400, 'Bad request'); return; }
+  }
+  if (path.startsWith('/api/apps/v1/')) { // Apps API v1 (Perceptifx): app key only, read models + queue requests; never starts a build
+    try { await handleApps(req, res, url, { json, root: ROOT, origin: (process.env.MF_PUBLIC_URL || 'https://modelforge-web-production.up.railway.app').replace(/\/$/, '') }); }
+    catch (e) { console.error('apps route:', e.message); if (!res.headersSent) json(res, 500, { error: 'Something went wrong. Nothing was saved.' }); }
+    return;
+  }
+  if (path === '/api/app-requests' || path === '/api/app-requests/decide') { // owner: approve / decline app requests
+    if (!PASSWORD) return send(res, 503, 'ModelForge is not configured yet (MF_PASSWORD missing).');
+    try { return await handleAppRequests(req, res, url, { json, authed: r => authed(r) }); }
+    catch (e) { console.error('app requests route:', e.message); if (!res.headersSent) return json(res, 500, { error: 'Something went wrong. Nothing was saved.' }); return; }
   }
   if (!PASSWORD) return send(res, 503, 'ModelForge is not configured yet (MF_PASSWORD missing).');
   const returnToReview = path === '/login' && url.searchParams.get('next') === 'owner-review';
