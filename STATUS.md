@@ -17,6 +17,7 @@
 
 ## Apps API v1 (2026-12-18, PR pending)
 - Perceptifx reads the model library and files model requests with its own key (`host/apps-api.mjs`, test `host/test-apps-api.mjs`). The owner makes that key on Settings › Connections › App keys (shown once, stored hashed, revocable; same as HashRecall IQ) and pastes it into Perceptifx's `MODELFORGE_API_KEY__PERCEPTIFX`. Requests wait there for Approve / Decline and never start a build. No active key: 503.
+- One-tap Connect (PR pending): Perceptifx's Connect button opens `/api/apps/connect/authorize`; the signed-in owner taps Allow and Perceptifx swaps a 5-minute one-time code (PKCE S256) at `/api/apps/connect/token` for its own `mfk_` key, listed on Settings › Connections as "Connected from Perceptifx". Return address must match exactly (`https://perceptifx.com/api/hub/connectors/modelforge/callback`, more via `MF_APP_CONNECT_REDIRECTS`). Test `host/test-app-connect.mjs`.
 
 ## Still open
 - Cohen v3 (Edgar judges it). PDF 15/17/19 and Comet stay as in the 2026-12-06 note until Edgar says resume.

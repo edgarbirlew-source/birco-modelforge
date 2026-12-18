@@ -1,0 +1,57 @@
+// One-tap Connect smoke test: node test-app-connect.mjs (Perceptifx taps Connect, owner taps Allow, app gets its own key).
+import { spawn } from 'node:child_process';
+import { mkdtempSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createHash, randomBytes } from 'node:crypto';
+const t = p => mkdtempSync(join(tmpdir(), p));
+const keyDir = t('mf-ck-'), reqDir = t('mf-cr-'), upDir = t('mf-cu-'), genDir = t('mf-cg-');
+const port = 21080 + Math.floor(Math.random() * 800), base = `http://127.0.0.1:${port}`;
+const CB = 'https://perceptifx.com/api/hub/connectors/modelforge/callback';
+const env = { ...process.env, PORT: String(port), MF_PASSWORD: 'test-pass', MF_UPLOAD_DIR: upDir, MF_GEN_DIR: genDir, MF_APP_REQUESTS_DIR: reqDir,
+  MF_APP_KEYS_DIR: keyDir, MF_APP_KEY_PERCEPTIFX: '', MF_PUBLIC_URL: 'https://mf.test', OPENAI_API_KEY: '', REPLICATE_API_TOKEN: '', MF_INBOX_KEY: '', MF_APP_CONNECT_REDIRECTS: '' };
+const srv = spawn(process.execPath, ['server.mjs'], { env, stdio: 'inherit' });
+await new Promise(r => setTimeout(r, 700));
+const ok = (c, m) => { if (!c) { console.error('FAIL', m); srv.kill(); process.exit(1); } console.log('ok', m); };
+const form = (o, h = {}) => ({ method: 'POST', body: new URLSearchParams(o).toString(), headers: { 'content-type': 'application/x-www-form-urlencoded', ...h }, redirect: 'manual' });
+try {
+  let r = await fetch(base + '/login', form({ password: 'test-pass' })); const cookie = r.headers.get('set-cookie').split(';')[0];
+  const verifier = randomBytes(32).toString('base64url'), challenge = createHash('sha256').update(verifier).digest('base64url');
+  const q = { app: 'perceptifx', redirect_uri: CB, state: 'st1', code_challenge: challenge, code_challenge_method: 'S256' };
+  r = await fetch(base + '/api/apps/connect/authorize?' + new URLSearchParams({ ...q, redirect_uri: 'https://evil.example/cb' }), { headers: { cookie } });
+  ok(r.status === 400, 'outside return address refused');
+  r = await fetch(base + '/api/apps/connect/authorize?' + new URLSearchParams({ ...q, app: 'other' }), { headers: { cookie } });
+  ok(r.status === 400, 'unknown app refused');
+  r = await fetch(base + '/api/apps/connect/authorize?' + new URLSearchParams({ ...q, code_challenge_method: 'plain' }), { headers: { cookie }, redirect: 'manual' });
+  ok(r.status === 302 && new URL(r.headers.get('location')).searchParams.get('error') === 'invalid_request', 'PKCE S256 required');
+  r = await fetch(base + '/api/apps/connect/authorize?' + new URLSearchParams(q)); let html = await r.text();
+  ok(html.includes('Sign in to ModelForge') && !html.includes('name="decision"'), 'Allow needs the owner sign-in');
+  r = await fetch(base + '/api/apps/connect/authorize?' + new URLSearchParams(q), { headers: { cookie } }); html = await r.text();
+  ok(r.ok && html.includes('Let <b>Perceptifx</b> use ModelForge?') && r.headers.get('x-frame-options') === 'DENY', 'Allow screen shown, cannot be framed');
+  r = await fetch(base + '/api/apps/connect/authorize', form({ ...q, decision: 'deny' }, { cookie }));
+  ok(r.status === 302 && new URL(r.headers.get('location')).searchParams.get('error') === 'access_denied', 'Cancel goes back with access_denied');
+  r = await fetch(base + '/api/apps/connect/authorize', form({ ...q, decision: 'allow' }, { cookie }));
+  let loc = new URL(r.headers.get('location'));
+  ok(r.status === 302 && loc.origin + loc.pathname === CB && loc.searchParams.get('state') === 'st1' && loc.searchParams.get('code'), 'Allow sends a code back to Perceptifx');
+  const code1 = loc.searchParams.get('code');
+  r = await fetch(base + '/api/apps/connect/token', form({ code: code1, app: 'perceptifx', redirect_uri: CB, code_verifier: 'x'.repeat(43) }));
+  ok(r.status === 400, 'wrong PKCE verifier refused');
+  r = await fetch(base + '/api/apps/connect/token', form({ code: code1, app: 'perceptifx', redirect_uri: CB, code_verifier: verifier }));
+  ok(r.status === 400, 'a code works once only');
+  r = await fetch(base + '/api/apps/connect/authorize', form({ ...q, decision: 'allow' }, { cookie }));
+  const code2 = new URL(r.headers.get('location')).searchParams.get('code');
+  r = await fetch(base + '/api/apps/connect/token', { method: 'POST', body: JSON.stringify({ code: code2, app: 'perceptifx', redirect_uri: CB, code_verifier: verifier }), headers: { 'content-type': 'application/json' } });
+  const tok = await r.json();
+  ok(r.ok && /^mfk_[A-Za-z0-9_-]{40,}$/.test(tok.key) && tok.app === 'perceptifx', 'token swap gives Perceptifx its own key');
+  ok(!readFileSync(join(keyDir, 'keys.json'), 'utf8').includes(tok.key), 'only the hash is stored');
+  r = await fetch(base + '/api/apps/v1/models?limit=1', { headers: { authorization: 'Bearer ' + tok.key } }); let d = await r.json();
+  ok(r.ok && d.app === 'perceptifx', 'the connected key reads the models list');
+  r = await fetch(base + '/api/app-keys', { headers: { cookie } }); d = await r.json();
+  const k = d.keys.find(x => x.tail === tok.key.slice(-4));
+  ok(k && k.via === 'connect' && !k.revoked, 'owner sees the connected key on Settings > Connections');
+  r = await fetch(base + '/api/app-keys/revoke', { method: 'POST', body: JSON.stringify({ id: k.id }), headers: { cookie, 'x-mf': '1', 'content-type': 'application/json' } });
+  ok(r.ok, 'owner revokes it');
+  r = await fetch(base + '/api/apps/v1/models?limit=1', { headers: { authorization: 'Bearer ' + tok.key } });
+  ok(r.status === 401 || r.status === 503, 'revoked key is cut off');
+  console.log('all app connect checks passed');
+} finally { srv.kill(); }

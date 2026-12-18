@@ -24,6 +24,13 @@ const sha = v => createHash('sha256').update(String(v)).digest();
 const same = (a, b) => timingSafeEqual(sha(a), sha(b)); // equal-length digests, so the compare never leaks length
 const clean = (s, n) => String(s ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 const rate = new Map(); // app -> [count, windowStart]
+// One-tap Connect (Edgar 2026-12-18: "We want a one-tap connector for all of the connectors"). The app sends the owner
+// here, the signed-in owner taps Allow, and the app swaps a 5-minute one-time code (PKCE S256) for its own mfk_ key.
+// Only these exact return addresses are allowed; more can be added in MF_APP_CONNECT_REDIRECTS (comma separated, exact).
+const CONNECT_REDIRECTS = { perceptifx: ['https://perceptifx.com/api/hub/connectors/modelforge/callback'] };
+const redirectsFor = app => [...(CONNECT_REDIRECTS[app] || []),
+  ...String(process.env.MF_APP_CONNECT_REDIRECTS || '').split(',').map(x => x.trim()).filter(Boolean)];
+const codes = new Map(); // sha256(code) -> { app, redirect_uri, challenge, exp }
 
 const hashHex = v => createHash('sha256').update(String(v)).digest('hex');
 async function readKeys() { const d = await readJson(KEYS(), {}); return Array.isArray(d.keys) ? d.keys : []; }
@@ -153,7 +160,16 @@ export async function handleAppRequests(req, res, url, { json, authed }) {
 
 /* /api/app-keys — the signed-in owner makes, lists and revokes app keys (same pattern as HashRecall IQ's /admin keys).
    A new key is returned ONCE in the create answer and never again; only its hash and last 4 characters are kept. */
-const publicKey = k => ({ id: k.id, app: k.app, app_name: APP_NAMES[k.app] || k.app, tail: k.tail, created: k.created, revoked: k.revoked || '' });
+const publicKey = k => ({ id: k.id, app: k.app, app_name: APP_NAMES[k.app] || k.app, tail: k.tail, created: k.created, revoked: k.revoked || '', via: k.via || 'settings' });
+/* Make one app key. The key itself is returned once and only its hash and last 4 characters are kept. */
+const mintKey = (app, via) => locked(async () => {
+  const list = await readKeys();
+  if (list.filter(k => !k.revoked).length >= MAX_KEYS) return [429, { error: `${MAX_KEYS} keys are already active. Revoke one first.` }];
+  const key = KEY_PREFIX + randomBytes(32).toString('base64url');
+  const k = { id: 'key-' + randomBytes(6).toString('hex'), app, hash: hashHex(key), tail: key.slice(-4), created: new Date().toISOString(), via };
+  list.push(k); await writeKeys(list);
+  return [201, { key, ...publicKey(k) }];
+});
 async function appKeys(req, res, url, json) {
   if (url.pathname === '/api/app-keys' && req.method === 'GET') {
     const keys = (await readKeys()).slice().reverse().map(publicKey);
@@ -165,15 +181,8 @@ async function appKeys(req, res, url, json) {
   if (url.pathname === '/api/app-keys') {
     const app = clean(b?.app, 40);
     if (!APPS[app]) return json(res, 400, { error: 'Unknown app.' });
-    const out = await locked(async () => {
-      const list = await readKeys();
-      if (list.filter(k => !k.revoked).length >= MAX_KEYS) return [429, { error: `${MAX_KEYS} keys are already active. Revoke one first.` }];
-      const key = KEY_PREFIX + randomBytes(32).toString('base64url');
-      const k = { id: 'key-' + randomBytes(6).toString('hex'), app, hash: hashHex(key), tail: key.slice(-4), created: new Date().toISOString() };
-      list.push(k); await writeKeys(list);
-      return [201, { key, ...publicKey(k), message: 'Copy this key now. It will not be shown again.' }];
-    });
-    return json(res, out[0], out[1]);
+    const out = await mintKey(app, 'settings');
+    return json(res, out[0], out[0] === 201 ? { ...out[1], message: 'Copy this key now. It will not be shown again.' } : out[1]);
   }
   const id = clean(b?.id, 40);
   const out = await locked(async () => {
@@ -183,4 +192,56 @@ async function appKeys(req, res, url, json) {
     return [200, { key: publicKey(k) }];
   });
   return json(res, out[0], out[1]);
+}
+
+/* /api/apps/connect/* — one-tap Connect for a BIRCO app (Perceptifx). authorize: GET shows Allow / Cancel to the signed-in
+   owner, POST answers with a one-time code on the app's exact return address. token: the app swaps code + PKCE verifier
+   for its own mfk_ key, which shows up (and can be revoked) on Settings > Connections. Nothing else is reachable. */
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const CONNECT_HEAD = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Frame-Options': 'DENY',
+  'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'", 'Referrer-Policy': 'no-referrer' };
+const connectPage = (title, inner) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>
+<style>body{margin:0;font:16px/1.45 system-ui,sans-serif;background:#F4F6F8;color:#0F2437}main{max-width:420px;margin:0 auto;padding:24px 16px}h1{font-size:20px;margin:0 0 12px}
+.card{background:#fff;border:1px solid #D9DEE3;border-radius:12px;padding:16px}button{font:inherit;width:100%;padding:12px;border-radius:10px;border:1px solid #007BFF;background:#007BFF;color:#fff;font-weight:700;margin-top:12px}
+button.sec{background:#fff;color:#0F2437;border-color:#C0C6CC}a{color:#007BFF}</style></head><body><main><h1>${esc(title)}</h1><div class="card">${inner}</div></main></body></html>`;
+async function formBody(req) {
+  let s = ''; for await (const c of req) { s += c; if (s.length > 8192) throw new Error('too large'); }
+  return Object.fromEntries(new URLSearchParams(s));
+}
+const S256 = /^[A-Za-z0-9_-]{43,128}$/;
+export async function handleAppConnect(req, res, url, { json, authed }) {
+  const send = (code, html, h = {}) => { res.writeHead(code, { ...CONNECT_HEAD, ...h }); res.end(html); };
+  if (url.pathname === '/api/apps/connect/authorize' && (req.method === 'GET' || req.method === 'POST')) {
+    let q; try { q = req.method === 'POST' ? await formBody(req) : Object.fromEntries(url.searchParams); } catch { return send(413, connectPage('Connect', '<p>Too large.</p>')); }
+    const app = clean(q.app, 40);
+    if (!APPS[app] || !redirectsFor(app).includes(q.redirect_uri)) return send(400, connectPage('Connect', '<p>This connect link is not valid. Start again from the app.</p>'));
+    const back = params => { const u = new URL(q.redirect_uri); for (const [k, v] of Object.entries(params)) if (v) u.searchParams.set(k, v); res.writeHead(302, { Location: u.toString(), 'Cache-Control': 'no-store' }); res.end(); };
+    const state = clean(q.state, 200);
+    if (q.code_challenge_method !== 'S256' || !S256.test(q.code_challenge || '')) return back({ error: 'invalid_request', state });
+    const name = APP_NAMES[app];
+    if (!authed(req)) return send(200, connectPage('Sign in to ModelForge', `<p>Sign in to ModelForge first, then go back to ${esc(name)} and tap Connect again.</p><p><a href="/login">Sign in</a></p>`));
+    if (req.method === 'GET') {
+      const hidden = ['app', 'redirect_uri', 'state', 'code_challenge', 'code_challenge_method'].map(k => `<input type="hidden" name="${k}" value="${esc(q[k])}">`).join('');
+      return send(200, connectPage('Connect ModelForge', `<form method="post" action="/api/apps/connect/authorize">${hidden}
+<p>Let <b>${esc(name)}</b> use ModelForge?</p><p>It can list your models and ask you for new ones. Nothing is built or paid for without you. You can cut it off on Settings › Connections.</p>
+<button name="decision" value="allow">Allow</button><button class="sec" name="decision" value="deny">Cancel</button></form>`));
+    }
+    if (q.decision !== 'allow') return back({ error: 'access_denied', state });
+    for (const [k, v] of codes) if (v.exp < Date.now()) codes.delete(k);
+    const code = randomBytes(32).toString('base64url');
+    codes.set(hashHex(code), { app, redirect_uri: q.redirect_uri, challenge: q.code_challenge, exp: Date.now() + 300_000 });
+    return back({ code, state });
+  }
+  if (url.pathname === '/api/apps/connect/token' && req.method === 'POST') {
+    let b; try { b = String(req.headers['content-type'] || '').includes('json') ? await body(req, 8192) : await formBody(req); } catch { return json(res, 413, { error: 'invalid_request' }); }
+    b = b || {};
+    const k = hashHex(String(b.code || '')), c = codes.get(k); codes.delete(k); // one-time, even when the rest is wrong
+    if (!c || c.exp < Date.now() || c.app !== b.app || c.redirect_uri !== b.redirect_uri) return json(res, 400, { error: 'invalid_grant' });
+    const got = createHash('sha256').update(String(b.code_verifier || '')).digest('base64url');
+    if (got.length !== c.challenge.length || !timingSafeEqual(Buffer.from(got), Buffer.from(c.challenge))) return json(res, 400, { error: 'invalid_grant' });
+    const out = await mintKey(c.app, 'connect');
+    if (out[0] !== 201) return json(res, out[0], out[1]);
+    return json(res, 200, { key: out[1].key, app: c.app, app_name: out[1].app_name, tail: out[1].tail });
+  }
+  return json(res, 404, { error: 'Not found.' });
 }
