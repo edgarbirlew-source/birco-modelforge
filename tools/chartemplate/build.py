@@ -566,7 +566,7 @@ class Character:
                 z = np.maximum(z, 0.7 * (A @ z) / deg + 0.3 * z)
             return np.clip(z, 0, 1)
 
-        def solve(Vr, mats, z, iters):
+        def solve(Vr, mats, z, iters, bulge=0.0):
             P, L = self.skin(Vr, W, mats)
             delta = (A @ Vr) / deg[:, None] - Vr                    # rest offsets from neighbours
             target = np.einsum('nij,nj->ni', L, delta)              # turned with the bones
@@ -579,6 +579,17 @@ class Character:
                 d = (A @ Q) / deg[:, None] - Q - target
                 d -= (d * N).sum(1, keepdims=True) * N              # slide in the surface only
                 Q[m] += (0.5 * z[m])[:, None] * d[m]
+            if bulge:
+                # where the bend crushes the skin into the crease, round it outward a
+                # little, the way flesh bunches, so the crease isn't a line of slivers
+                def varea(X):
+                    ar = 0.5 * np.linalg.norm(np.cross(X[T[:, 1]] - X[T[:, 0]], X[T[:, 2]] - X[T[:, 0]]), axis=1)
+                    return np.bincount(T.ravel(), np.repeat(ar, 3), minlength=n) / 3
+                a0 = varea(Vr)
+                sq = np.clip(1 - varea(Q) / np.maximum(a0, 1e-12), 0, 1)
+                for _ in range(3):
+                    sq = 0.5 * sq + 0.5 * (A @ sq) / deg
+                Q[m] += (Pm.vnormals(Q, T) * (bulge * np.sqrt(a0) * sq * z)[:, None])[m]
             D = np.zeros_like(Vr)
             D[m] = np.linalg.solve(L[m], (Q[m] - P[m])[..., None])[..., 0]
             return D
@@ -591,7 +602,8 @@ class Character:
             iters = cfg.get('hip_iters', 60) if name.startswith('hip') else cfg.get('iters', 40)
             iters = cfg.get(name.split('.')[0] + '_iters', iters)   # e.g. raise_iters
             iters = int(iters * iters_scale)
-            out['corr_' + name] = solve(V, self.pose_mats({bone: q}), falloff(core), iters)
+            bulge = cfg.get(name.split('.')[0] + '_bulge', 0.0)
+            out['corr_' + name] = solve(V, self.pose_mats({bone: q}), falloff(core), iters, bulge)
         # both legs up together (sitting): the front of the crotch is bent by both hips at
         # once, so it gets one more shape on top of the two single-hip shapes
         hd = {d[0]: d for d in self.drivers}
@@ -611,20 +623,20 @@ class Character:
     def cloth_correctives(self):
         """Clothes get their own bend shapes, worked out on the cloth itself, so a thick
         garment folds as cleanly as the skin under it."""
-        own = self.spec.get('correctives', {}).get('cloth_own', False)
+        cc = self.spec.get('correctives', {})
+        own = cc.get('cloth_own', False)
         for name, pt in self.parts.items():
             if pt['role'] != 'cloth':
                 continue
             # cloth_own may name garments and the bend shapes to work out on each, as
             # {"bottoms__shorts": ["corr_hips2", "corr_hip."]} (a name, or a prefix ending in a
-            # dot); the rest keep the shapes taken from the skin
-            keep = own.get(name) if isinstance(own, dict) else ['']
-            if not keep:
-                continue
-            # cloth is looser than skin, so it may settle longer into its bent shape
-            shapes = self.corrective_shapes(pt['V'], pt['T'], pt['W'],
-                                            self.spec['correctives'].get('cloth_iters_scale', 1.0))
-            pt['morph'].update({k: v for k, v in shapes.items() if any(k == x or (x.endswith('.') and k.startswith(x)) for x in keep)})
+            # dot); the rest keep the shapes taken from the skin. true works out all of them.
+            keep = own.get(name, []) if isinstance(own, dict) else (None if own else [])
+            if keep is None or keep:
+                # cloth is looser than skin, so it may settle longer into its bent shape
+                shapes = self.corrective_shapes(pt['V'], pt['T'], pt['W'], cc.get('cloth_iters_scale', 1.0))
+                pt['morph'].update({k: v for k, v in shapes.items() if keep is None or
+                                    any(k == x or (x.endswith('.') and k.startswith(x)) for x in keep)})
 
     def smooth_seam(self, a, b, excl=(), iters=25, spread=3, amin=0.05, bmin=0.02):
         """Soften the weight seam between bone group a and bone group b, so the skin

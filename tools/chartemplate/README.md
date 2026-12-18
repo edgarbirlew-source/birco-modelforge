@@ -37,14 +37,33 @@ folder of a checkout of makehumancommunity/makehuman.
 | Check | Rule |
 |---|---|
 | Closed parts | every part is watertight |
-| Spikes | no visible triangle folds back on itself |
+| Spikes | no visible triangle squeezed into a needle (longer than 8 mm and more than 25 times longer than it is wide) |
 | Stretch | no visible triangle grows past 2.2x its rest size (judged against its neighbours' size, so tiny slivers are not over-counted) |
 | Clothes | no skin point outside a garment where it should be covered |
+| Self-crossing | no garment passes through itself at rest or through Idle |
 | Eyes | eyeballs stay centred in the sockets, lids close over them |
-| Mouth and nose | closed at rest, no gaps |
+| Mouth parts | teeth and tongue hidden when the mouth is closed |
+| Budget | under 100k triangles, clean skin weights |
+
+`--clips Sit,Climb` checks only those clips for a quick try; a partial run never
+passes. `failures` names the worst case of each kind; `info` has every part.
 
 Hidden triangles (under clothes, inside the mouth) are judged by the clothes
 check, not the spike and stretch checks, since nobody can see them.
+
+## Bend shapes and clothes settings (character JSON)
+
+| Setting | What it does |
+|---|---|
+| `correctives.hip_deg`, `hip_mid`, `knee_mid`, `elbow_mid` | angles of the full and in-between bend shapes |
+| `correctives.hips2_mid` | adds an in-between sitting shape (both legs half up) |
+| `correctives.<shape>_iters` | how long one bend shape settles, e.g. `raise_iters` |
+| `correctives.<shape>_bulge` | rounds a crushed crease outward, e.g. `elbow_bulge` |
+| `correctives.cloth_own` | bend shapes a garment works out on itself, e.g. `{"bottoms__shorts": ["corr_hips2"]}` (a name, or a prefix ending in a dot) |
+| `weights.shoulder_relax`, `shoulder_spread` | evens the shoulder skin so raised arms don't needle or stretch |
+| garment `even_outer` | evens the outer cloth where it is squeezed (crotch) |
+| garment `hem_flare` | `[out, reach, inner]` flares a hem away from the skin |
+| garment `fold_thin`, `fold_smooth` | how far the cloth thins and smooths where it would cross itself |
 
 ## Files
 

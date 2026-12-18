@@ -172,7 +172,7 @@
       "front_depth": 0.075,
       "back_depth": 0.04,
       "armhole_r": 0.07,
-      "armhole_dy": -0.045,
+      "armhole_dy": -0.05,
       "armhole_dx": 0.012,
       "hem_y": 0.5,
       "inner": 0.0012,
@@ -226,7 +226,9 @@
       ]
     },
     "knee_mid": 55,
-    "hips2_mid": true
+    "hips2_mid": true,
+    "elbow_bulge": 1.0,
+    "elbowm_bulge": 1.0
   },
   "deep_push": [
     0.012,
