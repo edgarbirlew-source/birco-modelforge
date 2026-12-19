@@ -1,0 +1,89 @@
+{
+ "id": "crapemyrtle",
+ "common": "Crapemyrtle",
+ "scientific": "Lagerstroemia indica",
+ "family": "Lythraceae",
+ "form": "tree",
+ "habit": "deciduous",
+ "archetype": "vase",
+ "dims": {
+  "mature_height_m": {
+   "min": 3.05,
+   "max": 9.14
+  },
+  "mature_spread_m": {
+   "min": 4.57,
+   "max": 7.62
+  },
+  "trunk_dbh_m": null,
+  "growth_rate": "moderate",
+  "crown": "vase, symmetrical, moderate density; usually multi-trunk",
+  "published": {
+   "mature_height_ft": [
+    10,
+    30
+   ],
+   "mature_spread_ft": [
+    15,
+    25
+   ],
+   "source": "ufl_st342",
+   "note": "most tree types 20 to 25 ft"
+  },
+  "provenance": "sourced",
+  "nursery_sizes": "ANSI Z60.1 classes, see engine/growth.mjs (generic, not species-specific)",
+  "trunk_dbh_note": "not stated in the cited fact sheet; the engine estimates trunk diameter and labels it estimate"
+ },
+ "colours": {
+  "leaf_spring": "#7f9a4a",
+  "leaf_summer": "#3f5f2c",
+  "leaf_autumn": [
+   "#c8451f",
+   "#e08a2a",
+   "#b02a2a"
+  ],
+  "bark": "#b59a84",
+  "flower": [
+   "#d63a7a",
+   "#f2f0ea",
+   "#8a4fb0",
+   "#c22a3a",
+   "#e58ab8"
+  ]
+ },
+ "bloom": {
+  "months": [
+   6,
+   7,
+   8
+  ],
+  "note": "white, pink, purple, lavender, red; late spring to summer"
+ },
+ "region": {
+  "usda_zones": [
+   "7A",
+   "9A"
+  ],
+  "native_to": [
+   "Asia",
+   "Northern Australia"
+  ],
+  "invasive_in": [],
+  "sun": [
+   "full sun"
+  ],
+  "drought_tolerance": "high",
+  "water": "low"
+ },
+ "sources": [
+  {
+   "id": "ufl_st342",
+   "title": "UF/IFAS EDIS ST342: Lagerstroemia indica: Crapemyrtle (Gilman & Watson tree fact sheet)",
+   "url": "https://ask.ifas.ufl.edu/publication/ST342",
+   "accessed": "2026-11-29"
+  }
+ ],
+ "schema": "birco-flora-species-1",
+ "status": "sourced",
+ "registry_id": "ls-torn-crape-myrtle"
+}

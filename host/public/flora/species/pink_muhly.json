@@ -1,0 +1,90 @@
+{
+ "id": "pink_muhly",
+ "common": "Pink muhly grass",
+ "scientific": "Muhlenbergia capillaris",
+ "family": "Poaceae",
+ "form": "grass",
+ "habit": "warm_season_grass",
+ "archetype": "grass_clump",
+ "dims": {
+  "mature_height_m": {
+   "min": 0.61,
+   "max": 0.91
+  },
+  "mature_spread_m": {
+   "min": 0.71,
+   "max": 0.91
+  },
+  "trunk_dbh_m": null,
+  "growth_rate": "medium",
+  "crown": "clumping, erect, mounding",
+  "published": {
+   "mature_height_ft": [
+    2,
+    3
+   ],
+   "mature_spread_ft": [
+    2.333,
+    3
+   ],
+   "source": "ncsu_muhcap",
+   "note": "can reach 4 ft in bloom"
+  },
+  "provenance": "sourced",
+  "nursery_sizes": "ANSI Z60.1 classes, see engine/growth.mjs (generic, not species-specific)",
+  "trunk_dbh_note": "not stated in the cited fact sheet; the engine estimates trunk diameter and labels it estimate"
+ },
+ "colours": {
+  "leaf_spring": "#6f8f4a",
+  "leaf_summer": "#55743a",
+  "leaf_autumn": [
+   "#7c7a46"
+  ],
+  "leaf_winter": "#b39a6c",
+  "bark": "#55743a",
+  "flower": [
+   "#d77bb0",
+   "#c9a6c8",
+   "#a8476e"
+  ]
+ },
+ "bloom": {
+  "months": [
+   9,
+   10,
+   11
+  ],
+  "note": "pink/purple panicles, September through November"
+ },
+ "region": {
+  "usda_zones": [
+   "5A",
+   "9B"
+  ],
+  "native_to": [
+   "Central and Eastern United States",
+   "GA",
+   "FL",
+   "NC",
+   "SC",
+   "TN"
+  ],
+  "invasive_in": [],
+  "sun": [
+   "full sun"
+  ],
+  "drought_tolerance": "high",
+  "water": "low"
+ },
+ "sources": [
+  {
+   "id": "ncsu_muhcap",
+   "title": "NC State Extension Gardener Plant Toolbox: Muhlenbergia capillaris",
+   "url": "https://plants.ces.ncsu.edu/plants/muhlenbergia-capillaris",
+   "accessed": "2026-11-29"
+  }
+ ],
+ "schema": "birco-flora-species-1",
+ "status": "sourced",
+ "registry_id": "ls-grso-pink-muhly-grass"
+}

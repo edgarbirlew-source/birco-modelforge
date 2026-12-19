@@ -1,0 +1,87 @@
+{
+ "id": "southern_magnolia",
+ "common": "Southern magnolia",
+ "scientific": "Magnolia grandiflora",
+ "family": "Magnoliaceae",
+ "form": "tree",
+ "habit": "broadleaf_evergreen",
+ "archetype": "pyramidal",
+ "dims": {
+  "mature_height_m": {
+   "min": 18.29,
+   "max": 24.38
+  },
+  "mature_spread_m": {
+   "min": 9.14,
+   "max": 12.19
+  },
+  "trunk_dbh_m": null,
+  "growth_rate": "moderate",
+  "crown": "pyramidal to oval, moderate density",
+  "published": {
+   "mature_height_ft": [
+    60,
+    80
+   ],
+   "mature_spread_ft": [
+    30,
+    40
+   ],
+   "source": "ufl_st371"
+  },
+  "provenance": "sourced",
+  "nursery_sizes": "ANSI Z60.1 classes, see engine/growth.mjs (generic, not species-specific)",
+  "trunk_dbh_note": "not stated in the cited fact sheet; the engine estimates trunk diameter and labels it estimate"
+ },
+ "colours": {
+  "leaf_spring": "#2f5a2a",
+  "leaf_summer": "#24481f",
+  "leaf_autumn": [
+   "#24481f"
+  ],
+  "leaf_winter": "#26461f",
+  "bark": "#7b766c",
+  "flower": [
+   "#f6f1df"
+  ]
+ },
+ "bloom": {
+  "months": [
+   5,
+   6,
+   7
+  ],
+  "note": "creamy white, spring and summer"
+ },
+ "region": {
+  "usda_zones": [
+   "7A",
+   "10A"
+  ],
+  "native_to": [
+   "Southeastern United States",
+   "GA",
+   "FL",
+   "NC",
+   "SC"
+  ],
+  "invasive_in": [],
+  "sun": [
+   "full sun",
+   "partial shade"
+  ],
+  "drought_tolerance": "moderate",
+  "water": "moderate"
+ },
+ "sources": [
+  {
+   "id": "ufl_st371",
+   "title": "UF/IFAS EDIS ST371: Magnolia grandiflora: Southern Magnolia (Gilman & Watson tree fact sheet)",
+   "url": "https://ask.ifas.ufl.edu/publication/st371",
+   "accessed": "2026-11-29"
+  }
+ ],
+ "schema": "birco-flora-species-1",
+ "status": "sourced",
+ "registry_id": "ls-tevg-southern-magnolia"
+}
