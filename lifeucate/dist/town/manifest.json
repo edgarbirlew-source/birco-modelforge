@@ -1,7 +1,7 @@
 {
  "generator": "modelforge-town-kit 2.0.0",
  "spec": "docs/MODELFORGE-SPEC.md (birco-lifeucate)",
- "commit": "cbcff635f314dd7dc3c384cc217443da6de4d507",
+ "commit": "d1e815afcdac65971b034ce8bfae2d86d7fe7809",
  "atlas": "atlas/town-atlas.png",
  "textures": [
   "brick",
@@ -17,9 +17,9 @@
    "kind": "vehicle",
    "job": "MF-UCATE-20261213-VEH",
    "file": "pickup.glb",
-   "tris": 5776,
-   "bytes": 297972,
-   "sha256": "4cec836ee1c913c85899b204d7c15ab6215b083b33d30032d91ca9d9c1e89071",
+   "tris": 9260,
+   "bytes": 404668,
+   "sha256": "e9c9e57213a496d40b6965bc06fea9b4a69d51b7aab50b03e9f1350b4e1c0a3f",
    "extras": {
     "job": "MF-UCATE-20261213-VEH",
     "atlas": "town-atlas-v1",
@@ -27,7 +27,8 @@
      5.2,
      2,
      1.8
-    ]
+    ],
+    "lod": true
    }
   },
   {

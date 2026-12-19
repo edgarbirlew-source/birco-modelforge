@@ -10,7 +10,7 @@ const matchDir = process.argv.includes('--match') ? process.argv[process.argv.in
 
 const VEH = ['body', 'wheel_fl', 'wheel_fr', 'wheel_rl', 'wheel_rr', 'glass', 'lamp_front_l', 'lamp_front_r', 'lamp_rear_l', 'lamp_rear_r'];
 const SPEC = {
-  pickup: { kind: 'vehicle', tris: [5000, 5999], bytes: 1000000, size: [5.2, 2.0, 1.8], nodes: VEH, glass: true },
+  pickup: { kind: 'vehicle', tris: [4000, 12000], bytes: 1000000, size: [5.2, 2.0, 1.8], nodes: VEH, glass: true, lod: true },
   hatchback: { kind: 'vehicle', tris: [5000, 5999], bytes: 1000000, size: [4.0, 1.8, 1.5], nodes: VEH, glass: true },
   van: { kind: 'vehicle', tris: [5000, 5999], bytes: 1000000, size: [5.2, 2.0, 2.2], nodes: VEH, glass: true },
   bus: { kind: 'vehicle', tris: [5000, 5999], bytes: 1000000, size: [9.5, 2.5, 3.0], nodes: VEH, glass: true },

@@ -64,7 +64,7 @@ loader.load('/' + id + '.glb', (gltf) => {
   model.traverse((o) => { if (o.visible && o.geometry) box.expandByObject(o); });
   const sphere = box.getBoundingSphere(new THREE.Sphere());
   const dist = sphere.radius / Math.sin(THREE.MathUtils.degToRad(16)) * 0.92;
-  camera.position.copy(sphere.center).add(new THREE.Vector3(dist * 0.48, dist * 0.18, dist * 1.02));
+  camera.position.copy(sphere.center).add(new THREE.Vector3(dist * 0.82, dist * 0.4, dist * 0.92));
   camera.near = Math.max(0.01, dist / 200);
   camera.far = dist * 8;
   camera.lookAt(sphere.center);
