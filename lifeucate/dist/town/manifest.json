@@ -1,7 +1,7 @@
 {
  "generator": "modelforge-town-kit 2.0.0",
  "spec": "docs/MODELFORGE-SPEC.md (birco-lifeucate)",
- "commit": "add4e7b977a60477f7334dca1d4f257b968c8b99",
+ "commit": "cbcff635f314dd7dc3c384cc217443da6de4d507",
  "atlas": "atlas/town-atlas.png",
  "textures": [
   "brick",
@@ -125,9 +125,9 @@
    "kind": "building",
    "job": "MF-UCATE-20261213-BLDG",
    "file": "house.glb",
-   "tris": 10998,
-   "bytes": 610768,
-   "sha256": "a3583b7069b573938dd2ca4b1664f20454779acb71529aace6f5b9fc8c213df3",
+   "tris": 13026,
+   "bytes": 687536,
+   "sha256": "1b17e919a7424ed2197169f0feb60e204b250c1ece7e5466f6060d9a0764bc82",
    "extras": {
     "job": "MF-UCATE-20261213-BLDG",
     "atlas": "town-atlas-v1",
@@ -136,7 +136,8 @@
     "footprint": [
      9.2,
      6
-    ]
+    ],
+    "lod": true
    }
   },
   {
@@ -166,7 +167,7 @@
    "file": "shop.glb",
    "tris": 7032,
    "bytes": 331728,
-   "sha256": "c4f019751b97c45fe278c87f227d1e3a1343f756438d30eeb7171ed2c14982f9",
+   "sha256": "15ef93ad6376c305542c696891c6c2df09d9b7c713df586f841d79f949b30271",
    "extras": {
     "job": "MF-UCATE-20261213-BLDG",
     "atlas": "town-atlas-v1",
