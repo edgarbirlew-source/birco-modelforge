@@ -9,7 +9,7 @@ const keyDir = t('mf-ck-'), reqDir = t('mf-cr-'), upDir = t('mf-cu-'), genDir = 
 const port = 21080 + Math.floor(Math.random() * 800), base = `http://127.0.0.1:${port}`;
 const CB = 'https://perceptifx.com/api/hub/connectors/modelforge/callback';
 const env = { ...process.env, PORT: String(port), MF_PASSWORD: 'test-pass', MF_UPLOAD_DIR: upDir, MF_GEN_DIR: genDir, MF_APP_REQUESTS_DIR: reqDir,
-  MF_APP_KEYS_DIR: keyDir, MF_APP_KEY_PERCEPTIFX: '', MF_PUBLIC_URL: 'https://mf.test', OPENAI_API_KEY: '', REPLICATE_API_TOKEN: '', MF_INBOX_KEY: '', MF_APP_CONNECT_REDIRECTS: '' };
+  MF_APP_KEYS_DIR: keyDir, MF_APP_KEY_PERCEPTIFX: '', MF_PUBLIC_URL: 'https://mf.test', OPENAI_API_KEY: '', REPLICATE_API_TOKEN: '', MF_INBOX_KEY: '', MF_APP_CONNECT_REDIRECTS: '', MF_APP_OWNER_BUILDS: '' };
 const srv = spawn(process.execPath, ['server.mjs'], { env, stdio: 'inherit' });
 await new Promise(r => setTimeout(r, 700));
 const ok = (c, m) => { if (!c) { console.error('FAIL', m); srv.kill(); process.exit(1); } console.log('ok', m); };
@@ -48,6 +48,14 @@ try {
   ok(!readFileSync(join(keyDir, 'keys.json'), 'utf8').includes(tok.key), 'only the hash is stored');
   r = await fetch(base + '/api/apps/v1/models?limit=1', { headers: { authorization: 'Bearer ' + tok.key } }); let d = await r.json();
   ok(r.ok && d.app === 'perceptifx', 'the connected key reads the models list');
+  const decision = { id:'req-20261219-00000000', decision:'approve-and-build', confirm_build:true };
+  const buildHeaders = { 'content-type':'application/json','x-mf':'1' };
+  r = await fetch(base + '/api/app-requests/decide', { method:'POST', headers:{ ...buildHeaders, authorization:'Bearer ' + tok.key }, body:JSON.stringify(decision) });
+  ok(r.status === 401, 'an app key cannot start a ModelForge build');
+  r = await fetch(base + '/api/app-requests/decide', { method:'POST', headers:{ ...buildHeaders, cookie }, body:JSON.stringify({...decision,confirm_build:false}) });
+  ok(r.status === 400, 'even the owner must explicitly confirm starting a build');
+  r = await fetch(base + '/api/app-requests', { headers: { cookie } }); d = await r.json();
+  ok(r.ok && d.owner_builds_enabled === false, 'app request builds are off by default');
   r = await fetch(base + '/api/app-keys', { headers: { cookie } }); d = await r.json();
   const k = d.keys.find(x => x.tail === tok.key.slice(-4));
   ok(k && k.via === 'connect' && !k.revoked, 'owner sees the connected key on Settings > Connections');
@@ -57,3 +65,5 @@ try {
   ok(r.status === 401 || r.status === 503, 'revoked key is cut off');
   console.log('all app connect checks passed');
 } finally { srv.kill(); }
+
+await import('./test-app-owner-build.mjs');

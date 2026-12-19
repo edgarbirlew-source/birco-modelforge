@@ -107,18 +107,21 @@ async function draw(text, ref, prefer) {
 export const canDraw = () => !!(process.env.GEMINI_API_KEY || process.env.OPENAI_API_KEY);
 
 // Draws the four views. Returns { views: [{ view, buf, ext, by }], description, by, cost }. Throws when nothing can be drawn.
-export async function drawReferences(subject, { onStep = () => {} } = {}) {
-  await onStep('Looking up what it looks like');
-  const description = await lookUp(subject);
+export async function drawReferences(subject, { onStep = () => {}, boundedPilot = false } = {}) {
+  // The owner-start pilot reserves four images. No search, retries, or cross-provider fallback here.
+  const oneProvider = process.env.GEMINI_API_KEY ? geminiImage : openaiImage;
+  const drawView = boundedPilot ? oneProvider : draw;
+  if (!boundedPilot) await onStep('Looking up what it looks like');
+  const description = boundedPilot ? null : await lookUp(subject);
   const about = `Subject: ${subject}.` + (description ? ` What it looks like: ${description}` : '');
   const views = viewWordsFor(subject);
   await onStep('Drawing the front view');
-  const front = await draw(`${about}\n${views.front}\n${LOOK}`, null);
+  const front = await drawView(`${about}\n${views.front}\n${LOOK}`, null);
   if (!front) throw Object.assign(new Error('no image key'), { status: 'nokey' });
   const out = [{ view: 'front', buf: front.buf, ext: front.mime.includes('png') ? 'png' : front.mime.includes('webp') ? 'webp' : 'jpg', by: front.by }];
   for (const v of ['left', 'back', 'right']) {
     await onStep(`Drawing the ${v === 'back' ? 'back' : v + ' side'} view`);
-    try { const im = await draw(`This picture shows ${subject}. Draw the very same ${subject} (same model, colours, wheels, details and proportions) from another angle.\n${views[v]}\n${LOOK}`, { buf: front.buf, mime: front.mime }, front.by);
+    try { const im = await drawView(`This picture shows ${subject}. Draw the very same ${subject} (same model, colours, wheels, details and proportions) from another angle.\n${views[v]}\n${LOOK}`, { buf: front.buf, mime: front.mime }, front.by);
       out.push({ view: v, buf: im.buf, ext: im.mime.includes('png') ? 'png' : im.mime.includes('webp') ? 'webp' : 'jpg', by: im.by }); }
     catch { /* a missing view is fine: the build uses the views that came out */ }
   }

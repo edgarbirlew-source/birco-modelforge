@@ -315,14 +315,19 @@ async function screenBuild({ instruction, uploads }) {
   }
   return null;
 }
-export async function createBuild(args) {
+export async function createBuild(args, { appBuildId } = {}) {
   const a = args || {}, no = await screenBuild({ ...a, uploads: [...(Array.isArray(a.uploads) ? a.uploads : []), ...(Array.isArray(a.flip) ? a.flip : [])] }); if (no) return no;   // the turned-over photos are checked too
-  try { return await createBuildChecked(args); }
+  try { return await createBuildChecked({ ...a, appBuildId }); }
   catch (e) { if (e?.code === 'blocked') return [422, { error: BLOCKED_MSG, blocked: true }]; throw e; }
 }
 
 const LABELS = ['front', 'left', 'back', 'right', 'other'];
-async function createBuildChecked({ instruction, uploads, faces, category, rig, material, files, labels, private: privateBuild, capture, fine, mode, front, flip }) {
+async function createBuildChecked({ instruction, uploads, faces, category, rig, material, files, labels, private: privateBuild, capture, fine, mode, front, flip, appBuildId }) {
+  if (appBuildId) {
+    if (!ID.test(appBuildId) || !canDraw()) return [503, {error:'Text-to-model intake is unavailable.'}];
+    if (!readInstruction(instruction).instruction) return [400, {error:'Describe the model to create.'}];
+    return createFromWords({instruction, faces, category, rig, appBuildId});
+  }
   if (materialOf(material, instruction)) return createMaterial({ instruction, material, category });
   if (fine) return createFineBuild({ instruction, uploads, faces, category, rig, capture, mode, front, flip });
   if (!readInstruction(instruction).instruction) return [400, { error: 'Type what ModelForge should make, for example "make a buffalo for the forest maps".' }];
@@ -501,12 +506,14 @@ async function createFineBuildOnce({ instruction, uploads, faces, category, rig,
 
 /* Build from words alone (no photo): see references.mjs. The job shows at once as "Making reference pictures"; the
    views are drawn in the background, read like uploaded photos, and the build is then queued for the GPU builder. */
-export async function createFromWords({ instruction, faces, category, rig }) {
+export async function createFromWords({ instruction, faces, category, rig, appBuildId }) {
   const base = readInstruction(instruction);
-  const id = newId(), dir = join(GEN_DIR, id); await mkdir(dir, { recursive: true });
+  const id = appBuildId || newId(), dir = join(GEN_DIR, id);
+  if (appBuildId) { await mkdir(GEN_DIR, {recursive:true}); await mkdir(dir); }
+  else await mkdir(dir, { recursive:true });
   const job = { id, route: 'gpu', engine: 'Hunyuan3D-2 on the ModelForge GPU', name: base.name, kind: base.kind, purpose: base.purpose, instruction: base.instruction, size: base.size,
-    from_words: true, faces: facesOf(faces, instruction), folder: folderOf(category), rig: rigOf(rig), status: 'preparing', step: 'Looking up what it looks like, then drawing front, side and back reference views (about a minute).',
-    created: now(), attempt: 1, images: [], inputs: [], log: [{ at: now(), text: 'Started from words alone on the Uploads screen' }] };
+    from_words: true, ...(appBuildId ? { app_reference_pilot: true } : {}), faces: facesOf(faces, instruction), folder: folderOf(category), rig: rigOf(rig), status: 'preparing', step: appBuildId ? 'Drawing reference views for the approved text request.' : 'Looking up what it looks like, then drawing front, side and back reference views (about a minute).',
+    created: now(), attempt: 1, images: [], inputs: [], log: [{ at: now(), text: appBuildId ? 'Started from an owner-approved Perceptifx request' : 'Started from words alone on the Uploads screen' }] };
   await saveJob(job);
   wordsJob(job).catch(() => {});
   return [200, { ok: true, job: publicJob(job) }];
@@ -530,7 +537,7 @@ export const subjectOf = t => String(t || '').replace(/^(please\s+)?(make|build|
 async function wordsJob(job) {
   const dir = join(GEN_DIR, job.id), step = async t => { job.step = t; await saveJob(job).catch(() => {}); };
   try {
-    const refs = await drawReferences(subjectOf(job.instruction) || job.name, { onStep: t => step(t + '…') });
+    const refs = await drawReferences(subjectOf(job.instruction) || job.name, { onStep: t => step(t + '…'), boundedPilot: job.app_reference_pilot === true });
     const drawn = await moderate({ texts: [job.instruction], images: refs.views.map(v => ({ buf: v.buf, mime: PHOTO_MIME[v.ext] || 'image/png' })) });
     if (drawn.status === 'flagged') { await blockAndRemove({ what: 'drawn pictures', flag: drawn, jobs: [job.id] }); return; }
     const tmp = [];
@@ -547,7 +554,7 @@ async function wordsJob(job) {
   } catch (e) {
     if (e?.code === 'blocked') return;   // removed for everyone (moderation.mjs): nothing left to mark as failed
     job.status = 'failed'; job.finished = now();
-    job.error = e?.status === 'nokey' ? 'Building from words needs a Gemini or OpenAI key on the server.' : `Could not draw the reference views (${e?.why || String(e?.status || e?.name || 'error')}). Nothing was built and nothing was charged; you can try again or add photos.`;
+    job.error = e?.status === 'nokey' ? 'Building from words needs a Gemini or OpenAI key on the server.' : `Could not draw the reference views (${e?.why || String(e?.status || e?.name || 'error')}). ${job.app_reference_pilot ? 'No model was built. Reference calls may already have used part of the approved allowance; this request will not restart automatically.' : 'No model was built. Some reference calls may already have been charged.'}`;
     job.log.push({ at: now(), text: job.error }); await saveJob(job).catch(() => {});
     console.log('mf-build words failed ' + JSON.stringify({ id: job.id, why: String(e?.status || e?.name || 'error') }));
   }
@@ -931,6 +938,8 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
     if (job.route !== 'gpu' || !(['failed', 'building'].includes(job.status) || stuckPreparation || again)) return json(res, 409, { error: 'only a failed or stuck build, or a finished Fine build, can be tried again' });
     if (job.characterWorker && !validCharacterPlan(job.characterWorker.plan)) return json(res, 409,
       { error: 'No input was approved. Start a new build with a single complete front-facing image.' });
+    if (job.app_reference_pilot && !(job.inputs || []).length) return json(res, 409,
+      { error: 'This app build has one reference allowance. Submit and confirm a new request to generate references again.' });
     job.nogpu = 0; job.started = now();   // the clock on the Uploads page starts again; a fresh round of hourly tries when no GPU is free
     const md = url.searchParams.get('mode');
     if (job.type === 'photogrammetry' && FINE_MODES.includes(md) && md !== job.mode) {

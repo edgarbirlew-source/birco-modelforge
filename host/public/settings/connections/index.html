@@ -45,7 +45,7 @@ button.danger{color:var(--bad)}button[disabled]{opacity:.5}
 </div>
 <div class="group" id="app-requests">
 <h3>Model requests from apps</h3>
-<p>Other BIRCO apps (like Perceptifx) can ask for a new model. Approve only marks the request; nothing is built or paid for until you start it on the Uploads screen.</p>
+<p>Approve saves your decision without starting or charging for a build. If enabled, Approve and build starts a text-only model in ModelForge after you confirm.</p>
 <div id="reqs"><p class="status">Loading…</p></div>
 </div>
 </div>
@@ -133,14 +133,21 @@ button.danger{color:var(--bad)}button[disabled]{opacity:.5}
         if (r.purpose) c.appendChild(el('p', 'status', 'Purpose: ' + r.purpose));
         (r.references || []).forEach(function (u) { var a = el('a', null, u); a.href = u; a.rel = 'noopener noreferrer'; a.target = '_blank'; var p = el('p', 'status'); p.appendChild(a); c.appendChild(p); });
         if (r.note) c.appendChild(el('p', 'status', 'Note: ' + r.note));
-        if (r.status === 'waiting') {
+        if (r.build) {
+          c.appendChild(el('p', 'status', 'ModelForge build: ' + r.build.status));
+          if (r.build.workbench_url) { var open = el('a', 'btn', 'Open in Workbench'); open.href = r.build.workbench_url; c.appendChild(open); }
+        }
+        if (!r.build && (r.status === 'waiting' || r.status === 'approved')) {
           var b = el('div', 'btns'), msg = el('p', 'msg');
-          [['approved', 'Approve', 'primary'], ['declined', 'Decline', 'danger']].forEach(function (x) {
+          var actions = r.status === 'waiting' ? [['approved', 'Approve','primary'], ['declined','Decline','danger']] : [];
+          if (d.owner_builds_enabled && r.app === 'perceptifx' && r.can_start_text_build) actions.unshift(['approve-and-build','Approve and build','primary']);
+          actions.forEach(function (x) {
             var btn = el('button', x[2], x[1]);
             btn.onclick = function () {
+              if (x[0] === 'approve-and-build' && !confirm('Start this ModelForge build? Reference images are estimated at $' + d.reference_estimate_usd.toFixed(2) + ', plus GPU usage. The model will go through the usual checks.')) return;
               btn.disabled = true;
-              fetch('/api/app-requests/decide', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-MF': '1' }, body: JSON.stringify({ id: r.id, decision: x[0] }) })
-                .then(function (res) { if (!res.ok) throw new Error(); load(); }).catch(function () { btn.disabled = false; msg.textContent = 'Not saved. Try again.'; });
+              fetch('/api/app-requests/decide', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-MF': '1' }, body: JSON.stringify({ id: r.id, decision: x[0], confirm_build: x[0] === 'approve-and-build' }) })
+                .then(async function (res) { var body = await res.json(); if (!res.ok) throw new Error(body.error); load(); }).catch(function (e) { btn.disabled = false; msg.textContent = e.message || 'Could not save.'; });
             };
             b.appendChild(btn);
           });
