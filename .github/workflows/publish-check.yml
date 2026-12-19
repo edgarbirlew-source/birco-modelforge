@@ -37,6 +37,10 @@ jobs:
         working-directory: lifeucate
       - run: node bake-town.mjs /tmp/town-bake && node check-town.mjs /tmp/town-bake && node check-town.mjs dist/town --match /tmp/town-bake
         working-directory: lifeucate
+      - run: node test-reference.mjs
+        working-directory: lifeucate
+      - run: node check-dims.mjs /tmp/town-bake
+        working-directory: lifeucate
       - run: npm install --no-save --no-package-lock eslint@9 && node tools/pages_script_check.mjs   # page scripts: no undeclared names (2026-11-23 Models page break)
       - run: node tools/characters/lineage.mjs --check && node tests/characters_lineage_test.mjs   # character source records: every version links to a real library model and file, sheets and thumbnails present; part fingerprints say what changed
       - run: python tools/models_check.py   # AI 3D models on /models/ (Recon v5, CCC supercar): file hash, rig or car contract, no failed check

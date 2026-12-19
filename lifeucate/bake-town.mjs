@@ -5,6 +5,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { execSync } from 'node:child_process';
 import { atlasImages, writeTileTextures } from './kit/town/atlas.mjs';
+import { referenceAssetMap } from './kit/town/reference/photo.mjs';
 import { writeTownGLB } from './kit/town/export.mjs';
 import { allVehicles } from './kit/town/vehicles.mjs';
 import { allBuildings } from './kit/town/buildings.mjs';
@@ -19,6 +20,8 @@ let commit = 'uncommitted';
 try { commit = execSync('git rev-parse HEAD', { cwd: root }).toString().trim(); } catch { /* bake still runs */ }
 
 const images = atlasImages();
+const painted = referenceAssetMap(images.albedo);
+images.albedo = painted.albedo;
 fs.mkdirSync(path.join(out, 'atlas'), { recursive: true });
 fs.writeFileSync(path.join(out, 'atlas', 'town-atlas.png'), images.albedo);
 fs.writeFileSync(path.join(out, 'atlas', 'town-atlas-normal.png'), images.normal);
@@ -26,7 +29,7 @@ fs.writeFileSync(path.join(out, 'atlas', 'town-atlas-orm.png'), images.orm);
 const textures = writeTileTextures(path.join(out, 'textures'));
 
 const manifest = { generator: GENERATOR, spec: 'docs/MODELFORGE-SPEC.md (birco-lifeucate)', commit, atlas: 'atlas/town-atlas.png', textures, assets: [] };
-const assets = [...allVehicles(), ...allBuildings(), ...allProps()];
+const assets = [...allVehicles(), ...allBuildings(), ...allProps()].map((a) => painted.map.get(a.id) || a);
 for (const asset of assets) {
   const buf = writeTownGLB(asset, images);
   const file = asset.id + '.glb';

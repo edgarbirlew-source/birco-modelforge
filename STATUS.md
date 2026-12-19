@@ -12,6 +12,10 @@
 - tree 1,568; tree_tall 1,568; hedge 330; bench 516; hydrant 408; lamp 352 (tip 3.2 m); bin 384; mailbox 444; planter 360.
 - Motor vehicles are under 6,000 triangles. The house is under 18,000. `node lifeucate/check-town.mjs` enforces the spec budgets.
 
+## Reference views
+- Sheets are in `lifeucate/refs/`. Front, side and back paintings are packed into the shared atlas and mapped onto each mesh. `node lifeucate/test-reference.mjs` still checks the cameras, the silhouette fit and the projection.
+- Edgar's dimension specs and dimensioned sheets are in `lifeucate/refs/dims/` (metres, Y-up, +Z front, origin at ground centre). `check-dims.mjs` fails a GLB whose box is more than 3% off `bounding_box_xyz_m`. The bakery box is 6.18 x 5.56 x 5.16 against 6.06 x 5.61 x 5.06. The mesh is still a projected box with a pink cupcake sphere, so it does not pass the board. #726, #727, #729 and #730 stay unmerged. The art gate is not claimed passed. QUEUE is still open.
+
 ## ModelForge gained
 - Beveled-box and wall-opening builders, a shared PBR atlas, low-poly GLB export with triangle and size checks, and `lifeucate/render-board.mjs` to frame a model beside the style board.
 

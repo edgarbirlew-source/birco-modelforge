@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { encodePNG } from './png.mjs';
 
-export const ATLAS = 512;
+export const ATLAS = 1024;
 export const GRID = 8;
 const TILE = ATLAS / GRID;
 

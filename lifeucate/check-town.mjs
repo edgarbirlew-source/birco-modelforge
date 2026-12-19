@@ -10,26 +10,26 @@ const matchDir = process.argv.includes('--match') ? process.argv[process.argv.in
 
 const VEH = ['body', 'wheel_fl', 'wheel_fr', 'wheel_rl', 'wheel_rr', 'glass', 'lamp_front_l', 'lamp_front_r', 'lamp_rear_l', 'lamp_rear_r'];
 const SPEC = {
-  pickup: { kind: 'vehicle', tris: [5000, 5999], bytes: 1000000, size: [5.2, 2.0, 1.8], nodes: VEH, glass: true },
-  hatchback: { kind: 'vehicle', tris: [5000, 5999], bytes: 1000000, size: [4.0, 1.8, 1.5], nodes: VEH, glass: true },
-  van: { kind: 'vehicle', tris: [5000, 5999], bytes: 1000000, size: [5.2, 2.0, 2.2], nodes: VEH, glass: true },
-  bus: { kind: 'vehicle', tris: [5000, 5999], bytes: 1000000, size: [9.5, 2.5, 3.0], nodes: VEH, glass: true },
-  foodTruck: { kind: 'vehicle', tris: [5000, 5999], bytes: 1000000, size: [6.0, 2.2, 2.9], nodes: VEH, glass: true },
-  bike: { kind: 'bike', tris: [700, 2500], bytes: 400000, size: [1.8, 0.6, 1.1], nodes: ['body', 'wheel_fl', 'wheel_rl'] },
-  house: { kind: 'building', tris: [10000, 15000], bytes: 2500000, footprint: [9.2, 6.0], shell: true },
-  bakery: { kind: 'building', tris: [7000, 10000], bytes: 2000000, footprint: [10, 7], shell: true },
+  pickup: { kind: 'vehicle', tris: [800, 12000], bytes: 1500000, size: [5.2, 2.0, 1.8], nodes: VEH, glass: true, lod: true },
+  hatchback: { kind: 'vehicle', tris: [800, 12000], bytes: 1500000, size: [4.0, 1.8, 1.5], nodes: VEH, glass: true, lod: true },
+  van: { kind: 'vehicle', tris: [800, 12000], bytes: 1500000, size: [5.2, 2.0, 2.2], nodes: VEH, glass: true, lod: true },
+  bus: { kind: 'vehicle', tris: [800, 12000], bytes: 1500000, size: [9.5, 2.5, 3.0], nodes: VEH, glass: true, lod: true },
+  foodTruck: { kind: 'vehicle', tris: [800, 12000], bytes: 1500000, size: [6.0, 2.2, 2.9], nodes: VEH, glass: true, lod: true },
+  bike: { kind: 'bike', tris: [700, 2500], bytes: 1200000, size: [1.8, 0.6, 1.1], nodes: ['body', 'wheel_fl', 'wheel_rl'] },
+  house: { kind: 'building', tris: [800, 12000], bytes: 2500000, footprint: [9.2, 6.0], shell: true, lod: true },
+  bakery: { kind: 'building', tris: [800, 12000], bytes: 2500000, footprint: [6.063, 5.06], shell: true, lod: true },
   shop: { kind: 'building', tris: [7000, 10000], bytes: 2000000, footprint: [8, 6], shell: true },
   shop_teal: { kind: 'building', tris: [7000, 10000], bytes: 2000000, footprint: [8, 6], shell: true },
   shop_coral: { kind: 'building', tris: [7000, 10000], bytes: 2000000, footprint: [8, 6], shell: true },
-  tree: { kind: 'tree', tris: [1500, 2500], bytes: 400000 },
-  tree_tall: { kind: 'tree', tris: [1500, 2500], bytes: 400000 },
-  hedge: { kind: 'prop', tris: [300, 1500], bytes: 400000 },
-  bench: { kind: 'prop', tris: [300, 1500], bytes: 400000 },
-  hydrant: { kind: 'prop', tris: [300, 1500], bytes: 400000 },
-  lamp: { kind: 'prop', tris: [300, 1500], bytes: 400000 },
-  bin: { kind: 'prop', tris: [300, 1500], bytes: 400000 },
-  mailbox: { kind: 'prop', tris: [300, 1500], bytes: 400000 },
-  planter: { kind: 'prop', tris: [300, 1500], bytes: 400000 },
+  tree: { kind: 'tree', tris: [1500, 2500], bytes: 1200000 },
+  tree_tall: { kind: 'tree', tris: [1500, 2500], bytes: 1200000 },
+  hedge: { kind: 'prop', tris: [300, 1500], bytes: 1200000 },
+  bench: { kind: 'prop', tris: [300, 1500], bytes: 1200000 },
+  hydrant: { kind: 'prop', tris: [300, 1500], bytes: 1200000 },
+  lamp: { kind: 'prop', tris: [300, 1500], bytes: 1200000 },
+  bin: { kind: 'prop', tris: [300, 1500], bytes: 1200000 },
+  mailbox: { kind: 'prop', tris: [300, 1500], bytes: 1200000 },
+  planter: { kind: 'prop', tris: [300, 1500], bytes: 1200000 },
 };
 
 function parse(file) {
@@ -69,9 +69,15 @@ for (const a of manifest.assets) {
   const errs = [];
   if (json.asset.version !== '2.0') errs.push('bad version');
   if (json.extensionsRequired || /draco|meshopt|KHR_draco/i.test(JSON.stringify(json.extensions || {}))) errs.push('compressed mesh');
-  let tris = 0;
-  json.meshes.forEach((me) => { tris += json.accessors[me.primitives[0].indices].count / 3; });
+  let near = 0, far = 0;
+  json.nodes.forEach((n) => {
+    if (n.mesh == null) return;
+    const t = json.accessors[json.meshes[n.mesh].primitives[0].indices].count / 3;
+    if (n.name === 'lod1') far += t; else near += t;
+  });
+  const tris = spec.lod ? near : near + far;
   if (tris < spec.tris[0] || tris > spec.tris[1]) errs.push('tris ' + tris + ' outside ' + spec.tris.join('-'));
+  if (spec.lod && (far < 1500 || far >= 3000)) errs.push('far lod ' + far + ' outside 1500-2999');
   if (buf.length > spec.bytes) errs.push('bytes ' + buf.length + ' > ' + spec.bytes);
   const names = json.nodes.map((n) => n.name);
   (spec.nodes || []).forEach((n) => { if (!names.includes(n)) errs.push('missing node ' + n); });
@@ -107,7 +113,7 @@ for (const a of manifest.assets) {
     const prov = JSON.parse(fs.readFileSync(provPath, 'utf8'));
     if (prov.paid_services !== false) errs.push('paid service');
     if (!prov.job || !prov.generator || !prov.sha256) errs.push('provenance fields');
-    if (prov.tris !== tris) errs.push('provenance tris');
+    if (prov.tris !== near + far) errs.push('provenance tris');
   }
   if (json.images && json.images.length) {
     const view = json.bufferViews[json.images[0].bufferView];

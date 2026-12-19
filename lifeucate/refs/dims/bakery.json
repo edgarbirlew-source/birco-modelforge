@@ -1,0 +1,719 @@
+{
+ "schema": "modelforge-dims/1",
+ "id": "bakery",
+ "name": "Bakery shopfront (brick, striped awning, cupcake sign)",
+ "category": "building",
+ "units": "m",
+ "axes": "Y-up, +Z = front/facade side, +X = object left (right side of the front-view image), origin = ground-level centre of the main footprint",
+ "source": {
+  "sheet": "views/bakery-views.png",
+  "annotated": "dims/bakery-views-dimensioned.png",
+  "sheet_size_px": [
+   1280,
+   720
+  ],
+  "view_order": [
+   "front",
+   "three_quarter",
+   "side",
+   "back"
+  ],
+  "view_notes": ""
+ },
+ "anchor": {
+  "dimension": "wall height to parapet-cap top",
+  "metres": 5.0,
+  "rationale": "Small one-storey shopfront; 5.0 m to the top of the parapet caps (walls ~4.6 m). Scale then gives a 6.1 m wide facade and 5.1 m deep footprint. Y=0 is the bottom of the pavement slab; building base sits on the 0.3 m slab."
+ },
+ "scale_px_per_m": {
+  "front": 40.74,
+  "side": 40.74,
+  "back": 40.74
+ },
+ "overall": {
+  "footprint_x": 6.063,
+  "footprint_z": 5.06,
+  "height_to_parapet_top_y": 5.0,
+  "height_to_cupcake_top_y": 5.614,
+  "pavement_slab_x": 8.019,
+  "pavement_slab_z": 6.897
+ },
+ "key_dimensions": {
+  "door_width": 0.975,
+  "door_height": 2.191,
+  "shop_window_width": 3.051,
+  "shop_window_height": 1.915,
+  "shop_window_sill_height": 1.061,
+  "front_awning_width": 4.31,
+  "front_awning_top_y": 4.087,
+  "front_awning_bottom_y": 2.926,
+  "door_canopy_width": 1.455,
+  "cupcake_sign_width": 1.283,
+  "cupcake_sign_height": 1.613,
+  "cornice_band_height": 0.221,
+  "chalkboard_height": 1.318
+ },
+ "view_px_extents": {
+  "front": {
+   "gy": 452,
+   "cx": 163.5,
+   "x0": 40,
+   "x1": 287,
+   "top": 223
+  },
+  "side": {
+   "gy": 460,
+   "cx": 831.3,
+   "x0": 722.7,
+   "x1": 940,
+   "top": 255
+  },
+  "back": {
+   "gy": 460.7,
+   "cx": 1130.5,
+   "x0": 1032.7,
+   "x1": 1228.3,
+   "top": 255
+  }
+ },
+ "parts": [
+  {
+   "name": "building body",
+   "kind": "wall",
+   "bounds": {
+    "x": [
+     -3.031,
+     3.031
+    ],
+    "y": [
+     0.3,
+     5.3
+    ],
+    "z": [
+     -2.668,
+     2.666
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front",
+    "side"
+   ],
+   "size_xyz": [
+    6.062,
+    5.0,
+    5.334
+   ],
+   "center_xyz": [
+    0.0,
+    2.8,
+    -0.001
+   ]
+  },
+  {
+   "name": "parapet cap block",
+   "kind": "trim",
+   "bounds": {
+    "x": [
+     -3.014,
+     -2.442
+    ],
+    "y": [
+     4.915,
+     5.217
+    ],
+    "z": null
+   },
+   "mirrored_x": true,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.572,
+    0.302,
+    null
+   ],
+   "center_xyz": [
+    -2.728,
+    5.066,
+    null
+   ]
+  },
+  {
+   "name": "cornice band",
+   "kind": "trim",
+   "bounds": {
+    "x": [
+     -3.081,
+     3.081
+    ],
+    "y": [
+     4.08,
+     4.301
+    ],
+    "z": [
+     -2.717,
+     2.855
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front",
+    "side"
+   ],
+   "size_xyz": [
+    6.162,
+    0.221,
+    5.572
+   ],
+   "center_xyz": [
+    0.0,
+    4.191,
+    0.069
+   ]
+  },
+  {
+   "name": "front awning",
+   "kind": "awning",
+   "bounds": {
+    "x": [
+     -3.088,
+     1.222
+    ],
+    "y": [
+     2.926,
+     4.087
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    4.31,
+    1.161,
+    null
+   ],
+   "center_xyz": [
+    -0.933,
+    3.506,
+    null
+   ]
+  },
+  {
+   "name": "shop window",
+   "kind": "window",
+   "bounds": {
+    "x": [
+     -2.253,
+     0.798
+    ],
+    "y": [
+     1.061,
+     2.976
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    3.051,
+    1.915,
+    null
+   ],
+   "center_xyz": [
+    -0.728,
+    2.018,
+    null
+   ]
+  },
+  {
+   "name": "window riser wall",
+   "kind": "wall",
+   "bounds": {
+    "x": [
+     -2.253,
+     0.798
+    ],
+    "y": [
+     0.3,
+     1.044
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    3.051,
+    0.744,
+    null
+   ],
+   "center_xyz": [
+    -0.728,
+    0.672,
+    null
+   ]
+  },
+  {
+   "name": "door frame",
+   "kind": "door",
+   "bounds": {
+    "x": [
+     1.534,
+     2.533
+    ],
+    "y": [
+     0.293,
+     3.196
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.999,
+    2.903,
+    null
+   ],
+   "center_xyz": [
+    2.034,
+    1.745,
+    null
+   ]
+  },
+  {
+   "name": "door leaf",
+   "kind": "door",
+   "bounds": {
+    "x": [
+     1.534,
+     2.509
+    ],
+    "y": [
+     0.325,
+     2.516
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.975,
+    2.191,
+    null
+   ],
+   "center_xyz": [
+    2.022,
+    1.421,
+    null
+   ]
+  },
+  {
+   "name": "door canopy",
+   "kind": "awning",
+   "bounds": {
+    "x": [
+     1.429,
+     2.884
+    ],
+    "y": [
+     3.196,
+     3.867
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    1.455,
+    0.671,
+    null
+   ],
+   "center_xyz": [
+    2.156,
+    3.532,
+    null
+   ]
+  },
+  {
+   "name": "cupcake sign",
+   "kind": "sign",
+   "bounds": {
+    "x": [
+     1.429,
+     2.712
+    ],
+    "y": [
+     4.301,
+     5.914
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    1.283,
+    1.613,
+    null
+   ],
+   "center_xyz": [
+    2.071,
+    5.107,
+    null
+   ]
+  },
+  {
+   "name": "A-frame chalkboard",
+   "kind": "prop",
+   "bounds": {
+    "x": [
+     0.324,
+     1.51
+    ],
+    "y": [
+     0.062,
+     1.38
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    1.186,
+    1.318,
+    null
+   ],
+   "center_xyz": [
+    0.917,
+    0.721,
+    null
+   ]
+  },
+  {
+   "name": "planter (left)",
+   "kind": "prop",
+   "bounds": {
+    "x": [
+     -3.645,
+     -2.565
+    ],
+    "y": [
+     0.185,
+     1.78
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    1.08,
+    1.595,
+    null
+   ],
+   "center_xyz": [
+    -3.105,
+    0.983,
+    null
+   ]
+  },
+  {
+   "name": "planter (right)",
+   "kind": "prop",
+   "bounds": {
+    "x": [
+     2.933,
+     3.841
+    ],
+    "y": [
+     0.275,
+     1.576
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.908,
+    1.301,
+    null
+   ],
+   "center_xyz": [
+    3.387,
+    0.925,
+    null
+   ]
+  },
+  {
+   "name": "flower box",
+   "kind": "prop",
+   "bounds": {
+    "x": [
+     -0.65,
+     0.471
+    ],
+    "y": [
+     0.185,
+     1.208
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    1.121,
+    1.023,
+    null
+   ],
+   "center_xyz": [
+    -0.09,
+    0.697,
+    null
+   ]
+  },
+  {
+   "name": "side awning flap",
+   "kind": "awning",
+   "bounds": {
+    "x": [
+     3.007,
+     3.613
+    ],
+    "y": [
+     2.762,
+     3.982
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.606,
+    1.22,
+    null
+   ],
+   "center_xyz": [
+    3.31,
+    3.372,
+    null
+   ]
+  },
+  {
+   "name": "pavement slab",
+   "kind": "slab",
+   "bounds": {
+    "x": [
+     -3.866,
+     4.153
+    ],
+    "y": [
+     -0.215,
+     0.3
+    ],
+    "z": [
+     -3.601,
+     3.297
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front",
+    "side"
+   ],
+   "size_xyz": [
+    8.019,
+    0.515,
+    6.898
+   ],
+   "center_xyz": [
+    0.143,
+    0.042,
+    -0.152
+   ]
+  },
+  {
+   "name": "side awning",
+   "kind": "awning",
+   "bounds": {
+    "x": null,
+    "y": [
+     3.0,
+     4.154
+    ],
+    "z": [
+     -2.668,
+     2.42
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "side"
+   ],
+   "size_xyz": [
+    null,
+    1.154,
+    5.088
+   ],
+   "center_xyz": [
+    null,
+    3.577,
+    -0.124
+   ]
+  },
+  {
+   "name": "side window",
+   "kind": "window",
+   "bounds": {
+    "x": null,
+    "y": [
+     1.142,
+     2.836
+    ],
+    "z": [
+     -2.177,
+     1.971
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "side"
+   ],
+   "size_xyz": [
+    null,
+    1.694,
+    4.148
+   ],
+   "center_xyz": [
+    null,
+    1.989,
+    -0.103
+   ]
+  },
+  {
+   "name": "back wall",
+   "kind": "wall",
+   "bounds": {
+    "x": [
+     -2.401,
+     2.401
+    ],
+    "y": [
+     0.3,
+     5.349
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "back"
+   ],
+   "size_xyz": [
+    4.802,
+    5.049,
+    null
+   ],
+   "center_xyz": [
+    0.0,
+    2.825,
+    null
+   ]
+  },
+  {
+   "name": "back awning flap L",
+   "kind": "awning",
+   "bounds": {
+    "x": [
+     2.401,
+     3.056
+    ],
+    "y": [
+     2.853,
+     4.048
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "back"
+   ],
+   "size_xyz": [
+    0.655,
+    1.195,
+    null
+   ],
+   "center_xyz": [
+    2.728,
+    3.45,
+    null
+   ]
+  },
+  {
+   "name": "back awning flap R",
+   "kind": "awning",
+   "bounds": {
+    "x": [
+     -3.056,
+     -2.386
+    ],
+    "y": [
+     2.853,
+     4.048
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "back"
+   ],
+   "size_xyz": [
+    0.67,
+    1.195,
+    null
+   ],
+   "center_xyz": [
+    -2.721,
+    3.45,
+    null
+   ]
+  }
+ ],
+ "notes": [
+  "Flat roof with brick parapet; stepped parapet caps at both corners (about 0.5 m square, 0.3 m high).",
+  "Cream/sand brick upper band above cornice; red brick piers either side of door; storefront window left of door, door right of centre (X about +1.6 m).",
+  "Striped awning projects ~0.65 m (from awning flap width on back/side views) and wraps the +X corner.",
+  "Pavement slab 8.0 x 6.9 m, ~0.3 m thick, extends ~1.0 m beyond the walls on the sides."
+ ],
+ "view_disagreements": [
+  "Facade width: front view 247 px (6.06 m) vs back wall 195 px (4.79 m) vs side wall 217 px (5.33 m). The front is the reference for width; depth set to the 5.06 m mean of the side/back widths.",
+  "View 3 (labelled side) shows a shop window + awning face, view 4 (back) is a plain brick wall with awning ends sticking out on BOTH sides. Interpreted: front = door+window facade (+Z), +X side face = window+awning, back/-X faces = plain brick; the -X awning end seen in the back view is optional.",
+  "Cupcake sign appears only on the front/3-4 view."
+ ],
+ "bounding_box_xyz_m": [
+  6.06,
+  5.61,
+  5.06
+ ],
+ "bounding_box_note": "whole building incl. porches/roof overhang, chimney and cupcake sign; excludes pavement slab and planters"
+}

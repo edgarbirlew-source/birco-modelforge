@@ -1,0 +1,224 @@
+{
+ "schema": "modelforge-dims/1",
+ "id": "trash-bin",
+ "name": "Trash bin (slatted can with lid and handle)",
+ "category": "prop",
+ "units": "m",
+ "axes": "Y-up, +Z = front/facade side, +X = object left (right side of the front-view image), origin = ground-level centre of the main footprint",
+ "source": {
+  "sheet": "views/props-views.png",
+  "annotated": "dims/props-views-dimensioned.png",
+  "sheet_size_px": [
+   1280,
+   720
+  ],
+  "view_order": [
+   "front",
+   "three_quarter",
+   "side",
+   "back"
+  ],
+  "view_notes": ""
+ },
+ "anchor": {
+  "dimension": "overall height",
+  "metres": 1.0,
+  "rationale": "Street litter bin ~1 m tall incl. handle; lid 0.73 m, body 0.66 m. Fairly squat/wide vs real bins (0.55-0.6 m)."
+ },
+ "scale_px_per_m": {
+  "front": 110.4,
+  "side": 110.4,
+  "back": 110.4
+ },
+ "overall": {
+  "height_y": 1.0,
+  "lid_diameter": 0.73,
+  "body_diameter": 0.658
+ },
+ "key_dimensions": {
+  "lid_thickness": 0.1,
+  "handle_width": 0.263,
+  "handle_height_above_lid": 0.094,
+  "body_height": 0.706
+ },
+ "view_px_extents": {
+  "front": {
+   "gy": 540,
+   "cx": 181.7,
+   "x0": 141.4,
+   "x1": 222,
+   "top": 429.6
+  },
+  "side": {
+   "gy": 540,
+   "cx": 784.0,
+   "x0": 745,
+   "x1": 823,
+   "top": 429.6
+  },
+  "back": {
+   "gy": 540,
+   "cx": 1088.5,
+   "x0": 1050,
+   "x1": 1127,
+   "top": 429.6
+  }
+ },
+ "parts": [
+  {
+   "name": "lid",
+   "kind": "lid",
+   "bounds": {
+    "x": [
+     -0.365,
+     0.365
+    ],
+    "y": [
+     0.815,
+     0.915
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.73,
+    0.1,
+    null
+   ],
+   "center_xyz": [
+    0.0,
+    0.865,
+    null
+   ]
+  },
+  {
+   "name": "handle",
+   "kind": "handle",
+   "bounds": {
+    "x": [
+     -0.124,
+     0.139
+    ],
+    "y": [
+     0.906,
+     1.0
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.263,
+    0.094,
+    null
+   ],
+   "center_xyz": [
+    0.008,
+    0.953,
+    null
+   ]
+  },
+  {
+   "name": "body",
+   "kind": "body",
+   "bounds": {
+    "x": [
+     -0.329,
+     0.329
+    ],
+    "y": [
+     0.109,
+     0.815
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.658,
+    0.706,
+    null
+   ],
+   "center_xyz": [
+    0.0,
+    0.462,
+    null
+   ]
+  },
+  {
+   "name": "reinforcing band",
+   "kind": "trim",
+   "bounds": {
+    "x": [
+     -0.323,
+     0.32
+    ],
+    "y": [
+     0.634,
+     0.725
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.643,
+    0.091,
+    null
+   ],
+   "center_xyz": [
+    -0.002,
+    0.679,
+    null
+   ]
+  },
+  {
+   "name": "base ring",
+   "kind": "base",
+   "bounds": {
+    "x": [
+     -0.314,
+     0.32
+    ],
+    "y": [
+     0.0,
+     0.136
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.634,
+    0.136,
+    null
+   ],
+   "center_xyz": [
+    0.003,
+    0.068,
+    null
+   ]
+  }
+ ],
+ "notes": [
+  "Round, rotationally symmetric; body slightly tapered (0.66 m at top to 0.63 m at base), vertical slat ribs, one reinforcing band, lid with rolled rim and a top loop handle."
+ ],
+ "view_disagreements": [],
+ "bounding_box_xyz_m": [
+  0.73,
+  1.0,
+  0.73
+ ],
+ "bounding_box_note": "overall extents of the object"
+}

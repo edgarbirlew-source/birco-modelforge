@@ -1,0 +1,908 @@
+{
+ "schema": "modelforge-dims/1",
+ "id": "house",
+ "name": "Two-storey porch house (cream siding, dark roof)",
+ "category": "building",
+ "units": "m",
+ "axes": "Y-up, +Z = front/facade side, +X = object left (right side of the front-view image), origin = ground-level centre of the main footprint",
+ "source": {
+  "sheet": "views/house-views.png",
+  "annotated": "dims/house-views-dimensioned.png",
+  "sheet_size_px": [
+   1280,
+   720
+  ],
+  "view_order": [
+   "front",
+   "three_quarter",
+   "side",
+   "back"
+  ],
+  "view_notes": ""
+ },
+ "anchor": {
+  "dimension": "eave height above foundation grade",
+  "metres": 5.6,
+  "rationale": "Typical two-storey house: eave fascia bottom at 5.6 m. Gives ridge 7.8 m, gable peak 8.2 m, chimney 8.5 m, wall footprint 7.3 x 5.9 m, 8.7 m wide porch. Y=0 is foundation grade; porch deck at 0.7 m (4 steps)."
+ },
+ "scale_px_per_m": {
+  "front": 28.75,
+  "side": 28.75,
+  "back": 28.75
+ },
+ "overall": {
+  "footprint_walls_x": 7.329,
+  "footprint_walls_z": 5.962,
+  "porch_roof_width_x": 8.64,
+  "total_depth_incl_both_porches_z": 9.555,
+  "eave_height_y": 5.6,
+  "main_ridge_height_y": 7.767,
+  "gable_peak_height_y": 8.15,
+  "chimney_top_y": 8.522
+ },
+ "key_dimensions": {
+  "door_width": 0.988,
+  "door_height": 2.087,
+  "porch_deck_height": 0.696,
+  "chimney_width": 0.81,
+  "chimney_depth": 0.8,
+  "chimney_top_y": 8.522,
+  "porch_depth_front": 1.854,
+  "porch_depth_rear": 1.67,
+  "upper_window_width": 0.904,
+  "upper_window_height": 1.241,
+  "step_run_total_width": 2.386
+ },
+ "view_px_extents": {
+  "front": {
+   "gy": 460,
+   "cx": 157,
+   "x0": 33.3,
+   "x1": 281.7,
+   "top": 215
+  },
+  "side": {
+   "gy": 461.5,
+   "cx": 815,
+   "x0": 676,
+   "x1": 950.7,
+   "top": 216
+  },
+  "back": {
+   "gy": 462.3,
+   "cx": 1119,
+   "x0": 1002.3,
+   "x1": 1242.3,
+   "top": 216.7
+  }
+ },
+ "parts": [
+  {
+   "name": "main walls",
+   "kind": "wall",
+   "bounds": {
+    "x": [
+     -3.572,
+     3.757
+    ],
+    "y": [
+     0.0,
+     5.6
+    ],
+    "z": [
+     -2.981,
+     2.981
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front",
+    "side"
+   ],
+   "size_xyz": [
+    7.329,
+    5.6,
+    5.962
+   ],
+   "center_xyz": [
+    0.093,
+    2.8,
+    0.0
+   ]
+  },
+  {
+   "name": "main roof (gable, ridge along X)",
+   "kind": "roof",
+   "bounds": {
+    "x": [
+     -3.896,
+     4.07
+    ],
+    "y": [
+     5.6,
+     7.767
+    ],
+    "z": [
+     -3.593,
+     3.384
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front",
+    "side"
+   ],
+   "size_xyz": [
+    7.966,
+    2.167,
+    6.977
+   ],
+   "center_xyz": [
+    0.087,
+    6.684,
+    -0.105
+   ]
+  },
+  {
+   "name": "front cross gable",
+   "kind": "roof",
+   "bounds": {
+    "x": [
+     -2.097,
+     2.132
+    ],
+    "y": [
+     5.6,
+     8.15
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    4.229,
+    2.55,
+    null
+   ],
+   "center_xyz": [
+    0.018,
+    6.875,
+    null
+   ]
+  },
+  {
+   "name": "chimney",
+   "kind": "chimney",
+   "bounds": {
+    "x": [
+     2.39,
+     3.2
+    ],
+    "y": [
+     6.807,
+     8.522
+    ],
+    "z": [
+     1.704,
+     2.504
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front",
+    "side"
+   ],
+   "size_xyz": [
+    0.81,
+    1.715,
+    0.8
+   ],
+   "center_xyz": [
+    2.795,
+    7.665,
+    2.104
+   ]
+  },
+  {
+   "name": "gable vent",
+   "kind": "window",
+   "bounds": {
+    "x": [
+     -0.219,
+     0.184
+    ],
+    "y": [
+     6.494,
+     7.106
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.403,
+    0.612,
+    null
+   ],
+   "center_xyz": [
+    -0.018,
+    6.8,
+    null
+   ]
+  },
+  {
+   "name": "upper centre window",
+   "kind": "window",
+   "bounds": {
+    "x": [
+     -0.452,
+     0.452
+    ],
+    "y": [
+     4.602,
+     5.843
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.904,
+    1.241,
+    null
+   ],
+   "center_xyz": [
+    0.0,
+    5.223,
+    null
+   ]
+  },
+  {
+   "name": "upper centre shutters",
+   "kind": "trim",
+   "bounds": {
+    "x": [
+     -0.974,
+     0.939
+    ],
+    "y": [
+     4.602,
+     5.843
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    1.913,
+    1.241,
+    null
+   ],
+   "center_xyz": [
+    -0.018,
+    5.223,
+    null
+   ]
+  },
+  {
+   "name": "upper side window",
+   "kind": "window",
+   "bounds": {
+    "x": [
+     -2.713,
+     -2.157
+    ],
+    "y": [
+     4.522,
+     5.426
+    ],
+    "z": [
+     0.417,
+     1.878
+    ]
+   },
+   "mirrored_x": true,
+   "measured_in": [
+    "front",
+    "side"
+   ],
+   "size_xyz": [
+    0.556,
+    0.904,
+    1.461
+   ],
+   "center_xyz": [
+    -2.435,
+    4.974,
+    1.147
+   ]
+  },
+  {
+   "name": "upper side window B",
+   "kind": "window",
+   "bounds": {
+    "x": null,
+    "y": [
+     4.261,
+     5.384
+    ],
+    "z": [
+     -2.504,
+     -1.078
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "side"
+   ],
+   "size_xyz": [
+    null,
+    1.123,
+    1.426
+   ],
+   "center_xyz": [
+    null,
+    4.822,
+    -1.791
+   ]
+  },
+  {
+   "name": "lower side window",
+   "kind": "window",
+   "bounds": {
+    "x": null,
+    "y": [
+     1.503,
+     2.776
+    ],
+    "z": [
+     0.417,
+     1.878
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "side"
+   ],
+   "size_xyz": [
+    null,
+    1.273,
+    1.461
+   ],
+   "center_xyz": [
+    null,
+    2.139,
+    1.147
+   ]
+  },
+  {
+   "name": "lower side window B",
+   "kind": "window",
+   "bounds": {
+    "x": null,
+    "y": [
+     1.503,
+     2.776
+    ],
+    "z": [
+     -2.504,
+     -1.078
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "side"
+   ],
+   "size_xyz": [
+    null,
+    1.273,
+    1.426
+   ],
+   "center_xyz": [
+    null,
+    2.139,
+    -1.791
+   ]
+  },
+  {
+   "name": "front porch roof",
+   "kind": "roof",
+   "bounds": {
+    "x": [
+     -4.303,
+     4.337
+    ],
+    "y": [
+     3.558,
+     4.417
+    ],
+    "z": [
+     2.981,
+     4.835
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front",
+    "side"
+   ],
+   "size_xyz": [
+    8.64,
+    0.859,
+    1.854
+   ],
+   "center_xyz": [
+    0.017,
+    3.987,
+    3.908
+   ]
+  },
+  {
+   "name": "porch fascia/beam",
+   "kind": "trim",
+   "bounds": {
+    "x": [
+     -4.303,
+     4.337
+    ],
+    "y": [
+     3.13,
+     3.558
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    8.64,
+    0.428,
+    null
+   ],
+   "center_xyz": [
+    0.017,
+    3.344,
+    null
+   ]
+  },
+  {
+   "name": "porch column (outer)",
+   "kind": "column",
+   "bounds": {
+    "x": [
+     -3.92,
+     -3.548
+    ],
+    "y": [
+     0.765,
+     3.13
+    ],
+    "z": null
+   },
+   "mirrored_x": true,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.372,
+    2.365,
+    null
+   ],
+   "center_xyz": [
+    -3.734,
+    1.948,
+    null
+   ]
+  },
+  {
+   "name": "porch column (inner)",
+   "kind": "column",
+   "bounds": {
+    "x": [
+     -1.576,
+     -1.193
+    ],
+    "y": [
+     0.765,
+     3.13
+    ],
+    "z": null
+   },
+   "mirrored_x": true,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.383,
+    2.365,
+    null
+   ],
+   "center_xyz": [
+    -1.385,
+    1.948,
+    null
+   ]
+  },
+  {
+   "name": "porch railing section",
+   "kind": "rail",
+   "bounds": {
+    "x": [
+     -3.443,
+     -1.576
+    ],
+    "y": [
+     0.696,
+     1.541
+    ],
+    "z": null
+   },
+   "mirrored_x": true,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    1.867,
+    0.845,
+    null
+   ],
+   "center_xyz": [
+    -2.51,
+    1.119,
+    null
+   ]
+  },
+  {
+   "name": "front door",
+   "kind": "door",
+   "bounds": {
+    "x": [
+     -0.511,
+     0.477
+    ],
+    "y": [
+     0.696,
+     2.783
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.988,
+    2.087,
+    null
+   ],
+   "center_xyz": [
+    -0.017,
+    1.74,
+    null
+   ]
+  },
+  {
+   "name": "door surround",
+   "kind": "trim",
+   "bounds": {
+    "x": [
+     -0.706,
+     0.65
+    ],
+    "y": [
+     0.696,
+     3.026
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    1.356,
+    2.33,
+    null
+   ],
+   "center_xyz": [
+    -0.028,
+    1.861,
+    null
+   ]
+  },
+  {
+   "name": "porch window",
+   "kind": "window",
+   "bounds": {
+    "x": [
+     -2.643,
+     -1.958
+    ],
+    "y": [
+     1.6,
+     2.783
+    ],
+    "z": null
+   },
+   "mirrored_x": true,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.685,
+    1.183,
+    null
+   ],
+   "center_xyz": [
+    -2.3,
+    2.192,
+    null
+   ]
+  },
+  {
+   "name": "porch lamp",
+   "kind": "light",
+   "bounds": {
+    "x": [
+     -1.113,
+     -0.835
+    ],
+    "y": [
+     2.157,
+     2.783
+    ],
+    "z": null
+   },
+   "mirrored_x": true,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.278,
+    0.626,
+    null
+   ],
+   "center_xyz": [
+    -0.974,
+    2.47,
+    null
+   ]
+  },
+  {
+   "name": "porch steps",
+   "kind": "stairs",
+   "bounds": {
+    "x": [
+     -1.263,
+     1.123
+    ],
+    "y": [
+     -0.348,
+     0.696
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    2.386,
+    1.044,
+    null
+   ],
+   "center_xyz": [
+    -0.07,
+    0.174,
+    null
+   ]
+  },
+  {
+   "name": "front porch deck",
+   "kind": "floor",
+   "bounds": {
+    "x": [
+     -4.303,
+     4.337
+    ],
+    "y": [
+     0.626,
+     0.8
+    ],
+    "z": [
+     2.981,
+     4.835
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front",
+    "side"
+   ],
+   "size_xyz": [
+    8.64,
+    0.174,
+    1.854
+   ],
+   "center_xyz": [
+    0.017,
+    0.713,
+    3.908
+   ]
+  },
+  {
+   "name": "mailbox",
+   "kind": "prop",
+   "bounds": {
+    "x": [
+     -3.861,
+     -3.27
+    ],
+    "y": [
+     0.637,
+     1.391
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "front"
+   ],
+   "size_xyz": [
+    0.591,
+    0.754,
+    null
+   ],
+   "center_xyz": [
+    -3.566,
+    1.014,
+    null
+   ]
+  },
+  {
+   "name": "rear porch roof",
+   "kind": "roof",
+   "bounds": {
+    "x": [
+     -4.289,
+     4.059
+    ],
+    "y": [
+     3.357,
+     4.017
+    ],
+    "z": [
+     -4.72,
+     -3.05
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "side",
+    "back"
+   ],
+   "size_xyz": [
+    8.348,
+    0.66,
+    1.67
+   ],
+   "center_xyz": [
+    -0.115,
+    3.687,
+    -3.885
+   ]
+  },
+  {
+   "name": "rear porch deck",
+   "kind": "floor",
+   "bounds": {
+    "x": null,
+    "y": [
+     0.678,
+     0.852
+    ],
+    "z": [
+     -4.72,
+     -3.05
+    ]
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "side"
+   ],
+   "size_xyz": [
+    null,
+    0.174,
+    1.67
+   ],
+   "center_xyz": [
+    null,
+    0.765,
+    -3.885
+   ]
+  },
+  {
+   "name": "rear door",
+   "kind": "door",
+   "bounds": {
+    "x": [
+     -0.845,
+     0.045
+    ],
+    "y": [
+     0.717,
+     2.689
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "back"
+   ],
+   "size_xyz": [
+    0.89,
+    1.972,
+    null
+   ],
+   "center_xyz": [
+    -0.4,
+    1.703,
+    null
+   ]
+  },
+  {
+   "name": "chimney (back view)",
+   "kind": "chimney",
+   "bounds": {
+    "x": [
+     2.132,
+     2.852
+    ],
+    "y": [
+     6.863,
+     8.543
+    ],
+    "z": null
+   },
+   "mirrored_x": false,
+   "measured_in": [
+    "back"
+   ],
+   "size_xyz": [
+    0.72,
+    1.68,
+    null
+   ],
+   "center_xyz": [
+    2.492,
+    7.703,
+    null
+   ]
+  }
+ ],
+ "notes": [
+  "Roof: main gable roof, ridge along X (gable ends at +/-X), pitch ~34 deg, ~0.3 m eave overhang; front cross-gable ~50 deg pitch, 4.2 m wide, peak 0.4 m above the main ridge; chimney on the +X side, 2.4-3.2 m from centre, rises ~0.7 m above the main ridge.",
+  "Porch: front porch at +Z, 1.85 m deep, 8.7 m wide roof (hip/shed porch roof ~15 deg), 4 columns (+/-1.9 m inner, +/-3.8 m outer), railing 0.8 m, 5 steps ~2.4 m wide to a 0.7 m deck. Rear porch at -Z (1.7 m deep) mirrors it, with a rear door.",
+  "Walls: horizontal lap siding, shutters on every window, two windows per floor on the side walls."
+ ],
+ "view_disagreements": [
+  "The sheet \"back\" view is a second porch facade (door, steps, mailbox on the opposite side). With the side view showing porches at BOTH ends, the house is modelled with matching front and rear porches.",
+  "Side view shows the main roof as a flat-topped slab with a tiny rake at the right end; the 3/4 view and front view show gable ends at +/-X. Used gable ends (ridge along X); roof height is the same in all views (2.17 m rise).",
+  "Front view wall extent (211 px) vs back view (212 px): agree. Side body depth 171 px (5.95 m)."
+ ],
+ "bounding_box_xyz_m": [
+  8.64,
+  8.52,
+  9.55
+ ],
+ "bounding_box_note": "whole building incl. porches/roof overhang, chimney and cupcake sign; excludes pavement slab and planters"
+}

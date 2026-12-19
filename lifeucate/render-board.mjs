@@ -37,7 +37,6 @@ const id = new URLSearchParams(location.search).get('m');
 const pane = document.getElementById('view');
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
 renderer.setPixelRatio(1);
-renderer.setSize(pane.clientWidth, pane.clientHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.78;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -54,10 +53,14 @@ scene.add(sun);
 const fill = new THREE.DirectionalLight(0xd5e4f5, 0.18);
 fill.position.set(-5, 3, -2);
 scene.add(fill);
+async function frame() {
+while (pane.clientWidth < 100) await new Promise((r) => requestAnimationFrame(r));
+renderer.setSize(pane.clientWidth, pane.clientHeight);
 const camera = new THREE.PerspectiveCamera(32, pane.clientWidth / pane.clientHeight, 0.05, 200);
 const loader = new GLTFLoader();
 loader.load('/' + id + '.glb', (gltf) => {
   const model = gltf.scene;
+  model.traverse((o) => { if (o.name === 'lod1') o.visible = false; });
   scene.add(model);
   const box = new THREE.Box3().setFromObject(model);
   const sphere = box.getBoundingSphere(new THREE.Sphere());
@@ -70,6 +73,8 @@ loader.load('/' + id + '.glb', (gltf) => {
   renderer.render(scene, camera);
   window.__ready = 1;
 }, undefined, (err) => { document.title = 'ERR ' + err; window.__ready = -1; });
+}
+frame();
 </script>`;
 fs.writeFileSync(path.join(root, 'index.html'), html);
 
@@ -99,7 +104,7 @@ for (const a of list) {
     ], { stdio: 'ignore' });
     const started = Date.now();
     const timer = setInterval(() => {
-      if (fs.existsSync(shot) && fs.statSync(shot).size > 1000) {
+      if (fs.existsSync(shot) && fs.statSync(shot).size > 1000 && Date.now() - started > 7000) {
         clearInterval(timer);
         setTimeout(() => { try { p.kill('SIGKILL'); } catch { /* already gone */ } resolve(); }, 400);
       } else if (Date.now() - started > 25000) {
