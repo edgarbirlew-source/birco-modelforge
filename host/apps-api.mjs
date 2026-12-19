@@ -160,7 +160,7 @@ export async function handleAppRequests(req, res, url, { json, authed }) {
   if (url.pathname === '/api/app-requests' && req.method === 'GET') {
     const rows = (await readReqs()).slice(-100).reverse();
     return json(res, 200, { owner_builds_enabled: buildEnabled(), reference_estimate_usd: +(4 * REF_COST_PER_VIEW).toFixed(2),
-      requests: await Promise.all(rows.map(r => requestWithBuild(r, '', true))) });
+      requests: await Promise.all(rows.map(async r => ({...await requestWithBuild(r, '', true), app:r.app, can_start_text_build: !!r.request_key_hash && !r.references?.length}))) });
   }
   if (url.pathname === '/api/app-requests/decide' && req.method === 'POST') {
     if (req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Missing X-MF header.' });
@@ -185,7 +185,7 @@ export async function handleAppRequests(req, res, url, { json, authed }) {
         await writeReqs(list);
         try {
           const { createBuild } = await import('./builds.mjs');
-          const [code, out] = await createBuild({ instruction: `Make ${r.title}. ${r.details}`, appBuildId: jobId });
+          const [code, out] = await createBuild({ instruction: `Make ${r.title}. ${r.details}` }, { appBuildId: jobId });
           if (code >= 400 || out?.job?.id !== jobId) {
             r.build_start_failed = true; await writeReqs(list);
             return [code >= 400 ? code : 502, {error: out?.error || 'The build did not start. Check Uploads.'}];

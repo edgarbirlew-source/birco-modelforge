@@ -140,7 +140,7 @@ button.danger{color:var(--bad)}button[disabled]{opacity:.5}
         if (!r.build && (r.status === 'waiting' || r.status === 'approved')) {
           var b = el('div', 'btns'), msg = el('p', 'msg');
           var actions = r.status === 'waiting' ? [['approved', 'Approve','primary'], ['declined','Decline','danger']] : [];
-          if (d.owner_builds_enabled && r.app === 'perceptifx' && !(r.references || []).length) actions.unshift(['approve-and-build','Approve and build','primary']);
+          if (d.owner_builds_enabled && r.app === 'perceptifx' && r.can_start_text_build) actions.unshift(['approve-and-build','Approve and build','primary']);
           actions.forEach(function (x) {
             var btn = el('button', x[2], x[1]);
             btn.onclick = function () {

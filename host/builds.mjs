@@ -315,9 +315,9 @@ async function screenBuild({ instruction, uploads }) {
   }
   return null;
 }
-export async function createBuild(args) {
+export async function createBuild(args, { appBuildId } = {}) {
   const a = args || {}, no = await screenBuild({ ...a, uploads: [...(Array.isArray(a.uploads) ? a.uploads : []), ...(Array.isArray(a.flip) ? a.flip : [])] }); if (no) return no;   // the turned-over photos are checked too
-  try { return await createBuildChecked(args); }
+  try { return await createBuildChecked({ ...a, appBuildId }); }
   catch (e) { if (e?.code === 'blocked') return [422, { error: BLOCKED_MSG, blocked: true }]; throw e; }
 }
 
