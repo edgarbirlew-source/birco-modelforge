@@ -4,11 +4,13 @@
 // HashRecall IQ"): mfk_... shown once, stored only as a SHA-256 hash in /data/app-keys, revocable one by one. The older
 // env var (MF_APP_KEY_<APP>) still works if set, so nothing breaks; it is no longer needed. Read-only for models:
 // metadata and a link to the Models page, never the model file. A request only waits on the owner's Approve or
-// Decline; NOTHING here starts a build or calls a paid service. The owner makes an approved model on the Uploads screen.
+// Decline. An app credential can never start a build. A signed-in owner can explicitly approve and start a text build when enabled.
 import { createHash, timingSafeEqual, randomBytes } from 'node:crypto';
 import { readFile, writeFile, mkdir, rename } from 'node:fs/promises';
 import { join } from 'node:path';
 import { checkText } from './moderation.mjs';
+import { readJob } from './gen.mjs';
+import { canDraw, REF_COST_PER_VIEW } from './references.mjs';
 
 const APPS = { perceptifx: 'MF_APP_KEY_PERCEPTIFX' }; // app id -> optional env var holding a hand-set key (old way)
 const APP_NAMES = { perceptifx: 'Perceptifx' };
@@ -84,6 +86,19 @@ async function models(root, origin) {
 const publicReq = r => ({ id: r.id, title: r.title, details: r.details, category: r.category, purpose: r.purpose, references: r.references,
   deadline: r.deadline, requested_by: r.requested_by, status: r.status, note: r.note || '', created: r.created, decided: r.decided || '' });
 
+const buildEnabled = () => process.env.MF_APP_OWNER_BUILDS === '1' && canDraw();
+const requestFingerprint = req => hashHex(String(req.headers.authorization || '').replace(/^Bearer\s+/i, ''));
+const buildStates = new Set(['preparing','queued','building','succeeded','failed','canceled','cancelled']);
+async function requestWithBuild(r, origin, allowed) {
+  const base = publicReq(r);
+  if (!allowed || !r.build_id) return base;
+  const job = await readJob(r.build_id).catch(() => null);
+  const status = job && buildStates.has(job.status) ? job.status : r.build_start_failed ? 'failed' : 'start-unconfirmed';
+  return {...base, build: { status, id: r.build_id, ...(status === 'succeeded' && job?.model ? {
+    workbench_url: `${origin}/workbench/?model=job-${encodeURIComponent(r.build_id)}`,
+  } : {}) }};
+}
+
 /* /api/apps/v1/* — app key only. Returns true when it answered. */
 export async function handleApps(req, res, url, { json, root, origin }) {
   const path = url.pathname;
@@ -108,7 +123,9 @@ export async function handleApps(req, res, url, { json, root, origin }) {
     return m ? json(res, 200, { app, model: m }) : json(res, 404, { error: 'No model with that id.' }), true;
   }
   if (sub === 'requests' && req.method === 'GET') {
-    const mine = (await readReqs()).filter(r => r.app === app).slice(-100).reverse().map(publicReq);
+    const fingerprint = requestFingerprint(req);
+    const mine = await Promise.all((await readReqs()).filter(r => r.app === app).slice(-100).reverse()
+      .map(r => requestWithBuild(r, origin, r.request_key_hash === fingerprint)));
     return json(res, 200, { app, requests: mine }), true;
   }
   if (sub === 'requests' && req.method === 'POST') {
@@ -127,7 +144,7 @@ export async function handleApps(req, res, url, { json, root, origin }) {
       if (mine.filter(r => r.status === 'waiting').length >= MAX_OPEN) return [429, { error: `${MAX_OPEN} requests are already waiting for the owner.` }];
       const r = { id: 'req-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + randomBytes(4).toString('hex'), app, title, details,
         category: clean(b.category, 80), purpose: clean(b.purpose, 500), references, deadline, requested_by: clean(b.requested_by, 80),
-        status: 'waiting', moderation: mod.status || 'unchecked', created: new Date().toISOString() };
+        status: 'waiting', moderation: mod.status || 'unchecked', created: new Date().toISOString(), request_key_hash: requestFingerprint(req) };
       list.push(r); await writeReqs(list.slice(-2000));
       return [201, { app, request: publicReq(r), message: 'Saved. It waits for the ModelForge owner to approve it. No build has started.' }];
     });
@@ -136,22 +153,56 @@ export async function handleApps(req, res, url, { json, root, origin }) {
   return json(res, 404, { error: 'Not found.' }), true;
 }
 
-/* /api/app-requests — the signed-in owner sees every app's requests and approves or declines them.
-   Approve only marks the request: nothing is built or paid for until the owner starts it on the Uploads screen. */
+/* Only the signed-in browser owner can explicitly start a paid text build. Old Approve stays a no-spend action. */
 export async function handleAppRequests(req, res, url, { json, authed }) {
   if (!authed(req)) return json(res, 401, { error: 'Sign in first.' });
   if (url.pathname.startsWith('/api/app-keys')) return appKeys(req, res, url, json);
-  if (url.pathname === '/api/app-requests' && req.method === 'GET') return json(res, 200, { requests: (await readReqs()).slice().reverse() });
+  if (url.pathname === '/api/app-requests' && req.method === 'GET') {
+    const rows = (await readReqs()).slice(-100).reverse();
+    return json(res, 200, { owner_builds_enabled: buildEnabled(), reference_estimate_usd: +(4 * REF_COST_PER_VIEW).toFixed(2),
+      requests: await Promise.all(rows.map(r => requestWithBuild(r, '', true))) });
+  }
   if (url.pathname === '/api/app-requests/decide' && req.method === 'POST') {
     if (req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Missing X-MF header.' });
     let b; try { b = await body(req, 8192); } catch { return json(res, 413, { error: 'Too large.' }); }
     const id = clean(b?.id, 60), decision = b?.decision, note = clean(b?.note, 500);
-    if (!['approved', 'declined'].includes(decision)) return json(res, 400, { error: 'Decision must be approved or declined.' });
+    if (!['approved', 'declined', 'approve-and-build'].includes(decision)) return json(res, 400, { error: 'Unknown request decision.' });
+    if (decision === 'approve-and-build') {
+      if (b.confirm_build !== true) return json(res, 400, { error: 'Confirm the build and its potential cost.' });
+      if (!buildEnabled()) return json(res, 503, { error: 'Building requests from words is not enabled.' });
+      const result = await locked(async () => {
+        const list = await readReqs(), r = list.find(x => x.id === id);
+        if (!r || r.app !== 'perceptifx') return [404, { error: 'No request with that id.' }];
+        if (r.build_id) return [200, {request: await requestWithBuild(r, '', true)}];
+        if (!['waiting', 'approved'].includes(r.status)) return [409, { error: 'This request cannot be built.' }];
+        if (!r.request_key_hash || r.references?.length) return [422, { error: 'This starter route needs a new text-only request; use Uploads for a reference-based model.' }];
+        const workspace = join(DIR(), 'build-starts');
+        await mkdir(workspace, { recursive: true });
+        const jobId = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z') + '-' + randomBytes(3).toString('hex');
+        try { await writeFile(join(workspace, r.id), jobId, { flag:'wx' }); }
+        catch (e) { if(e.code === 'EEXIST') return [409, {error:'A start is already recorded. Check ModelForge Uploads before trying again.'}]; throw e; }
+        r.status = 'approved'; r.decided = new Date().toISOString(); r.build_id = jobId;
+        await writeReqs(list);
+        try {
+          const { createBuild } = await import('./builds.mjs');
+          const [code, out] = await createBuild({ instruction: `Make ${r.title}. ${r.details}`, appBuildId: jobId });
+          if (code >= 400 || out?.job?.id !== jobId) {
+            r.build_start_failed = true; await writeReqs(list);
+            return [code >= 400 ? code : 502, {error: out?.error || 'The build did not start. Check Uploads.'}];
+          }
+          return [202, {request: await requestWithBuild(r, '', true)}];
+        } catch {
+          return [502, {error:'Could not confirm that the build started. Check Uploads; it will not be restarted automatically.'}];
+        }
+      });
+      return json(res, result[0], result[1]);
+    }
     const out = await locked(async () => {
       const list = await readReqs(), r = list.find(x => x.id === id);
       if (!r) return [404, { error: 'No request with that id.' }];
+      if (r.build_id) return [409, { error: 'This request is already tied to a build.' }];
       r.status = decision; r.note = note; r.decided = new Date().toISOString();
-      await writeReqs(list); return [200, { request: r }];
+      await writeReqs(list); return [200, { request: publicReq(r) }];
     });
     return json(res, out[0], out[1]);
   }

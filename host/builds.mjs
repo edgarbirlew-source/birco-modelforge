@@ -322,7 +322,12 @@ export async function createBuild(args) {
 }
 
 const LABELS = ['front', 'left', 'back', 'right', 'other'];
-async function createBuildChecked({ instruction, uploads, faces, category, rig, material, files, labels, private: privateBuild, capture, fine, mode, front, flip }) {
+async function createBuildChecked({ instruction, uploads, faces, category, rig, material, files, labels, private: privateBuild, capture, fine, mode, front, flip, appBuildId }) {
+  if (appBuildId) {
+    if (!ID.test(appBuildId) || !canDraw()) return [503, {error:'Text-to-model intake is unavailable.'}];
+    if (!readInstruction(instruction).instruction) return [400, {error:'Describe the model to create.'}];
+    return createFromWords({instruction, faces, category, rig, appBuildId});
+  }
   if (materialOf(material, instruction)) return createMaterial({ instruction, material, category });
   if (fine) return createFineBuild({ instruction, uploads, faces, category, rig, capture, mode, front, flip });
   if (!readInstruction(instruction).instruction) return [400, { error: 'Type what ModelForge should make, for example "make a buffalo for the forest maps".' }];
@@ -501,9 +506,11 @@ async function createFineBuildOnce({ instruction, uploads, faces, category, rig,
 
 /* Build from words alone (no photo): see references.mjs. The job shows at once as "Making reference pictures"; the
    views are drawn in the background, read like uploaded photos, and the build is then queued for the GPU builder. */
-export async function createFromWords({ instruction, faces, category, rig }) {
+export async function createFromWords({ instruction, faces, category, rig, appBuildId }) {
   const base = readInstruction(instruction);
-  const id = newId(), dir = join(GEN_DIR, id); await mkdir(dir, { recursive: true });
+  const id = appBuildId || newId(), dir = join(GEN_DIR, id);
+  if (appBuildId) { await mkdir(GEN_DIR, {recursive:true}); await mkdir(dir); }
+  else await mkdir(dir, { recursive:true });
   const job = { id, route: 'gpu', engine: 'Hunyuan3D-2 on the ModelForge GPU', name: base.name, kind: base.kind, purpose: base.purpose, instruction: base.instruction, size: base.size,
     from_words: true, faces: facesOf(faces, instruction), folder: folderOf(category), rig: rigOf(rig), status: 'preparing', step: 'Looking up what it looks like, then drawing front, side and back reference views (about a minute).',
     created: now(), attempt: 1, images: [], inputs: [], log: [{ at: now(), text: 'Started from words alone on the Uploads screen' }] };
