@@ -2,10 +2,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import http from 'node:http';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { execFile } from 'node:child_process';
+import { once } from 'node:events';
+import { createHash } from 'node:crypto';
+import { execFile, spawn } from 'node:child_process';
 import { resendIds } from '../tools/app_builds.mjs';
 
 const glb = () => { // smallest valid GLB: one triangle
@@ -54,4 +56,69 @@ test('a result kept on mf-gen-jobs is re-sent after the app answers 502 once; an
   assert.equal(r.code, 1, 'an id that could not be re-sent fails the job so it is seen');
   assert.deepEqual(JSON.parse(readFileSync(join(W, 'succeeded-ids.json'), 'utf8')), [id]);
   assert.ok(existsSync(join(src, 'app_model.glb')));
+});
+
+test('a requested rig whose delivery fails keeps a valid base and records the exact attempt separately', async t => {
+  const tmp = mkdtempSync(join(tmpdir(), 'mf-rig-receipt-'));
+  const id = '20261216T190000Z-ea7100', dir = join(tmp, 'gen', id);
+  const work = join(tmp, 'work'), runs = join(tmp, 'run'), archive = join(tmp, 'archive');
+  const src = join(runs, 'app_' + id + '_a1'), bytes = glb();
+  for (const d of [dir, work, archive, join(src, 'out_gpu')]) mkdirSync(d, { recursive: true });
+  const build = { id, name: 'Synthetic non-humanoid preview', route: 'gpu', status: 'building', kind: 'character', attempt: 1, private: true, rig: 'humanoid' };
+  writeFileSync(join(dir, 'job.json'), JSON.stringify(build));
+  writeFileSync(join(work, 'builds.json'), JSON.stringify([build]));
+  writeFileSync(join(src, 'job.json'), '{}');
+  writeFileSync(join(src, 'out_gpu', 'meta.json'), '{"status":"done"}');
+  writeFileSync(join(src, 'out_gpu', 'mesh.glb'), bytes);
+  const reserve = http.createServer(); await new Promise(r => reserve.listen(0, '127.0.0.1', r));
+  const port = reserve.address().port; await new Promise(r => reserve.close(r));
+  const base = 'http://127.0.0.1:' + port, key = 'loopback-rig-fixture';
+  const app = spawn(process.execPath, ['server.mjs'], { env: { ...process.env, PORT: String(port), MF_GEN_DIR: join(tmp, 'gen'),
+    MF_UPLOAD_DIR: join(tmp, 'uploads'), MF_INBOX_KEY: key, MF_PASSWORD: key, MF_SECRET: key }, stdio: ['ignore', 'pipe', 'pipe'] });
+  t.after(async () => {
+    if (app.exitCode === null && app.signalCode === null) { const done = once(app,'exit'); app.kill(); await done; }
+    rmSync(tmp, { recursive: true, force: true });
+  });
+  await new Promise((resolve, reject) => {
+    app.once('exit', c => reject(Error('fixture server exited with ' + c)));
+    app.stdout.on('data', d => { if (String(d).includes('listening')) resolve(); });
+  });
+  const routes = [];
+  const proxy = http.createServer(async (request, res) => {
+    try {
+      const reqURL = new URL(request.url, base);
+      if (reqURL.pathname === '/token') return res.end('{"value":"only-loopback"}');
+      const parts = []; for await (const chunk of request) parts.push(chunk);
+      if (reqURL.pathname === '/api/inbox/builds/file') {
+        // Only sidecar delivery fails; the valid base and meta use the real server.
+        routes.push([reqURL.pathname, 503]); res.writeHead(503); return res.end('{}');
+      }
+      reqURL.searchParams.set('key', key);
+      const result = await fetch(reqURL, { method: request.method, headers: {'content-type': request.headers['content-type'] || 'application/json'}, body: Buffer.concat(parts) });
+      routes.push([reqURL.pathname, result.status]); res.writeHead(result.status); res.end(await result.text());
+    } catch (e) { res.writeHead(500); res.end(e.message); }
+  });
+  await new Promise(r => proxy.listen(0, '127.0.0.1', r));
+  t.after(() => { proxy.closeAllConnections(); proxy.close(); });
+  const target = 'http://127.0.0.1:' + proxy.address().port;
+  const l = await run(['../tools/app_builds.mjs', 'finish', work, archive, runs], { MF_APP_URL: target, MF_APP_TRIES: '1',
+    ACTIONS_ID_TOKEN_REQUEST_URL: target + '/token?fixture=1', ACTIONS_ID_TOKEN_REQUEST_TOKEN: 't' });
+  assert.equal(l.code, 0, l.out);
+  assert.deepEqual(routes, [['/api/inbox/builds/result', 200], ['/api/inbox/builds/file', 503], ['/api/inbox/builds/meta', 200]]);
+  const record = () => JSON.parse(readFileSync(join(dir,'job.json'),'utf8'));
+  const done = record();
+  assert.equal(done.status, 'succeeded');
+  assert.equal(done.rigged.file, null);
+  assert.equal(done.rigged.failed, true);
+  assert.equal(done.rigged.baseSha256, createHash('sha256').update(bytes).digest('hex'));
+  assert.equal(done.rigged.attempt, 1);
+  assert.match(done.step, /Base preview kept.*did not finish/);
+  assert.deepEqual(readFileSync(join(dir,'model.glb')), bytes);
+  assert.equal(existsSync(join(dir,'model_rigged.glb')), false);
+  const stale = await fetch(base + '/api/inbox/builds/meta?' + new URLSearchParams({ id, key }), {
+    method: 'POST', headers: {'content-type':'application/json'},
+    body: JSON.stringify({rigFailure:{attempt:2,baseSha256:done.sha256,reason:'Stale receipt must not replace the current result'}}),
+  });
+  assert.equal(stale.status, 409);
+  assert.deepEqual(record(), done);
 });
