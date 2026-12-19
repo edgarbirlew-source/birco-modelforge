@@ -1,0 +1,36 @@
+[
+  {
+    "file": "lod0.glb",
+    "triangles": 10080,
+    "dimensions_m": [
+      0.06610000133514404,
+      0.06610000133514404,
+      0.1222200021147728
+    ],
+    "base_contact_diameter_m": 0.048,
+    "outward_watertight_parts": [
+      "can_shell",
+      "pull_tab",
+      "rivet",
+      "sealed_score"
+    ],
+    "embedded_pbr_base_color": true
+  },
+  {
+    "file": "lod1.glb",
+    "triangles": 3360,
+    "dimensions_m": [
+      0.06610000133514404,
+      0.06610000133514404,
+      0.1222200021147728
+    ],
+    "base_contact_diameter_m": 0.048,
+    "outward_watertight_parts": [
+      "can_shell",
+      "pull_tab",
+      "rivet",
+      "sealed_score"
+    ],
+    "embedded_pbr_base_color": true
+  }
+]

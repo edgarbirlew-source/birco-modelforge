@@ -1,0 +1,67 @@
+{
+  "blender": "4.3.2",
+  "models": {
+    "sports-ball-tennis-type-2": {
+      "lod0": {
+        "sha256": "d0c4f666488c2e64f6ba00d52386b00e5ba9b16a3b692927e3c7148ba59c9816",
+        "bytes": 670368,
+        "diameter_m": 0.067,
+        "nominal_mass_kg": 0.0577,
+        "collider_radius_m": 0.0335,
+        "triangles": 3968,
+        "blender_import": true,
+        "watertight": true,
+        "uv_and_embedded_pbr_maps": true,
+        "collider_matches_6_axis_surface_contacts": true
+      },
+      "lod1": {
+        "sha256": "e8dbaef9ea8d3152bbb39e428fdad7675e10b466d1d550ae776586ace50518fe",
+        "bytes": 562356,
+        "diameter_m": 0.067,
+        "nominal_mass_kg": 0.0577,
+        "collider_radius_m": 0.0335,
+        "triangles": 528,
+        "blender_import": true,
+        "watertight": true,
+        "uv_and_embedded_pbr_maps": true,
+        "collider_matches_6_axis_surface_contacts": true
+      },
+      "master": {
+        "sha256": "8f0d2a8496326aeb3a5c81c35bb730e11c2a1ed6f14c14a2ef70bfc5372a208d",
+        "bytes": 697893,
+        "blender_open": true
+      }
+    },
+    "sports-ball-table-tennis-40mm": {
+      "lod0": {
+        "sha256": "a49d9514256196e3b7118264fb1e60a4c28b328fcdadfba68521aa6fdae0764c",
+        "bytes": 542680,
+        "diameter_m": 0.04,
+        "nominal_mass_kg": 0.0027,
+        "collider_radius_m": 0.02,
+        "triangles": 3968,
+        "blender_import": true,
+        "watertight": true,
+        "uv_and_embedded_pbr_maps": true,
+        "collider_matches_6_axis_surface_contacts": true
+      },
+      "lod1": {
+        "sha256": "5b9fd29f770f4dee2f6b3deb459d1d0918aa9dabc0b97ab3c45abd37e9abd613",
+        "bytes": 434668,
+        "diameter_m": 0.04,
+        "nominal_mass_kg": 0.0027,
+        "collider_radius_m": 0.02,
+        "triangles": 528,
+        "blender_import": true,
+        "watertight": true,
+        "uv_and_embedded_pbr_maps": true,
+        "collider_matches_6_axis_surface_contacts": true
+      },
+      "master": {
+        "sha256": "7b99c05b0f53184bc3c588f31e0d8b6a3c8f8ad77ee9de6ca5f3934d5b479312",
+        "bytes": 569627,
+        "blender_open": true
+      }
+    }
+  }
+}

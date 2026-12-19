@@ -1,0 +1,149 @@
+{
+  "work_order": "12",
+  "models": [
+    {
+      "id": "sports-ball-tennis-type-2",
+      "category": "sports-equipment/balls",
+      "version": 1,
+      "status": "prototype",
+      "glb": "sports-ball-tennis-type-2/v1/lod0.glb",
+      "sha256": "d0c4f666488c2e64f6ba00d52386b00e5ba9b16a3b692927e3c7148ba59c9816",
+      "specifications": {
+        "diameter_m": 0.067,
+        "nominal_mass_kg": 0.0577,
+        "diameter_source_range_m": [
+          0.0654,
+          0.0686
+        ],
+        "mass_source_range_kg": [
+          0.056,
+          0.0594
+        ],
+        "provenance": "Prototype values selected within published ranges"
+      },
+      "collider": {
+        "shape": "sphere",
+        "center_m": [
+          0,
+          0,
+          0
+        ],
+        "radius_m": 0.0335,
+        "physics_verified": false
+      },
+      "files": {
+        "lod0": {
+          "path": "sports-ball-tennis-type-2/v1/lod0.glb",
+          "sha256": "d0c4f666488c2e64f6ba00d52386b00e5ba9b16a3b692927e3c7148ba59c9816",
+          "bytes": 670368
+        },
+        "lod1": {
+          "path": "sports-ball-tennis-type-2/v1/lod1.glb",
+          "sha256": "e8dbaef9ea8d3152bbb39e428fdad7675e10b466d1d550ae776586ace50518fe",
+          "bytes": 562356
+        },
+        "master": {
+          "path": "sports-ball-tennis-type-2/v1/master.blend",
+          "sha256": "8f0d2a8496326aeb3a5c81c35bb730e11c2a1ed6f14c14a2ef70bfc5372a208d",
+          "bytes": 697893
+        }
+      },
+      "references": [
+        {
+          "publisher": "International Tennis Federation",
+          "title": "2026 Rules of Tennis, Appendix I",
+          "url": "https://www.itftennis.com/media/7221/2026-rules-of-tennis-english.pdf",
+          "used_for": "Type 2 diameter and mass intervals, fabric cover and stitchless seam",
+          "accessed": "2026-11-29",
+          "license_note": "Reference-only. Publisher media is not redistributed."
+        }
+      ],
+      "rights": {
+        "geometry": "Original BIRCO geometry",
+        "textures": "Original BIRCO procedural PBR maps",
+        "third_party_files": []
+      },
+      "evidence": "evidence/sports_balls/blender_checks.json",
+      "release_review": {
+        "Claude": "missing",
+        "Gemini": "missing",
+        "OpenAI": "missing"
+      },
+      "owner_approval": "pending",
+      "integration_authorization": "pending",
+      "perceptifx": {
+        "automated": "pass",
+        "evidence": "evidence/sports_balls/perceptifx_summary.md",
+        "visual_api_review": "unverified"
+      }
+    },
+    {
+      "id": "sports-ball-table-tennis-40mm",
+      "category": "sports-equipment/balls",
+      "version": 1,
+      "status": "prototype",
+      "glb": "sports-ball-table-tennis-40mm/v1/lod0.glb",
+      "sha256": "a49d9514256196e3b7118264fb1e60a4c28b328fcdadfba68521aa6fdae0764c",
+      "specifications": {
+        "diameter_m": 0.04,
+        "nominal_mass_kg": 0.0027,
+        "provenance": "Published specified values"
+      },
+      "collider": {
+        "shape": "sphere",
+        "center_m": [
+          0,
+          0,
+          0
+        ],
+        "radius_m": 0.02,
+        "physics_verified": false
+      },
+      "files": {
+        "lod0": {
+          "path": "sports-ball-table-tennis-40mm/v1/lod0.glb",
+          "sha256": "a49d9514256196e3b7118264fb1e60a4c28b328fcdadfba68521aa6fdae0764c",
+          "bytes": 542680
+        },
+        "lod1": {
+          "path": "sports-ball-table-tennis-40mm/v1/lod1.glb",
+          "sha256": "5b9fd29f770f4dee2f6b3deb459d1d0918aa9dabc0b97ab3c45abd37e9abd613",
+          "bytes": 434668
+        },
+        "master": {
+          "path": "sports-ball-table-tennis-40mm/v1/master.blend",
+          "sha256": "7b99c05b0f53184bc3c588f31e0d8b6a3c8f8ad77ee9de6ca5f3934d5b479312",
+          "bytes": 569627
+        }
+      },
+      "references": [
+        {
+          "publisher": "International Table Tennis Federation",
+          "title": "ITTF Statutes 2026, Laws of Table Tennis \u00a7\u00a72.3.1\u20132.3.3",
+          "url": "https://db.ittf.com/sites/default/files/public/2026-02/2026_Statutes_v1_consolidated_clean.pdf",
+          "used_for": "specified diameter, mass, and matte orange plastic surface",
+          "accessed": "2026-11-29",
+          "license_note": "Reference-only. Publisher media is not redistributed."
+        }
+      ],
+      "rights": {
+        "geometry": "Original BIRCO geometry",
+        "textures": "Original BIRCO procedural PBR maps",
+        "third_party_files": []
+      },
+      "evidence": "evidence/sports_balls/blender_checks.json",
+      "release_review": {
+        "Claude": "missing",
+        "Gemini": "missing",
+        "OpenAI": "missing"
+      },
+      "owner_approval": "pending",
+      "integration_authorization": "pending",
+      "perceptifx": {
+        "automated": "pass",
+        "evidence": "evidence/sports_balls/perceptifx_summary.md",
+        "visual_api_review": "unverified"
+      }
+    }
+  ]
+}

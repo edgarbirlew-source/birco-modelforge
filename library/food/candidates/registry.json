@@ -1,0 +1,66 @@
+{
+  "work_order": "07",
+  "models": [
+    {
+      "id": "food-beverage-can-355ml-standard",
+      "category": "beverage-packaging",
+      "version": 1,
+      "status": "prototype",
+      "glb": "food-beverage-can-355ml-standard/v1/lod0.glb",
+      "sha256": "cb124880a0d27dd7fe20477e683b1337d4434ca8daaaca76421b2f4be9b73db9",
+      "specifications": {
+        "nominal_capacity_ml": 355,
+        "finished_height_m": 0.12222,
+        "body_outside_diameter_m": 0.0661,
+        "base_diameter_m": 0.048,
+        "plug_diameter_m": 0.0524,
+        "provenance": "Cascadia product specification of July 15 2020. Intermediate profile and score geometry are authored."
+      },
+      "files": {
+        "aluminium-base-color": {
+          "path": "food-beverage-can-355ml-standard/v1/aluminium-base-color.png",
+          "bytes": 27031,
+          "sha256": "a235107d7abe00bfbb7bf4297d81e6f477485f34f59dc5d22c0e4b7f1d3742a5"
+        },
+        "lod0": {
+          "path": "food-beverage-can-355ml-standard/v1/lod0.glb",
+          "bytes": 430188,
+          "sha256": "cb124880a0d27dd7fe20477e683b1337d4434ca8daaaca76421b2f4be9b73db9"
+        },
+        "lod1": {
+          "path": "food-beverage-can-355ml-standard/v1/lod1.glb",
+          "bytes": 185176,
+          "sha256": "dec68f0d4b9eba68647325d6a6205bb5374045820369dc4fa4be6a45e541fbcf"
+        }
+      },
+      "references": [
+        {
+          "publisher": "Cascadia Can",
+          "title": "TWO PIECE AL.CAN 202/355ML Product Specification, edition A1",
+          "url": "https://www.cascadiacan.com/wp-content/uploads/2021/01/12oz-Can-Spec-Sheet.pdf",
+          "used_for": "Named body, base, plug, height and capacity specifications.",
+          "accessed": "2026-11-29",
+          "license_note": "Dimensional facts used. Manufacturer artwork and diagrams are not redistributed."
+        }
+      ],
+      "rights": {
+        "geometry": "Original BIRCO geometry",
+        "textures": "Original BIRCO procedural satin-aluminum texture",
+        "third_party_files": []
+      },
+      "evidence": "evidence/beverage_can/blender-checks.json",
+      "perceptifx": {
+        "automated": "pass",
+        "evidence": "evidence/beverage_can/gate.json",
+        "visual_api_review": "unverified"
+      },
+      "release_review": {
+        "Claude": "missing",
+        "Gemini": "missing",
+        "OpenAI": "missing"
+      },
+      "owner_approval": "pending",
+      "integration_authorization": "pending"
+    }
+  ]
+}

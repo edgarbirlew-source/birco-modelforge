@@ -1,0 +1,47 @@
+{
+  "blender": "4.3.2",
+  "id": "furniture-shelf-boltless-five-tier-36x18x72",
+  "artifacts": {
+    "lod0": {
+      "sha256": "7d40d9b7c16c2ba40888a357964f0b1ae8e7c270d9b41326b418d53e77a809ac",
+      "bytes": 309704,
+      "blender_import": true,
+      "dimensions_m_wdh": [
+        0.9144,
+        0.4572,
+        1.8288
+      ],
+      "mesh_parts": 49,
+      "all_parts_closed_outward_and_uv_mapped": true,
+      "triangles": 10124,
+      "movable_shelf_groups": 5,
+      "tested_shelf_shift_m": 0.0762,
+      "deck_support_contacts": 4,
+      "tested_slot_rows": 46,
+      "packed_particleboard_texture": true
+    },
+    "lod1": {
+      "sha256": "cb36a7d3ca1d2e4016f4b98426186c2b7f81d593c858c358051a121320c4cc54",
+      "bytes": 194224,
+      "blender_import": true,
+      "dimensions_m_wdh": [
+        0.9144,
+        0.4572,
+        1.8288
+      ],
+      "mesh_parts": 29,
+      "all_parts_closed_outward_and_uv_mapped": true,
+      "triangles": 2228,
+      "movable_shelf_groups": 5,
+      "tested_shelf_shift_m": 0.0762,
+      "deck_support_contacts": 4,
+      "tested_slot_rows": 0,
+      "packed_particleboard_texture": true
+    },
+    "master": {
+      "sha256": "84873398e281f7d58f00eaec509cdecaca2810e2db5890c0c6b09f0bd0bc3da5",
+      "bytes": 218088,
+      "blender_open": true
+    }
+  }
+}

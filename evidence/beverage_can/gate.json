@@ -1,0 +1,117 @@
+{
+ "rules_version": "model-rules 2026-11-23.3",
+ "results": [
+  {
+   "id": "food-beverage-can-355ml-standard-lod0",
+   "blocking": true,
+   "glb": "lod0.glb",
+   "qc": {
+    "qc_version": "model-qc 1.0",
+    "rules_version": "model-rules 2026-11-23.3",
+    "model_id": "food-beverage-can-355ml-standard-lod0",
+    "kind": "prop",
+    "source": "lod0.glb",
+    "verdict": "PASS",
+    "rows": [
+     {
+      "rule": "PFX-M01",
+      "check": "mesh_integrity",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "Clean mesh",
+      "expected": "clean mesh: finite, textured parts have UVs, no zero-area or stretched triangles, triangle budget kept",
+      "actual": "10,080 triangles, 0.00% zero-area, 0.000% stretched, size 0.07, 0.12, 0.07 m"
+     },
+     {
+      "rule": "PFX-M06",
+      "check": "texture_blotch",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "No smeared or blotchy textures",
+      "expected": "texture blotchiness <= 0.08",
+      "actual": "satin_aluminium: 0.005"
+     },
+     {
+      "rule": "PFX-M07",
+      "check": "ai_look_review",
+      "verdict": "UNVERIFIED",
+      "severity": "warn",
+      "title": "Overall look is game quality (AI look review)",
+      "expected": "AI look review",
+      "actual": "done by the Claude and OpenAI reviewers on these renders"
+     }
+    ],
+    "metrics": {},
+    "renders": [
+     "food-beverage-can-355ml-standard-lod0_look_side_left.png",
+     "food-beverage-can-355ml-standard-lod0_look_side_left_fold.png",
+     "food-beverage-can-355ml-standard-lod0_look_side_right.png",
+     "food-beverage-can-355ml-standard-lod0_look_front.png",
+     "food-beverage-can-355ml-standard-lod0_look_rear.png",
+     "food-beverage-can-355ml-standard-lod0_look_top.png",
+     "food-beverage-can-355ml-standard-lod0_look_three_quarter.png",
+     "food-beverage-can-355ml-standard-lod0_look_three_quarter_fold.png"
+    ],
+    "evidence": [],
+    "seconds": 13.9,
+    "glb_sha256": "cb124880a0d27dd7fe20477e683b1337d4434ca8daaaca76421b2f4be9b73db9"
+   }
+  },
+  {
+   "id": "food-beverage-can-355ml-standard-lod1",
+   "blocking": true,
+   "glb": "lod1.glb",
+   "qc": {
+    "qc_version": "model-qc 1.0",
+    "rules_version": "model-rules 2026-11-23.3",
+    "model_id": "food-beverage-can-355ml-standard-lod1",
+    "kind": "prop",
+    "source": "lod1.glb",
+    "verdict": "PASS",
+    "rows": [
+     {
+      "rule": "PFX-M01",
+      "check": "mesh_integrity",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "Clean mesh",
+      "expected": "clean mesh: finite, textured parts have UVs, no zero-area or stretched triangles, triangle budget kept",
+      "actual": "3,360 triangles, 0.00% zero-area, 0.000% stretched, size 0.07, 0.12, 0.07 m"
+     },
+     {
+      "rule": "PFX-M06",
+      "check": "texture_blotch",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "No smeared or blotchy textures",
+      "expected": "texture blotchiness <= 0.08",
+      "actual": "satin_aluminium: 0.005"
+     },
+     {
+      "rule": "PFX-M07",
+      "check": "ai_look_review",
+      "verdict": "UNVERIFIED",
+      "severity": "warn",
+      "title": "Overall look is game quality (AI look review)",
+      "expected": "AI look review",
+      "actual": "done by the Claude and OpenAI reviewers on these renders"
+     }
+    ],
+    "metrics": {},
+    "renders": [
+     "food-beverage-can-355ml-standard-lod1_look_side_left.png",
+     "food-beverage-can-355ml-standard-lod1_look_side_left_fold.png",
+     "food-beverage-can-355ml-standard-lod1_look_side_right.png",
+     "food-beverage-can-355ml-standard-lod1_look_front.png",
+     "food-beverage-can-355ml-standard-lod1_look_rear.png",
+     "food-beverage-can-355ml-standard-lod1_look_top.png",
+     "food-beverage-can-355ml-standard-lod1_look_three_quarter.png",
+     "food-beverage-can-355ml-standard-lod1_look_three_quarter_fold.png"
+    ],
+    "evidence": [],
+    "seconds": 13.4,
+    "glb_sha256": "dec68f0d4b9eba68647325d6a6205bb5374045820369dc4fa4be6a45e541fbcf"
+   }
+  }
+ ]
+}

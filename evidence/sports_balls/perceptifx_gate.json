@@ -1,0 +1,229 @@
+{
+ "rules_version": "model-rules 2026-11-23.3",
+ "results": [
+  {
+   "id": "sports-ball-table-tennis-40mm-lod0",
+   "blocking": true,
+   "glb": "sports-ball-table-tennis-40mm/v1/lod0.glb",
+   "qc": {
+    "qc_version": "model-qc 1.0",
+    "rules_version": "model-rules 2026-11-23.3",
+    "model_id": "sports-ball-table-tennis-40mm-lod0",
+    "kind": "prop",
+    "source": "lod0.glb",
+    "verdict": "PASS",
+    "rows": [
+     {
+      "rule": "PFX-M01",
+      "check": "mesh_integrity",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "Clean mesh",
+      "expected": "clean mesh: finite, textured parts have UVs, no zero-area or stretched triangles, triangle budget kept",
+      "actual": "3,968 triangles, 0.00% zero-area, 0.000% stretched, size 0.04, 0.04, 0.04 m"
+     },
+     {
+      "rule": "PFX-M06",
+      "check": "texture_blotch",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "No smeared or blotchy textures",
+      "expected": "texture blotchiness <= 0.08",
+      "actual": "Matte orange moulded plastic: 0.005"
+     },
+     {
+      "rule": "PFX-M07",
+      "check": "ai_look_review",
+      "verdict": "UNVERIFIED",
+      "severity": "warn",
+      "title": "Overall look is game quality (AI look review)",
+      "expected": "AI look review",
+      "actual": "done by the Claude and OpenAI reviewers on these renders"
+     }
+    ],
+    "metrics": {},
+    "renders": [
+     "sports-ball-table-tennis-40mm-lod0_look_side_left.png",
+     "sports-ball-table-tennis-40mm-lod0_look_side_left_fold.png",
+     "sports-ball-table-tennis-40mm-lod0_look_side_right.png",
+     "sports-ball-table-tennis-40mm-lod0_look_front.png",
+     "sports-ball-table-tennis-40mm-lod0_look_rear.png",
+     "sports-ball-table-tennis-40mm-lod0_look_top.png",
+     "sports-ball-table-tennis-40mm-lod0_look_three_quarter.png",
+     "sports-ball-table-tennis-40mm-lod0_look_three_quarter_fold.png"
+    ],
+    "evidence": [],
+    "seconds": 13.5,
+    "glb_sha256": "a49d9514256196e3b7118264fb1e60a4c28b328fcdadfba68521aa6fdae0764c"
+   }
+  },
+  {
+   "id": "sports-ball-table-tennis-40mm-lod1",
+   "blocking": true,
+   "glb": "sports-ball-table-tennis-40mm/v1/lod1.glb",
+   "qc": {
+    "qc_version": "model-qc 1.0",
+    "rules_version": "model-rules 2026-11-23.3",
+    "model_id": "sports-ball-table-tennis-40mm-lod1",
+    "kind": "prop",
+    "source": "lod1.glb",
+    "verdict": "PASS",
+    "rows": [
+     {
+      "rule": "PFX-M01",
+      "check": "mesh_integrity",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "Clean mesh",
+      "expected": "clean mesh: finite, textured parts have UVs, no zero-area or stretched triangles, triangle budget kept",
+      "actual": "528 triangles, 0.00% zero-area, 0.000% stretched, size 0.04, 0.04, 0.04 m"
+     },
+     {
+      "rule": "PFX-M06",
+      "check": "texture_blotch",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "No smeared or blotchy textures",
+      "expected": "texture blotchiness <= 0.08",
+      "actual": "Matte orange moulded plastic: 0.005"
+     },
+     {
+      "rule": "PFX-M07",
+      "check": "ai_look_review",
+      "verdict": "UNVERIFIED",
+      "severity": "warn",
+      "title": "Overall look is game quality (AI look review)",
+      "expected": "AI look review",
+      "actual": "done by the Claude and OpenAI reviewers on these renders"
+     }
+    ],
+    "metrics": {},
+    "renders": [
+     "sports-ball-table-tennis-40mm-lod1_look_side_left.png",
+     "sports-ball-table-tennis-40mm-lod1_look_side_left_fold.png",
+     "sports-ball-table-tennis-40mm-lod1_look_side_right.png",
+     "sports-ball-table-tennis-40mm-lod1_look_front.png",
+     "sports-ball-table-tennis-40mm-lod1_look_rear.png",
+     "sports-ball-table-tennis-40mm-lod1_look_top.png",
+     "sports-ball-table-tennis-40mm-lod1_look_three_quarter.png",
+     "sports-ball-table-tennis-40mm-lod1_look_three_quarter_fold.png"
+    ],
+    "evidence": [],
+    "seconds": 13.4,
+    "glb_sha256": "5b9fd29f770f4dee2f6b3deb459d1d0918aa9dabc0b97ab3c45abd37e9abd613"
+   }
+  },
+  {
+   "id": "sports-ball-tennis-type-2-lod0",
+   "blocking": true,
+   "glb": "sports-ball-tennis-type-2/v1/lod0.glb",
+   "qc": {
+    "qc_version": "model-qc 1.0",
+    "rules_version": "model-rules 2026-11-23.3",
+    "model_id": "sports-ball-tennis-type-2-lod0",
+    "kind": "prop",
+    "source": "lod0.glb",
+    "verdict": "PASS",
+    "rows": [
+     {
+      "rule": "PFX-M01",
+      "check": "mesh_integrity",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "Clean mesh",
+      "expected": "clean mesh: finite, textured parts have UVs, no zero-area or stretched triangles, triangle budget kept",
+      "actual": "3,968 triangles, 0.00% zero-area, 0.000% stretched, size 0.07, 0.07, 0.07 m"
+     },
+     {
+      "rule": "PFX-M06",
+      "check": "texture_blotch",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "No smeared or blotchy textures",
+      "expected": "texture blotchiness <= 0.08",
+      "actual": "Yellow needle felt and stitchless seam: 0.024"
+     },
+     {
+      "rule": "PFX-M07",
+      "check": "ai_look_review",
+      "verdict": "UNVERIFIED",
+      "severity": "warn",
+      "title": "Overall look is game quality (AI look review)",
+      "expected": "AI look review",
+      "actual": "done by the Claude and OpenAI reviewers on these renders"
+     }
+    ],
+    "metrics": {},
+    "renders": [
+     "sports-ball-tennis-type-2-lod0_look_side_left.png",
+     "sports-ball-tennis-type-2-lod0_look_side_left_fold.png",
+     "sports-ball-tennis-type-2-lod0_look_side_right.png",
+     "sports-ball-tennis-type-2-lod0_look_front.png",
+     "sports-ball-tennis-type-2-lod0_look_rear.png",
+     "sports-ball-tennis-type-2-lod0_look_top.png",
+     "sports-ball-tennis-type-2-lod0_look_three_quarter.png",
+     "sports-ball-tennis-type-2-lod0_look_three_quarter_fold.png"
+    ],
+    "evidence": [],
+    "seconds": 10.6,
+    "glb_sha256": "d0c4f666488c2e64f6ba00d52386b00e5ba9b16a3b692927e3c7148ba59c9816"
+   }
+  },
+  {
+   "id": "sports-ball-tennis-type-2-lod1",
+   "blocking": true,
+   "glb": "sports-ball-tennis-type-2/v1/lod1.glb",
+   "qc": {
+    "qc_version": "model-qc 1.0",
+    "rules_version": "model-rules 2026-11-23.3",
+    "model_id": "sports-ball-tennis-type-2-lod1",
+    "kind": "prop",
+    "source": "lod1.glb",
+    "verdict": "PASS",
+    "rows": [
+     {
+      "rule": "PFX-M01",
+      "check": "mesh_integrity",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "Clean mesh",
+      "expected": "clean mesh: finite, textured parts have UVs, no zero-area or stretched triangles, triangle budget kept",
+      "actual": "528 triangles, 0.00% zero-area, 0.000% stretched, size 0.07, 0.07, 0.07 m"
+     },
+     {
+      "rule": "PFX-M06",
+      "check": "texture_blotch",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "No smeared or blotchy textures",
+      "expected": "texture blotchiness <= 0.08",
+      "actual": "Yellow needle felt and stitchless seam: 0.024"
+     },
+     {
+      "rule": "PFX-M07",
+      "check": "ai_look_review",
+      "verdict": "UNVERIFIED",
+      "severity": "warn",
+      "title": "Overall look is game quality (AI look review)",
+      "expected": "AI look review",
+      "actual": "done by the Claude and OpenAI reviewers on these renders"
+     }
+    ],
+    "metrics": {},
+    "renders": [
+     "sports-ball-tennis-type-2-lod1_look_side_left.png",
+     "sports-ball-tennis-type-2-lod1_look_side_left_fold.png",
+     "sports-ball-tennis-type-2-lod1_look_side_right.png",
+     "sports-ball-tennis-type-2-lod1_look_front.png",
+     "sports-ball-tennis-type-2-lod1_look_rear.png",
+     "sports-ball-tennis-type-2-lod1_look_top.png",
+     "sports-ball-tennis-type-2-lod1_look_three_quarter.png",
+     "sports-ball-tennis-type-2-lod1_look_three_quarter_fold.png"
+    ],
+    "evidence": [],
+    "seconds": 10.2,
+    "glb_sha256": "e8dbaef9ea8d3152bbb39e428fdad7675e10b466d1d550ae776586ace50518fe"
+   }
+  }
+ ]
+}
