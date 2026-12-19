@@ -6,10 +6,10 @@
 // metadata and a link to the Models page, never the model file. A request only waits on the owner's Approve or
 // Decline. An app credential can never start a build. A signed-in owner can explicitly approve and start a text build when enabled.
 import { createHash, timingSafeEqual, randomBytes } from 'node:crypto';
-import { readFile, writeFile, mkdir, rename } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, rename, unlink } from 'node:fs/promises';
 import { join } from 'node:path';
 import { checkText } from './moderation.mjs';
-import { readJob } from './gen.mjs';
+import { readJob, ID as BUILD_ID } from './gen.mjs';
 import { canDraw, REF_COST_PER_VIEW } from './references.mjs';
 
 const APPS = { perceptifx: 'MF_APP_KEY_PERCEPTIFX' }; // app id -> optional env var holding a hand-set key (old way)
@@ -86,12 +86,45 @@ async function models(root, origin) {
 const publicReq = r => ({ id: r.id, title: r.title, details: r.details, category: r.category, purpose: r.purpose, references: r.references,
   deadline: r.deadline, requested_by: r.requested_by, status: r.status, note: r.note || '', created: r.created, decided: r.decided || '' });
 
-const buildEnabled = () => process.env.MF_APP_OWNER_BUILDS === '1' && canDraw();
+const REF_ESTIMATE = Math.ceil(400 * REF_COST_PER_VIEW); // 4 attempted image views, estimated cents
+const REQUEST_ID = /^req-[0-9]{8}-[a-f0-9]{8}$/;
+function moneyCents(value) {
+  if (!/^\d{1,4}(?:\.\d{1,2})?$/.test(String(value || ''))) return 0;
+  return Math.round(Number(value) * 100);
+}
+function referencePlan() {
+  const cap = moneyCents(process.env.MF_APP_REFERENCE_BUDGET_USD);
+  const reserve = moneyCents(process.env.MF_APP_REFERENCE_RESERVE_USD);
+  return reserve >= REF_ESTIMATE && cap >= reserve ? { cap, reserve } : null;
+}
+const buildEnabled = () => process.env.MF_APP_OWNER_BUILDS === '1' && Boolean(referencePlan()) && canDraw();
+
+// A durable slot is deliberately retained after any admitted start, even when the bill or result is unknown.
+// The first reservation fixes this month's estimate and ceiling; reducing the configured ceiling still takes effect.
+// Changing the reserve or raising the ceiling requires the next month rather than resetting spend already authorized.
+async function reserveReferenceSlot(jobId, now) {
+  const plan = referencePlan();
+  if (!plan) return false;
+  const month = now.toISOString().slice(0, 7);
+  const dir = join(DIR(), 'reference-reservations', month);
+  await mkdir(dir, {recursive:true});
+  const policyFile = join(dir, 'policy.json');
+  try { await writeFile(policyFile, JSON.stringify(plan), {flag:'wx'}); }
+  catch (e) { if (e.code !== 'EEXIST') throw e; }
+  const policy = await readJson(policyFile, null);
+  if (!policy || !Number.isSafeInteger(policy.cap) || policy.reserve !== plan.reserve) return false;
+  const slots = Math.floor(Math.min(policy.cap, plan.cap) / policy.reserve);
+  for (let i = 0; i < slots; i++) {
+    try { await writeFile(join(dir, String(i)), jobId, {flag:'wx'}); return true; }
+    catch (e) { if (e.code !== 'EEXIST') throw e; }
+  }
+  return false;
+}
 const requestFingerprint = req => hashHex(String(req.headers.authorization || '').replace(/^Bearer\s+/i, ''));
 const buildStates = new Set(['preparing','queued','building','succeeded','failed','canceled','cancelled']);
 async function requestWithBuild(r, origin, allowed) {
   const base = publicReq(r);
-  if (!allowed || !r.build_id) return base;
+  if (!allowed || !BUILD_ID.test(r.build_id || '')) return base;
   const job = await readJob(r.build_id).catch(() => null);
   const status = job && buildStates.has(job.status) ? job.status : r.build_start_failed ? 'failed' : 'start-unconfirmed';
   return {...base, build: { status, id: r.build_id, ...(status === 'succeeded' && job?.model ? {
@@ -124,8 +157,9 @@ export async function handleApps(req, res, url, { json, root, origin }) {
   }
   if (sub === 'requests' && req.method === 'GET') {
     const fingerprint = requestFingerprint(req);
-    const mine = await Promise.all((await readReqs()).filter(r => r.app === app).slice(-100).reverse()
-      .map(r => requestWithBuild(r, origin, r.request_key_hash === fingerprint)));
+    // The app id is shared by many individual keys. The owner UI alone can see legacy rows with no key binding.
+    const mine = await Promise.all((await readReqs()).filter(r => r.app === app && r.request_key_hash === fingerprint).slice(-100).reverse()
+      .map(r => requestWithBuild(r, origin, true)));
     return json(res, 200, { app, requests: mine }), true;
   }
   if (sub === 'requests' && req.method === 'POST') {
@@ -154,12 +188,13 @@ export async function handleApps(req, res, url, { json, root, origin }) {
 }
 
 /* Only the signed-in browser owner can explicitly start a paid text build. Old Approve stays a no-spend action. */
-export async function handleAppRequests(req, res, url, { json, authed }) {
+const startOwnerBuild = async (args, options) => (await import('./builds.mjs')).createBuild(args, options);
+export async function handleAppRequests(req, res, url, { json, authed, startBuild = startOwnerBuild }) {
   if (!authed(req)) return json(res, 401, { error: 'Sign in first.' });
   if (url.pathname.startsWith('/api/app-keys')) return appKeys(req, res, url, json);
   if (url.pathname === '/api/app-requests' && req.method === 'GET') {
     const rows = (await readReqs()).slice(-100).reverse();
-    return json(res, 200, { owner_builds_enabled: buildEnabled(), reference_estimate_usd: +(4 * REF_COST_PER_VIEW).toFixed(2),
+    return json(res, 200, { owner_builds_enabled: buildEnabled(), reference_estimate_usd: (referencePlan()?.reserve || REF_ESTIMATE) / 100,
       requests: await Promise.all(rows.map(async r => ({...await requestWithBuild(r, '', true), app:r.app, can_start_text_build: !!r.request_key_hash && !r.references?.length}))) });
   }
   if (url.pathname === '/api/app-requests/decide' && req.method === 'POST') {
@@ -169,23 +204,29 @@ export async function handleAppRequests(req, res, url, { json, authed }) {
     if (!['approved', 'declined', 'approve-and-build'].includes(decision)) return json(res, 400, { error: 'Unknown request decision.' });
     if (decision === 'approve-and-build') {
       if (b.confirm_build !== true) return json(res, 400, { error: 'Confirm the build and its potential cost.' });
-      if (!buildEnabled()) return json(res, 503, { error: 'Building requests from words is not enabled.' });
+      if (!REQUEST_ID.test(id)) return json(res, 404, { error: 'No request with that id.' });
       const result = await locked(async () => {
         const list = await readReqs(), r = list.find(x => x.id === id);
         if (!r || r.app !== 'perceptifx') return [404, { error: 'No request with that id.' }];
         if (r.build_id) return [200, {request: await requestWithBuild(r, '', true)}];
+        if (!buildEnabled()) return [503, { error: 'Text builds need an enabled pilot and explicit reference budget and reservation.' }];
         if (!['waiting', 'approved'].includes(r.status)) return [409, { error: 'This request cannot be built.' }];
         if (!r.request_key_hash || r.references?.length) return [422, { error: 'This starter route needs a new text-only request; use Uploads for a reference-based model.' }];
         const workspace = join(DIR(), 'build-starts');
         await mkdir(workspace, { recursive: true });
-        const jobId = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z') + '-' + randomBytes(3).toString('hex');
-        try { await writeFile(join(workspace, r.id), jobId, { flag:'wx' }); }
+        const now = new Date();
+        const jobId = now.toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z') + '-' + randomBytes(3).toString('hex');
+        const marker = join(workspace, r.id);
+        try { await writeFile(marker, jobId, { flag:'wx' }); }
         catch (e) { if(e.code === 'EEXIST') return [409, {error:'A start is already recorded. Check ModelForge Uploads before trying again.'}]; throw e; }
-        r.status = 'approved'; r.decided = new Date().toISOString(); r.build_id = jobId;
+        if (!await reserveReferenceSlot(jobId, now)) {
+          await unlink(marker); // budget denial is known to be before a build or any provider call
+          return [429, { error: 'The pilot’s monthly reference allowance cannot admit this build. Nothing started.' }];
+        }
+        r.status = 'approved'; r.decided = now.toISOString(); r.build_id = jobId;
         await writeReqs(list);
         try {
-          const { createBuild } = await import('./builds.mjs');
-          const [code, out] = await createBuild({ instruction: `Make ${r.title}. ${r.details}` }, { appBuildId: jobId });
+          const [code, out] = await startBuild({ instruction: `Make ${r.title}. ${r.details}` }, { appBuildId: jobId });
           if (code >= 400 || out?.job?.id !== jobId) {
             r.build_start_failed = true; await writeReqs(list);
             return [code >= 400 ? code : 502, {error: out?.error || 'The build did not start. Check Uploads.'}];

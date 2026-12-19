@@ -48,14 +48,14 @@ try {
   ok(!readFileSync(join(keyDir, 'keys.json'), 'utf8').includes(tok.key), 'only the hash is stored');
   r = await fetch(base + '/api/apps/v1/models?limit=1', { headers: { authorization: 'Bearer ' + tok.key } }); let d = await r.json();
   ok(r.ok && d.app === 'perceptifx', 'the connected key reads the models list');
-  const decision = { id:'req-test', decision:'approve-and-build', confirm_build:true };
+  const decision = { id:'req-20261219-00000000', decision:'approve-and-build', confirm_build:true };
   const buildHeaders = { 'content-type':'application/json','x-mf':'1' };
   r = await fetch(base + '/api/app-requests/decide', { method:'POST', headers:{ ...buildHeaders, authorization:'Bearer ' + tok.key }, body:JSON.stringify(decision) });
   ok(r.status === 401, 'an app key cannot start a ModelForge build');
   r = await fetch(base + '/api/app-requests/decide', { method:'POST', headers:{ ...buildHeaders, cookie }, body:JSON.stringify({...decision,confirm_build:false}) });
   ok(r.status === 400, 'even the owner must explicitly confirm starting a build');
-  r = await fetch(base + '/api/app-requests/decide', { method:'POST', headers:{ ...buildHeaders, cookie }, body:JSON.stringify(decision) });
-  ok(r.status === 503, 'app request builds are off by default');
+  r = await fetch(base + '/api/app-requests', { headers: { cookie } }); d = await r.json();
+  ok(r.ok && d.owner_builds_enabled === false, 'app request builds are off by default');
   r = await fetch(base + '/api/app-keys', { headers: { cookie } }); d = await r.json();
   const k = d.keys.find(x => x.tail === tok.key.slice(-4));
   ok(k && k.via === 'connect' && !k.revoked, 'owner sees the connected key on Settings > Connections');
@@ -65,3 +65,5 @@ try {
   ok(r.status === 401 || r.status === 503, 'revoked key is cut off');
   console.log('all app connect checks passed');
 } finally { srv.kill(); }
+
+await import('./test-app-owner-build.mjs');

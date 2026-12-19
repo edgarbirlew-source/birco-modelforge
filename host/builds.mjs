@@ -512,8 +512,8 @@ export async function createFromWords({ instruction, faces, category, rig, appBu
   if (appBuildId) { await mkdir(GEN_DIR, {recursive:true}); await mkdir(dir); }
   else await mkdir(dir, { recursive:true });
   const job = { id, route: 'gpu', engine: 'Hunyuan3D-2 on the ModelForge GPU', name: base.name, kind: base.kind, purpose: base.purpose, instruction: base.instruction, size: base.size,
-    from_words: true, faces: facesOf(faces, instruction), folder: folderOf(category), rig: rigOf(rig), status: 'preparing', step: 'Looking up what it looks like, then drawing front, side and back reference views (about a minute).',
-    created: now(), attempt: 1, images: [], inputs: [], log: [{ at: now(), text: 'Started from words alone on the Uploads screen' }] };
+    from_words: true, ...(appBuildId ? { app_reference_pilot: true } : {}), faces: facesOf(faces, instruction), folder: folderOf(category), rig: rigOf(rig), status: 'preparing', step: appBuildId ? 'Drawing reference views for the approved text request.' : 'Looking up what it looks like, then drawing front, side and back reference views (about a minute).',
+    created: now(), attempt: 1, images: [], inputs: [], log: [{ at: now(), text: appBuildId ? 'Started from an owner-approved Perceptifx request' : 'Started from words alone on the Uploads screen' }] };
   await saveJob(job);
   wordsJob(job).catch(() => {});
   return [200, { ok: true, job: publicJob(job) }];
@@ -537,7 +537,7 @@ export const subjectOf = t => String(t || '').replace(/^(please\s+)?(make|build|
 async function wordsJob(job) {
   const dir = join(GEN_DIR, job.id), step = async t => { job.step = t; await saveJob(job).catch(() => {}); };
   try {
-    const refs = await drawReferences(subjectOf(job.instruction) || job.name, { onStep: t => step(t + '…') });
+    const refs = await drawReferences(subjectOf(job.instruction) || job.name, { onStep: t => step(t + '…'), boundedPilot: job.app_reference_pilot === true });
     const drawn = await moderate({ texts: [job.instruction], images: refs.views.map(v => ({ buf: v.buf, mime: PHOTO_MIME[v.ext] || 'image/png' })) });
     if (drawn.status === 'flagged') { await blockAndRemove({ what: 'drawn pictures', flag: drawn, jobs: [job.id] }); return; }
     const tmp = [];
@@ -554,7 +554,7 @@ async function wordsJob(job) {
   } catch (e) {
     if (e?.code === 'blocked') return;   // removed for everyone (moderation.mjs): nothing left to mark as failed
     job.status = 'failed'; job.finished = now();
-    job.error = e?.status === 'nokey' ? 'Building from words needs a Gemini or OpenAI key on the server.' : `Could not draw the reference views (${e?.why || String(e?.status || e?.name || 'error')}). Nothing was built and nothing was charged; you can try again or add photos.`;
+    job.error = e?.status === 'nokey' ? 'Building from words needs a Gemini or OpenAI key on the server.' : `Could not draw the reference views (${e?.why || String(e?.status || e?.name || 'error')}). ${job.app_reference_pilot ? 'No model was built. Reference calls may already have used part of the approved allowance; this request will not restart automatically.' : 'No model was built. Some reference calls may already have been charged.'}`;
     job.log.push({ at: now(), text: job.error }); await saveJob(job).catch(() => {});
     console.log('mf-build words failed ' + JSON.stringify({ id: job.id, why: String(e?.status || e?.name || 'error') }));
   }
