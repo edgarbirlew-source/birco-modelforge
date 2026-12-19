@@ -938,6 +938,8 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
     if (job.route !== 'gpu' || !(['failed', 'building'].includes(job.status) || stuckPreparation || again)) return json(res, 409, { error: 'only a failed or stuck build, or a finished Fine build, can be tried again' });
     if (job.characterWorker && !validCharacterPlan(job.characterWorker.plan)) return json(res, 409,
       { error: 'No input was approved. Start a new build with a single complete front-facing image.' });
+    if (job.app_reference_pilot && !(job.inputs || []).length) return json(res, 409,
+      { error: 'This app build has one reference allowance. Submit and confirm a new request to generate references again.' });
     job.nogpu = 0; job.started = now();   // the clock on the Uploads page starts again; a fresh round of hourly tries when no GPU is free
     const md = url.searchParams.get('mode');
     if (job.type === 'photogrammetry' && FINE_MODES.includes(md) && md !== job.mode) {

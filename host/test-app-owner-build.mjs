@@ -96,6 +96,17 @@ try {
   assert.equal(current.status,'waiting');
   assert.ok(!current.build_id,'budget refusal costs no job ID or permanent start marker');
   assert.ok(!(await readdir(join(process.env.MF_APP_REQUESTS_DIR,'build-starts'))).includes(ids[3]));
+  const {handleBuilds} = await import('./builds.mjs');
+  const retryFile = join(process.env.MF_GEN_DIR,jobId,'job.json');
+  const retryFixture = JSON.stringify({id:jobId,status:'failed',route:'gpu',from_words:true,app_reference_pilot:true,inputs:[]});
+  await writeFile(retryFile,retryFixture);
+  let retry;
+  await handleBuilds(req('POST',{'x-mf':'1'}),null,new URL(origin+'/api/builds/retry?id='+jobId),{
+    json:(_,status,body)=>{retry=[status,body];},authed:()=>true
+  });
+  assert.equal(retry[0],409);
+  assert.match(retry[1].error,/one reference allowance/);
+  assert.equal(await readFile(retryFile,'utf8'),retryFixture,'retry refusal leaves the job untouched');
   assert.equal(fetchCalls.length,0,'synthetic router integration never reaches a provider');
   const references=await drawReferences('synthetic bench',{boundedPilot:true});
   assert.equal(references.views.length,3);
