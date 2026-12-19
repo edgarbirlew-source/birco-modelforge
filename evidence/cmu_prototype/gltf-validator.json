@@ -1,0 +1,22 @@
+[
+  {
+    "file": "world-cmu-4x8x16-solid/v1/lod0.glb",
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "file": "world-cmu-4x8x16-solid/v1/lod1.glb",
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "file": "world-cmu-8x8x16-two-core/v1/lod0.glb",
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "file": "world-cmu-8x8x16-two-core/v1/lod1.glb",
+    "errors": 0,
+    "warnings": 0
+  }
+]
