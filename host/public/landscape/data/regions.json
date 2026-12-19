@@ -1,0 +1,129 @@
+{
+ "_doc": "Regions the landscape generator knows; Georgia first (work order section 26). zones = USDA hardiness zones.",
+ "regions": [
+  {
+   "id": "ga_piedmont",
+   "name": "Georgia Piedmont (Atlanta, Athens, Macon)",
+   "state": "GA",
+   "zones": [
+    7,
+    8
+   ],
+   "climate": "humid subtropical",
+   "soil": "red clay",
+   "first": true
+  },
+  {
+   "id": "ga_coastal",
+   "name": "Georgia Coastal Plain and coast (Savannah, Valdosta, Golden Isles)",
+   "state": "GA",
+   "zones": [
+    8,
+    9
+   ],
+   "climate": "humid subtropical, coastal",
+   "soil": "sandy loam"
+  },
+  {
+   "id": "ga_mountains",
+   "name": "North Georgia mountains (Blue Ridge)",
+   "state": "GA",
+   "zones": [
+    6,
+    7
+   ],
+   "climate": "humid continental-subtropical",
+   "soil": "rocky loam"
+  },
+  {
+   "id": "florida",
+   "name": "Florida",
+   "zones": [
+    9,
+    11
+   ],
+   "climate": "subtropical to tropical",
+   "soil": "sand"
+  },
+  {
+   "id": "tropical",
+   "name": "Tropical (Caribbean, Hawaii, South Florida keys)",
+   "zones": [
+    11,
+    12
+   ],
+   "climate": "tropical",
+   "soil": "volcanic / coral sand"
+  },
+  {
+   "id": "northeast",
+   "name": "US Northeast",
+   "zones": [
+    4,
+    7
+   ],
+   "climate": "humid continental",
+   "soil": "loam"
+  },
+  {
+   "id": "midwest",
+   "name": "US Midwest",
+   "zones": [
+    4,
+    6
+   ],
+   "climate": "humid continental",
+   "soil": "prairie loam"
+  },
+  {
+   "id": "prairie",
+   "name": "Great Plains prairie",
+   "zones": [
+    4,
+    7
+   ],
+   "climate": "semi-arid continental",
+   "soil": "deep loam"
+  },
+  {
+   "id": "mountain_west",
+   "name": "Rocky Mountain West",
+   "zones": [
+    3,
+    6
+   ],
+   "climate": "semi-arid montane",
+   "soil": "rocky"
+  },
+  {
+   "id": "desert_sw",
+   "name": "Desert Southwest (Phoenix, Tucson, Las Vegas)",
+   "zones": [
+    8,
+    10
+   ],
+   "climate": "hot desert",
+   "soil": "caliche / decomposed granite"
+  },
+  {
+   "id": "mediterranean",
+   "name": "Mediterranean (coastal California, southern Europe)",
+   "zones": [
+    9,
+    10
+   ],
+   "climate": "dry-summer subtropical",
+   "soil": "loam"
+  },
+  {
+   "id": "pacific_nw",
+   "name": "Pacific Northwest",
+   "zones": [
+    7,
+    9
+   ],
+   "climate": "oceanic",
+   "soil": "forest loam"
+  }
+ ]
+}
