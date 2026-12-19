@@ -1,0 +1,42 @@
+{
+ "in": "trackgt_mf23.glb",
+ "out": "trackgt_mf24b.glb",
+ "spec": {
+  "objects": "body",
+  "old_lines": "trunk_lines",
+  "lid": {
+   "v0": 1.865,
+   "w": 0.6,
+   "z_rear": 0.72,
+   "r": 0.05,
+   "rear_edge": false
+  },
+  "bumper": {
+   "z": 0.72,
+   "wrap": 0.55
+  }
+ },
+ "paths": {
+  "lid": 708,
+  "bumper0": 636
+ },
+ "cuts": [
+  {
+   "mesh": "body",
+   "faces_before": 67571,
+   "faces_after": 72026,
+   "blades": 2
+  }
+ ],
+ "paint_meshes": [
+  "body"
+ ],
+ "removed_old_lines": [
+  {
+   "mesh": "trunk_lines",
+   "faces_before": 2184,
+   "faces_removed": 2184,
+   "rule": "v > 1.835"
+  }
+ ]
+}

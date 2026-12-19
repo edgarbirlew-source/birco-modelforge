@@ -1,0 +1,42 @@
+{
+ "in": "widebody_mf23.glb",
+ "out": "widebody_mf24b.glb",
+ "spec": {
+  "objects": "body",
+  "old_lines": "trunk_lines",
+  "lid": {
+   "v0": 1.865,
+   "w": 0.6,
+   "z_rear": 0.72,
+   "r": 0.05,
+   "rear_edge": false
+  },
+  "bumper": {
+   "z": 0.72,
+   "wrap": 0.55
+  }
+ },
+ "paths": {
+  "lid": 702,
+  "bumper0": 657
+ },
+ "cuts": [
+  {
+   "mesh": "body",
+   "faces_before": 69470,
+   "faces_after": 74022,
+   "blades": 2
+  }
+ ],
+ "paint_meshes": [
+  "body"
+ ],
+ "removed_old_lines": [
+  {
+   "mesh": "trunk_lines",
+   "faces_before": 2184,
+   "faces_removed": 2184,
+   "rule": "v > 1.835"
+  }
+ ]
+}
