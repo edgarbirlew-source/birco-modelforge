@@ -45,9 +45,9 @@ export function stamp(geo, tile, opt = {}) {
     uv[i * 2] = rect.u0 + u * (rect.u1 - rect.u0);
     uv[i * 2 + 1] = rect.v0 + v * (rect.v1 - rect.v0);
     let ao = 1;
-    if (ground) ao *= 0.55 + 0.45 * clamp01(y / ground);
+    if (ground) ao *= 0.78 + 0.22 * clamp01(y / ground);
     const ny = nrm.getY(i);
-    ao *= 0.8 + 0.2 * (ny * 0.5 + 0.5);
+    ao *= 0.66 + 0.34 * (ny * 0.5 + 0.5);
     if (opt.under && ny < 0.2) ao *= opt.under;
     const c = Math.min(1, Math.max(0.32, ao));
     col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = c;
@@ -146,15 +146,17 @@ export function addWall(node, tile, spec) {
     const cu = (r.u0 + r.u1) / 2, cv = (r.v0 + r.v1) / 2;
     const inset = sign * thick * 0.5;
     const big = su > 0.9 && sv > 0.9;
-    if (axis === 'z') node.solid(su, sv, thick, cu, cv, plane - sign * inset, tile, { sharp: !big, seg: 1, r: 0.04, ao, su: 0.46, sv: 0.22 });
-    else node.solid(thick, sv, su, plane - sign * inset, cv, cu, tile, { sharp: !big, seg: 1, r: 0.04, ao, su: 0.46, sv: 0.22 });
+    const tileU = spec.su || (tile === 'brick' ? 1.26 : 0.32);
+    const tileV = spec.sv || (tile === 'brick' ? 0.52 : 0.13);
+    if (axis === 'z') node.solid(su, sv, thick, cu, cv, plane - sign * inset, tile, { sharp: !big, seg: 1, r: 0.05, ao, su: tileU, sv: tileV });
+    else node.solid(thick, sv, su, plane - sign * inset, cv, cu, tile, { sharp: !big, seg: 1, r: 0.05, ao, su: tileU, sv: tileV });
   }
 }
 
 /** Frame, sill, glass and an emissive pane. Glass sits `inset` metres behind the outer frame. */
 export function addOpening(paint, glass, glow, spec) {
-  const { axis = 'z', sign = 1, plane, u, v, w, h, frame = 'white', sill = 'white', lit = true, inset = 0.08, bar = 0.07 } = spec;
-  const depth = 0.06;
+  const { axis = 'z', sign = 1, plane, u, v, w, h, frame = 'white', sill = 'white', lit = true, inset = 0.08, bar = 0.12 } = spec;
+  const depth = 0.1;
   const outer = plane + sign * 0.012;
   const bars = [
     [u, v + h / 2 - bar / 2, w, bar],

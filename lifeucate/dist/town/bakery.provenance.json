@@ -7,7 +7,7 @@
   "lifeucate/kit/town/"
  ],
  "paid_services": false,
- "sha256": "a4876d7950490a37811d51fa2ff55dfda038e8346a367dbd6fc50cc90f11d768",
- "tris": 7196,
- "commit": "67036090ecf5b50fe491245294d587d5d89f05a6"
+ "sha256": "31abc0f342e8ce28d513a2899bb3ccc690b2066dfae1a57c7026fd6398ed0e47",
+ "tris": 13878,
+ "commit": "add4e7b977a60477f7334dca1d4f257b968c8b99"
 }
