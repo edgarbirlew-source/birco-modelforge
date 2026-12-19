@@ -20831,11 +20831,16 @@
    "source": "lane1_proposed",
    "work_order_section": "proposed",
    "priority": 1,
-   "status": "prototype",
+   "status": "candidate",
    "status_evidence": [
     {
      "type": "library_model",
      "ref": "host/public/models/library.json#scn_rocks",
+     "date": "2026-11-29"
+    },
+    {
+     "type": "technical_report",
+     "ref": "docs/landscape/PRODUCTION_PILOT.md",
      "date": "2026-11-29"
     }
    ],
@@ -20847,14 +20852,44 @@
      "quality": "stylised game kit, not built to Landscape Library standard"
     }
    ],
-   "versions": [],
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2026-11-29",
+     "glb": "evidence/landscape/pilot/ls-rock-granite-boulder-v1.glb",
+     "sha256": "eb901ce9496630f4b2d79585da3fdb6425d53ce31e4bbb5f5f3d3e58813d2356",
+     "lod_tris": [
+      8000,
+      1200,
+      300
+     ],
+     "checks": {
+      "technical": "pass",
+      "textures": "pass",
+      "manifest": "evidence/landscape/pilot/manifest.json",
+      "topology": "evidence/landscape/pilot/topology.json",
+      "blender_import": "evidence/landscape/pilot/blender-import.json",
+      "gltf_validator": "evidence/landscape/pilot/gltf-validation.json",
+      "perceptifx": "evidence/landscape/pilot/qc-production/gate.json"
+     },
+     "notes": "Unreviewed candidate. Model scale is defined by the authored recipe. Specimen or site dimensions are unknown."
+    }
+   ],
    "library_ids": [],
    "workbench": null,
    "species_profile": null,
-   "references": [],
+   "references": [
+    {
+     "source": "National Park Service",
+     "url": "https://www.nps.gov/articles/two-different-types-of-granite.htm",
+     "what": "Descriptive grain and color reference",
+     "accessed": "2026-11-29",
+     "licence": "Federal factual reference. No reference asset copied."
+    }
+   ],
    "licence": {
-    "geometry": null,
-    "textures": null,
+    "geometry": "original-birco",
+    "textures": "original-birco",
     "third_party": []
    },
    "dimensions": {
@@ -21013,17 +21048,53 @@
    "source": "lane1_proposed",
    "work_order_section": "proposed",
    "priority": 2,
-   "status": "planned",
-   "status_evidence": [],
+   "status": "candidate",
+   "status_evidence": [
+    {
+     "type": "technical_report",
+     "ref": "docs/landscape/PRODUCTION_PILOT.md",
+     "date": "2026-11-29"
+    }
+   ],
    "prior_work": [],
-   "versions": [],
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2026-11-29",
+     "glb": "evidence/landscape/pilot/ls-rock-sandstone-boulder-v1.glb",
+     "sha256": "16ac814eccdcf9598f755671cbdab3a92a65636f48f957267deb0e3e5a7b32ca",
+     "lod_tris": [
+      7998,
+      1198,
+      300
+     ],
+     "checks": {
+      "technical": "pass",
+      "textures": "pass",
+      "manifest": "evidence/landscape/pilot/manifest.json",
+      "topology": "evidence/landscape/pilot/topology.json",
+      "blender_import": "evidence/landscape/pilot/blender-import.json",
+      "gltf_validator": "evidence/landscape/pilot/gltf-validation.json",
+      "perceptifx": "evidence/landscape/pilot/qc-production/gate.json"
+     },
+     "notes": "Unreviewed candidate. Model scale is defined by the authored recipe. Specimen or site dimensions are unknown."
+    }
+   ],
    "library_ids": [],
    "workbench": null,
    "species_profile": null,
-   "references": [],
+   "references": [
+    {
+     "source": "United States Geological Survey",
+     "url": "https://pubs.usgs.gov/gip/19/downloads/Appendixes/V_Glossary.pdf",
+     "what": "Definition and descriptive sedimentary reference",
+     "accessed": "2026-11-29",
+     "licence": "Federal factual reference. No reference asset copied."
+    }
+   ],
    "licence": {
-    "geometry": null,
-    "textures": null,
+    "geometry": "original-birco",
+    "textures": "original-birco",
     "third_party": []
    },
    "dimensions": {
@@ -22627,17 +22698,51 @@
    "source": "lane1_proposed",
    "work_order_section": "proposed",
    "priority": 1,
-   "status": "planned",
-   "status_evidence": [],
+   "status": "candidate",
+   "status_evidence": [
+    {
+     "type": "technical_report",
+     "ref": "docs/landscape/PRODUCTION_PILOT.md",
+     "date": "2026-11-29"
+    }
+   ],
    "prior_work": [],
-   "versions": [],
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2026-11-29",
+     "glb": "evidence/landscape/pilot/ls-terr-georgia-red-clay-soil-v1.glb",
+     "sha256": "1fc61cc0e2e57270c2cfac1ef6d62342ab543d7d00cf77ce51971d71f6f0388c",
+     "lod_tris": [
+      6720
+     ],
+     "checks": {
+      "technical": "pass",
+      "textures": "pass",
+      "manifest": "evidence/landscape/pilot/manifest.json",
+      "topology": "evidence/landscape/pilot/topology.json",
+      "blender_import": "evidence/landscape/pilot/blender-import.json",
+      "gltf_validator": "evidence/landscape/pilot/gltf-validation.json",
+      "perceptifx": "evidence/landscape/pilot/qc-production/gate.json"
+     },
+     "notes": "Unreviewed candidate. Model scale is defined by the authored recipe. Specimen or site dimensions are unknown."
+    }
+   ],
    "library_ids": [],
    "workbench": null,
    "species_profile": null,
-   "references": [],
+   "references": [
+    {
+     "source": "USDA Natural Resources Conservation Service",
+     "url": "https://soilseries.sc.egov.usda.gov/OSD_Docs/C/CECIL.html",
+     "what": "Cecil Bt red clay and mica description",
+     "accessed": "2026-11-29",
+     "licence": "Federal factual reference. No reference asset copied."
+    }
+   ],
    "licence": {
-    "geometry": null,
-    "textures": null,
+    "geometry": "original-birco",
+    "textures": "original-birco",
     "third_party": []
    },
    "dimensions": {

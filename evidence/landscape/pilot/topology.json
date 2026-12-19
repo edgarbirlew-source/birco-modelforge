@@ -1,0 +1,135 @@
+{
+  "ls-rock-granite-boulder": {
+    "triangles": 8000,
+    "volume_m3": 1.289471,
+    "bounds_m": [
+      [
+        -0.806331,
+        -5e-06,
+        -0.727881
+      ],
+      [
+        0.794396,
+        1.051948,
+        0.761047
+      ]
+    ],
+    "connected_shells": 1,
+    "watertight": true,
+    "outward_winding": true
+  },
+  "ls-rock-granite-boulder-lod1": {
+    "triangles": 1200,
+    "volume_m3": 1.28733,
+    "bounds_m": [
+      [
+        -0.809331,
+        0.0,
+        -0.728087
+      ],
+      [
+        0.796796,
+        1.052213,
+        0.760748
+      ]
+    ],
+    "connected_shells": 1,
+    "watertight": true,
+    "outward_winding": true
+  },
+  "ls-rock-granite-boulder-lod2": {
+    "triangles": 300,
+    "volume_m3": 1.281935,
+    "bounds_m": [
+      [
+        -0.817549,
+        0.0,
+        -0.723393
+      ],
+      [
+        0.798885,
+        1.057194,
+        0.768967
+      ]
+    ],
+    "connected_shells": 1,
+    "watertight": true,
+    "outward_winding": true
+  },
+  "ls-rock-sandstone-boulder": {
+    "triangles": 7998,
+    "volume_m3": 3.061451,
+    "bounds_m": [
+      [
+        -1.217806,
+        -5e-06,
+        -0.647265
+      ],
+      [
+        1.268082,
+        1.120566,
+        1.051058
+      ]
+    ],
+    "connected_shells": 1,
+    "watertight": true,
+    "outward_winding": true
+  },
+  "ls-rock-sandstone-boulder-lod1": {
+    "triangles": 1198,
+    "volume_m3": 3.051712,
+    "bounds_m": [
+      [
+        -1.224178,
+        -8.2e-05,
+        -0.650266
+      ],
+      [
+        1.272808,
+        1.118875,
+        1.051809
+      ]
+    ],
+    "connected_shells": 1,
+    "watertight": true,
+    "outward_winding": true
+  },
+  "ls-rock-sandstone-boulder-lod2": {
+    "triangles": 300,
+    "volume_m3": 3.030589,
+    "bounds_m": [
+      [
+        -1.224063,
+        -0.001087,
+        -0.650762
+      ],
+      [
+        1.268849,
+        1.114057,
+        1.04624
+      ]
+    ],
+    "connected_shells": 1,
+    "watertight": true,
+    "outward_winding": true
+  },
+  "ls-terr-georgia-red-clay-soil": {
+    "triangles": 6720,
+    "volume_m3": 0.318019,
+    "bounds_m": [
+      [
+        -1.0,
+        -0.08,
+        -1.0
+      ],
+      [
+        1.0,
+        0.012055,
+        1.0
+      ]
+    ],
+    "connected_shells": 1,
+    "watertight": true,
+    "outward_winding": true
+  }
+}

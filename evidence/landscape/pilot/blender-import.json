@@ -1,0 +1,86 @@
+{
+  "ls-rock-granite-boulder-lod1-v1.glb": {
+    "polygons": 1200,
+    "vertex_color": 1,
+    "materials": 1,
+    "texture_images": 0,
+    "bounds_blender_m": [
+      1.6061269044876099,
+      1.488835096359253,
+      1.052213430404663
+    ],
+    "uv_layers": 0
+  },
+  "ls-rock-granite-boulder-lod2-v1.glb": {
+    "polygons": 300,
+    "vertex_color": 1,
+    "materials": 1,
+    "texture_images": 0,
+    "bounds_blender_m": [
+      1.6164335012435913,
+      1.4923608303070068,
+      1.057193636894226
+    ],
+    "uv_layers": 0
+  },
+  "ls-rock-granite-boulder-v1.glb": {
+    "polygons": 8000,
+    "vertex_color": 0,
+    "materials": 1,
+    "texture_images": 1,
+    "bounds_blender_m": [
+      1.6007269620895386,
+      1.4889274835586548,
+      1.051952600479126
+    ],
+    "uv_layers": 1
+  },
+  "ls-rock-sandstone-boulder-lod1-v1.glb": {
+    "polygons": 1198,
+    "vertex_color": 1,
+    "materials": 1,
+    "texture_images": 0,
+    "bounds_blender_m": [
+      2.496985912322998,
+      1.7020747661590576,
+      1.1189571619033813
+    ],
+    "uv_layers": 0
+  },
+  "ls-rock-sandstone-boulder-lod2-v1.glb": {
+    "polygons": 300,
+    "vertex_color": 1,
+    "materials": 1,
+    "texture_images": 0,
+    "bounds_blender_m": [
+      2.492912769317627,
+      1.6970019340515137,
+      1.11514413356781
+    ],
+    "uv_layers": 0
+  },
+  "ls-rock-sandstone-boulder-v1.glb": {
+    "polygons": 7998,
+    "vertex_color": 0,
+    "materials": 1,
+    "texture_images": 1,
+    "bounds_blender_m": [
+      2.4858880043029785,
+      1.6983222961425781,
+      1.1205708980560303
+    ],
+    "uv_layers": 1
+  },
+  "ls-terr-georgia-red-clay-soil-v1.glb": {
+    "polygons": 6720,
+    "vertex_color": 1,
+    "materials": 1,
+    "texture_images": 3,
+    "bounds_blender_m": [
+      2.0,
+      2.0,
+      0.09205523878335953
+    ],
+    "uv_layers": 1
+  }
+}

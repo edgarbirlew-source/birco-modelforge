@@ -1,0 +1,98 @@
+{
+  "models": [
+    {
+      "id": "ls-rock-granite-boulder",
+      "kind": "prop",
+      "glb": "ls-rock-granite-boulder-v1.glb",
+      "bytes": 786580,
+      "triangles": 8000,
+      "sha256": "eb901ce9496630f4b2d79585da3fdb6425d53ce31e4bbb5f5f3d3e58813d2356",
+      "base_color_atlas": {
+        "path": "ls-rock-granite-boulder-base.png",
+        "sha256": "481509a74814ca866eb577c50ad6a4c185fd68dc73b9e589f9b26d0d54f7a1f0"
+      },
+      "lod_triangles": [
+        8000,
+        1200,
+        300
+      ],
+      "mesh_m": [
+        1.6,
+        1.05,
+        1.49
+      ],
+      "lower_lods": [
+        {
+          "id": "ls-rock-granite-boulder-lod1",
+          "kind": "prop",
+          "glb": "ls-rock-granite-boulder-lod1-v1.glb",
+          "bytes": 39752,
+          "triangles": 1200,
+          "sha256": "240ef8f56d6ebbff86fcc7a97068fcd6b8b396979ddbe23e438198d6a1ef4fe7"
+        },
+        {
+          "id": "ls-rock-granite-boulder-lod2",
+          "kind": "prop",
+          "glb": "ls-rock-granite-boulder-lod2-v1.glb",
+          "bytes": 10948,
+          "triangles": 300,
+          "sha256": "28ffa722308fd05a381b934455abf74d264b0449fcc4cd620f48760b609c024b"
+        }
+      ]
+    },
+    {
+      "id": "ls-rock-sandstone-boulder",
+      "kind": "prop",
+      "glb": "ls-rock-sandstone-boulder-v1.glb",
+      "bytes": 827176,
+      "triangles": 7998,
+      "sha256": "16ac814eccdcf9598f755671cbdab3a92a65636f48f957267deb0e3e5a7b32ca",
+      "base_color_atlas": {
+        "path": "ls-rock-sandstone-boulder-base.png",
+        "sha256": "2f596b446baf7519194a9053d8f29e7707ebec098791d45f4e024488fbd914e6"
+      },
+      "lod_triangles": [
+        7998,
+        1198,
+        300
+      ],
+      "mesh_m": [
+        2.49,
+        1.12,
+        1.7
+      ],
+      "lower_lods": [
+        {
+          "id": "ls-rock-sandstone-boulder-lod1",
+          "kind": "prop",
+          "glb": "ls-rock-sandstone-boulder-lod1-v1.glb",
+          "bytes": 39688,
+          "triangles": 1198,
+          "sha256": "d4dc43d108061a3a802b379a59e3ac62eee93bb72ea28829b0715f5544b8f14f"
+        },
+        {
+          "id": "ls-rock-sandstone-boulder-lod2",
+          "kind": "prop",
+          "glb": "ls-rock-sandstone-boulder-lod2-v1.glb",
+          "bytes": 10948,
+          "triangles": 300,
+          "sha256": "f2fa9dfbd353ea967544ba4d469111278195657b5bc3a858cbec5a6d83a49c81"
+        }
+      ]
+    },
+    {
+      "id": "ls-terr-georgia-red-clay-soil",
+      "kind": "prop",
+      "glb": "ls-terr-georgia-red-clay-soil-v1.glb",
+      "bytes": 1942200,
+      "triangles": 6720,
+      "sha256": "1fc61cc0e2e57270c2cfac1ef6d62342ab543d7d00cf77ce51971d71f6f0388c",
+      "seam_ratios": {
+        "base": 0.9853574201711365,
+        "height": 0.9588151094922793,
+        "normal": 0.9553283567552068,
+        "orm": 0.963101535579946
+      }
+    }
+  ]
+}

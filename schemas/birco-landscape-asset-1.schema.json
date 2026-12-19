@@ -170,7 +170,8 @@
       "type": "string"
      },
      "sha256": {
-      "type": "string"
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
      },
      "library_id": {
       "type": "string"
