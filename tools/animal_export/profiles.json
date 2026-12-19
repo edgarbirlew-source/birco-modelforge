@@ -1,0 +1,15 @@
+{
+ "_doc": "Per-species expectations for tools/animal_export/qc.py. defaults by rig type; 'animals' keys are regexes on the model id.",
+ "defaults": {
+  "quadruped": {"clips": ["Idle", "Walk", "Run", "Sit", "Lay", "Eat", "Roar"], "jaw_open_deg": 8, "teeth": "optional", "tongue": "optional", "eyes": "mesh"},
+  "biped": {"clips": ["Idle", "Walk", "Run", "Eat", "Roar"], "jaw_open_deg": 8, "teeth": "optional", "tongue": "optional", "eyes": "mesh"},
+  "flyer": {"clips": ["Idle", "Flap", "Glide", "Eat", "Roar"], "jaw_open_deg": 8, "teeth": "optional", "tongue": "optional", "eyes": "mesh"}
+ },
+ "animals": {
+  "trex|utahraptor|raptor": {"teeth": "required", "tongue": "required"},
+  "black_bear|grizzly|polar_bear|wolf": {"teeth": "required", "tongue": "required"},
+  "brachiosaurus": {"teeth": "required"},
+  "triceratops": {"eyes": "painted"},
+  "pteranodon": {"teeth": "none"}
+ }
+}
