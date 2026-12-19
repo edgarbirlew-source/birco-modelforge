@@ -2,8 +2,9 @@ import sys,os,shutil,json,subprocess,time,numpy as np,cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gate
 ROOT=gate.ROOT
-def job(out,w,h,glb,yaw,cy,cz,ty,clip=None,t=0.0,fov=24):
+def job(out,w,h,glb,yaw,cy,cz,ty,clip=None,t=0.0,fov=24,cx=None,tx=None):
     cfg=dict(glbs=[glb],cy=cy,cz=cz,ty=ty,fov=fov,mat='painted',noshadow=True,gap=1,yaw=yaw)
+    if cx is not None: cfg['cx']=cx; cfg['tx']=cx if tx is None else tx
     if clip: cfg['clip']=clip; cfg['t']=t
     return subprocess.Popen([sys.executable,'chibi_render.py',out,str(w),str(h),json.dumps(cfg)],cwd=os.path.join(ROOT,'lifeucate','render'),stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
 def run(jobs,workers=3,tries=4):

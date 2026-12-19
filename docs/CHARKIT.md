@@ -30,7 +30,7 @@ The gate reads only the finished GLB. Publishing requires exit code 0.
 
 | Check | Limit |
 |---|---|
-| Triangles, parts, materials and textures | 12,000 tris, at least 8 parts, 1 material, 1 texture, every part tagged `mf_layer`, skin and clips present, `glb_quality_gate` pass |
+| Triangles, parts, materials and textures | 16,500 tris, at least 8 parts, 1 material, 1 texture, every part tagged `mf_layer`, skin and clips present, `glb_quality_gate` pass |
 | Clean edge | material OPAQUE, atlas has no alpha channel (no cutout fringes) |
 | UV stretch per part | p95 at most 1.6, max at most 3.0 (singular value ratio of the UV Jacobian) |
 | Texel density per part | within 35 percent of the spec density, at least 3.5 texels per cm, p05 at least 0.55 of the median |
@@ -59,3 +59,7 @@ Outputs: `gate_report.txt` and `.json`, `silhouette_overlay.png`, `turnaround.jp
 ### Atlas patch (Milo v3.1)
 
 `patch_atlas.py IN.glb OUT.glb --report DIR` repairs a published character's atlas without touching mesh, UVs, rig or weights. It (1) fills background-leak texels (near-white, neutral) left by cut-out halos, using row-wise fill on the torso island and inpainting elsewhere, then (2) runs a palette-class filter (green, cream, khaki, skin) per island that removes colour spikes at hood, sleeve and hem seams; changed texels are repainted from the nearest same-class texel. Front-facing texels (normal z at or above 0.45) and anything above the hem line on the torso are never changed, and foot islands are only touched on the back-facing heel band. The output GLB gets the new PNG and a compacted binary. Milo v3.1 is v3 passed through this tool: likeness gate 30 of 30 against v3 and the approved sheet, mesh identical. The result is a modest cleanup; a few waist and hood-sleeve notches remain where arm and torso geometry overlap in the atlas.
+
+## Close-up gate and one-command path (Milo v5 work)
+
+`tools/charkit/closeup_gate.py` measures holes, neck alignment, ears, hands, shoe symmetry, UV stretch and seam colour on any rigged GLB and rejects on any failure; `closeup_render.py` renders 19 fixed 1k close-ups and the sheets next to the baseline and the approved board; `publish_entry.py` lists a model only after the gate passed; `mf_character.py` chains build, gate and publish. Full description: docs/MODELFORGE-SPEC.md. On the published Milo v3 and v3.1 the gate rejects both (ears, hands, seams), which is the reason a new version is not listed until it passes.

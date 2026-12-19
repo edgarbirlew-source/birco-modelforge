@@ -98,7 +98,7 @@ def p_hoodie(T, X, part):
     front = sstep(-1.0, 1.5, z - T['rc'][..., 1]); back = 1 - front
     # raglan: cream panel on front and back between the diagonals from the armpit to the collar
     xr = np.interp(y, [68.0, 76.0, 86.0], [10.8, 8.3, 4.4]); cream_panel = 1 - sstep(xr - 0.25, xr + 0.25, np.abs(x))
-    hood_back = sstep(72.0, 73.6, y) * sstep(-0.5, -3.2, z)      # hood hangs behind the shoulders (deeper than the back panel)
+    hood_back = sstep(72.7, 73.0, y) * sstep(-0.5, -3.2, z)      # hood hangs behind the shoulders (deeper than the back panel)
     hood_back = np.clip(hood_back + sstep(0, 1, 0) * 0, 0, 1)
     green = mix(pal['green'], pal['green_dk'], 0.25 * (1 - sstep(-0.2, 0.8, N[..., 1])) + 0.15 * nz(P, 0.9))
     cream = mix(pal['cream'], pal['cream_dk'], 0.18 * (1 - sstep(-0.3, 0.9, N[..., 1])) + 0.12 * nz(P, 0.8, 3))
@@ -214,7 +214,14 @@ def p_cord(T, X, part):
     pal = X.pal; y = T['y']; aa = T['aa']; col = pal['cream'] * (0.93 + 0.07 * np.sin(y * 9.0))[..., None]
     tip = sstep(72.3, 71.7, y); return mix(col, pal['cream_dk'] * 0.75, tip)
 
-PAINTERS = dict(skin=p_skin, ear=p_ear, head=face_decal, hand=p_hand, hair=p_hair, hoodie=p_hoodie, sleeve=p_sleeve, shorts=lambda T, X, p: p_shorts(T, X, p), shorts_pelvis=lambda T, X, p: p_shorts(T, X, p, True), sock=p_sock, shoe=p_shoe, cord=p_cord)
+def p_spandex(T, X, part, pelvis=False):
+    """fitted stretch shorts: plain colour, a little shade on the underside, a darker waistband on the pelvis piece, a hem band on the legs"""
+    pal = X.pal; P = T['P']; N = T['N']; y = T['y']; aa = T['aa']
+    col = mix(pal['khaki'], pal['khaki_dk'], 0.22 * (1 - sstep(-0.3, 0.8, N[..., 1])) + 0.05 * nz(P, 0.8, 7))
+    if pelvis: col = mix(col, pal['khaki_dk'], 0.55 * sstep(-0.2, 0.2, y - 50.3))
+    else: col = mix(col, pal['khaki_dk'], 0.4 * sstep(-0.2, 0.2, 31.2 - y))
+    return shade(col, T, 0.08)
+PAINTERS = dict(spandex=lambda T, X, p: p_spandex(T, X, p), spandex_pelvis=lambda T, X, p: p_spandex(T, X, p, True), skin=p_skin, ear=p_ear, head=face_decal, hand=p_hand, hair=p_hair, hoodie=p_hoodie, sleeve=p_sleeve, shorts=lambda T, X, p: p_shorts(T, X, p), shorts_pelvis=lambda T, X, p: p_shorts(T, X, p, True), sock=p_sock, shoe=p_shoe, cord=p_cord)
 
 def make_face(spec, views_dir=None):
     if spec.get('face', {}).get('image'):

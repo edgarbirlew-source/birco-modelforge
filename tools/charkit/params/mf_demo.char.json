@@ -1,0 +1,11 @@
+{
+  "id": "mf_demo",
+  "palette": {"skin": [238, 156, 108], "skin_shade": [214, 126, 88], "blush": [240, 120, 100], "iris": [70, 28, 14], "outline": [96, 54, 40], "hair_hi": [146, 90, 66], "hair_lo": [44, 22, 18]},
+  "head": {"width": 1.0, "height": 1.0, "depth": 1.0, "jaw": 1.0},
+  "ears": {"height_cm": 6.6, "stand_off_cm": 2.2, "lobe": 1.0},
+  "hands": {"scale": 1.0, "curl": 1.0},
+  "body": {"torso_width": 1.0, "torso_depth": 1.0, "limb_thickness": 1.0},
+  "hair": {"colour": [76, 42, 33], "fringe": 5, "tufts": 3},
+  "outfit": {"top": {"kind": "tank", "colour": [104, 122, 92]}, "bottoms": {"kind": "spandex", "colour": [58, 62, 74]}, "ease_cm": 0.3},
+  "quality": {"voxel_cm": 0.12, "hand_voxel_cm": 0.09, "head_tris": 5600, "hand_tris": 800, "hair_tris": 1600, "skin_atlas": 1024, "hair_atlas": 256}
+}

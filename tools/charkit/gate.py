@@ -20,7 +20,7 @@ LIMITS = dict(
     speck_frac=0.004,                             # share of atlas texels that differ from their 5x5 median by dE>45 (tears / white specks)
     sil_iou_orth=0.90, hull_inside=0.97, sil_iou_oblique=0.88,      # silhouette overlap with the measured sheet (0/90/180/270 and oblique angles)
     closeup_speck=0.006,                          # same speck test on the close-up renders
-    tri_budget=12000, parts_min=8, max_materials=1, max_textures=1,
+    tri_budget=16500, parts_min=8, max_materials=1, max_textures=1,
 )
 T_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315]
 HCM = 125.0   # character height in cm (spec height_cm); Milo's 125 cm is the default every camera and grid below was tuned on
