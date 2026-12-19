@@ -41,10 +41,12 @@ srgb=lambda c:[(v/255)**2.2 for v in c]+[1.0]
 Th=part('hair'); hv=np.unique(Th)
 body=part('body'); bv=np.unique(body)
 C=np.load(__import__('os').path.join(__import__('os').environ.get('MILO_WORK','/tmp/milo'),'vcol.npy')); x,y,z=P.T
+from frame import Frame
+fr=Frame(g,P); Q=fr.to_milo(P)  # skull fitted in Milo frame, mapped back
 c0=np.array([0.005,0.555,-0.005]); rx,ry,rz=0.207,0.225,0.218
 print('skull',c0,rx,ry,rz)
-V=P.copy(); dv=P[hv]-c0; e=np.sqrt((dv[:,0]/rx)**2+(dv[:,1]/ry)**2+(dv[:,2]/rz)**2)
-s=np.minimum(1.0,1.0/np.maximum(e,1e-6)); V[hv]=c0+dv*s[:,None]
+V=P.copy(); dv=Q[hv]-c0; e=np.sqrt((dv[:,0]/rx)**2+(dv[:,1]/ry)**2+(dv[:,2]/rz)**2)
+s=np.minimum(1.0,1.0/np.maximum(e,1e-6)); V[hv]=fr.from_milo((c0+dv*s[:,None]).astype(P.dtype)) if not fr.off else c0+dv*s[:,None]
 write(f'{outdir}/hair__bald.glb',Th,V,srgb((70,45,35)),'hair__bald',0.9)
 # bare chest: tank pulled 1.5 mm inward, skin colour
 Tt=part('top'); tv=np.unique(Tt); N=vnormals(P,Tt); V=P.copy(); V[tv]-=N[tv]*0.0015

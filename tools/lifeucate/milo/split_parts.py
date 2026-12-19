@@ -4,7 +4,8 @@ import scipy.sparse as sp
 src,dst=sys.argv[1:3]
 g,B,P,J,Wt,I,acc=load(src); C=np.load(__import__('os').path.join(__import__('os').environ.get('MILO_WORK','/tmp/milo'),'vcol.npy')); T=I.reshape(-1,3)
 T=T[~((T[:,0]==T[:,1])&(T[:,1]==T[:,2]))]  # drop collapsed tris
-r,gg,b=C.T; mx=C.max(1); x,y,z=P.T
+from frame import Frame
+r,gg,b=C.T; mx=C.max(1); Q=Frame(g,P).to_milo(P); x,y,z=Q.T  # thresholds below are in Milo frame
 hsv=np.load(__import__('os').path.join(__import__('os').environ.get('MILO_WORK','/tmp/milo'),'hsv.npy')); H,S,Vv=hsv.T
 cls=np.zeros(len(P),int)
 cls[(S<0.28)&(Vv>0.45)&(y>-0.14)&(y<0.36)&(np.abs(x)<0.2)]=1          # top
@@ -12,9 +13,11 @@ cls[(H>0.11)&(H<0.26)&(Vv<0.5)&(y<0.0)&(y>-0.42)]=2                    # bottoms
 dark=(H<0.055)&(Vv<0.5)&(S>0.25)
 face=(np.abs(x)<0.15)&(y<0.648)&(z>0.11)
 cls[dark&(y>0.42)&~face]=3                                             # hair
+if __import__('os').environ.get('LIFEUCATE_HAIR')=='nonskin':  # any hair or headwear colour (grey, red, hijab, turban)
+    cls[(y>0.42)&~face&~((H>0.02)&(H<0.11)&(S>0.2)&(Vv>0.35))&(cls==0)]=3
 skinhue=(H>0.035)&(H<0.11)&(S>0.28)&(Vv>0.55)
 cls[(y>0.66)&~skinhue&(cls==0)]=3
-c0=np.array([0.005,0.555,-0.005]); rad=np.array([0.207,0.225,0.218]); ell=np.sqrt((((P-c0)/rad)**2).sum(1))
+c0=np.array([0.005,0.555,-0.005]); rad=np.array([0.207,0.225,0.218]); ell=np.sqrt((((Q-c0)/rad)**2).sum(1))
 cls[(cls==0)&(y>0.6)&((ell>1.06)|((y>0.66)&(z<0.15)))&~((np.abs(x)>0.17)&(y<0.66))]=3
 tc=np.array([np.bincount(c,minlength=4).argmax() for c in cls[T]])
 # smooth triangle labels over shared edges (welded by position)
@@ -35,6 +38,7 @@ bin0=B; blen=len(bin0)+((-len(bin0))%4)
 nodes_new=[]
 meshnode=[i for i,n in enumerate(g['nodes']) if n.get('mesh')==0][0]
 labels={'body':('base','Milo (skin)'),'top':('tank','Cream tank top'),'bottoms':('shorts','Olive shorts'),'hair':('curls','Brown curls')}
+labels.update({k:tuple(v) for k,v in json.loads(__import__('os').environ.get('LIFEUCATE_LABELS','{}')).items()})
 g['meshes']=[]
 for k,nm in enumerate(names):
     tri=T[tc==k].astype(np.uint32).ravel(); data=tri.tobytes()
